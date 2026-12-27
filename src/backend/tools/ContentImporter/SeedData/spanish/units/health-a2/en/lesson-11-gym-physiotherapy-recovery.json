@@ -1,0 +1,596 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Describe sports injuries, sprains, and muscle knots at a physiotherapy clinic in Spain (<code>esguince, contractura, fisioterapia, masaje, recuperarse</code>).",
+    "Understand and give rehab instructions using <strong>affirmative and negative imperatives</strong> (<code>Haz estos estiramientos, Aplica frío, No fuerces la rodilla</code>).",
+    "Name the core stages of safe training and recovery (<code>calentamiento, estiramiento, aplicar frío / calor</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Imperatives (Imperativo): Affirmative vs. Negative for Rehab Instructions",
+      "notes": [
+        "A physiotherapist (<code>el/la fisioterapeuta</code>, casually <code>el/la fisio</code> in Spain) almost always gives <code>tú</code> instructions combining <strong>what to do</strong> and <strong>what to avoid</strong>!",
+        "<strong>Affirmative Imperativo (tú):</strong> for regular verbs, it matches the 3rd-person singular present tense (<code>aplica frío, estira despacio, descansa</code>). Watch short irregular forms: <code>hacer → <strong>haz</strong></code> (<code>Haz estos estiramientos</code>), <code>poner → <strong>pon</strong></code> (<code>Pon hielo diez minutos</code>).",
+        "<strong>Negative Imperativo (No + tú):</strong> uses <em>Presente de Subjuntivo</em> (swap the ending vowel: <code>-ar → -es</code>, <code>-er / -ir → -as</code>)! So: <code>forzar → <strong>No fuerces</strong> la rodilla</code> ('Don't strain your knee'), <code>correr → <strong>No corras</strong> esta semana</code> ('Don't run this week'), <code>levantar → <strong>No levantes</strong> peso</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive",
+            "Affirmative (tú)",
+            "Negative (no + tú)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "hacer",
+              "Haz estos estiramientos.",
+              "No hagas movimientos bruscos.",
+              "Do these stretches. / Don't make sudden movements."
+            ],
+            [
+              "aplicar",
+              "Aplica frío veinte minutos.",
+              "No apliques calor hoy.",
+              "Apply ice for 20 min. / Don't apply heat today."
+            ],
+            [
+              "forzar (o→ue)",
+              "Fuerza menos el tobillo.",
+              "No fuerces la rodilla.",
+              "Put less strain on the ankle. / Don't strain your knee."
+            ],
+            [
+              "poner",
+              "Pon la pierna en alto.",
+              "No pongas peso encima.",
+              "Elevate your leg. / Don't put weight on it."
+            ],
+            [
+              "correr / entrenar",
+              "Entrena suave y despacio.",
+              "No corras hasta el lunes.",
+              "Train gently and slowly. / Don't run until Monday."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Haz estos estiramientos suaves cada mañana durante diez minutos.",
+          "Do these gentle stretches every morning for ten minutes.",
+          "",
+          "/ˈaθ ˈestos estiɾaˈmjentos ˈswaβes ˈkaða maˈɲana ðuˈɾante ˈdjeθ miˈnutos/"
+        ],
+        [
+          "No fuerces la rodilla ni levantes mucho peso en el gimnasio esta semana.",
+          "Don't strain your knee or lift heavy weights at the gym this week.",
+          "",
+          "/ˈno ˈfweɾθes la roˈðiʎa ni leˈβantes ˈmutʃo ˈpeso en el ximˈnasjo ˈesta seˈmana/"
+        ],
+        [
+          "Aplica frío sobre el tobillo las primeras cuarenta y ocho horas para bajar la inflamación.",
+          "Apply ice to the ankle for the first forty-eight hours to reduce the swelling.",
+          "",
+          "/aˈplika ˈfɾio ˈsoβɾe el toˈβiʎo las pɾiˈmeɾas kwaˈɾenta i ˈotʃo ˈoɾas ˈpaɾa βaˈxaɾ la iɱflamaˈθjon/"
+        ],
+        [
+          "No te olvides del calentamiento antes de empezar a correr.",
+          "Don't forget your warm-up before you start running.",
+          "",
+          "/ˈno te olˈβiðes ðel kalentaˈmjento ˈantes ðe empeˈθaɾ a koˈreɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Pronoun Placement: 'Estírate' vs. 'No te estires'",
+        "body": "In affirmative commands, reflexive/object pronouns attach to the <strong>end of the verb</strong>: <code>Relájate</code> ('Relax'), <code>Aplícate crema</code> ('Apply cream'). In negative commands, the pronoun goes <strong>before the verb</strong>, right after <code>no</code>: <code>No <strong>te</strong> muevas</code> ('Don't move'), <code>No <strong>te</strong> olvides</code> ('Don't forget')."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Málaga: active lifestyle, sports, and smart injury recovery.",
+        "altText": "Illustration for the lesson on gym, sports injuries, and physiotherapy in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "At the Gym & Physio Clinic in Spain: Ice or Heat?",
+      "notes": [
+        "The two most common sports complaints at a Spanish <code>fisioterapia</code> clinic are <code><strong>un esguince</strong></code> (a sprain, most often an ankle sprain—<code>esguince de tobillo</code>) and <code><strong>una contractura</strong></code> (a tight muscle knot or spasm in the back or neck—<code>contractura en la espalda / en el cuello</code>).",
+        "A handy rule physiotherapists explain: for a fresh sprain or swelling, you should <code><strong>aplicar frío</strong></code> (apply ice/cold) to calm inflammation, while for a tight muscle knot (<code>contractura</code>), <code><strong>aplicar calor</strong></code> (dry heat) and <code>un masaje descontracturante</code> (deep-tissue release massage) usually help.",
+        "To prevent injuries in the future, always do a <code><strong>calentamiento</strong></code> (warm-up beforehand) and <code><strong>estiramientos</strong></code> (stretching afterward). When recovery is going well, say: <code>Me estoy recuperando muy rápido</code> ('I'm recovering very quickly')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Issue",
+            "Typical Physio Advice (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Esguince de tobillo",
+              "Aplica frío, pon el pie en alto y no apoyes demasiado.",
+              "Apply ice, elevate your foot, and don't put too much weight on it."
+            ],
+            [
+              "Contractura muscular",
+              "Aplica calor seco y haz estiramientos suaves de cuello.",
+              "Apply dry heat and do gentle neck stretches."
+            ],
+            [
+              "Knee discomfort",
+              "No fuerces la rodilla y evita correr unos días.",
+              "Don't strain your knee and avoid running for a few days."
+            ],
+            [
+              "Gym prevention",
+              "Haz siempre diez minutos de calentamiento antes de entrenar.",
+              "Always do ten minutes of warm-up before working out."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me hice un esguince leve de tobillo jugando al pádel el domingo.",
+          "I got a mild ankle sprain playing padel on Sunday.",
+          "",
+          "/me ˈiθe un ezˈɣinθe ˈleβe ðe toˈβiʎo xuˈɣando al ˈpaðel el doˈmiŋɡo/"
+        ],
+        [
+          "Tengo una contractura fuerte en los hombros por entrenar sin calentamiento.",
+          "I have a tight muscle knot in my shoulders from training without warming up.",
+          "",
+          "/ˈteŋɡo ˈuna kontɾakˈtuɾa ˈfweɾte en los ˈombɾos poɾ entɾeˈnaɾ siŋ kalentaˈmjento/"
+        ],
+        [
+          "Con las sesiones de fisioterapia y el masaje me he recuperado en dos semanas.",
+          "With physiotherapy sessions and massage I recovered in two weeks.",
+          "",
+          "/kon las seˈsjones ðe fisjoteˈɾapja i el maˈsaxe me ˈe rekupeˈɾaðo en ˈdos seˈmanas/"
+        ],
+        [
+          "¿Debo aplicar frío o calor en la espalda después del gimnasio?",
+          "Should I apply ice or heat to my back after the gym?",
+          "",
+          "/ˈdeβo apliˈkaɾ ˈfɾio o kaˈloɾ en la esˈpalda ðesˈpwes ðel ximˈnasjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's Classic Word for Post-Workout Soreness: 'agujetas'!",
+        "body": "When your muscles ache the day after a workout (DOMS), Spaniards say <code><strong>Tengo agujetas</strong></code> (literally 'little needles'!). It isn't an injury—just normal post-exercise muscle soreness."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 13 Essential Words for Sports & Physiotherapy",
+      "notes": [
+        "Practical vocabulary for the gym, padel or running, and physiotherapy visits in Spain.",
+        "Mind the Castilian <code>/θ/</code> in <code>esguince</code> and <code>fuerces</code>, and <code>/x/</code> in <code>masaje</code> and <code>gimnasio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la fisioterapia",
+              "physiotherapy / physical therapy",
+              "noun (f.)",
+              "/la fisjoteˈɾapja/",
+              "Voy a fisioterapia dos veces por semana."
+            ],
+            [
+              "el/la fisioterapeuta (fisio)",
+              "physiotherapist",
+              "noun (m./f.)",
+              "/el fisjoteɾaˈpewta/",
+              "Mi fisio me recomendó estos ejercicios."
+            ],
+            [
+              "el esguince",
+              "sprain",
+              "noun (m.)",
+              "/el ezˈɣinθe/",
+              "Tuve un esguince de tobillo al correr."
+            ],
+            [
+              "la contractura",
+              "muscle knot / spasm",
+              "noun (f.)",
+              "/la kontɾakˈtuɾa/",
+              "Tengo una contractura en el cuello."
+            ],
+            [
+              "el estiramiento",
+              "stretch / stretching",
+              "noun (m.)",
+              "/el estiɾaˈmjento/",
+              "Haz estiramientos al terminar de entrenar."
+            ],
+            [
+              "el calentamiento",
+              "warm-up",
+              "noun (m.)",
+              "/el kalentaˈmjento/",
+              "Un buen calentamiento evita lesiones."
+            ],
+            [
+              "el masaje",
+              "massage",
+              "noun (m.)",
+              "/el maˈsaxe/",
+              "Este masaje alivia mucho la tensión."
+            ],
+            [
+              "aplicar frío / calor",
+              "to apply ice / heat",
+              "phrase",
+              "/apliˈkaɾ ˈfɾio kaˈloɾ/",
+              "Aplica frío diez minutos después de andar."
+            ],
+            [
+              "recuperarse",
+              "to recover",
+              "verb (refl.)",
+              "/rekupeˈɾaɾse/",
+              "Con paciencia te recuperarás muy pronto."
+            ],
+            [
+              "la lesión",
+              "injury",
+              "noun (f.)",
+              "/la leˈsjon/",
+              "Por suerte, no es una lesión grave."
+            ],
+            [
+              "la rodilla",
+              "knee",
+              "noun (f.)",
+              "/la roˈðiʎa/",
+              "No fuerces la rodilla al subir escaleras."
+            ],
+            [
+              "el tobillo",
+              "ankle",
+              "noun (m.)",
+              "/el toˈβiʎo/",
+              "Tengo el tobillo un poco hinchado."
+            ],
+            [
+              "forzar (o→ue)",
+              "to strain / overexert",
+              "verb (-ar)",
+              "/foɾˈθaɾ/",
+              "No fuerces el músculo si notas dolor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes de levantar pesas, dedica cinco minutos al calentamiento de hombros.",
+          "Before lifting weights, spend five minutes warming up your shoulders.",
+          "",
+          "/ˈantes ðe leβanˈtaɾ ˈpesas deˈðika ˈθiŋko miˈnutos al kalentaˈmjento ðe ˈombɾos/"
+        ],
+        [
+          "No te preocupes: con reposo y fisioterapia te vas a recuperar enseguida.",
+          "Don't worry: with rest and physiotherapy you'll recover right away.",
+          "",
+          "/ˈno te pɾeoˈkupes kon reˈposo i fisjoteˈɾapja te ˈβas a rekupeˈɾaɾ enseˈɣiða/"
+        ],
+        [
+          "Después del masaje noto la espalda mucho más suelta y sin dolor.",
+          "After the massage my back feels much looser and pain-free.",
+          "",
+          "/desˈpwes ðel maˈsaxe ˈnoto la esˈpalda ˈmutʃo ˈmas ˈswelta i sin doˈloɾ/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Physio Clinic in Málaga — 'Don't Strain Your Knee!'",
+      "notes": [
+        "Andrii twisted his ankle and strained his knee while jogging along the seafront in Málaga. His physiotherapist Pablo checks his leg and sets a clear recovery plan."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Fisio (Pablo)",
+          "target": "Hola, Andrii, túmbate en la camilla. Cuéntame, ¿cómo te hiciste la lesión?",
+          "translation": "Hi, Andrii, lie down on the treatment table. Tell me, how did you get injured?",
+          "note": "<code>Túmbate en la camilla</code> ('lie down on the table')—affirmative imperative with attached pronoun."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Hola, Pablo. El sábado salí a correr por el paseo marítimo sin hacer calentamiento y me noté un tirón cerca de la rodilla y en el tobillo.",
+          "translation": "Hi, Pablo. On Saturday I went running along the seafront without warming up and felt a pull near my knee and in my ankle.",
+          "note": "<code>Sin hacer calentamiento</code> + <code>un tirón</code> (a muscle pull / twinge)."
+        },
+        {
+          "speaker": "Fisio (Pablo)",
+          "target": "A ver… relaja la pierna. Vale, el tobillo solo tiene un esguince muy leve y en el gemelo hay una pequeña contractura. Nada grave.",
+          "translation": "Let's see… relax your leg. Okay, your ankle only has a very mild sprain and there's a small muscle knot in your calf. Nothing serious.",
+          "note": "<code>Relaja la pierna</code> (Imperativo) + <code>esguince leve</code> + <code>contractura</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Menos mal! ¿Cuándo puedo volver al gimnasio? ¿Me pongo calor en casa?",
+          "translation": "Thank goodness! When can I go back to the gym? Should I put heat on it at home?",
+          "note": "Checking recovery timeline: <code>volver al gimnasio</code>."
+        },
+        {
+          "speaker": "Fisio (Pablo)",
+          "target": "Hoy te hago un masaje suave aquí. En casa, aplica frío quince minutos en el tobillo, pero no apliques calor todavía donde está hinchado.",
+          "translation": "Today I'll give you a gentle massage here. At home, apply ice to your ankle for fifteen minutes, but don't apply heat yet where it's swollen.",
+          "note": "Contrast between <code>aplica frío</code> (affirmative) and <code>no apliques calor</code> (negative)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Perfecto, entendido. ¿Y puedo hacer algún ejercicio suave esta semana?",
+          "translation": "Perfect, got it. And can I do any light exercise this week?",
+          "note": "<code>Entendido</code> ('got it / understood')."
+        },
+        {
+          "speaker": "Fisio (Pablo)",
+          "target": "Sí: haz estos estiramientos de diez minutos cada día, pero no fuerces la rodilla ni corras hasta la próxima sesión. Verás cómo te recuperas rápido.",
+          "translation": "Yes: do these ten-minute stretches every day, but don't strain your knee or run until our next session. You'll see how fast you recover.",
+          "note": "<code>Haz estos estiramientos</code> + <code>no fuerces la rodilla ni corras</code> + <code>recuperarse</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "The Culture of 'ir al fisio' in Spain",
+        "body": "In Spain—especially in active coastal cities like Málaga where locals run along the seafront and play padel year-round—seeing a <code>fisio</code> is completely normal not just after major injuries, but also preventatively for back or neck <code>contracturas</code>. Private sessions typically last 45–60 minutes."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la fisioterapia",
+      "el esguince",
+      "la contractura",
+      "el estiramiento",
+      "el calentamiento",
+      "el masaje",
+      "aplicar frío",
+      "aplicar calor",
+      "recuperarse",
+      "la rodilla",
+      "el tobillo",
+      "no fuerces"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ estos estiramientos suaves todas las mañanas durante diez minutos. (hacer, tú, affirmative command)",
+        "solution": "haz",
+        "accepted": [
+          "haz"
+        ],
+        "hint": "Short irregular affirmative imperative (<code>tú</code>) of <code>hacer</code>.",
+        "explanation": "<code>Hacer → Haz</code>: <code>Haz estos estiramientos</code>."
+      },
+      {
+        "prompt": "No ___ la rodilla ni levantes mucho peso hasta el lunes. (forzar, tú, negative command)",
+        "solution": "fuerces",
+        "accepted": [
+          "fuerces"
+        ],
+        "hint": "Negative imperative of <code>forzar</code> (o→ue, spelling change <code>z → c</code> before <code>e</code>).",
+        "explanation": "<code>No fuerces la rodilla</code> ('Don't strain your knee')."
+      },
+      {
+        "prompt": "___ frío en el tobillo quince minutos para reducir la inflamación. (aplicar, tú, affirmative command)",
+        "solution": "aplica",
+        "accepted": [
+          "aplica"
+        ],
+        "hint": "Regular affirmative imperative (<code>tú</code>) of <code>aplicar</code> matches the 3rd-person singular present.",
+        "explanation": "<code>Aplica frío</code> ('Apply ice/cold')."
+      },
+      {
+        "prompt": "Antes de correr, siempre hay que hacer cinco minutos de ___ para evitar lesiones. (warm-up)",
+        "solution": "calentamiento",
+        "accepted": [
+          "calentamiento"
+        ],
+        "hint": "Masculine noun meaning a pre-workout warm-up.",
+        "explanation": "<code>Hacer calentamiento</code> means 'to warm up'."
+      },
+      {
+        "prompt": "No ___ esta semana; camina despacio y descansa el tobillo. (correr, tú, negative command)",
+        "solution": "corras",
+        "accepted": [
+          "corras"
+        ],
+        "hint": "Negative imperative (<code>tú</code>) for an <code>-er</code> verb takes the <code>-as</code> ending.",
+        "explanation": "<code>Correr → No corras</code> ('Don't run')."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Do these stretches every day after training.",
+        "solution": "Haz estos estiramientos todos los días después de entrenar.",
+        "accepted": [
+          "Haz estos estiramientos todos los días después de entrenar.",
+          "Haz estos estiramientos cada día después de entrenar.",
+          "Haz estos estiramientos todos los días después del entrenamiento."
+        ],
+        "hint": "<code>Haz estos estiramientos</code> + <code>todos los días / cada día</code> + <code>después de entrenar</code>.",
+        "explanation": "Affirmative imperative of <code>hacer</code> is <code>haz</code>."
+      },
+      {
+        "prompt": "Don't strain your knee this week.",
+        "solution": "No fuerces la rodilla esta semana.",
+        "accepted": [
+          "No fuerces la rodilla esta semana.",
+          "No fuerces la rodilla esta semana"
+        ],
+        "hint": "Negative imperative: <code>No fuerces la rodilla</code> + <code>esta semana</code>.",
+        "explanation": "<code>Forzar → No fuerces</code> (spelling change <code>z → c</code> before <code>e</code>)."
+      },
+      {
+        "prompt": "Apply ice to your ankle for fifteen minutes.",
+        "solution": "Aplica frío en el tobillo durante quince minutos.",
+        "accepted": [
+          "Aplica frío en el tobillo durante quince minutos.",
+          "Aplica frío sobre el tobillo durante quince minutos.",
+          "Aplica frío en el tobillo quince minutos."
+        ],
+        "hint": "<code>Aplica frío en el tobillo</code> + <code>durante quince minutos</code>.",
+        "explanation": "Regular affirmative imperative: <code>aplica</code>."
+      },
+      {
+        "prompt": "I have a muscle knot in my back and I need a massage.",
+        "solution": "Tengo una contractura en la espalda y necesito un masaje.",
+        "accepted": [
+          "Tengo una contractura en la espalda y necesito un masaje.",
+          "Tengo una contractura en la espalda y necesito masaje.",
+          "Tengo una contractura en la espalda y necesito un masaje"
+        ],
+        "hint": "<code>Tener una contractura en la espalda</code> + <code>necesito un masaje</code>.",
+        "explanation": "Natural way to explain muscle tightness to a physiotherapist."
+      },
+      {
+        "prompt": "With physiotherapy you will recover quickly from the sprain.",
+        "solution": "Con la fisioterapia te recuperarás rápido del esguince.",
+        "accepted": [
+          "Con la fisioterapia te recuperarás rápido del esguince.",
+          "Con fisioterapia te recuperarás rápido del esguince.",
+          "Con la fisioterapia te vas a recuperar rápido del esguince."
+        ],
+        "hint": "<code>Con (la) fisioterapia</code> + <code>recuperarse del esguince</code>.",
+        "explanation": "Reflexive verb <code>recuperarse de + injury</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Rehab Commands (Imperativo tú)",
+      "items": [
+        {
+          "term": "Haz estiramientos · Pon el pie en alto · Aplica frío",
+          "meaning": "Do stretches · Elevate your foot · Apply ice"
+        },
+        {
+          "term": "No fuerces la rodilla · No corras · No apliques calor",
+          "meaning": "Don't strain your knee · Don't run · Don't apply heat"
+        },
+        {
+          "term": "Relájate / No te muevas",
+          "meaning": "Relax / Don't move (pronoun placement!)"
+        }
+      ]
+    },
+    {
+      "title": "Injuries & Recovery",
+      "items": [
+        {
+          "term": "el esguince · la contractura · la lesión",
+          "meaning": "sprain · muscle knot · injury"
+        },
+        {
+          "term": "el calentamiento · el estiramiento · el masaje",
+          "meaning": "warm-up · stretch · massage"
+        },
+        {
+          "term": "la fisioterapia · el/la fisio · recuperarse",
+          "meaning": "physiotherapy · physiotherapist · to recover"
+        },
+        {
+          "term": "la rodilla · el tobillo · tener agujetas",
+          "meaning": "knee · ankle · to have sore muscles after working out"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct affirmative command (tú): «___ estos estiramientos todos los días.»",
+      "options": [
+        "Haces",
+        "Haz",
+        "Hagas",
+        "Hacer"
+      ],
+      "answer": 1,
+      "why": "<code>Hacer</code> has a short irregular affirmative imperative (<code>tú</code>): <code>Haz</code>."
+    },
+    {
+      "prompt": "Choose the correct negative command (tú): «No ___ la rodilla esta semana.»",
+      "options": [
+        "fuerzas",
+        "forzas",
+        "fuerces",
+        "fuerce"
+      ],
+      "answer": 2,
+      "why": "Negative <code>tú</code> imperatives use the subjunctive: <code>forzar → No fuerces</code> (<code>z → c</code> before <code>e</code>)."
+    },
+    {
+      "prompt": "How do you correctly say 'Don't move during the massage'?",
+      "options": [
+        "No muévete durante el masaje.",
+        "No te muevas durante el masaje.",
+        "No te mueves durante el masaje.",
+        "Te no muevas durante el masaje."
+      ],
+      "answer": 1,
+      "why": "In negative imperatives, the pronoun <code>te</code> goes before the verb (right after <code>no</code>) with subjunctive: <code>No te muevas</code>."
+    },
+    {
+      "prompt": "What does «Hoy tengo muchas agujetas» mean in Spain?",
+      "options": [
+        "I have a broken leg.",
+        "I have really sore muscles after working out.",
+        "I have a high fever.",
+        "I have a ligament sprain."
+      ],
+      "answer": 1,
+      "why": "<code>Tener agujetas</code> is the everyday Spain expression for delayed-onset muscle soreness after exercise."
+    },
+    {
+      "prompt": "What does a physiotherapist usually recommend doing before a workout to avoid injuries?",
+      "options": [
+        "Hacer un buen calentamiento",
+        "Tener una contractura",
+        "Forzar la rodilla",
+        "Hacer un esguince"
+      ],
+      "answer": 0,
+      "why": "<code>Hacer un buen calentamiento</code> ('doing a good warm-up') prepares your muscles and prevents injuries."
+    }
+  ],
+  "mission": {
+    "title": "Mission in Málaga: Recovery Plan for an Injured Friend",
+    "prompt": "<p>Your friend in Málaga got a mild ankle sprain (<code>esguince</code>) or a back knot (<code>contractura</code>) at the gym. Write them a short physio-style recovery guide (6–7 sentences) in Spanish:</p><ol><li>Give <strong>two affirmative commands</strong> (e.g., <code>Haz estos estiramientos…</code>, <code>Aplica frío / calor…</code>, <code>Pon…</code>).</li><li>Give <strong>two negative commands</strong> (e.g., <code>No fuerces la rodilla…</code>, <code>No corras…</code>, <code>No te olvides del calentamiento…</code>).</li><li>End with an encouraging note using <code>recuperarse</code> and <code>fisioterapia</code> or <code>masaje</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses at least two affirmative and two negative commands (Imperativo tú), including accurate pronoun placement.",
+      "Includes at least five lesson vocabulary terms (esguince, contractura, estiramiento, calentamiento, masaje, aplicar frío/calor, fisioterapia, recuperarse).",
+      "Reads clearly, encouragingly, and accurately at CEFR A2 level."
+    ]
+  }
+}

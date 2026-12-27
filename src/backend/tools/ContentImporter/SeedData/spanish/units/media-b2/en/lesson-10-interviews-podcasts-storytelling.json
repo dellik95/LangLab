@@ -1,0 +1,599 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 70,
+  "objectives": [
+    "Host or appear on a Spanish podcast or interview with natural CEFR B2 phrasing (<code>entrevistado/a, hilo conductor, anécdota, ir al grano, retomar el tema, si no me equivoco</code>).",
+    "Quote guests and cite studies smoothly using reported speech (<strong><code>estilo indirecto</code></strong>) with accurate past-tense backshifting.",
+    "Guide the flow of an interview gracefully—returning to the main thread, clarifying nuances, and retelling memorable stories.",
+    "Hold a natural debrief inside a Madrid podcast studio using varied reporting verbs (<code>afirmar, señalar, matizar, pedir que</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Reported Speech (estilo indirecto): Quoting Guests & Studies Smoothly",
+      "notes": [
+        "In podcasts, interviews, and summaries, you constantly relay what someone said or what a study found. The core rule of <strong><code>estilo indirecto</code></strong> depends on the tense of the reporting verb (<code>dice / ha dicho</code> vs. <code>dijo / señaló / explicó</code>).",
+        "<strong>1. Reporting in Present or Pretérito Perfecto (<code>dice / ha señalado que…</code>):</strong> the quoted verb tense <strong>does NOT shift</strong>! <code>«Escucho muchos pódcasts» → Dice que <strong>escucha</strong> muchos pódcasts.</code>",
+        "<strong>2. Reporting in the Past (<code>dijo / afirmó / explicó que…</code>):</strong> tenses take one clean step backward (<code>correlación de tiempos</code>): <strong>Presente → Imperfecto</strong>, <strong>Indefinido / Perfecto → Pluscuamperfecto</strong>, <strong>Futuro → Condicional</strong>.",
+        "<strong>3. Requests, advice, and commands (<code>Imperativo</code>):</strong> always shift into <strong>Subjuntivo</strong> (<code>Me pidió que <strong>fuera</strong> al grano</code>), while yes/no indirect questions use <strong><code>si</code></strong> (<code>Preguntó <strong>si</strong> grabábamos hoy</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Direct Speech (ES)",
+            "Reported Speech in the Past (ES)",
+            "Tense Shift",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "«El guion funciona muy bien».",
+              "Dijo que el guion funcionaba muy bien.",
+              "Presente → Imperfecto",
+              "He said that the script worked very well."
+            ],
+            [
+              "«Citamos un estudio reciente».",
+              "Explicó que habían citado un estudio reciente.",
+              "Indefinido → Pluscuamperfecto",
+              "She explained that they had cited a recent study."
+            ],
+            [
+              "«Profundizaremos en el tema».",
+              "Prometió que profundizarían en el tema.",
+              "Futuro → Condicional",
+              "He promised they would go deeper into the topic."
+            ],
+            [
+              "«Ve al grano, por favor».",
+              "Me pidió que fuera al grano.",
+              "Imperativo → Imp. de Subj.",
+              "She asked me to get straight to the point."
+            ],
+            [
+              "«¿Escuchaste la anécdota?»",
+              "Me preguntó si había escuchado la anécdota.",
+              "Yes/no question → si + Plusc.",
+              "He asked me if I had heard the anecdote."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La entrevistada afirmó que aquella anécdota había cambiado por completo su carrera profesional.",
+          "The interviewee stated that that anecdote had completely changed her career.",
+          "",
+          "/la entɾeβisˈtaða afiɾˈmo ke aˈkeʎa aˈnekðota aˈβia kamˈbjaðo poɾ komˈpleto su kaˈreɾa pɾofesjoˈnal/"
+        ],
+        [
+          "El locutor señaló que retomarían el tema en el siguiente episodio con datos de un nuevo estudio.",
+          "The host pointed out that they would return to the topic in the next episode with data from a new study.",
+          "",
+          "/el lokuˈtoɾ seɲaˈlo ke retomaˈɾian el ˈtema en el siˈɣjente epiˈsoðjo kon ˈdatoz ðe un ˈnweβo esˈtuðjo/"
+        ],
+        [
+          "La productora nos recomendó que mantuviéramos un hilo conductor claro desde el primer minuto.",
+          "The producer advised us to keep a clear common thread from the very first minute.",
+          "",
+          "/la pɾoðukˈtoɾa noz rekomenˈdo ke mantuˈβjeɾamos un ˈilo kondukˈtoɾ ˈklaɾo ðezðe el pɾiˈmeɾ miˈnuto/"
+        ],
+        [
+          "Si no me equivoco, el estudio dice que los oyentes prefieren entrevistas más conversacionales.",
+          "If I'm not mistaken, the study says that listeners prefer more conversational interviews.",
+          "",
+          "/si no me ekiˈβoko el esˈtuðjo ˈdiθe ke los oˈʝentes pɾeˈfjeɾen entɾeˈβistas mas kombeɾsaθjoˈnales/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Upgrade Beyond 'dijo que'!",
+        "body": "At B2 level, replace repetitive <em>dijo que… dijo que…</em> with precise reporting verbs: <code>afirmó que</code> (stated), <code>señaló que</code> (pointed out), <code>matizó que</code> (qualified/clarified), <code>añadió que</code> (added), <code>confesó que</code> (admitted), <code>preguntó si</code> (asked whether)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Madrid: lively podcast conversation, storytelling, and the art of a sharp interview.",
+        "altText": "Illustration for the lesson on podcasts, interviews, storytelling, and reported speech"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Anatomy of a Great Interview: 'hilo conductor', Pacing & Storytelling",
+      "notes": [
+        "The best Spanish podcasts never sound like a stiff checklist—they feel like a <strong>purposeful conversation with a clear thread</strong>, known as <mark><code>el hilo conductor</code></mark>. The host (<code>el locutor / la locutora</code>) prepares a flexible <code>guion</code> while leaving room for an unexpected <code>anécdota</code>.",
+        "When a guest wanders off track or time runs short, skilled interviewers steer gently with polite transition markers: <strong><code>Retomando el tema…</code></strong> ('returning to the topic…'), <strong><code>Para ir al grano…</code></strong> ('to get straight to the point…'), and <strong><code>Si no me equivoco…</code></strong> ('if I'm not mistaken…').",
+        "To draw out richer insights, rely on two high-value B2 verbs: <code>matizar</code> (to qualify or add nuance: <code>¿Podrías matizar ese punto?</code>) and <code>profundizar</code> (to dive deeper: <code>Me gustaría profundizar en esa experiencia</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Host / Guest Phrase (ES)",
+            "Communicative Role",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Para ir al grano…",
+              "Trim the intro and jump straight to the core point",
+              "To get straight to the point…"
+            ],
+            [
+              "Retomando el tema anterior…",
+              "Steer smoothly back to the main thread",
+              "Returning to the earlier topic…"
+            ],
+            [
+              "Si no me equivoco…",
+              "Double-check a fact or figure politely on air",
+              "If I'm not mistaken…"
+            ],
+            [
+              "¿Podrías matizar esa idea?",
+              "Invite nuance without sounding confrontational",
+              "Could you qualify / clarify that idea?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Retomando el tema de la creatividad, ¿qué anécdota recuerdas con más cariño de tu primer proyecto?",
+          "Returning to the topic of creativity, what anecdote from your first project do you remember most fondly?",
+          "",
+          "/retoˈmando el ˈtema ðe la kɾeatiβiˈðað ke aˈnekðota reˈkweɾðas kom mas kaˈɾiɲo ðe tu pɾiˈmeɾ pɾoˈʝekto/"
+        ],
+        [
+          "Para ir al grano, lo que más valoran los oyentes es la honestidad del entrevistado.",
+          "To get straight to the point, what listeners value most is the interviewee's honesty.",
+          "",
+          "/ˈpaɾa ˈiɾ al ˈɡɾano lo ke maz βaˈloɾan los oˈʝentes ˈes la onestiˈðað del entɾeβisˈtaðo/"
+        ],
+        [
+          "Antes de cerrar, me gustaría matizar una cifra que mencioné al citar un estudio europeo.",
+          "Before wrapping up, I'd like to clarify a figure I mentioned when citing a European study.",
+          "",
+          "/ˈantes ðe θeˈraɾ me ɣustaˈɾia matiˈθaɾ ˈuna ˈθifɾa ke menθjoˈne al θiˈtaɾ un esˈtuðjo euɾoˈpeo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Una anécdota' Means a Real Story—Not a Joke!",
+        "body": "In Spanish, <code>una anécdota</code> is a <strong>memorable real-life incident or story</strong> (for a scripted joke with a punchline, use <code>un chiste</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Core Terms for Podcasts, Interviews & Storytelling",
+      "notes": [
+        "12 essential CEFR B2 terms for hosting interviews, guiding storytelling, and citing sources cleanly.",
+        "Notice Castilian <code>/θ/</code> in <code>matizar, profundizar, citar</code> and silent <code>h</code> in <code>hilo conductor</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el entrevistado / la entrevistada",
+              "interviewee / guest",
+              "noun (m./f.)",
+              "/el entɾeβisˈtaðo/",
+              "La entrevistada respondió con mucha naturalidad."
+            ],
+            [
+              "el hilo conductor",
+              "common thread / narrative arc",
+              "noun phrase (m.)",
+              "/el ˈilo kondukˈtoɾ/",
+              "Un buen pódcast nunca pierde su hilo conductor."
+            ],
+            [
+              "la anécdota",
+              "anecdote / real-life story",
+              "noun (f.)",
+              "/la aˈnekðota/",
+              "Empezó la charla con una anécdota inolvidable."
+            ],
+            [
+              "ir al grano",
+              "to get straight to the point",
+              "verb phrase",
+              "/ˈiɾ al ˈɡɾano/",
+              "Tenemos poco tiempo, así que vamos a ir al grano."
+            ],
+            [
+              "retomar el tema",
+              "to return to / pick up the topic",
+              "verb phrase",
+              "/retoˈmaɾ el ˈtema/",
+              "Tras la pausa, retomamos el tema principal."
+            ],
+            [
+              "si no me equivoco",
+              "if I'm not mistaken",
+              "discourse phrase",
+              "/si no me ekiˈβoko/",
+              "Si no me equivoco, ese episodio se grabó en Madrid."
+            ],
+            [
+              "el locutor / la locutora",
+              "podcast / radio host, broadcaster",
+              "noun (m./f.)",
+              "/el lokuˈtoɾ/",
+              "El locutor formuló preguntas muy agudas."
+            ],
+            [
+              "el guion",
+              "script / episode outline",
+              "noun (m.)",
+              "/el ˈɡjon/",
+              "Llevamos un guion flexible para dejar espacio a la sorpresa."
+            ],
+            [
+              "matizar",
+              "to qualify / clarify a nuance",
+              "verb (-ar)",
+              "/matiˈθaɾ/",
+              "Quiso matizar que su crítica era constructiva."
+            ],
+            [
+              "profundizar",
+              "to go deeper / delve into",
+              "verb (-ar)",
+              "/pɾofundiˈθaɾ/",
+              "En la segunda parte vamos a profundizar en los datos."
+            ],
+            [
+              "citar un estudio",
+              "to cite a study",
+              "verb phrase",
+              "/θiˈtaɾ un esˈtuðjo/",
+              "Al citar un estudio, conviene nombrar a los autores."
+            ],
+            [
+              "el / la oyente",
+              "listener",
+              "noun (m./f.)",
+              "/el oˈʝente/",
+              "Muchos oyentes nos escribieron tras la entrevista."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El locutor matizó que el guion servía solo de guía y no impedía improvisar.",
+          "The host clarified that the script only served as a guide and did not prevent improvisation.",
+          "",
+          "/el lokuˈtoɾ matiˈθo ke el ˈɡjon seɾˈβia ˈsolo ðe ˈɣia i no impeˈðia impɾoβiˈsaɾ/"
+        ],
+        [
+          "Si no me equivoco, la entrevistada comentó que había trabajado en tres redacciones de Madrid.",
+          "If I'm not mistaken, the interviewee mentioned she had worked in three Madrid newsrooms.",
+          "",
+          "/si no me ekiˈβoko la entɾeβisˈtaða komenˈto ke aˈβia tɾaβaˈxaðo en ˈtɾez reðakˈθjonez ðe maˈðɾið/"
+        ],
+        [
+          "Después de contar aquella anécdota divertida, decidió retomar el tema y profundizar en las conclusiones.",
+          "After telling that funny anecdote, she decided to return to the topic and delve into the conclusions.",
+          "",
+          "/desˈpwez ðe konˈtaɾ aˈkeʎa aˈnekðota ðiβeɾˈtiða deθiˈðjo retoˈmaɾ el ˈtema i pɾofundiˈθaɾ en las koŋkluˈsjones/"
+        ],
+        [
+          "Los oyentes agradecieron que el invitado fuera al grano y citara un estudio muy claro.",
+          "Listeners appreciated that the guest got straight to the point and cited a very clear study.",
+          "",
+          "/los oˈʝentes aɣɾaˈðeθjeɾoŋ ke el imbiˈtaðo ˈfweɾa al ˈɡɾano i θiˈtaɾa un esˈtuðjo muj ˈklaɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "RAE Spelling Tip: 'guion' Has No Accent Mark",
+        "body": "Under current Royal Spanish Academy (RAE) spelling rules, <code>guion</code> ('script') counts as a single syllable and is written <strong>without a tilde</strong>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Inside a Madrid Podcast Studio — Post-Recording Debrief",
+      "notes": [
+        "Host Sergio and producer Kateryna have just finished recording an interview with a well-known Spanish documentary filmmaker in Madrid. Listen for smooth <strong><code>estilo indirecto</code></strong> and conversation-steering phrases!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sergio",
+          "target": "¡Uff, qué buena charla! ¿Qué tal ha salido la grabación? A mí me ha parecido que la entrevistada estaba comodísima.",
+          "translation": "Whew, what a great chat! How did the recording turn out? It felt to me like the interviewee was completely at ease.",
+          "note": "<code>entrevistada</code> + <code>comodísima</code> (natural superlative for lively reaction)."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Brutal, de verdad. Al principio me preguntó si seguiríamos el guion al pie de la letra, pero le dije que preferíamos una conversación viva.",
+          "translation": "Amazing, seriously. At first she asked me if we'd follow the script to the letter, but I told her we preferred a lively conversation.",
+          "note": "<code>preguntó si seguiríamos</code> (Futuro → Condicional) + <code>dije que preferíamos</code> (Presente → Imperfecto)."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Y funcionó de maravilla. Cuando contó la anécdota de su primer rodaje en Cádiz, casi me olvido de las siguientes preguntas.",
+          "translation": "And it worked wonders. When she told the anecdote about her first shoot in Cádiz, I almost forgot my next questions.",
+          "note": "<code>anécdota</code> — vivid real-life story."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Lo bueno es que supiste retomar el tema con mucha elegancia y no perdimos el hilo conductor en ningún momento.",
+          "translation": "The great thing is you knew how to steer back to the topic smoothly and we never lost the narrative thread.",
+          "note": "<code>retomar el tema</code> + <code>hilo conductor</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Gracias. Si no me equivoco, también matizó que aquel estudio sobre audiencias jóvenes había salido en 2025, ¿verdad?",
+          "translation": "Thanks. If I'm not mistaken, she also clarified that the study on young audiences had come out in 2025, right?",
+          "note": "<code>matizó que… había salido</code> (Indefinido → Pluscuamperfecto)."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Sí, exacto, ya lo he verificado para las notas del programa. Además, nos pidió que enviáramos el enlace del episodio antes de publicarlo.",
+          "translation": "Yes, exactly—I already verified it for the show notes. Also, she asked us to send her the episode link before publishing it.",
+          "note": "<code>nos pidió que enviáramos</code> (Imperativo → Imperfecto de Subjuntivo)."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Perfecto. Para ir al grano en la edición, dejaremos intacto el bloque donde profundizó en el cine documental: a los oyentes les va a encantar.",
+          "translation": "Perfect. To keep editing tight, we'll leave intact the segment where she went deep into documentary filmmaking—listeners are going to love it.",
+          "note": "<code>Para ir al grano</code> + <code>profundizó en</code> + <code>oyentes</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Madrid — Hub of Spanish-Language Podcasting",
+        "body": "Madrid is home to dozens of thriving audio studios (such as <em>Podium Podcast</em> and <em>Sonora</em>), and live podcast tapings in theaters along Gran Vía or in Lavapiés have become a hugely popular evening night out."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el entrevistado / la entrevistada",
+      "el hilo conductor",
+      "la anécdota",
+      "ir al grano",
+      "retomar el tema",
+      "si no me equivoco",
+      "el locutor / la locutora",
+      "el guion",
+      "matizar",
+      "profundizar",
+      "citar un estudio",
+      "el / la oyente"
+    ],
+    "gaps": [
+      {
+        "prompt": "Directo: «El estudio demuestra una tendencia clara.» → Indirecto: La experta señaló que el estudio ___ una tendencia clara. (demostrar)",
+        "solution": "demostraba",
+        "accepted": [
+          "demostraba"
+        ],
+        "hint": "Past reporting verb (<code>señaló</code>): <code>Presente (demuestra) → Imperfecto</code>.",
+        "explanation": "In reported speech introduced in the past, <code>Presente</code> shifts to <code>Imperfecto</code>: <code>demostraba</code>."
+      },
+      {
+        "prompt": "Directo: «Publicaremos la entrevista el lunes.» → Indirecto: El locutor anunció que ___ la entrevista el lunes. (publicar)",
+        "solution": "publicarían",
+        "accepted": [
+          "publicarían"
+        ],
+        "hint": "After <code>anunció</code>, <code>Futuro (publicaremos)</code> shifts to <code>Condicional</code> (3rd person plural).",
+        "explanation": "<code>Futuro Simple → Condicional Simple</code>: <code>publicarían</code>."
+      },
+      {
+        "prompt": "Directo: «Retoma el tema principal.» → Indirecto: La productora me pidió que ___ el tema principal. (retomar)",
+        "solution": "retomara",
+        "accepted": [
+          "retomara",
+          "retomase"
+        ],
+        "hint": "A command or request (<code>Imperativo</code>) after <code>pidió que</code> shifts to <code>Imperfecto de Subjuntivo</code>.",
+        "explanation": "<code>Imperativo → Imperfecto de Subjuntivo</code>: <code>retomar → retomara</code>."
+      },
+      {
+        "prompt": "Directo: «Grabé el episodio en Madrid.» → Indirecto: Dijo que ___ el episodio en Madrid. (grabar — Pluscuamperfecto)",
+        "solution": "había grabado",
+        "accepted": [
+          "había grabado"
+        ],
+        "hint": "<code>Pretérito Indefinido (grabé)</code> backshifts to <code>Pluscuamperfecto</code> (<code>había + participio</code>).",
+        "explanation": "For an event prior to the reporting moment, use <code>había grabado</code>."
+      },
+      {
+        "prompt": "El invitado nos preguntó ___ queríamos citar su último informe en el pódcast. (conjunction for yes/no indirect question)",
+        "solution": "si",
+        "accepted": [
+          "si"
+        ],
+        "hint": "Indirect yes/no questions (without <em>qué, dónde</em>) are introduced by a short unaccented conjunction.",
+        "explanation": "For indirect yes/no questions ('whether / if'), always use <code>si</code> (no accent mark)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "The interviewee explained that she had prepared a flexible script.",
+        "solution": "La entrevistada explicó que había preparado un guion flexible.",
+        "accepted": [
+          "La entrevistada explicó que había preparado un guion flexible.",
+          "La entrevistada explicó que preparó un guion flexible."
+        ],
+        "hint": "<code>La entrevistada explicó que había preparado…</code> + <code>guion</code>.",
+        "explanation": "An earlier completed action in reported speech uses <code>Pluscuamperfecto (había preparado)</code>."
+      },
+      {
+        "prompt": "The host asked me to get straight to the point because little time was left.",
+        "solution": "El locutor me pidió que fuera al grano porque quedaba poco tiempo.",
+        "accepted": [
+          "El locutor me pidió que fuera al grano porque quedaba poco tiempo.",
+          "El locutor me pidió que fuese al grano porque quedaba poco tiempo."
+        ],
+        "hint": "<code>me pidió que fuera al grano</code> (<code>ir</code> in Imperfecto de Subjuntivo).",
+        "explanation": "A reported request in the past triggers <code>Imperfecto de Subjuntivo</code>: <code>ir → fuera</code>."
+      },
+      {
+        "prompt": "He clarified that they would return to that topic in the next episode.",
+        "solution": "Matizó que retomarían ese tema en el próximo episodio.",
+        "accepted": [
+          "Matizó que retomarían ese tema en el próximo episodio.",
+          "Él matizó que retomarían este tema en el siguiente episodio.",
+          "Matizó que retomarían el tema en el siguiente episodio."
+        ],
+        "hint": "<code>Matizó que retomarían…</code> (Futuro → Condicional).",
+        "explanation": "Future <code>retomaremos</code> backshifts to <code>Condicional (retomarían)</code> after past <code>matizó</code>."
+      },
+      {
+        "prompt": "If I'm not mistaken, the listeners asked whether we would cite the new study.",
+        "solution": "Si no me equivoco, los oyentes preguntaron si citaríamos el nuevo estudio.",
+        "accepted": [
+          "Si no me equivoco, los oyentes preguntaron si citaríamos el nuevo estudio.",
+          "Si no me equivoco, los oyentes preguntaron si íbamos a citar el nuevo estudio."
+        ],
+        "hint": "<code>Si no me equivoco</code> + <code>preguntaron si citaríamos…</code>.",
+        "explanation": "Indirect yes/no questions use <code>si</code> + <code>Condicional</code>."
+      },
+      {
+        "prompt": "That anecdote helped maintain the common thread of the entire conversation.",
+        "solution": "Esa anécdota ayudó a mantener el hilo conductor de toda la conversación.",
+        "accepted": [
+          "Esa anécdota ayudó a mantener el hilo conductor de toda la conversación.",
+          "Esta anécdota ayudó a mantener el hilo conductor de toda la conversación.",
+          "Aquella anécdota ayudó a mantener el hilo conductor de toda la charla."
+        ],
+        "hint": "<code>anécdota</code> + <code>mantener el hilo conductor</code>.",
+        "explanation": "Combines two signature storytelling terms: <code>anécdota</code> and <code>hilo conductor</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Reported Speech: Past Backshift Table (after dijo que)",
+      "items": [
+        {
+          "term": "Presente → Imperfecto",
+          "meaning": "«Es clave» → Dijo que era clave."
+        },
+        {
+          "term": "Indefinido / Perfecto → Pluscuamperfecto",
+          "meaning": "«Grabé» → Dijo que había grabado."
+        },
+        {
+          "term": "Futuro → Condicional",
+          "meaning": "«Retomaremos» → Dijo que retomarían."
+        },
+        {
+          "term": "Imperativo → Imperfecto de Subjuntivo",
+          "meaning": "«Ve al grano» → Pidió que fuera al grano."
+        }
+      ]
+    },
+    {
+      "title": "Podcasts, Interviews & Storytelling (B2)",
+      "items": [
+        {
+          "term": "entrevistado/a · locutor/a · oyente",
+          "meaning": "interviewee · host · listener"
+        },
+        {
+          "term": "hilo conductor · guion · anécdota",
+          "meaning": "common thread · script · real-life story"
+        },
+        {
+          "term": "ir al grano · retomar el tema",
+          "meaning": "to get to the point · to return to the topic"
+        },
+        {
+          "term": "si no me equivoco · matizar · profundizar",
+          "meaning": "if I'm not mistaken · to clarify · to go deeper"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you report «Llamaré a la entrevistada mañana» after «Me aseguró que…»?",
+      "options": [
+        "Me aseguró que llamará a la entrevistada al día siguiente.",
+        "Me aseguró que llamaría a la entrevistada al día siguiente.",
+        "Me aseguró que llamaba a la entrevistada al día siguiente.",
+        "Me aseguró que llame a la entrevistada al día siguiente."
+      ],
+      "answer": 1,
+      "why": "After a past reporting verb (<code>aseguró</code>), <code>Futuro (llamaré)</code> shifts to <code>Condicional (llamaría)</code>."
+    },
+    {
+      "prompt": "Choose the right way to report the request «Matiza ese argumento, por favor» after «La locutora me pidió que…»:",
+      "options": [
+        "matice ese argumento",
+        "matizara ese argumento",
+        "matizaba ese argumento",
+        "matizaría ese argumento"
+      ],
+      "answer": 1,
+      "why": "An <code>Imperativo</code> after a past request verb (<code>pidió que</code>) shifts into <code>Imperfecto de Subjuntivo</code>: <code>matizara</code>."
+    },
+    {
+      "prompt": "What does «una anécdota» mean in a Spanish interview?",
+      "options": [
+        "A short invented joke",
+        "A memorable real-life story or incident",
+        "An on-air commercial break",
+        "A study's bibliography"
+      ],
+      "answer": 1,
+      "why": "<code>Anécdota</code> refers to a real-life story or episode, unlike <code>chiste</code> ('joke')."
+    },
+    {
+      "prompt": "When does the verb tense NOT shift in reported speech?",
+      "options": [
+        "When the reporting verb is in Pretérito Indefinido (dijo).",
+        "When the reporting verb is in Presente or Pretérito Perfecto (dice / ha dicho).",
+        "When reporting an Imperativo.",
+        "The tense always shifts with no exceptions."
+      ],
+      "answer": 1,
+      "why": "When reporting from a present perspective (<code>El estudio dice que… / Ha dicho que…</code>), the original verb tense stays unchanged."
+    },
+    {
+      "prompt": "Which phrase helps a host steer the conversation smoothly back to the main point?",
+      "options": [
+        "Retomando el tema…",
+        "¡Qué remedio!",
+        "De ahí que…",
+        "Debido a la sequía…"
+      ],
+      "answer": 0,
+      "why": "<code>Retomando el tema…</code> (from <code>retomar el tema</code>) is the natural broadcast cue to return to the main topic."
+    }
+  ],
+  "mission": {
+    "title": "Madrid Mission: Podcast Interview Recap for Listeners",
+    "prompt": "<p>Imagine you edit a Madrid podcast and are writing a concise recap (8–10 sentences) for listeners about <strong>a recent interview with an inspiring guest (an artist, scientist, or founder)</strong>:</p><ol><li>Report at least <strong>four statements in past <code>estilo indirecto</code></strong> (including one <code>Imperfecto</code>, one <code>Pluscuamperfecto</code>, one <code>Condicional</code>, and one <code>Imperfecto de Subjuntivo</code> after <code>pidió / recomendó que</code>).</li><li>Use at least three different reporting verbs (<code>afirmó, señaló, matizó, añadió, preguntó si</code>).</li><li>Naturally weave in at least six lesson terms: <code>entrevistado/a, hilo conductor, anécdota, ir al grano, retomar el tema, si no me equivoco, guion, oyente</code>.</li></ol>",
+    "criteria": [
+      "Accurately backshifts tenses in reported speech (estilo indirecto) for statements, future plans, and requests.",
+      "Uses varied reporting verbs rather than repeating 'dijo que'.",
+      "Naturally incorporates at least six CEFR B2 podcasting and storytelling terms."
+    ]
+  }
+}

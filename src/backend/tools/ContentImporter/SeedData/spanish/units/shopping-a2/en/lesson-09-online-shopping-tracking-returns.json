@@ -1,0 +1,611 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Complete online checkouts in Spanish with confidence: cart terms, promo codes, and shipping fees (<code>el pedido, la cesta / el carrito, los gastos de envío, el código de descuento</code>).",
+    "Write clear, polite customer-support messages using <code>Quería + infinitive</code> (<code>Quería consultar el estado de mi pedido</code>).",
+    "Report delivery issues accurately in the <strong>Pretérito Perfecto</strong> (<code>ha llegado dañado, no ha llegado todavía, falta un artículo</code>).",
+    "Manage online returns and refunds smoothly (<code>la etiqueta de devolución, el reembolso, el punto de recogida</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Support Messages ('Quería…') & Delivery Problems ('ha llegado dañado')",
+      "notes": [
+        "When shopping online in Spain (for instance from a Barcelona-based retailer), customer service (<code>atención al cliente</code>) usually happens via live chat or email. Two clean A2 patterns cover almost every message you'll write.",
+        "<strong>1. Polite opening — <code>Quería + infinitive</code>:</strong> instead of blunt <code>Quiero</code>, Spaniards write <code><strong>Quería</strong> consultar el estado de mi pedido</code> ('I wanted to check the status of my order') or <code><strong>Quería</strong> tramitar una devolución</code> ('I'd like to process a return'). Using the imperfect immediately sounds calm and courteous.",
+        "<strong>2. Describing what happened — <code>Pretérito Perfecto</code>:</strong> because the issue affects the present moment, Spain strongly favors <code>he / ha + participle</code>: <code>El paquete <strong>ha llegado dañado</strong></code> ('The package arrived damaged'), <code>Mi pedido todavía no <strong>ha llegado</strong></code> ('My order still hasn't arrived'), <code><strong>He aplicado</strong> el código de descuento, pero no funciona</code>.",
+        "<strong>3. Agreement on <code>dañado / roto</code>:</strong> match gender and number: <code>el paquete ha llegado <strong>dañado</strong></code>, <code>la caja ha llegado <strong>rota</strong></code>, <code>los platos han llegado <strong>rotos</strong></code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Message Goal",
+            "Pattern (ES)",
+            "Support-Chat Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Check order status",
+              "Quería consultar el estado de…",
+              "Hola, quería consultar el estado de mi pedido #4821.",
+              "Hi, I wanted to check the status of my order #4821."
+            ],
+            [
+              "Report damage",
+              "ha llegado dañado / roto",
+              "El paquete ha llegado dañado y la pantalla está rota.",
+              "The package arrived damaged and the screen is cracked."
+            ],
+            [
+              "Ask about a delay",
+              "todavía no ha llegado",
+              "Hice el pedido el lunes y todavía no ha llegado.",
+              "I placed the order on Monday and it still hasn't arrived."
+            ],
+            [
+              "Request a return label",
+              "¿Me pueden enviar la etiqueta de devolución?",
+              "¿Me pueden enviar la etiqueta de devolución por correo?",
+              "Could you email me the return label?"
+            ],
+            [
+              "Ask about refund timing",
+              "¿Cuándo recibiré el reembolso?",
+              "¿Cuántos días tarda el reembolso en llegar a mi tarjeta?",
+              "How many days does the refund take to reach my card?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería consultar el estado de mi pedido número 4821.",
+          "Good morning, I wanted to check the status of my order number 4821.",
+          "",
+          "/ˈbwenoz ˈðias keˈɾia konsulˈtaɾ el esˈtaðo ðe mi peˈðiðo ˈnumeɾo kwatɾoˈmil otʃoˈθjentoz βejntiˈuno/"
+        ],
+        [
+          "La caja ha llegado dañada y falta uno de los dos artículos.",
+          "The box arrived damaged and one of the two items is missing.",
+          "",
+          "/la ˈkaxa ˈa ʎeˈɣaðo ðaˈɲaða i ˈfalta ˈuno ðe loz ˈðos aɾˈtikulos/"
+        ],
+        [
+          "He puesto el código de descuento en la cesta, pero los gastos de envío siguen saliendo.",
+          "I entered the discount code in the basket, but the shipping fees are still showing up.",
+          "",
+          "/ˈe ˈpwesto el ˈkoðiɣo ðe ðesˈkwento en la ˈθesta ˈpeɾo loz ˈɣastos ðe emˈbio ˈsiɣen saˈljendo/"
+        ],
+        [
+          "Ya he pegado la etiqueta de devolución y he dejado el paquete en el punto de recogida.",
+          "I've already attached the return label and dropped the package off at the pickup point.",
+          "",
+          "/ˈʝa ˈe peˈɣaðo la etiˈketa ðe ðeβoluˈθjon i ˈe ðeˈxaðo el paˈkete en el ˈpunto ðe rekoˈxiða/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spanish E-Commerce Terms: 'la cesta' vs. 'el carrito' & 'seguimiento'",
+        "body": "Spanish online stores call the shopping cart either <code>la cesta</code> or <code>el carrito</code>. Once your parcel ships, watch your inbox for the <code>número de seguimiento</code> (tracking number) so you can follow its progress!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Online shopping in Barcelona: tracking your parcel and handling hassle-free returns.",
+        "altText": "Illustration for online shopping and returns in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Online Shopping in Spain: Promo Codes, Shipping & 14-Day Returns",
+      "notes": [
+        "Under EU and Spanish consumer law, most online orders come with a <strong>14-day return right</strong> (<code>derecho de desistimiento</code>), and many Spanish retailers extend that to 30 days. You can usually return items either free in-store (<code>devolución en tienda</code>) or at a neighborhood drop-off point (<code>punto de recogida</code>) using a printed or QR <code>etiqueta de devolución</code>.",
+        "Keep an eye on <strong>gastos de envío</strong> (shipping costs): many Spanish sites offer <mark><code>envío gratuito a partir de 30 €</code></mark> ('free shipping on orders over €30'). If you have a promo code (<code>código de descuento</code>), apply it before checkout under <code>¿Tienes un código promocional?</code>.",
+        "In support chats, stick to a crisp formula: <strong>greeting + order number + clear issue + polite request</strong>. If something arrives broken, write straight away: <code>Adjunto una foto del paquete dañado</code> ('I'm attaching a photo of the damaged parcel')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Site Button / Label (ES)",
+            "Where You See It",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Añadir a la cesta / al carrito",
+              "Product page button",
+              "Add to basket / cart"
+            ],
+            [
+              "Gastos de envío gratis",
+              "Checkout shipping line",
+              "Free shipping"
+            ],
+            [
+              "Aplicar código de descuento",
+              "Promo code input box",
+              "Apply discount code"
+            ],
+            [
+              "Descargar etiqueta de devolución",
+              "Order history / returns portal",
+              "Download return label"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si superas los cuarenta euros en la cesta, los gastos de envío son gratuitos.",
+          "If your basket goes over forty euros, shipping is free.",
+          "",
+          "/si suˈpeɾas los kwaˈɾenta ˈewɾos en la ˈθesta loz ˈɣastos ðe emˈbio ˈsoŋ ɡɾatuˈitos/"
+        ],
+        [
+          "Adjunto una foto porque el producto ha llegado dañado y prefiero un reembolso.",
+          "I'm attaching a photo because the product arrived damaged and I prefer a refund.",
+          "",
+          "/aðˈxunto ˈuna ˈfoto ˈpoɾke el pɾoˈðukto ˈa ʎeˈɣaðo ðaˈɲaðo i pɾeˈfjeɾo un reemˈbolso/"
+        ],
+        [
+          "¿Puedo dejar la devolución en un punto de recogida cerca de mi casa?",
+          "Can I drop the return off at a pickup point near my home?",
+          "",
+          "/ˈpweðo ðeˈxaɾ la ðeβoluˈθjon en um ˈpunto ðe rekoˈxiða ˈθeɾka ðe mi ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Polite Closing Line for Support Emails & Chats",
+        "body": "Close your support message cleanly with: <code>Quedo a la espera de su respuesta. Muchas gracias de antemano.</code> ('I look forward to your reply. Thank you very much in advance.')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essential Words for Online Orders, Tracking & Returns",
+      "notes": [
+        "12 must-know words for navigating Spanish online checkouts and customer-support chats.",
+        "Notice Castilian <code>/θ/</code> in <code>cesta, devolución, dirección</code> and <code>/x/</code> in <code>recogida, adjuntar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el pedido",
+              "order",
+              "noun (m.)",
+              "/el peˈðiðo/",
+              "Acabo de hacer un pedido en su tienda online."
+            ],
+            [
+              "la cesta / el carrito",
+              "shopping basket / cart",
+              "noun (f. / m.)",
+              "/la ˈθesta/",
+              "Tengo tres artículos guardados en la cesta."
+            ],
+            [
+              "los gastos de envío",
+              "shipping costs / delivery fees",
+              "noun (m. pl.)",
+              "/loz ˈɣastos ðe emˈbio/",
+              "Los gastos de envío son tres euros con noventa."
+            ],
+            [
+              "el código de descuento",
+              "discount / promo code",
+              "noun (m.)",
+              "/el ˈkoðiɣo ðe ðesˈkwento/",
+              "¿Dónde introduzco el código de descuento?"
+            ],
+            [
+              "el seguimiento",
+              "tracking",
+              "noun (m.)",
+              "/el seɣiˈmjento/",
+              "El número de seguimiento no se actualiza desde ayer."
+            ],
+            [
+              "la etiqueta de devolución",
+              "return label",
+              "noun (f.)",
+              "/la etiˈketa ðe ðeβoluˈθjon/",
+              "He impreso la etiqueta de devolución en casa."
+            ],
+            [
+              "el reembolso",
+              "refund",
+              "noun (m.)",
+              "/el reemˈbolso/",
+              "El reembolso suele tardar entre tres y cinco días."
+            ],
+            [
+              "dañado / dañada",
+              "damaged",
+              "adjective",
+              "/daˈɲaðo/",
+              "El paquete ha llegado muy dañado por la esquina."
+            ],
+            [
+              "el punto de recogida",
+              "pickup / drop-off point",
+              "noun (m.)",
+              "/el ˈpunto ðe rekoˈxiða/",
+              "Prefiero recoger el paquete en un punto de recogida."
+            ],
+            [
+              "consultar",
+              "to check / inquire about",
+              "verb (-ar)",
+              "/konsulˈtaɾ/",
+              "Quería consultar cuándo sale mi pedido del almacén."
+            ],
+            [
+              "tramitar",
+              "to process / file (a return or claim)",
+              "verb (-ar)",
+              "/tɾamiˈtaɾ/",
+              "Necesito tramitar una devolución por internet."
+            ],
+            [
+              "adjuntar",
+              "to attach (a file / photo)",
+              "verb (-ar)",
+              "/aðxunˈtaɾ/",
+              "Adjunto la foto de la caja y el número de pedido."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quería consultar el estado de mi pedido porque el seguimiento no se mueve.",
+          "I wanted to check the status of my order because the tracking hasn't updated.",
+          "",
+          "/keˈɾia konsulˈtaɾ el esˈtaðo ðe mi peˈðiðo ˈpoɾke el seɣiˈmjento ˈno se ˈmweβe/"
+        ],
+        [
+          "Con este código de descuento nos ahorramos los gastos de envío.",
+          "With this discount code we save on the shipping costs.",
+          "",
+          "/kon ˈeste ˈkoðiɣo ðe ðesˈkwento nos aoˈramos loz ˈɣastos ðe emˈbio/"
+        ],
+        [
+          "La cafetera ha llegado dañada y quiero tramitar la devolución hoy mismo.",
+          "The coffee maker arrived damaged and I want to process the return today.",
+          "",
+          "/la kafeˈteɾa ˈa ʎeˈɣaðo ðaˈɲaða i ˈkjeɾo tɾamiˈtaɾ la ðeβoluˈθjon ˈoj ˈmizmo/"
+        ],
+        [
+          "En cuanto reciban el paquete, ¿en cuántos días hacen el reembolso?",
+          "Once you receive the parcel, how many days does the refund take?",
+          "",
+          "/eŋ ˈkwanto reˈθiβan el paˈkete eŋ ˈkwantoz ˈðias ˈaθen el reemˈbolso/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue (Support Chat): A Damaged Parcel in Barcelona",
+      "notes": [
+        "Maksym picked up an online order in Barcelona, only to find a dented box and a damaged mug inside. Notice the calm, clear tone of his chat with <code>atención al cliente</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "Hola, buenas tardes. Quería consultar el estado de una incidencia con mi pedido #9042.",
+          "translation": "Hi, good afternoon. I wanted to follow up on an issue with my order #9042.",
+          "note": "<code>una incidencia</code> is the standard Spanish support word for an issue or incident."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "Buenas tardes, Maksym. Dime qué ha pasado y lo revisamos ahora mismo.",
+          "translation": "Good afternoon, Maksym. Tell me what happened and we'll look into it right away.",
+          "note": "Modern Spanish support teams frequently use friendly <code>tú</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Acabo de recoger el paquete en el punto de recogida, pero la taza térmica ha llegado dañada.",
+          "translation": "I just picked up the package at the pickup point, but the thermal mug arrived damaged.",
+          "note": "<code>acabo de + infinitive</code> ('I just…') + <code>ha llegado dañada</code>."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "Vaya, lo sentimos mucho. ¿Nos puedes adjuntar una foto del producto dañado por aquí?",
+          "translation": "Oh no, we're really sorry. Could you attach a photo of the damaged product here?",
+          "note": "<code>adjuntar una foto</code> = to attach a photo."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, ya la he enviado. ¿Prefieren que tramite un cambio o puedo pedir el reembolso?",
+          "translation": "Yes, I've just sent it. Would you prefer that I request an exchange, or can I ask for a refund?",
+          "note": "<code>tramitar un cambio</code> vs. <code>pedir el reembolso</code>."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "Como tú prefieras. Te envío ahora la etiqueta de devolución gratuita a test@example.com.",
+          "translation": "Whichever you prefer. I'm emailing you the free return label right now to test@example.com.",
+          "note": "<code>etiqueta de devolución gratuita</code> = free return label."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perfecto, gracias. Si la dejo mañana en el punto de recogida, ¿cuándo recibiré el reembolso?",
+          "translation": "Perfect, thanks. If I drop it off tomorrow at the pickup point, when will I receive the refund?",
+          "note": "Direct, polite question about refund timing."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "En tres o cinco días laborables lo tendrás en tu tarjeta, junto con los gastos de envío.",
+          "translation": "Within three to five business days it will be back on your card, along with the shipping fees.",
+          "note": "When an item arrives damaged, stores also refund <code>los gastos de envío</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Everyday Convenience in Spain: Neighborhood 'puntos de recogida'",
+        "body": "If you're rarely home during daytime courier hours, Spain's <code>puntos de recogida</code> (local corner shops, lockers, and <code>Correos</code> branches) are a lifesaver—shipping there is often cheaper, and you can collect your parcel on your way home!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el pedido",
+      "la cesta",
+      "los gastos de envío",
+      "el código de descuento",
+      "el seguimiento",
+      "la etiqueta de devolución",
+      "el reembolso",
+      "dañado",
+      "el punto de recogida",
+      "consultar",
+      "tramitar",
+      "adjuntar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ consultar el estado de mi pedido número 3105. (querer — polite imperfect)",
+        "solution": "quería",
+        "accepted": [
+          "quería",
+          "queria"
+        ],
+        "hint": "Polite 1st-person imperfect form of <code>querer</code>.",
+        "explanation": "<code>Quería + infinitive</code> is the go-to polite opener for support messages."
+      },
+      {
+        "prompt": "El paquete ha llegado ___ y la caja estaba abierta por un lado.",
+        "solution": "dañado",
+        "accepted": [
+          "dañado"
+        ],
+        "hint": "Masculine singular form of 'damaged' matching <code>el paquete</code>.",
+        "explanation": "Agree with masculine <code>el paquete</code>: <code>ha llegado dañado</code>."
+      },
+      {
+        "prompt": "Con compras de más de treinta euros, los ___ de envío son gratuitos.",
+        "solution": "gastos",
+        "accepted": [
+          "gastos"
+        ],
+        "hint": "Fixed phrase for shipping fees: <code>los ___ de envío</code>.",
+        "explanation": "<code>Los gastos de envío</code> is the standard Spanish phrase for shipping costs."
+      },
+      {
+        "prompt": "¿Me pueden enviar la ___ de devolución por correo electrónico?",
+        "solution": "etiqueta",
+        "accepted": [
+          "etiqueta"
+        ],
+        "hint": "The printable or QR label needed to send a return back.",
+        "explanation": "<code>La etiqueta de devolución</code> goes on the parcel or gets scanned at drop-off."
+      },
+      {
+        "prompt": "Prefiero recibir el ___ en la misma tarjeta con la que pagué.",
+        "solution": "reembolso",
+        "accepted": [
+          "reembolso"
+        ],
+        "hint": "Masculine noun meaning 'refund'.",
+        "explanation": "<code>El reembolso</code> means returning the payment to your card or account."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I wanted to check the status of my order.",
+        "solution": "Quería consultar el estado de mi pedido.",
+        "accepted": [
+          "Quería consultar el estado de mi pedido.",
+          "Quería comprobar el estado de mi pedido."
+        ],
+        "hint": "<code>Quería consultar</code> + <code>el estado de mi pedido</code>.",
+        "explanation": "Standard courteous way to open a customer-support message."
+      },
+      {
+        "prompt": "The package arrived damaged and I want to process a return.",
+        "solution": "El paquete ha llegado dañado y quiero tramitar una devolución.",
+        "accepted": [
+          "El paquete ha llegado dañado y quiero tramitar una devolución.",
+          "El paquete ha llegado dañado y quiero tramitar la devolución.",
+          "El paquete ha llegado dañado y quiero hacer una devolución."
+        ],
+        "hint": "<code>ha llegado dañado</code> + <code>tramitar una devolución</code>.",
+        "explanation": "Combine Pretérito Perfecto for the current issue with an infinitive for your request."
+      },
+      {
+        "prompt": "Where can I enter the discount code in the basket?",
+        "solution": "¿Dónde puedo poner el código de descuento en la cesta?",
+        "accepted": [
+          "¿Dónde puedo poner el código de descuento en la cesta?",
+          "¿Dónde puedo introducir el código de descuento en la cesta?",
+          "¿Dónde puedo aplicar el código de descuento en la cesta?",
+          "¿Dónde puedo poner el código de descuento en el carrito?"
+        ],
+        "hint": "<code>código de descuento</code> + <code>en la cesta / en el carrito</code>.",
+        "explanation": "Both <code>la cesta</code> and <code>el carrito</code> are widely used on Spanish websites."
+      },
+      {
+        "prompt": "Could you send me the return label by email?",
+        "solution": "¿Me pueden enviar la etiqueta de devolución por correo?",
+        "accepted": [
+          "¿Me pueden enviar la etiqueta de devolución por correo?",
+          "¿Me pueden enviar la etiqueta de devolución por correo electrónico?",
+          "¿Me puedes enviar la etiqueta de devolución por correo?"
+        ],
+        "hint": "<code>¿Me pueden enviar…?</code> + <code>etiqueta de devolución</code>.",
+        "explanation": "Polite plural <code>pueden</code> addresses the support team cleanly."
+      },
+      {
+        "prompt": "How many days does the refund take to reach the card?",
+        "solution": "¿Cuántos días tarda el reembolso en llegar a la tarjeta?",
+        "accepted": [
+          "¿Cuántos días tarda el reembolso en llegar a la tarjeta?",
+          "¿Cuántos días tarda el reembolso en la tarjeta?",
+          "¿Cuánto tarda el reembolso en llegar a la tarjeta?"
+        ],
+        "hint": "<code>¿Cuántos días tarda…?</code> + <code>el reembolso</code>.",
+        "explanation": "The verb <code>tardar</code> is the natural way to express how long something takes."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Cart & Checkout Terms",
+      "items": [
+        {
+          "term": "el pedido · la cesta / el carrito",
+          "meaning": "order · basket / cart"
+        },
+        {
+          "term": "los gastos de envío (gratis)",
+          "meaning": "shipping fees (free)"
+        },
+        {
+          "term": "el código de descuento",
+          "meaning": "discount / promo code"
+        },
+        {
+          "term": "el número de seguimiento",
+          "meaning": "tracking number"
+        },
+        {
+          "term": "el punto de recogida",
+          "meaning": "pickup / drop-off point"
+        }
+      ]
+    },
+    {
+      "title": "Support, Issues & Returns",
+      "items": [
+        {
+          "term": "Quería consultar el estado de mi pedido.",
+          "meaning": "I wanted to check the status of my order."
+        },
+        {
+          "term": "ha llegado dañado / rota",
+          "meaning": "arrived damaged / broken"
+        },
+        {
+          "term": "tramitar una devolución",
+          "meaning": "to process a return"
+        },
+        {
+          "term": "la etiqueta de devolución · el reembolso",
+          "meaning": "return label · refund"
+        },
+        {
+          "term": "Adjunto una foto.",
+          "meaning": "I'm attaching a photo."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which customer-support opening sounds the most polite in Spanish?",
+      "options": [
+        "Quiero saber ahora dónde está.",
+        "Quería consultar el estado de mi pedido.",
+        "Dame mi paquete hoy.",
+        "Voy a reembolso ya."
+      ],
+      "answer": 1,
+      "why": "Imperfect <code>Quería + infinitive</code> is the standard courteous opener for service requests."
+    },
+    {
+      "prompt": "What does «El paquete ha llegado dañado» mean?",
+      "options": [
+        "The package had free shipping.",
+        "The package is still in the warehouse.",
+        "The package arrived damaged.",
+        "The package was paid with a discount code."
+      ],
+      "answer": 2,
+      "why": "<code>Dañado</code> means 'damaged'."
+    },
+    {
+      "prompt": "Which phrase means 'shipping costs' on Spanish online stores?",
+      "options": [
+        "los gastos de envío",
+        "la etiqueta de devolución",
+        "el código de descuento",
+        "el reembolso"
+      ],
+      "answer": 0,
+      "why": "<code>Los gastos de envío</code> is the standard phrase for shipping/delivery fees."
+    },
+    {
+      "prompt": "What do you print or show as a QR code when sending a return back?",
+      "options": [
+        "la cesta",
+        "el seguimiento",
+        "la etiqueta de devolución",
+        "el carrito"
+      ],
+      "answer": 2,
+      "why": "Sending a parcel back requires <code>la etiqueta de devolución</code> (the return label)."
+    },
+    {
+      "prompt": "Which word means getting your money back onto your card after returning an item?",
+      "options": [
+        "el almacén",
+        "el reembolso",
+        "el montaje",
+        "el descuento"
+      ],
+      "answer": 1,
+      "why": "<code>El reembolso</code> means a refund."
+    }
+  ],
+  "mission": {
+    "title": "Barcelona Mission: Writing a Support Message About an Online Order",
+    "prompt": "<p>Imagine you ordered an item from a Spanish online store, and there is a delivery issue (a delay or a damaged box). Write a concise email or chat message to <strong>atención al cliente</strong> (5–7 sentences):</p><ol><li>Greet politely and open with <code>Quería consultar el estado de mi pedido…</code>, including a sample order number.</li><li>Explain the issue in Pretérito Perfecto (e.g., <code>ha llegado dañado</code> or <code>todavía no ha llegado</code>) and mention a <code>punto de recogida</code> or <code>foto</code>.</li><li>Ask for an <code>etiqueta de devolución</code> and check when you'll receive the <code>reembolso</code> (and whether <code>gastos de envío</code> are refunded).</li></ol>",
+    "criteria": [
+      "Opens politely with «Quería + infinitive» and keeps a clear, structured tone.",
+      "Correctly uses Pretérito Perfecto to describe the issue (ha llegado dañado / no ha llegado).",
+      "Naturally includes at least five lesson terms (pedido, gastos de envío, etiqueta de devolución, reembolso, punto de recogida, adjuntar)."
+    ]
+  }
+}

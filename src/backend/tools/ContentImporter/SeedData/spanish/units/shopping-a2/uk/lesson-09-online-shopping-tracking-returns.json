@@ -1,0 +1,611 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Оформлювати інтернет-покупки іспанською: розуміти етапи кошика, промокоди й вартість доставки (<code>el pedido, la cesta / el carrito, los gastos de envío, el código de descuento</code>).",
+    "Писати чіткі й ввічливі повідомлення в службу підтримки з <code>Quería + інфінітив</code> (<code>Quería consultar el estado de mi pedido</code>).",
+    "Повідомляти про проблеми з посилкою через <strong>Pretérito Perfecto</strong> (<code>ha llegado dañado, no ha llegado todavía, falta un artículo</code>).",
+    "Оформлювати онлайн-повернення та запитувати повернення коштів (<code>la etiqueta de devolución, el reembolso, el punto de recogida</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Повідомлення у підтримку («Quería…») і проблеми з доставкою («ha llegado dañado»)",
+      "notes": [
+        "Коли ви замовляєте товари онлайн в Іспанії (наприклад, на сайті магазину в Барселоні), спілкування з підтримкою (<code>atención al cliente</code>) майже завжди відбувається в чаті або поштою. Там працюють дві дуже прості граматичні опори рівня A2.",
+        "<strong>1. Ввічливий початок — <code>Quería + інфінітив</code>:</strong> замість різкого <code>Quiero</code> в Іспанії кажуть <code><strong>Quería</strong> consultar el estado de mi pedido</code> («Хотів/хотіла б уточнити статус мого замовлення») або <code><strong>Quería</strong> tramitar una devolución</code> («Хотів/хотіла б оформити повернення»). Імперфект одразу робить тон чемним і професійним.",
+        "<strong>2. Опис проблеми — <code>Pretérito Perfecto</code>:</strong> оскільки проблема актуальна прямо зараз, в Іспанії майже завжди вживають <code>he / ha + дієприкметник</code>: <code>El paquete <strong>ha llegado dañado</strong></code> («Посилка прийшла пошкодженою»), <code>Mi pedido todavía no <strong>ha llegado</strong></code> («Моє замовлення ще не прийшло»), <code><strong>He aplicado</strong> el código de descuento, pero no funciona</code>.",
+        "<strong>3. Узгодження <code>dañado / roto</code>:</strong> <code>el paquete ha llegado <strong>dañado</strong></code>, <code>la caja ha llegado <strong>rota</strong></code>, <code>los platos han llegado <strong>rotos</strong></code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мета звернення",
+            "Формула (ES)",
+            "Приклад у чаті підтримки (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Уточнити статус",
+              "Quería consultar el estado de…",
+              "Hola, quería consultar el estado de mi pedido #4821.",
+              "Вітаю, хотів(ла) б уточнити статус мого замовлення №4821."
+            ],
+            [
+              "Повідомити про дефект",
+              "ha llegado dañado / roto",
+              "El paquete ha llegado dañado y la pantalla está rota.",
+              "Посилка прийшла пошкодженою, і екран розбитий."
+            ],
+            [
+              "Запитати про затримку",
+              "todavía no ha llegado",
+              "Hice el pedido el lunes y todavía no ha llegado.",
+              "Я зробив(ла) замовлення в понеділок, і воно ще не прийшло."
+            ],
+            [
+              "Попросити етикетку повернення",
+              "¿Me pueden enviar la etiqueta de devolución?",
+              "¿Me pueden enviar la etiqueta de devolución por correo?",
+              "Чи можете надіслати мені етикетку для повернення на пошту?"
+            ],
+            [
+              "Уточнити про повернення коштів",
+              "¿Cuándo recibiré el reembolso?",
+              "¿Cuántos días tarda el reembolso en llegar a mi tarjeta?",
+              "Скільки днів триває повернення коштів на мою картку?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería consultar el estado de mi pedido número 4821.",
+          "Доброго дня, хотів(ла) б уточнити статус мого замовлення номер 4821.",
+          "",
+          "/ˈbwenoz ˈðias keˈɾia konsulˈtaɾ el esˈtaðo ðe mi peˈðiðo ˈnumeɾo kwatɾoˈmil otʃoˈθjentoz βejntiˈuno/"
+        ],
+        [
+          "La caja ha llegado dañada y falta uno de los dos artículos.",
+          "Коробка прийшла пошкодженою, і не вистачає одного з двох товарів.",
+          "",
+          "/la ˈkaxa ˈa ʎeˈɣaðo ðaˈɲaða i ˈfalta ˈuno ðe loz ˈðos aɾˈtikulos/"
+        ],
+        [
+          "He puesto el código de descuento en la cesta, pero los gastos de envío siguen saliendo.",
+          "Я ввів(вела) промокод у кошику, але вартість доставки все одно відображається.",
+          "",
+          "/ˈe ˈpwesto el ˈkoðiɣo ðe ðesˈkwento en la ˈθesta ˈpeɾo loz ˈɣastos ðe emˈbio ˈsiɣen saˈljendo/"
+        ],
+        [
+          "Ya he pegado la etiqueta de devolución y he dejado el paquete en el punto de recogida.",
+          "Я вже наклеїв(ла) етикетку для повернення й залишив(ла) посилку в пункті прийому.",
+          "",
+          "/ˈʝa ˈe peˈɣaðo la etiˈketa ðe ðeβoluˈθjon i ˈe ðeˈxaðo el paˈkete en el ˈpunto ðe rekoˈxiða/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Іспанські сайти: «la cesta» vs «el carrito» і «número de seguimiento»",
+        "body": "В інтернет-магазинах Іспанії кошик називають <code>la cesta</code> або <code>el carrito</code>. Після відправлення вам на пошту приходить <code>número de seguimiento</code> (трек-номер) — зберігайте його, щоб швидко відстежувати посилку!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Онлайн-шопінг у Барселоні: перевіряємо трек-номер і зручно оформлюємо повернення.",
+        "altText": "Ілюстрація до уроку про онлайн-покупки та повернення в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Онлайн-шопінг в Іспанії: промокоди, доставка й 14 днів на повернення",
+      "notes": [
+        "За європейським та іспанським законодавством, на більшість онлайн-покупок діє право відмови протягом <strong>14 календарних днів</strong> (<code>derecho de desistimiento</code>), а багато іспанських мереж дають аж 30 днів! Повернути річ часто можна двома способами: безкоштовно у фізичному магазині (<code>devolución en tienda</code>) або через пункт видачі/прийому (<code>punto de recogida</code>) з роздрукованою чи QR-етикеткою (<code>etiqueta de devolución</code>).",
+        "Звертайте увагу на рядок <strong>gastos de envío</strong> (вартість доставки): багато сайтів пропонують <mark><code>envío gratuito a partir de 30 €</code></mark> («безкоштовна доставка від 30 €»). Якщо у вас є промокод (<code>código de descuento</code>), вводьте його перед оплатою у полі <code>¿Tienes un código promocional?</code>.",
+        "Коли пишете в чат підтримки, дотримуйтеся короткої формули: <strong>привітання + номер замовлення + чітка суть + ввічливе прохання</strong>. Якщо товар прийшов битим, одразу напишіть: <code>Adjunto una foto del paquete dañado</code> («Додаю фото пошкодженої посилки»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Елемент інтерфейсу (ES)",
+            "Що означає на сайті",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Añadir a la cesta / al carrito",
+              "Кнопка додавання товару",
+              "Додати в кошик"
+            ],
+            [
+              "Gastos de envío gratis",
+              "Доставка за 0 €",
+              "Безкоштовна доставка"
+            ],
+            [
+              "Aplicar código de descuento",
+              "Поле для промокоду",
+              "Застосувати промокод"
+            ],
+            [
+              "Descargar etiqueta de devolución",
+              "Кнопка у профілі замовлення",
+              "Завантажити етикетку для повернення"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si superas los cuarenta euros en la cesta, los gastos de envío son gratuitos.",
+          "Якщо перевищити сорок євро в кошику, доставка безкоштовна.",
+          "",
+          "/si suˈpeɾas los kwaˈɾenta ˈewɾos en la ˈθesta loz ˈɣastos ðe emˈbio ˈsoŋ ɡɾatuˈitos/"
+        ],
+        [
+          "Adjunto una foto porque el producto ha llegado dañado y prefiero un reembolso.",
+          "Додаю фото, бо товар прийшов пошкодженим, і я надаю перевагу поверненню коштів.",
+          "",
+          "/aðˈxunto ˈuna ˈfoto ˈpoɾke el pɾoˈðukto ˈa ʎeˈɣaðo ðaˈɲaðo i pɾeˈfjeɾo un reemˈbolso/"
+        ],
+        [
+          "¿Puedo dejar la devolución en un punto de recogida cerca de mi casa?",
+          "Чи можу я залишити повернення в пункті прийому біля мого дому?",
+          "",
+          "/ˈpweðo ðeˈxaɾ la ðeβoluˈθjon en um ˈpunto ðe rekoˈxiða ˈθeɾka ðe mi ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Професійна кінцівка для чату чи листа підтримці",
+        "body": "Завершуйте звернення просто й природно: <code>Quedo a la espera de su respuesta. Muchas gracias de antemano.</code> («Чекаю на вашу відповідь. Щиро дякую заздалегідь.»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 слів для онлайн-замовлень, трекінгу й повернень",
+      "notes": [
+        "12 найважливіших слів для впевненого онлайн-шопінгу та переписки зі службою підтримки в Іспанії.",
+        "Звертайте увагу на <code>/θ/</code> у <code>cesta, devolución, dirección</code> та <code>/x/</code> у <code>recogida, adjuntar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el pedido",
+              "замовлення",
+              "ім. ч. р.",
+              "/el peˈðiðo/",
+              "Acabo de hacer un pedido en su tienda online."
+            ],
+            [
+              "la cesta / el carrito",
+              "кошик (на сайті)",
+              "ім. ж. / ч. р.",
+              "/la ˈθesta/",
+              "Tengo tres artículos guardados en la cesta."
+            ],
+            [
+              "los gastos de envío",
+              "вартість доставки",
+              "ім. ч. р. мн.",
+              "/loz ˈɣastos ðe emˈbio/",
+              "Los gastos de envío son tres euros con noventa."
+            ],
+            [
+              "el código de descuento",
+              "промокод, код знижки",
+              "ім. ч. р.",
+              "/el ˈkoðiɣo ðe ðesˈkwento/",
+              "¿Dónde introduzco el código de descuento?"
+            ],
+            [
+              "el seguimiento",
+              "відстеження (трекінг)",
+              "ім. ч. р.",
+              "/el seɣiˈmjento/",
+              "El número de seguimiento no se actualiza desde ayer."
+            ],
+            [
+              "la etiqueta de devolución",
+              "етикетка для повернення",
+              "ім. ж. р.",
+              "/la etiˈketa ðe ðeβoluˈθjon/",
+              "He impreso la etiqueta de devolución en casa."
+            ],
+            [
+              "el reembolso",
+              "повернення коштів",
+              "ім. ч. р.",
+              "/el reemˈbolso/",
+              "El reembolso suele tardar entre tres y cinco días."
+            ],
+            [
+              "dañado / dañada",
+              "пошкоджений",
+              "прикм.",
+              "/daˈɲaðo/",
+              "El paquete ha llegado muy dañado por la esquina."
+            ],
+            [
+              "el punto de recogida",
+              "пункт видачі / прийому посилок",
+              "ім. ч. р.",
+              "/el ˈpunto ðe rekoˈxiða/",
+              "Prefiero recoger el paquete en un punto de recogida."
+            ],
+            [
+              "consultar",
+              "уточнювати, перевіряти",
+              "дієсл. (-ar)",
+              "/konsulˈtaɾ/",
+              "Quería consultar cuándo sale mi pedido del almacén."
+            ],
+            [
+              "tramitar",
+              "оформлювати (запит / повернення)",
+              "дієсл. (-ar)",
+              "/tɾamiˈtaɾ/",
+              "Necesito tramitar una devolución por internet."
+            ],
+            [
+              "adjuntar",
+              "прикріплювати (файл / фото)",
+              "дієсл. (-ar)",
+              "/aðxunˈtaɾ/",
+              "Adjunto la foto de la caja y el número de pedido."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quería consultar el estado de mi pedido porque el seguimiento no se mueve.",
+          "Я хотів(ла) б уточнити статус мого замовлення, бо трекінг не оновлюється.",
+          "",
+          "/keˈɾia konsulˈtaɾ el esˈtaðo ðe mi peˈðiðo ˈpoɾke el seɣiˈmjento ˈno se ˈmweβe/"
+        ],
+        [
+          "Con este código de descuento nos ahorramos los gastos de envío.",
+          "Із цим промокодом ми заощаджуємо на вартості доставки.",
+          "",
+          "/kon ˈeste ˈkoðiɣo ðe ðesˈkwento nos aoˈramos loz ˈɣastos ðe emˈbio/"
+        ],
+        [
+          "La cafetera ha llegado dañada y quiero tramitar la devolución hoy mismo.",
+          "Кавоварка прийшла пошкодженою, і я хочу оформити повернення сьогодні ж.",
+          "",
+          "/la kafeˈteɾa ˈa ʎeˈɣaðo ðaˈɲaða i ˈkjeɾo tɾamiˈtaɾ la ðeβoluˈθjon ˈoj ˈmizmo/"
+        ],
+        [
+          "En cuanto reciban el paquete, ¿en cuántos días hacen el reembolso?",
+          "Щойно ви отримаєте посилку, за скільки днів робите повернення коштів?",
+          "",
+          "/eŋ ˈkwanto reˈθiβan el paˈkete eŋ ˈkwantoz ˈðias ˈaθen el reemˈbolso/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог (чат підтримки): Пошкоджена посилка в Барселоні",
+      "notes": [
+        "Максим отримав інтернет-замовлення в Барселоні, але коробка виявилася пом’ятою й один предмет пошкоджений. Зверніть увагу на спокійний і точний стиль чату з <code>atención al cliente</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "Hola, buenas tardes. Quería consultar el estado de una incidencia con mi pedido #9042.",
+          "translation": "Вітаю, добрий день. Хотів би звернутися щодо проблеми з моїм замовленням №9042.",
+          "note": "<code>una incidencia</code> — стандартне слово підтримки для «проблеми / інциденту»."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "Buenas tardes, Maksym. Dime qué ha pasado y lo revisamos ahora mismo.",
+          "translation": "Добрий день, Максиме. Розкажи, що сталося, і ми перевіримо це прямо зараз.",
+          "note": "Служби підтримки сучасних брендів в Іспанії часто спілкуються дружньо на <code>tú</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Acabo de recoger el paquete en el punto de recogida, pero la taza térmica ha llegado dañada.",
+          "translation": "Я щойно забрав посилку в пункті видачі, але термочашка прийшла пошкодженою.",
+          "note": "<code>acabo de + інфінітив</code> («щойно») + <code>ha llegado dañada</code>."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "Vaya, lo sentimos mucho. ¿Nos puedes adjuntar una foto del producto dañado por aquí?",
+          "translation": "Ой, нам дуже шкода. Чи можеш прикріпити сюди фото пошкодженого товару?",
+          "note": "<code>adjuntar una foto</code> — прикріпити фотографію."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, ya la he enviado. ¿Prefieren que tramite un cambio o puedo pedir el reembolso?",
+          "translation": "Так, я вже надіслав її. Краще оформити обмін чи я можу попросити повернення коштів?",
+          "note": "<code>tramitar un cambio</code> vs <code>pedir el reembolso</code>."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "Como tú prefieras. Te envío ahora la etiqueta de devolución gratuita a test@example.com.",
+          "translation": "Як тобі зручніше. Я зараз надсилаю безкоштовну етикетку для повернення на test@example.com.",
+          "note": "<code>etiqueta de devolución gratuita</code> — безкоштовна поворотна етикетка."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perfecto, gracias. Si la dejo mañana en el punto de recogida, ¿cuándo recibiré el reembolso?",
+          "translation": "Чудово, дякую. Якщо я залишу її завтра в пункті прийому, коли отримаю повернення коштів?",
+          "note": "Чітке питання про термін повернення грошей."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "En tres o cinco días laborables lo tendrás en tu tarjeta, junto con los gastos de envío.",
+          "translation": "За три-п’ять робочих днів гроші будуть на твоїй картці разом із вартістю доставки.",
+          "note": "Якщо товар пошкоджений, магазин повертає також <code>los gastos de envío</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Зручність в Іспанії: «puntos de recogida» у кожному кварталі",
+        "body": "Якщо вас часто немає вдома вдень, в Іспанії надзвичайно популярні <code>puntos de recogida</code> (невеликі сусідні крамнички, поштомати чи відділення <code>Correos</code>). Доставка туди зазвичай дешевша, і посилку можна забрати ввечері дорогою додому!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el pedido",
+      "la cesta",
+      "los gastos de envío",
+      "el código de descuento",
+      "el seguimiento",
+      "la etiqueta de devolución",
+      "el reembolso",
+      "dañado",
+      "el punto de recogida",
+      "consultar",
+      "tramitar",
+      "adjuntar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ consultar el estado de mi pedido número 3105. (querer — ввічливий імперфект)",
+        "solution": "quería",
+        "accepted": [
+          "quería",
+          "queria"
+        ],
+        "hint": "Ввічлива форма від <code>querer</code> у 1-й особі Imperfecto.",
+        "explanation": "<code>Quería + інфінітив</code> — найкращий ввічливий початок звернення до підтримки."
+      },
+      {
+        "prompt": "El paquete ha llegado ___ y la caja estaba abierta por un lado.",
+        "solution": "dañado",
+        "accepted": [
+          "dañado"
+        ],
+        "hint": "Прикметник «пошкоджений» у чоловічому роді (<code>el paquete</code>).",
+        "explanation": "Узгоджуємо з іменником чоловічого роду <code>el paquete</code>: <code>ha llegado dañado</code>."
+      },
+      {
+        "prompt": "Con compras de más de treinta euros, los ___ de envío son gratuitos.",
+        "solution": "gastos",
+        "accepted": [
+          "gastos"
+        ],
+        "hint": "Стале словосполучення «вартість доставки»: <code>los ___ de envío</code>.",
+        "explanation": "<code>Los gastos de envío</code> — стандартний термін іспанських інтернет-магазинів."
+      },
+      {
+        "prompt": "¿Me pueden enviar la ___ de devolución por correo electrónico?",
+        "solution": "etiqueta",
+        "accepted": [
+          "etiqueta"
+        ],
+        "hint": "Етикетка зі штрихкодом або QR-кодом для повернення посилки.",
+        "explanation": "<code>La etiqueta de devolución</code> клеїться на коробку або сканується в пункті прийому."
+      },
+      {
+        "prompt": "Prefiero recibir el ___ en la misma tarjeta con la que pagué.",
+        "solution": "reembolso",
+        "accepted": [
+          "reembolso"
+        ],
+        "hint": "Іменник чоловічого роду, що означає «повернення грошей».",
+        "explanation": "<code>El reembolso</code> — повернення коштів на картку чи рахунок."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хотів(ла) б уточнити статус мого замовлення.",
+        "solution": "Quería consultar el estado de mi pedido.",
+        "accepted": [
+          "Quería consultar el estado de mi pedido.",
+          "Quería comprobar el estado de mi pedido."
+        ],
+        "hint": "<code>Quería consultar</code> + <code>el estado de mi pedido</code>.",
+        "explanation": "Стандартна ввічлива фраза для початку розмови зі службою підтримки."
+      },
+      {
+        "prompt": "Посилка прийшла пошкодженою, і я хочу оформити повернення.",
+        "solution": "El paquete ha llegado dañado y quiero tramitar una devolución.",
+        "accepted": [
+          "El paquete ha llegado dañado y quiero tramitar una devolución.",
+          "El paquete ha llegado dañado y quiero tramitar la devolución.",
+          "El paquete ha llegado dañado y quiero hacer una devolución."
+        ],
+        "hint": "<code>ha llegado dañado</code> + <code>tramitar una devolución</code>.",
+        "explanation": "Поєднуємо Pretérito Perfecto для актуального факту з інфінітивом для прохання."
+      },
+      {
+        "prompt": "Де я можу ввести промокод у кошику?",
+        "solution": "¿Dónde puedo poner el código de descuento en la cesta?",
+        "accepted": [
+          "¿Dónde puedo poner el código de descuento en la cesta?",
+          "¿Dónde puedo introducir el código de descuento en la cesta?",
+          "¿Dónde puedo aplicar el código de descuento en la cesta?",
+          "¿Dónde puedo poner el código de descuento en el carrito?"
+        ],
+        "hint": "<code>código de descuento</code> + <code>en la cesta / en el carrito</code>.",
+        "explanation": "Обидва варіанти — <code>la cesta</code> та <code>el carrito</code> — широко вживаються в Іспанії."
+      },
+      {
+        "prompt": "Чи можете надіслати мені етикетку для повернення на пошту?",
+        "solution": "¿Me pueden enviar la etiqueta de devolución por correo?",
+        "accepted": [
+          "¿Me pueden enviar la etiqueta de devolución por correo?",
+          "¿Me pueden enviar la etiqueta de devolución por correo electrónico?",
+          "¿Me puedes enviar la etiqueta de devolución por correo?"
+        ],
+        "hint": "<code>¿Me pueden enviar…?</code> + <code>etiqueta de devolución</code>.",
+        "explanation": "Ввічливе звертання до команди підтримки (<code>ustedes</code> → <code>pueden</code>)."
+      },
+      {
+        "prompt": "Скільки днів триває повернення коштів на картку?",
+        "solution": "¿Cuántos días tarda el reembolso en llegar a la tarjeta?",
+        "accepted": [
+          "¿Cuántos días tarda el reembolso en llegar a la tarjeta?",
+          "¿Cuántos días tarda el reembolso en la tarjeta?",
+          "¿Cuánto tarda el reembolso en llegar a la tarjeta?"
+        ],
+        "hint": "<code>¿Cuántos días tarda…?</code> + <code>el reembolso</code>.",
+        "explanation": "Дієслово <code>tardar</code> чудово передає тривалість очікування."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Кошик і оформлення замовлення",
+      "items": [
+        {
+          "term": "el pedido · la cesta / el carrito",
+          "meaning": "замовлення · кошик"
+        },
+        {
+          "term": "los gastos de envío (gratis)",
+          "meaning": "вартість доставки (безкоштовна)"
+        },
+        {
+          "term": "el código de descuento",
+          "meaning": "промокод"
+        },
+        {
+          "term": "el número de seguimiento",
+          "meaning": "трек-номер для відстеження"
+        },
+        {
+          "term": "el punto de recogida",
+          "meaning": "пункт видачі / прийому посилок"
+        }
+      ]
+    },
+    {
+      "title": "Підтримка, дефекти й повернення",
+      "items": [
+        {
+          "term": "Quería consultar el estado de mi pedido.",
+          "meaning": "Я хотів(ла) б уточнити статус мого замовлення."
+        },
+        {
+          "term": "ha llegado dañado / rota",
+          "meaning": "прийшов пошкодженим / прийшла розбитою"
+        },
+        {
+          "term": "tramitar una devolución",
+          "meaning": "оформити повернення"
+        },
+        {
+          "term": "la etiqueta de devolución · el reembolso",
+          "meaning": "етикетка для повернення · повернення коштів"
+        },
+        {
+          "term": "Adjunto una foto.",
+          "meaning": "Додаю фото."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який початок повідомлення в службу підтримки звучить найввічливіше іспанською?",
+      "options": [
+        "Quiero saber ahora dónde está.",
+        "Quería consultar el estado de mi pedido.",
+        "Dame mi paquete hoy.",
+        "Voy a reembolso ya."
+      ],
+      "answer": 1,
+      "why": "Імперфект <code>Quería + інфінітив</code> — стандартна ввічлива формула для підтримки й сервісу."
+    },
+    {
+      "prompt": "Що означає фраза «El paquete ha llegado dañado»?",
+      "options": [
+        "Посилка доставлена безкоштовно.",
+        "Посилка ще на складі.",
+        "Посилка прийшла пошкодженою.",
+        "Посилка вже оплачена промокодом."
+      ],
+      "answer": 2,
+      "why": "<code>Dañado</code> означає «пошкоджений»."
+    },
+    {
+      "prompt": "Який термін означає «вартість доставки» в іспанських інтернет-магазинах?",
+      "options": [
+        "los gastos de envío",
+        "la etiqueta de devolución",
+        "el código de descuento",
+        "el reembolso"
+      ],
+      "answer": 0,
+      "why": "<code>Los gastos de envío</code> — це витрати/вартість доставки."
+    },
+    {
+      "prompt": "Що вам потрібно роздрукувати або показати як QR-код, щоб відправити повернення назад?",
+      "options": [
+        "la cesta",
+        "el seguimiento",
+        "la etiqueta de devolución",
+        "el carrito"
+      ],
+      "answer": 2,
+      "why": "Для зворотної відправки потрібна <code>la etiqueta de devolución</code>."
+    },
+    {
+      "prompt": "Яке слово означає повернення грошей на картку після скасування чи повернення замовлення?",
+      "options": [
+        "el almacén",
+        "el reembolso",
+        "el montaje",
+        "el descuento"
+      ],
+      "answer": 1,
+      "why": "<code>El reembolso</code> — це повернення сплачених коштів."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Барселоні: пишемо в чат підтримки щодо онлайн-замовлення",
+    "prompt": "<p>Уявіть, що ви замовили товар в іспанському інтернет-магазині, але з доставкою виникла проблема (затримка або пошкоджена коробка). Напишіть короткий лист або чат-повідомлення до <strong>atención al cliente</strong> (5–7 речень):</p><ol><li>Ввічливо привітайтеся й почніть із формули <code>Quería consultar el estado de mi pedido…</code>, вказавши вигаданий номер замовлення.</li><li>Опишіть проблему в Pretérito Perfecto (наприклад, <code>ha llegado dañado</code> або <code>todavía no ha llegado</code>) і додайте деталь про <code>punto de recogida</code> чи <code>foto</code>.</li><li>Попросіть надіслати <code>etiqueta de devolución</code> та уточніть, коли прийде <code>reembolso</code> (і чи повернуть <code>gastos de envío</code>).</li></ol>",
+    "criteria": [
+      "Використано ввічливий початок «Quería + інфінітив» і чітку структуру звернення.",
+      "Правильно вжито Pretérito Perfecto для опису проблеми (ha llegado dañado / no ha llegado).",
+      "Природно використано щонайменше п’ять слів уроку (pedido, gastos de envío, etiqueta de devolución, reembolso, punto de recogida, adjuntar)."
+    ]
+  }
+}

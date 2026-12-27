@@ -1,0 +1,616 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Розрізняти головні страви з рису Валенсії та Леванту: <code>paella valenciana</code>, <code>arroz a banda</code>, <code>arroz negro</code>, <code>fideuà</code>, <code>socarrat</code> і <code>azafrán</code>.",
+    "Впевнено вживати безособове <code>se</code> у рецептах і кулінарних правилах: <code>Se cocina con fuego lento</code>, <code>No se echa chorizo</code>, <code>Se añade el caldo caliente</code>.",
+    "Опанувати ключові кухонні дієслова рівня A2 (<code>sofreír, añadir, remover, hervir, reposar</code>) для опису приготування рису.",
+    "Розуміти валенсійські традиції подачі паельї: обідній час, дерев’яна ложка та повага до хрусткого <code>socarrat</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Безособове «se» + кухонні дієслова: як пояснювати рецепти по-іспанськи",
+      "notes": [
+        "Коли в Іспанії пояснюють рецепт або кулінарне правило («рис варять на повільному вогні», «до паельї не додають чорісо»), найприродніше звучить конструкція <strong>se + дієслово у 3-й особі</strong> (<code>pasiva refleja</code> / безособове <code>se</code>).",
+        "Правило узгодження просте: якщо іменник у <strong>однині</strong> (або є інфінітив / немає додатка), ставимо <strong>3-тю особу однини</strong> (<code>Se cocina el arroz con fuego lento</code>, <code>No se echa chorizo</code>). Якщо іменник у <strong>множині</strong> — ставимо <strong>3-тю особу множини</strong> (<code>Se añaden las judías verdes</code>, <code>Se comen los arroces al mediodía</code>).",
+        "У поєднанні з дієсловами приготування (<code>sofreír</code> — пасерувати, <code>echar / añadir</code> — додавати, <code>hervir</code> — кип’ятити, <code>remover</code> — помішувати, <code>dejar reposar</code> — дати настоятися) ви можете легко розповісти рецепт будь-якої страви."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція (ES)",
+            "Коли вживаємо",
+            "Переклад (UK)",
+            "Приклад на кухні (ES)"
+          ],
+          "rows": [
+            [
+              "Se + дієслово (однина) + ім. (одн.)",
+              "Дія над одним інгредієнтом",
+              "Готують / додають…",
+              "Se cocina el arroz con fuego lento."
+            ],
+            [
+              "Se + дієслово (множина) + ім. (мн.)",
+              "Дія над кількома інгредієнтами",
+              "Додають / смажать…",
+              "Se sofríen las verduras con aceite de oliva."
+            ],
+            [
+              "No se + дієслово (заборона / правило)",
+              "Кулінарне табу або порада",
+              "Не додають / не помішують…",
+              "En la paella valenciana no se echa chorizo."
+            ],
+            [
+              "Se deja reposar + час",
+              "Фінальний етап перед подачею",
+              "Дають настоятися…",
+              "Al final se deja reposar cinco minutos."
+            ],
+            [
+              "¿Cómo se prepara / se hace…?",
+              "Питання про спосіб приготування",
+              "Як готується…?",
+              "¿Cómo se prepara el arroz a banda?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La paella auténtica se cocina con fuego lento y un poco de azafrán.",
+          "Справжня паелья готується на повільному вогні з дрібкою шафрану.",
+          "",
+          "/la paˈeʎa awˈtentika se koˈθina koɱ ˈfweɣo ˈlento i um ˈpoko ðe aθaˈfɾan/"
+        ],
+        [
+          "Cuando el caldo ya hierve, no se remueve el arroz para formar el socarrat.",
+          "Коли бульйон уже кипить, рис не помішують, щоб утворився сокаррат.",
+          "",
+          "/ˈkwando el ˈkaldo ˈʝa ˈʝeɾβe | no se reˈmweβe el aˈroθ ˈpaɾa foɾˈmaɾ el sokaˈrat/"
+        ],
+        [
+          "En Valencia no se echa chorizo ni guisantes a la paella valenciana.",
+          "У Валенсії в валенсійську паелью не додають ані чорісо, ані зелений горошок.",
+          "",
+          "/em baˈlenθja no se ˈetʃa tʃoˈɾiθo ni ɣiˈsantes a la paˈeʎa βalenˈθjana/"
+        ],
+        [
+          "Primero se sofríen el pollo y el conejo, y luego se añaden las verduras.",
+          "Спочатку обсмажують курку й кролика, а потім додають овочі.",
+          "",
+          "/pɾiˈmeɾo se soˈfɾien el ˈpoʎo i el koˈnexo | i ˈlweɣo se aˈɲaðen laz βeɾˈðuɾas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Золоте правило Валенсії: «No se remueve el arroz»",
+        "body": "На відміну від італійського різото, рис у паельї <strong>не помішують</strong> після того, як залили бульйон (<code>caldo</code>). Саме спокійне випаровування на слабкому вогні створює хрустку карамелізовану скоринку знизу — <code>el socarrat</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Традиційне приготування валенсійської паельї у широкій пласкій пательні.",
+        "altText": "Ілюстрація приготування паельї на іспанській кухні"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Карта валенсійських рисів: не лише паелья!",
+      "notes": [
+        "У Валенсії слово <code>la paella</code> спершу означало саму широку металеву пательню з двома ручками, а вже потім — страву. І хоча туристи часто називають «паельєю» будь-який жовтий рис, місцеві дуже точно розрізняють кожен <code>arroz</code>.",
+        "<strong>La paella valenciana</strong> — це зовсім не морепродукти, а м’ясно-овочева класика: курка (<code>pollo</code>), кролик (<code>conejo</code>), пласка зелена квасоля (<code>bajoqueta / judía verde</code>), біла квасоля <code>garrofó</code>, помідор, паприка, оливкова олія та ароматний шафран (<code>azafrán</code>).",
+        "Якщо ж ви мрієте про смак моря, шукайте в меню <strong>arroz a banda</strong> (рис, зварений у насиченому рибному бульйоні з часниковим соусом <code>alioli</code>), <strong>arroz negro</strong> (чорний рис із чорнилом каракатиці — <code>tinta de calamar</code> — і кальмарами) або <strong>la fideuà</strong> — сестру паельї з тонкої короткої локшини замість рису.",
+        "Зверніть увагу на текстуру рису в меню: <code>arroz seco</code> (сухий, тонким шаром у пательні, як паелья), <code>arroz meloso</code> (кремовий, ніжний) та <code>arroz caldoso</code> (подається в глибокому горщику з гарячим бульйоном)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Страва (ES)",
+            "Головні інгредієнти",
+            "Як подають"
+          ],
+          "rows": [
+            [
+              "paella valenciana",
+              "Рис bomba, курка, кролик, judías verdes, garrofó, azafrán",
+              "Сухий рис тонким шаром, часто прямо з пательні"
+            ],
+            [
+              "arroz a banda",
+              "Рис на насиченому рибному бульйоні (caldo de pescado)",
+              "Подається із соусом alioli окремо"
+            ],
+            [
+              "arroz negro",
+              "Рис, кальмари, креветки, tinta de calamar (чорнило)",
+              "Насичений чорний колір + ложка alioli"
+            ],
+            [
+              "fideuà",
+              "Коротка локшина (fideos), рибний бульйон, морепродукти",
+              "Готується в пательні для паельї, часто із золотистою скоринкою"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Para comer hoy pedimos un arroz a banda para dos personas con alioli aparte.",
+          "На обід сьогодні замовимо рис а банда на двох із соусом аліолі окремо.",
+          "",
+          "/ˈpaɾa koˈmeɾ ˈoj peˈðimos un aˈroθ a ˈβanda ˈpaɾa ˈdos peɾˈsonas kon aˈljoli aˈpaɾte/"
+        ],
+        [
+          "La fideuà se prepara como una paella, pero se usa pasta corta en vez de arroz.",
+          "Фідеуа готується як паелья, але замість рису використовують коротку локшину.",
+          "",
+          "/la fiðeˈwa se pɾeˈpaɾa ˈkomo ˈuna paˈeʎa | ˈpeɾo se ˈusa ˈpasta ˈkoɾta em ˈbeθ ðe aˈroθ/"
+        ],
+        [
+          "El arroz negro tiene un sabor intenso a mar gracias a la tinta de calamar.",
+          "Чорний рис має насичений смак моря завдяки чорнилу кальмара.",
+          "",
+          "/el aˈroθ ˈneɣɾo ˈtjene un saˈβoɾ inˈtenso a ˈmaɾ ˈɡɾaθjas a la ˈtinta ðe kalaˈmaɾ/"
+        ],
+        [
+          "¿Prefieres un arroz seco con mucho socarrat o un arroz meloso de marisco?",
+          "Ти віддаєш перевагу сухому рису з хрустким сокарратом чи кремовому рису з морепродуктами?",
+          "",
+          "/pɾeˈfjeɾes un aˈroθ ˈseko kom ˈmutʃo sokaˈrat o un aˈroθ meˈloso ðe maˈɾisko/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Мінімум дві порції («mínimo dos personas»)",
+        "body": "У справжніх валенсійських <code>arrocerías</code> рис готують свіжим на замовлення (20–30 хвилин), тому в меню майже завжди вказано <code>mínimo dos personas</code>, а ціна зазначена <strong>за одну особу</strong> (<code>precio por persona</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів валенсійської кухні",
+      "notes": [
+        "Вивчіть ці 12 слів і дієслів — вони допоможуть і в ресторані біля моря, і під час кулінарного майстер-класу у Валенсії.",
+        "Звертайте увагу на іспанське <code>/θ/</code> у словах <code>arroz</code> і <code>azafrán</code> та подвійне <code>/r/</code> у <code>socarrat</code> і <code>remover</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la paella valenciana",
+              "валенсійська паелья",
+              "ім. ж.р.",
+              "/la paˈeʎa βalenˈθjana/",
+              "La paella valenciana lleva pollo, conejo y verduras."
+            ],
+            [
+              "el arroz a banda",
+              "рис у рибному бульйоні",
+              "ім. ч.р.",
+              "/el aˈroθ a ˈβanda/",
+              "En la costa se come mucho arroz a banda."
+            ],
+            [
+              "el arroz negro",
+              "чорний рис (із чорнилом кальмара)",
+              "ім. ч.р.",
+              "/el aˈroθ ˈneɣɾo/",
+              "El arroz negro se sirve siempre con alioli."
+            ],
+            [
+              "la fideuà",
+              "фідеуа (паелья з локшиною)",
+              "ім. ж.р.",
+              "/la fiðeˈwa/",
+              "Hoy prefiero probar la fideuà de marisco."
+            ],
+            [
+              "el socarrat",
+              "хрустка підсмажена скоринка рису на дні",
+              "ім. ч.р.",
+              "/el sokaˈrat/",
+              "Lo mejor de una buena paella es el socarrat."
+            ],
+            [
+              "el azafrán",
+              "шафран",
+              "ім. ч.р.",
+              "/el aθaˈfɾan/",
+              "El azafrán da color dorado y aroma al arroz."
+            ],
+            [
+              "el caldo",
+              "бульйон",
+              "ім. ч.р.",
+              "/el ˈkaldo/",
+              "Se añade el caldo caliente al sofrito."
+            ],
+            [
+              "a fuego lento",
+              "на повільному вогні",
+              "вираз",
+              "/a ˈfweɣo ˈlento/",
+              "El arroz se cocina a fuego lento diez minutos."
+            ],
+            [
+              "sofreír",
+              "пасерувати / злегка обсмажувати",
+              "дієсл. (-ir)",
+              "/sofɾeˈiɾ/",
+              "Primero se sofríe el tomate rallado con ajo."
+            ],
+            [
+              "añadir / echar",
+              "додавати / сипати",
+              "дієсл.",
+              "/aɲaˈðiɾ/ · /eˈtʃaɾ/",
+              "No se echa chorizo en la receta tradicional."
+            ],
+            [
+              "remover",
+              "помішувати",
+              "дієсл. (-er)",
+              "/remoˈβeɾ/",
+              "Una vez repartido el arroz, no se remueve."
+            ],
+            [
+              "reposar",
+              "настоюватися / відпочивати (про страву)",
+              "дієсл. (-ar)",
+              "/repoˈsaɾ/",
+              "La paella se deja reposar cinco minutos antes de servir."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El secreto del buen sabor es un caldo casero y un buen sofrito de tomate.",
+          "Секрет чудового смаку — домашній бульйон і правильна засмажка з помідорів.",
+          "",
+          "/el seˈkɾeto ðel ˈbwem saˈβoɾ es uŋ ˈkaldo kaˈseɾo i um ˈbwen soˈfɾito ðe toˈmate/"
+        ],
+        [
+          "¿Se echa el azafrán antes o después de añadir el agua?",
+          "Шафран додають до чи після того, як влити воду?",
+          "",
+          "/se ˈetʃa el aθaˈfɾan ˈantes o ðesˈpwes ðe aɲaˈðiɾ el ˈaɣwa/"
+        ],
+        [
+          "Con cinco minutos de reposo el grano absorbe todo el aroma.",
+          "За п’ять хвилин настоювання зерно вбирає весь аромат.",
+          "",
+          "/koŋ ˈθiŋko miˈnutos ðe reˈposo el ˈɡɾano aβˈsoɾβe ˈtoðo el aˈɾoma/"
+        ],
+        [
+          "El arroz bomba aguanta muy bien la cocción y queda suelto.",
+          "Рис сорту бомба чудово тримає форму під час варіння й виходить розсипчастим.",
+          "",
+          "/el aˈroθ ˈbomba aˈɣwanta muj ˈbjen la kokˈθjon i ˈkeða ˈswelto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Añadir» чи «echar»?",
+        "body": "Обидва дієслова означають «додавати» на кухні: <code>añadir</code> звучить трохи акуратніше (як у кулінарній книзі), а <code>echar</code> — максимально живо й розмовно (<code>Se echa una pizca de sal</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Обід в арросерії біля пляжу Ла-Мальварроса, Валенсія",
+      "notes": [
+        "Недільний обід у Валенсії: Олена та Карлос обирають рис і розпитують офіціанта про секрети приготування. Зверніть увагу на безособове <code>se</code> та назви страв."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas tardes! ¿Ya sabéis qué arroz os apetece probar hoy?",
+          "translation": "Доброго дня! Ви вже знаєте, який рис вам хочеться скуштувати сьогодні?",
+          "note": "<code>¿Qué os apetece…?</code> — дуже природне питання в Іспанії («чого вам хочеться?»)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Dudamos entre la paella valenciana y el arroz negro. ¿Cómo se prepara vuestra paella?",
+          "translation": "Ми вагаємося між валенсійською паельєю та чорним рисом. Як готується ваша паелья?",
+          "note": "<code>¿Cómo se prepara…?</code> — безособове <code>se</code> для запитання про рецепт."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Seguimos la receta tradicional: se sofríen el pollo, el conejo y las verduras, se añade azafrán y se cocina a fuego lento con leña de naranjo.",
+          "translation": "Ми дотримуємося традиційного рецепта: обсмажують курку, кролика й овочі, додають шафран і готують на повільному вогні на апельсинових дровах.",
+          "note": "Зверніть увагу на узгодження: <code>se sofríen</code> (множина) vs <code>se añade</code> / <code>se cocina</code> (однина)."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Qué pinta tiene eso… ¡Y seguro que aquí no se echa chorizo!",
+          "translation": "Як апетитно це звучить… І тут точно не додають чорісо!",
+          "note": "<code>No se echa chorizo</code> — улюблений кулінарний жарт валенсійців."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Nunca jamás! Si os gusta el marisco, también hacemos un arroz a banda y una fideuà espectaculares.",
+          "translation": "Ніколи в житті! Якщо любите морепродукти, ми також готуємо неймовірний рис а банда і фідеуа.",
+          "note": "<code>¡Nunca jamás!</code> — емоційне «ніколи в житті!»."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Pues nos quedamos con la paella valenciana para dos. ¿Sale con socarrat?",
+          "translation": "Тоді обираємо валенсійську паелью на двох. Вона вийде із сокарратом?",
+          "note": "<code>Nos quedamos con…</code> — природний вибір у меню («зупиняємося на…»)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Por supuesto: al final se sube el fuego un minuto y se deja reposar cinco minutos. En veinticinco minutos la tenéis en la mesa.",
+          "translation": "Звісно: наприкінці вогонь додають на хвилину і дають настоятися п’ять хвилин. За двадцять п’ять хвилин вона буде на вашому столі.",
+          "note": "<code>se sube el fuego</code> + <code>se deja reposar</code> — фінал справжньої паельї."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому у Валенсії паелью їдять лише на обід?",
+        "body": "Для валенсійців <code>la paella</code> — це святкова обідня страва (близько 14:30–15:30), особливо в неділю з родиною. Вечеряти рисом вважається надто важким для травлення, а ще традиційно її їдять прямо з пательні дерев’яною ложкою — кожен зі свого «трикутника»."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la paella valenciana",
+      "el arroz a banda",
+      "el arroz negro",
+      "la fideuà",
+      "el socarrat",
+      "el azafrán",
+      "el caldo",
+      "a fuego lento",
+      "sofreír",
+      "añadir / echar",
+      "remover",
+      "reposar"
+    ],
+    "gaps": [
+      {
+        "prompt": "La auténtica paella ___ a fuego lento para conseguir un buen sabor. (cocinar, безособове se)",
+        "solution": "se cocina",
+        "accepted": [
+          "se cocina"
+        ],
+        "hint": "<code>la paella</code> — однина, тому <code>se</code> + 3-тя особа однини від <code>cocinar</code>.",
+        "explanation": "З іменником в однині (<code>la paella</code>) вживаємо <code>se cocina</code>."
+      },
+      {
+        "prompt": "En Valencia nunca ___ chorizo en la paella tradicional. (echar, безособове se)",
+        "solution": "se echa",
+        "accepted": [
+          "se echa"
+        ],
+        "hint": "<code>chorizo</code> — однина: <code>se</code> + 3-тя особа однини від <code>echar</code>.",
+        "explanation": "Правило рецепта: <code>no se echa chorizo</code> / <code>nunca se echa chorizo</code>."
+      },
+      {
+        "prompt": "Primero ___ las judías verdes y el tomate con aceite de oliva. (sofreír, безособове se)",
+        "solution": "se sofríen",
+        "accepted": [
+          "se sofríen"
+        ],
+        "hint": "Кілька інгредієнтів (множина) → <code>se</code> + 3-тя особа множини від <code>sofreír</code> (тильда на <code>í</code>!).",
+        "explanation": "Оскільки додаток у множині (<code>las judías verdes y el tomate</code>), дієслово стоїть у множині: <code>se sofríen</code>."
+      },
+      {
+        "prompt": "La capa crujiente y tostada de arroz en el fondo de la paella se llama ___.",
+        "solution": "socarrat",
+        "accepted": [
+          "socarrat",
+          "el socarrat"
+        ],
+        "hint": "Знамените валенсійське слово для хрусткої скоринки рису на дні пательні.",
+        "explanation": "<code>El socarrat</code> — карамелізована хрустка скоринка на дні пательні, знак майстерної паельї."
+      },
+      {
+        "prompt": "La ___ es muy parecida a la paella de marisco, pero lleva fideos finos en vez de arroz.",
+        "solution": "fideuà",
+        "accepted": [
+          "fideuà",
+          "fideua"
+        ],
+        "hint": "Валенсійська страва з короткої локшини <code>fideos</code>.",
+        "explanation": "<code>La fideuà</code> готується в пательні для паельї з рибним бульйоном і короткою локшиною."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Справжня паелья готується на повільному вогні з шафраном.",
+        "solution": "La paella auténtica se cocina a fuego lento con azafrán.",
+        "accepted": [
+          "La paella auténtica se cocina a fuego lento con azafrán.",
+          "La auténtica paella se cocina a fuego lento con azafrán.",
+          "La paella auténtica se cocina con fuego lento y azafrán."
+        ],
+        "hint": "<code>La paella auténtica</code> + <code>se cocina a fuego lento</code> + <code>con azafrán</code>.",
+        "explanation": "Безособове <code>se cocina</code> + вираз <code>a fuego lento</code> («на повільному вогні»)."
+      },
+      {
+        "prompt": "У валенсійську паелью не додають чорісо.",
+        "solution": "En la paella valenciana no se echa chorizo.",
+        "accepted": [
+          "En la paella valenciana no se echa chorizo.",
+          "No se echa chorizo en la paella valenciana.",
+          "En la paella valenciana no se añade chorizo."
+        ],
+        "hint": "<code>En la paella valenciana</code> + <code>no se echa chorizo</code>.",
+        "explanation": "Заперечна конструкція <code>no se echa</code> чудово передає кулінарні правила."
+      },
+      {
+        "prompt": "Як готується чорний рис?",
+        "solution": "¿Cómo se prepara el arroz negro?",
+        "accepted": [
+          "¿Cómo se prepara el arroz negro?",
+          "¿Cómo se hace el arroz negro?",
+          "¿Cómo se cocina el arroz negro?"
+        ],
+        "hint": "<code>¿Cómo se prepara</code> + <code>el arroz negro?</code>",
+        "explanation": "<code>¿Cómo se prepara…?</code> — стандартне питання про рецепт будь-якої страви."
+      },
+      {
+        "prompt": "Спочатку додають гарячий бульйон, а потім не помішують рис.",
+        "solution": "Primero se añade el caldo caliente y luego no se remueve el arroz.",
+        "accepted": [
+          "Primero se añade el caldo caliente y luego no se remueve el arroz.",
+          "Primero se echa el caldo caliente y luego no se remueve el arroz.",
+          "Primero se añade el caldo caliente y después no se remueve el arroz."
+        ],
+        "hint": "<code>Primero se añade el caldo caliente</code> + <code>y luego no se remueve el arroz</code>.",
+        "explanation": "Обидва іменники (<code>el caldo</code>, <code>el arroz</code>) в однині, тому <code>se añade</code> і <code>no se remueve</code>."
+      },
+      {
+        "prompt": "Наприкінці паельї дають настоятися п’ять хвилин.",
+        "solution": "Al final la paella se deja reposar cinco minutos.",
+        "accepted": [
+          "Al final la paella se deja reposar cinco minutos.",
+          "Al final se deja reposar la paella cinco minutos."
+        ],
+        "hint": "<code>Al final</code> + <code>se deja reposar</code> + <code>cinco minutos</code>.",
+        "explanation": "<code>Se deja reposar</code> означає «дають настоятися / відпочити» перед подачею."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Валенсійські страви з рису та локшини",
+      "items": [
+        {
+          "term": "la paella valenciana",
+          "meaning": "традиційна паелья з куркою, кроликом і овочами"
+        },
+        {
+          "term": "el arroz a banda",
+          "meaning": "рис на насиченому рибному бульйоні з аліолі"
+        },
+        {
+          "term": "el arroz negro",
+          "meaning": "чорний рис із чорнилом кальмара"
+        },
+        {
+          "term": "la fideuà",
+          "meaning": "морська страва з короткої локшини замість рису"
+        },
+        {
+          "term": "el socarrat / el azafrán",
+          "meaning": "хрустка скоринка на дні / шафран"
+        }
+      ]
+    },
+    {
+      "title": "Безособове «se» на кухні",
+      "items": [
+        {
+          "term": "Se cocina a fuego lento",
+          "meaning": "Готується на повільному вогні"
+        },
+        {
+          "term": "Se sofríen las verduras",
+          "meaning": "Пасеруються овочі (множина!)"
+        },
+        {
+          "term": "No se echa chorizo",
+          "meaning": "Чорісо не додають"
+        },
+        {
+          "term": "No se remueve el arroz",
+          "meaning": "Рис не помішують"
+        },
+        {
+          "term": "Se deja reposar cinco minutos",
+          "meaning": "Дають настоятися п’ять хвилин"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення з безособовим «se» граматично ПРАВИЛЬНЕ для множини?",
+      "options": [
+        "Primero se sofríe las verduras y el ajo.",
+        "Primero se sofríen las verduras en la paella.",
+        "Primero se sofrío las verduras con aceite.",
+        "Primero se sofríes las verduras poco a poco."
+      ],
+      "answer": 1,
+      "why": "Із підметом у множині (<code>las verduras</code>) безособове <code>se</code> вимагає 3-ї особи множини: <code>se sofríen</code>."
+    },
+    {
+      "prompt": "Що входить до класичної «paella valenciana»?",
+      "options": [
+        "Чорісо, креветки й вершки",
+        "Курка, кролик, зелена квасоля, garrofó і шафран",
+        "Коротка локшина та чорнило кальмара",
+        "Лише мідії, кальмари й картопля"
+      ],
+      "answer": 1,
+      "why": "Традиційна <code>paella valenciana</code> — це м’ясно-овочева страва з куркою, кроликом, <code>judías verdes</code>, <code>garrofó</code> та <code>azafrán</code>."
+    },
+    {
+      "prompt": "Що означає слово «el socarrat» у валенсійському ресторані?",
+      "options": [
+        "Часниковий соус до морепродуктів",
+        "Рибний бульйон для варіння рису",
+        "Хрустка підсмажена скоринка рису на дні пательні",
+        "Дерев’яна ложка для перемішування"
+      ],
+      "answer": 2,
+      "why": "<code>El socarrat</code> — це тонка карамелізована, злегка підсмажена (але не згоріла!) скоринка рису на дні пательні."
+    },
+    {
+      "prompt": "Яка головна відмінність «la fideuà» від класичної паельї?",
+      "options": [
+        "Її подають холодною як закуску",
+        "Замість рису використовують коротку локшину",
+        "Вона завжди готується без рибного бульйону",
+        "Її їдять лише на сніданок"
+      ],
+      "answer": 1,
+      "why": "<code>La fideuà</code> готується в такій самій широкій пательні, але замість рису беруть коротку локшину (<code>fideos</code>)."
+    },
+    {
+      "prompt": "Чому кухарі у Валенсії кажуть «Cuando el caldo hierve, no se remueve el arroz»?",
+      "options": [
+        "Бо рис вийде надто солоним",
+        "Бо інакше не утвориться рівний шар і хрусткий socarrat",
+        "Бо шафран втрачає колір від ложки",
+        "Бо бульйон одразу охолоне"
+      ],
+      "answer": 1,
+      "why": "Якщо не помішувати рис після закипання, зерна не виділяють зайвий крохмаль і знизу формується знаменитий <code>socarrat</code>."
+    }
+  ],
+  "mission": {
+    "title": "Міні-гід валенсійськими рисами для друга",
+    "prompt": "<p>Ваш друг уперше їде до Валенсії й просить пояснити, який рис замовити та як готують справжню паелью. Напишіть коротке повідомлення іспанською (6–8 речень):</p><ol><li><strong>Порекомендуйте дві страви:</strong> порівняйте <code>paella valenciana</code> з <code>arroz a banda</code>, <code>arroz negro</code> або <code>fideuà</code>.</li><li><strong>Поясніть 3 правила рецепта через безособове <code>se</code>:</strong> використайте дієслова <code>sofreír</code>, <code>añadir / echar</code>, <code>cocinar a fuego lento</code>, <code>no remover</code> і <code>dejar reposar</code>.</li><li><strong>Дайте місцеву пораду:</strong> поясніть, що таке <code>socarrat</code> і чому паелью краще їсти на обід.</li></ol>",
+    "criteria": [
+      "Названо щонайменше два валенсійські види рису/локшини та точно описано їхні інгредієнти.",
+      "Правильно використано щонайменше три речення з безособовим «se» (включно з одниною та множиною).",
+      "Природно вжито ключову лексику уроку («socarrat», «azafrán», «caldo», «a fuego lento»)."
+    ]
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 55,
+  "objectives": [
+    "Chat warmly with neighbors in the lift (<code>el ascensor</code>), building entrance (<code>el portal</code>), and local bakery (<code>la panadería</code>): <code>¿Qué tal el día?, ¡Qué calor hace hoy!, ¿Vives en el tercero?</code>",
+    "Introduce yourself as a new neighbor and say which floor you live on using <code>vivir en</code> and ordinal numbers 1st–5th (<code>primero–quinto</code>).",
+    "Distinguish full ordinal forms (<code>Vivo en el primero / en el tercero</code>) from shortened forms before a masculine singular noun (<code>el primer piso / el tercer piso</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Verb vivir en & Floors in Spain: Ordinal Numbers 1st–5th",
+      "notes": [
+        "Life in a Spanish apartment building (<code>el edificio</code>) is warm and social: saying hello in the entrance hall (<code>el portal</code>) and lift (<code>el ascensor</code>) is everyday courtesy.",
+        "<strong>1. Regular <code>-ir</code> verb <code>vivir</code> ('to live'):</strong> <code>yo vivo, tú vives, él/ella vive, nosotros vivimos, vosotros vivís, ellos viven</code>. Always pair it with <code>en</code> for floors or neighborhoods: <code>Vivo en el tercero</code> ('I live on the third floor').",
+        "<strong>2. Ordinal numbers 1st to 5th:</strong> <code>primero</code> (1st), <code>segundo</code> (2nd), <code>tercero</code> (3rd), <code>cuarto</code> (4th), <code>quinto</code> (5th). When <code>piso</code> ('floor / flat') is dropped, use the full form: <code>en el primero, en el segundo, en el tercero…</code>",
+        "<strong>3. Key shortening for 1st & 3rd:</strong> right before a masculine singular noun, <code>primero → primer</code> and <code>tercero → tercer</code>: <code>el primer piso</code>, <code>el tercer piso</code>! And the ground floor in Spain is called <code>el bajo</code> or <code>la planta baja</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Floor / Person",
+            "Form (ES)",
+            "In Conversation (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "yo / tú (vivir)",
+              "vivo en / vives en",
+              "Soy tu nuevo vecino, vivo en el segundo.",
+              "I'm your new neighbor, I live on the second floor."
+            ],
+            [
+              "nosotros / vosotros",
+              "vivimos en / vivís en",
+              "¿Vivís en este edificio desde hace mucho?",
+              "Have you all lived in this building for long?"
+            ],
+            [
+              "Ground floor (0)",
+              "el bajo / la planta baja",
+              "La panadería está en el bajo del edificio.",
+              "The bakery is on the ground floor of the building."
+            ],
+            [
+              "1st floor",
+              "el primero / el primer piso",
+              "Vivo en el primero, justo encima del portal.",
+              "I live on the first floor, right above the entrance."
+            ],
+            [
+              "2nd · 3rd floor",
+              "el segundo / el tercero (tercer piso)",
+              "¿Vives en el tercero? ¡Qué bien, yo en el cuarto!",
+              "Do you live on the third? Nice, I'm on the fourth!"
+            ],
+            [
+              "4th · 5th floor",
+              "el cuarto / el quinto",
+              "En el quinto piso hay mucha luz todo el día.",
+              "On the fifth floor there's lots of sunlight all day."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! Soy tu nuevo vecino, vivo en el tercero.",
+          "Hi! I'm your new neighbor, I live on the third floor.",
+          "",
+          "/ˈola ˈsoj tu ˈnweβo βeˈθino ˈβiβo en el teɾˈθeɾo/"
+        ],
+        [
+          "¿A qué piso vas? Yo voy al cuarto, gracias.",
+          "Which floor are you going to? I'm going to the fourth, thanks.",
+          "",
+          "/a ˈke ˈpiso ˈβas ˈʝo ˈβoj al ˈkwaɾto ˈɣɾaθjas/"
+        ],
+        [
+          "Mi piso es el primer piso a la derecha.",
+          "My flat is on the first floor on the right.",
+          "",
+          "/mi ˈpiso ˈes el pɾiˈmeɾ ˈpiso a la ðeˈɾetʃa/"
+        ],
+        [
+          "¿Vivís en el quinto? Entonces usáis mucho el ascensor.",
+          "Do you live on the fifth? Then you use the lift a lot.",
+          "",
+          "/biˈβis en el ˈkinto enˈtonθes uˈsajs ˈmutʃo el asθenˈsoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for Spanish Floor Numbering!",
+        "body": "In Spain, the street-level floor is <strong>0 (<code>el bajo / la planta baja</code>)</strong>, so <code>el primero</code> is one flight up! And remember to drop the <code>-o</code> right before <code>piso</code>: <code>el <strong>primer</strong> piso</code>, <code>el <strong>tercer</strong> piso</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "A bright apartment building in Valencia: a friendly hello in the lift and entrance builds instant neighborhood warmth.",
+        "altText": "Illustration for the A1 lesson on chatting with neighbors in a Spanish apartment building"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Neighborly Small Talk: Lift, Entrance Hall & Corner Bakery",
+      "notes": [
+        "The three places in Valencia where you are guaranteed to strike up easy neighborly chat are the <strong>lift (<code>el ascensor</code>)</strong>, the <strong>entrance hall (<code>el portal</code>)</strong>, and the <strong>corner bakery (<code>la panadería</code>)</strong>.",
+        "<strong>1. In the lift:</strong> smile as you step in, greet everyone with <code>¡Hola, buenas!</code>, and offer to press the button with <code>¿A qué piso vas?</code> ('Which floor are you going to?'). While riding up, <code>¿Qué tal el día?</code> ('How's your day going?') or <code>¡Qué calor hace hoy!</code> fits naturally.",
+        "<strong>2. Introducing yourself as a new neighbor:</strong> <code>Hola, soy tu nuevo vecino / tu nueva vecina</code> ('Hi, I'm your new neighbor'), <code>Acabo de llegar al edificio</code> ('I just moved into the building').",
+        "<strong>3. In the bakery queue:</strong> in Spain, you always ask <code>¿Quién es el último?</code> ('Who is last in line?'). Then it's effortless to add a friendly remark: <code>El pan aquí huele genial, ¿verdad?</code> ('The bread smells amazing here, right?')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spot",
+            "Neighbor Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "In the lift (el ascensor)",
+              "¡Buenas! ¿A qué piso vas? ¿Al tercero?",
+              "Hi there! Which floor are you going to? The third?"
+            ],
+            [
+              "In the entrance (el portal)",
+              "¡Hola! Soy tu nueva vecina, vivo en el segundo.",
+              "Hi! I'm your new neighbor, I live on the second floor."
+            ],
+            [
+              "Quick small talk",
+              "¿Qué tal el día? ¡Qué calor hace hoy en Valencia!",
+              "How's your day going? It's so hot in Valencia today!"
+            ],
+            [
+              "At the bakery (la panadería)",
+              "¡Hola, buenas! ¿Quién es el último? Qué bien huele el pan.",
+              "Hello there! Who's last in line? The bread smells great."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola, buenas! ¿Qué tal el día hoy?",
+          "Hello there! How is your day going today?",
+          "",
+          "/ˈola ˈβwenas ˈke ˈtal el ˈdia ˈoj/"
+        ],
+        [
+          "¡Uf, qué calor hace hoy! Menos mal que ya estamos en casa.",
+          "Phew, it's so hot today! Good thing we're already home.",
+          "",
+          "/ˈuf ˈke kaˈloɾ ˈaθe ˈoj ˈmenos ˈmal ke ˈʝa esˈtamos eŋ ˈkasa/"
+        ],
+        [
+          "Perdona, ¿quién es el último en la panadería?",
+          "Excuse me, who is last in line at the bakery?",
+          "",
+          "/peɾˈðona ˈkjen ˈes el ˈultimo en la panaðeˈɾia/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The All-Day Neighbor Greeting: '¡Buenas!'",
+        "body": "In Spanish lifts, hallways, and neighborhood shops, locals love saying simply <code>¡Buenas!</code>—a warm, casual shortcut for <code>¡Buenos días / Buenas tardes!</code> that works at any hour."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 13 Everyday Words for Neighbor & Building Chat",
+      "notes": [
+        "13 essential words and phrases for greeting neighbors in the lift, introducing yourself, and chatting at the local bakery.",
+        "Notice Castilian <code>/θ/</code> in <code>vecino</code>, <code>ascensor</code>, and <code>tercero</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el vecino / la vecina",
+              "neighbor (m. / f.)",
+              "noun",
+              "/el βeˈθino/",
+              "Nuestros vecinos del cuarto son muy amables."
+            ],
+            [
+              "el ascensor",
+              "elevator / lift",
+              "noun (m.)",
+              "/el asθenˈsoɾ/",
+              "Hoy el ascensor funciona muy bien."
+            ],
+            [
+              "el portal",
+              "building entrance / lobby",
+              "noun (m.)",
+              "/el poɾˈtal/",
+              "Nos vemos en el portal en cinco minutos."
+            ],
+            [
+              "la escalera",
+              "stairs / stairwell",
+              "noun (f.)",
+              "/la eskaˈleɾa/",
+              "Vivo en el primero y subo por la escalera."
+            ],
+            [
+              "el piso",
+              "floor; apartment / flat",
+              "noun (m.)",
+              "/el ˈpiso/",
+              "¿En qué piso vives tú?"
+            ],
+            [
+              "el bajo",
+              "ground floor",
+              "noun (m.)",
+              "/el ˈβaxo/",
+              "La panadería está en el bajo."
+            ],
+            [
+              "primero / segundo / tercero",
+              "first / second / third",
+              "ordinal",
+              "/pɾiˈmeɾo seˈɣundo teɾˈθeɾo/",
+              "Yo vivo en el tercero y Marta en el segundo."
+            ],
+            [
+              "cuarto / quinto",
+              "fourth / fifth",
+              "ordinal",
+              "/ˈkwaɾto ˈkinto/",
+              "Mis amigos viven en el quinto piso."
+            ],
+            [
+              "vivir en",
+              "to live in / on",
+              "verb",
+              "/biˈβiɾ en/",
+              "Vivimos en un edificio tranquilo de Valencia."
+            ],
+            [
+              "la panadería",
+              "bakery",
+              "noun (f.)",
+              "/la panaðeˈɾia/",
+              "Compro el pan cada mañana en la panadería de abajo."
+            ],
+            [
+              "¿qué tal el día?",
+              "how's your day going?",
+              "expression",
+              "/ˈke ˈtal el ˈdia/",
+              "¡Hola, vecina! ¿Qué tal el día?"
+            ],
+            [
+              "¡buenas!",
+              "hello there! (any time)",
+              "greeting",
+              "/ˈbwenas/",
+              "¡Buenas! ¿Subes en el ascensor?"
+            ],
+            [
+              "¿quién es el último?",
+              "who is last in line?",
+              "expression",
+              "/ˈkjen ˈes el ˈultimo/",
+              "Hola, ¿quién es el último para el pan?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivo en el primer piso y casi siempre subo por la escalera.",
+          "I live on the first floor and almost always take the stairs.",
+          "",
+          "/ˈβiβo en el pɾiˈmeɾ ˈpiso i ˈkasi ˈsjempɾe ˈsuβo poɾ la eskaˈleɾa/"
+        ],
+        [
+          "Mi vecina del segundo trabaja cerca del centro.",
+          "My neighbor on the second floor works near the city center.",
+          "",
+          "/mi βeˈθina ðel seˈɣundo tɾaˈβaxa ˈθeɾka ðel ˈθentɾo/"
+        ],
+        [
+          "La panadería de la esquina tiene unas barras buenísimas.",
+          "The corner bakery has delicious baguettes.",
+          "",
+          "/la panaðeˈɾia ðe la esˈkina ˈtjene ˈunas ˈbaras bweˈnisimas/"
+        ],
+        [
+          "Si necesitas cualquier cosa, llama al tercero izquierda.",
+          "If you ever need anything, ring the third floor left.",
+          "",
+          "/si neθeˈsitas kwalˈkjeɾ ˈkosa ˈʎama al teɾˈθeɾo iθˈkjeɾða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "How Spanish Flat Doors Are Labeled",
+        "body": "Instead of apartment numbers like 301, Spanish buildings often use the floor plus side or letter: <code>tercero izquierda</code> (3rd left), <code>segundo derecha</code> (2nd right), or <code>3º A / 3º B</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Meeting a Neighbor in the Lift in Valencia",
+      "notes": [
+        "Andriy has just moved into a flat in Valencia's Ruzafa neighborhood. Walking into the entrance with fresh bread from the bakery, he meets his neighbor Elena in the lift."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola, buenas! ¿Subes? Te aguanto la puerta del ascensor.",
+          "translation": "Hi there! Going up? I'll hold the lift door for you.",
+          "note": "Friendly neighborhood <code>¡Hola, buenas!</code> in the hallway."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Ay, muchas gracias! ¡Qué calor hace hoy ya por la mañana!",
+          "translation": "Oh, thanks so much! It's already so hot this morning!",
+          "note": "Classic Valencia heat remark: <code>¡Qué calor hace hoy!</code>"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Sí, muchísimo! ¿A qué piso vas?",
+          "translation": "Yes, super hot! Which floor are you going to?",
+          "note": "Handy lift question: <code>¿A qué piso vas?</code>"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Al cuarto, por favor. Oye, ¿eres nuevo en el edificio? No te conozco todavía.",
+          "translation": "Fourth, please. Hey, are you new in the building? I don't know you yet.",
+          "note": "<code>Al cuarto</code> (<code>a + el cuarto</code>) and a warm opening."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Sí, soy tu nuevo vecino, me llamo Andriy. Vivo en el tercero desde el lunes.",
+          "translation": "Yes, I'm your new neighbor, my name is Andriy. I've lived on the third floor since Monday.",
+          "note": "Introduction: <code>Soy tu nuevo vecino</code> + <code>Vivo en el tercero</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Encantada, Andriy! Yo soy Elena. Veo que ya conoces la panadería del bajo, ¡el pan huele genial!",
+          "translation": "Lovely to meet you, Andriy! I'm Elena. I see you already know the ground-floor bakery—the bread smells amazing!",
+          "note": "<code>la panadería del bajo</code> ('the bakery on the ground floor')."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Sí, está riquísimo! Bueno, aquí es el tercero. ¡Que tengas un buen día, Elena!",
+          "translation": "Yes, it's delicious! Well, here's the third floor. Have a great day, Elena!",
+          "note": "Warm neighborly send-off: <code>¡Que tengas un buen día!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Barrio Life in Valencia",
+        "body": "In lively Spanish neighborhoods like Valencia's Ruzafa, neighbors genuinely know each other by face: a cheerful <code>¡Hola, buenas!</code> in the <code>portal</code> and a two-minute chat at the local <code>panadería</code> quickly make a new city feel like home."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el vecino / la vecina",
+      "el ascensor",
+      "el portal",
+      "la escalera",
+      "el piso",
+      "el bajo",
+      "primero / primer",
+      "segundo",
+      "tercero / tercer",
+      "cuarto",
+      "quinto",
+      "la panadería"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Hola! Soy tu nuevo vecino, ___ en el tercero. (vivir)",
+        "solution": "vivo",
+        "accepted": [
+          "vivo"
+        ],
+        "hint": "1st-person singular (<code>yo</code>) of the regular verb <code>vivir</code>.",
+        "explanation": "<code>Yo vivo en el tercero</code> means 'I live on the third floor.'"
+      },
+      {
+        "prompt": "Perdona, ¿___ en este edificio o vienes de visita? (vivir, tú)",
+        "solution": "vives",
+        "accepted": [
+          "vives"
+        ],
+        "hint": "2nd-person singular (<code>tú</code>) of <code>vivir</code>.",
+        "explanation": "<code>¿Vives en este edificio?</code> means 'Do you live in this building?'."
+      },
+      {
+        "prompt": "La panadería está en el ___ , justo al lado del portal.",
+        "solution": "bajo",
+        "accepted": [
+          "bajo"
+        ],
+        "hint": "Spanish word for the street-level (ground) floor.",
+        "explanation": "<code>En el bajo</code> means 'on the ground floor.'"
+      },
+      {
+        "prompt": "Mi amigo vive en el ___ piso, encima de la tienda. (3rd)",
+        "solution": "tercer",
+        "accepted": [
+          "tercer"
+        ],
+        "hint": "Before a masculine singular noun like <code>piso</code>, <code>tercero</code> drops the <code>-o</code>.",
+        "explanation": "<code>El tercer piso</code> uses the shortened form <code>tercer</code> before a masculine noun."
+      },
+      {
+        "prompt": "Hoy subimos en el ___ porque llevamos bolsas pesadas.",
+        "solution": "ascensor",
+        "accepted": [
+          "ascensor"
+        ],
+        "hint": "Spanish word for 'lift / elevator'.",
+        "explanation": "<code>Subir en el ascensor</code> means 'to go up in the lift.'"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Hi! I'm your new neighbor, I live on the third floor.",
+        "solution": "¡Hola! Soy tu nuevo vecino, vivo en el tercero.",
+        "accepted": [
+          "¡Hola! Soy tu nuevo vecino, vivo en el tercero.",
+          "Hola, soy tu nuevo vecino, vivo en el tercero.",
+          "¡Hola! Soy tu nuevo vecino y vivo en el tercero."
+        ],
+        "hint": "<code>Soy tu nuevo vecino</code> + <code>vivo en el tercero</code>.",
+        "explanation": "A warm, natural way to introduce yourself in the building."
+      },
+      {
+        "prompt": "How's your day going? It's so hot today!",
+        "solution": "¿Qué tal el día? ¡Qué calor hace hoy!",
+        "accepted": [
+          "¿Qué tal el día? ¡Qué calor hace hoy!",
+          "¿Qué tal el día? Qué calor hace hoy."
+        ],
+        "hint": "<code>¿Qué tal el día?</code> + <code>¡Qué calor hace hoy!</code>.",
+        "explanation": "Two go-to phrases for friendly elevator small talk."
+      },
+      {
+        "prompt": "Which floor are you going to? I'm going to the fifth.",
+        "solution": "¿A qué piso vas? Yo voy al quinto.",
+        "accepted": [
+          "¿A qué piso vas? Yo voy al quinto.",
+          "¿A qué piso vas? Voy al quinto."
+        ],
+        "hint": "<code>¿A qué piso vas?</code> + <code>al quinto</code>.",
+        "explanation": "Standard polite question when sharing a lift."
+      },
+      {
+        "prompt": "We live on the first floor and take the stairs.",
+        "solution": "Vivimos en el primer piso y subimos por la escalera.",
+        "accepted": [
+          "Vivimos en el primer piso y subimos por la escalera.",
+          "Vivimos en el primero y subimos por la escalera."
+        ],
+        "hint": "<code>vivimos en el primer piso</code> + <code>la escalera</code>.",
+        "explanation": "Before <code>piso</code>, <code>primero</code> shortens to <code>primer</code>."
+      },
+      {
+        "prompt": "Excuse me, who is last in line at the bakery?",
+        "solution": "Perdona, ¿quién es el último en la panadería?",
+        "accepted": [
+          "Perdona, ¿quién es el último en la panadería?",
+          "Perdone, ¿quién es el último en la panadería?"
+        ],
+        "hint": "<code>¿Quién es el último…?</code> + <code>la panadería</code>.",
+        "explanation": "Essential Spanish etiquette in small local shops and bakeries."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Spanish Floors & vivir en",
+      "items": [
+        {
+          "term": "vivo / vives / vive / vivimos / vivís / viven en",
+          "meaning": "to live (in a building, neighborhood, on a floor)"
+        },
+        {
+          "term": "el bajo (la planta baja)",
+          "meaning": "ground floor (level 0)"
+        },
+        {
+          "term": "el primero / el primer piso",
+          "meaning": "first floor (one level above street)"
+        },
+        {
+          "term": "el segundo / el tercero (el tercer piso)",
+          "meaning": "second / third floor"
+        },
+        {
+          "term": "el cuarto / el quinto",
+          "meaning": "fourth / fifth floor"
+        }
+      ]
+    },
+    {
+      "title": "Neighbor Small Talk in the Lift & Bakery",
+      "items": [
+        {
+          "term": "¡Hola, buenas! ¿Qué tal el día?",
+          "meaning": "Hello there! How's your day going?"
+        },
+        {
+          "term": "Soy tu nuevo vecino / tu nueva vecina",
+          "meaning": "I'm your new neighbor"
+        },
+        {
+          "term": "¿A qué piso vas?",
+          "meaning": "Which floor are you going to?"
+        },
+        {
+          "term": "el ascensor · el portal · la escalera · la panadería",
+          "meaning": "lift · entrance hall · stairs · bakery"
+        },
+        {
+          "term": "¿Quién es el último?",
+          "meaning": "Who is last in line?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you correctly say 'I live on the third floor' (including the word piso)?",
+      "options": [
+        "Vivo en el tercero piso.",
+        "Vivo en el tercer piso.",
+        "Vivo a el tercer piso.",
+        "Vives en el tercero piso."
+      ],
+      "answer": 1,
+      "why": "Before the masculine singular noun <code>piso</code>, <code>tercero</code> shortens to <code>tercer</code>: <code>Vivo en el tercer piso</code>."
+    },
+    {
+      "prompt": "In a Spanish apartment building, what is 'el bajo'?",
+      "options": [
+        "The fifth floor",
+        "The lift",
+        "The ground floor (level 0)",
+        "The rooftop"
+      ],
+      "answer": 2,
+      "why": "<code>El bajo</code> (or <code>la planta baja</code>) is the street-level ground floor."
+    },
+    {
+      "prompt": "Which question is polite to ask a neighbor in the lift so you can press their button?",
+      "options": [
+        "¿Quién es el último?",
+        "¿A qué piso vas?",
+        "¿Dónde está la panadería?",
+        "¿Qué hora es?"
+      ],
+      "answer": 1,
+      "why": "<code>¿A qué piso vas?</code> ('Which floor are you going to?') is the natural lift phrase."
+    },
+    {
+      "prompt": "Choose the correct form of vivir: «¿Vosotros ___ en el cuarto?»",
+      "options": [
+        "vivimos",
+        "viven",
+        "vivís",
+        "vives"
+      ],
+      "answer": 2,
+      "why": "For <code>vosotros</code>, the present tense of <code>vivir</code> is <code>vivís</code>."
+    },
+    {
+      "prompt": "When you walk into a small Spanish bakery with a few shoppers waiting, what should you ask?",
+      "options": [
+        "¿Quién es el último?",
+        "¿Vives en el portal?",
+        "¿Subes por la escalera?",
+        "¿Tienes un ascensor?"
+      ],
+      "answer": 0,
+      "why": "In Spanish local shops and bakeries, you always find your place in line by asking <code>¿Quién es el último?</code>."
+    }
+  ],
+  "mission": {
+    "title": "Valencia Mission: Meet Your Neighbor in the Lift",
+    "prompt": "<p>Imagine you just moved into a flat in Valencia and run into a neighbor in your building's lift for the first time. Write a short dialogue (5–6 lines):</p><ol><li>Greet your neighbor (<code>¡Hola, buenas!</code>) and add a light remark about the day or weather (<code>¿Qué tal el día?</code> or <code>¡Qué calor hace hoy!</code>).</li><li>Ask which floor they're going to (<code>¿A qué piso vas?</code>) and introduce yourself as a new neighbor, naming your floor between 1st and 5th (<code>Soy tu nuevo vecino / nueva vecina, vivo en el…</code>).</li><li>Mention the local bakery or building entrance (<code>la panadería / el portal / el ascensor</code>) and end with a warm goodbye.</li></ol>",
+    "criteria": [
+      "Correctly uses vivir en and at least two ordinal numbers from 1st to 5th (with primer/tercer before piso if used).",
+      "Includes natural neighbor phrases for the lift and introductions (¡Hola, buenas!, ¿A qué piso vas?, Soy tu nuevo vecino/a).",
+      "Reads warmly, politely, and naturally for CEFR A1 Spanish."
+    ]
+  }
+}

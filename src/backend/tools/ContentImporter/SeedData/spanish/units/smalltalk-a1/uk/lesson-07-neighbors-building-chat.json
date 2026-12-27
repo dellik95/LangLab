@@ -1,0 +1,618 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 55,
+  "objectives": [
+    "Вільно перекидатися дружніми фразами із сусідами в ліфті (<code>el ascensor</code>), під’їзді (<code>el portal</code>) та місцевій пекарні (<code>la panadería</code>): <code>¿Qué tal el día?, ¡Qué calor hace hoy!, ¿Vives en el tercero?</code>",
+    "Представлятися як новий сусід і розповідати, на якому поверсі ви живете, вживаючи дієслово <code>vivir en</code> та порядкові числівники від 1-го до 5-го (<code>primero–quinto</code>).",
+    "Розрізняти повну форму числівників (<code>Vivo en el primero / en el tercero</code>) і скорочену форму перед іменником чоловічого роду (<code>el primer piso / el tercer piso</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслово vivir en та поверхи в Іспанії: порядкові числівники 1–5",
+      "notes": [
+        "В Іспанії життя у багатоквартирному будинку (<code>el edificio</code>) дуже дружнє: у під’їзді (<code>el portal</code>) і ліфті (<code>el ascensor</code>) прийнято вітатися й питати, як минає день.",
+        "<strong>1. Правильне дієслово <code>vivir</code> («жити») на <code>-ir</code>:</strong> <code>yo vivo, tú vives, él/ella vive, nosotros vivimos, vosotros vivís, ellos viven</code>. Із поверхом або районом завжди вживаємо прийменник <code>en</code>: <code>Vivo en el tercero</code> («Я живу на третьому поверсі»).",
+        "<strong>2. Порядкові числівники від 1-го до 5-го:</strong> <code>primero</code> (1-й), <code>segundo</code> (2-й), <code>tercero</code> (3-й), <code>cuarto</code> (4-й), <code>quinto</code> (5-й). Коли слово <code>piso</code> («поверх / квартира») опускається, кажемо <code>en el primero, en el segundo, en el tercero…</code>",
+        "<strong>3. Важливе скорочення для 1-го та 3-го:</strong> перед іменником чоловічого роду в однині <code>primero → primer</code> і <code>tercero → tercer</code>: <code>el primer piso</code>, <code>el tercer piso</code>! А нульовий (перший наземний) поверх в Іспанії називається <code>el bajo</code> або <code>la planta baja</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Поверх / особа",
+            "Форма (ES)",
+            "Приклад у розмові (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "yo / tú (vivir)",
+              "vivo en / vives en",
+              "Soy tu nuevo vecino, vivo en el segundo.",
+              "Я твій новий сусід, живу на другому поверсі."
+            ],
+            [
+              "nosotros / vosotros",
+              "vivimos en / vivís en",
+              "¿Vivís en este edificio desde hace mucho?",
+              "Ви давно живете в цьому будинку?"
+            ],
+            [
+              "0-й поверх (наземний)",
+              "el bajo / la planta baja",
+              "La panadería está en el bajo del edificio.",
+              "Пекарня розташована на першому (нульовому) поверсі будинку."
+            ],
+            [
+              "1-й поверх",
+              "el primero / el primer piso",
+              "Vivo en el primero, justo encima del portal.",
+              "Я живу на першому поверсі, одразу над під’їздом."
+            ],
+            [
+              "2-й · 3-й поверх",
+              "el segundo / el tercero (tercer piso)",
+              "¿Vives en el tercero? ¡Qué bien, yo en el cuarto!",
+              "Ти живеш на третьому? Як добре, а я на четвертому!"
+            ],
+            [
+              "4-й · 5-й поверх",
+              "el cuarto / el quinto",
+              "En el quinto piso hay mucha luz todo el día.",
+              "На п’ятому поверсі багато світла цілий день."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! Soy tu nuevo vecino, vivo en el tercero.",
+          "Привіт! Я твій новий сусід, живу на третьому поверсі.",
+          "",
+          "/ˈola ˈsoj tu ˈnweβo βeˈθino ˈβiβo en el teɾˈθeɾo/"
+        ],
+        [
+          "¿A qué piso vas? Yo voy al cuarto, gracias.",
+          "На який поверх ти їдеш? Я їду на четвертий, дякую.",
+          "",
+          "/a ˈke ˈpiso ˈβas ˈʝo ˈβoj al ˈkwaɾto ˈɣɾaθjas/"
+        ],
+        [
+          "Mi piso es el primer piso a la derecha.",
+          "Моя квартира — на першому поверсі праворуч.",
+          "",
+          "/mi ˈpiso ˈes el pɾiˈmeɾ ˈpiso a la ðeˈɾetʃa/"
+        ],
+        [
+          "¿Vivís en el quinto? Entonces usáis mucho el ascensor.",
+          "Ви живете на п’ятому? Тоді ви часто користуєтеся ліфтом.",
+          "",
+          "/biˈβis en el ˈkinto enˈtonθes uˈsajs ˈmutʃo el asθenˈsoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з поверхами в Іспанії!",
+        "body": "В Іспанії наземний поверх — це <strong>0 (<code>el bajo / la planta baja</code>)</strong>, тому <code>el primero</code> відповідає українському 2-му поверху, а <code>el tercero</code> — 4-му! І не забувайте про скорочення перед <code>piso</code>: <code>el <strong>primer</strong> piso</code>, <code>el <strong>tercer</strong> piso</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Затишний іспанський будинок у Валенсії: привітання в ліфті й у під’їзді миттєво створює добрі стосунки із сусідами.",
+        "altText": "Ілюстрація до уроку про знайомство та розмови із сусідами в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Сусідський small talk: ліфт, під’їзд і пекарня біля дому",
+      "notes": [
+        "Три головні місця, де у Валенсії ви точно розговоритеся із сусідами за перші ж дні — це <strong>ліфт (<code>el ascensor</code>)</strong>, <strong>під’їзд (<code>el portal</code>)</strong> і <strong>пекарня на розі (<code>la panadería</code>)</strong>.",
+        "<strong>1. У ліфті:</strong> коли заходите, усміхніться, привітайтеся (<code>¡Hola, buenas!</code>) і натисніть кнопку для сусіда з питанням <code>¿A qué piso vas?</code> («На який поверх ти їдеш?»). Поки ліфт їде, ідеально пасує <code>¿Qué tal el día?</code> («Як день?») або <code>¡Qué calor hace hoy!</code>",
+        "<strong>2. Представлення нового сусіда:</strong> <code>Hola, soy tu nuevo vecino / tu nueva vecina</code> («Привіт, я твій новий сусід / нова сусідка»), <code>Acabo de llegar al edificio</code> («Я щойно переїхав(ла) до будинку»).",
+        "<strong>3. У черзі в пекарні:</strong> в Іспанії обов’язково питають <code>¿Quién es el último?</code> («Хто останній?»). А потім легко перекинутися парою слів: <code>El pan aquí huele genial, ¿verdad?</code> («Хліб тут пахне чудово, правда?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Місце",
+            "Фраза сусідові (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "У ліфті (el ascensor)",
+              "¡Buenas! ¿A qué piso vas? ¿Al tercero?",
+              "Вітаю! На який поверх їдеш? На третій?"
+            ],
+            [
+              "У під’їзді (el portal)",
+              "¡Hola! Soy tu nueva vecina, vivo en el segundo.",
+              "Привіт! Я твоя нова сусідка, живу на другому поверсі."
+            ],
+            [
+              "Короткий small talk",
+              "¿Qué tal el día? ¡Qué calor hace hoy en Valencia!",
+              "Як проходить день? Яка сьогодні спека у Валенсії!"
+            ],
+            [
+              "У пекарні (la panadería)",
+              "¡Hola, buenas! ¿Quién es el último? Qué bien huele el pan.",
+              "Добрий день! Хто останній? Як смачно пахне хліб."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola, buenas! ¿Qué tal el día hoy?",
+          "Привіт, вітаю! Як сьогодні проходить день?",
+          "",
+          "/ˈola ˈβwenas ˈke ˈtal el ˈdia ˈoj/"
+        ],
+        [
+          "¡Uf, qué calor hace hoy! Menos mal que ya estamos en casa.",
+          "Ох, яка сьогодні спека! Добре, що ми вже вдома.",
+          "",
+          "/ˈuf ˈke kaˈloɾ ˈaθe ˈoj ˈmenos ˈmal ke ˈʝa esˈtamos eŋ ˈkasa/"
+        ],
+        [
+          "Perdona, ¿quién es el último en la panadería?",
+          "Вибачте, хто останній у черзі в пекарні?",
+          "",
+          "/peɾˈðona ˈkjen ˈes el ˈultimo en la panaðeˈɾia/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Універсальне сусідське вітання «¡Buenas!»",
+        "body": "В Іспанії в ліфті, під’їзді й маленьких крамницях дуже часто кажуть просто <code>¡Buenas!</code> — це тепле скорочення від <code>¡Buenos días / Buenas tardes!</code>, яке працює в будь-яку годину дня."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 слів для розмов із сусідами та в під’їзді",
+      "notes": [
+        "13 слів і фраз для привітань у ліфті, знайомства із сусідами та розмови в пекарні біля дому.",
+        "Зверніть увагу на кастильську вимову <code>/θ/</code> у <code>vecino</code>, <code>ascensor</code> і <code>tercero</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el vecino / la vecina",
+              "сусід / сусідка",
+              "ім. ч. / ж. р.",
+              "/el βeˈθino/",
+              "Nuestros vecinos del cuarto son muy amables."
+            ],
+            [
+              "el ascensor",
+              "ліфт",
+              "ім. ч. р.",
+              "/el asθenˈsoɾ/",
+              "Hoy el ascensor funciona muy bien."
+            ],
+            [
+              "el portal",
+              "під’їзд, вхід у будинок",
+              "ім. ч. р.",
+              "/el poɾˈtal/",
+              "Nos vemos en el portal en cinco minutos."
+            ],
+            [
+              "la escalera",
+              "сходи",
+              "ім. ж. р.",
+              "/la eskaˈleɾa/",
+              "Vivo en el primero y subo por la escalera."
+            ],
+            [
+              "el piso",
+              "поверх; квартира",
+              "ім. ч. р.",
+              "/el ˈpiso/",
+              "¿En qué piso vives tú?"
+            ],
+            [
+              "el bajo",
+              "нульовий (наземний) поверх",
+              "ім. ч. р.",
+              "/el ˈβaxo/",
+              "La panadería está en el bajo."
+            ],
+            [
+              "primero / segundo / tercero",
+              "перший / другий / третій",
+              "числ.",
+              "/pɾiˈmeɾo seˈɣundo teɾˈθeɾo/",
+              "Yo vivo en el tercero y Marta en el segundo."
+            ],
+            [
+              "cuarto / quinto",
+              "четвертий / п’ятий",
+              "числ.",
+              "/ˈkwaɾto ˈkinto/",
+              "Mis amigos viven en el quinto piso."
+            ],
+            [
+              "vivir en",
+              "жити в / на",
+              "дієсл.",
+              "/biˈβiɾ en/",
+              "Vivimos en un edificio tranquilo de Valencia."
+            ],
+            [
+              "la panadería",
+              "пекарня",
+              "ім. ж. р.",
+              "/la panaðeˈɾia/",
+              "Compro el pan cada mañana en la panadería de abajo."
+            ],
+            [
+              "¿qué tal el día?",
+              "як проходить день?",
+              "вираз",
+              "/ˈke ˈtal el ˈdia/",
+              "¡Hola, vecina! ¿Qué tal el día?"
+            ],
+            [
+              "¡buenas!",
+              "вітаю! (добридень)",
+              "вітання",
+              "/ˈbwenas/",
+              "¡Buenas! ¿Subes en el ascensor?"
+            ],
+            [
+              "¿quién es el último?",
+              "хто останній (у черзі)?",
+              "вираз",
+              "/ˈkjen ˈes el ˈultimo/",
+              "Hola, ¿quién es el último para el pan?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivo en el primer piso y casi siempre subo por la escalera.",
+          "Я живу на першому поверсі й майже завжди піднімаюся сходами.",
+          "",
+          "/ˈβiβo en el pɾiˈmeɾ ˈpiso i ˈkasi ˈsjempɾe ˈsuβo poɾ la eskaˈleɾa/"
+        ],
+        [
+          "Mi vecina del segundo trabaja cerca del centro.",
+          "Моя сусідка з другого поверху працює неподалік від центру.",
+          "",
+          "/mi βeˈθina ðel seˈɣundo tɾaˈβaxa ˈθeɾka ðel ˈθentɾo/"
+        ],
+        [
+          "La panadería de la esquina tiene unas barras buenísimas.",
+          "У пекарні на розі надзвичайно смачні багети.",
+          "",
+          "/la panaðeˈɾia ðe la esˈkina ˈtjene ˈunas ˈbaras bweˈnisimas/"
+        ],
+        [
+          "Si necesitas cualquier cosa, llama al tercero izquierda.",
+          "Якщо тобі щось знадобиться, дзвони в квартиру на третьому ліворуч.",
+          "",
+          "/si neθeˈsitas kwalˈkjeɾ ˈkosa ˈʎama al teɾˈθeɾo iθˈkjeɾða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Як в Іспанії називають номер квартири?",
+        "body": "Часто замість номерів квартир на дверях пишуть поверх і сторону: <code>tercero izquierda</code> (3-й ліворуч) або <code>segundo derecha</code> (2-й праворуч), або літери <code>3º A / 3º B</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Знайомство з сусідкою в ліфті у Валенсії",
+      "notes": [
+        "Андрій щойно заїхав у нову квартиру в районі Русафа у Валенсії. Вранці з пакетом свіжого хліба з пекарні він заходить у під’їзд і зустрічає в ліфті сусідку Елену."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola, buenas! ¿Subes? Te aguanto la puerta del ascensor.",
+          "translation": "Привіт, вітаю! Піднімаєшся? Я притримаю тобі двері ліфта.",
+          "note": "Дружнє сусідське <code>¡Hola, buenas!</code> у під’їзді."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Ay, muchas gracias! ¡Qué calor hace hoy ya por la mañana!",
+          "translation": "Ой, дуже дякую! Яка сьогодні спека вже з самого ранку!",
+          "note": "Класичний коментар про спеку у Валенсії: <code>¡Qué calor hace hoy!</code>"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Sí, muchísimo! ¿A qué piso vas?",
+          "translation": "Так, страшенна! На який поверх ти їдеш?",
+          "note": "Корисне питання в ліфті: <code>¿A qué piso vas?</code>"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Al cuarto, por favor. Oye, ¿eres nuevo en el edificio? No te conozco todavía.",
+          "translation": "На четвертий, будь ласка. Слухай, ти новий у будинку? Я тебе ще не знаю.",
+          "note": "<code>Al cuarto</code> (<code>a + el cuarto</code>) і тепле знайомство."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Sí, soy tu nuevo vecino, me llamo Andriy. Vivo en el tercero desde el lunes.",
+          "translation": "Так, я твій новий сусід, мене звати Андрій. Я живу на третьому поверсі з понеділка.",
+          "note": "Представлення: <code>Soy tu nuevo vecino</code> + <code>Vivo en el tercero</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Encantada, Andriy! Yo soy Elena. Veo que ya conoces la panadería del bajo, ¡el pan huele genial!",
+          "translation": "Дуже приємно, Андрію! Я — Елена. Бачу, ти вже знаєш пекарню на першому поверсі, хліб чудово пахне!",
+          "note": "<code>la panadería del bajo</code> («пекарня на нульовому поверсі»)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Sí, está riquísimo! Bueno, aquí es el tercero. ¡Que tengas un buen día, Elena!",
+          "translation": "Так, він дуже смачний! Ну що ж, ось і третій. Гарного дня, Елено!",
+          "note": "Тепле прощання із сусідкою: <code>¡Que tengas un buen día!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культура «barrio» у Валенсії",
+        "body": "В іспанських районах на кшталт валенсійської Русафи сусіди справді знають одне одного в обличчя: коротке <code>¡Hola, buenas!</code> у <code>portal</code> і тепла розмова в місцевій <code>panadería</code> — найкращий спосіб швидко відчути себе як удома."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el vecino / la vecina",
+      "el ascensor",
+      "el portal",
+      "la escalera",
+      "el piso",
+      "el bajo",
+      "primero / primer",
+      "segundo",
+      "tercero / tercer",
+      "cuarto",
+      "quinto",
+      "la panadería"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Hola! Soy tu nuevo vecino, ___ en el tercero. (vivir)",
+        "solution": "vivo",
+        "accepted": [
+          "vivo"
+        ],
+        "hint": "Форма 1-ї особи однини (<code>yo</code>) від правильного дієслова <code>vivir</code>.",
+        "explanation": "<code>Yo vivo en el tercero</code> — «Я живу на третьому поверсі»."
+      },
+      {
+        "prompt": "Perdona, ¿___ en este edificio o vienes de visita? (vivir, tú)",
+        "solution": "vives",
+        "accepted": [
+          "vives"
+        ],
+        "hint": "Форма 2-ї особи однини (<code>tú</code>) від <code>vivir</code>.",
+        "explanation": "<code>¿Vives en este edificio?</code> — «Ти живеш у цьому будинку?»."
+      },
+      {
+        "prompt": "La panadería está en el ___ , justo al lado del portal.",
+        "solution": "bajo",
+        "accepted": [
+          "bajo"
+        ],
+        "hint": "Так в Іспанії називають наземний (нульовий) поверх будинку.",
+        "explanation": "<code>En el bajo</code> — «на нульовому (наземному) поверсі»."
+      },
+      {
+        "prompt": "Mi amigo vive en el ___ piso, encima de la tienda. (3-й)",
+        "solution": "tercer",
+        "accepted": [
+          "tercer"
+        ],
+        "hint": "Перед іменником чоловічого роду <code>piso</code> слово <code>tercero</code> скорочується.",
+        "explanation": "<code>El tercer piso</code> (скорочення <code>tercero → tercer</code> перед іменником ч. р.)."
+      },
+      {
+        "prompt": "Hoy subimos en el ___ porque llevamos bolsas pesadas.",
+        "solution": "ascensor",
+        "accepted": [
+          "ascensor"
+        ],
+        "hint": "Іспанське слово для «ліфта».",
+        "explanation": "<code>Subir en el ascensor</code> — «підніматися ліфтом»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Привіт! Я твій новий сусід, живу на третьому поверсі.",
+        "solution": "¡Hola! Soy tu nuevo vecino, vivo en el tercero.",
+        "accepted": [
+          "¡Hola! Soy tu nuevo vecino, vivo en el tercero.",
+          "Hola, soy tu nuevo vecino, vivo en el tercero.",
+          "¡Hola! Soy tu nuevo vecino y vivo en el tercero."
+        ],
+        "hint": "<code>Soy tu nuevo vecino</code> + <code>vivo en el tercero</code>.",
+        "explanation": "Природне знайомство із сусідом у під’їзді чи ліфті."
+      },
+      {
+        "prompt": "Як проходить день? Яка сьогодні спека!",
+        "solution": "¿Qué tal el día? ¡Qué calor hace hoy!",
+        "accepted": [
+          "¿Qué tal el día? ¡Qué calor hace hoy!",
+          "¿Qué tal el día? Qué calor hace hoy."
+        ],
+        "hint": "<code>¿Qué tal el día?</code> + <code>¡Qué calor hace hoy!</code>.",
+        "explanation": "Дві найчастіші фрази для короткої розмови в ліфті."
+      },
+      {
+        "prompt": "На який поверх ти їдеш? Я їду на п’ятий.",
+        "solution": "¿A qué piso vas? Yo voy al quinto.",
+        "accepted": [
+          "¿A qué piso vas? Yo voy al quinto.",
+          "¿A qué piso vas? Voy al quinto."
+        ],
+        "hint": "<code>¿A qué piso vas?</code> + <code>al quinto</code>.",
+        "explanation": "У ліфті ввічливо питають поверх, щоб натиснути кнопку."
+      },
+      {
+        "prompt": "Ми живемо на першому поверсі й піднімаємося сходами.",
+        "solution": "Vivimos en el primer piso y subimos por la escalera.",
+        "accepted": [
+          "Vivimos en el primer piso y subimos por la escalera.",
+          "Vivimos en el primero y subimos por la escalera."
+        ],
+        "hint": "<code>vivimos en el primer piso</code> + <code>la escalera</code>.",
+        "explanation": "Перед <code>piso</code> вживається скорочена форма <code>primer</code>."
+      },
+      {
+        "prompt": "Вибачте, хто останній у пекарні?",
+        "solution": "Perdona, ¿quién es el último en la panadería?",
+        "accepted": [
+          "Perdona, ¿quién es el último en la panadería?",
+          "Perdone, ¿quién es el último en la panadería?"
+        ],
+        "hint": "<code>¿Quién es el último…?</code> + <code>la panadería</code>.",
+        "explanation": "Обов’язкова фраза етикету в іспанських крамничках і пекарнях."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Поверхи в Іспанії та дієслово vivir en",
+      "items": [
+        {
+          "term": "vivo / vives / vive / vivimos / vivís / viven en",
+          "meaning": "жити (у будинку, районі, на поверсі)"
+        },
+        {
+          "term": "el bajo (la planta baja)",
+          "meaning": "нульовий / наземний поверх"
+        },
+        {
+          "term": "el primero / el primer piso",
+          "meaning": "перший поверх (понад наземним)"
+        },
+        {
+          "term": "el segundo / el tercero (el tercer piso)",
+          "meaning": "другий / третій поверх"
+        },
+        {
+          "term": "el cuarto / el quinto",
+          "meaning": "четвертий / п’ятий поверх"
+        }
+      ]
+    },
+    {
+      "title": "Сусідський small talk у ліфті та пекарні",
+      "items": [
+        {
+          "term": "¡Hola, buenas! ¿Qué tal el día?",
+          "meaning": "Вітаю! Як проходить день?"
+        },
+        {
+          "term": "Soy tu nuevo vecino / tu nueva vecina",
+          "meaning": "Я твій новий сусід / твоя нова сусідка"
+        },
+        {
+          "term": "¿A qué piso vas?",
+          "meaning": "На який поверх ти їдеш?"
+        },
+        {
+          "term": "el ascensor · el portal · la escalera · la panadería",
+          "meaning": "ліфт · під’їзд · сходи · пекарня"
+        },
+        {
+          "term": "¿Quién es el último?",
+          "meaning": "Хто останній у черзі?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно сказати іспанською «Я живу на третьому поверсі» (зі словом piso)?",
+      "options": [
+        "Vivo en el tercero piso.",
+        "Vivo en el tercer piso.",
+        "Vivo a el tercer piso.",
+        "Vives en el tercero piso."
+      ],
+      "answer": 1,
+      "why": "Перед іменником чоловічого роду <code>piso</code> числівник <code>tercero</code> скорочується до <code>tercer</code>: <code>Vivo en el tercer piso</code>."
+    },
+    {
+      "prompt": "Що в іспанському будинку означає «el bajo»?",
+      "options": [
+        "П’ятий поверх",
+        "Ліфт",
+        "Наземний (нульовий) поверх",
+        "Дах будинку"
+      ],
+      "answer": 2,
+      "why": "<code>El bajo</code> (або <code>la planta baja</code>) — це нульовий, наземний поверх."
+    },
+    {
+      "prompt": "Яке запитання ввічливо поставити сусідові в ліфті, щоб натиснути потрібну кнопку?",
+      "options": [
+        "¿Quién es el último?",
+        "¿A qué piso vas?",
+        "¿Dónde está la panadería?",
+        "¿Qué hora es?"
+      ],
+      "answer": 1,
+      "why": "<code>¿A qué piso vas?</code> («На який поверх ти їдеш?») — найприродніша фраза в ліфті."
+    },
+    {
+      "prompt": "Оберіть правильну форму дієслова vivir: «¿Vosotros ___ en el cuarto?»",
+      "options": [
+        "vivimos",
+        "viven",
+        "vivís",
+        "vives"
+      ],
+      "answer": 2,
+      "why": "Для <code>vosotros</code> правильна форма дієслова <code>vivir</code> — <code>vivís</code>."
+    },
+    {
+      "prompt": "Коли ви заходите в маленьку іспанську пекарню й бачите кількох людей, що варто запитати?",
+      "options": [
+        "¿Quién es el último?",
+        "¿Vives en el portal?",
+        "¿Subes por la escalera?",
+        "¿Tienes un ascensor?"
+      ],
+      "answer": 0,
+      "why": "В іспанських крамницях і пекарнях чергу завжди визначають запитанням <code>¿Quién es el último?</code> («Хто останній?»)."
+    }
+  ],
+  "mission": {
+    "title": "Місія у Валенсії: познайомтеся із сусідом у ліфті",
+    "prompt": "<p>Уявіть, що ви щойно переїхали в нову квартиру у Валенсії й уперше зустрічаєте сусіда в ліфті свого під’їзду. Напишіть короткий діалог (5–6 реплік):</p><ol><li>Привітайтеся (<code>¡Hola, buenas!</code>) і поставте легке питання про день або погоду (<code>¿Qué tal el día?</code> або <code>¡Qué calor hace hoy!</code>).</li><li>Запитайте, на який поверх їде сусід (<code>¿A qué piso vas?</code>), і представтеся як новий сусід, назвавши свій поверх від 1-го до 5-го (<code>Soy tu nuevo vecino / nueva vecina, vivo en el…</code>).</li><li>Згадайте місцеву пекарню або під’їзд (<code>la panadería / el portal / el ascensor</code>) і тепло попрощайтеся.</li></ol>",
+    "criteria": [
+      "Правильно вжито дієслово vivir en та щонайменше два порядкові числівники від 1-го до 5-го (з урахуванням primer/tercer перед piso).",
+      "Використано природні сусідські фрази для ліфта й знайомства (¡Hola, buenas!, ¿A qué piso vas?, Soy tu nuevo vecino/a).",
+      "Діалог звучить дружньо, ввічливо й відповідає рівню CEFR A1."
+    ]
+  }
+}

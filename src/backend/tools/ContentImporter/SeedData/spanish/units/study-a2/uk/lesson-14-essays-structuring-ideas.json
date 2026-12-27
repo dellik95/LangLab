@@ -1,0 +1,619 @@
+{
+  "place": "Alcalá de Henares, España",
+  "heroImage": "/images/cities/alcala.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Будувати коротке університетське есе (<code>la redacción / el ensayo corto</code>) із чіткою структурою: <code>introducción</code>, аргументи з <code>ejemplos</code> та <code>conclusión</code>.",
+    "Логічно поєднувати думки базовими конекторами рівня A2: <code>en primer lugar, además, por ejemplo, sin embargo, por eso, por último</code>.",
+    "Порівнювати дві точки зору просто й без перевантаження за допомогою <code>por un lado / por otro lado</code> та <code>en mi opinión</code>.",
+    "Уникати типових помилок пунктуації та дублювання сполучників в іспанських письмових роботах."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Конектори для есе: як зв’язати аргументи, контраст і висновок",
+      "notes": [
+        "Секрет переконливого короткого есе (<code>la redacción</code>) на рівні A2 — не довгі складні речення, а п’ять прозорих логічних містків (<code>conectores</code>), які ведуть читача від першої думки до висновку.",
+        "<strong>Порядок і додавання:</strong> починайте аргументи з <code>En primer lugar, …</code> («По-перше, …»), додавайте наступний доказ через <code>Además, …</code> («Крім того, …») та ілюструйте його за допомогою <code>Por ejemplo, …</code> («Наприклад, …»).",
+        "<strong>Контраст і наслідок:</strong> щоб м’яко показати інший бік питання, вживайте <code>Sin embargo, …</code> («Проте / Однак, …»), а щоб вивести результат або причину вашої позиції — <code>Por eso, …</code> («Тому / Через це, …»).",
+        "<strong>Фінал:</strong> завершуйте останній аргумент або все есе зв’язками <code>Por último, …</code> («Нарешті / Наостанок, …») або <code>En conclusión, …</code>. Пам’ятайте: після всіх цих конекторів в іспанській ставиться <strong>кома</strong>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Логічна роль",
+            "Конектор (ES)",
+            "Значення (UK)",
+            "Приклад в есе (ES)"
+          ],
+          "rows": [
+            [
+              "Почати список ідей",
+              "En primer lugar, …",
+              "По-перше, …",
+              "En primer lugar, estudiar en grupo motiva mucho."
+            ],
+            [
+              "Додати аргумент",
+              "Además, …",
+              "Крім того, …",
+              "Además, permite compartir apuntes y dudas."
+            ],
+            [
+              "Навести приклад",
+              "Por ejemplo, …",
+              "Наприклад, …",
+              "Por ejemplo, preparamos juntos el examen final."
+            ],
+            [
+              "Показати контраст",
+              "Sin embargo, …",
+              "Проте / Однак, …",
+              "Sin embargo, a veces es difícil concentrarse."
+            ],
+            [
+              "Показати наслідок",
+              "Por eso, …",
+              "Тому / Через це, …",
+              "Por eso, prefiero combinar estudio solo y en grupo."
+            ],
+            [
+              "Завершити",
+              "Por último, …",
+              "Наостанок / Нарешті, …",
+              "Por último, cada estudiante debe elegir su ritmo."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En primer lugar, las clases presenciales facilitan la participación diaria.",
+          "По-перше, очні заняття полегшують щоденну участь у роботі.",
+          "",
+          "/em pɾiˈmeɾ luˈɣaɾ las ˈklases pɾesenˈθjales faθiˈlitan la paɾtiθipaˈθjon ˈdjaɾja/"
+        ],
+        [
+          "Además, puedes hablar con el profesor justo después de la clase.",
+          "Крім того, ти можеш поговорити з викладачем одразу після пари.",
+          "",
+          "/aðeˈmas ˈpweðes aˈβlaɾ kon el pɾofeˈsoɾ ˈxusto ðesˈpwes de la ˈklase/"
+        ],
+        [
+          "Las clases online son muy cómodas; sin embargo, falta el contacto directo.",
+          "Онлайн-заняття дуже зручні; проте бракує живого контакту.",
+          "",
+          "/las ˈklases onˈlajn som ˈmuj ˈkomoðas sin emˈbaɾɣo ˈfalta el konˈtakto ðiˈɾekto/"
+        ],
+        [
+          "Por eso, en mi opinión, el modelo híbrido es la mejor solución.",
+          "Тому, на мою думку, гібридна модель — найкраще рішення.",
+          "",
+          "/poɾ ˈeso em mi opiˈnjon el moˈðelo ˈiβɾiðo ˈes la meˈxoɾ soluˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не поєднуйте «pero» і «sin embargo» поруч!",
+        "body": "Оберіть щось одне: або коротке розмовне <code>pero</code>, або більш академічне <code>sin embargo</code> (з комою після нього). Фраза <code>pero sin embargo</code> в іспанській вважається помилкою повтору."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університет Алькала-де-Енарес: структуруємо коротке есе від introducción до conclusión.",
+        "altText": "Ілюстрація до уроку про написання коротких есе та побудову аргументів в Алькала-де-Енарес"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Три абзаци — ідеальний скелет есе рівня A2",
+      "notes": [
+        "У короткій письмовій роботі на 120–150 слів не намагайтеся охопити десять ідей одразу. Чіткий триабзацний формат завжди отримує високу оцінку в іспанських університетах.",
+        "<strong>1. Вступ (<code>la introducción</code>, 2–3 речення):</strong> окресліть тему й питання есе (<code>Hoy en día muchos estudiantes…</code>) і коротко скажіть, про що писатимете.",
+        "<strong>2. Основна частина (<code>el desarrollo</code>, 1–2 короткі абзаци):</strong> дайте два чіткі <code>argumentos</code> із конкретним <code>ejemplo</code>. Якщо порівнюєте дві позиції, використайте пару <code>Por un lado, … Por otro lado, …</code> або <code>Sin embargo, …</code>.",
+        "<strong>3. Висновок (<code>la conclusión</code>, 2 речення):</strong> підсумуйте свою думку через <code>Por último, …</code>, <code>Por eso, …</code> або <code>En conclusión, en mi opinión…</code> — без абсолютно нових аргументів наприкінці."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Частина есе",
+            "Готова фраза (ES)",
+            "Мета абзацу (UK)"
+          ],
+          "rows": [
+            [
+              "Introducción",
+              "Hoy en día existe un debate sobre…",
+              "Представити актуальність теми."
+            ],
+            [
+              "Argumento 1 + Ejemplo",
+              "En primer lugar, … Por ejemplo, …",
+              "Дати перший аргумент і конкретний приклад."
+            ],
+            [
+              "Argumento 2 / Contraste",
+              "Además, … / Sin embargo, …",
+              "Посилити позицію або показати інший бік."
+            ],
+            [
+              "Conclusión",
+              "Por último / Por eso, en mi opinión…",
+              "Чітко підсумувати власну точку зору."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En la introducción presento el debate sobre los libros digitales y de papel.",
+          "У вступі я представляю дискусію про цифрові та паперові книжки.",
+          "",
+          "/en la intɾoðukˈθjon pɾeˈsento el deˈβate ˈsoβɾe los ˈliβɾos dixiˈtales i ðe paˈpel/"
+        ],
+        [
+          "Por un lado, el libro digital pesa menos; por otro lado, cansa más la vista.",
+          "З одного боку, електронна книжка важить менше; з іншого боку, вона більше втомлює очі.",
+          "",
+          "/poɾ un ˈlaðo el ˈliβɾo ðixiˈtal ˈpesa ˈmenos poɾ ˈotɾo ˈlaðo ˈkansa ˈmas la ˈβista/"
+        ],
+        [
+          "Por último, una buena conclusión debe responder directamente a la pregunta inicial.",
+          "Нарешті, гарний висновок має прямо відповідати на початкове питання.",
+          "",
+          "/poɾ ˈultimo ˈuna ˈβwena konkluˈsjon ˈdeβe responˈdeɾ diɾektaˈmente a la pɾeˈɣunta iniˈθjal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Простий спосіб висловити думку без складних граматичних пасток",
+        "body": "На рівні A2 найбезпечніше вживати <code>En mi opinión, …</code>, <code>Creo que…</code> або <code>Pienso que…</code> із <strong>звичайним індикативом</strong>: <code>Creo que este argumento es muy sólido</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів і зв’язок для есе",
+      "notes": [
+        "Запам’ятайте ці 12 слів і конекторів — вони перетворюють набір окремих речень на стрункий академічний текст.",
+        "Звертайте увагу на наголоси в <code>introducción</code>, <code>conclusión</code>, <code>además</code> і <code>por último</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la redacción",
+              "письмова робота, коротке есе",
+              "ім. (ж.)",
+              "/la reðakˈθjon/",
+              "El viernes entrego una redacción de ciento cincuenta palabras."
+            ],
+            [
+              "la introducción",
+              "вступ",
+              "ім. (ж.)",
+              "/la intɾoðukˈθjon/",
+              "La introducción presenta el tema en dos frases."
+            ],
+            [
+              "la conclusión",
+              "висновок",
+              "ім. (ж.)",
+              "/la konkluˈsjon/",
+              "En la conclusión resumo mi postura personal."
+            ],
+            [
+              "el argumento",
+              "аргумент, доказ",
+              "ім. (ч.)",
+              "/el aɾɣuˈmento/",
+              "Necesito un segundo argumento más convincente."
+            ],
+            [
+              "el ejemplo",
+              "приклад",
+              "ім. (ч.)",
+              "/el eˈxemplo/",
+              "Un buen ejemplo hace el texto mucho más claro."
+            ],
+            [
+              "en primer lugar",
+              "по-перше",
+              "конектор",
+              "/em pɾiˈmeɾ luˈɣaɾ/",
+              "En primer lugar, quiero hablar de las ventajas."
+            ],
+            [
+              "además",
+              "крім того, також",
+              "конектор",
+              "/aðeˈmas/",
+              "Además, la biblioteca abre todos los sábados."
+            ],
+            [
+              "sin embargo",
+              "проте, однак",
+              "конектор",
+              "/sin emˈbaɾɣo/",
+              "El curso es exigente; sin embargo, aprendemos mucho."
+            ],
+            [
+              "por eso",
+              "тому, через це",
+              "конектор",
+              "/poɾ ˈeso/",
+              "Tengo examen mañana; por eso, estudio hoy en casa."
+            ],
+            [
+              "por último",
+              "нарешті, наостанок",
+              "конектор",
+              "/poɾ ˈultimo/",
+              "Por último, recomiendo leer el texto dos veces."
+            ],
+            [
+              "comparar",
+              "порівнювати",
+              "дієсл. (-ar)",
+              "/kompaˈɾaɾ/",
+              "En este párrafo comparo dos puntos de vista."
+            ],
+            [
+              "la opinión",
+              "думка, погляд",
+              "ім. (ж.)",
+              "/la opiˈnjon/",
+              "En mi opinión, los ejemplos prácticos son esenciales."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi redacción tiene una introducción breve, dos argumentos y una conclusión.",
+          "Моє есе має короткий вступ, два аргументи й висновок.",
+          "",
+          "/mi reðakˈθjon ˈtjene ˈuna intɾoðukˈθjon ˈbɾeβe ˈdos aɾɣuˈmentos j ˈuna konkluˈsjon/"
+        ],
+        [
+          "Es muy útil comparar ventajas y desventajas antes de dar tu opinión.",
+          "Дуже корисно порівняти переваги й недоліки, перш ніж висловити свою думку.",
+          "",
+          "/ˈes ˈmuj ˈutil kompaˈɾaɾ benˈtaxas i ðesβenˈtaxas ˈantes de ˈðaɾ tu opiˈnjon/"
+        ],
+        [
+          "Por ejemplo, en Alcalá muchos estudiantes van andando a la facultad.",
+          "Наприклад, в Алькалі багато студентів ходять на факультет пішки.",
+          "",
+          "/poɾ eˈxemplo en alkaˈla ˈmutʃos estuˈðjantes ˈban anˈdando a la fakulˈtað/"
+        ],
+        [
+          "Sin embargo, no todos los estudiantes tienen el mismo horario.",
+          "Проте не всі студенти мають однаковий розклад.",
+          "",
+          "/sin emˈbaɾɣo ˈno ˈtoðos los estuˈðjantes ˈtjenen el ˈmismo oˈɾaɾjo/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Перевіряємо структуру есе у дворику Університету Алькали",
+      "notes": [
+        "Тарас і Лусія сидять в історичному дворику <code>Patio de Santo Tomás</code> в Університеті Алькала-де-Енарес і перед здачею переглядають коротку <code>redacción</code> Тараса."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "Lucía, ¿puedes echar un vistazo rápido a mi redacción sobre estudiar en una ciudad pequeña?",
+          "translation": "Лусіє, можеш швидко глянути моє есе про навчання в невеликому місті?",
+          "note": "<code>echar un vistazo</code> — природний вираз «кинути оком / швидко переглянути»."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Claro! A ver… La introducción está muy clara, enseguida se entiende el tema.",
+          "translation": "Звісно! Гляньмо… Вступ дуже чіткий, одразу зрозуміла тема.",
+          "note": "<code>A ver…</code> — дуже часта іспанська фраза перед перевіркою чогось."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Genial. En el segundo párrafo uso «en primer lugar» y «además» para dar dos argumentos y un ejemplo de Alcalá.",
+          "translation": "Чудово. У другому абзаці я вживаю «en primer lugar» і «además», щоб навести два аргументи й приклад з Алькали.",
+          "note": "Зв’язка <code>en primer lugar</code> + <code>además</code> + <code>ejemplo</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Me gusta mucho ese orden. Solo te falta comparar un poco el otro punto de vista.",
+          "translation": "Мені дуже подобається цей порядок. Тобі бракує лише трохи порівняти іншу точку зору.",
+          "note": "<code>comparar el otro punto de vista</code> — показати баланс в есе."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Tienes razón. Puedo añadir: «Sin embargo, las ciudades grandes ofrecen más actividades culturales».",
+          "translation": "Ти маєш рацію. Я можу додати: «Проте великі міста пропонують більше культурних подій».",
+          "note": "<code>Sin embargo, …</code> м’яко вводить контраст."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Perfecto! Y luego conectas con «por eso» hacia tu conclusión. Así queda redondo.",
+          "translation": "Ідеально! А потім поєднуєш через «por eso» зі своїм висновком. Так виходить бездоганно.",
+          "note": "<code>quedar redondo</code> — іспанський ідіоматичний вираз «вийти ідеально, завершено»."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Mil gracias! Por último, reviso las tildes y lo subo antes de las ocho.",
+          "translation": "Дуже дякую! Наостанок перевірю знаки наголосу й завантажу його до восьмої.",
+          "note": "<code>Por último, …</code> + <code>las tildes</code> (знаки графічного наголосу)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Алькала-де-Енарес — батьківщина Сервантеса й місто Премії Сервантеса",
+        "body": "В історичному <code>Paraninfo</code> Університету Алькали щороку 23 квітня вручають <code>Premio Cervantes</code> — найпрестижнішу літературну премію іспаномовного світу. Містечко за 35 хвилин потягом від Мадрида вважають одним із найкрасивіших студентських кампусів Іспанії."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la redacción",
+      "la introducción",
+      "la conclusión",
+      "el argumento",
+      "el ejemplo",
+      "en primer lugar",
+      "además",
+      "sin embargo",
+      "por eso",
+      "por último",
+      "comparar",
+      "en mi opinión"
+    ],
+    "gaps": [
+      {
+        "prompt": "___, quiero explicar por qué me gusta estudiar en bibliotecas silenciosas. (по-перше)",
+        "solution": "En primer lugar",
+        "accepted": [
+          "En primer lugar",
+          "en primer lugar"
+        ],
+        "hint": "Конектор для першого аргументу в переліку.",
+        "explanation": "<code>En primer lugar, …</code> відкриває перший аргумент в есе."
+      },
+      {
+        "prompt": "El piso compartido es económico. ___, está a cinco minutos de la facultad. (крім того)",
+        "solution": "Además",
+        "accepted": [
+          "Además",
+          "además"
+        ],
+        "hint": "Конектор додавання з тильдою на останньому складі.",
+        "explanation": "<code>Además, …</code> додає другий аргумент на користь тієї ж ідеї."
+      },
+      {
+        "prompt": "Me encantan las clases online; ___, prefiero hablar en persona con mis compañeros. (проте)",
+        "solution": "sin embargo",
+        "accepted": [
+          "sin embargo",
+          "Sin embargo"
+        ],
+        "hint": "Академічний конектор контрасту з двох слів.",
+        "explanation": "<code>sin embargo</code> вводить протиставлення між двома думками."
+      },
+      {
+        "prompt": "Mañana entregamos la redacción final; ___, hoy revisamos todos los párrafos. (тому / через це)",
+        "solution": "por eso",
+        "accepted": [
+          "por eso",
+          "Por eso"
+        ],
+        "hint": "Конектор наслідку: прийменник <code>por</code> + <code>eso</code>.",
+        "explanation": "<code>por eso</code> показує логічний наслідок попереднього речення."
+      },
+      {
+        "prompt": "___, en mi opinión conviene preparar siempre un esquema antes de escribir. (нарешті / наостанок)",
+        "solution": "Por último",
+        "accepted": [
+          "Por último",
+          "por último"
+        ],
+        "hint": "Фінальний конектор із тильдою на <code>ú</code>.",
+        "explanation": "<code>Por último, …</code> сигналізує про завершальний пункт або підсумок."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У вступі я представляю тему свого есе.",
+        "solution": "En la introducción presento el tema de mi redacción.",
+        "accepted": [
+          "En la introducción presento el tema de mi redacción.",
+          "En la introducción presento el tema de mi ensayo."
+        ],
+        "hint": "<code>En la introducción</code> + <code>presento el tema de mi redacción</code>.",
+        "explanation": "<code>La introducción</code> + <code>la redacción</code> (коротке навчальне есе)."
+      },
+      {
+        "prompt": "По-перше, я хочу навести дуже чіткий аргумент.",
+        "solution": "En primer lugar, quiero dar un argumento muy claro.",
+        "accepted": [
+          "En primer lugar, quiero dar un argumento muy claro.",
+          "En primer lugar, quiero presentar un argumento muy claro."
+        ],
+        "hint": "<code>En primer lugar,</code> + <code>quiero dar un argumento muy claro</code>.",
+        "explanation": "В іспанській природно звучить <code>dar un argumento</code> або <code>presentar un argumento</code>."
+      },
+      {
+        "prompt": "Крім того, ми можемо додати приклад із нашого факультету.",
+        "solution": "Además, podemos añadir un ejemplo de nuestra facultad.",
+        "accepted": [
+          "Además, podemos añadir un ejemplo de nuestra facultad.",
+          "Además, podemos incluir un ejemplo de nuestra facultad."
+        ],
+        "hint": "<code>Además,</code> + <code>podemos añadir un ejemplo de nuestra facultad</code>.",
+        "explanation": "Після <code>Además,</code> ставимо кому; «додати приклад» — <code>añadir / incluir un ejemplo</code>."
+      },
+      {
+        "prompt": "Навчання вдома економить час; проте я волію ходити на заняття.",
+        "solution": "Estudiar en casa ahorra tiempo; sin embargo, prefiero ir a clase.",
+        "accepted": [
+          "Estudiar en casa ahorra tiempo; sin embargo, prefiero ir a clase.",
+          "Estudiar en casa ahorra tiempo, sin embargo, prefiero ir a clase."
+        ],
+        "hint": "<code>Estudiar en casa ahorra tiempo;</code> + <code>sin embargo, prefiero ir a clase</code>.",
+        "explanation": "Зверніть увагу на <code>sin embargo</code> без зайвого <code>pero</code>."
+      },
+      {
+        "prompt": "Тому у висновку я пропоную змішану модель.",
+        "solution": "Por eso, en la conclusión propongo un modelo mixto.",
+        "accepted": [
+          "Por eso, en la conclusión propongo un modelo mixto.",
+          "Por eso, en la conclusión propongo un modelo híbrido."
+        ],
+        "hint": "<code>Por eso,</code> + <code>en la conclusión propongo un modelo mixto</code>.",
+        "explanation": "<code>proponer</code> у 1-й особі однини має форму <code>propongo</code> (як <code>poner → pongo</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Структура есе (La redacción)",
+      "items": [
+        {
+          "term": "la redacción",
+          "meaning": "коротке есе / письмова робота"
+        },
+        {
+          "term": "la introducción",
+          "meaning": "вступ"
+        },
+        {
+          "term": "el argumento",
+          "meaning": "аргумент"
+        },
+        {
+          "term": "el ejemplo",
+          "meaning": "приклад"
+        },
+        {
+          "term": "la conclusión",
+          "meaning": "висновок"
+        },
+        {
+          "term": "comparar / en mi opinión",
+          "meaning": "порівнювати / на мою думку"
+        }
+      ]
+    },
+    {
+      "title": "Ключові конектори A2",
+      "items": [
+        {
+          "term": "En primer lugar, …",
+          "meaning": "По-перше, …"
+        },
+        {
+          "term": "Además, …",
+          "meaning": "Крім того, …"
+        },
+        {
+          "term": "Por ejemplo, …",
+          "meaning": "Наприклад, …"
+        },
+        {
+          "term": "Sin embargo, …",
+          "meaning": "Проте / Однак, …"
+        },
+        {
+          "term": "Por eso, …",
+          "meaning": "Тому / Через це, …"
+        },
+        {
+          "term": "Por último, …",
+          "meaning": "Нарешті / Наостанок, …"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який конектор показує НАСЛІДОК («тому / через це»)?",
+      "options": [
+        "Además",
+        "Sin embargo",
+        "Por eso",
+        "En primer lugar"
+      ],
+      "answer": 2,
+      "why": "<code>Por eso</code> вводить результат або логічний наслідок попередньої думки."
+    },
+    {
+      "prompt": "Оберіть речення БЕЗ помилки вживання конекторів:",
+      "options": [
+        "La ciudad es pequeña; sin embargo, tiene una universidad excelente.",
+        "La ciudad es pequeña, pero sin embargo tiene una universidad excelente.",
+        "La ciudad es pequeña, además tiene pero una universidad excelente.",
+        "La ciudad es pequeña; por último tiene sin embargo buena universidad."
+      ],
+      "answer": 0,
+      "why": "В іспанській ніколи не ставлять <code>pero</code> та <code>sin embargo</code> поруч; правильно обрати один конектор."
+    },
+    {
+      "prompt": "Яка зв’язка найкраще ДОДАЄ ще один аргумент на користь тієї самої думки?",
+      "options": [
+        "Sin embargo",
+        "Por otro lado",
+        "En conclusión",
+        "Además"
+      ],
+      "answer": 3,
+      "why": "<code>Además</code> («крім того») додає додатковий аргумент у тому самому напрямку."
+    },
+    {
+      "prompt": "Яка структура найкраще підходить для короткої студентської «redacción» рівня A2?",
+      "options": [
+        "Лише список із десяти різних тем без висновку.",
+        "Вступ (introducción), аргументи з прикладами (desarrollo) та висновок (conclusión).",
+        "Спочатку висновок, а потім вступ і перелік слів.",
+        "Один суцільний абзац без ком і конекторів."
+      ],
+      "answer": 1,
+      "why": "Класична тричастинна структура робить коротке есе чітким і легким для читання."
+    },
+    {
+      "prompt": "Чим краще почати фінальну думку перед завершенням есе?",
+      "options": [
+        "En primer lugar, …",
+        "Por ejemplo, …",
+        "Por último, …",
+        "Por un lado, …"
+      ],
+      "answer": 2,
+      "why": "<code>Por último, …</code> («наостанок / нарешті») природно підводить текст до завершення."
+    }
+  ],
+  "mission": {
+    "title": "Коротке есе для семінару в Алькала-де-Енарес",
+    "prompt": "<p>Напишіть коротку <code>redacción</code> (3 невеликі абзаци, 6–8 речень) на тему: <em>«¿Es mejor estudiar en una ciudad pequeña o en una gran capital?»</em></p><ol><li><strong>Introducción (1–2 речення):</strong> назвіть тему та коротко поставте питання.</li><li><strong>Desarrollo (3–4 речення):</strong> наведіть аргументи з <code>En primer lugar, …</code>, <code>Además, …</code> (плюс один <code>ejemplo</code>) та порівняйте інший бік через <code>Sin embargo, …</code></li><li><strong>Conclusión (2 речення):</strong> підсумуйте вашу думку за допомогою <code>Por eso, …</code> або <code>Por último, en mi opinión…</code></li></ol>",
+    "criteria": [
+      "Чітко збережено три частини есе: introducción, desarrollo та conclusión.",
+      "Правильно використано щонайменше 4 конектори уроку (en primer lugar, además, por ejemplo, sin embargo, por eso, por último) з комами після них.",
+      "Порівняно дві точки зору просто й логічно, без дублювання «pero + sin embargo»."
+    ]
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "place": "Palma de Mallorca, España",
+  "heroImage": "/images/cities/palma.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Спокійно та ввічливо просити допомоги під час затримки чи скасування рейсу через <code>Quisiera cambiar…</code> і <code>¿Me puede ayudar con…?</code>.",
+    "Розуміти ключові терміни аеропорту при збоях: <code>retraso</code>, <code>cancelado</code>, <code>vuelo de conexión</code>, <code>próximo vuelo</code>.",
+    "Знати свої права пасажира в Іспанії та просити <code>vale de comida</code>, <code>alojamiento</code> або <code>hoja de reclamaciones</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Спокійні ввічливі прохання в аеропорту: QUISIERA… та ¿ME PUEDE AYUDAR CON…?",
+      "notes": [
+        "Коли рейс затримується або скасований, спокійний і ввічливий тон в Іспанії відкриває всі двері. Замість різкого <code>Quiero</code> використовуйте м’яку формулу <code>Quisiera + інфінітив / іменник</code> («Я хотів би / хотіла б…»): <code>Quisiera cambiar mi billete</code> («Я хотів би поміняти свій квиток»).",
+        "Для прохання про допомогу ідеально працює конструкція <code>¿Me puede ayudar con + іменник?</code> («Чи можете ви мені допомогти з…?») або <code>¿Puede + інфінітив?</code>: <code>¿Me puede ayudar con mi vuelo de conexión?</code>.",
+        "Стан рейсу на табло передаємо через дієслово <code>estar</code> + прикметник / дієприкметник або через <code>tener</code>: <code>Mi vuelo está cancelado</code> («Мій рейс скасовано»), <code>El vuelo tiene retraso</code> («Рейс затримується» / <code>lleva dos horas de retraso</code>).",
+        "Якщо вам потрібне письмове підтвердження або компенсація, ввічливо скажіть: <code>Necesito un justificante de retraso</code> або <code>Quisiera una hoja de reclamaciones, por favor</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ввічлива формула A1",
+            "Призначення",
+            "Приклад у Пальмі (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "Quisiera cambiar…",
+              "М’яко попросити перебронювання",
+              "Quisiera cambiar mi vuelo para hoy.",
+              "/kiˈsjeɾa kamˈbjaɾ mi ˈbwelo ˈpaɾa ˈoj/"
+            ],
+            [
+              "¿Me puede ayudar con…?",
+              "Попросити про допомогу (usted)",
+              "¿Me puede ayudar con mi vuelo de conexión?",
+              "/me ˈpweðe aʝuˈðaɾ kom mi ˈbwelo ðe konekˈθjon/"
+            ],
+            [
+              "Mi vuelo está cancelado / retrasado",
+              "Повідомити статус рейсу",
+              "Mi vuelo a Madrid está cancelado.",
+              "/mi ˈbwelo a maˈðɾið esˈta kanθeˈlaðo/"
+            ],
+            [
+              "El vuelo tiene / lleva retraso",
+              "Сказати про затримку",
+              "Nuestro vuelo lleva tres horas de retraso.",
+              "/ˈnwestɾo ˈbwelo ˈʎeβa ˈtɾes ˈoɾas ðe reˈtɾaso/"
+            ],
+            [
+              "¿Tengo derecho a…?",
+              "Уточнити права пасажира",
+              "¿Tengo derecho a un vale de comida?",
+              "/ˈteŋɡo ðeˈɾetʃo a um ˈbale ðe koˈmiða/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, ¿me puede ayudar con este vuelo cancelado?",
+          "Добрий день, чи можете ви допомогти мені з цим скасованим рейсом?",
+          "",
+          "/ˈbwenas ˈtaɾðes | me ˈpweðe aʝuˈðaɾ kon ˈeste ˈbwelo kanθeˈlaðo/"
+        ],
+        [
+          "Quisiera cambiar mi reserva al próximo vuelo disponible.",
+          "Я хотів би перенести своє бронювання на наступний доступний рейс.",
+          "",
+          "/kiˈsjeɾa kamˈbjaɾ mi reˈseɾβa al ˈpɾoksimo ˈbwelo ðispoˈniβle/"
+        ],
+        [
+          "Si el vuelo tiene mucho retraso, voy a perder mi vuelo de conexión.",
+          "Якщо рейс сильно затримається, я запізнюся на свій стикувальний рейс.",
+          "",
+          "/si el ˈbwelo ˈtjene ˈmutʃo reˈtɾaso | ˈboj a peɾˈðeɾ mi ˈbwelo ðe konekˈθjon/"
+        ],
+        [
+          "Perdone, ¿puedo pedir un vale de comida por el retraso?",
+          "Перепрошую, чи можу я попросити ваучер на харчування через затримку?",
+          "",
+          "/peɾˈðone | ˈpweðo peˈðiɾ um ˈbale ðe koˈmiða poɾ el reˈtɾaso/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «Quisiera…» працює краще за «Quiero…» на стійці авіакомпанії?",
+        "body": "У стресовій ситуації в аеропорту <code>Quisiera…</code> («Я хотів би…») одразу показує повагу до працівника стійки обслуговування клієнтів (<code>atención al cliente</code>) і допомагає швидше знайти найкраще рішення."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "Стійка обслуговування пасажирів: спокійно уточнюємо новий рейс, стикування та ваучер.",
+        "altText": "Ілюстрація до уроку про затримку рейсу та перебронювання в Пальмі-де-Майорка"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Затримка чи скасування рейсу в Іспанії: алгоритм дій та ваші права",
+      "notes": [
+        "Якщо на табло біля вашого рейсу з’явився напис <code>Retrasado</code> (затримано) або <code>Cancelado</code> (скасовано), спершу підійдіть до стійки авіакомпанії — <code>el mostrador de atención al cliente</code> — і тримайте напоготові <code>la tarjeta de embarque</code> та <code>el pasaporte</code>.",
+        "Поясніть ситуацію коротко: якщо у вас є стикування (<code>un vuelo de conexión</code>), обов’язково скажіть про це відразу: <code>Tengo un vuelo de conexión en Barcelona</code>. Працівник перевірить альтернативний рейс (<code>el próximo vuelo disponible</code>) або повернення коштів (<code>el reembolso</code>).",
+        "В аеропортах Іспанії (ЄС) при тривалій затримці або скасуванні пасажири мають право на харчування — <code>el vale de comida</code> (ваучер на їжу в кафе аеропорту), а якщо новий рейс лише наступного дня — на готель (<code>una noche de hotel</code>).",
+        "Якщо сервіс порушив ваші права, в Іспанії кожна компанія зобов’язана надати офіційну форму скарги — <code>la hoja de reclamaciones</code> (книга/бланк скарг), а також довідку про затримку (<code>el justificante</code>) для страхової компанії."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Напис на табло / ситуація",
+            "Що робити",
+            "Ключова фраза A1 (ES)"
+          ],
+          "rows": [
+            [
+              "Retrasado (затримано)",
+              "Уточнити новий час вильоту і стикування",
+              "¿A qué hora sale ahora el vuelo?"
+            ],
+            [
+              "Cancelado (скасовано)",
+              "Попросити перебронювання або повернення",
+              "Quisiera cambiar al próximo vuelo o pedir el reembolso."
+            ],
+            [
+              "Затримка понад 2–3 години",
+              "Попросити ваучер на їжу",
+              "¿Nos pueden dar un vale de comida?"
+            ],
+            [
+              "Офіційна скарга",
+              "Запросити бланк скарги",
+              "Quisiera una hoja de reclamaciones, por favor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿El billete para el próximo vuelo incluye también mi maleta facturada?",
+          "Чи включає квиток на наступний рейс також мій зареєстрований багаж?",
+          "",
+          "/el biˈʎete ˈpaɾa el ˈpɾoksimo ˈbwelo iŋˈkluʝe tamˈbjen mi maˈleta faktuˈɾaða/"
+        ],
+        [
+          "Si el próximo vuelo es mañana, ¿la aerolínea paga el hotel?",
+          "Якщо наступний рейс завтра, чи оплачує авіакомпанія готель?",
+          "",
+          "/si el ˈpɾoksimo ˈbwelo ˈes maˈɲana | la aeɾoˈlinea ˈpaɣa el oˈtel/"
+        ],
+        [
+          "Necesito un justificante del retraso para mi seguro de viaje.",
+          "Мені потрібна довідка про затримку для моєї туристичної страховки.",
+          "",
+          "/neθeˈsito uŋ xustifiˈkante ðel reˈtɾaso ˈpaɾa mi seˈɣuɾo ðe ˈbjaxe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Hoja de reclamaciones» — офіційна сила в Іспанії",
+        "body": "В Іспанії <code>la hoja de reclamaciones</code> — це офіційний державний документ захисту споживачів. Зберігайте всі чеки (<code>los recibos</code>) і старий посадковий талон — вони потрібні для компенсації чи страховки!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 рятівних слів при затримці й перебронюванні рейсу",
+      "notes": [
+        "Вивчіть ці 13 слів — із ними ви збережете спокій і контроль навіть під час несподіваних змін у розкладі літаків.",
+        "Зверніть увагу на звук <code>/θ/</code> у словах <code>cancelado</code> (/kanθeˈlaðo/), <code>conexión</code> (/konekˈθjon/) та <code>reclamaciones</code> (/reklamaˈθjones/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el retraso",
+              "затримка",
+              "ім. (ч. р.)",
+              "/el reˈtɾaso/",
+              "El vuelo tiene dos horas de retraso."
+            ],
+            [
+              "retrasado / retrasada",
+              "затриманий / затримана",
+              "прикм.",
+              "/retɾaˈsaðo/",
+              "Mi vuelo está retrasado."
+            ],
+            [
+              "cancelado / cancelada",
+              "скасований / скасована",
+              "прикм.",
+              "/kanθeˈlaðo/",
+              "El vuelo de las siete está cancelado."
+            ],
+            [
+              "el vuelo de conexión",
+              "стикувальний рейс",
+              "ім. (ч. р.)",
+              "/el ˈbwelo ðe konekˈθjon/",
+              "Tengo un vuelo de conexión en Madrid."
+            ],
+            [
+              "cambiar (un vuelo)",
+              "поміняти / перебронювати (рейс)",
+              "дієсл. (-ar)",
+              "/kamˈbjaɾ/",
+              "Quisiera cambiar mi vuelo."
+            ],
+            [
+              "la reserva",
+              "бронювання",
+              "ім. (ж. р.)",
+              "/la reˈseɾβa/",
+              "Aquí tiene el código de mi reserva."
+            ],
+            [
+              "el próximo vuelo",
+              "наступний рейс",
+              "ім. (ч. р.)",
+              "/el ˈpɾoksimo ˈbwelo/",
+              "¿Cuándo sale el próximo vuelo?"
+            ],
+            [
+              "el vale de comida",
+              "ваучер на харчування",
+              "ім. (ч. р.)",
+              "/el ˈbale ðe koˈmiða/",
+              "Nos han dado un vale de comida."
+            ],
+            [
+              "la hoja de reclamaciones",
+              "бланк офіційної скарги",
+              "ім. (ж. р.)",
+              "/la ˈoxa ðe reklamaˈθjones/",
+              "Quisiera una hoja de reclamaciones."
+            ],
+            [
+              "el reembolso",
+              "повернення коштів",
+              "ім. (ч. р.)",
+              "/el reemˈbolso/",
+              "Prefiero pedir el reembolso del billete."
+            ],
+            [
+              "perder (el vuelo)",
+              "запізнитися на (рейс) (e→ie)",
+              "дієсл. (-er)",
+              "/peɾˈðeɾ/",
+              "No quiero perder mi conexión."
+            ],
+            [
+              "el justificante",
+              "довідка / підтвердження",
+              "ім. (ч. р.)",
+              "/el xustifiˈkante/",
+              "Necesito un justificante por escrito."
+            ],
+            [
+              "la aerolínea",
+              "авіакомпанія",
+              "ім. (ж. р.)",
+              "/la aeɾoˈlinea/",
+              "¿Dónde está el mostrador de la aerolínea?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aquí tiene mi código de reserva y mi tarjeta de embarque.",
+          "Ось мій код бронювання та мій посадковий талон.",
+          "",
+          "/aˈki ˈtjene mi ˈkoðiɣo ðe reˈseɾβa i mi taɾˈxeta ðe emˈbaɾke/"
+        ],
+        [
+          "¿A qué hora sale el próximo vuelo directo a Barcelona?",
+          "О котрій годині вилітає наступний прямий рейс до Барселони?",
+          "",
+          "/a ˈke ˈoɾa ˈsale el ˈpɾoksimo ˈbwelo ðiˈɾekto a βaɾθeˈlona/"
+        ],
+        [
+          "No quiero pedir el reembolso, prefiero volar hoy si es posible.",
+          "Я не хочу оформляти повернення коштів, я волію летіти сьогодні, якщо це можливо.",
+          "",
+          "/ˈno ˈkjeɾo peˈðiɾ el reemˈbolso | pɾeˈfjeɾo βoˈlaɾ ˈoj si ˈes poˈsiβle/"
+        ],
+        [
+          "El mostrador de la aerolínea está junto a la puerta doce.",
+          "Стійка авіакомпанії знаходиться біля виходу дванадцять.",
+          "",
+          "/el mostɾaˈðoɾ ðe la aeɾoˈlinea esˈta ˈxunto a la ˈpweɾta ˈðoθe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Зверніть увагу на «vale» — два значення!",
+        "body": "У розмовній іспанській <code>¡Vale!</code> означає «Добре / Гаразд!», а як іменник <code>el vale</code> — це «ваучер / талон», наприклад <code>un vale de comida</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: В аеропорту Пальми-де-Майорка — скасований рейс і перебронювання",
+      "notes": [
+        "Вечірній рейс Марини з Пальми-де-Майорка до Мадрида скасували через грозу. Вона спокійно підходить до стійки авіакомпанії."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maryna",
+          "target": "Buenas tardes. Perdone, ¿me puede ayudar con mi reserva? Mi vuelo a Madrid está cancelado.",
+          "translation": "Добрий день. Перепрошую, чи можете ви допомогти мені з моїм бронюванням? Мій рейс до Мадрида скасовано.",
+          "note": "Спокійний початок: <code>¿me puede ayudar con…?</code>"
+        },
+        {
+          "speaker": "Agente",
+          "target": "Buenas tardes, lo siento mucho. Dígame su código de reserva o muéstreme su pasaporte, por favor.",
+          "translation": "Добрий день, мені дуже шкода. Назвіть код бронювання або покажіть паспорт, будь ласка.",
+          "note": "<code>lo siento mucho</code> — ввічливе співчуття."
+        },
+        {
+          "speaker": "Maryna",
+          "target": "Aquí tiene mi pasaporte. Tengo un vuelo de conexión mañana temprano y quisiera cambiar al próximo vuelo de hoy.",
+          "translation": "Ось мій паспорт. У мене завтра рано-вранці стикувальний рейс, і я хотіла б пересісти на наступний рейс сьогодні.",
+          "note": "<code>quisiera cambiar…</code> — м’яке й чітке прохання."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Un momento… Sí, queda un asiento libre en el vuelo de las nueve y media, pero lleva un retraso de media hora.",
+          "translation": "Хвилинку… Так, залишилося одне вільне місце на рейс о дев’ятій тридцять, але він має затримку пів години.",
+          "note": "<code>lleva un retraso de…</code> — «має затримку на…»."
+        },
+        {
+          "speaker": "Maryna",
+          "target": "No pasa nada, así no pierdo mi vuelo de conexión. ¿Mi maleta facturada va también en ese vuelo?",
+          "translation": "Нічого страшного, так я не запізнюся на свій стикувальний рейс. Моя зареєстрована валіза теж летить цим рейсом?",
+          "note": "<code>no pierdo</code> — від <code>perder</code> (<code>e → ie</code>)."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Sí, nosotros la trasladamos automáticamente. Como tiene que esperar tres horas, aquí tiene un vale de comida para los cafés del aeropuerto.",
+          "translation": "Так, ми переведемо її автоматично. Оскільки вам доведеться чекати три години, ось ваш ваучер на харчування для кафе в аеропорту.",
+          "note": "<code>vale de comida</code> — ваучер на їжу."
+        },
+        {
+          "speaker": "Maryna",
+          "target": "Muchas gracias por su ayuda. ¿Me puede dar también un justificante de la cancelación para el seguro?",
+          "translation": "Дуже дякую за допомогу. Чи можете ви також дати мені довідку про скасування для страховки?",
+          "note": "<code>justificante</code> — корисне підтвердження."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аеропорт Palma de Mallorca (PMI) — один із найжвавіших в Іспанії",
+        "body": "Улітку аеропорт Пальми-де-Майорка (<code>Son Sant Joan</code>) приймає сотні рейсів щодня. Через щільний графік невеликі затримки (<code>retrasos</code>) трапляються часто, тому знання цих фраз гарантує спокійну подорож!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el retraso",
+      "retrasado",
+      "cancelado",
+      "el vuelo de conexión",
+      "cambiar",
+      "la reserva",
+      "el próximo vuelo",
+      "el vale de comida",
+      "la hoja de reclamaciones",
+      "el reembolso",
+      "perder",
+      "el justificante"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenas tardes, ___ cambiar mi billete al próximo vuelo, por favor. (я хотів би — ввічливо)",
+        "solution": "quisiera",
+        "accepted": [
+          "quisiera",
+          "Quisiera"
+        ],
+        "hint": "М’яка ввічлива форма від <code>querer</code>: <code>Quisiera + infinitivo</code>.",
+        "explanation": "<code>Quisiera cambiar…</code> звучить спокійніше й ввічливіше за <code>Quiero cambiar…</code>."
+      },
+      {
+        "prompt": "Perdone, ¿me ___ ayudar con mi vuelo de conexión? (можете — usted)",
+        "solution": "puede",
+        "accepted": [
+          "puede"
+        ],
+        "hint": "Форма <code>usted</code> дієслова <code>poder</code> (<code>o → ue</code>).",
+        "explanation": "Універсальне ввічливе прохання про допомогу: <code>¿Me puede ayudar con…?</code>"
+      },
+      {
+        "prompt": "El vuelo a Barcelona está ___ por el mal tiempo. (скасований)",
+        "solution": "cancelado",
+        "accepted": [
+          "cancelado"
+        ],
+        "hint": "Чоловічий рід однини прикметника «скасований» для <code>el vuelo</code>.",
+        "explanation": "Зі станом рейсу використовуємо <code>estar</code>: <code>El vuelo está cancelado</code>."
+      },
+      {
+        "prompt": "Nuestro avión tiene tres horas de ___ y tenemos hambre. (затримки)",
+        "solution": "retraso",
+        "accepted": [
+          "retraso"
+        ],
+        "hint": "Іменник «затримка» іспанською — <code>el retraso</code>.",
+        "explanation": "Стала конструкція: <code>tener / llevar + час + de retraso</code>."
+      },
+      {
+        "prompt": "Quisiera pedir una ___ de reclamaciones, por favor. (бланк / аркуш)",
+        "solution": "hoja",
+        "accepted": [
+          "hoja"
+        ],
+        "hint": "Офіційна форма скарги в Іспанії — <code>la hoja de reclamaciones</code>.",
+        "explanation": "<code>la hoja de reclamaciones</code> — обов’язковий документ захисту прав пасажирів в Іспанії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Чи можете ви допомогти мені з моїм бронюванням?",
+        "solution": "¿Me puede ayudar con mi reserva?",
+        "accepted": [
+          "¿Me puede ayudar con mi reserva?"
+        ],
+        "hint": "<code>¿Me puede ayudar con</code> + <code>mi reserva</code>?",
+        "explanation": "<code>¿Me puede ayudar con…?</code> працює з будь-якою проблемою в подорожі."
+      },
+      {
+        "prompt": "Я хотів би поміняти свій рейс на завтра.",
+        "solution": "Quisiera cambiar mi vuelo para mañana.",
+        "accepted": [
+          "Quisiera cambiar mi vuelo para mañana.",
+          "Quisiera cambiar el vuelo para mañana."
+        ],
+        "hint": "<code>Quisiera cambiar</code> + <code>mi vuelo</code> + <code>para mañana</code>.",
+        "explanation": "<code>Quisiera + infinitivo</code> — найкращий ввічливий тон на стійці авіакомпанії."
+      },
+      {
+        "prompt": "Мій рейс скасовано, а в мене стикувальний рейс.",
+        "solution": "Mi vuelo está cancelado y tengo un vuelo de conexión.",
+        "accepted": [
+          "Mi vuelo está cancelado y tengo un vuelo de conexión.",
+          "Mi vuelo está cancelado, y tengo un vuelo de conexión."
+        ],
+        "hint": "<code>Mi vuelo está cancelado</code> + <code>y tengo un vuelo de conexión</code>.",
+        "explanation": "Використовуйте <code>estar cancelado</code> для статусу рейсу і <code>tener un vuelo de conexión</code>."
+      },
+      {
+        "prompt": "Чи маю я право на ваучер на харчування?",
+        "solution": "¿Tengo derecho a un vale de comida?",
+        "accepted": [
+          "¿Tengo derecho a un vale de comida?"
+        ],
+        "hint": "<code>¿Tengo derecho a</code> + <code>un vale de comida</code>?",
+        "explanation": "<code>tener derecho a…</code> означає «мати право на…»."
+      },
+      {
+        "prompt": "О котрій годині вилітає наступний рейс?",
+        "solution": "¿A qué hora sale el próximo vuelo?",
+        "accepted": [
+          "¿A qué hora sale el próximo vuelo?"
+        ],
+        "hint": "<code>¿A qué hora sale</code> + <code>el próximo vuelo</code>?",
+        "explanation": "Для відправлення літака чи поїзда вживаємо дієслово <code>salir</code> (<code>sale</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Спокійні прохання на стійці",
+      "items": [
+        {
+          "term": "Quisiera cambiar mi vuelo…",
+          "meaning": "Я хотів би поміняти свій рейс…"
+        },
+        {
+          "term": "¿Me puede ayudar con…?",
+          "meaning": "Чи можете ви допомогти мені з…?"
+        },
+        {
+          "term": "Mi vuelo está cancelado / retrasado",
+          "meaning": "Мій рейс скасовано / затримано"
+        },
+        {
+          "term": "El vuelo lleva dos horas de retraso",
+          "meaning": "Рейс затримується на дві години"
+        },
+        {
+          "term": "¿Tengo derecho a un vale de comida?",
+          "meaning": "Чи маю я право на ваучер на їжу?"
+        }
+      ]
+    },
+    {
+      "title": "Права пасажира й перебронювання",
+      "items": [
+        {
+          "term": "el retraso · el próximo vuelo",
+          "meaning": "затримка · наступний рейс"
+        },
+        {
+          "term": "el vuelo de conexión · la reserva",
+          "meaning": "стикувальний рейс · бронювання"
+        },
+        {
+          "term": "el vale de comida · el reembolso",
+          "meaning": "ваучер на їжу · повернення коштів"
+        },
+        {
+          "term": "la hoja de reclamaciones · el justificante",
+          "meaning": "бланк скарги · довідка про затримку"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який варіант звучить найввічливіше та найспокійніше на стійці авіакомпанії?",
+      "options": [
+        "Quiero cambiar ya mi vuelo.",
+        "Quisiera cambiar mi vuelo, por favor.",
+        "Cambia mi vuelo ahora.",
+        "Necesitas cambiar mi vuelo."
+      ],
+      "answer": 1,
+      "why": "<code>Quisiera + infinitivo, por favor</code> — найввічливіший спосіб озвучити прохання в іспаномовних країнах."
+    },
+    {
+      "prompt": "Що означає вираз <code>el vale de comida</code> під час затримки рейсу?",
+      "options": [
+        "Посадковий талон у бізнес-клас",
+        "Ваучер на безкоштовну їжу/напій в аеропорту",
+        "Додаткова оплата за багаж",
+        "Номер виходу на посадку"
+      ],
+      "answer": 1,
+      "why": "<code>El vale de comida</code> — ваучер на харчування, який авіакомпанія видає при тривалій затримці."
+    },
+    {
+      "prompt": "Оберіть правильний переклад фрази «Мій рейс затримується на дві години»:",
+      "options": [
+        "Mi vuelo lleva dos horas de retraso.",
+        "Mi vuelo es dos horas de retraso.",
+        "Mi vuelo cambia dos horas de retraso.",
+        "Mi vuelo pierde dos horas de retraso."
+      ],
+      "answer": 0,
+      "why": "В Іспанії для тривалості затримки природно кажуть <code>lleva / tiene dos horas de retraso</code>."
+    },
+    {
+      "prompt": "Для чого в Іспанії просять <code>la hoja de reclamaciones</code>?",
+      "options": [
+        "Щоб обрати місце біля вікна",
+        "Щоб подати офіційну скаргу споживача",
+        "Щоб знайти загублену парасольку",
+        "Щоб купити квиток на автобус"
+      ],
+      "answer": 1,
+      "why": "<code>La hoja de reclamaciones</code> — офіційна форма скарги, яку зобов’язані надати компанії в Іспанії."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Si el avión sale tarde, voy a ___ mi vuelo de conexión.» (запізнитися на / втратити)",
+      "options": [
+        "cambiar",
+        "perder",
+        "validar",
+        "alquilar"
+      ],
+      "answer": 1,
+      "why": "«Запізнитися на рейс / пропустити стикування» іспанською — <code>perder el vuelo / la conexión</code>."
+    }
+  ],
+  "mission": {
+    "title": "Перебронювання рейсу в Пальмі-де-Майорка",
+    "prompt": "<p>Уявіть, що ваш рейс із Пальми-де-Майорка затримується на 4 години або скасований, а в Мадриді у вас стикувальний рейс. Напишіть спокійний діалог (6–8 реплік) зі стійкою авіакомпанії:</p><ol><li><strong>Прохання про допомогу:</strong> почніть із <code>¿Me puede ayudar con…?</code> і повідомте про <code>retraso / cancelado</code> та <code>vuelo de conexión</code>.</li><li><strong>Перебронювання:</strong> попросіть місце на <code>próximo vuelo</code> через <code>Quisiera cambiar…</code>.</li><li><strong>Компенсація та документи:</strong> ввічливо запитайте про <code>vale de comida</code> та <code>justificante</code> або <code>hoja de reclamaciones</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано обидві ввічливі формули: «Quisiera…» та «¿Me puede ayudar con…?».",
+      "Коректно описано статус рейсу (está cancelado / tiene retraso) і ситуацію зі стикуванням (vuelo de conexión).",
+      "Включено мінімум 5 ключових слів уроку (retraso, cancelado, vuelo de conexión, próximo vuelo, vale de comida, hoja de reclamaciones, justificante)."
+    ]
+  }
+}

@@ -1,0 +1,627 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Ділитися свіжими враженнями про подорож Іспанією за допомогою базового <code>Pretérito Perfecto</code>: <code>he probado</code>, <code>hemos visitado</code>, <code>me ha encantado</code>.",
+    "Порівнювати плюси й мінуси готелю, туру чи міста через прості конструкції <code>Lo mejor ha sido…</code> і <code>Lo peor ha sido…</code>.",
+    "Писати теплу листівку (<code>una postal</code>) або відгук (<code>una reseña</code>) і радити місця іншим мандрівникам: <code>Recomiendo mucho…</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Перше знайомство з Pretérito Perfecto для свіжих вражень про подорож",
+      "notes": [
+        "Щоб розповісти про яскраві моменти вашої поїздки, яка триває зараз або щойно закінчилася (<code>esta semana</code>, <code>en este viaje</code>, <code>hoy</code>), в Іспанії використовують <code>Pretérito Perfecto</code>. Він будується суперпросто: допоміжне дієслово <code>haber</code> (<code>he, has, ha, hemos, habéis, han</code>) + дієприкметник минулого часу (<code>participio</code>).",
+        "Для правильних дієслів <code>-ar</code> додаємо <code>-ado</code> (<code>visitar → visitado</code>, <code>probar → probado</code>, <code>encantar → encantado</code>), а для дієслів <code>-er / -ir</code> — закінчення <code>-ido</code> (<code>comer → comido</code>, <code>dormir → dormido</code>). Також запам’ятайте одне часте неправильне дієслово: <code>ver → visto</code> («побачив»).",
+        "Головний комплімент подорожі в Іспанії — <code>Me ha encantado + однина</code> («Мені шалено сподобалося…») і <code>Me han encantado + множина</code>: <code>Me ha encantado la Alhambra</code> («Мені шалено сподобалася Альгамбра»).",
+        "Щоб збалансувати відгук про готель або екскурсію, використовуйте пару <code>Lo mejor</code> («Найкраще») та <code>Lo peor</code> («Найгірше»), а наприкінці додайте <code>Recomiendo mucho…</code> («Дуже рекомендую…»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "HABER",
+            "Приклад враження (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "he",
+              "He probado las tapas de Granada.",
+              "/ˈe pɾoˈβaðo las ˈtapas ðe ɣɾaˈnaða/"
+            ],
+            [
+              "tú",
+              "has",
+              "¿Has visitado el barrio del Albaicín?",
+              "/ˈaz βisiˈtaðo el ˈbaɾjo ðel alβajˈθin/"
+            ],
+            [
+              "él / ella / usted",
+              "ha",
+              "El guía ha sido muy amable.",
+              "/el ˈɣia ˈa ˈsiðo ˈmuj aˈmaβle/"
+            ],
+            [
+              "nosotros / nosotras",
+              "hemos",
+              "Hemos visitado la Alhambra esta mañana.",
+              "/ˈemos bisiˈtaðo la aˈlambɾa ˈesta maˈɲana/"
+            ],
+            [
+              "vosotros / vosotras",
+              "habéis",
+              "¿Habéis visto el atardecer desde el mirador?",
+              "/aˈβejs ˈβisto el ataɾðeˈθeɾ ˈðezðe el miɾaˈðoɾ/"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "han",
+              "Las vistas nos han encantado.",
+              "/las ˈβistas nos ˈan eŋkanˈtaðo/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Me ha encantado Granada! Hemos visitado la Alhambra y el Albaicín.",
+          "Мені шалено сподобалася Гранада! Ми відвідали Альгамбру й Альбайсін.",
+          "",
+          "/me ˈa eŋkanˈtaðo ɣɾaˈnaða | ˈemos bisiˈtaðo la aˈlambɾa i el alβajˈθin/"
+        ],
+        [
+          "He probado el gazpacho andaluz y está buenísimo.",
+          "Я спробував андалузьке гаспачо, і воно неймовірно смачне.",
+          "",
+          "/ˈe pɾoˈβaðo el ɣaθˈpatʃo andaˈluθ i esˈta βweˈnisimo/"
+        ],
+        [
+          "Lo mejor del hotel ha sido la ubicación, y lo peor ha sido el ruido por la noche.",
+          "Найкращим у готелі було розташування, а найгіршим — шум уночі.",
+          "",
+          "/lo meˈxoɾ ðel oˈtel ˈa ˈsiðo la uβikaˈθjon | i lo peˈoɾ ˈa ˈsiðo el ˈrwiðo poɾ la ˈnotʃe/"
+        ],
+        [
+          "Recomiendo mucho este tour guiado por el centro histórico.",
+          "Дуже рекомендую цей екскурсійний тур історичним центром.",
+          "",
+          "/rekoˈmjendo ˈmutʃo ˈeste ˈtuɾ ɣiˈaðo poɾ el ˈθentɾo isˈtoɾiko/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський секрет: «Lo mejor» і «Lo peor» завжди в чоловічому роді!",
+        "body": "Нейтральний артикль <code>lo</code> робить конструкції <code>Lo mejor…</code> («Найкраще…») і <code>Lo peor…</code> («Найгірше…») незмінними. Просто додавайте <code>es</code> або <code>ha sido</code> — і ваш відгук звучить як у носія мови!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Щоденник подорожі Іспанією: згадуємо найкращі міста, маршрути й ділимося рекомендаціями.",
+        "altText": "Ілюстрація до уроку про щоденник подорожі, листівку та відгуки в Гранаді"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як написати листівку з Іспанії та корисний відгук про готель чи екскурсію",
+      "notes": [
+        "Для теплої листівки друзям (<code>una postal</code>) або допису в щоденнику подорожі (<code>el diario de viaje</code>) вистачить трьох коротких блоків: 1) привітання з міста (<code>¡Saludos desde Granada!</code>); 2) що ви вже зробили (<code>Hemos visitado…</code>, <code>He probado…</code>); 3) емоція і прощання (<code>¡Nos lo hemos pasado genial! Un abrazo</code>).",
+        "Коли залишаєте онлайн-відгук (<code>una reseña</code>) про готель, ресторан або тур, іспанці зазвичай оцінюють чотири речі: <code>la ubicación</code> (розташування), <code>la limpieza</code> (чистоту), <code>el trato / el servicio</code> (ставлення персоналу / сервіс) і <code>la relación calidad-precio</code> (співвідношення ціни та якості).",
+        "Щоб ваш відгук був щирим і корисним, поєднайте плюс і невелике зауваження через <code>pero</code>: <code>El desayuno es excelente y el personal es muy amable, pero la habitación es un poco pequeña.</code>",
+        "Завершіть рекомендацією: <code>Recomiendo mucho este lugar</code> («Дуже рекомендую це місце») або <code>¡Volveremos seguro!</code> («Ми точно повернемося!»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Елемент відгуку / листівки",
+            "Готова фраза A1 (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Привітання на листівці",
+              "¡Saludos desde Granada!",
+              "Вітання з Гранади!"
+            ],
+            [
+              "Головне враження",
+              "¡Me ha encantado este viaje!",
+              "Мені шалено сподобалася ця подорож!"
+            ],
+            [
+              "Плюс (Lo mejor)",
+              "Lo mejor ha sido la comida y la gente.",
+              "Найкращим були їжа та люди."
+            ],
+            [
+              "Мінус (Lo peor)",
+              "Lo peor ha sido el calor al mediodía.",
+              "Найгіршим була спека опівдні."
+            ],
+            [
+              "Рекомендація",
+              "Recomiendo mucho visitar el mirador.",
+              "Дуже рекомендую відвідати оглядовий майданчик."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Saludos desde España! Esta semana hemos visto ciudades preciosas.",
+          "Вітання з Іспанії! Цього тижня ми побачили чудові міста.",
+          "",
+          "/saˈluðos ˈðezðe esˈpaɲa | ˈesta seˈmana ˈemos ˈβisto θjuˈðaðes pɾeˈθjosas/"
+        ],
+        [
+          "El hotel tiene una ubicación perfecta y la limpieza es de diez.",
+          "У готелю ідеальне розташування, а чистота на десять із десяти.",
+          "",
+          "/el oˈtel ˈtjene ˈuna uβikaˈθjom peɾˈfekta i la limˈpjeθa ˈes ðe ˈdjeθ/"
+        ],
+        [
+          "Recomiendo mucho venir en primavera: hace buen tiempo y hay menos gente.",
+          "Дуже рекомендую приїжджати навесні: гарна погода і менше людей.",
+          "",
+          "/rekoˈmjendo ˈmutʃo βeˈniɾ em pɾimaˈβeɾa | ˈaθe ˈβwen ˈtjempo i ˈaj ˈmenos ˈxente/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Захід сонця в Гранаді: оглядовий майданчик Mirador de San Nicolás",
+        "body": "У Гранаді кожен мандрівник піднімається на <code>Mirador de San Nicolás</code> у білому кварталі Альбайсін, щоб побачити захід сонця (<code>el atardecer</code>) на тлі Альгамбри та засніжених вершин Сьєрра-Невади!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 головних слів для вражень, листівок і відгуків",
+      "notes": [
+        "Вивчіть ці 13 слів — із ними ви зможете красиво підсумувати свою подорож Іспанією, написати листівку чи залишити 5-зірковий відгук.",
+        "Зверніть увагу на звук <code>/ɲ/</code> у <code>reseña</code> (/reˈseɲa/) та <code>/θ/</code> у <code>limpieza</code> (/limˈpjeθa/) і <code>ubicación</code> (/uβikaˈθjon/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el viaje",
+              "подорож",
+              "ім. (ч. р.)",
+              "/el ˈbjaxe/",
+              "Este viaje por España es inolvidable."
+            ],
+            [
+              "la postal",
+              "листівка",
+              "ім. (ж. р.)",
+              "/la posˈtal/",
+              "Voy a enviar una postal a mi familia."
+            ],
+            [
+              "la reseña",
+              "відгук (онлайн)",
+              "ім. (ж. р.)",
+              "/la reˈseɲa/",
+              "He escrito una reseña de cinco estrellas."
+            ],
+            [
+              "encantar",
+              "дуже подобатися, захоплювати",
+              "дієсл. (-ar)",
+              "/eŋkanˈtaɾ/",
+              "Me ha encantado el ambiente."
+            ],
+            [
+              "recomendar",
+              "рекомендувати (e→ie)",
+              "дієсл. (-ar)",
+              "/rekomenˈdaɾ/",
+              "Recomiendo mucho este restaurante."
+            ],
+            [
+              "probar",
+              "куштувати, пробувати (o→ue)",
+              "дієсл. (-ar)",
+              "/pɾoˈβaɾ/",
+              "Hemos probado platos locales."
+            ],
+            [
+              "visitar",
+              "відвідувати",
+              "дієсл. (-ar)",
+              "/bisiˈtaɾ/",
+              "He visitado tres museos hoy."
+            ],
+            [
+              "lo mejor",
+              "найкраще",
+              "вираз",
+              "/lo meˈxoɾ/",
+              "Lo mejor ha sido la Alhambra."
+            ],
+            [
+              "lo peor",
+              "найгірше",
+              "вираз",
+              "/lo peˈoɾ/",
+              "Lo peor ha sido el retraso del vuelo."
+            ],
+            [
+              "la ubicación",
+              "розташування",
+              "ім. (ж. р.)",
+              "/la uβikaˈθjon/",
+              "La ubicación del hotel es excelente."
+            ],
+            [
+              "la limpieza",
+              "чистота",
+              "ім. (ж. р.)",
+              "/la limˈpjeθa/",
+              "La limpieza de la habitación es muy buena."
+            ],
+            [
+              "el mirador",
+              "оглядовий майданчик",
+              "ім. (ч. р.)",
+              "/el miɾaˈðoɾ/",
+              "Las vistas desde el mirador son únicas."
+            ],
+            [
+              "inolvidable",
+              "незабутній / незабутня",
+              "прикм.",
+              "/inolβiˈðaβle/",
+              "Hemos vivido una experiencia inolvidable."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has enviado ya las postales desde Granada?",
+          "Ти вже надіслав листівки з Гранади?",
+          "",
+          "/ˈas emˈbjaðo ˈʝa las posˈtales ˈðezðe ɣɾaˈnaða/"
+        ],
+        [
+          "El personal del hotel es súper amable y la limpieza es impecable.",
+          "Персонал готелю надзвичайно привітний, а чистота бездоганна.",
+          "",
+          "/el peɾsoˈnal del oˈtel ˈes ˈsupeɾ aˈmaβle i la limˈpjeθa ˈes impeˈkaβle/"
+        ],
+        [
+          "Hemos pasado una semana inolvidable en Andalucía.",
+          "Ми провели незабутній тиждень в Андалусії.",
+          "",
+          "/ˈemos paˈsaðo ˈuna seˈmana inolβiˈðaβle en andaluˈθia/"
+        ],
+        [
+          "Te recomiendo mucho subir al mirador antes del atardecer.",
+          "Я дуже раджу тобі піднятися на оглядовий майданчик перед заходом сонця.",
+          "",
+          "/te rekoˈmjendo ˈmutʃo suˈβiɾ al miɾaˈðoɾ ˈantes ðel ataɾðeˈθeɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Правило для «recomendar» — зміна e → ie!",
+        "body": "Дієслово <code>recomendar</code> у теперішньому часі змінює <code>e → ie</code>: <code>yo recomiendo</code> («я рекомендую»), <code>nosotros recomendamos</code> (без зміни!). Із дією ставимо інфінітив: <code>Recomiendo visitar Granada</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Кава на терасі в Гранаді — ділимося враженнями й пишемо відгук",
+      "notes": [
+        "В останній вечір подорожі Іспанією Оксана і її подруга Кармен сидять на терасі в Гранаді, обговорюють поїздку та пишуть відгук про свій готель."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen",
+          "target": "¡Qué pena que mañana vuelvas a casa! ¿Qué te ha parecido el viaje por España?",
+          "translation": "Як шкода, що ти завтра повертаєшся додому! Як тобі подорож Іспанією?",
+          "note": "<code>¿Qué te ha parecido…?</code> — «Як тобі…?» у <code>Pretérito Perfecto</code>."
+        },
+        {
+          "speaker": "Oksana",
+          "target": "¡Me ha encantado todo! Ha sido una semana inolvidable.",
+          "translation": "Мені все шалено сподобалося! Це був незабутній тиждень.",
+          "note": "<code>Me ha encantado</code> + <code>Ha sido</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¿Qué ha sido lo mejor del viaje para ti?",
+          "translation": "Що було для тебе найкращим у подорожі?",
+          "note": "<code>lo mejor del viaje</code>."
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Lo mejor ha sido Granada. Hoy hemos visitado la Alhambra y hemos visto el atardecer desde el Mirador de San Nicolás.",
+          "translation": "Найкращою була Гранада. Сьогодні ми відвідали Альгамбру й побачили захід сонця з оглядового майданчика Сан-Ніколас.",
+          "note": "<code>hemos visitado</code> і неправильне <code>hemos visto</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¿Y has probado muchas tapas nuevas? ¿Ha habido algo negativo?",
+          "translation": "А ти спробувала багато нових тапас? Чи було щось негативне?",
+          "note": "<code>¿has probado…?</code> — «ти спробувала…?»."
+        },
+        {
+          "speaker": "Oksana",
+          "target": "Sí, he probado el salmorejo y las berenjenas con miel, ¡riquísimos! Lo peor ha sido solo un pequeño retraso en el vuelo a Palma.",
+          "translation": "Так, я спробувала сальморехо й баклажани з медом — неймовірно смачно! Найгіршим була лише невелика затримка рейсу до Пальми.",
+          "note": "<code>he probado</code> + <code>Lo peor ha sido…</code>"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Oye, ¿vas a dejar una reseña para tu hotel aquí en Granada?",
+          "translation": "Слухай, ти залишиш відгук про свій готель тут у Гранаді?",
+          "note": "<code>dejar una reseña</code> — залишити відгук."
+        },
+        {
+          "speaker": "Oksana",
+          "target": "¡Sí, cinco estrellas! Voy a escribir: «Excelente ubicación y limpieza. Recomiendo mucho este hotel y volveré pronto.»",
+          "translation": "Так, п’ять зірок! Я напишу: «Чудове розташування та чистота. Дуже рекомендую цей готель і скоро повернуся».",
+          "note": "<code>Recomiendo mucho…</code> — яскраве завершення відгуку."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Вітаємо з фінішем курсу подорожей Іспанією!",
+        "body": "Тепер ви можете впевнено пройти весь маршрут мандрівника від аеропорту й пляжів до Каміно, міського транспорту та щирих відгуків іспанською. <code>¡Enhorabuena y buen viaje!</code>"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el viaje",
+      "la postal",
+      "la reseña",
+      "encantar",
+      "recomendar",
+      "probar",
+      "visitar",
+      "lo mejor",
+      "lo peor",
+      "la ubicación",
+      "la limpieza",
+      "inolvidable"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Me ___ encantado la ciudad de Granada! (допоміжне haber для одн.)",
+        "solution": "ha",
+        "accepted": [
+          "ha"
+        ],
+        "hint": "Зі словами в однині (<code>la ciudad</code>) вживаємо 3-тю особу однини від <code>haber</code>.",
+        "explanation": "<code>Me ha encantado + однина</code> — «Мені шалено сподобалося…»."
+      },
+      {
+        "prompt": "Hoy nosotros ___ visitado la Alhambra por la mañana. (haber для nosotros)",
+        "solution": "hemos",
+        "accepted": [
+          "hemos"
+        ],
+        "hint": "Форма <code>nosotros</code> допоміжного дієслова <code>haber</code> у Pretérito Perfecto.",
+        "explanation": "<code>Hemos visitado</code> — «Ми відвідали» (сьогодні / у цій поїздці)."
+      },
+      {
+        "prompt": "En este viaje yo he ___ muchas tapas típicas de Andalucía. (спробував — probar)",
+        "solution": "probado",
+        "accepted": [
+          "probado"
+        ],
+        "hint": "Правильний дієприкметник від <code>probar</code> на <code>-ar</code> закінчується на <code>-ado</code>.",
+        "explanation": "<code>he probado</code> — «я спробував / скуштував»."
+      },
+      {
+        "prompt": "___ mejor del hotel ha sido la ubicación cerca del centro. (Найкраще)",
+        "solution": "Lo",
+        "accepted": [
+          "Lo",
+          "lo"
+        ],
+        "hint": "Перед <code>mejor</code> і <code>peor</code> вживаємо незмінний артикль <code>lo</code>.",
+        "explanation": "Стала пара для оцінки вражень: <code>Lo mejor</code> («Найкраще») і <code>Lo peor</code> («Найгірше»)."
+      },
+      {
+        "prompt": "___ mucho este tour guiado por el Albaicín. (я рекомендую — recomendar)",
+        "solution": "Recomiendo",
+        "accepted": [
+          "Recomiendo",
+          "recomiendo"
+        ],
+        "hint": "У <code>recomendar</code> голосна <code>e</code> змінюється на <code>ie</code> у формі <code>yo</code>.",
+        "explanation": "<code>Recomiendo mucho…</code> — «Я дуже рекомендую…»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені шалено сподобалася ця подорож!",
+        "solution": "¡Me ha encantado este viaje!",
+        "accepted": [
+          "¡Me ha encantado este viaje!",
+          "Me ha encantado este viaje."
+        ],
+        "hint": "<code>¡Me ha encantado</code> + <code>este viaje!</code>",
+        "explanation": "<code>este viaje</code> — однина, тому вживаємо <code>Me ha encantado</code>."
+      },
+      {
+        "prompt": "Сьогодні ми відвідали Альгамбру.",
+        "solution": "Hoy hemos visitado la Alhambra.",
+        "accepted": [
+          "Hoy hemos visitado la Alhambra.",
+          "Hemos visitado la Alhambra hoy."
+        ],
+        "hint": "<code>Hoy hemos visitado</code> + <code>la Alhambra</code>.",
+        "explanation": "Для подій сьогодні в Іспанії використовуємо <code>Pretérito Perfecto</code>: <code>hemos visitado</code>."
+      },
+      {
+        "prompt": "Я спробував місцеві тапас і вони дуже смачні.",
+        "solution": "He probado las tapas locales y están muy buenas.",
+        "accepted": [
+          "He probado las tapas locales y están muy buenas.",
+          "He probado tapas locales y están muy ricas.",
+          "He probado las tapas locales y están muy ricas."
+        ],
+        "hint": "<code>He probado</code> + <code>las tapas locales</code> + <code>y están muy buenas</code>.",
+        "explanation": "<code>He probado</code> — «я спробував»; для смаку страв вживаємо <code>están buenas / ricas</code>."
+      },
+      {
+        "prompt": "Найкращим було розташування, а найгіршим — шум.",
+        "solution": "Lo mejor ha sido la ubicación y lo peor ha sido el ruido.",
+        "accepted": [
+          "Lo mejor ha sido la ubicación y lo peor ha sido el ruido.",
+          "Lo mejor ha sido la ubicación, y lo peor el ruido."
+        ],
+        "hint": "<code>Lo mejor ha sido la ubicación</code> + <code>y lo peor ha sido el ruido</code>.",
+        "explanation": "Класична структура збалансованого відгуку про готель."
+      },
+      {
+        "prompt": "Я дуже рекомендую цей готель у Гранаді.",
+        "solution": "Recomiendo mucho este hotel en Granada.",
+        "accepted": [
+          "Recomiendo mucho este hotel en Granada.",
+          "Yo recomiendo mucho este hotel en Granada."
+        ],
+        "hint": "<code>Recomiendo mucho</code> + <code>este hotel en Granada</code>.",
+        "explanation": "<code>Recomiendo mucho…</code> — природна формула рекомендації в іспанських відгуках."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Pretérito Perfecto для вражень",
+      "items": [
+        {
+          "term": "he, has, ha, hemos, habéis, han + -ado / -ido",
+          "meaning": "минулі дії цієї поїздки / сьогодні"
+        },
+        {
+          "term": "hemos visitado · he probado · hemos visto",
+          "meaning": "ми відвідали · я спробував · ми побачили"
+        },
+        {
+          "term": "Me ha encantado / Me han encantado",
+          "meaning": "Мені шалено сподобалося / сподобалися"
+        },
+        {
+          "term": "Lo mejor ha sido… / Lo peor ha sido…",
+          "meaning": "Найкращим було… / Найгіршим було…"
+        },
+        {
+          "term": "Recomiendo mucho…",
+          "meaning": "Я дуже рекомендую…"
+        }
+      ]
+    },
+    {
+      "title": "Листівка та відгук мандрівника",
+      "items": [
+        {
+          "term": "la postal · la reseña",
+          "meaning": "листівка · відгук"
+        },
+        {
+          "term": "la ubicación · la limpieza",
+          "meaning": "розташування · чистота"
+        },
+        {
+          "term": "el mirador · el atardecer",
+          "meaning": "оглядовий майданчик · захід сонця"
+        },
+        {
+          "term": "¡Saludos desde Granada! · inolvidable",
+          "meaning": "Вітання з Гранади! · незабутній"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну форму для фрази «Ми відвідали три міста цього тижня»:",
+      "options": [
+        "Hemos visitido tres ciudades esta semana.",
+        "Hemos visitado tres ciudades esta semana.",
+        "Han visitado tres ciudades esta semana.",
+        "He visitado tres ciudades esta semana."
+      ],
+      "answer": 1,
+      "why": "Для <code>nosotros</code> беремо <code>hemos</code>, а дієслово на <code>-ar</code> (<code>visitar</code>) утворює дієприкметник <code>visitado</code>."
+    },
+    {
+      "prompt": "Який неправильний дієприкметник має дієслово <code>ver</code> (бачити) у Pretérito Perfecto?",
+      "options": [
+        "vido",
+        "veído",
+        "visto",
+        "verado"
+      ],
+      "answer": 2,
+      "why": "Дієслово <code>ver</code> має короткий неправильний дієприкметник <code>visto</code>: <code>Hemos visto el atardecer</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск для множини: «¡Me ___ encantado las tapas de Granada!»",
+      "options": [
+        "ha",
+        "he",
+        "han",
+        "has"
+      ],
+      "answer": 2,
+      "why": "Підмет <code>las tapas</code> стоїть у множині, тому дієслово узгоджується у 3-й особі множини: <code>Me han encantado</code>."
+    },
+    {
+      "prompt": "Як іспанською сказати «Найгіршим у готелі був шум»?",
+      "options": [
+        "La peor del hotel ha sido el ruido.",
+        "Lo peor del hotel ha sido el ruido.",
+        "El peor del hotel ha sido el ruido.",
+        "Un peor del hotel ha sido el ruido."
+      ],
+      "answer": 1,
+      "why": "Узагальнене «найкраще / найгірше» завжди вживається з нейтральним артиклем <code>lo</code>: <code>Lo mejor / Lo peor</code>."
+    },
+    {
+      "prompt": "Яке слово означає «онлайн-відгук» про готель або екскурсію?",
+      "options": [
+        "la reseña",
+        "la tumbona",
+        "la parada",
+        "el retraso"
+      ],
+      "answer": 0,
+      "why": "<code>La reseña</code> — стандартне іспанське слово для відгуку про готель, ресторан або тур."
+    }
+  ],
+  "mission": {
+    "title": "Моя листівка з Гранади та відгук про готель",
+    "prompt": "<p>Підсумуйте свою подорож Іспанією! Напишіть короткий відгук про готель або листівку другу з Гранади (6–8 речень):</p><ol><li><strong>Загальне враження:</strong> почніть із <code>¡Saludos desde Granada!</code> або <code>Me ha encantado…</code>.</li><li><strong>Три яскраві моменти в Pretérito Perfecto:</strong> напишіть, що ви відвідали, побачили й скуштували (<code>hemos visitado</code>, <code>he probado</code>, <code>hemos visto</code>).</li><li><strong>Плюс, мінус і порада:</strong> використайте <code>Lo mejor ha sido…</code>, <code>Lo peor ha sido…</code> та завершіть рекомендацією <code>Recomiendo mucho…</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше три форми Pretérito Perfecto (he/hemos + -ado/-ido або visto).",
+      "Коректно використано конструкції «Me ha/han encantado», «Lo mejor / Lo peor» та «Recomiendo mucho…».",
+      "Включено мінімум 5 ключових слів уроку (viaje, postal/reseña, ubicación, limpieza, mirador, inolvidable)."
+    ]
+  }
+}

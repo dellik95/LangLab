@@ -1,0 +1,599 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 70,
+  "objectives": [
+    "Упевнено вести іспанський подкаст або брати участь в інтерв’ю з природною лексикою B2 (<code>entrevistado/a, hilo conductor, anécdota, ir al grano, retomar el tema, si no me equivoco</code>).",
+    "Вільно передавати слова гостей і результати досліджень за допомогою непрямої мови (<strong><code>estilo indirecto</code></strong>) зі зсувом часів у минулому.",
+    "Керувати темпом бесіди: м’яко повертати співрозмовника до головної нитки розмови, уточнювати деталі та переказувати яскраві історії.",
+    "Провести природний діалог у мадридській подкаст-студії, точно використовуючи дієслова цитування (<code>afirmar, señalar, matizar, pedir que</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Непряма мова (estilo indirecto): як плавно цитувати гостей і дослідження",
+      "notes": [
+        "У подкастах, інтерв’ю та оглядах ми постійно переказуємо чиїсь слова чи висновки досліджень. Головне правило <strong><code>estilo indirecto</code></strong> залежить від часу ввідного дієслова (<code>dice / ha dicho</code> vs. <code>dijo / señaló / explicó</code>).",
+        "<strong>1. Ввідне дієслово в теперішньому або Pretérito Perfecto (<code>dice / ha señalado que…</code>):</strong> час у цитаті <strong>НЕ змінюється</strong>! <code>«Escucho muchos pódcasts» → Dice que <strong>escucha</strong> muchos pódcasts.</code>",
+        "<strong>2. Ввідне дієслово в минулому (<code>dijo / afirmó / explicó que…</code>):</strong> відбувається закономірний «крок назад» у часах (<code>correlación de tiempos</code>): <strong>Presente → Imperfecto</strong>, <strong>Indefinido / Perfecto → Pluscuamperfecto</strong>, <strong>Futuro → Condicional</strong>.",
+        "<strong>3. Прохання, поради й накази (<code>Imperativo</code>) у непрямій мові:</strong> завжди переходять у <strong>Subjuntivo</strong> (<code>Me pidió que <strong>fuera</strong> al grano</code>), а непрямі запитання без питального слова вводяться через <strong><code>si</code></strong> (<code>Preguntó <strong>si</strong> grabábamos hoy</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Пряма мова (ES)",
+            "Непряма мова в минулому (ES)",
+            "Зсув часу",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "«El guion funciona muy bien».",
+              "Dijo que el guion funcionaba muy bien.",
+              "Presente → Imperfecto",
+              "Він сказав, що сценарій працює дуже добре."
+            ],
+            [
+              "«Citamos un estudio reciente».",
+              "Explicó que habían citado un estudio reciente.",
+              "Indefinido → Pluscuamperfecto",
+              "Вона пояснила, що вони процитували свіже дослідження."
+            ],
+            [
+              "«Profundizaremos en el tema».",
+              "Prometió que profundizarían en el tema.",
+              "Futuro → Condicional",
+              "Він пообіцяв, що вони поглиблять цю тему."
+            ],
+            [
+              "«Ve al grano, por favor».",
+              "Me pidió que fuera al grano.",
+              "Imperativo → Imp. de Subj.",
+              "Вона попросила мене перейти до суті."
+            ],
+            [
+              "«¿Escuchaste la anécdota?»",
+              "Me preguntó si había escuchado la anécdota.",
+              "Запитання так/ні → si + Plusc.",
+              "Він запитав мене, чи я чув цю історію."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La entrevistada afirmó que aquella anécdota había cambiado por completo su carrera profesional.",
+          "Героїня інтерв’ю заявила, що той випадок повністю змінив її професійну кар’єру.",
+          "",
+          "/la entɾeβisˈtaða afiɾˈmo ke aˈkeʎa aˈnekðota aˈβia kamˈbjaðo poɾ komˈpleto su kaˈreɾa pɾofesjoˈnal/"
+        ],
+        [
+          "El locutor señaló que retomarían el tema en el siguiente episodio con datos de un nuevo estudio.",
+          "Ведучий зазначив, що вони повернуться до цієї теми в наступному випуску з даними нового дослідження.",
+          "",
+          "/el lokuˈtoɾ seɲaˈlo ke retomaˈɾian el ˈtema en el siˈɣjente epiˈsoðjo kon ˈdatoz ðe un ˈnweβo esˈtuðjo/"
+        ],
+        [
+          "La productora nos recomendó que mantuviéramos un hilo conductor claro desde el primer minuto.",
+          "Продюсерка порадила нам тримати чітку наскрізну нитку розмови з першої хвилини.",
+          "",
+          "/la pɾoðukˈtoɾa noz rekomenˈdo ke mantuˈβjeɾamos un ˈilo kondukˈtoɾ ˈklaɾo ðezðe el pɾiˈmeɾ miˈnuto/"
+        ],
+        [
+          "Si no me equivoco, el estudio dice que los oyentes prefieren entrevistas más conversacionales.",
+          "Якщо я не помиляюся, дослідження каже, що слухачі віддають перевагу більш розмовним інтерв’ю.",
+          "",
+          "/si no me ekiˈβoko el esˈtuðjo ˈdiθe ke los oˈʝentes pɾeˈfjeɾen entɾeˈβistas mas kombeɾsaθjoˈnales/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Урізноманітнюйте «dijo que»!",
+        "body": "На рівні B2 замініть монотонне <em>dijo que… dijo que…</em> точними дієсловами мовлення: <code>afirmó que</code> (заявив), <code>señaló que</code> (зазначив), <code>matizó que</code> (уточнив із нюансом), <code>añadió que</code> (додав), <code>confesó que</code> (зізнався), <code>preguntó si</code> (запитав, чи)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Мадрид: жвавий діалог у подкаст-студії, сторітелінг та мистецтво влучного інтерв’ю.",
+        "altText": "Ілюстрація до уроку про подкасти, інтерв’ю, сторітелінг та непряму мову"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Секрети живого інтерв’ю: «hilo conductor», переходи й сторітелінг",
+      "notes": [
+        "Найкращі іспанські подкасти звучать не як допит за списком, а як <strong>осмислена розмова з чіткою ниткою</strong> — <mark><code>el hilo conductor</code></mark>. Ведучий (<code>el locutor / la locutora</code>) готує гнучкий <code>guion</code>, але вміє підхопити несподівану <code>anécdota</code> гостя.",
+        "Коли розмова відхиляється вбік або час добігає кінця, професійні інтерв’юери використовують ввічливі фрази-керма: <strong><code>Retomando el tema…</code></strong> («повертаючись до теми…»), <strong><code>Para ir al grano…</code></strong> («переходячи до суті…»), <strong><code>Si no me equivoco…</code></strong> («якщо я не помиляюся…»).",
+        "А щоб гість розкрився глибше, працюють два магічні дієслова: <code>matizar</code> (уточнити тонкий нюанс: <code>¿Podrías matizar ese punto?</code>) та <code>profundizar</code> (заглибитися в тему: <code>Me gustaría profundizar en esa experiencia</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза ведучого / гостя (ES)",
+            "Комунікативна роль",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Para ir al grano…",
+              "Скоротити вступ і перейти до головного",
+              "Якщо перейти до суті…"
+            ],
+            [
+              "Retomando el tema anterior…",
+              "М’яко повернутися до основної лінії розмови",
+              "Повертаючись до попередньої теми…"
+            ],
+            [
+              "Si no me equivoco…",
+              "Делікатно перевірити факт або цифру в ефірі",
+              "Якщо я не помиляюся…"
+            ],
+            [
+              "¿Podrías matizar esa idea?",
+              "Запросити гостя уточнити нюанс без тиску",
+              "Чи міг би ти уточнити цю думку?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Retomando el tema de la creatividad, ¿qué anécdota recuerdas con más cariño de tu primer proyecto?",
+          "Повертаючись до теми креативності, який епізод зі свого першого проєкту ти згадуєш із найбільшим теплом?",
+          "",
+          "/retoˈmando el ˈtema ðe la kɾeatiβiˈðað ke aˈnekðota reˈkweɾðas kom mas kaˈɾiɲo ðe tu pɾiˈmeɾ pɾoˈʝekto/"
+        ],
+        [
+          "Para ir al grano, lo que más valoran los oyentes es la honestidad del entrevistado.",
+          "Якщо перейти до суті, слухачі найбільше цінують щирість співрозмовника.",
+          "",
+          "/ˈpaɾa ˈiɾ al ˈɡɾano lo ke maz βaˈloɾan los oˈʝentes ˈes la onestiˈðað del entɾeβisˈtaðo/"
+        ],
+        [
+          "Antes de cerrar, me gustaría matizar una cifra que mencioné al citar un estudio europeo.",
+          "Перш ніж завершити, я хотів би уточнити одну цифру, яку згадав, цитуючи європейське дослідження.",
+          "",
+          "/ˈantes ðe θeˈraɾ me ɣustaˈɾia matiˈθaɾ ˈuna ˈθifɾa ke menθjoˈne al θiˈtaɾ un esˈtuðjo euɾoˈpeo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Una anécdota» — не обов’язково жарт!",
+        "body": "Увага на «хибного друга перекладача»! В іспанській <code>una anécdota</code> — це <strong>цікавий реальний випадок із життя</strong> (а не гумористичний анекдот; для жарту вживайте <code>un chiste</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів для подкастів, інтерв’ю та сторітелінгу",
+      "notes": [
+        "12 точних термінів рівня B2 для проведення інтерв’ю, побудови живого сторітелінгу та цитування.",
+        "Звертайте увагу на кастильську вимову <code>/θ/</code> у <code>matizar, profundizar, citar</code> та німу <code>h</code> у <code>hilo conductor</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el entrevistado / la entrevistada",
+              "гість / героїня інтерв’ю",
+              "ім. ч./ж. р.",
+              "/el entɾeβisˈtaðo/",
+              "La entrevistada respondió con mucha naturalidad."
+            ],
+            [
+              "el hilo conductor",
+              "наскрізна нитка, провідна лінія розмови",
+              "ім. ч. р.",
+              "/el ˈilo kondukˈtoɾ/",
+              "Un buen pódcast nunca pierde su hilo conductor."
+            ],
+            [
+              "la anécdota",
+              "цікавий випадок із життя, реальна історія",
+              "ім. ж. р.",
+              "/la aˈnekðota/",
+              "Empezó la charla con una anécdota inolvidable."
+            ],
+            [
+              "ir al grano",
+              "перейти одразу до суті",
+              "дієсл. вираз",
+              "/ˈiɾ al ˈɡɾano/",
+              "Tenemos poco tiempo, así que vamos a ir al grano."
+            ],
+            [
+              "retomar el tema",
+              "повернутися до теми",
+              "дієсл. вираз",
+              "/retoˈmaɾ el ˈtema/",
+              "Tras la pausa, retomamos el tema principal."
+            ],
+            [
+              "si no me equivoco",
+              "якщо я не помиляюся",
+              "вставний вираз",
+              "/si no me ekiˈβoko/",
+              "Si no me equivoco, ese episodio se grabó en Madrid."
+            ],
+            [
+              "el locutor / la locutora",
+              "ведучий / ведуча (радіо, подкасту)",
+              "ім. ч./ж. р.",
+              "/el lokuˈtoɾ/",
+              "El locutor formuló preguntas muy agudas."
+            ],
+            [
+              "el guion",
+              "сценарій, план випуску",
+              "ім. ч. р.",
+              "/el ˈɡjon/",
+              "Llevamos un guion flexible para dejar espacio a la sorpresa."
+            ],
+            [
+              "matizar",
+              "уточнювати, додавати нюанс",
+              "дієсл. (-ar)",
+              "/matiˈθaɾ/",
+              "Quiso matizar que su crítica era constructiva."
+            ],
+            [
+              "profundizar",
+              "заглиблюватися (у тему)",
+              "дієсл. (-ar)",
+              "/pɾofundiˈθaɾ/",
+              "En la segunda parte vamos a profundizar en los datos."
+            ],
+            [
+              "citar un estudio",
+              "цитувати / посилатися на дослідження",
+              "дієсл. вираз",
+              "/θiˈtaɾ un esˈtuðjo/",
+              "Al citar un estudio, conviene nombrar a los autores."
+            ],
+            [
+              "el / la oyente",
+              "слухач / слухачка",
+              "ім. ч./ж. р.",
+              "/el oˈʝente/",
+              "Muchos oyentes nos escribieron tras la entrevista."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El locutor matizó que el guion servía solo de guía y no impedía improvisar.",
+          "Ведучий уточнив, що сценарій слугує лише орієнтиром і не заважає імпровізувати.",
+          "",
+          "/el lokuˈtoɾ matiˈθo ke el ˈɡjon seɾˈβia ˈsolo ðe ˈɣia i no impeˈðia impɾoβiˈsaɾ/"
+        ],
+        [
+          "Si no me equivoco, la entrevistada comentó que había trabajado en tres redacciones de Madrid.",
+          "Якщо я не помиляюся, гостя інтерв’ю згадала, що працювала у трьох редакціях Мадрида.",
+          "",
+          "/si no me ekiˈβoko la entɾeβisˈtaða komenˈto ke aˈβia tɾaβaˈxaðo en ˈtɾez reðakˈθjonez ðe maˈðɾið/"
+        ],
+        [
+          "Después de contar aquella anécdota divertida, decidió retomar el tema y profundizar en las conclusiones.",
+          "Розповівши той кумедний випадок, вона вирішила повернутися до теми й заглибитися у висновки.",
+          "",
+          "/desˈpwez ðe konˈtaɾ aˈkeʎa aˈnekðota ðiβeɾˈtiða deθiˈðjo retoˈmaɾ el ˈtema i pɾofundiˈθaɾ en las koŋkluˈsjones/"
+        ],
+        [
+          "Los oyentes agradecieron que el invitado fuera al grano y citara un estudio muy claro.",
+          "Слухачі подякували за те, що гість перейшов до суті й процитував дуже чітке дослідження.",
+          "",
+          "/los oˈʝentes aɣɾaˈðeθjeɾoŋ ke el imbiˈtaðo ˈfweɾa al ˈɡɾano i θiˈtaɾa un esˈtuðjo muj ˈklaɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Правопис RAE: «guion» без графічного наголосу",
+        "body": "За сучасною орфографією Королівської академії іспанської мови (RAE), слово <code>guion</code> («сценарій») є односкладовим і пишеться <strong>без знака наголосу</strong>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У подкаст-студії в Мадриді — обговорення випуску після запису",
+      "notes": [
+        "Ведучий Серхіо та продюсерка Катерина щойно завершили запис інтерв’ю з відомою іспанською документалісткою в Мадриді. Звертайте увагу на <strong><code>estilo indirecto</code></strong> та фрази керування розмовою!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sergio",
+          "target": "¡Uff, qué buena charla! ¿Qué tal ha salido la grabación? A mí me ha parecido que la entrevistada estaba comodísima.",
+          "translation": "Хух, яка класна розмова! Як пройшов запис? Мені здалося, що гості інтерв’ю було максимально комфортно.",
+          "note": "<code>entrevistada</code> + <code>comodísima</code> (суперлатив для живого емоційного відгуку)."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Brutal, de verdad. Al principio me preguntó si seguiríamos el guion al pie de la letra, pero le dije que preferíamos una conversación viva.",
+          "translation": "Просто супер, справді. Спочатку вона запитала мене, чи ми будемо слідувати сценарію слово в слово, але я сказала, що ми віддаємо перевагу живій бесіді.",
+          "note": "<code>preguntó si seguiríamos</code> (Futuro → Condicional) + <code>dije que preferíamos</code> (Presente → Imperfecto)."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Y funcionó de maravilla. Cuando contó la anécdota de su primer rodaje en Cádiz, casi me olvido de las siguientes preguntas.",
+          "translation": "І це спрацювало чудово. Коли вона розповіла ту історію зі своїх перших зйомок у Кадісі, я мало не забув про наступні запитання.",
+          "note": "<code>anécdota</code> — реальна яскрава історія з досвіду."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Lo bueno es que supiste retomar el tema con mucha elegancia y no perdimos el hilo conductor en ningún momento.",
+          "translation": "Добре те, що ти зумів дуже елегантно повернутися до теми, і ми жодної миті не втратили наскрізної нитки.",
+          "note": "<code>retomar el tema</code> + <code>hilo conductor</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Gracias. Si no me equivoco, también matizó que aquel estudio sobre audiencias jóvenes había salido en 2025, ¿verdad?",
+          "translation": "Дякую. Якщо я не помиляюся, вона також уточнила, що те дослідження про молоду аудиторію вийшло 2025 року, правда?",
+          "note": "<code>matizó que… había salido</code> (Indefinido → Pluscuamperfecto)."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Sí, exacto, ya lo he verificado para las notas del programa. Además, nos pidió que enviáramos el enlace del episodio antes de publicarlo.",
+          "translation": "Так, точно, я вже перевірила це для опису випуску. До того ж вона попросила, щоб ми надіслали їй посилання на епізод перед публікацією.",
+          "note": "<code>nos pidió que enviáramos</code> (Imperativo → Imperfecto de Subjuntivo)."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Perfecto. Para ir al grano en la edición, dejaremos intacto el bloque donde profundizó en el cine documental: a los oyentes les va a encantar.",
+          "translation": "Чудово. Щоб не затягувати з монтажем, залишимо без змін блок, де вона заглибилася в документальне кіно: слухачам це страшенно сподобається.",
+          "note": "<code>Para ir al grano</code> + <code>profundizó en</code> + <code>oyentes</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Мадрид — столиця іспаномовного подкастингу",
+        "body": "У Мадриді зосереджено десятки незалежних аудіостудій (як-от <em>Podium Podcast</em> чи <em>Sonora</em>), а живі записи подкастів із глядачами в театрах на Гран-Віа чи в Лавап’єс стали популярним форматом вечірнього дозвілля."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el entrevistado / la entrevistada",
+      "el hilo conductor",
+      "la anécdota",
+      "ir al grano",
+      "retomar el tema",
+      "si no me equivoco",
+      "el locutor / la locutora",
+      "el guion",
+      "matizar",
+      "profundizar",
+      "citar un estudio",
+      "el / la oyente"
+    ],
+    "gaps": [
+      {
+        "prompt": "Directo: «El estudio demuestra una tendencia clara.» → Indirecto: La experta señaló que el estudio ___ una tendencia clara. (demostrar)",
+        "solution": "demostraba",
+        "accepted": [
+          "demostraba"
+        ],
+        "hint": "Ввідне дієслово в минулому (<code>señaló</code>): <code>Presente (demuestra) → Imperfecto</code>.",
+        "explanation": "У непрямій мові після минулого часу <code>Presente</code> переходить в <code>Imperfecto</code>: <code>demostraba</code>."
+      },
+      {
+        "prompt": "Directo: «Publicaremos la entrevista el lunes.» → Indirecto: El locutor anunció que ___ la entrevista el lunes. (publicar)",
+        "solution": "publicarían",
+        "accepted": [
+          "publicarían"
+        ],
+        "hint": "Після <code>anunció</code> час <code>Futuro (publicaremos)</code> переходить у <code>Condicional</code> (3-тя ос. мн.).",
+        "explanation": "<code>Futuro Simple → Condicional Simple</code>: <code>publicarían</code>."
+      },
+      {
+        "prompt": "Directo: «Retoma el tema principal.» → Indirecto: La productora me pidió que ___ el tema principal. (retomar)",
+        "solution": "retomara",
+        "accepted": [
+          "retomara",
+          "retomase"
+        ],
+        "hint": "Наказ / прохання (<code>Imperativo</code>) після <code>pidió que</code> переходить в <code>Imperfecto de Subjuntivo</code>.",
+        "explanation": "<code>Imperativo → Imperfecto de Subjuntivo</code>: <code>retomar → retomara</code>."
+      },
+      {
+        "prompt": "Directo: «Grabé el episodio en Madrid.» → Indirecto: Dijo que ___ el episodio en Madrid. (grabar — Pluscuamperfecto)",
+        "solution": "había grabado",
+        "accepted": [
+          "había grabado"
+        ],
+        "hint": "<code>Pretérito Indefinido (grabé)</code> у непрямій мові переходить у <code>Pluscuamperfecto</code> (<code>había + participio</code>).",
+        "explanation": "Для події, що передувала моменту цитування, використовуємо <code>había grabado</code>."
+      },
+      {
+        "prompt": "El invitado nos preguntó ___ queríamos citar su último informe en el pódcast. (сполучник для непрямого питання так/ні)",
+        "solution": "si",
+        "accepted": [
+          "si"
+        ],
+        "hint": "Непряме запитання без питального слова (<em>qué, dónde</em>) вводиться коротким сполучником без наголосу.",
+        "explanation": "Для непрямих питань типу «чи…» завжди вживаємо <code>si</code> (без графічного наголосу)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Гостя інтерв’ю пояснила, що вона підготувала гнучкий сценарій.",
+        "solution": "La entrevistada explicó que había preparado un guion flexible.",
+        "accepted": [
+          "La entrevistada explicó que había preparado un guion flexible.",
+          "La entrevistada explicó que preparó un guion flexible."
+        ],
+        "hint": "<code>La entrevistada explicó que había preparado…</code> + <code>guion</code>.",
+        "explanation": "Попередня дія в непрямій мові передається через <code>Pluscuamperfecto (había preparado)</code>."
+      },
+      {
+        "prompt": "Ведучий попросив мене перейти до суті, бо залишалося мало часу.",
+        "solution": "El locutor me pidió que fuera al grano porque quedaba poco tiempo.",
+        "accepted": [
+          "El locutor me pidió que fuera al grano porque quedaba poco tiempo.",
+          "El locutor me pidió que fuese al grano porque quedaba poco tiempo."
+        ],
+        "hint": "<code>me pidió que fuera al grano</code> (<code>ir</code> в Imperfecto de Subjuntivo).",
+        "explanation": "Прохання в минулому вимагає <code>Imperfecto de Subjuntivo</code>: <code>ir → fuera</code>."
+      },
+      {
+        "prompt": "Він уточнив, що вони повернуться до цієї теми в наступному епізоді.",
+        "solution": "Matizó que retomarían ese tema en el próximo episodio.",
+        "accepted": [
+          "Matizó que retomarían ese tema en el próximo episodio.",
+          "Él matizó que retomarían este tema en el siguiente episodio.",
+          "Matizó que retomarían el tema en el siguiente episodio."
+        ],
+        "hint": "<code>Matizó que retomarían…</code> (Futuro → Condicional).",
+        "explanation": "<code>Retomar</code> у майбутньому часі при переказі з минулого стає <code>Condicional (retomarían)</code>."
+      },
+      {
+        "prompt": "Якщо я не помиляюся, слухачі запитали, чи ми процитуємо нове дослідження.",
+        "solution": "Si no me equivoco, los oyentes preguntaron si citaríamos el nuevo estudio.",
+        "accepted": [
+          "Si no me equivoco, los oyentes preguntaron si citaríamos el nuevo estudio.",
+          "Si no me equivoco, los oyentes preguntaron si íbamos a citar el nuevo estudio."
+        ],
+        "hint": "<code>Si no me equivoco</code> + <code>preguntaron si citaríamos…</code>.",
+        "explanation": "Непряме питання так/ні вводиться через <code>si</code> + <code>Condicional</code>."
+      },
+      {
+        "prompt": "Цей цікавий випадок допоміг зберегти наскрізну нитку всієї розмови.",
+        "solution": "Esa anécdota ayudó a mantener el hilo conductor de toda la conversación.",
+        "accepted": [
+          "Esa anécdota ayudó a mantener el hilo conductor de toda la conversación.",
+          "Esta anécdota ayudó a mantener el hilo conductor de toda la conversación.",
+          "Aquella anécdota ayudó a mantener el hilo conductor de toda la charla."
+        ],
+        "hint": "<code>anécdota</code> + <code>mantener el hilo conductor</code>.",
+        "explanation": "Поєднує два ключові терміни сторітелінгу: <code>anécdota</code> та <code>hilo conductor</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Непряма мова: таблиця зсуву часів (після dijo que)",
+      "items": [
+        {
+          "term": "Presente → Imperfecto",
+          "meaning": "«Es clave» → Dijo que era clave."
+        },
+        {
+          "term": "Indefinido / Perfecto → Pluscuamperfecto",
+          "meaning": "«Grabé» → Dijo que había grabado."
+        },
+        {
+          "term": "Futuro → Condicional",
+          "meaning": "«Retomaremos» → Dijo que retomarían."
+        },
+        {
+          "term": "Imperativo → Imperfecto de Subjuntivo",
+          "meaning": "«Ve al grano» → Pidió que fuera al grano."
+        }
+      ]
+    },
+    {
+      "title": "Подкасти, інтерв’ю та сторітелінг (B2)",
+      "items": [
+        {
+          "term": "entrevistado/a · locutor/a · oyente",
+          "meaning": "гість інтерв’ю · ведучий · слухач"
+        },
+        {
+          "term": "hilo conductor · guion · anécdota",
+          "meaning": "наскрізна нитка · сценарій · реальна історія"
+        },
+        {
+          "term": "ir al grano · retomar el tema",
+          "meaning": "перейти до суті · повернутися до теми"
+        },
+        {
+          "term": "si no me equivoco · matizar · profundizar",
+          "meaning": "якщо не помиляюся · уточнити · заглибитися"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно передати в непрямій мові речення «Llamaré a la entrevistada mañana» після «Me aseguró que…»?",
+      "options": [
+        "Me aseguró que llamará a la entrevistada al día siguiente.",
+        "Me aseguró que llamaría a la entrevistada al día siguiente.",
+        "Me aseguró que llamaba a la entrevistada al día siguiente.",
+        "Me aseguró que llame a la entrevistada al día siguiente."
+      ],
+      "answer": 1,
+      "why": "Після минулого ввідного дієслова (<code>aseguró</code>) час <code>Futuro (llamaré)</code> переходить у <code>Condicional (llamaría)</code>."
+    },
+    {
+      "prompt": "Оберіть правильну передачу прохання «Matiza ese argumento, por favor» після «La locutora me pidió que…»:",
+      "options": [
+        "matice ese argumento",
+        "matizara ese argumento",
+        "matizaba ese argumento",
+        "matizaría ese argumento"
+      ],
+      "answer": 1,
+      "why": "<code>Imperativo</code> після минулого дієслова прохання (<code>pidió que</code>) переходить в <code>Imperfecto de Subjuntivo</code>: <code>matizara</code>."
+    },
+    {
+      "prompt": "Що означає слово «una anécdota» в іспанському інтерв’ю?",
+      "options": [
+        "Короткий вигаданий жарт",
+        "Цікава реальна історія чи випадок із досвіду",
+        "Рекламна пауза в ефірі",
+        "Список джерел дослідження"
+      ],
+      "answer": 1,
+      "why": "<code>Anécdota</code> — це реальний яскравий епізод із життя, на відміну від <code>chiste</code> (жарт)."
+    },
+    {
+      "prompt": "Коли в непрямій мові час дієслова НЕ змінюється?",
+      "options": [
+        "Коли ввідне дієслово стоїть у Pretérito Indefinido (dijo).",
+        "Коли ввідне дієслово стоїть у Presente або Pretérito Perfecto (dice / ha dicho).",
+        "Коли в реченні є Imperativo.",
+        "Час змінюється завжди без винятків."
+      ],
+      "answer": 1,
+      "why": "Коли ми цитуємо з теперішньої перспективи (<code>El estudio dice que… / Ha dicho que…</code>), початковий час зберігається."
+    },
+    {
+      "prompt": "Яка фраза допомагає ведучому м’яко повернути співрозмовника до головної лінії розмови?",
+      "options": [
+        "Retomando el tema…",
+        "¡Qué remedio!",
+        "De ahí que…",
+        "Debido a la sequía…"
+      ],
+      "answer": 0,
+      "why": "<code>Retomando el tema…</code> (від <code>retomar el tema</code>) — ідеальний природний перехід для повернення до головної теми."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Мадриді: короткий підсумок подкаст-інтерв’ю",
+    "prompt": "<p>Уявіть, що ви редактор мадридського подкасту й готуєте текстовий підсумок (8–10 речень) для слухачів про <strong>нещодавнє інтерв’ю з цікавою особистістю (митцем, науковцем чи підприємцем)</strong>:</p><ol><li>Передайте щонайменше <strong>чотири різні репліки гостя в <code>estilo indirecto</code></strong> у минулому (включно з одним <code>Imperfecto</code>, одним <code>Pluscuamperfecto</code>, одним <code>Condicional</code> та одним <code>Imperfecto de Subjuntivo</code> після <code>pidió / recomendó que</code>).</li><li>Використайте щонайменше три різні дієслова цитування (<code>afirmó, señaló, matizó, añadió, preguntó si</code>).</li><li>Органічно додайте щонайменше шість слів уроку: <code>entrevistado/a, hilo conductor, anécdota, ir al grano, retomar el tema, si no me equivoco, guion, oyente</code>.</li></ol>",
+    "criteria": [
+      "Правильно виконано зсув часів у непрямій мові (estilo indirecto) для тверджень, майбутнього й прохань.",
+      "Використано різноманітні дієслова цитування замість повторення «dijo que».",
+      "Природно інтегровано щонайменше шість термінів подкастингу та сторітелінгу рівня B2."
+    ]
+  }
+}

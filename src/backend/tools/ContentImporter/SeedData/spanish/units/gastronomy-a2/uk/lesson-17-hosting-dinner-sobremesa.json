@@ -1,0 +1,628 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Вільно вживати прямі займенники (<code>lo, la, los, las</code>) під час приготування та подачі вечері, уникаючи повторів назв страв і посуду.",
+    "Опанувати домашню лексику гостинності: сервірування столу (<code>poner la mesa</code>, <code>servilleta</code>, <code>copa</code>), пропозиція добавки (<code>¿Quieres repetir?</code>, <code>Sírvase</code>) і щирі компліменти (<code>¡Está buenísimo!</code>).",
+    "Упевнено приймати гостей або бути ввічливим гостем на домашній вечері в Іспанії.",
+    "Зрозуміти мистецтво іспанської <code>sobremesa</code> — неспішного спілкування за столом після трапези."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Прямі займенники «lo, la, los, las» за вечерею",
+      "notes": [
+        "За обіднім столом ми постійно говоримо про вже згадані страви й предмети («Вино вже холодне — я його несу!», «Серветки на кухні — я їх принесу»). Щоб не повторювати іменник щоразу, в іспанській використовують прямі займенники: <strong>lo</strong> (ч.р. одн.), <strong>la</strong> (ж.р. одн.), <strong>los</strong> (ч.р. мн.), <strong>las</strong> (ж.р. мн.).",
+        "<strong>Де ставити займенник?</strong> Перед відмінюваним дієсловом: <code>¿Dónde está la ensalada? — Ya la traigo</code> («Де салат? — Уже несу його»). Якщо є інфінітив, можна поставити займенник <em>перед</em> першим дієсловом або <em>приєднати</em> до кінця інфінітива: <code>Voy a probarlo</code> = <code>Lo voy a probar</code> («Я збираюся його скуштувати»).",
+        "Із стверджувальним наказовим способом (прохання чи запрошення) займенник приєднується прямо в кінець дієслова: <code>Pruébalo</code> («Скуштуй його!»), <code>Pásamela</code> або <code>Pónlas aquí</code> («Поклади їх сюди»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іменник (ES)",
+            "Прямий займенник",
+            "Приклад у контексті (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "el vino / el postre (ч.р. одн.)",
+              "lo",
+              "¿El vino? Ahora mismo lo abro.",
+              "Вино? Зараз же його відкрию."
+            ],
+            [
+              "la ensalada / la copa (ж.р. одн.)",
+              "la",
+              "¿La ensalada? Ya la he puesto en la mesa.",
+              "Салат? Я вже поставив(ла) його на стіл."
+            ],
+            [
+              "los platos / los vasos (ч.р. мн.)",
+              "los",
+              "¿Los platos? Los llevo ahora a la cocina.",
+              "Тарілки? Зараз віднесу їх на кухню."
+            ],
+            [
+              "las servilletas / las copas (ж.р. мн.)",
+              "las",
+              "¿Las servilletas? Las pongo junto a cada plato.",
+              "Серветки? Кладу їх біля кожної тарілки."
+            ],
+            [
+              "інфінітив (voy a / quiero + інф.)",
+              "-lo / -la / -los / -las",
+              "Este pastel tiene buena pinta, quiero probarlo.",
+              "Цей пиріг має чудовий вигляд, хочу його скуштувати."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has probado el salmorejo? —Sí, lo acabo de probar y está buenísimo.",
+          "Ти скуштував(ла) сальморехо? — Так, щойно скуштував(ла), і він неймовірно смачний.",
+          "",
+          "/ˈas pɾoˈβaðo el salmoˈɾexo | ˈsi | lo aˈkaβo ðe pɾoˈβaɾ i esˈta βweˈnisimo/"
+        ],
+        [
+          "Las copas de vino están limpias; ahora las pongo en la mesa.",
+          "Келихи для вина чисті; зараз я поставлю їх на стіл.",
+          "",
+          "/las ˈkopaz ðe ˈβino esˈtan ˈlimpjas | aˈoɾa las ˈpoŋɡo en la ˈmesa/"
+        ],
+        [
+          "Si quieres, te ayudo a recoger los platos y los llevamos juntos a la cocina.",
+          "Якщо хочеш, я допоможу прибрати тарілки, і ми разом віднесемо їх на кухню.",
+          "",
+          "/si ˈkjeɾes | te aˈʝuðo a rekoˈxeɾ los ˈplatos i loz ʎeˈβamos ˈxuntos a la koˈθina/"
+        ],
+        [
+          "La tarta es casera: la he preparado esta mañana con receta de mi abuela.",
+          "Торт домашній: я приготував(ла) його сьогодні вранці за рецептом бабусі.",
+          "",
+          "/la ˈtaɾta es kaˈseɾa | la ˈe pɾepaˈɾaðo ˈesta maˈɲana kon reˈθeta ðe mi aˈβwela/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не плутайте артикль «el» із займенником «lo»!",
+        "body": "Перед іменником чоловічого роду в однині стоїть артикль <code>el</code> (<code>el postre</code>), але коли ми замінюємо цей іменник займенником, завжди вживаємо <strong>lo</strong>: <code>Lo preparo hoy</code> (а не <em>el preparo</em>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-family-dinner.webp",
+        "caption": "Тепла домашня вечеря з друзями в іспанському домі: сервіруємо стіл і пригощаємо.",
+        "altText": "Ілюстрація сімейної вечері за великим іспанським столом"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Приймаємо гостей по-іспанськи: стіл, добавка й щирі компліменти",
+      "notes": [
+        "У гостях в іспанському домі панує тепла, невимушена атмосфера. Перш ніж сісти за стіл, господар зазвичай каже <code>Vamos a poner la mesa</code> («Накриваймо на стіл»), а гість ввічливо пропонує допомогу: <code>¿Te ayudo a poner la mesa?</code> («Допомогти тобі накрити на стіл?»). Основні предмети: <code>el mantel</code> (скатертина), <code>la servilleta</code> (серветка), <code>la copa</code> (келих на ніжці), <code>el plato hondo / llano</code> (глибока / пласка тарілка).",
+        "<strong>Як запропонувати добавку:</strong> іспанські господарі обожнюють, коли гості їдять із апетитом! Сміливо кажіть друзям <code>¿Quieres repetir?</code> («Хочеш добавки?») або <code>Sírvete sin vergüenza</code> («Пригощайся, не соромся»). У більш офіційному колі (на <code>usted</code>) вживайте ввічливу форму <code>Sírvase, por favor</code> («Пригощайтеся, будь ласка»).",
+        "<strong>Як похвалити господаря:</strong> не обмежуйтеся сухим <em>Está bien</em> — в Іспанії щирі компліменти їжі дуже цінують! Скажіть <code>¡Está buenísimo!</code> («Це неймовірно смачно!»), <code>¡Te ha salido de maravilla!</code> («У тебе вийшло просто неперевершено!») або <code>¿Me pasas la receta?</code> («Поділишся рецептом?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Момент вечері",
+            "Природна фраза (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Підготовка столу",
+              "¿Dónde pongo las servilletas y las copas?",
+              "Куди покласти серветки й поставити келихи?"
+            ],
+            [
+              "Пропозиція добавки (tú)",
+              "¿Quieres repetir? Todavía queda bastante.",
+              "Хочеш добавки? Ще залишилося чимало."
+            ],
+            [
+              "Запрошення пригощатися (usted)",
+              "Sírvase un poco más, por favor.",
+              "Пригощайтеся ще трохи, будь ласка."
+            ],
+            [
+              "Комплімент страві",
+              "¡Está buenísimo! ¡Qué mano tienes para la cocina!",
+              "Неймовірно смачно! Який у тебе хист до кухні!"
+            ],
+            [
+              "Ввічлива відмова від добавки",
+              "No, gracias, estaba riquísimo pero ya estoy lleno/a.",
+              "Ні, дякую, було дуже смачно, але я вже ситий(а)."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Quieres repetir un poco más de tortilla? —Sí, un trocito, ¡está buenísima!",
+          "Хочеш ще трохи тортильї? — Так, маленький шматочок, вона неймовірно смачна!",
+          "",
+          "/ˈkjeɾes repeˈtiɾ um ˈpoko ˈmaz ðe toɾˈtiʎa | ˈsi | un tɾoˈθito | esˈta βweˈnisima/"
+        ],
+        [
+          "Por favor, sírvase más agua y pruebe el queso, que es de la sierra de Córdoba.",
+          "Будь ласка, налийте собі ще води й скуштуйте сир — він із гір Кордови.",
+          "",
+          "/poɾ faˈβoɾ | ˈsiɾβase ˈmas ˈaɣwa i ˈpɾweβe el ˈkeso | ke ez ðe la ˈsjera ðe ˈkoɾðoβa/"
+        ],
+        [
+          "¿Te ayudo a recoger la mesa antes de sacar el café y los dulces?",
+          "Допомогти тобі прибрати зі столу перед тим, як подавати каву й солодощі?",
+          "",
+          "/te aˈʝuðo a rekoˈxeɾ la ˈmesa ˈantes ðe saˈkaɾ el kaˈfe i loz ˈðulθes/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Із чим прийти в гості в Іспанії?",
+        "body": "В Іспанії гарним тоном вважається принести пляшку вина (<code>una botella de vino</code>), десерт із кондитерської (<code>unos pasteles</code>) або нарізку сиру — господарі майже завжди одразу подають це до столу."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 слів для домашньої вечері та «sobremesa»",
+      "notes": [
+        "Ці 12 слів і фраз допоможуть вам легко сервірувати стіл, запросити гостей до страв і підтримати душевну розмову після вечері.",
+        "Звертайте увагу на наголос у <code>sírvase</code>, <code>buenísimo</code> і <code>anfitrión</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "poner la mesa",
+              "накривати на стіл",
+              "вираз",
+              "/poˈneɾ la ˈmesa/",
+              "¿Me ayudas a poner la mesa en el patio?"
+            ],
+            [
+              "recoger la mesa",
+              "прибирати зі столу",
+              "вираз",
+              "/rekoˈxeɾ la ˈmesa/",
+              "Después del postre recogemos la mesa juntos."
+            ],
+            [
+              "la servilleta",
+              "серветка",
+              "ім. ж.р.",
+              "/la seɾβiˈʎeta/",
+              "Las servilletas de tela están en el cajón."
+            ],
+            [
+              "la copa",
+              "келих (на ніжці)",
+              "ім. ж.р.",
+              "/la ˈkopa/",
+              "¿Traigo las copas para el vino tinto?"
+            ],
+            [
+              "el mantel",
+              "скатертина",
+              "ім. ч.р.",
+              "/el manˈtel/",
+              "Hoy ponemos el mantel blanco de lino."
+            ],
+            [
+              "repetir (e → i)",
+              "брати добавку (повторювати порцію)",
+              "дієсл. (-ir)",
+              "/repeˈtiɾ/",
+              "¿Alguien quiere repetir de arroz?"
+            ],
+            [
+              "sírvase / sírvete",
+              "пригощайтеся / пригощайся",
+              "нак. сп.",
+              "/ˈsiɾβase/ · /ˈsiɾβete/",
+              "Sírvase un poco más de ensalada, por favor."
+            ],
+            [
+              "¡Está buenísimo!",
+              "Це неймовірно смачно!",
+              "вираз",
+              "/esˈta βweˈnisimo/",
+              "¡El flamenquín está buenísimo, enhorabuena!"
+            ],
+            [
+              "la sobremesa",
+              "неспішна розмова за столом після їжі",
+              "ім. ж.р.",
+              "/la soβɾeˈmesa/",
+              "Lo mejor del domingo es una sobremesa larga."
+            ],
+            [
+              "el anfitrión / la anfitriona",
+              "господар / господиня",
+              "ім.",
+              "/el amfiˈtɾjon/",
+              "Elena es una anfitriona maravillosa."
+            ],
+            [
+              "la receta",
+              "рецепт",
+              "ім. ж.р.",
+              "/la reˈθeta/",
+              "Me encanta esta tarta, ¿me pasas la receta?"
+            ],
+            [
+              "estar lleno / llena",
+              "бути ситим / ситою",
+              "вираз",
+              "/esˈtaɾ ˈʎeno/",
+              "Gracias, pero ya estoy llena, no puedo más."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El mantel ya está limpio; solo falta poner las copas y las servilletas.",
+          "Скатертина вже чиста; залишилося лише розставити келихи й серветки.",
+          "",
+          "/el manˈtel ˈʝa esˈta ˈlimpjo | ˈsolo ˈfalta poˈneɾ las ˈkopas i las seɾβiˈʎetas/"
+        ],
+        [
+          "¿El postre? Lo sacamos en diez minutos, cuando terminemos el segundo plato.",
+          "Десерт? Винесемо його за десять хвилин, коли закінчимо другу страву.",
+          "",
+          "/el ˈpostɾe | lo saˈkamos en ˈdjeθ miˈnutos | ˈkwando teɾmiˈnemos el seˈɣundo ˈplato/"
+        ],
+        [
+          "Durante la sobremesa tomamos infusiones, café y charlamos sin mirar el reloj.",
+          "Під час собремеси ми п’ємо трав’яний чай, каву й теревенимо, не дивлячись на годинник.",
+          "",
+          "/duˈɾante la soβɾeˈmesa toˈmamos imfuˈsjones | kaˈfe i tʃaɾˈlamos sim miˈɾaɾ el reˈlox/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно з фразою «estoy lleno/a»",
+        "body": "Щоб сказати «я вже наївся/наїлася», кажіть <code>Ya estoy lleno/a</code> (із дієсловом <code>estar</code>). А коли хочете похвалити страву, переконайтеся, що <code>buenísimo/a</code> узгоджується з її родом: <code>El pollo está buenísimo</code>, але <code>La tortilla está buenísima</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Домашня вечеря у квітучому патіо в Кордові",
+      "notes": [
+        "Рафаель запросив Олену та її тітку Марію на домашню вечерю у своєму патіо в Кордові. Зверніть увагу на прямі займенники <code>lo, la, los, las</code> і теплі формули гостинності."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Rafael",
+          "target": "¡Pasad, pasad! He preparado salmorejo casero y berenjenas con miel. ¿Me ayudáis a poner la mesa en el patio?",
+          "translation": "Заходьте, заходьте! Я приготував домашній сальморехо та баклажани з медом. Допоможете накрити на стіл у патіо?",
+          "note": "<code>berenjenas con miel</code> (баклажани з медом) — культова страва Кордови."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Claro! ¿Dónde tienes las servilletas y las copas? Las llevo yo ahora mismo.",
+          "translation": "Звісно! Де в тебе серветки й келихи? Я зараз же їх принесу.",
+          "note": "<code>Las llevo</code> — прямий займенник <code>las</code> замінює <code>las servilletas y las copas</code>."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Están en el mueble del salón. Y el vino blanco lo tengo en la nevera, ahora lo saco.",
+          "translation": "Вони в шафці у вітальні. А біле вино я тримаю в холодильнику, зараз його дістану.",
+          "note": "<code>lo tengo / lo saco</code> — займенник <code>lo</code> замінює <code>el vino blanco</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "¡Mmm, Rafael, este salmorejo está buenísimo! ¿Lo has hecho con aceite de aquí?",
+          "translation": "Ммм, Рафаелю, цей сальморехо неймовірно смачний! Ти приготував його на місцевій олії?",
+          "note": "<code>¡Está buenísimo!</code> + <code>¿Lo has hecho…?</code>."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Sí, de una cooperativa cerca de Córdoba. Por favor, María, sírvase un poco más de berenjenas.",
+          "translation": "Так, із кооперативу поблизу Кордови. Будь ласка, Маріє, пригощайтеся ще трохи баклажанами.",
+          "note": "<code>Sírvase</code> — ввічливе запрошення на <code>usted</code> до старшої гості."
+        },
+        {
+          "speaker": "Olena",
+          "target": "A mí me han encantado las berenjenas, ¿puedo repetir?",
+          "translation": "Мені страшенно сподобалися баклажани, можна добавки?",
+          "note": "<code>¿Puedo repetir?</code> — абсолютно природне прохання про добавку."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "¡Faltaría más! Sírvete todo lo que quieras. Luego hacemos una buena sobremesa con café y tarta de almendra.",
+          "translation": "Ще б пак! Накладай скільки хочеш. Потім влаштуємо гарну собремесу з кавою та мигдалевим тортом.",
+          "note": "<code>¡Faltaría más!</code> — тепле «Звісно ж / про що мова!»."
+        },
+        {
+          "speaker": "María",
+          "target": "Qué maravilla de noche: buena comida, patio fresco y sobremesa sin prisas.",
+          "translation": "Який чудовий вечір: смачна їжа, прохолодне патіо й собремеса без поспіху.",
+          "note": "<code>sin prisas</code> («без поспіху») — головна філософія іспанської <code>sobremesa</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Магічний вираз «¡Faltaría más!»",
+        "body": "Коли гість просить добавки або допомоги, іспанський господар часто відповідає <code>¡Faltaría más!</code> («Ну звісно ж! / Як же інакше!»). Це одна з найтепліших фраз гостинності."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Культура: «La sobremesa» — найулюбленіша частина іспанської трапези",
+      "notes": [
+        "У багатьох мовах немає одного слова для <strong>la sobremesa</strong> — того особливого часу <em>після</em> того, як тарілки вже порожні, коли ніхто не поспішає вставати зі столу. Замовляють <code>café</code>, <code>infusión</code> (трав’яний чай) або келишок солодкого вина й можуть проговорити ще годину чи дві.",
+        "В Іспанії швидко встати з-за столу одразу після останнього шматочка вважається трохи поспішним — справжня радість домашньої вечері полягає саме у <code>hacer sobremesa</code>, ділитися історіями та насолоджуватися компанією."
+      ],
+      "examples": [
+        [
+          "Los domingos en familia la sobremesa dura fácilmente hasta las seis de la tarde.",
+          "У неділю в колі родини собремеса легко триває до шостої вечора.",
+          "",
+          "/loz ðoˈmiŋɡos em faˈmilja la soβɾeˈmesa ˈduɾa ˈfaθilmente ˈasta las ˈsejz ðe la ˈtaɾðe/"
+        ],
+        [
+          "¿Os apetece una manzanilla o un cortado para la sobremesa?",
+          "Вам хочеться ромашкового чаю чи кортадо для собремеси?",
+          "",
+          "/os apeˈteθe ˈuna manθaˈniʎa o uŋ koɾˈtaðo ˈpaɾa la soβɾeˈmesa/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Патіо Кордови",
+        "body": "У Кордові внутрішні дворики (<code>patios cordobeses</code>) із сотнями горщиків герані й прохолодним фонтаном створені спеціально для вечірніх домашніх вечерь і нескінченних <code>sobremesas</code> улітку."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "poner la mesa",
+      "recoger la mesa",
+      "la servilleta",
+      "la copa",
+      "el mantel",
+      "repetir",
+      "sírvase / sírvete",
+      "¡Está buenísimo!",
+      "la sobremesa",
+      "el anfitrión",
+      "la receta",
+      "estar lleno"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Dónde está el vino blanco? —___ tengo frío en la nevera. (прямий займенник для el vino)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "<code>el vino</code> — чоловічий рід, однина.",
+        "explanation": "Для іменника чоловічого роду в однині прямий займенник — <code>lo</code>."
+      },
+      {
+        "prompt": "¿Ya has sacado las copas? —Sí, ___ acabo de poner en la mesa. (прямий займенник для las copas)",
+        "solution": "las",
+        "accepted": [
+          "las"
+        ],
+        "hint": "<code>las copas</code> — жіночий рід, множина.",
+        "explanation": "Для іменника жіночого роду в множині прямий займенник — <code>las</code>."
+      },
+      {
+        "prompt": "La tarta de almendra es casera: ___ he preparado esta tarde. (прямий займенник для la tarta)",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>la tarta</code> — жіночий рід, однина.",
+        "explanation": "Для жіночого роду в однині прямий займенник — <code>la</code>."
+      },
+      {
+        "prompt": "Todavía queda mucha paella en la fuente: ¿quieres ___? (взяти добавку)",
+        "solution": "repetir",
+        "accepted": [
+          "repetir"
+        ],
+        "hint": "Іспанське дієслово для «взяти ще одну порцію / добавку».",
+        "explanation": "<code>¿Quieres repetir?</code> — головна фраза господаря, коли пропонують добавку."
+      },
+      {
+        "prompt": "Después de cenar siempre nos quedamos charlando con un café: me encanta la ___.",
+        "solution": "sobremesa",
+        "accepted": [
+          "sobremesa"
+        ],
+        "hint": "Знамените іспанське слово для неспішної бесіди за столом після їжі.",
+        "explanation": "<code>La sobremesa</code> — традиційний час спілкування за столом після трапези."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Де серветки? — Я вже кладу їх на стіл.",
+        "solution": "¿Dónde están las servilletas? —Ya las pongo en la mesa.",
+        "accepted": [
+          "¿Dónde están las servilletas? —Ya las pongo en la mesa.",
+          "¿Dónde están las servilletas? Ya las pongo en la mesa."
+        ],
+        "hint": "<code>¿Dónde están las servilletas?</code> + <code>Ya las pongo en la mesa.</code>",
+        "explanation": "Прямий займенник <code>las</code> замінює <code>las servilletas</code> і ставиться перед <code>pongo</code>."
+      },
+      {
+        "prompt": "Цей сальморехо неймовірно смачний! Ти хочеш добавки?",
+        "solution": "¡Este salmorejo está buenísimo! ¿Quieres repetir?",
+        "accepted": [
+          "¡Este salmorejo está buenísimo! ¿Quieres repetir?",
+          "Este salmorejo está buenísimo. ¿Quieres repetir?",
+          "¡Este salmorejo está riquísimo! ¿Quieres repetir?"
+        ],
+        "hint": "<code>¡Este salmorejo está buenísimo!</code> + <code>¿Quieres repetir?</code>",
+        "explanation": "<code>Estar buenísimo</code> (комплімент) + <code>¿Quieres repetir?</code> (пропозиція добавки)."
+      },
+      {
+        "prompt": "Будь ласка, пригощайтеся ще трохи салатом (на usted).",
+        "solution": "Por favor, sírvase un poco más de ensalada.",
+        "accepted": [
+          "Por favor, sírvase un poco más de ensalada.",
+          "Sírvase un poco más de ensalada, por favor."
+        ],
+        "hint": "Ввічливий наказовий спосіб на <code>usted</code>: <code>sírvase</code>.",
+        "explanation": "<code>Sírvase</code> — елегантна ввічлива форма запрошення до страви."
+      },
+      {
+        "prompt": "Тарілки вже порожні; зараз я віднесу їх на кухню.",
+        "solution": "Los platos ya están vacíos; ahora los llevo a la cocina.",
+        "accepted": [
+          "Los platos ya están vacíos; ahora los llevo a la cocina.",
+          "Los platos ya están vacíos, ahora los llevo a la cocina."
+        ],
+        "hint": "<code>Los platos</code> → прямий займенник <code>los</code> + <code>llevo a la cocina</code>.",
+        "explanation": "Для чоловічого роду множини (<code>los platos</code>) використовуємо <code>los</code>."
+      },
+      {
+        "prompt": "Допомогти тобі накрити на стіл і принести келихи?",
+        "solution": "¿Te ayudo a poner la mesa y traer las copas?",
+        "accepted": [
+          "¿Te ayudo a poner la mesa y traer las copas?",
+          "¿Te ayudo a poner la mesa y a traer las copas?"
+        ],
+        "hint": "<code>¿Te ayudo a poner la mesa</code> + <code>y traer las copas?</code>",
+        "explanation": "<code>Poner la mesa</code> («накривати на стіл») + <code>las copas</code> («келихи»)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Сервірування, гостинність і «sobremesa»",
+      "items": [
+        {
+          "term": "poner la mesa / recoger la mesa",
+          "meaning": "накривати на стіл / прибирати зі столу"
+        },
+        {
+          "term": "el mantel / la servilleta / la copa",
+          "meaning": "скатертина / серветка / келих"
+        },
+        {
+          "term": "¿Quieres repetir? / Sírvase",
+          "meaning": "Хочеш добавки? / Пригощайтеся (usted)"
+        },
+        {
+          "term": "¡Está buenísimo! / la sobremesa",
+          "meaning": "Неймовірно смачно! / неспішна розмова після їжі"
+        }
+      ]
+    },
+    {
+      "title": "Прямі займенники за столом",
+      "items": [
+        {
+          "term": "lo (el vino / el postre)",
+          "meaning": "його (ч.р. одн.) — Lo abro ahora."
+        },
+        {
+          "term": "la (la tarta / la servilleta)",
+          "meaning": "її (ж.р. одн.) — La he hecho hoy."
+        },
+        {
+          "term": "los (los platos / los vasos)",
+          "meaning": "їх (ч.р. мн.) — Los llevo a la cocina."
+        },
+        {
+          "term": "las (las copas / las tapas)",
+          "meaning": "їх (ж.р. мн.) — Las pongo aquí."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний прямий займенник для відповіді: «¿Quién trae las copas? — ___ traigo yo.»",
+      "options": [
+        "Lo",
+        "La",
+        "Los",
+        "Las"
+      ],
+      "answer": 3,
+      "why": "<code>Las copas</code> — жіночий рід у множині, тому правильний прямий займенник — <code>las</code>."
+    },
+    {
+      "prompt": "Як природно запропонувати другу добавку за домашньою вечерею?",
+      "options": [
+        "¿Quieres poner la mesa?",
+        "¿Quieres repetir?",
+        "¿Quieres recoger la copa?",
+        "¿Quieres pagar la cuenta?"
+      ],
+      "answer": 1,
+      "why": "<code>¿Quieres repetir?</code> — класичне іспанське питання, коли ви пропонуєте другу порцію."
+    },
+    {
+      "prompt": "Що означає іспанська традиція «la sobremesa»?",
+      "options": [
+        "Сервірування столу перед вечерею",
+        "Спеціальна скатертина для святкового обіду",
+        "Неспішне спілкування за столом після їжі з кавою чи чаєм",
+        "Швидкий перекус стоячи біля барної стійки"
+      ],
+      "answer": 2,
+      "why": "<code>La sobremesa</code> — це улюблений іспанський час після трапези, коли гості продовжують розмовляти за столом."
+    },
+    {
+      "prompt": "Яка відповідь із прямим займенником ПРАВИЛЬНА на питання «¿Has probado el postre?»?",
+      "options": [
+        "Sí, el he probado y está buenísimo.",
+        "Sí, la he probado y está buenísimo.",
+        "Sí, lo he probado y está buenísimo.",
+        "Sí, los he probado y está buenísimo."
+      ],
+      "answer": 2,
+      "why": "<code>El postre</code> — чоловічий рід в однині, тому його замінює займенник <code>lo</code>: <code>Sí, lo he probado</code>."
+    },
+    {
+      "prompt": "Як ввічливо звернутися до старшого гостя (на «usted»), запрошуючи пригоститися стравою?",
+      "options": [
+        "Sírvase, por favor.",
+        "Pones la mesa, por favor.",
+        "Repites ahora, por favor.",
+        "Estás lleno, por favor."
+      ],
+      "answer": 0,
+      "why": "<code>Sírvase, por favor</code> — ввічлива форма наказового способу на <code>usted</code> від <code>servirse</code>."
+    }
+  ],
+  "mission": {
+    "title": "Вечеря вдома та «sobremesa» у Кордові",
+    "prompt": "<p>Уявіть, що ви приймаєте двох друзів на домашню вечерю. Напишіть живий діалог (6–8 реплік) від накривання столу до <code>sobremesa</code>:</p><ol><li><strong>Сервірування столу:</strong> використайте <code>poner la mesa</code>, <code>servilleta</code>, <code>copa</code> і щонайменше три різні прямі займенники (<code>lo, la, los, las</code>).</li><li><strong>Частування й компліменти:</strong> додайте <code>¿Quieres repetir?</code> або <code>Sírvase</code> та емоційний комплімент (<code>¡Está buenísimo!</code>).</li><li><strong>Перехід до <code>sobremesa</code>:</strong> запропонуйте каву, чай або десерт для неспішної розмови після вечері.</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше три різні прямі займенники («lo», «la», «los», «las») у відповідній позиції.",
+      "Природно використано лексику гостинності («poner la mesa», «servilleta», «copa», «¿Quieres repetir?» / «Sírvase», «¡Está buenísimo!»).",
+      "Діалог завершується автентичним запрошенням до іспанської «sobremesa»."
+    ]
+  }
+}

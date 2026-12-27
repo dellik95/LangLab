@@ -1,0 +1,606 @@
+{
+  "place": "Palma de Mallorca, España",
+  "heroImage": "/images/cities/palma.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Ask for help calmly during flight disruptions using polite <code>Quisiera cambiar…</code> and <code>¿Me puede ayudar con…?</code>.",
+    "Understand essential disruption terms in Spanish airports: <code>retraso</code>, <code>cancelado</code>, <code>vuelo de conexión</code>, and <code>próximo vuelo</code>.",
+    "Know your passenger rights in Spain and ask for a <code>vale de comida</code>, <code>justificante</code>, or <code>hoja de reclamaciones</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Calm, Polite Requests at the Airport: QUISIERA… & ¿ME PUEDE AYUDAR CON…?",
+      "notes": [
+        "When a flight is delayed or cancelled, staying calm and polite in Spain gets results fast. Instead of blunt <code>Quiero</code>, use the softer conditional-style chunk <code>Quisiera + infinitive / noun</code> ('I would like…'): <code>Quisiera cambiar mi billete</code> ('I would like to change my ticket').",
+        "To open a request for assistance, rely on <code>¿Me puede ayudar con + noun?</code> ('Can you help me with…?'): <code>¿Me puede ayudar con mi vuelo de conexión?</code>.",
+        "State flight status with <code>estar</code> + adjective/participle or <code>tener / llevar</code>: <code>Mi vuelo está cancelado</code> ('My flight is cancelled'), <code>El vuelo tiene retraso</code> / <code>lleva dos horas de retraso</code> ('The flight is delayed by two hours').",
+        "If you need written proof for travel insurance or a formal complaint, ask politely: <code>Necesito un justificante de retraso</code> or <code>Quisiera una hoja de reclamaciones, por favor</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Polite A1 Formula",
+            "Purpose",
+            "Palma Example (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "Quisiera cambiar…",
+              "Politely ask to rebook",
+              "Quisiera cambiar mi vuelo para hoy.",
+              "/kiˈsjeɾa kamˈbjaɾ mi ˈbwelo ˈpaɾa ˈoj/"
+            ],
+            [
+              "¿Me puede ayudar con…?",
+              "Ask staff for help (usted)",
+              "¿Me puede ayudar con mi vuelo de conexión?",
+              "/me ˈpweðe aʝuˈðaɾ kom mi ˈbwelo ðe konekˈθjon/"
+            ],
+            [
+              "Mi vuelo está cancelado / retrasado",
+              "Report flight status",
+              "Mi vuelo a Madrid está cancelado.",
+              "/mi ˈbwelo a maˈðɾið esˈta kanθeˈlaðo/"
+            ],
+            [
+              "El vuelo tiene / lleva retraso",
+              "Mention a delay",
+              "Nuestro vuelo lleva tres horas de retraso.",
+              "/ˈnwestɾo ˈbwelo ˈʎeβa ˈtɾes ˈoɾas ðe reˈtɾaso/"
+            ],
+            [
+              "¿Tengo derecho a…?",
+              "Check passenger entitlements",
+              "¿Tengo derecho a un vale de comida?",
+              "/ˈteŋɡo ðeˈɾetʃo a um ˈbale ðe koˈmiða/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, ¿me puede ayudar con este vuelo cancelado?",
+          "Good afternoon, can you help me with this cancelled flight?",
+          "",
+          "/ˈbwenas ˈtaɾðes | me ˈpweðe aʝuˈðaɾ kon ˈeste ˈbwelo kanθeˈlaðo/"
+        ],
+        [
+          "Quisiera cambiar mi reserva al próximo vuelo disponible.",
+          "I would like to change my booking to the next available flight.",
+          "",
+          "/kiˈsjeɾa kamˈbjaɾ mi reˈseɾβa al ˈpɾoksimo ˈbwelo ðispoˈniβle/"
+        ],
+        [
+          "Si el vuelo tiene mucho retraso, voy a perder mi vuelo de conexión.",
+          "If the flight is heavily delayed, I am going to miss my connecting flight.",
+          "",
+          "/si el ˈbwelo ˈtjene ˈmutʃo reˈtɾaso | ˈboj a peɾˈðeɾ mi ˈbwelo ðe konekˈθjon/"
+        ],
+        [
+          "Perdone, ¿puedo pedir un vale de comida por el retraso?",
+          "Excuse me, may I ask for a meal voucher because of the delay?",
+          "",
+          "/peɾˈðone | ˈpweðo peˈðiɾ um ˈbale ðe koˈmiða poɾ el reˈtɾaso/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why «Quisiera…» Works Better Than «Quiero…» at the Airline Desk",
+        "body": "During stressful airport moments, <code>Quisiera…</code> ('I would like…') signals respect to customer-service staff (<code>atención al cliente</code>) and helps get your rebooking resolved smoothly."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "At the airline customer-service desk: calmly confirming a rebooking, connection, and meal voucher.",
+        "altText": "Illustration for flight delays and rebooking in Palma de Mallorca"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Flight Delays & Cancellations in Spain: Step-by-Step Action & Rights",
+      "notes": [
+        "If the departure board flashes <code>Retrasado</code> (delayed) or <code>Cancelado</code> (cancelled), head straight to your airline's service counter—<code>el mostrador de atención al cliente</code>—with your <code>tarjeta de embarque</code> and <code>pasaporte</code> ready.",
+        "Explain your situation clearly: if you have a connecting flight (<code>un vuelo de conexión</code>), mention it right away: <code>Tengo un vuelo de conexión en Barcelona</code>. Staff can check the next available flight (<code>el próximo vuelo disponible</code>) or arrange a refund (<code>el reembolso</code>).",
+        "Under EU passenger rules in Spain, long delays or cancellations entitle you to a meal voucher—<code>el vale de comida</code>—to use at airport cafés, and an overnight hotel (<code>una noche de hotel</code>) if the next flight leaves the following day.",
+        "If your rights are not respected, every business in Spain must provide an official consumer complaint form—<code>la hoja de reclamaciones</code>—and airlines can also issue a delay certificate (<code>el justificante</code>) for travel insurance."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Board Status / Situation",
+            "What to Do",
+            "Key A1 Phrase (ES)"
+          ],
+          "rows": [
+            [
+              "Retrasado (delayed)",
+              "Check new departure time & connection",
+              "¿A qué hora sale ahora el vuelo?"
+            ],
+            [
+              "Cancelado (cancelled)",
+              "Request rebooking or refund",
+              "Quisiera cambiar al próximo vuelo o pedir el reembolso."
+            ],
+            [
+              "2–3+ hour delay",
+              "Ask for a meal voucher",
+              "¿Nos pueden dar un vale de comida?"
+            ],
+            [
+              "Formal complaint",
+              "Request the official form",
+              "Quisiera una hoja de reclamaciones, por favor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿El billete para el próximo vuelo incluye también mi maleta facturada?",
+          "Does the ticket for the next flight also include my checked suitcase?",
+          "",
+          "/el biˈʎete ˈpaɾa el ˈpɾoksimo ˈbwelo iŋˈkluʝe tamˈbjen mi maˈleta faktuˈɾaða/"
+        ],
+        [
+          "Si el próximo vuelo es mañana, ¿la aerolínea paga el hotel?",
+          "If the next flight is tomorrow, does the airline pay for the hotel?",
+          "",
+          "/si el ˈpɾoksimo ˈbwelo ˈes maˈɲana | la aeɾoˈlinea ˈpaɣa el oˈtel/"
+        ],
+        [
+          "Necesito un justificante del retraso para mi seguro de viaje.",
+          "I need a written confirmation of the delay for my travel insurance.",
+          "",
+          "/neθeˈsito uŋ xustifiˈkante ðel reˈtɾaso ˈpaɾa mi seˈɣuɾo ðe ˈbjaxe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Hoja de reclamaciones» — Real Consumer Power in Spain",
+        "body": "In Spain, <code>la hoja de reclamaciones</code> is an official government-backed complaint form. Always save your receipts (<code>los recibos</code>) and original boarding pass for insurance or compensation claims!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 13 Lifesaver Words for Delays & Rebooking",
+      "notes": [
+        "Learn these 13 airport disruption words so you stay calm and in control whenever schedules change.",
+        "Notice the Spain <code>/θ/</code> sound in <code>cancelado</code> (/kanθeˈlaðo/), <code>conexión</code> (/konekˈθjon/), and <code>reclamaciones</code> (/reklamaˈθjones/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el retraso",
+              "delay",
+              "noun (m.)",
+              "/el reˈtɾaso/",
+              "El vuelo tiene dos horas de retraso."
+            ],
+            [
+              "retrasado / retrasada",
+              "delayed",
+              "adj.",
+              "/retɾaˈsaðo/",
+              "Mi vuelo está retrasado."
+            ],
+            [
+              "cancelado / cancelada",
+              "cancelled",
+              "adj.",
+              "/kanθeˈlaðo/",
+              "El vuelo de las siete está cancelado."
+            ],
+            [
+              "el vuelo de conexión",
+              "connecting flight",
+              "noun (m.)",
+              "/el ˈbwelo ðe konekˈθjon/",
+              "Tengo un vuelo de conexión en Madrid."
+            ],
+            [
+              "cambiar (un vuelo)",
+              "to change / rebook (a flight)",
+              "verb (-ar)",
+              "/kamˈbjaɾ/",
+              "Quisiera cambiar mi vuelo."
+            ],
+            [
+              "la reserva",
+              "booking / reservation",
+              "noun (f.)",
+              "/la reˈseɾβa/",
+              "Aquí tiene el código de mi reserva."
+            ],
+            [
+              "el próximo vuelo",
+              "next flight",
+              "noun (m.)",
+              "/el ˈpɾoksimo ˈbwelo/",
+              "¿Cuándo sale el próximo vuelo?"
+            ],
+            [
+              "el vale de comida",
+              "meal voucher",
+              "noun (m.)",
+              "/el ˈbale ðe koˈmiða/",
+              "Nos han dado un vale de comida."
+            ],
+            [
+              "la hoja de reclamaciones",
+              "official complaint form",
+              "noun (f.)",
+              "/la ˈoxa ðe reklamaˈθjones/",
+              "Quisiera una hoja de reclamaciones."
+            ],
+            [
+              "el reembolso",
+              "refund",
+              "noun (m.)",
+              "/el reemˈbolso/",
+              "Prefiero pedir el reembolso del billete."
+            ],
+            [
+              "perder (el vuelo)",
+              "to miss (a flight) (e→ie)",
+              "verb (-er)",
+              "/peɾˈðeɾ/",
+              "No quiero perder mi conexión."
+            ],
+            [
+              "el justificante",
+              "written proof / certificate",
+              "noun (m.)",
+              "/el xustifiˈkante/",
+              "Necesito un justificante por escrito."
+            ],
+            [
+              "la aerolínea",
+              "airline",
+              "noun (f.)",
+              "/la aeɾoˈlinea/",
+              "¿Dónde está el mostrador de la aerolínea?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aquí tiene mi código de reserva y mi tarjeta de embarque.",
+          "Here is my booking code and my boarding pass.",
+          "",
+          "/aˈki ˈtjene mi ˈkoðiɣo ðe reˈseɾβa i mi taɾˈxeta ðe emˈbaɾke/"
+        ],
+        [
+          "¿A qué hora sale el próximo vuelo directo a Barcelona?",
+          "What time does the next direct flight to Barcelona depart?",
+          "",
+          "/a ˈke ˈoɾa ˈsale el ˈpɾoksimo ˈbwelo ðiˈɾekto a βaɾθeˈlona/"
+        ],
+        [
+          "No quiero pedir el reembolso, prefiero volar hoy si es posible.",
+          "I don't want to ask for a refund; I prefer to fly today if possible.",
+          "",
+          "/ˈno ˈkjeɾo peˈðiɾ el reemˈbolso | pɾeˈfjeɾo βoˈlaɾ ˈoj si ˈes poˈsiβle/"
+        ],
+        [
+          "El mostrador de la aerolínea está junto a la puerta doce.",
+          "The airline desk is next to gate twelve.",
+          "",
+          "/el mostɾaˈðoɾ ðe la aeɾoˈlinea esˈta ˈxunto a la ˈpweɾta ˈðoθe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Double Duty Word: «vale»!",
+        "body": "In everyday Spain Spanish, <code>¡Vale!</code> means 'Okay / Sounds good!', whereas as a noun <code>el vale</code> means 'voucher / coupon', as in <code>un vale de comida</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At Palma de Mallorca Airport — Cancelled Flight & Rebooking",
+      "notes": [
+        "Maryna's evening flight from Palma de Mallorca to Madrid has been cancelled due to a storm. She calmly visits the airline desk."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maryna",
+          "target": "Buenas tardes. Perdone, ¿me puede ayudar con mi reserva? Mi vuelo a Madrid está cancelado.",
+          "translation": "Good afternoon. Excuse me, can you help me with my booking? My flight to Madrid is cancelled.",
+          "note": "Calm opening: <code>¿me puede ayudar con…?</code>"
+        },
+        {
+          "speaker": "Agente",
+          "target": "Buenas tardes, lo siento mucho. Dígame su código de reserva o muéstreme su pasaporte, por favor.",
+          "translation": "Good afternoon, I'm very sorry about that. Please tell me your booking code or show me your passport.",
+          "note": "<code>lo siento mucho</code> — polite empathy."
+        },
+        {
+          "speaker": "Maryna",
+          "target": "Aquí tiene mi pasaporte. Tengo un vuelo de conexión mañana temprano y quisiera cambiar al próximo vuelo de hoy.",
+          "translation": "Here is my passport. I have a connecting flight early tomorrow morning and I would like to change to the next flight today.",
+          "note": "<code>quisiera cambiar…</code> — soft, clear request."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Un momento… Sí, queda un asiento libre en el vuelo de las nueve y media, pero lleva un retraso de media hora.",
+          "translation": "One moment… Yes, there is one seat left on the nine thirty flight, though it has a half-hour delay.",
+          "note": "<code>lleva un retraso de…</code> — 'has a delay of…'"
+        },
+        {
+          "speaker": "Maryna",
+          "target": "No pasa nada, así no pierdo mi vuelo de conexión. ¿Mi maleta facturada va también en ese vuelo?",
+          "translation": "That's fine, that way I won't miss my connecting flight. Will my checked suitcase go on that flight too?",
+          "note": "<code>no pierdo</code> — from <code>perder</code> (<code>e → ie</code>)."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Sí, nosotros la trasladamos automáticamente. Como tiene que esperar tres horas, aquí tiene un vale de comida para los cafés del aeropuerto.",
+          "translation": "Yes, we transfer it automatically. Since you have to wait three hours, here is a meal voucher for the airport cafés.",
+          "note": "<code>vale de comida</code> — meal voucher."
+        },
+        {
+          "speaker": "Maryna",
+          "target": "Muchas gracias por su ayuda. ¿Me puede dar también un justificante de la cancelación para el seguro?",
+          "translation": "Thank you very much for your help. Could you also give me a written confirmation of the cancellation for insurance?",
+          "note": "<code>justificante</code> — helpful written proof."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Palma de Mallorca Airport (PMI) — One of Spain's Busiest Hubs",
+        "body": "During summer, Palma de Mallorca Airport (<code>Son Sant Joan</code>) handles hundreds of flights every day. Tight schedules mean short delays (<code>retrasos</code>) happen often, so knowing these calm phrases keeps your trip stress-free!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el retraso",
+      "retrasado",
+      "cancelado",
+      "el vuelo de conexión",
+      "cambiar",
+      "la reserva",
+      "el próximo vuelo",
+      "el vale de comida",
+      "la hoja de reclamaciones",
+      "el reembolso",
+      "perder",
+      "el justificante"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenas tardes, ___ cambiar mi billete al próximo vuelo, por favor. (I would like — polite)",
+        "solution": "quisiera",
+        "accepted": [
+          "quisiera",
+          "Quisiera"
+        ],
+        "hint": "Polite form of <code>querer</code>: <code>Quisiera + infinitivo</code>.",
+        "explanation": "<code>Quisiera cambiar…</code> sounds calmer and more courteous than <code>Quiero cambiar…</code>."
+      },
+      {
+        "prompt": "Perdone, ¿me ___ ayudar con mi vuelo de conexión? (can you — usted)",
+        "solution": "puede",
+        "accepted": [
+          "puede"
+        ],
+        "hint": "Use the <code>usted</code> form of <code>poder</code> (<code>o → ue</code>).",
+        "explanation": "Universal polite help phrase: <code>¿Me puede ayudar con…?</code>"
+      },
+      {
+        "prompt": "El vuelo a Barcelona está ___ por el mal tiempo. (cancelled)",
+        "solution": "cancelado",
+        "accepted": [
+          "cancelado"
+        ],
+        "hint": "Masculine singular adjective matching <code>el vuelo</code>.",
+        "explanation": "Use <code>estar</code> for flight status: <code>El vuelo está cancelado</code>."
+      },
+      {
+        "prompt": "Nuestro avión tiene tres horas de ___ y tenemos hambre. (delay)",
+        "solution": "retraso",
+        "accepted": [
+          "retraso"
+        ],
+        "hint": "The noun for 'delay' in Spanish is <code>el retraso</code>.",
+        "explanation": "Standard phrase: <code>tener / llevar + time + de retraso</code>."
+      },
+      {
+        "prompt": "Quisiera pedir una ___ de reclamaciones, por favor. (form / sheet)",
+        "solution": "hoja",
+        "accepted": [
+          "hoja"
+        ],
+        "hint": "Spain's official consumer complaint form is <code>la hoja de reclamaciones</code>.",
+        "explanation": "<code>la hoja de reclamaciones</code> is a legally required complaint form in Spain."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Can you help me with my booking?",
+        "solution": "¿Me puede ayudar con mi reserva?",
+        "accepted": [
+          "¿Me puede ayudar con mi reserva?"
+        ],
+        "hint": "<code>¿Me puede ayudar con</code> + <code>mi reserva</code>?",
+        "explanation": "<code>¿Me puede ayudar con…?</code> works for almost any travel issue."
+      },
+      {
+        "prompt": "I would like to change my flight to tomorrow.",
+        "solution": "Quisiera cambiar mi vuelo para mañana.",
+        "accepted": [
+          "Quisiera cambiar mi vuelo para mañana.",
+          "Quisiera cambiar el vuelo para mañana."
+        ],
+        "hint": "<code>Quisiera cambiar</code> + <code>mi vuelo</code> + <code>para mañana</code>.",
+        "explanation": "<code>Quisiera + infinitive</code> strikes the ideal polite tone at an airline counter."
+      },
+      {
+        "prompt": "My flight is cancelled and I have a connecting flight.",
+        "solution": "Mi vuelo está cancelado y tengo un vuelo de conexión.",
+        "accepted": [
+          "Mi vuelo está cancelado y tengo un vuelo de conexión.",
+          "Mi vuelo está cancelado, y tengo un vuelo de conexión."
+        ],
+        "hint": "<code>Mi vuelo está cancelado</code> + <code>y tengo un vuelo de conexión</code>.",
+        "explanation": "Use <code>estar cancelado</code> for flight status and <code>tener un vuelo de conexión</code>."
+      },
+      {
+        "prompt": "Am I entitled to a meal voucher?",
+        "solution": "¿Tengo derecho a un vale de comida?",
+        "accepted": [
+          "¿Tengo derecho a un vale de comida?"
+        ],
+        "hint": "<code>¿Tengo derecho a</code> + <code>un vale de comida</code>?",
+        "explanation": "<code>tener derecho a…</code> means 'to have the right / be entitled to…'"
+      },
+      {
+        "prompt": "What time does the next flight depart?",
+        "solution": "¿A qué hora sale el próximo vuelo?",
+        "accepted": [
+          "¿A qué hora sale el próximo vuelo?"
+        ],
+        "hint": "<code>¿A qué hora sale</code> + <code>el próximo vuelo</code>?",
+        "explanation": "Use <code>salir</code> (<code>sale</code>) for plane and train departures."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Calm Desk Phrases",
+      "items": [
+        {
+          "term": "Quisiera cambiar mi vuelo…",
+          "meaning": "I would like to change my flight…"
+        },
+        {
+          "term": "¿Me puede ayudar con…?",
+          "meaning": "Can you help me with…?"
+        },
+        {
+          "term": "Mi vuelo está cancelado / retrasado",
+          "meaning": "My flight is cancelled / delayed"
+        },
+        {
+          "term": "El vuelo lleva dos horas de retraso",
+          "meaning": "The flight is delayed by two hours"
+        },
+        {
+          "term": "¿Tengo derecho a un vale de comida?",
+          "meaning": "Am I entitled to a meal voucher?"
+        }
+      ]
+    },
+    {
+      "title": "Passenger Rights & Rebooking",
+      "items": [
+        {
+          "term": "el retraso · el próximo vuelo",
+          "meaning": "delay · next flight"
+        },
+        {
+          "term": "el vuelo de conexión · la reserva",
+          "meaning": "connecting flight · booking"
+        },
+        {
+          "term": "el vale de comida · el reembolso",
+          "meaning": "meal voucher · refund"
+        },
+        {
+          "term": "la hoja de reclamaciones · el justificante",
+          "meaning": "complaint form · written confirmation"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which option sounds calmest and most polite at an airline service counter?",
+      "options": [
+        "Quiero cambiar ya mi vuelo.",
+        "Quisiera cambiar mi vuelo, por favor.",
+        "Cambia mi vuelo ahora.",
+        "Necesitas cambiar mi vuelo."
+      ],
+      "answer": 1,
+      "why": "<code>Quisiera + infinitivo, por favor</code> is the most polite, composed way to make a request in Spanish."
+    },
+    {
+      "prompt": "What does <code>el vale de comida</code> mean during a flight delay?",
+      "options": [
+        "A business-class boarding pass",
+        "A meal voucher for airport food or drinks",
+        "An extra baggage fee",
+        "A boarding gate number"
+      ],
+      "answer": 1,
+      "why": "<code>El vale de comida</code> is a food voucher provided by the airline during long delays."
+    },
+    {
+      "prompt": "Choose the natural Spanish translation of 'My flight is delayed by two hours':",
+      "options": [
+        "Mi vuelo lleva dos horas de retraso.",
+        "Mi vuelo es dos horas de retraso.",
+        "Mi vuelo cambia dos horas de retraso.",
+        "Mi vuelo pierde dos horas de retraso."
+      ],
+      "answer": 0,
+      "why": "In Spain, duration of a delay is naturally expressed with <code>lleva / tiene dos horas de retraso</code>."
+    },
+    {
+      "prompt": "Why would a traveler ask for <code>la hoja de reclamaciones</code> in Spain?",
+      "options": [
+        "To choose a window seat",
+        "To submit an official consumer complaint",
+        "To locate a lost umbrella",
+        "To buy a bus ticket"
+      ],
+      "answer": 1,
+      "why": "<code>La hoja de reclamaciones</code> is Spain's official consumer complaint form."
+    },
+    {
+      "prompt": "Fill in the blank: «Si el avión sale tarde, voy a ___ mi vuelo de conexión.» (to miss)",
+      "options": [
+        "cambiar",
+        "perder",
+        "validar",
+        "alquilar"
+      ],
+      "answer": 1,
+      "why": "To miss a flight or connection in Spanish is <code>perder el vuelo / la conexión</code>."
+    }
+  ],
+  "mission": {
+    "title": "Rebooking a Disrupted Flight in Palma de Mallorca",
+    "prompt": "<p>Imagine your flight from Palma de Mallorca is delayed by 4 hours or cancelled, and you have a connecting flight in Madrid. Write a calm dialogue (6–8 lines) at the airline desk:</p><ol><li><strong>Ask for help:</strong> open with <code>¿Me puede ayudar con…?</code> and mention the <code>retraso / cancelado</code> status plus your <code>vuelo de conexión</code>.</li><li><strong>Rebook:</strong> request a seat on the <code>próximo vuelo</code> using <code>Quisiera cambiar…</code>.</li><li><strong>Voucher & proof:</strong> politely ask for a <code>vale de comida</code> and a <code>justificante</code> or <code>hoja de reclamaciones</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses both polite formulas: 'Quisiera…' and '¿Me puede ayudar con…?'.",
+      "Accurately reports the flight status (está cancelado / tiene retraso) and connecting flight (vuelo de conexión).",
+      "Includes at least 5 key lesson words (retraso, cancelado, vuelo de conexión, próximo vuelo, vale de comida, hoja de reclamaciones, justificante)."
+    ]
+  }
+}

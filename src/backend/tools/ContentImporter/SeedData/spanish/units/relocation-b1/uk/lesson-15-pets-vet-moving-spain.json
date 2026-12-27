@@ -1,0 +1,608 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 65,
+  "objectives": [
+    "Упевнено обговорювати переїзд до Іспанії з домашніми тваринами: <code>microchip</code>, <code>pasaporte europeo</code>, <code>vacuna antirrábica</code>, візити до <code>veterinario</code>, <code>desparasitar</code>, пошук житла (<code>admiten mascotas</code>) і правила пляжів та транспорту.",
+    "Грамотно формулювати прохання та потреби зі зміною підмета за допомогою <strong>Presente de Subjuntivo</strong> (<code>necesitar que, pedir que, aconsejar que, exigir que + Subjuntivo</code>).",
+    "Вести живу розмову у ветеринарній клініці, з орендодавцем або в потязі Renfe в Аліканте."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Прохання, вимоги й поради: Necesitar que / Pedir que / Aconsejar que + Subjuntivo",
+      "notes": [
+        "Коли ви переїжджаєте з собакою чи котом, доводиться постійно просити ветеринара про довідку, орендодавця — про дозвіл, а авіакомпанію — про підтвердження місця. Для цього в іспанській рівня B1 використовується конструкція <strong>дієслово потреби/прохання/поради + <code>que</code> + Presente de Subjuntivo</strong>.",
+        "Зверніть увагу на непрямий додаток (<code>me, te, le, nos, os, les</code>), який дуже часто передує дієслову: <code>Le pido que me <strong>revise</strong> la cartilla</code> («Прошу Вас перевірити мою веткнижку»), <code>El veterinario nos aconseja que <strong>desparasitemos</strong> al perro cada tres meses</code>.",
+        "Якщо дія стосується <em>того самого підмета</em>, <code>que</code> зникає і ставиться інфінітив: <code>Necesito <strong>registrar</strong> el microchip en Alicante</code> (я сам маю це зробити) vs <code>Necesito que la clínica <strong>registre</strong> el microchip</code> (потрібно, щоб клініка зареєструвала).",
+        "Зверніть увагу на корисні дієслова теми в <code>Subjuntivo</code>: <code>poner → ponga(n)</code> («зробити щеплення»), <code>dar → dé / den</code>, <code>firmar → firme(n)</code>, <code>admitir → admita(n)</code>, <code>llevar → lleve(n)</code>, <code>actualizar → actualice(n)</code> (<code>z → c</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Відтінок значення",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "necesitar que + Subjuntivo",
+              "Конкретна потреба від іншої особи",
+              "Necesito que me pongan la vacuna antirrábica.",
+              "Мені потрібно, щоб нам зробили щеплення від сказу."
+            ],
+            [
+              "pedir que + Subjuntivo",
+              "Ввічливе прохання (ветеринару / власнику)",
+              "Le pido que actualice el pasaporte europeo.",
+              "Прошу Вас оновити європейський ветпаспорт."
+            ],
+            [
+              "exigir que + Subjuntivo",
+              "Офіційна вимога (закон / транспорт)",
+              "Renfe exige que el perro viaje en transportín.",
+              "Renfe вимагає, щоб собака їхав у переносці."
+            ],
+            [
+              "aconsejar / recomendar que + Subj.",
+              "Порада спеціаліста (ветеринара)",
+              "El veterinario aconseja que lo desparasitemos hoy.",
+              "Ветеринар радить, щоб ми обробили його від паразитів сьогодні."
+            ],
+            [
+              "permitir / prohibir que + Subj.",
+              "Дозвіл або заборона (житло / пляж)",
+              "El contrato permite que tengamos un gato.",
+              "Договір дозволяє, щоб ми тримали кота."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito que el veterinario me dé el pasaporte europeo y registre el microchip aquí en Alicante.",
+          "Мені потрібно, щоб ветеринар видав європейський паспорт і зареєстрував мікрочип тут, в Аліканте.",
+          "",
+          "/neθeˈsito ke el beteɾiˈnaɾjo me ˈðe el pasaˈpoɾte ewɾoˈpeo i reˈxistɾe el mikɾoˈtʃip aˈki en aliˈkante/"
+        ],
+        [
+          "La casera nos pidió que firmáramos un anexo en el contrato porque admiten mascotas.",
+          "Власниця квартири попросила, щоб ми підписали додаток до договору, адже вони дозволяють тварин.",
+          "",
+          "/la kaˈseɾa nos piˈðjo ke fiɾˈmaɾamos un aˈneɣso en el konˈtɾato ˈpoɾke aðˈmiten masˈkotas/"
+        ],
+        [
+          "En los parques de la ciudad exigen que los dueños recojan siempre las cacas y lleven correa.",
+          "У міських парках вимагають, щоб власники завжди прибирали за тваринами й тримали їх на повідку.",
+          "",
+          "/en los ˈpaɾkes ðe la θjuˈðað eɣˈsixeŋ ke los ˈdweɲos reˈkoxan ˈsjempɾe las ˈkakas i ˈʎeβeŋ koˈrea/"
+        ],
+        [
+          "Te recomiendo que le pongas un collar antiparasitario antes de que llegue el calor del verano.",
+          "Раджу тобі вдягнути йому нашийник від паразитів, перш ніж прийде літня спека.",
+          "",
+          "/te rekoˈmjendo ke le ˈpoŋɡas uŋ koˈʎaɾ antipaɾasiˈtaɾjo ˈantes ðe ke ˈʎeɣe el kaˈloɾ ðel beˈɾano/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Дієслова на «-zar» у Subjuntivo: z → c!",
+        "body": "У дієсловах на <code>-zar</code> перед голосним <code>e</code> літера <code>z</code> змінюється на <code>c</code>: <code>actualizar → actualice(n)</code>, <code>garantizar → garantice(n)</code>, <code>autorizar → autorice(n)</code> (<code>Le pido que nos autorice a tener un perro</code>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Оренда житла «admiten mascotas» і комфортне життя з улюбленцем на узбережжі Аліканте.",
+        "altText": "Ілюстрація до уроку про переїзд до Іспанії з домашніми тваринами та пошук житла"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Переїзд із твариною до Іспанії: документи, житло, пляжі та транспорт",
+      "notes": [
+        "<strong>1. В’їзд і ветеринарні документи:</strong> для в’їзду до Іспанії коту чи собаці потрібні <code>microchip</code> стандарту ISO, чинна <code>vacuna antirrábica</code> (щеплення від сказу щонайменше за 21 день до поїздки) та ветеринарний сертифікат або <code>pasaporte europeo para animales de compañía</code>. Після переїзду місцевий <code>veterinario</code> вносить чип у регіональний реєстр (в Аліканте це <code>RIVIA</code>) і видає європаспорт.",
+        "<strong>2. Оренда житла (<code>admiten mascotas</code>):</strong> на порталах на кшталт Idealista є фільтр <code>admiten mascotas</code> («дозволяють тварин»). Важливо, щоб дозвіл був <em>прямо прописаний у договорі</em> (<code>contrato de alquiler</code>) — інколи власники просять невелику додаткову гарантію або страховку відповідальності (<code>seguro de responsabilidad civil</code>).",
+        "<strong>3. Пляжі в Аліканте та Коста-Бланка:</strong> влітку (зазвичай із червня по вересень) на звичайних пляжах собаки заборонені, проте провінція Аліканте славиться офіційними собачими пляжами (<code>playas caninas / playas para perros</code>), як-от <code>Playa de Agua Amarga</code> просто біля міста!",
+        "<strong>4. Потяги та транспорт:</strong> у швидкісних потягах <code>Renfe AVE / Avlo</code> невеликі тварини (до 10 кг) подорожують у переносці (<code>transportín</code>), а на низці маршрутів AVE також діє опція для великих собак до 40 кг із квитком, повідком (<code>correa</code>) і намордником (<code>bozal</code>). У приміських потягах <code>Cercanías</code> собаки їздять безкоштовно на повідку й у наморднику."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сфера життя",
+            "Ключові вимоги (ES)",
+            "Практична порада"
+          ],
+          "rows": [
+            [
+              "Документи та ветклініка",
+              "microchip · vacuna antirrábica · pasaporte europeo",
+              "Зареєструйте чип у регіональній базі одразу після переїзду й регулярно обробляйте від паразитів (desparasitar)."
+            ],
+            [
+              "Оренда житла",
+              "admiten mascotas · cláusula en el contrato",
+              "Підготуйте коротке «резюме» улюбленця (вік, спокійний характер, вакцинація) — це дуже допомагає на переглядах!"
+            ],
+            [
+              "Пляжі та парки",
+              "playa canina · correa · bolsas",
+              "Шукайте позначку playa canina; носіть із собою пакетики та пляшку води для прогулянок у спеку."
+            ],
+            [
+              "Транспорт",
+              "transportín · bozal · billete de mascota",
+              "У Renfe бронюйте квиток для тварини заздалегідь; влітку в Аліканте перевіряйте правила міського трамвая TRAM."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Al llegar a Alicante, registramos el microchip de nuestro perro en una clínica veterinaria del barrio.",
+          "Приїхавши до Аліканте, ми зареєстрували мікрочип нашого собаки в районній ветеринарній клініці.",
+          "",
+          "/al ʎeˈɣaɾ a aliˈkante rexistˈɾamos el mikɾoˈtʃip de ˈnwestɾo ˈpero en ˈuna ˈklinika βeteɾiˈnaɾja ðel ˈbarjo/"
+        ],
+        [
+          "Filtramos los pisos donde admiten mascotas y enseñamos la cartilla de vacunación al propietario.",
+          "Ми відфільтрували квартири, де дозволяють тварин, і показали власнику карту щеплень.",
+          "",
+          "/filˈtɾamos los ˈpisos ˈdonde aðˈmiten masˈkotas i enseˈɲamos la kaɾˈtiʎa ðe βakunaˈθjon al pɾopjeˈtaɾjo/"
+        ],
+        [
+          "Los fines de semana vamos a la playa canina de Agua Amarga para que nuestro perro corra libre.",
+          "На вихідних ми їздимо на собачий пляж Агуа-Амарга, щоб наш собака вільно побігав.",
+          "",
+          "/los ˈfines ðe seˈmana ˈβamos a la ˈplaʝa kaˈnina ðe ˈaɣwa aˈmaɾɣa ˈpaɾa ke ˈnwestɾo ˈpero ˈkora ˈliβɾe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Середземноморський клімат і захист від паразитів",
+        "body": "На узбережжі Середземного моря (Аліканте, Валенсія, Малага) теплий клімат означає активність комарів-переносників лейшманіозу (<code>leishmaniosis</code>). Ветеринари Іспанії радять вчасно робити <code>desparasitación</code> і захисний нашийник або щеплення!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів для життя з тваринами в Іспанії",
+      "notes": [
+        "Активна лексика для ветеринарної клініки, оренди житла <code>pet-friendly</code> та подорожей із тваринами Іспанією.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>vacunación, bozal</code> та розкотисте <code>/r/</code> у <code>perro, correa, antirrábica</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la mascota",
+              "домашній улюбленець",
+              "ім. ж. р.",
+              "/la masˈkota/",
+              "Viajar con mascota por España es cada vez más fácil."
+            ],
+            [
+              "el microchip",
+              "мікрочип ідентифікації",
+              "ім. ч. р.",
+              "/el mikɾoˈtʃip/",
+              "Es obligatorio que el perro lleve microchip."
+            ],
+            [
+              "el pasaporte europeo",
+              "європейський ветпаспорт тварини",
+              "ім. ч. р.",
+              "/el pasaˈpoɾte ewɾoˈpeo/",
+              "Necesito que el veterinario selle el pasaporte europeo."
+            ],
+            [
+              "la vacuna antirrábica",
+              "щеплення від сказу",
+              "ім. ж. р.",
+              "/la βaˈkuna antiˈraβika/",
+              "La vacuna antirrábica debe estar siempre actualizada."
+            ],
+            [
+              "el veterinario / la veterinaria",
+              "ветеринар / ветеринарка",
+              "ім. ч./ж. р.",
+              "/el beteɾiˈnaɾjo/",
+              "Pedimos cita con la veterinaria para la revisión anual."
+            ],
+            [
+              "desparasitar",
+              "обробляти від паразитів",
+              "дієсл. (-ar)",
+              "/despaɾasiˈtaɾ/",
+              "Hay que desparasitar al gato cada pocos meses."
+            ],
+            [
+              "admitir mascotas",
+              "дозволяти проживання з тваринами",
+              "дієсл. вираз",
+              "/aðmiˈtiɾ masˈkotas/",
+              "Por suerte, en este edificio admiten mascotas."
+            ],
+            [
+              "el transportín",
+              "переноска для тварини",
+              "ім. ч. р.",
+              "/el tɾanspoɾˈtin/",
+              "Para subir al AVE, el gato debe ir en su transportín."
+            ],
+            [
+              "la correa",
+              "повідок",
+              "ім. ж. р.",
+              "/la koˈrea/",
+              "En la calle hay que llevar al perro con correa."
+            ],
+            [
+              "el bozal",
+              "намордник",
+              "ім. ч. р.",
+              "/el boˈθal/",
+              "En el tren de cercanías piden correa y bozal."
+            ],
+            [
+              "la playa canina",
+              "офіційний пляж для собак",
+              "ім. ж. р.",
+              "/la ˈplaʝa kaˈnina/",
+              "En Alicante hay una playa canina muy bonita."
+            ],
+            [
+              "el seguro de responsabilidad civil",
+              "страховка цивільної відповідальності власника",
+              "ім. ч. р.",
+              "/el seˈɣuɾo ðe respoŋsaβiliˈðað θiˈβil/",
+              "Conviene contratar un seguro de responsabilidad civil para el perro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Le pido que revise la fecha de la vacuna antirrábica antes de nuestro viaje en tren.",
+          "Прошу Вас перевірити дату щеплення від сказу перед нашою поїздкою потягом.",
+          "",
+          "/le ˈpiðo ke reˈβise la ˈfetʃa ðe la βaˈkuna antiˈraβika ˈantes ðe ˈnwestɾo ˈβjaxe en ˈtɾen/"
+        ],
+        [
+          "¿Necesitas que te recomiende una clínica veterinaria de confianza en el centro de Alicante?",
+          "Тобі потрібно, щоб я порекомендував(ла) перевірену ветеринарну клініку в центрі Аліканте?",
+          "",
+          "/neθeˈsitas ke te rekoˈmjende ˈuna ˈklinika βeteɾiˈnaɾja ðe koɱˈfjanθa en el ˈθentɾo ðe aliˈkante/"
+        ],
+        [
+          "La normativa exige que todos los perros lleven correa en zonas urbanas y tengan su microchip registrado.",
+          "Правила вимагають, щоб усі собаки ходили на повідку в міських зонах і мали зареєстрований мікрочип.",
+          "",
+          "/la noɾmaˈtiβa eɣˈsixe ke ˈtoðos los ˈperos ˈʎeβeŋ koˈrea en ˈθonas uɾˈβanas i ˈteŋɡan su mikɾoˈtʃip rexistˈɾaðo/"
+        ],
+        [
+          "Hemos comprado un transportín homologado para que nuestra gata viaje tranquila y cómoda.",
+          "Ми купили сертифіковану переноску, щоб наша кішка подорожувала спокійно та комфортно.",
+          "",
+          "/ˈemos komˈpɾaðo un tɾanspoɾˈtin omoloˈɣaðo ˈpaɾa ke ˈnwestɾa ˈɣata ˈβjaxe tɾaŋˈkila i ˈkomoða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Новий закон Іспанії про захист тварин (Ley de Bienestar Animal)",
+        "body": "В Іспанії тварини юридично визнані <code>seres sintientes</code> (істотами, що відчувають). Закон заохочує відповідальне ставлення: обов’язкове чипування, заборона залишати собаку прив’язаним біля магазину без нагляду та страховка цивільної відповідальності для власників собак."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Перший візит до ветеринара в Аліканте після переїзду",
+      "notes": [
+        "Анна щойно переїхала до Аліканте зі своїм ретривером Бруно і прийшла до ветеринарки Лаури, щоб оновити документи й запитати про місцеві правила."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Anna",
+          "target": "Hola, Laura. Acabamos de mudarnos a Alicante con Bruno y necesito que registren su microchip aquí y nos hagan el pasaporte europeo.",
+          "translation": "Привіт, Лауро. Ми щойно переїхали до Аліканте з Бруно, і мені потрібно, щоб зареєстрували його мікрочип тут і оформили нам європейський паспорт.",
+          "note": "<code>Necesito que registren… y nos hagan…</code> (<code>Subjuntivo</code> від <code>registrar</code> і <code>hacer</code>)."
+        },
+        {
+          "speaker": "Laura",
+          "target": "¡Bienvenidos a Alicante! Claro, déjame leer el chip y revisar su cartilla. Veo que la vacuna antirrábica está al día, ¡genial!",
+          "translation": "Ласкаво просимо до Аліканте! Звісно, дай я зчитаю чип і перевірю його книжку. Бачу, щеплення від сказу актуальне, чудово!",
+          "note": "<code>Estar al día</code> — «бути актуальним / вчасно оновленим»."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Qué alivio. También te pido que lo desparasites hoy y que me aconsejes qué protección necesita aquí en la costa.",
+          "translation": "Яке полегшення. Також прошу тебе обробити його від паразитів сьогодні й порадити, який захист йому потрібен тут, на узбережжі.",
+          "note": "<code>Te pido que lo desparasites y que me aconsejes</code> (<code>Subjuntivo</code>)."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Perfecto, ahora le damos la pastilla. En el Mediterráneo te recomiendo que use un collar antiparasitario todo el año por los mosquitos.",
+          "translation": "Чудово, зараз дамо йому таблетку. На Середземномор’ї я раджу, щоб він носив нашийник від паразитів цілий рік через комарів.",
+          "note": "<code>Te recomiendo que use</code> (<code>Subjuntivo</code> від <code>usar</code>)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Anotado. Por cierto, ¿sabes si el ayuntamiento exige que llevemos algún documento extra para ir a la playa canina?",
+          "translation": "Записала. До речі, ти знаєш, чи мерія вимагає, щоб ми брали якийсь додатковий документ на собачий пляж?",
+          "note": "<code>Exige que llevemos</code> (<code>Subjuntivo</code>, <code>nosotros</code>)."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Solo piden que lleves el pasaporte europeo, la correa para entrar y salir, y agua fresca para Bruno.",
+          "translation": "Вони лише просять, щоб ти мала європейський паспорт, повідок для входу й виходу та свіжу воду для Бруно.",
+          "note": "<code>Piden que lleves</code> — ввічлива передача місцевих правил."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Mil gracias, Laura! Por suerte encontramos un piso donde admiten mascotas muy cerca del parque, así que Bruno va a ser felicísimo aquí.",
+          "translation": "Величезне спасибі, Лауро! На щастя, ми знайшли квартиру, де дозволяють тварин, дуже близько до парку, тож Бруно буде тут страшенно щасливий.",
+          "note": "Суперлатив <code>felicísimo</code> + ключова фраза <code>admiten mascotas</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аліканте й культура собак на терасах",
+        "body": "В Іспанії багато вуличних терас кафе й ресторанів раді гостям із собаками: офіціант часто сам приносить мисочку води (<code>un cuenco de agua</code>). Достатньо ввічливо запитати: <code>¿Podemos sentarnos en la terraza con el perro?</code>"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la mascota",
+      "el microchip",
+      "el pasaporte europeo",
+      "la vacuna antirrábica",
+      "el veterinario",
+      "desparasitar",
+      "admitir mascotas",
+      "el transportín",
+      "la correa",
+      "el bozal",
+      "la playa canina",
+      "el seguro de responsabilidad civil"
+    ],
+    "gaps": [
+      {
+        "prompt": "Necesito que la veterinaria le ___ la vacuna antirrábica a mi perro esta semana. (poner)",
+        "solution": "ponga",
+        "accepted": [
+          "ponga"
+        ],
+        "hint": "Різні підмети після <code>necesito que</code> → <code>Subjuntivo</code> від неправильного <code>poner</code> (<code>pongo → ponga</code>).",
+        "explanation": "Основа від 1-ї ос. одн. <code>pongo</code> дає форму <code>ponga</code>."
+      },
+      {
+        "prompt": "Le pido que ___ el pasaporte europeo con el sello de la clínica, por favor. (actualizar, usted)",
+        "solution": "actualice",
+        "accepted": [
+          "actualice"
+        ],
+        "hint": "<code>Pedir que + Subjuntivo</code> від дієслова на <code>-zar</code> (<code>z → c</code> перед <code>e</code>!).",
+        "explanation": "Дієслова на <code>-zar</code> змінюють <code>z → c</code> у <code>Subjuntivo</code>: <code>actualizar → actualice</code>."
+      },
+      {
+        "prompt": "En el tren de alta velocidad exigen que los gatos ___ dentro de un transportín homologado. (viajar)",
+        "solution": "viajen",
+        "accepted": [
+          "viajen"
+        ],
+        "hint": "<code>Exigen que + Subjuntivo</code> (3-тя ос. мн.) від <code>viajar</code> (-ar → -en).",
+        "explanation": "<code>Viajar</code> у 3-й ос. мн. <code>Presente de Subjuntivo</code> — <code>viajen</code>."
+      },
+      {
+        "prompt": "Buscamos un piso luminoso en Alicante donde ___ mascotas sin problemas. (дозволяти тварин)",
+        "solution": "admitan",
+        "accepted": [
+          "admitan",
+          "admiten"
+        ],
+        "hint": "Невідоме житло, яке ми ще шукаємо → <code>Subjuntivo</code> від <code>admitir</code> (<code>admitan</code>).",
+        "explanation": "Із невідомим об’єктом пошуку (<code>buscamos un piso donde…</code>) в іспанській вживається <code>Subjuntivo</code>: <code>admitan</code>."
+      },
+      {
+        "prompt": "El veterinario nos aconseja que ___ a nuestra perra antes del verano mediterráneo. (desparasitar, nosotros)",
+        "solution": "desparasitemos",
+        "accepted": [
+          "desparasitemos"
+        ],
+        "hint": "<code>Aconsejar que + Subjuntivo</code> (<code>nosotros</code>) від <code>desparasitar</code> (-ar → -emos).",
+        "explanation": "Дієслово на <code>-ar</code> у 1-й ос. мн. <code>Subjuntivo</code> має закінчення <code>-emos</code>: <code>desparasitemos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені потрібно, щоб ветеринар зареєстрував мікрочип мого собаки.",
+        "solution": "Necesito que el veterinario registre el microchip de mi perro.",
+        "accepted": [
+          "Necesito que el veterinario registre el microchip de mi perro.",
+          "Necesito que la veterinaria registre el microchip de mi perro."
+        ],
+        "hint": "<code>Necesito que el veterinario registre</code> + <code>el microchip de mi perro</code>.",
+        "explanation": "Зміна підмета після <code>necesitar que</code> запускає <code>Subjuntivo</code> (<code>registre</code>)."
+      },
+      {
+        "prompt": "Прошу Вас оновити європейський паспорт мого кота.",
+        "solution": "Le pido que actualice el pasaporte europeo de mi gato.",
+        "accepted": [
+          "Le pido que actualice el pasaporte europeo de mi gato.",
+          "Le pido que me actualice el pasaporte europeo de mi gato."
+        ],
+        "hint": "<code>Le pido que actualice</code> (<code>z → c</code>!) + <code>el pasaporte europeo de mi gato</code>.",
+        "explanation": "<code>Actualizar → actualice</code> у <code>Presente de Subjuntivo</code> на <code>usted</code>."
+      },
+      {
+        "prompt": "Ветеринар радить, щоб ми обробили собаку від паразитів сьогодні.",
+        "solution": "El veterinario aconseja que desparasitemos al perro hoy.",
+        "accepted": [
+          "El veterinario aconseja que desparasitemos al perro hoy.",
+          "El veterinario nos aconseja que desparasitemos al perro hoy.",
+          "El veterinario recomienda que desparasitemos al perro hoy."
+        ],
+        "hint": "<code>El veterinario aconseja que desparasitemos</code> + <code>al perro hoy</code>.",
+        "explanation": "З одухотвореним улюбленцем іспанці вживають особистий прийменник <code>a</code>: <code>al perro</code>."
+      },
+      {
+        "prompt": "У потязі вимагають, щоб тварина подорожувала в переносці.",
+        "solution": "En el tren exigen que la mascota viaje en un transportín.",
+        "accepted": [
+          "En el tren exigen que la mascota viaje en un transportín.",
+          "En el tren exigen que el animal viaje en un transportín.",
+          "En el tren exigen que la mascota viaje en transportín."
+        ],
+        "hint": "<code>En el tren exigen que la mascota viaje</code> + <code>en un transportín</code>.",
+        "explanation": "<code>Exigir que + Subjuntivo</code>: <code>viajar → viaje</code>."
+      },
+      {
+        "prompt": "На щастя, у нашому новому будинку дозволяють домашніх тварин.",
+        "solution": "Por suerte, en nuestro nuevo edificio admiten mascotas.",
+        "accepted": [
+          "Por suerte, en nuestro nuevo edificio admiten mascotas.",
+          "Por suerte, en nuestra nueva casa admiten mascotas.",
+          "Por suerte, en nuestro edificio nuevo admiten mascotas."
+        ],
+        "hint": "<code>Por suerte, en nuestro nuevo edificio</code> + <code>admiten mascotas</code>.",
+        "explanation": "<code>Admiten mascotas</code> — ключовий вираз для пошуку житла в Іспанії."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматика: прохання, вимоги й поради (Subjuntivo)",
+      "items": [
+        {
+          "term": "necesitar que + Subjuntivo",
+          "meaning": "потреба з іншим підметом: Necesito que me pongan la vacuna"
+        },
+        {
+          "term": "pedir que + Subjuntivo",
+          "meaning": "прохання: Le pido que actualice el pasaporte"
+        },
+        {
+          "term": "exigir que + Subjuntivo",
+          "meaning": "офіційна вимога: Exigen que viaje en transportín"
+        },
+        {
+          "term": "aconsejar / recomendar que + Subjuntivo",
+          "meaning": "порада: Aconseja que lo desparasitemos"
+        },
+        {
+          "term": "poner → ponga · actualizar → actualice",
+          "meaning": "неправильна основа й орфографія z → c"
+        }
+      ]
+    },
+    {
+      "title": "Життя з тваринами в Іспанії: лексика",
+      "items": [
+        {
+          "term": "el microchip · el pasaporte europeo",
+          "meaning": "мікрочип · європейський ветпаспорт"
+        },
+        {
+          "term": "la vacuna antirrábica · desparasitar",
+          "meaning": "щеплення від сказу · обробляти від паразитів"
+        },
+        {
+          "term": "admiten mascotas · el seguro de responsabilidad civil",
+          "meaning": "дозволяють тварин · страховка відповідальності"
+        },
+        {
+          "term": "el transportín · la correa · el bozal",
+          "meaning": "переноска · повідок · намордник"
+        },
+        {
+          "term": "la playa canina · el/la veterinario/a",
+          "meaning": "собачий пляж · ветеринар"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне продовження речення: «Necesito que el veterinario me ___ el pasaporte europeo hoy.»",
+      "options": [
+        "da",
+        "dé",
+        "dar",
+        "dando"
+      ],
+      "answer": 1,
+      "why": "Після <code>necesito que</code> зі зміною підмета потрібен <code>Subjuntivo</code> від <code>dar</code> (із тильдою): <code>dé</code>."
+    },
+    {
+      "prompt": "Який фільтр на іспанських сайтах оренди означає, що у квартирі можна жити з собакою чи котом?",
+      "options": [
+        "Playa canina",
+        "Admiten mascotas",
+        "Solo temporada",
+        "Sin ascensor"
+      ],
+      "answer": 1,
+      "why": "<code>Admiten mascotas</code> означає «дозволяють домашніх тварин» (<code>pet-friendly</code>)."
+    },
+    {
+      "prompt": "Яка форма дієслова «actualizar» є правильною в реченні: «Le pido que ___ la cartilla de vacunación»?",
+      "options": [
+        "actualize",
+        "actualiza",
+        "actualice",
+        "actualizar"
+      ],
+      "answer": 2,
+      "why": "У дієсловах на <code>-zar</code> перед <code>e</code> літера <code>z</code> змінюється на <code>c</code>: <code>actualice</code>."
+    },
+    {
+      "prompt": "Що зазвичай вимагає залізниця Renfe для поїздки невеликого кота чи собаки (до 10 кг) у потязі AVE?",
+      "options": [
+        "Щоб тварина їхала в переносці (transportín) і мала відповідний квиток.",
+        "Щоб тварина сиділа на сусідньому кріслі без переноски.",
+        "Лише довідку з мерії про прописку.",
+        "Тваринам повністю заборонено їздити іспанськими потягами."
+      ],
+      "answer": 0,
+      "why": "У потягах <code>Renfe AVE</code> дрібні улюбленці подорожують у <code>transportín</code> із оформленим квитком для тварини."
+    },
+    {
+      "prompt": "У якому реченні правильно розмежовано один підмет (інфінітив) і два підмети (Subjuntivo)?",
+      "options": [
+        "Necesito que llevar al perro al veterinario hoy.",
+        "Necesito registrar el microchip de mi gato esta semana.",
+        "Le pido que firmar usted el anexo de mascotas.",
+        "El veterinario nos aconseja que desparasitamos hoy."
+      ],
+      "answer": 1,
+      "why": "Один підмет (<code>yo necesito…</code>) потребує прямого інфінітива без <code>que</code>: <code>Necesito registrar el microchip</code>."
+    }
+  ],
+  "mission": {
+    "title": "Повідомлення орендодавцю та ветеринару в Аліканте",
+    "prompt": "<p>Ви переїжджаєте до Аліканте зі своїм собакою чи котом. Напишіть два короткі повідомлення (разом 7–9 речень іспанською):</p><ol><li><strong>Орендодавцю:</strong> уточніть, чи <code>admiten mascotas</code>, представте вашого улюбленця (спокійний, чипований, вакцинований) і попросіть додати пункт у договір (<code>Le pido que…</code>).</li><li><strong>Ветеринарній клініці:</strong> запишіться на прийом, використовуючи щонайменше <strong>дві конструкції з Subjuntivo</strong> (<code>Necesito que me… / Le pido que…</code>) щодо <code>microchip</code>, <code>pasaporte europeo</code>, <code>vacuna antirrábica</code> або <code>desparasitar</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано щонайменше три конструкції з Subjuntivo після дієслів потреби, прохання чи поради (necesitar que, pedir que, aconsejar que).",
+      "Влучно вжито щонайменше 6 слів зі словника уроку (mascota, microchip, pasaporte europeo, vacuna antirrábica, veterinario, desparasitar, admiten mascotas, correa / transportín).",
+      "Дотримано природного, ввічливого тону для спілкування з орендодавцем та клінікою в Іспанії."
+    ]
+  }
+}

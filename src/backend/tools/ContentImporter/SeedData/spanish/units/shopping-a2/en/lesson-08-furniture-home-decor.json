@@ -1,0 +1,600 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Give and ask for furniture and room dimensions in Spanish using <code>mide … de ancho / de largo / de alto / de fondo</code>.",
+    "Use <strong>caber</strong> ('to fit inside a space': <code>¿Cabe en el ascensor?</code>) and <strong>quedar bien</strong> ('to look good in a room') accurately.",
+    "Ask about stock availability, home delivery, and assembly in a furniture shop (<code>agotado, envío a domicilio, montaje, plazo de entrega</code>).",
+    "Master 12 practical home-decor and furniture terms (<code>la estantería, la lámpara, el colchón, las medidas, el montaje, agotado</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Dimensions ('de ancho / de largo / de alto'), 'caber' & 'quedar bien' at Home",
+      "notes": [
+        "Furnishing an apartment in Valencia (say in the sunny <code>Ruzafa</code> neighborhood) takes more than picking a nice color—you also need exact measurements, elevator clearance, and delivery terms!",
+        "<strong>1. Stating dimensions with <code>medir</code>:</strong> use the pattern <strong><code>mide + number + centímetros / metros + de ancho / de largo / de alto / de fondo</code></strong> ('wide / long / high / deep'). Remember the <code>e → i</code> stem change: <code>mide</code> (sing.), <code>miden</code> (pl.).",
+        "<strong>2. Will it fit? — the verb <code>caber</code>:</strong> in the 3rd person it is crisp and practical: <code>¿<strong>Cabe</strong> en el ascensor?</code> ('Does it fit in the elevator?'), <code>No <strong>caben</strong> las cajas en el coche</code> ('The boxes don't fit in the car'). Just watch the irregular <code>yo</code> form: <code>quepo</code>.",
+        "<strong>3. Looking good in a room — <code>quedar bien / genial</code>:</strong> the same verb <code>quedar</code> used for clothes works for decor—without <code>me</code>! Say: <code>Esta lámpara <strong>queda genial</strong> en el salón</code> ('This lamp looks great in the living room')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Pattern (ES)",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Width",
+              "medir … de ancho",
+              "La estantería mide ochenta centímetros de ancho.",
+              "The bookshelf is eighty centimeters wide."
+            ],
+            [
+              "Length / height",
+              "medir … de largo / de alto",
+              "El colchón mide dos metros de largo.",
+              "The mattress is two meters long."
+            ],
+            [
+              "Checking space",
+              "caber en + space",
+              "¿Esta caja cabe en el ascensor o hay que subirla por las escaleras?",
+              "Does this box fit in the elevator, or do we have to carry it up the stairs?"
+            ],
+            [
+              "Matching a room",
+              "quedar bien / fatal en + room",
+              "Esa lámpara de madera queda muy bien en el dormitorio.",
+              "That wooden lamp looks really nice in the bedroom."
+            ],
+            [
+              "Out of stock",
+              "estar agotado / agotada",
+              "El sofá beige está agotado hasta el viernes.",
+              "The beige sofa is out of stock until Friday."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuáles son las medidas exactas de esta estantería? Mide dos metros de alto y noventa de ancho.",
+          "What are the exact dimensions of this bookshelf? It's two meters tall and ninety wide.",
+          "",
+          "/ˈkwales ˈson laz meˈðiðas ekˈsaktas ðe ˈesta estanteˈɾia ˈmiðe ˈðos ˈmetɾos ðe ˈalto i noˈβenta ðe ˈantʃo/"
+        ],
+        [
+          "Me preocupa el colchón: ¿cabe en el ascensor de mi edificio?",
+          "I'm worried about the mattress: does it fit in my building's elevator?",
+          "",
+          "/me pɾeoˈkupa el kolˈtʃon ˈkaβe en el asθenˈsoɾ ðe mi eðiˈfiθjo/"
+        ],
+        [
+          "Esta lámpara cálida queda genial al lado del sofá.",
+          "This warm lamp looks great next to the sofa.",
+          "",
+          "/ˈesta ˈlampaɾa ˈkaliða ˈkeða xeˈnjal al ˈlaðo ðel soˈfa/"
+        ],
+        [
+          "Si el modelo blanco está agotado, ¿cuándo vuelve a estar disponible?",
+          "If the white model is sold out, when will it be back in stock?",
+          "",
+          "/si el moˈðelo ˈβlaŋko esˈta aɣoˈtaðo ˈkwando ˈβwelβe a esˈtaɾ dispoˈniβle/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for Narrow Elevators in Spain: '¿Suben los muebles a casa?'",
+        "body": "Many Spanish apartment buildings have compact elevators! When booking delivery, check the difference between <code>entrega a pie de calle</code> (curbside drop-off at the street entrance) and <code>envío a domicilio con subida a casa</code> (carried all the way into your apartment)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Furnishing an apartment in Valencia: exact measurements, lighting, and cozy decor.",
+        "altText": "Illustration of a bright Spanish apartment with furniture and home decor"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Delivery, Assembly ('montaje') & Checking Stock in Valencia",
+      "notes": [
+        "At big furniture retailers in Spain, many pieces come flat-packed (<code>en paquete plano</code>). Always ask about two separate services: <mark><code>¿Cuánto cuesta el envío a domicilio?</code></mark> ('How much is home delivery?') and <code>¿Incluye el montaje?</code> ('Does it include assembly?').",
+        "Common Spanish mattress widths are <code>90 × 190</code> (single), <code>135 × 190</code> (classic Spanish double), and <code>150 × 200</code> (large double—<code>cama de matrimonio</code>). Many modern mattresses come vacuum-rolled (<code>enrollado al vacío</code>), making them easy to fit into small elevators!",
+        "If the color you want isn't on the showroom floor, ask: <code>¿Lo tenéis en el almacén o está agotado?</code> ('Do you have it in the warehouse, or is it out of stock?'). Staff can often place an order for you (<code>hacer un pedido</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Furniture-Shop Phrase (ES)",
+            "When to Say It",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "¿Tenéis esta estantería en el almacén?",
+              "Checking warehouse availability",
+              "Do you have this bookshelf in the warehouse?"
+            ],
+            [
+              "¿Cuánto cuesta el envío a domicilio?",
+              "Asking the home delivery fee",
+              "How much does home delivery cost?"
+            ],
+            [
+              "¿El servicio incluye el montaje?",
+              "Checking if installers will assemble it",
+              "Does the service include assembly?"
+            ],
+            [
+              "¿El colchón viene enrollado? Así cabe en el ascensor.",
+              "Checking mattress packaging for tight spaces",
+              "Does the mattress come rolled up? That way it fits in the elevator."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El envío a domicilio tarda cuatro días laborables y el montaje se paga aparte.",
+          "Home delivery takes four business days and assembly is paid separately.",
+          "",
+          "/el emˈbio a ðomiˈθiljo ˈtaɾða ˈkwatɾo ˈðias laβoˈɾaβles i el monˈtaxe se ˈpaɣa aˈpaɾte/"
+        ],
+        [
+          "Esta mesa de madera mide ciento cuarenta de largo y ochenta de ancho.",
+          "This wooden table is one hundred forty long and eighty wide.",
+          "",
+          "/ˈesta ˈmesa ðe maˈðeɾa ˈmiðe ˈθjento kwaˈɾenta ðe ˈlaɾɣo i oˈtʃenta ðe ˈantʃo/"
+        ],
+        [
+          "El sillón verde está agotado hoy, pero llega el martes al almacén.",
+          "The green armchair is out of stock today, but it arrives at the warehouse on Tuesday.",
+          "",
+          "/el siˈʎom ˈbeɾðe esˈta aɣoˈtaðo ˈoj ˈpeɾo ˈʎeɣa el ˈmaɾtes al almaˈθen/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Practical Tip: Bring a Tape Measure ('el metro')",
+        "body": "Measure both your wall space and your elevator door before heading to the store. You can say right away: <code>He tomado las medidas de la pared y del ascensor</code> ('I took the measurements of the wall and the elevator')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essential Words for Furniture, Dimensions & Delivery",
+      "notes": [
+        "12 high-utility words for furnishing an apartment in Spain without delivery surprises.",
+        "Pay attention to Castilian <code>/θ/</code> in <code>ascensor, domicilio, almacén</code> and <code>/x/</code> in <code>montaje</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la estantería",
+              "bookshelf / shelving unit",
+              "noun (f.)",
+              "/la estanteˈɾia/",
+              "Quiero poner una estantería blanca en el estudio."
+            ],
+            [
+              "la lámpara",
+              "lamp / light fixture",
+              "noun (f.)",
+              "/la ˈlampaɾa/",
+              "Esta lámpara de pie da una luz muy acogedora."
+            ],
+            [
+              "el colchón",
+              "mattress",
+              "noun (m.)",
+              "/el kolˈtʃon/",
+              "Busco un colchón firme de ciento cincuenta de ancho."
+            ],
+            [
+              "las medidas",
+              "measurements / dimensions",
+              "noun (f. pl.)",
+              "/laz meˈðiðas/",
+              "Aquí tengo apuntadas las medidas del salón."
+            ],
+            [
+              "el montaje",
+              "assembly (of furniture)",
+              "noun (m.)",
+              "/el monˈtaxe/",
+              "El montaje cuesta treinta euros adicionales."
+            ],
+            [
+              "el envío a domicilio",
+              "home delivery",
+              "noun (m.)",
+              "/el emˈbio a ðomiˈθiljo/",
+              "Ofrecemos envío a domicilio en toda Valencia."
+            ],
+            [
+              "agotado / agotada",
+              "sold out / out of stock",
+              "adjective",
+              "/aɣoˈtaðo/",
+              "Lo siento, ese color está agotado esta semana."
+            ],
+            [
+              "caber",
+              "to fit (inside a space)",
+              "verb (-er)",
+              "/kaˈβeɾ/",
+              "¿Esta mesa cabe en el ascensor?"
+            ],
+            [
+              "medir",
+              "to measure (size)",
+              "verb (-ir)",
+              "/meˈðiɾ/",
+              "El armario mide dos metros de alto."
+            ],
+            [
+              "el ascensor",
+              "elevator / lift",
+              "noun (m.)",
+              "/el asθenˈsoɾ/",
+              "Vivo en un cuarto piso con un ascensor pequeño."
+            ],
+            [
+              "el almacén",
+              "warehouse / stockroom",
+              "noun (m.)",
+              "/el almaˈθen/",
+              "Voy a comprobar si queda una unidad en el almacén."
+            ],
+            [
+              "la madera",
+              "wood",
+              "noun (f.)",
+              "/la maˈðeɾa/",
+              "Los muebles de madera clara quedan muy bien."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta estantería de madera mide sesenta centímetros de ancho y ciento ochenta de alto.",
+          "This wooden bookshelf is sixty centimeters wide and one hundred eighty tall.",
+          "",
+          "/ˈesta estanteˈɾia ðe maˈðeɾa ˈmiðe seˈsenta θenˈtimetɾos ðe ˈantʃo i ˈθjento oˈtʃenta ðe ˈalto/"
+        ],
+        [
+          "¿El colchón de ciento cincuenta cabe en un ascensor pequeño?",
+          "Does the 150-cm mattress fit in a small elevator?",
+          "",
+          "/el kolˈtʃon de ˈθjento θiŋˈkwenta ˈkaβe en un asθenˈsoɾ peˈkeɲo/"
+        ],
+        [
+          "Queremos contratar el envío a domicilio con montaje incluido.",
+          "We want to book home delivery with assembly included.",
+          "",
+          "/keˈɾemos kontɾaˈtaɾ el emˈbio a ðomiˈθiljo kom monˈtaxe iŋkluˈiðo/"
+        ],
+        [
+          "La lámpara de mesa queda muy bien junto a la ventana.",
+          "The table lamp looks really nice next to the window.",
+          "",
+          "/la ˈlampaɾa ðe ˈmesa ˈkeða ˈmuj ˈβjen ˈxunto a la βenˈtana/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Furniture & Home-Decor Store in Valencia",
+      "notes": [
+        "Iryna is setting up her new apartment in Valencia and shopping for a bookshelf and a mattress. Listen for dimensions, <code>caber</code>, <code>agotado</code>, and <code>envío a domicilio</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "Hola, perdona. Me gusta mucho esta estantería de madera, ¿qué medidas tiene exactamente?",
+          "translation": "Hi, excuse me. I really like this wooden bookshelf—what are its exact dimensions?",
+          "note": "<code>¿qué medidas tiene?</code> is the most natural way to ask for dimensions."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Hola. Mide ochenta centímetros de ancho, dos metros de alto y treinta de fondo.",
+          "translation": "Hi. It's eighty centimeters wide, two meters tall, and thirty deep.",
+          "note": "Dimension trio: <code>de ancho, de alto, de fondo</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Genial, queda muy bien en mi salón. ¿La tenéis en blanco o solo en madera clara?",
+          "translation": "Great, it will look really good in my living room. Do you have it in white or only in light wood?",
+          "note": "<code>queda muy bien</code> describes how it fits the room's look."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "En blanco está agotada ahora mismo, pero en madera clara nos quedan dos en el almacén.",
+          "translation": "The white one is out of stock right now, but we have two left in light wood in the stockroom.",
+          "note": "<code>estar agotado/a</code> = sold out / out of stock."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Vale, prefiero la de madera. También necesito un colchón de ciento cincuenta de ancho. ¿Cabe en el ascensor?",
+          "translation": "Okay, I prefer the wooden one. I also need a 150-cm wide mattress. Does it fit in the elevator?",
+          "note": "<code>¿Cabe en el ascensor?</code> uses 3rd-person singular of <code>caber</code>."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Sí, sin problema, porque este colchón viene enrollado en una caja compacta.",
+          "translation": "Yes, no problem, because this mattress comes rolled up in a compact box.",
+          "note": "<code>venir enrollado</code> is very common for modern Spanish mattress deliveries."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Perfecto. ¿Tenéis envío a domicilio esta semana? Y si es posible, quiero añadir el montaje de la estantería.",
+          "translation": "Perfect. Do you have home delivery this week? And if possible, I'd like to add assembly for the bookshelf.",
+          "note": "<code>envío a domicilio</code> + <code>añadir el montaje</code>."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Claro, podemos entregártelo el jueves por la tarde con montaje incluido.",
+          "translation": "Of course, we can deliver it to you Thursday afternoon with assembly included.",
+          "note": "<code>entregártelo</code> = 'deliver it to you'."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Apartment Culture in Spain: 'piso amueblado' vs. 'sin amueblar'",
+        "body": "Most rental apartments in Spain come furnished (<code>piso amueblado</code>), yet tenants often buy a cozy <code>lámpara</code>, an extra <code>estantería</code>, or a better <code>colchón</code> to make it feel like home—and later resell them on <code>Wallapop</code> before moving!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la estantería",
+      "la lámpara",
+      "el colchón",
+      "las medidas",
+      "el montaje",
+      "el envío a domicilio",
+      "agotado",
+      "caber",
+      "medir",
+      "el ascensor",
+      "el almacén",
+      "la madera"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta mesa de madera ___ ciento veinte centímetros de largo. (medir)",
+        "solution": "mide",
+        "accepted": [
+          "mide"
+        ],
+        "hint": "The verb <code>medir</code> has an <code>e → i</code> stem change in 3rd-person singular.",
+        "explanation": "Use <code>mide … de largo / de ancho / de alto</code> to state dimensions."
+      },
+      {
+        "prompt": "La estantería tiene dos metros ___ alto y ochenta centímetros de ancho.",
+        "solution": "de",
+        "accepted": [
+          "de"
+        ],
+        "hint": "Which preposition goes right before <code>alto / ancho / largo</code>?",
+        "explanation": "Dimensions always use <code>de</code>: <code>de alto / de ancho / de largo</code>."
+      },
+      {
+        "prompt": "Perdone, ¿esta caja tan grande ___ en el ascensor? (caber)",
+        "solution": "cabe",
+        "accepted": [
+          "cabe"
+        ],
+        "hint": "3rd-person singular of <code>caber</code> ('to fit inside').",
+        "explanation": "For a singular object (<code>esta caja</code>), use <code>cabe</code>."
+      },
+      {
+        "prompt": "Lo siento, la lámpara negra está ___ hoy, pero llega el lunes.",
+        "solution": "agotada",
+        "accepted": [
+          "agotada"
+        ],
+        "hint": "Feminine singular form of 'sold out / out of stock' to match <code>la lámpara</code>.",
+        "explanation": "Match the feminine noun <code>la lámpara</code>: <code>está agotada</code>."
+      },
+      {
+        "prompt": "Esa estantería blanca ___ muy bien en tu dormitorio. (quedar)",
+        "solution": "queda",
+        "accepted": [
+          "queda"
+        ],
+        "hint": "3rd-person singular of <code>quedar</code> for looking good in a space.",
+        "explanation": "Use <code>queda bien / genial</code> to say furniture looks good in a room."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Does this mattress fit in the elevator?",
+        "solution": "¿Este colchón cabe en el ascensor?",
+        "accepted": [
+          "¿Este colchón cabe en el ascensor?",
+          "¿Cabe este colchón en el ascensor?"
+        ],
+        "hint": "<code>el colchón</code> + <code>cabe</code> + <code>en el ascensor</code>.",
+        "explanation": "The verb <code>caber</code> ('to fit in a space') takes the form <code>cabe</code> in 3rd-person singular."
+      },
+      {
+        "prompt": "This bookshelf is eighty centimeters wide and two meters tall.",
+        "solution": "Esta estantería mide ochenta centímetros de ancho y dos metros de alto.",
+        "accepted": [
+          "Esta estantería mide ochenta centímetros de ancho y dos metros de alto.",
+          "Esta estantería mide 80 centímetros de ancho y 2 metros de alto.",
+          "Esta estantería mide 80 cm de ancho y 2 m de alto."
+        ],
+        "hint": "<code>mide</code> + <code>de ancho</code> + <code>de alto</code>.",
+        "explanation": "State measurements with <code>medir + number + de ancho / de alto</code>."
+      },
+      {
+        "prompt": "How much does home delivery with assembly cost?",
+        "solution": "¿Cuánto cuesta el envío a domicilio con montaje?",
+        "accepted": [
+          "¿Cuánto cuesta el envío a domicilio con montaje?",
+          "¿Cuánto cuesta el envío a domicilio con el montaje?",
+          "¿Cuánto cuesta el envío a domicilio con montaje incluido?"
+        ],
+        "hint": "<code>¿Cuánto cuesta…?</code> + <code>envío a domicilio</code> + <code>montaje</code>.",
+        "explanation": "In Spanish furniture stores, delivery and assembly are frequently priced separately."
+      },
+      {
+        "prompt": "This wooden lamp looks very nice in the living room.",
+        "solution": "Esta lámpara de madera queda muy bien en el salón.",
+        "accepted": [
+          "Esta lámpara de madera queda muy bien en el salón.",
+          "Esta lámpara de madera queda genial en el salón."
+        ],
+        "hint": "<code>de madera</code> + <code>queda muy bien en el salón</code>.",
+        "explanation": "<code>Quedar bien</code> (without <code>me</code>) describes how an item suits a room."
+      },
+      {
+        "prompt": "The white bookshelf is sold out now, but there is a wooden one in the stockroom.",
+        "solution": "La estantería blanca está agotada ahora, pero hay una de madera en el almacén.",
+        "accepted": [
+          "La estantería blanca está agotada ahora, pero hay una de madera en el almacén.",
+          "La estantería blanca está agotada ahora mismo, pero hay una de madera en el almacén.",
+          "La estantería blanca está agotada, pero queda una de madera en el almacén."
+        ],
+        "hint": "<code>está agotada</code> + <code>en el almacén</code>.",
+        "explanation": "<code>La estantería</code> is feminine, so both <code>blanca</code> and <code>agotada</code> agree."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Dimensions & Decor",
+      "items": [
+        {
+          "term": "las medidas · medir (mide)",
+          "meaning": "dimensions · to measure"
+        },
+        {
+          "term": "de ancho · de largo · de alto · de fondo",
+          "meaning": "wide · long · tall · deep"
+        },
+        {
+          "term": "¿Cabe en el ascensor?",
+          "meaning": "Does it fit in the elevator?"
+        },
+        {
+          "term": "quedar bien / genial en el salón",
+          "meaning": "to look good / great in the living room"
+        }
+      ]
+    },
+    {
+      "title": "Furniture, Stock & Delivery",
+      "items": [
+        {
+          "term": "la estantería · la lámpara · el colchón",
+          "meaning": "bookshelf · lamp · mattress"
+        },
+        {
+          "term": "el envío a domicilio · el montaje",
+          "meaning": "home delivery · furniture assembly"
+        },
+        {
+          "term": "estar agotado / agotada",
+          "meaning": "to be sold out / out of stock"
+        },
+        {
+          "term": "en el almacén · de madera",
+          "meaning": "in the warehouse · made of wood"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right verb form: «El armario ___ dos metros de alto.»",
+      "options": [
+        "mede",
+        "mide",
+        "mido",
+        "cabo"
+      ],
+      "answer": 1,
+      "why": "<code>Medir</code> has an <code>e → i</code> stem change, so 3rd-person singular is <code>mide</code>."
+    },
+    {
+      "prompt": "How do you ask 'Does it fit in the elevator?' in Spanish?",
+      "options": [
+        "¿Queda en el ascensor?",
+        "¿Cabe en el ascensor?",
+        "¿Mide en el ascensor?",
+        "¿Agota en el ascensor?"
+      ],
+      "answer": 1,
+      "why": "'To fit inside a space' is <code>caber</code>; its 3rd-person singular form is <code>cabe</code>."
+    },
+    {
+      "prompt": "What does an «Agotado» label next to a piece of furniture mean?",
+      "options": [
+        "On sale",
+        "Free assembly included",
+        "Sold out / out of stock",
+        "Made of solid wood"
+      ],
+      "answer": 2,
+      "why": "<code>Agotado / agotada</code> means the item is currently out of stock."
+    },
+    {
+      "prompt": "Which preposition is used in dimensions like «ochenta centímetros ___ ancho»?",
+      "options": [
+        "en",
+        "por",
+        "de",
+        "con"
+      ],
+      "answer": 2,
+      "why": "Spanish dimensions always take <code>de</code>: <code>de ancho, de largo, de alto</code>."
+    },
+    {
+      "prompt": "What service are you requesting when you ask for «el montaje»?",
+      "options": [
+        "Returning an item",
+        "Furniture assembly",
+        "Gift wrapping",
+        "Installment payment"
+      ],
+      "answer": 1,
+      "why": "<code>El montaje</code> means furniture assembly (from the verb <code>montar</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Valencia Mission: Ordering Furniture for a New Flat",
+    "prompt": "<p>Imagine buying furniture for an apartment in Valencia (for instance, a bookshelf, a lamp, and a mattress). Write a short dialogue with a store advisor (6–8 lines):</p><ol><li>Ask for exact dimensions (<code>medidas, mide … de ancho / de alto / de largo</code>) and check elevator clearance (<code>¿Cabe en el ascensor?</code>).</li><li>Comment on how one piece will look at home using <code>queda bien / genial</code>, and respond when one color <code>está agotado</code>.</li><li>Arrange <code>envío a domicilio</code> and <code>montaje</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses dimensions (mide … de ancho / de largo / de alto) and caber (cabe en el ascensor).",
+      "Naturally uses quedar bien for home decor and agotado/a for stock availability.",
+      "Asks about envío a domicilio and montaje using at least five lesson terms."
+    ]
+  }
+}

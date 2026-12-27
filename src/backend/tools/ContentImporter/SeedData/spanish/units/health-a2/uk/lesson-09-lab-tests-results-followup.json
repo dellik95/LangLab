@@ -1,0 +1,586 @@
+{
+  "place": "Valladolid, España",
+  "heroImage": "/images/cities/valladolid.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено розрізняти <strong>Pretérito Perfecto</strong> (<code>hoy me he hecho un análisis, ya han salido los resultados</code>) і <strong>Pretérito Indefinido</strong> (<code>la semana pasada fui al centro de salud</code>) для опису обстежень.",
+    "Орієнтуватися в процедурі здачі аналізів і направлень в Іспанії: <code>análisis de sangre, en ayunas, volante, derivación, resultados</code>.",
+    "Обговорювати показники аналізів за допомогою природної моделі <strong>salir bien / alto / bajo</strong> (<code>la vitamina D ha salido baja, el colesterol ha salido bien</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Perfecto vs Pretérito Indefinido для медичних обстежень",
+      "notes": [
+        "В Іспанії (особливо на Піренейському півострові) вибір між <strong>Pretérito Perfecto</strong> (<code>he hecho / ha salido</code>) і <strong>Pretérito Indefinido</strong> (<code>hice / salió</code>) чітко залежить від того, чи <em>ще триває</em> названий відрізок часу!",
+        "Вживайте <strong>Pretérito Perfecto</strong> із маркерами поточного періоду або актуального результату: <code>hoy, esta mañana, esta semana, este mes, ya, todavía no</code> (<code>Esta mañana <strong>me he hecho</strong> un análisis de sangre</code>; <code>¿Ya <strong>han salido</strong> los resultados?</code>).",
+        "Вживайте <strong>Pretérito Indefinido</strong> для повністю завершених моментів у минулому: <code>ayer, el lunes pasado, la semana pasada, el año pasado, en marzo</code> (<code>El martes pasado <strong>fui</strong> al laboratorio en ayunas</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Час",
+            "Маркери часу",
+            "Приклад із практики (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Pretérito Perfecto",
+              "hoy, esta mañana, esta semana, ya, todavía no",
+              "Esta semana me he hecho un análisis de sangre.",
+              "Цього тижня я здав(ла) аналіз крові."
+            ],
+            [
+              "Pretérito Perfecto",
+              "актуальний результат зараз",
+              "Los resultados han salido muy bien.",
+              "Результати вийшли дуже хорошими."
+            ],
+            [
+              "Pretérito Indefinido",
+              "ayer, anoche, el lunes pasado",
+              "Ayer pedí el volante en el centro de salud.",
+              "Учора я взяв(ла) направлення в поліклініці."
+            ],
+            [
+              "Pretérito Indefinido",
+              "la semana pasada, el mes pasado, en enero",
+              "El mes pasado el hierro salió un poco bajo.",
+              "Минулого місяця залізо було трохи низьким."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta mañana he ido en ayunas al centro de salud para hacerme un análisis de sangre.",
+          "Цього ранку я ходив(ла) натщесерце до поліклініки, щоб здати аналіз крові.",
+          "",
+          "/ˈesta maˈɲana ˈe ˈiðo en aˈʝunas al ˈθentɾo ðe saˈluð ˈpaɾa aˈθeɾme un aˈnalisis ðe ˈsaŋɡɾe/"
+        ],
+        [
+          "¿Ya han salido los resultados o todavía no están disponibles en la aplicación?",
+          "Результати вже готові чи ще недоступні в застосунку?",
+          "",
+          "/ˈʝa ˈan saˈliðo los resulˈtaðos o toðaˈβia ˈno esˈtan dispoˈniβles en la aplikaˈθjon/"
+        ],
+        [
+          "El año pasado me salió el colesterol un poco alto, pero este mes ha salido perfecto.",
+          "Минулого року холестерин у мене був трохи підвищений, але цього місяця вийшов ідеальним.",
+          "",
+          "/el ˈaɲo paˈsaðo me saˈljo el kolesteˈɾol um ˈpoko ˈalto ˈpeɾo ˈeste ˈmes ˈa saˈliðo peɾˈfekto/"
+        ],
+        [
+          "La semana pasada la médica me dio un volante para el especialista.",
+          "Минулого тижня лікарка видала мені направлення до спеціаліста.",
+          "",
+          "/la seˈmana paˈsaða la ˈmeðika me ˈðjo um boˈlante ˈpaɾa el espeθjaˈlista/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Ідіома результатів: «salir bien / alto / bajo»",
+        "body": "Іспанці майже ніколи не кажуть <em>«mi colesterol es alto»</em>, читаючи бланк аналізів. Натомість використовують дієслово <code><strong>salir</strong></code> («виходити»): <code>El análisis ha salido bien</code> («Аналіз хороший»), <code>La vitamina D ha salido baja</code> («Вітамін D виявився низьким»), <code>El colesterol ha salido un poco alto</code> («Холестерин трохи підвищений»)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Вальядолід: здаємо аналізи крові й розбираємо результати з лікарем.",
+        "altText": "Ілюстрація до уроку про лабораторні аналізи та результати в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Направлення («volante / derivación») та підготовка до аналізів в Іспанії",
+      "notes": [
+        "Щоб здати аналізи чи потрапити до вузького спеціаліста в Іспанії, сімейний лікар (<code>médico de cabecera</code>) виписує <code><strong>el volante</strong></code> (бланк-направлення — це слово ви почуєте найчастіше як у державній, так і в приватній медицині) або оформлює електронну <code><strong>derivación</strong></code> (скерування до спеціаліста).",
+        "Для більшості аналізів крові (<code>análisis de sangre</code>) потрібно прийти <code><strong>en ayunas</strong></code> (натщесерце — зазвичай 8–12 годин без їжі, але можна пити звичайну воду!).",
+        "Зверніть увагу: іменник <code>el análisis</code> — <strong>чоловічого роду</strong> (<code>un análisis completo</code>) і не змінює форму в множині (<code>los análisis</code>). Найчастіші показники під час профілактичного огляду (<code>chequeo</code>): <code>la vitamina D</code>, <code>el hierro</code> (залізо) та <code>el colesterol</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап",
+            "Типова фраза в Іспанії (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Направлення",
+              "Necesito un volante para hacerme un análisis de sangre.",
+              "Мені потрібне направлення, щоб здати аналіз крові."
+            ],
+            [
+              "Підготовка",
+              "¿Tengo que venir en ayunas a la extracción?",
+              "Мені потрібно прийти натщесерце на забір крові?"
+            ],
+            [
+              "Очікування",
+              "Los resultados estarán listos en tres días laborables.",
+              "Результати будуть готові за три робочі дні."
+            ],
+            [
+              "Обговорення",
+              "Tienes el hierro y la vitamina D un poco bajos.",
+              "У тебе залізо й вітамін D трохи знижені."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Puedo beber un poco de agua si tengo que ir en ayunas?",
+          "Чи можна випити трохи води, якщо потрібно прийти натщесерце?",
+          "",
+          "/ˈpweðo βeˈβeɾ um ˈpoko ðe ˈaɣwa si ˈteŋɡo ke ˈiɾ en aˈʝunas/"
+        ],
+        [
+          "El médico me ha hecho una derivación al endocrino para revisar el tiroides.",
+          "Лікар виписав мені скерування до ендокринолога, щоб перевірити щитовидну залозу.",
+          "",
+          "/el ˈmeðiko me ˈa ˈetʃo ˈuna ðeɾiβaˈθjon al endoˈkɾino ˈpaɾa reβiˈsaɾ el tiˈɾojðes/"
+        ],
+        [
+          "Aunque vivo en España, me ha salido la vitamina D bastante baja.",
+          "Хоча я живу в Іспанії, вітамін D у мене виявився досить низьким.",
+          "",
+          "/ˈawŋke ˈβiβo en esˈpaɲa me ˈa saˈliðo la βitaˈmina ˈðe βasˈtante ˈβaxa/"
+        ],
+        [
+          "Repetimos los análisis dentro de tres meses para comprobar el hierro.",
+          "Ми повторимо аналізи через три місяці, щоб перевірити рівень заліза.",
+          "",
+          "/repeˈtimos los aˈnalisis ˈdentɾo ðe ˈtɾes ˈmeses ˈpaɾa kompɾoˈβaɾ el ˈʝero/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Цікавий факт в Іспанії: дефіцит вітаміну D під сонцем!",
+        "body": "Попри сонячний клімат, лікарі в Іспанії дуже часто бачать у результатах аналізів знижену <code>vitamina D</code> через роботу в офісах і використання сонцезахисного крему. Тому фраза <code>Me ha salido la vitamina D baja</code> — одна з найпоширеніших у поліклініках!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 ключових слів для аналізів і направлень",
+      "notes": [
+        "Необхідна лексика для запису на лабораторні аналізи, отримання направлення та розуміння результатів.",
+        "Звертайте увагу на нечитану <code>h</code> у <code>el hierro</code> (/ˈʝero/) та звук <code>/θ/</code> у <code>la derivación</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el análisis de sangre",
+              "аналіз крові",
+              "ім. ч. р.",
+              "/el aˈnalisis ðe ˈsaŋɡɾe/",
+              "Hoy me he hecho un análisis de sangre."
+            ],
+            [
+              "en ayunas",
+              "натщесерце",
+              "вираз",
+              "/en aˈʝunas/",
+              "Hay que acudir en ayunas de ocho horas."
+            ],
+            [
+              "el volante",
+              "направлення (бланк на процедуру)",
+              "ім. ч. р.",
+              "/el boˈlante/",
+              "Traigo el volante del médico de cabecera."
+            ],
+            [
+              "la derivación",
+              "скерування до спеціаліста",
+              "ім. ж. р.",
+              "/la ðeɾiβaˈθjon/",
+              "Me han dado una derivación al cardiólogo."
+            ],
+            [
+              "los resultados",
+              "результати (аналізів)",
+              "ім. ч. р. мн.",
+              "/los resulˈtaðos/",
+              "Ya han salido los resultados del laboratorio."
+            ],
+            [
+              "la vitamina D",
+              "вітамін D",
+              "ім. ж. р.",
+              "/la βitaˈmina ˈðe/",
+              "Tengo la vitamina D un poco baja."
+            ],
+            [
+              "el hierro",
+              "залізо (показник у крові)",
+              "ім. ч. р.",
+              "/el ˈʝero/",
+              "El hierro ha salido dentro de lo normal."
+            ],
+            [
+              "el colesterol",
+              "холестерин",
+              "ім. ч. р.",
+              "/el kolesteˈɾol/",
+              "El colesterol total me ha salido bien."
+            ],
+            [
+              "salir bien / alto / bajo",
+              "вийти хорошим / високим / низьким",
+              "вираз",
+              "/saˈliɾ ˈβjen ˈalto ˈβaxo/",
+              "El análisis ha salido muy bien."
+            ],
+            [
+              "la extracción",
+              "забір крові",
+              "ім. ж. р.",
+              "/la ekstɾakˈθjon/",
+              "La extracción fue rápida y sin dolor."
+            ],
+            [
+              "el laboratorio",
+              "лабораторія",
+              "ім. ч. р.",
+              "/el laβoɾaˈtoɾjo/",
+              "El laboratorio abre a las ocho."
+            ],
+            [
+              "el chequeo",
+              "профілактичний медогляд",
+              "ім. ч. р.",
+              "/el tʃeˈkeo/",
+              "Me hago un chequeo general cada año."
+            ],
+            [
+              "el suplemento",
+              "добавка (вітамінна / харчова)",
+              "ім. ч. р.",
+              "/el supleˈmento/",
+              "La doctora me recetó un suplemento de hierro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dónde puedo descargar los resultados de mi análisis de sangre?",
+          "Де я можу завантажити результати свого аналізу крові?",
+          "",
+          "/ˈdonde ˈpweðo ðeskaɾˈɣaɾ los resulˈtaðos ðe mi aˈnalisis ðe ˈsaŋɡɾe/"
+        ],
+        [
+          "Ayer fui al laboratorio con el volante y la extracción duró dos minutos.",
+          "Учора я пішов(ла) до лабораторії з направленням, і забір крові тривав дві хвилини.",
+          "",
+          "/aˈʝeɾ ˈfwi al laβoɾaˈtoɾjo kon el boˈlante i la ekstɾakˈθjon duˈɾo ˈdos miˈnutos/"
+        ],
+        [
+          "Todo ha salido bien, menos la vitamina D, que está algo baja.",
+          "Усе вийшло добре, крім вітаміну D, який дещо знижений.",
+          "",
+          "/ˈtoðo ˈa saˈliðo ˈβjen ˈmenos la βitaˈmina ˈðe ke esˈta ˈalɣo ˈβaxa/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У поліклініці Вальядоліда — «Перевіряємо результати аналізів»",
+      "notes": [
+        "Ірина прийшла на повторний прийом до сімейного лікаря у Вальядоліді, щоб обговорити результати загального аналізу крові. Зверніть увагу на чергування <strong>Pretérito Perfecto</strong> та <strong>Indefinido</strong>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dr. Martín",
+          "target": "Buenos días, Iryna. Pasa, por favor. Ya tenemos aquí los resultados del análisis de sangre.",
+          "translation": "Доброго ранку, Ірино. Заходь, будь ласка. У нас уже є результати аналізу крові.",
+          "note": "<code>Ya tenemos aquí los resultados</code> — перехід до розбору аналізів."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Buenos días, doctor. Qué bien, el jueves pasado fui en ayunas al centro de salud y ayer recibí el aviso en el móvil.",
+          "translation": "Доброго ранку, лікарю. Як добре, минулого четверга я ходила натщесерце в поліклініку, а вчора отримала сповіщення на телефон.",
+          "note": "<code>El jueves pasado fui</code> та <code>ayer recibí</code> — завершені дії в <strong>Indefinido</strong>."
+        },
+        {
+          "speaker": "Dr. Martín",
+          "target": "Pues mira, en general todo ha salido muy bien. El colesterol y la glucosa están perfectos.",
+          "translation": "Дивися, загалом усе вийшло дуже добре. Холестерин і глюкоза ідеальні.",
+          "note": "<code>Todo ha salido muy bien</code> — <strong>Pretérito Perfecto</strong> для актуального підсумку."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué alivio! ¿Y cómo han salido el hierro y la vitamina D? Últimamente me he sentido bastante cansada.",
+          "translation": "Яке полегшення! А як вийшли залізо й вітамін D? Останнім часом я почувалася досить втомленою.",
+          "note": "<code>¡Qué alivio!</code> («Яке полегшення!») + <code>últimamente me he sentido</code> (Perfecto)."
+        },
+        {
+          "speaker": "Dr. Martín",
+          "target": "El hierro ha salido normal, pero la vitamina D ha salido un poco baja. Eso explica parte del cansancio.",
+          "translation": "Залізо вийшло в нормі, але вітамін D трохи знижений. Це частково пояснює втому.",
+          "note": "<code>Ha salido normal / un poco baja</code> (узгодження роду: <code>la vitamina D → baja</code>)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Necesito tomar algún suplemento o hace falta una derivación al especialista?",
+          "translation": "Мені потрібно приймати якусь добавку чи потрібне скерування до спеціаліста?",
+          "note": "<code>Tomar un suplemento</code> + <code>derivación al especialista</code>."
+        },
+        {
+          "speaker": "Dr. Martín",
+          "target": "No hace falta derivación. Te receto un suplemento de vitamina D durante dos meses y te dejo el volante listo para repetir el análisis en otoño.",
+          "translation": "Скерування не потрібне. Випишу тобі добавку вітаміну D на два місяці й підготую направлення, щоб повторити аналіз восени.",
+          "note": "<code>Te dejo el volante listo</code> — дуже живий іспанський зворот («підготую/залишу тобі готове направлення»)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Цифрова медицина в Іспанії: додаток «Sacyl Conecta» та аналоги",
+        "body": "В Іспанії кожна автономна спільнота має власний медичний додаток (у Кастилії-і-Леоні, де розташований Вальядолід, це <code>Sacyl Conecta</code>; у Мадриді — <code>Tarjeta Sanitaria Virtual</code>; у Каталонії — <code>La Meva Salut</code>). Там можна переглядати <code>resultados</code>, електронні рецепти та записи до лікаря."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el análisis de sangre",
+      "en ayunas",
+      "el volante",
+      "la derivación",
+      "los resultados",
+      "la vitamina D",
+      "el hierro",
+      "el colesterol",
+      "salir bien",
+      "salir bajo",
+      "la extracción",
+      "el suplemento"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta mañana me ___ hecho un análisis de sangre en el centro de salud. (haber, yo)",
+        "solution": "he",
+        "accepted": [
+          "he"
+        ],
+        "hint": "Маркер <code>esta mañana</code> (період ще триває) → <strong>Pretérito Perfecto</strong> (форма <code>yo</code> від <code>haber</code>).",
+        "explanation": "<code>Esta mañana me he hecho…</code> — класичне вживання Pretérito Perfecto в Іспанії."
+      },
+      {
+        "prompt": "El martes pasado ___ al laboratorio con el volante del médico. (ir, yo)",
+        "solution": "fui",
+        "accepted": [
+          "fui"
+        ],
+        "hint": "Маркер <code>el martes pasado</code> (завершений минулий час) → <strong>Pretérito Indefinido</strong> від <code>ir</code>.",
+        "explanation": "<code>El martes pasado fui al laboratorio</code>."
+      },
+      {
+        "prompt": "Para la extracción de sangre tienes que venir ___ , sin desayunar. (натщесерце)",
+        "solution": "en ayunas",
+        "accepted": [
+          "en ayunas"
+        ],
+        "hint": "Сталий вираз із двох слів, що означає «натщесерце».",
+        "explanation": "<code>Venir / ir en ayunas</code> — «прийти натщесерце»."
+      },
+      {
+        "prompt": "Todo ha ___ bien, menos la vitamina D, que está un poco baja. (salir, дієприкметник)",
+        "solution": "salido",
+        "accepted": [
+          "salido"
+        ],
+        "hint": "Дієприкметник (participio) від <code>salir</code> у Pretérito Perfecto.",
+        "explanation": "<code>Todo ha salido bien</code> — ідіоматичний вираз для результатів аналізів."
+      },
+      {
+        "prompt": "La doctora me ha dado un ___ para hacerme una ecografía la próxima semana. (направлення)",
+        "solution": "volante",
+        "accepted": [
+          "volante"
+        ],
+        "hint": "Іменник чоловічого роду, що означає медичний бланк-направлення.",
+        "explanation": "<code>Un volante</code> — стандартний термін в Іспанії для направлення на аналізи чи обстеження."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Цього тижня я здав(ла) аналіз крові натщесерце.",
+        "solution": "Esta semana me he hecho un análisis de sangre en ayunas.",
+        "accepted": [
+          "Esta semana me he hecho un análisis de sangre en ayunas.",
+          "Me he hecho un análisis de sangre en ayunas esta semana.",
+          "Esta semana me he hecho un análisis de sangre en ayunas"
+        ],
+        "hint": "<code>Esta semana</code> → Pretérito Perfecto: <code>me he hecho un análisis de sangre en ayunas</code>.",
+        "explanation": "Період <code>esta semana</code> ще триває, тому в Іспанії вживаємо Pretérito Perfecto."
+      },
+      {
+        "prompt": "Результати вже вийшли і все добре.",
+        "solution": "Ya han salido los resultados y todo está bien.",
+        "accepted": [
+          "Ya han salido los resultados y todo está bien.",
+          "Los resultados ya han salido y todo está bien.",
+          "Ya han salido los resultados y todo ha salido bien."
+        ],
+        "hint": "<code>Ya han salido los resultados</code> + <code>y todo está bien</code>.",
+        "explanation": "З маркером <code>ya</code> природно працює Pretérito Perfecto (<code>han salido</code>)."
+      },
+      {
+        "prompt": "Вітамін D у мене виявився трохи низьким.",
+        "solution": "La vitamina D me ha salido un poco baja.",
+        "accepted": [
+          "La vitamina D me ha salido un poco baja.",
+          "Me ha salido la vitamina D un poco baja.",
+          "La vitamina D ha salido un poco baja."
+        ],
+        "hint": "<code>Salir + bajo/a</code> узгоджується з жіночим родом <code>la vitamina D</code>.",
+        "explanation": "<code>La vitamina D</code> (ж. р.) → <code>un poco baja</code>."
+      },
+      {
+        "prompt": "Минулого місяця лікар дав мені направлення до спеціаліста.",
+        "solution": "El mes pasado el médico me dio una derivación al especialista.",
+        "accepted": [
+          "El mes pasado el médico me dio una derivación al especialista.",
+          "El mes pasado el médico me dio un volante para el especialista.",
+          "El mes pasado el médico me dio una derivación al especialista"
+        ],
+        "hint": "<code>El mes pasado</code> → Indefinido: <code>me dio una derivación al especialista</code> (або <code>un volante</code>).",
+        "explanation": "Завершений період <code>el mes pasado</code> вимагає Pretérito Indefinido (<code>dio</code>)."
+      },
+      {
+        "prompt": "Залізо і холестерин вийшли добре.",
+        "solution": "El hierro y el colesterol han salido bien.",
+        "accepted": [
+          "El hierro y el colesterol han salido bien.",
+          "El hierro y el colesterol salieron bien.",
+          "El hierro y el colesterol han salido bien"
+        ],
+        "hint": "Два підмети → множина <code>han salido bien</code>.",
+        "explanation": "<code>Bien</code> — прислівник, тому він не змінюється за родом і числом."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Perfecto vs Indefinido у медицині",
+      "items": [
+        {
+          "term": "esta mañana / esta semana / ya → he hecho, han salido",
+          "meaning": "Pretérito Perfecto (поточний період або актуальний результат)"
+        },
+        {
+          "term": "ayer / el martes pasado / el mes pasado → fui, dio, salió",
+          "meaning": "Pretérito Indefinido (завершений момент у минулому)"
+        },
+        {
+          "term": "salir bien / normal / alto(a) / bajo(a)",
+          "meaning": "вийти хорошим / нормальним / високим / низьким (про аналіз)"
+        }
+      ]
+    },
+    {
+      "title": "Лабораторія та показники",
+      "items": [
+        {
+          "term": "el análisis de sangre · la extracción · en ayunas",
+          "meaning": "аналіз крові · забір крові · натщесерце"
+        },
+        {
+          "term": "el volante · la derivación · los resultados",
+          "meaning": "направлення (бланк) · скерування до спеціаліста · результати"
+        },
+        {
+          "term": "la vitamina D · el hierro · el colesterol · el suplemento",
+          "meaning": "вітамін D · залізо · холестерин · вітамінна добавка"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну форму дієслова: «La semana pasada el colesterol me ___ un poco alto.»",
+      "options": [
+        "ha salido",
+        "salió",
+        "sale",
+        "he salido"
+      ],
+      "answer": 1,
+      "why": "Маркер завершеного минулого <code>la semana pasada</code> вимагає <strong>Pretérito Indefinido</strong>: <code>salió</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Esta mañana me ___ un análisis de sangre completo.»",
+      "options": [
+        "hice",
+        "he hecho",
+        "hago",
+        "hacía"
+      ],
+      "answer": 1,
+      "why": "В Іспанії з маркером <code>esta mañana</code> (сьогоднішній день ще триває) вживаємо <strong>Pretérito Perfecto</strong>: <code>me he hecho</code>."
+    },
+    {
+      "prompt": "Що означає вимога лікаря «Tiene que venir en ayunas»?",
+      "options": [
+        "Потрібно принести паспорт.",
+        "Потрібно прийти натщесерце (не їсти перед аналізом).",
+        "Потрібно прийти після обіду.",
+        "Потрібно випити кави перед забором крові."
+      ],
+      "answer": 1,
+      "why": "<code>En ayunas</code> означає «натщесерце» — не їсти зазвичай 8–12 годин перед забором крові."
+    },
+    {
+      "prompt": "Який варіант граматично правильний для слова «la vitamina D»?",
+      "options": [
+        "La vitamina D ha salido un poco bajo.",
+        "La vitamina D ha salido un poco baja.",
+        "La vitamina D han salido un poco baja.",
+        "La vitamina D es salido un poco baja."
+      ],
+      "answer": 1,
+      "why": "<code>La vitamina D</code> — жіночий рід однини → <code>ha salido un poco baja</code>."
+    },
+    {
+      "prompt": "Що таке «un volante» в іспанській системі охорони здоров’я?",
+      "options": [
+        "Таблетка від тиску",
+        "Бланк-направлення на аналізи, обстеження або до спеціаліста",
+        "Медична страховка",
+        "Лікарняний лист для роботи"
+      ],
+      "answer": 1,
+      "why": "<code>El volante</code> — офіційний документ/направлення, який виписує лікар для здачі аналізів чи візиту до спеціаліста."
+    }
+  ],
+  "mission": {
+    "title": "Місія у Вальядоліді: Розповідь другу про результати аналізів",
+    "prompt": "<p>Ви щойно вийшли з повторного прийому в поліклініці у Вальядоліді й пишете голосове або текстове повідомлення другу (6–7 речень) іспанською:</p><ol><li>Розкажіть, коли саме ви здавали <code>análisis de sangre en ayunas</code> (використайте <strong>Pretérito Indefinido</strong> із конкретним днем минулого тижня).</li><li>Повідомте, що результати вже вийшли (<strong>Pretérito Perfecto</strong> + <code>salir bien / alto / bajo</code>) і згадайте <code>colesterol</code>, <code>hierro</code> та <code>vitamina D</code>.</li><li>Додайте, чи виписав лікар <code>suplemento</code> або <code>volante / derivación</code> для контролю.</li></ol>",
+    "criteria": [
+      "Чітко й коректно розмежовано Pretérito Indefinido (минулий тиждень/день) та Pretérito Perfecto (актуальні результати зараз).",
+      "Правильно вжито конструкцію salir bien / alto / bajo з узгодженням роду та щонайменше п’ять слів зі словника уроку.",
+      "Повідомлення звучить природно, логічно й відповідає рівню CEFR A2."
+    ]
+  }
+}

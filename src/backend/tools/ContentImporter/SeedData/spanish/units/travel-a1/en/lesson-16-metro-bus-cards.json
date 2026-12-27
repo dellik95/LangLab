@@ -1,0 +1,615 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Buy urban metro and bus passes in Spain: <code>billete sencillo</code> and <code>abono de 10 viajes</code> (<code>T-casual</code> in Barcelona, <code>Multi</code> card in Madrid).",
+    "Navigate city transit smoothly: changing lines (<code>hacer transbordo</code>) and getting off at the right stop (<code>bajar en la próxima parada</code>).",
+    "Use polite <code>usted</code> requests and imperatives with staff and fellow passengers: <code>Perdone</code>, <code>Dígame</code>, <code>Coja</code>, and <code>Baje aquí</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite Transit Requests (PERDONE, DÍGAME) & Key Metro/Bus Actions",
+      "notes": [
+        "When speaking to ticket clerks, bus drivers, or strangers on public transit in Spain, use polite <code>usted</code>. Two essential openers will appear constantly: <code>Perdone</code> ('Excuse me'—to start your question) and <code>Dígame</code> ('Go ahead / How can I help you?'—the clerk's polite reply).",
+        "To understand transit directions, learn four practical <code>usted</code> imperatives: <code>Coja</code> (take [a line]), <code>Haga transbordo</code> (transfer), <code>Baje</code> (get off), and <code>Valide</code> (tap/validate your pass).",
+        "When speaking about your own trip, combine simple present tense or <code>tener que + infinitive</code>: <code>Tengo que hacer transbordo en Diagonal</code> ('I have to transfer at Diagonal'), <code>Bajo en la próxima parada</code> ('I'm getting off at the next stop').",
+        "In Spain, <code>coger</code> is the standard everyday verb for taking transport: <code>coger el metro / el autobús</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Polite Imperative (usted)",
+            "Meaning",
+            "Barcelona Example (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "Perdone…",
+              "Excuse me… (start a question)",
+              "Perdone, ¿esta línea va a la Sagrada Familia?",
+              "/peɾˈðone | ˈesta ˈlinea ˈba a la saˈɣɾaða faˈmilja/"
+            ],
+            [
+              "Dígame.",
+              "Go ahead / How can I help?",
+              "Buenos días, dígame, ¿qué billete necesita?",
+              "/ˈbwenos ˈðias | ˈdiɣame | ˈke βiˈʎete neθeˈsita/"
+            ],
+            [
+              "Coja la línea…",
+              "Take line…",
+              "Coja la línea tres, dirección Zona Universitària.",
+              "/ˈkoxa la ˈlinea ˈtɾes diɾekˈθjon ˈθona uniβeɾsiˈtaɾja/"
+            ],
+            [
+              "Haga transbordo en…",
+              "Transfer at…",
+              "Haga transbordo en Passeig de Gràcia.",
+              "/ˈaɣa tɾanzˈβoɾðo em paˈseɡ de ˈɣɾaθja/"
+            ],
+            [
+              "Baje en la próxima parada.",
+              "Get off at the next stop.",
+              "Baje en la próxima parada, está muy cerca.",
+              "/ˈbaxe en la ˈpɾoksima paˈɾaða | esˈta ˈmuj ˈθeɾka/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, quiero recargar una tarjeta T-casual de diez viajes.",
+          "Excuse me, I want to top up a ten-trip T-casual card.",
+          "",
+          "/peɾˈðone | ˈkjeɾo rekaɾˈɣaɾ ˈuna taɾˈxeta te kaˈswal de ˈdjeθ ˈbjaxes/"
+        ],
+        [
+          "¿Tengo que hacer transbordo para llegar a la playa?",
+          "Do I have to transfer to get to the beach?",
+          "",
+          "/ˈteŋɡo ke aˈθeɾ tɾanzˈβoɾðo ˈpaɾa ʎeˈɣaɾ a la ˈplaʝa/"
+        ],
+        [
+          "Disculpe, bajo en la próxima parada.",
+          "Excuse me, I'm getting off at the next stop.",
+          "",
+          "/disˈkulpe | ˈbaxo en la ˈpɾoksima paˈɾaða/"
+        ],
+        [
+          "¿Dónde puedo comprar un billete sencillo de autobús?",
+          "Where can I buy a single bus ticket?",
+          "",
+          "/ˈdonde ˈpweðo komˈpɾaɾ um biˈʎete senˈθiʎo ðe awtoˈβus/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Dígame» — Spain's Go-To Service Reply",
+        "body": "At metro desks, shops, and even on the phone, Spanish staff commonly respond to your greeting with <code>Dígame</code> ('Go ahead / How can I help?'). It is the polite <code>usted</code> imperative of <code>decir</code> + <code>me</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "City transit in Barcelona: metro lines, bus stops, and seamless transfers.",
+        "altText": "Illustration for metro, urban bus, and travel passes in Barcelona"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Barcelona (T-casual) & Madrid (Multi) Travel Cards: Smart Ways to Ride",
+      "notes": [
+        "A single ticket (<code>el billete sencillo</code>) is fine for a one-off ride, but if you're exploring a Spanish city for a couple of days, a 10-trip pass (<code>el abono de diez viajes</code>) saves a lot of money.",
+        "In Barcelona, the popular 10-trip pass is called <code>T-casual</code> (for one person, valid across metro, bus, and tram with free transfers within 75 minutes). In Madrid, riders buy a reusable plastic <code>tarjeta Multi</code> and load 10 trips onto it (<code>recargar diez viajes</code>).",
+        "Always tap or validate your pass (<code>validar el billete / la tarjeta</code>) at the metro gates or by the front door of the bus. On Barcelona city buses, you can also tap a contactless bank card directly for a <code>billete sencillo</code>.",
+        "On metro platforms, check the final station name labeled <code>dirección / sentido</code> ('direction') so you step onto the right platform (<code>el andén</code>) heading the right way."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pass / Action",
+            "Where It Works in Spain",
+            "Useful A1 Phrase (ES)"
+          ],
+          "rows": [
+            [
+              "Billete sencillo",
+              "One single ride (metro or bus)",
+              "Un billete sencillo, por favor."
+            ],
+            [
+              "Abono de 10 viajes (T-casual)",
+              "10 rides in Barcelona (TMB)",
+              "Quiero una tarjeta T-casual para zona uno."
+            ],
+            [
+              "Tarjeta Multi (10 viajes)",
+              "10 rides in Madrid metro/bus",
+              "Necesito recargar la tarjeta Multi."
+            ],
+            [
+              "Hacer transbordo",
+              "Transferring between lines",
+              "¿En qué estación hago transbordo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Este autobús para cerca de la Plaza de Cataluña?",
+          "Does this bus stop near Plaça de Catalunya?",
+          "",
+          "/ˈeste awtoˈβus ˈpaɾa ˈθeɾka ðe la ˈplaθa ðe kataˈluɲa/"
+        ],
+        [
+          "Con la T-casual puedes hacer transbordo entre el metro y el autobús.",
+          "With the T-casual you can transfer between the metro and the bus.",
+          "",
+          "/kon la te kaˈswal ˈpweðes aˈθeɾ tɾanzˈβoɾðo ˈentɾe el ˈmetɾo i el awtoˈβus/"
+        ],
+        [
+          "Faltan tres paradas para bajar en Barceloneta.",
+          "There are three stops left until we get off at Barceloneta.",
+          "",
+          "/ˈfaltan ˈtɾes paˈɾaðas ˈpaɾa βaˈxaɾ em baɾθeloˈneta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Keep Your Ticket Until You Exit the Station!",
+        "body": "On many Spanish metro lines and commuter trains (<code>Rodalies / Cercanías</code>), you need to tap or insert your pass not only to enter, but also at the exit turnstiles (<code>la salida</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 13 Key Words for Metro, Bus & Travel Passes",
+      "notes": [
+        "Master these 13 urban transit words to ride with ease in Barcelona, Madrid, Valencia, or Bilbao.",
+        "Notice the Spain <code>/θ/</code> in <code>sencillo</code> (/senˈθiʎo/) and <code>/x/</code> in <code>bajar</code> (/baˈxaɾ/) and <code>viajes</code> (/ˈbjaxes/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el billete sencillo",
+              "single ticket",
+              "noun (m.)",
+              "/el biˈʎete senˈθiʎo/",
+              "Quiero un billete sencillo."
+            ],
+            [
+              "el abono de diez viajes",
+              "10-trip travel pass",
+              "noun (m.)",
+              "/el aˈβono ðe ˈdjeθ ˈbjaxes/",
+              "El abono de diez viajes es más barato."
+            ],
+            [
+              "la tarjeta de transporte",
+              "transit card",
+              "noun (f.)",
+              "/la taɾˈxeta ðe tɾansˈpoɾte/",
+              "Tengo mi tarjeta de transporte lista."
+            ],
+            [
+              "recargar",
+              "to top up / reload (a card)",
+              "verb (-ar)",
+              "/rekaɾˈɣaɾ/",
+              "¿Dónde puedo recargar la tarjeta?"
+            ],
+            [
+              "validar",
+              "to validate / tap (a ticket)",
+              "verb (-ar)",
+              "/baliˈðaɾ/",
+              "Hay que validar el billete al subir."
+            ],
+            [
+              "la línea",
+              "line (metro / bus)",
+              "noun (f.)",
+              "/la ˈlinea/",
+              "Cogemos la línea verde, la L3."
+            ],
+            [
+              "la parada",
+              "stop (bus / metro)",
+              "noun (f.)",
+              "/la paˈɾaða/",
+              "¿Cuál es la próxima parada?"
+            ],
+            [
+              "la estación",
+              "station",
+              "noun (f.)",
+              "/la estaˈθjon/",
+              "La estación está al final de la calle."
+            ],
+            [
+              "hacer transbordo",
+              "to transfer / change lines",
+              "verb phrase",
+              "/aˈθeɾ tɾanzˈβoɾðo/",
+              "Tenemos que hacer transbordo en Urquinaona."
+            ],
+            [
+              "bajar (en)",
+              "to get off (at)",
+              "verb (-ar)",
+              "/baˈxaɾ/",
+              "Bajo en la próxima parada."
+            ],
+            [
+              "subir (a)",
+              "to get on / board",
+              "verb (-ir)",
+              "/suˈβiɾ/",
+              "Subimos al autobús por la puerta delantera."
+            ],
+            [
+              "el andén",
+              "platform",
+              "noun (m.)",
+              "/el anˈden/",
+              "El metro llega al andén dos."
+            ],
+            [
+              "la salida",
+              "exit (from a station)",
+              "noun (f.)",
+              "/la saˈliða/",
+              "¿Cuál es la salida hacia la Rambla?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿qué línea de metro va desde aquí hasta la Sagrada Familia?",
+          "Excuse me, which metro line goes from here to the Sagrada Familia?",
+          "",
+          "/peɾˈðone | ˈke ˈlinea ðe ˈmetɾo ˈba ˈðezðe aˈki ˈasta la saˈɣɾaða faˈmilja/"
+        ],
+        [
+          "Necesito comprar un abono de diez viajes en la máquina.",
+          "I need to buy a ten-trip pass at the ticket machine.",
+          "",
+          "/neθeˈsito komˈpɾaɾ un aˈβono ðe ˈdjeθ ˈbjaxes en la ˈmakina/"
+        ],
+        [
+          "En la próxima parada bajamos y hacemos transbordo a la línea cuatro.",
+          "At the next stop we get off and transfer to line four.",
+          "",
+          "/en la ˈpɾoksima paˈɾaða βaˈxamos i aˈθemos tɾanzˈβoɾðo a la ˈlinea ˈkwatɾo/"
+        ],
+        [
+          "Por favor, valide su tarjeta antes de entrar al andén.",
+          "Please validate your card before entering the platform.",
+          "",
+          "/poɾ faˈβoɾ | baˈliðe su taɾˈxeta ˈantes ðe enˈtɾaɾ al anˈden/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Subir» and «bajar» — Your Essential Transit Pair",
+        "body": "Memorize this easy pair: <code>subir al autobús / al metro</code> (to get on the bus / metro) and <code>bajar en la próxima parada</code> (to get off at the next stop)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: In the Barcelona Metro — Buying a T-casual & Transferring to Sagrada Familia",
+      "notes": [
+        "Andrii steps up to the information counter at <code>Catalunya</code> station in Barcelona to buy a pass and check his route."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "Buenos días. Perdone, ¿me puede ayudar con los billetes de metro?",
+          "translation": "Good morning. Excuse me, can you help me with metro tickets?",
+          "note": "Polite <code>Perdone</code> + <code>¿me puede ayudar…?</code>"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "¡Buenos días! Sí, dígame. ¿Quiere un billete sencillo o un abono de diez viajes?",
+          "translation": "Good morning! Yes, go ahead. Would you like a single ticket or a ten-trip pass?",
+          "note": "Typical polite clerk reply: <code>dígame</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Un abono de diez viajes, la T-casual para zona uno, por favor. ¿Sirve también para el autobús?",
+          "translation": "A ten-trip pass, the T-casual for zone one, please. Does it also work for the bus?",
+          "note": "<code>¿Sirve para…?</code> — 'Is it valid / good for…?'"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Sí, claro, sirve para el metro, el autobús y el tranvía. Puede pagarla con tarjeta en aquella máquina o aquí.",
+          "translation": "Yes, of course, it works for the metro, bus, and tram. You can pay for it by card at that machine or here.",
+          "note": "<code>máquina</code> — ticket machine."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Perfecto, aquí pago con tarjeta. Perdone, ¿cómo llego a la Sagrada Familia desde aquí?",
+          "translation": "Great, I'll pay by card here. Excuse me, how do I get to the Sagrada Familia from here?",
+          "note": "<code>¿Cómo llego a…?</code> — 'How do I get to…?'"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Coja la línea tres, dirección Trinitat Nova, y haga transbordo en Diagonal a la línea cinco.",
+          "translation": "Take line three toward Trinitat Nova, and transfer at Diagonal to line five.",
+          "note": "Polite imperatives: <code>Coja</code> and <code>haga transbordo</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Entendido: línea tres, transbordo en Diagonal y luego bajo en Sagrada Familia. ¡Muchas gracias!",
+          "translation": "Got it: line three, transfer at Diagonal, and then I get off at Sagrada Familia. Thank you very much!",
+          "note": "<code>Entendido</code> — 'Understood / Got it'."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Barcelona Metro: Color-Coded Lines & Bilingual Signs",
+        "body": "Barcelona's metro (<code>TMB</code>) color-codes every line (<code>L3</code> green, <code>L5</code> blue), and station announcements appear in Catalan (<code>Propera estació</code>) and Spanish (<code>Próxima estación</code>). Follow <code>Sortida / Salida</code> signs to reach the street!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el billete sencillo",
+      "el abono de diez viajes",
+      "la tarjeta de transporte",
+      "recargar",
+      "validar",
+      "la línea",
+      "la parada",
+      "la estación",
+      "hacer transbordo",
+      "bajar",
+      "el andén",
+      "la salida"
+    ],
+    "gaps": [
+      {
+        "prompt": "___, ¿esta línea de metro va a la playa de la Barceloneta? (Excuse me — usted)",
+        "solution": "Perdone",
+        "accepted": [
+          "Perdone",
+          "perdone"
+        ],
+        "hint": "Use the polite <code>usted</code> imperative of <code>perdonar</code>.",
+        "explanation": "<code>Perdone</code> is the standard polite way to get a stranger's attention in Spain."
+      },
+      {
+        "prompt": "Buenos días, ___, ¿qué tarjeta de transporte necesita? (go ahead / tell me — usted)",
+        "solution": "dígame",
+        "accepted": [
+          "dígame",
+          "Dígame"
+        ],
+        "hint": "Polite imperative of <code>decir</code> + <code>me</code> with an accent on <code>í</code>.",
+        "explanation": "<code>Dígame</code> ('How can I help?') is commonly used by ticket clerks and station staff."
+      },
+      {
+        "prompt": "Para llegar a la Sagrada Familia tenemos que hacer ___ en Diagonal. (transfer)",
+        "solution": "transbordo",
+        "accepted": [
+          "transbordo"
+        ],
+        "hint": "The Spanish phrase for 'to transfer lines' is <code>hacer transbordo</code>.",
+        "explanation": "<code>hacer transbordo</code> means changing from one metro or bus line to another."
+      },
+      {
+        "prompt": "Disculpe, yo ___ en la próxima parada. (get off — bajar)",
+        "solution": "bajo",
+        "accepted": [
+          "bajo"
+        ],
+        "hint": "First-person singular (<code>yo</code>) of the regular verb <code>bajar</code>.",
+        "explanation": "<code>Bajo en la próxima parada</code> means 'I am getting off at the next stop'."
+      },
+      {
+        "prompt": "Un billete ___ cuesta dos euros, pero el abono de diez viajes es más económico. (single)",
+        "solution": "sencillo",
+        "accepted": [
+          "sencillo"
+        ],
+        "hint": "A single-ride ticket in Spanish is <code>el billete sencillo</code>.",
+        "explanation": "<code>billete sencillo</code> refers to a single one-way ticket."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Excuse me, I want a ten-trip pass.",
+        "solution": "Perdone, quiero un abono de diez viajes.",
+        "accepted": [
+          "Perdone, quiero un abono de diez viajes.",
+          "Perdone, quiero un abono de 10 viajes."
+        ],
+        "hint": "<code>Perdone, quiero</code> + <code>un abono de diez viajes</code>.",
+        "explanation": "<code>abono de diez viajes</code> is a cost-saving ten-trip transit pass."
+      },
+      {
+        "prompt": "I am getting off at the next stop.",
+        "solution": "Bajo en la próxima parada.",
+        "accepted": [
+          "Bajo en la próxima parada.",
+          "Yo bajo en la próxima parada."
+        ],
+        "hint": "<code>Bajo</code> + <code>en la próxima parada</code>.",
+        "explanation": "A lifesaver phrase on any crowded city bus or metro car!"
+      },
+      {
+        "prompt": "Where do I have to transfer?",
+        "solution": "¿Dónde tengo que hacer transbordo?",
+        "accepted": [
+          "¿Dónde tengo que hacer transbordo?",
+          "¿En qué estación tengo que hacer transbordo?"
+        ],
+        "hint": "<code>¿Dónde tengo que</code> + <code>hacer transbordo</code>?",
+        "explanation": "Use <code>tener que + infinitive</code> for necessity: <code>tengo que hacer transbordo</code>."
+      },
+      {
+        "prompt": "I need to top up the transit card.",
+        "solution": "Necesito recargar la tarjeta de transporte.",
+        "accepted": [
+          "Necesito recargar la tarjeta de transporte.",
+          "Necesito recargar mi tarjeta de transporte."
+        ],
+        "hint": "<code>Necesito recargar</code> + <code>la tarjeta de transporte</code>.",
+        "explanation": "<code>recargar</code> means to reload or top up a reusable travel card."
+      },
+      {
+        "prompt": "Take line three and get off at Diagonal station.",
+        "solution": "Coja la línea tres y baje en la estación de Diagonal.",
+        "accepted": [
+          "Coja la línea tres y baje en la estación de Diagonal.",
+          "Coja la línea tres y baje en Diagonal.",
+          "Coja la línea 3 y baje en Diagonal."
+        ],
+        "hint": "<code>Coja la línea tres</code> + <code>y baje en</code> + <code>(la estación de) Diagonal</code>.",
+        "explanation": "Polite <code>usted</code> imperatives: <code>coja</code> (from <code>coger</code>) and <code>baje</code> (from <code>bajar</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Polite Phrases & Navigation",
+      "items": [
+        {
+          "term": "Perdone… · Dígame.",
+          "meaning": "Excuse me… · Go ahead / How can I help?"
+        },
+        {
+          "term": "Coja la línea…",
+          "meaning": "Take line… (usted)"
+        },
+        {
+          "term": "Haga transbordo en…",
+          "meaning": "Transfer at… (usted)"
+        },
+        {
+          "term": "Bajo en la próxima parada.",
+          "meaning": "I'm getting off at the next stop."
+        },
+        {
+          "term": "¿Sirve para el metro y el autobús?",
+          "meaning": "Does it work for both metro and bus?"
+        }
+      ]
+    },
+    {
+      "title": "Passes & Station Words",
+      "items": [
+        {
+          "term": "el billete sencillo",
+          "meaning": "single ticket"
+        },
+        {
+          "term": "el abono de diez viajes (T-casual / Multi)",
+          "meaning": "10-trip travel pass"
+        },
+        {
+          "term": "recargar · validar",
+          "meaning": "to top up · to validate"
+        },
+        {
+          "term": "la parada · la estación · el andén",
+          "meaning": "stop · station · platform"
+        },
+        {
+          "term": "la salida · dirección",
+          "meaning": "exit · direction"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "A Barcelona metro clerk replies «Dígame». What does it mean?",
+      "options": [
+        "The ticket desk is closed",
+        "Go ahead / How can I help you?",
+        "Show me your passport",
+        "This line is out of service"
+      ],
+      "answer": 1,
+      "why": "<code>Dígame</code> is the polite <code>usted</code> imperative ('Tell me / Go ahead') commonly used by service staff."
+    },
+    {
+      "prompt": "How do you say 'to transfer' from one metro line to another in Spanish?",
+      "options": [
+        "hacer salida",
+        "hacer parada",
+        "hacer transbordo",
+        "hacer billete"
+      ],
+      "answer": 2,
+      "why": "The standard Spanish transit phrase is <code>hacer transbordo</code>."
+    },
+    {
+      "prompt": "Which 10-trip pass is most convenient for Barcelona's metro and urban buses?",
+      "options": [
+        "La tarjeta T-casual",
+        "Un billete sencillo",
+        "Una entrada de concierto",
+        "Una hoja de reclamaciones"
+      ],
+      "answer": 0,
+      "why": "In Barcelona, the 10-trip pass (<code>abono de diez viajes</code>) is called <code>T-casual</code> (while Madrid uses the <code>Multi</code> card)."
+    },
+    {
+      "prompt": "The bus is crowded and your stop is next. What do you say to passengers near the door?",
+      "options": [
+        "Perdone, subo en la próxima parada.",
+        "Perdone, bajo en la próxima parada.",
+        "Perdone, recargo en la próxima parada.",
+        "Perdone, valido en la próxima parada."
+      ],
+      "answer": 1,
+      "why": "The verb <code>bajar</code> means 'to get off': <code>bajo en la próxima parada</code>."
+    },
+    {
+      "prompt": "What does <code>recargar</code> mean at a transit ticket machine?",
+      "options": [
+        "To transfer lines",
+        "To find the station exit",
+        "To top up a transit card with new rides",
+        "To return a ticket at the counter"
+      ],
+      "answer": 2,
+      "why": "<code>Recargar la tarjeta</code> means to top up or reload a reusable transit card."
+    }
+  ],
+  "mission": {
+    "title": "Riding the Metro & Bus in Barcelona",
+    "prompt": "<p>Imagine you are buying a travel pass in the Barcelona metro and asking for directions to Barceloneta Beach or Sagrada Familia. Write a short dialogue (6–8 lines) with a station attendant:</p><ol><li><strong>Pass:</strong> open politely with <code>Perdone</code>, ask for an <code>abono de diez viajes</code> (<code>T-casual</code>) or ask how to <code>recargar</code> your card.</li><li><strong>Route & transfer:</strong> ask which line to take and where to <code>hacer transbordo</code>.</li><li><strong>Stop:</strong> confirm which <code>parada</code> you need to get off at (<code>bajar</code>).</li></ol>",
+    "criteria": [
+      "Uses polite 'usted' forms (Perdone, Dígame, Coja / Baje / Haga transbordo).",
+      "Correctly applies 'hacer transbordo' and 'bajar en la próxima parada / en…'.",
+      "Includes at least 5 key lesson words (billete sencillo, abono de diez viajes, T-casual/Multi, recargar, línea, parada, andén)."
+    ]
+  }
+}

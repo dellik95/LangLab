@@ -1,0 +1,626 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 65,
+  "objectives": [
+    "Давати тактовний і конструктивний фідбек на рев’ю коду й дизайну за допомогою <code>Condicional Simple</code> (<code>Yo cambiaría…, Podríamos simplificar…</code>) та <code>Te recomiendo que + Subjuntivo</code>.",
+    "Формулювати пропозиції покращень без тиску за допомогою <code>¿Qué te parece si + Indicativo?</code> і природно реагувати на коментарі (<code>Tiene sentido, buen punto</code>).",
+    "Упевнено вживати 12 ключових слів для рев’ю: <code>sugerir, mejorar el rendimiento, simplificar, legible, enfoque, aprobar los cambios</code>.",
+    "Дотримуватися доброзичливої інженерної культури ІТ-хабу Málaga TechPark."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Тактовний фідбек: Condicional Simple, Te recomiendo que + Subjuntivo та ¿Qué te parece si…?",
+      "notes": [
+        "Прямі накази на рев’ю (<code>Cambia esto</code>) звучать різко навіть між близькими колегами. Щоб пропозиція сприймалася як співпраця, в іспанських командах вживають <code>Condicional Simple</code>: <code>Yo cambiaría el nombre de esta variable</code> («Я б змінив/ла назву цієї змінної»), <code>Podríamos simplificar este bloque</code> («Ми могли б спростити цей блок»).",
+        "Коли ви даєте чітку технічну пораду через <code>Te recomiendo que…</code> або <code>Te sugiero que…</code>, підрядне речення ОБОВ’ЯЗКОВО стоїть у <code>Presente de Subjuntivo</code>: <code>Te recomiendo que simplifiques la consulta</code> («Раджу тобі спростити запит»).",
+        "А от м’яке запитання <code>¿Qué te parece si…?</code> («Як ти дивишся на те, щоб…?») вживається з <code>Presente de Indicativo</code>: <code>¿Qué te parece si dividimos este componente?</code> (після <code>si</code> ніколи не ставлять <code>Presente de Subjuntivo</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула фідбеку",
+            "Граматичне правило",
+            "Тон у команді",
+            "Вимова (IPA es-ES)",
+            "Приклад коментаря на PR / рев’ю"
+          ],
+          "rows": [
+            [
+              "Yo cambiaría / añadiría…",
+              "Condicional Simple",
+              "м’яка особиста порада",
+              "/ˈʝo kambjaˈɾia/",
+              "Yo cambiaría este bucle para mejorar el rendimiento."
+            ],
+            [
+              "Podríamos + infinitivo",
+              "Condicional (ми разом)",
+              "командна пропозиція",
+              "/poˈðɾiamos/",
+              "Podríamos simplificar el diseño del formulario."
+            ],
+            [
+              "Sería más claro / legible…",
+              "Condicional + прикметник",
+              "фокус на результаті",
+              "/seˈɾia ˈmas ˈklaɾo/",
+              "Sería más legible separar estas dos funciones."
+            ],
+            [
+              "Te recomiendo que + Subj.",
+              "Presente de Subjuntivo",
+              "обґрунтована порада",
+              "/te rekoˈmjendo ke/",
+              "Te recomiendo que añadas pruebas unitarias."
+            ],
+            [
+              "Te sugiero que + Subj.",
+              "Presente de Subjuntivo",
+              "делікатна пропозиція",
+              "/te suˈxjeɾo ke/",
+              "Te sugiero que revises el contraste de colores."
+            ],
+            [
+              "¿Qué te parece si + Ind.?",
+              "Presente de Indicativo",
+              "відкрите запрошення",
+              "/ˈke te paˈɾeθe si/",
+              "¿Qué te parece si reducimos los pasos del registro?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Yo cambiaría esta consulta para mejorar el rendimiento en dispositivos móviles.",
+          "Я б змінив(ла) цей запит, щоб покращити продуктивність на мобільних пристроях.",
+          "",
+          "/ˈʝo kambjaˈɾia ˈesta konˈsulta ˈpaɾa mexoˈɾaɾ el rendiˈmjento en disposiˈtiβos ˈmoβiles/"
+        ],
+        [
+          "Te recomiendo que simplifiques esta función para que el código sea más legible.",
+          "Раджу тобі спростити цю функцію, щоб код був більш читабельним.",
+          "",
+          "/te rekoˈmjendo ke simpliˈfikes ˈesta funˈθjon ˈpaɾa ke el ˈkoðiɣo ˈsea ˈmas leˈxiβle/"
+        ],
+        [
+          "¿Qué te parece si movemos el botón principal a la parte superior de la pantalla?",
+          "Як ти дивишся на те, щоб перенести головну кнопку у верхню частину екрана?",
+          "",
+          "/ˈke te paˈɾeθe si moˈβemos el boˈton pɾinθiˈpal a la ˈpaɾte supeˈɾjoɾ de la panˈtaʎa/"
+        ],
+        [
+          "Te sugiero que probemos este enfoque antes de aprobar los cambios definitivos.",
+          "Пропоную нам протестувати цей підхід перед тим, як затверджувати остаточні зміни.",
+          "",
+          "/te suˈxjeɾo ke pɾoˈβemos ˈeste emˈfoke ˈantes de apɾoˈβaɾ los ˈkambjos definiˈtiβos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Ніколи не ставте Presente de Subjuntivo після «si»!",
+        "body": "У конструкції <code>¿Qué te parece si…?</code> дієслово завжди стоїть у <code>Presente de Indicativo</code>: <code>¿Qué te parece si simplificamos esto?</code> (правильно!), але НІКОЛИ <code>*¿Qué te parece si simplifiquemos esto?</code>. А ось після <code>Te recomiendo que</code> завжди потрібен <code>Subjuntivo</code>: <code>Te recomiendo que simplifiques</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Конструктивний діалог під час рев’ю коду та дизайну в технологічній команді Малаги.",
+        "altText": "Ілюстрація до уроку про рев’ю коду, дизайну та конструктивний фідбек іспанською"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Етикет code review та design review: як критикувати й приймати правки",
+      "notes": [
+        "Золоте правило здорового рев’ю в Іспанії: <mark>коментуйте рішення, а не людину</mark>. Замість <code>Has hecho mal este bloque</code> скажіть <code>Este bloque resulta un poco complejo; podríamos simplificarlo</code>.",
+        "Починайте коментар із того, що зроблено вдало: <code>Me gusta mucho el enfoque general</code> («Мені дуже подобається загальний підхід») або <code>Gran trabajo con la estructura</code> («Чудова робота зі структурою»). Після цього переходьте до пропозицій через <code>Solo un detalle…</code> («Лише одна деталь…»).",
+        "Приймаючи фідбек, показуйте відкритість: <code>Tiene mucho sentido</code> («Це має сенс / логічно»), <code>Buen punto, no lo había visto</code> («Влучне зауваження, я цього не помітив/ла»), або ввічливо пояснюйте свій вибір: <code>Lo dejé así porque…, aunque podemos probar tu idea</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація на рев’ю",
+            "Природна фраза (ES)",
+            "Український переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Позитивний старт",
+              "Me gusta mucho el enfoque; es muy limpio.",
+              "Мені дуже подобається підхід; усе дуже охайно."
+            ],
+            [
+              "М’яке зауваження",
+              "Solo un detalle: aquí podríamos mejorar el rendimiento.",
+              "Лише одна деталь: тут ми могли б покращити продуктивність."
+            ],
+            [
+              "Згода з фідбеком",
+              "Tienes razón, tiene mucho sentido. Aplico los ajustes hoy.",
+              "Маєш рацію, це дуже логічно. Внесу правки сьогодні."
+            ],
+            [
+              "Ввічливе пояснення",
+              "Entiendo tu punto; lo planteé así por compatibilidad.",
+              "Розумію твою думку; я заклав(ла) це так заради сумісності."
+            ],
+            [
+              "Затвердження PR",
+              "Por mi parte, perfecto. Ya puedo aprobar los cambios.",
+              "З мого боку все чудово. Уже можу затвердити зміни."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta mucho el enfoque general; solo un detalle menor en el margen del botón.",
+          "Мені дуже подобається загальний підхід; лише одна дрібна деталь із відступом кнопки.",
+          "",
+          "/me ˈɣusta ˈmutʃo el emˈfoke xeneˈɾal | ˈsolo un deˈtaʎe meˈnoɾ en el ˈmaɾxen del boˈton/"
+        ],
+        [
+          "Tiene mucho sentido tu comentario; voy a aplicar los ajustes antes de comer.",
+          "Твій коментар дуже логічний; я внесу правки до обіду.",
+          "",
+          "/ˈtjene ˈmutʃo senˈtiðo tu komenˈtaɾjo | ˈβoj a apliˈkaɾ los aˈxustes ˈantes de koˈmeɾ/"
+        ],
+        [
+          "Buen punto: si eliminamos esa carga duplicada, el panel cargará el doble de rápido.",
+          "Влучне зауваження: якщо прибрати це дубльоване завантаження, панель відкриватиметься вдвічі швидше.",
+          "",
+          "/ˈbwem ˈpunto | si elimiˈnamos ˈesa ˈkaɾɣa ðupliˈkaða el paˈnel kaɾɣaˈɾa el ˈdoβle ðe ˈrapiðo/"
+        ],
+        [
+          "Por mi parte no hace falta cambiar nada más; procedo a aprobar los cambios.",
+          "З мого боку більше нічого змінювати не потрібно; переходжу до затвердження змін.",
+          "",
+          "/poɾ mi ˈpaɾte ˈno ˈaθe ˈfalta kamˈbjaɾ ˈnaða ˈmas | pɾoˈθeðo a apɾoˈβaɾ los ˈkambjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Кажіть «Tiene sentido», а не «*Hace sentido»!",
+        "body": "В іспанській мові англійський вираз <em>It makes sense</em> передається через дієслово <code>tener</code>: <mark><code>Tiene sentido</code> / <code>Tiene mucho sentido</code></mark>. Калька <code>*Hace sentido</code> в Іспанії вважається неприродною."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів для рев’ю коду та дизайну",
+      "notes": [
+        "Вивчіть 12 універсальних термінів, які однаково добре працюють у Pull Request, у коментарях у Figma та на спільних робочих дзвінках.",
+        "Звертайте увагу на чергування голосної в дієслові <code>sugerir</code>: <code>yo sugiero</code> (Indicativo), <code>que tú sugieras</code>, <code>que nosotros sugiramos</code> (Subjuntivo)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "sugerir",
+              "пропонувати, радити",
+              "дієсл. (-ir)",
+              "/suxeˈɾiɾ/",
+              "Te sugiero que dividas este archivo."
+            ],
+            [
+              "mejorar el rendimiento",
+              "покращити продуктивність",
+              "дієсл. фр.",
+              "/mexoˈɾaɾ el rendiˈmjento/",
+              "Este cambio ayuda a mejorar el rendimiento."
+            ],
+            [
+              "simplificar",
+              "спростити",
+              "дієсл. (-ar)",
+              "/simplifiˈkaɾ/",
+              "Podríamos simplificar la lógica de filtros."
+            ],
+            [
+              "tener sentido",
+              "мати сенс, бути логічним",
+              "дієсл. фр.",
+              "/teˈneɾ senˈtiðo/",
+              "Tu propuesta tiene mucho sentido."
+            ],
+            [
+              "la revisión de código",
+              "рев’ю коду (code review)",
+              "ім. фр. жін.",
+              "/la reβiˈsjon de ˈkoðiɣo/",
+              "Gracias por la revisión de código tan rápida."
+            ],
+            [
+              "legible",
+              "читабельний, зрозумілий",
+              "прикм.",
+              "/leˈxiβle/",
+              "Con nombres claros el código es más legible."
+            ],
+            [
+              "el enfoque",
+              "підхід, концепція",
+              "ім. чол.",
+              "/el emˈfoke/",
+              "Me convence este enfoque de navegación."
+            ],
+            [
+              "aprobar los cambios",
+              "затвердити зміни (approve)",
+              "дієсл. фр.",
+              "/apɾoˈβaɾ los ˈkambjos/",
+              "Cuando pases los tests, apruebo los cambios."
+            ],
+            [
+              "aplicar los ajustes",
+              "внести правки / корективи",
+              "дієсл. фр.",
+              "/apliˈkaɾ los aˈxustes/",
+              "Voy a aplicar los ajustes esta tarde."
+            ],
+            [
+              "recomendar",
+              "рекомендувати",
+              "дієсл. (-ar)",
+              "/rekomenˈdaɾ/",
+              "Te recomiendo que pruebes el modo oscuro."
+            ],
+            [
+              "el comentario",
+              "коментар, зауваження",
+              "ім. чол.",
+              "/el komenˈtaɾjo/",
+              "He dejado dos comentarios menores en Figma."
+            ],
+            [
+              "la usabilidad",
+              "зручність користування (UX)",
+              "ім. жін.",
+              "/la usaβiliˈðað/",
+              "Este ajuste mejora mucho la usabilidad."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Gracias por la revisión de código; tus comentarios me han ayudado a simplificar el módulo.",
+          "Дякую за рев’ю коду; твої коментарі допомогли мені спростити модуль.",
+          "",
+          "/ˈɡɾaθjas poɾ la reβiˈsjon de ˈkoðiɣo | tus komenˈtaɾjos me ˈan aʝuˈðaðo a simplifiˈkaɾ el ˈmoðulo/"
+        ],
+        [
+          "Con este nuevo enfoque ganamos en usabilidad y el flujo queda mucho más legible.",
+          "Із цим новим підходом ми виграємо у зручності користування, а сценарій стає набагато зрозумілішим.",
+          "",
+          "/kon ˈeste ˈnweβo emˈfoke ɣaˈnamos en usaβiliˈðað i el ˈfluxo ˈkeða ˈmutʃo ˈmas leˈxiβle/"
+        ],
+        [
+          "Te recomiendo que revises los comentarios antes de la reunión de diseño.",
+          "Раджу тобі переглянути коментарі перед дизайнерською нарадою.",
+          "",
+          "/te rekoˈmjendo ke reˈβises los komenˈtaɾjos ˈantes de la rewˈnjon de ðiˈseɲo/"
+        ],
+        [
+          "Ya he aplicado los ajustes para mejorar el rendimiento; ¿puedes aprobar los cambios?",
+          "Я вже вніс(внесла) правки для покращення продуктивності; чи можеш затвердити зміни?",
+          "",
+          "/ˈʝa ˈe apliˈkaðo los aˈxustes ˈpaɾa mexoˈɾaɾ el rendiˈmjento | ˈpweðes apɾoˈβaɾ los ˈkambjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Орфографія Subjuntivo у дієсловах на -car (simplificar)",
+        "body": "У <code>Presente de Subjuntivo</code> дієслово <code>simplificar</code> змінює <code>c → qu</code>, щоб зберегти звук <code>/k/</code>: <code>que yo simplifique, que tú simplifiques, que simplifiquemos</code>. Те саме правило діє в <code>aplicar → apliques</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Спільне рев’ю інтерфейсу й коду в Малазі",
+      "notes": [
+        "Дієго (старший frontend-розробник) і Лусія (дизайнерка й розробниця інтерфейсів) у малазькому офісі обговорюють новий Pull Request. Зверніть увагу на <code>Condicional</code>, <code>Te recomiendo que</code> та <code>¿Qué te parece si…?</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "Hola, Diego. ¿Has tenido un hueco para mirar mi revisión de código del buscador?",
+          "translation": "Привіт, Дієго. Ти мав хвилинку глянути моє рев’ю коду для пошуку?",
+          "note": "<code>tener un hueco</code> — природне іспанське «мати вільне віконце в графіку»."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, la acabo de revisar. Me gusta mucho el enfoque general y el componente es muy legible.",
+          "translation": "Так, я щойно переглянув. Мені дуже подобається загальний підхід, і компонент дуже читабельний.",
+          "note": "Позитивний початок фідбеку: <code>enfoque</code> + <code>legible</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué bien! ¿Has visto algo que debamos ajustar antes de fusionarlo?",
+          "translation": "Як добре! Ти помітив щось, що нам варто підправити перед злиттям?",
+          "note": "Відкрите запитання на фідбек."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Solo dos detalles. Yo cambiaría la llamada al servidor para no repetir peticiones y mejorar el rendimiento.",
+          "translation": "Лише дві деталі. Я б змінив виклик до сервера, щоб не повторювати запити й покращити продуктивність.",
+          "note": "Тактовний <code>Condicional</code>: <code>Yo cambiaría…</code> + <code>mejorar el rendimiento</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Tienes razón, tiene mucho sentido. ¿Y cuál era el segundo comentario?",
+          "translation": "Маєш рацію, це дуже логічно. А яке було друге зауваження?",
+          "note": "<code>tiene mucho sentido</code> — ідеальна реакція на слушний коментар."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Te recomiendo que simplifiques el menú de filtros; ¿qué te parece si dejamos solo los tres filtros principales visibles?",
+          "translation": "Раджу тобі спростити меню фільтрів; як ти дивишся на те, щоб залишити видимими лише три головні фільтри?",
+          "note": "<code>Te recomiendo que + Subjuntivo</code> (<code>simplifiques</code>) + <code>¿Qué te parece si + Indicativo?</code> (<code>dejamos</code>)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Buen punto, así mejora la usabilidad. Voy a aplicar los ajustes ahora y te aviso para aprobar los cambios.",
+          "translation": "Влучне зауваження, так покращиться зручність користування. Я зараз внесу правки й дам тобі знати, щоб затвердити зміни.",
+          "note": "<code>usabilidad</code> + <code>aplicar los ajustes</code> + <code>aprobar los cambios</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Малага — південний ІТ-хаб Іспанії (Málaga TechPark)",
+        "body": "За останні роки Малага та її технопарк <code>Málaga TechPark</code> стали магнітом для міжнародних R&D-центрів і продуктових студій. У місцевих командах поєднують високі інженерні стандарти з андалузькою доброзичливістю: навіть серйозні технічні дискусії на рев’ю ведуть тепло, з повагою й гумором."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "sugerir",
+      "mejorar el rendimiento",
+      "simplificar",
+      "tiene sentido",
+      "¿Qué te parece si…?",
+      "Yo cambiaría…",
+      "Te recomiendo que…",
+      "la revisión de código",
+      "legible",
+      "el enfoque",
+      "aprobar los cambios",
+      "aplicar los ajustes"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ el orden de los campos para mejorar la usabilidad del formulario. (cambiar — condicional)",
+        "solution": "cambiaría",
+        "accepted": [
+          "cambiaría"
+        ],
+        "hint": "<code>Condicional Simple</code> для <code>yo</code>: інфінітив + <code>-ía</code>.",
+        "explanation": "<code>Yo cambiaría…</code> пом’якшує критику й звучить як колегіальна порада."
+      },
+      {
+        "prompt": "Te recomiendo que ___ este bloque para que sea más legible. (tú, simplificar — subjuntivo)",
+        "solution": "simplifiques",
+        "accepted": [
+          "simplifiques"
+        ],
+        "hint": "<code>Presente de Subjuntivo</code> від <code>simplificar</code> (зміна <code>c → qu</code>).",
+        "explanation": "Після <code>Te recomiendo que</code> ставимо <code>Subjuntivo</code>: <code>simplifiques</code>."
+      },
+      {
+        "prompt": "¿Qué te parece si ___ los resultados en caché para mejorar el rendimiento? (nosotros, guardar — indicativo)",
+        "solution": "guardamos",
+        "accepted": [
+          "guardamos"
+        ],
+        "hint": "Після <code>¿Qué te parece si…?</code> вживається <code>Presente de Indicativo</code>!",
+        "explanation": "Після <code>si</code> у реченні з пропозицією ставиться індикатив: <code>¿Qué te parece si guardamos…?</code>"
+      },
+      {
+        "prompt": "Te sugiero que ___ el tamaño de las imágenes antes de subir el diseño. (tú, revisar — subjuntivo)",
+        "solution": "revises",
+        "accepted": [
+          "revises"
+        ],
+        "hint": "<code>Presente de Subjuntivo</code> від <code>revisar</code> (2-га ос. одн.).",
+        "explanation": "Дієслово поради <code>sugerir que</code> вимагає <code>Subjuntivo</code>: <code>revises</code>."
+      },
+      {
+        "prompt": "Tu comentario ___ mucho sentido; voy a aplicar los ajustes enseguida. (tener — presente)",
+        "solution": "tiene",
+        "accepted": [
+          "tiene"
+        ],
+        "hint": "Іспанський відповідник <em>makes sense</em> використовує дієслово <code>tener</code>.",
+        "explanation": "Стійкий вираз: <code>tener sentido</code> (ніколи <code>*hacer sentido</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я б змінив(ла) цю функцію, щоб покращити продуктивність.",
+        "solution": "Yo cambiaría esta función para mejorar el rendimiento.",
+        "accepted": [
+          "Yo cambiaría esta función para mejorar el rendimiento.",
+          "Cambiaría esta función para mejorar el rendimiento."
+        ],
+        "hint": "<code>Condicional</code> (<code>cambiaría</code>) + <code>mejorar el rendimiento</code>.",
+        "explanation": "Ввічлива технічна рекомендація через <code>Condicional Simple</code>."
+      },
+      {
+        "prompt": "Раджу тобі спростити цей компонент, щоб він був читабельнішим.",
+        "solution": "Te recomiendo que simplifiques este componente para que sea más legible.",
+        "accepted": [
+          "Te recomiendo que simplifiques este componente para que sea más legible."
+        ],
+        "hint": "<code>Te recomiendo que + Subjuntivo</code> + <code>más legible</code>.",
+        "explanation": "Обидва підрядні речення (<code>recomiendo que</code> і <code>para que</code>) вимагають <code>Subjuntivo</code>."
+      },
+      {
+        "prompt": "Як ти дивишся на те, щоб протестувати інший підхід?",
+        "solution": "¿Qué te parece si probamos otro enfoque?",
+        "accepted": [
+          "¿Qué te parece si probamos otro enfoque?"
+        ],
+        "hint": "<code>¿Qué te parece si + Indicativo?</code> + <code>otro enfoque</code>.",
+        "explanation": "Природне запитання для обговорення альтернативи на рев’ю."
+      },
+      {
+        "prompt": "Це має багато сенсу; я внесу правки сьогодні вдень.",
+        "solution": "Tiene mucho sentido; voy a aplicar los ajustes esta tarde.",
+        "accepted": [
+          "Tiene mucho sentido; voy a aplicar los ajustes esta tarde.",
+          "Esto tiene mucho sentido; voy a aplicar los ajustes esta tarde.",
+          "Tiene mucho sentido; aplicaré los ajustes esta tarde."
+        ],
+        "hint": "<code>tener mucho sentido</code> + <code>aplicar los ajustes</code>.",
+        "explanation": "Доброзичлива й конструктивна відповідь на коментар колеги."
+      },
+      {
+        "prompt": "Дякую за рев’ю коду; коли все буде готово, затверди зміни.",
+        "solution": "Gracias por la revisión de código; cuando esté todo listo, aprueba los cambios.",
+        "accepted": [
+          "Gracias por la revisión de código; cuando esté todo listo, aprueba los cambios.",
+          "Gracias por la revisión de código; cuando todo esté listo, aprueba los cambios."
+        ],
+        "hint": "<code>revisión de código</code> + <code>cuando + Subjuntivo</code> + <code>aprobar los cambios</code>.",
+        "explanation": "Поєднує лексику рев’ю з майбутнім підрядним часу (<code>cuando esté</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Тактовні формули для рев’ю",
+      "items": [
+        {
+          "term": "Yo cambiaría… / Podríamos simplificar…",
+          "meaning": "Я б змінив(ла)… / Ми могли б спростити… (Condicional)"
+        },
+        {
+          "term": "Te recomiendo / sugiero que + Subjuntivo",
+          "meaning": "Раджу / пропоную тобі…"
+        },
+        {
+          "term": "¿Qué te parece si + Indicativo?",
+          "meaning": "Як ти дивишся на те, щоб…?"
+        },
+        {
+          "term": "Tiene mucho sentido / Buen punto",
+          "meaning": "Це дуже логічно / Влучне зауваження"
+        },
+        {
+          "term": "Me gusta mucho el enfoque; solo un detalle…",
+          "meaning": "Мені подобається підхід; лише одна деталь…"
+        }
+      ]
+    },
+    {
+      "title": "Словник code & design review",
+      "items": [
+        {
+          "term": "la revisión de código",
+          "meaning": "рев’ю коду"
+        },
+        {
+          "term": "mejorar el rendimiento / simplificar",
+          "meaning": "покращити продуктивність / спростити"
+        },
+        {
+          "term": "legible / la usabilidad",
+          "meaning": "читабельний / зручність користування"
+        },
+        {
+          "term": "el enfoque / el comentario",
+          "meaning": "підхід / коментар"
+        },
+        {
+          "term": "aplicar los ajustes / aprobar los cambios",
+          "meaning": "внести правки / затвердити зміни"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який коментар у Pull Request звучить НАЙТАКТОВНІШЕ й граматично правильно?",
+      "options": [
+        "Cambia esta función ahora porque es muy lenta.",
+        "Yo cambiaría esta función para mejorar el rendimiento.",
+        "Yo cambiaré esta función si quieres que mejoras.",
+        "Te recomiendo que cambias esta función."
+      ],
+      "answer": 1,
+      "why": "<code>Condicional Simple</code> (<code>Yo cambiaría…</code>) м’яко вводить пропозицію без наказового тиску."
+    },
+    {
+      "prompt": "Оберіть правильне продовження: «Te recomiendo que ___ este bloque»:",
+      "options": [
+        "simplificas",
+        "simplifiques",
+        "simplificarás",
+        "simplificaste"
+      ],
+      "answer": 1,
+      "why": "Після <code>Te recomiendo que</code> потрібен <code>Presente de Subjuntivo</code>: <code>simplifiques</code> (зі зміною <code>c → qu</code>)."
+    },
+    {
+      "prompt": "Яка форма дієслова правильна у фразі «¿Qué te parece si ___ el diseño?»",
+      "options": [
+        "simplifiquemos",
+        "simplificamos",
+        "simplificaríamos",
+        "simplifiquen"
+      ],
+      "answer": 1,
+      "why": "Після <code>¿Qué te parece si…?</code> завжди вживається <code>Presente de Indicativo</code>: <code>simplificamos</code>."
+    },
+    {
+      "prompt": "Як в Іспанії правильно сказати «Твоя пропозиція має сенс»?",
+      "options": [
+        "Tu propuesta hace sentido.",
+        "Tu propuesta está sentido.",
+        "Tu propuesta tiene sentido.",
+        "Tu propuesta pone sentido."
+      ],
+      "answer": 2,
+      "why": "Правильна іспанська колокація — <code>tener sentido</code> (<code>Tu propuesta tiene sentido</code>)."
+    },
+    {
+      "prompt": "Що означає фраза «aplicar los ajustes» у контексті рев’ю?",
+      "options": [
+        "Видалити весь проєкт",
+        "Внести погоджені правки",
+        "Відхилити коментарі без пояснення",
+        "Скасувати нараду"
+      ],
+      "answer": 1,
+      "why": "<code>Aplicar los ajustes</code> означає внести невеликі корективи або правки після рев’ю."
+    }
+  ],
+  "mission": {
+    "title": "Коментар до Pull Request або дизайн-макета",
+    "prompt": "<p>Напишіть конструктивний відгук (6–8 речень) на Pull Request або дизайн-макет колеги в команді Малаги:</p><ol><li><strong>Позитивний початок:</strong> відзначте сильну сторону роботи (наприклад, <code>el enfoque</code> або наскільки код/макет <code>legible</code>).</li><li><strong>Дві тактовні пропозиції:</strong> використайте <code>Yo cambiaría…</code> (або <code>Podríamos…</code>), <code>Te recomiendo/sugiero que + Subjuntivo</code> та <code>¿Qué te parece si + Indicativo?</code>, згадавши <code>mejorar el rendimiento</code> або <code>simplificar</code>.</li><li><strong>Підтримка й наступний крок:</strong> напишіть, що готові <code>aprobar los cambios</code> одразу після того, як колега внесе правки (<code>aplicar los ajustes</code>).</li></ol>",
+    "criteria": [
+      "Граматично правильно вжито Condicional Simple, Te recomiendo/sugiero que + Subjuntivo та ¿Qué te parece si + Indicativo.",
+      "Використано щонайменше 5 термінів уроку (sugerir, mejorar el rendimiento, simplificar, legible, enfoque, aprobar los cambios, aplicar los ajustes).",
+      "Тон коментаря доброзичливий, конкретний і сфокусований на якості рішення."
+    ]
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 60,
+  "objectives": [
+    "Order food delivery and takeaway in Spain effortlessly: <code>a domicilio</code>, <code>para llevar</code>, <code>sin cebolla</code>, <code>poca sal</code>, <code>cubiertos</code>, <code>repartidor</code>.",
+    "Distinguish Spain's three essential delivery verbs accurately: <code>pedir</code> (order), <code>traer</code> (bring here), and <code>llevar</code> (take away / run late).",
+    "Resolve order mishaps calmly by phone: <code>Falta una bebida</code>, <code>Lleva retraso</code>, <code>Faltan los cubiertos</code>.",
+    "Navigate delivery apps in Madrid and leave clear kitchen and courier instructions."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "'Pedir', 'traer', 'llevar' + Reporting Delivery Issues Politely",
+      "notes": [
+        "When ordering dinner in Spain, three everyday verbs do all the heavy lifting. <strong>Pedir</strong> (stem-changing <code>e → i</code>: <code>pido, pides, pide</code>) means 'to order' (<code>Pedimos cena a domicilio</code>).",
+        "<strong>Traer</strong> expresses movement <em>toward the speaker</em> ('bring / deliver here'): <code>El repartidor nos trae el pedido a casa</code> ('The courier brings us the order at home'). <strong>Llevar</strong> expresses movement <em>away from the speaker</em>, taking something with you, or elapsed time: <code>Es para llevar</code> ('It's takeaway'), <code>Lleva veinte minutos de retraso</code> ('It's running twenty minutes late').",
+        "Whenever an item is missing from the bag, use <strong>faltar</strong> (it works just like <code>gustar</code>!): <code>Falta una bebida</code> (singular — 'a drink is missing') or <code>Faltan los cubiertos y las servilletas</code> (plural — 'cutlery and napkins are missing')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb / Phrase (ES)",
+            "Meaning (EN)",
+            "Key Detail",
+            "Delivery Example (ES)"
+          ],
+          "rows": [
+            [
+              "pedir (e → i)",
+              "to order",
+              "yo pido, nosotros pedimos",
+              "Hoy pedimos comida a domicilio por la aplicación."
+            ],
+            [
+              "traer (toward speaker)",
+              "to bring / deliver here",
+              "yo traigo, él trae",
+              "¿Podéis traer la salsa aparte, por favor?"
+            ],
+            [
+              "llevar (away / duration)",
+              "to take away / run late",
+              "para llevar / lleva retraso",
+              "Paso a recoger dos menús para llevar."
+            ],
+            [
+              "Falta + sg. / Faltan + pl.",
+              "… is / are missing",
+              "Agrees with the missing item!",
+              "Perdone, falta una bebida y faltan cubiertos."
+            ],
+            [
+              "Lleva + time + de retraso",
+              "It's running … late",
+              "Go-to phrase for delays",
+              "Mi pedido lleva media hora de retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hemos pedido dos hamburguesas a domicilio, pero falta una bebida en la bolsa.",
+          "We ordered two burgers for delivery, but one drink is missing from the bag.",
+          "",
+          "/ˈemos peˈðiðo ˈdos ambuɾˈɣesas a ðomiˈθiljo | ˈpeɾo ˈfalta ˈuna βeˈβiða en la ˈβolsa/"
+        ],
+        [
+          "Hola, llamo porque mi pedido lleva veinticinco minutos de retraso.",
+          "Hi, I'm calling because my order is running twenty-five minutes late.",
+          "",
+          "/ˈola | ˈʎamo ˈpoɾke mi peˈðiðo ˈʎeβa βejntiˈθiŋko miˈnutos ðe reˈtɾaso/"
+        ],
+        [
+          "Si no queréis esperar al repartidor, podemos pedirlo para llevar y recogerlo nosotros.",
+          "If you don't want to wait for the courier, we can order it to go and pick it up ourselves.",
+          "",
+          "/si no keˈɾejs espeˈɾaɾ al repaɾtiˈðoɾ | poˈðemos peˈðiɾlo ˈpaɾa ʎeˈβaɾ i rekoˈxeɾlo noˈsotɾos/"
+        ],
+        [
+          "¿Nos traen el arroz sin cebolla y con poca sal, por favor?",
+          "Could you bring us the rice without onion and with little salt, please?",
+          "",
+          "/nos ˈtɾaen el aˈroθ siŋ θeˈβoʎa i kom ˈpoka ˈsal poɾ faˈβoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Agreement: 'Falta' vs. 'Faltan'",
+        "body": "<code>Faltar</code> always agrees with what is missing: <code>Falta una bebida</code> (singular), but <code>Faltan dos refrescos</code> and <code>Faltan los cubiertos</code> (plural — <code>cubiertos</code> is always plural in Spanish!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Picking up a para llevar order at a Madrid counter or ordering a domicilio.",
+        "altText": "Illustration of a Spanish café counter ready for takeaway orders"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Food Delivery in Spain: App Notes, Customisations & Couriers",
+      "notes": [
+        "Across Madrid and Spain, home delivery (<code>pedir comida a domicilio</code>) and self-pickup (<code>recoger en el local / para llevar</code>) are everyday conveniences. Key app labels include <code>el pedido</code> (order), <code>gastos de envío</code> (delivery fee), <code>hora estimada</code> (ETA), and <code>notas para el restaurante</code>.",
+        "<strong>Customising your dish in the notes box:</strong> keep requests crisp and direct — <code>sin cebolla</code> (no onion), <code>poca sal</code> (light on salt), <code>salsa aparte</code> (sauce on the side), <code>sin cubiertos</code> (no disposable cutlery — many apps omit cutlery by default for sustainability!).",
+        "<strong>Helping the courier (<code>el repartidor / la repartidora</code>):</strong> Spanish apartment buildings use floor + letter (e.g., <code>3.º B — tercero B</code>), and intercom notes help a ton: <code>El telefonillo no funciona, llame al móvil</code> ('The intercom isn't working, please call my mobile')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "App or Phone Situation",
+            "Concise Spanish Phrase (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "Ingredient tweaks",
+              "Sin cebolla y con poca sal, por favor.",
+              "No onion and light on salt, please."
+            ],
+            [
+              "Cutlery & napkins",
+              "Por favor, incluyan cubiertos y servilletas.",
+              "Please include cutlery and napkins."
+            ],
+            [
+              "Late delivery",
+              "Hola, el pedido lleva retraso.",
+              "Hello, the order is running late."
+            ],
+            [
+              "Missing item",
+              "Acaba de llegar el pedido, pero falta una bebida.",
+              "The order just arrived, but a drink is missing."
+            ],
+            [
+              "Courier drop-off tip",
+              "Deje la bolsa en portería / Llame al timbre 2.º A.",
+              "Leave the bag with the concierge / Ring buzzer 2º A."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En las notas he escrito: sin cebolla, poca sal y salsa aparte.",
+          "In the notes I wrote: no onion, light salt, and sauce on the side.",
+          "",
+          "/en laz ˈnotas ˈe esˈkɾito | siŋ θeˈβoʎa | ˈpoka ˈsal i ˈsalsa aˈpaɾte/"
+        ],
+        [
+          "El repartidor está a dos minutos de nuestra calle.",
+          "The delivery courier is two minutes away from our street.",
+          "",
+          "/el repaɾtiˈðoɾ esˈta a ˈdoz miˈnutos ðe ˈnwestɾa ˈkaʎe/"
+        ],
+        [
+          "Como estamos en un hotel, necesitamos cubiertos de madera.",
+          "Since we're staying in a hotel, we need wooden cutlery.",
+          "",
+          "/ˈkomo esˈtamos en un oˈtel | neθesiˈtamos kuˈβjeɾtoz ðe maˈðeɾa/"
+        ],
+        [
+          "Prefiero pedir para llevar y ahorrar los gastos de envío.",
+          "I prefer ordering takeaway and saving on the delivery fee.",
+          "",
+          "/pɾeˈfjeɾo peˈðiɾ ˈpaɾa ʎeˈβaɾ i aoˈraɾ loz ˈɣastoz ðe emˈbio/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Eco-Default in Spanish Delivery Apps",
+        "body": "Most restaurants in Spain will not pack disposable <code>cubiertos</code> unless you actively tick <code>Incluir cubiertos</code> in the app or ask for them by phone."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essentials for Delivery & Takeaway",
+      "notes": [
+        "These 12 words and verbs cover every delivery app screen, pickup counter, and customer-support phone call in Spain.",
+        "Notice peninsular <code>/θ/</code> in <code>domicilio</code> and <code>cebolla</code>, and <code>/ʎ/</code> in <code>llevar</code> and <code>cebolla</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "a domicilio",
+              "for home delivery",
+              "phrase",
+              "/a ðomiˈθiljo/",
+              "Hoy no cocinamos: pedimos cena a domicilio."
+            ],
+            [
+              "para llevar",
+              "takeaway, to go",
+              "phrase",
+              "/ˈpaɾa ʎeˈβaɾ/",
+              "Quería una ración de croquetas para llevar."
+            ],
+            [
+              "el pedido",
+              "order",
+              "noun (m.)",
+              "/el peˈðiðo/",
+              "Mi pedido todavía está en preparación."
+            ],
+            [
+              "el repartidor / la repartidora",
+              "delivery driver, courier",
+              "noun",
+              "/el repaɾtiˈðoɾ/",
+              "El repartidor acaba de llamar al timbre."
+            ],
+            [
+              "los cubiertos",
+              "cutlery (fork, knife, spoon)",
+              "noun (pl.)",
+              "/los kuˈβjeɾtos/",
+              "¿Podéis poner cubiertos y servilletas?"
+            ],
+            [
+              "sin cebolla",
+              "without onion",
+              "phrase",
+              "/siŋ θeˈβoʎa/",
+              "La tortilla de patatas la quiero sin cebolla."
+            ],
+            [
+              "poca sal",
+              "little salt, light on salt",
+              "phrase",
+              "/ˈpoka ˈsal/",
+              "Por favor, preparad las verduras con poca sal."
+            ],
+            [
+              "llevar retraso",
+              "to run late, be delayed",
+              "phrase",
+              "/ʎeˈβaɾ reˈtɾaso/",
+              "El pedido lleva veinte minutos de retraso."
+            ],
+            [
+              "faltar (falta / faltan)",
+              "to be missing",
+              "verb (-ar)",
+              "/falˈtaɾ/",
+              "Disculpe, falta una bebida en la bolsa."
+            ],
+            [
+              "pedir (e → i)",
+              "to order",
+              "verb (-ir)",
+              "/peˈðiɾ/",
+              "Siempre pido en este restaurante del barrio."
+            ],
+            [
+              "traer",
+              "to bring / deliver (here)",
+              "verb (-er)",
+              "/tɾaˈeɾ/",
+              "¿En cuánto tiempo nos traen la cena?"
+            ],
+            [
+              "recoger",
+              "to pick up, collect",
+              "verb (-er)",
+              "/rekoˈxeɾ/",
+              "Paso a recoger el pedido a las nueve."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuánto tardan en traer un pedido a domicilio al centro de Madrid?",
+          "How long does it take to deliver a home order to central Madrid?",
+          "",
+          "/ˈkwanto ˈtaɾðan en tɾaˈeɾ um peˈðiðo a ðomiˈθiljo al ˈθentɾo ðe maˈðɾið/"
+        ],
+        [
+          "He llamado al restaurante porque faltaban los cubiertos y un agua con gas.",
+          "I called the restaurant because the cutlery and a sparkling water were missing.",
+          "",
+          "/ˈe ʎaˈmaðo al restawˈɾante ˈpoɾke falˈtaβan los kuˈβjeɾtos i un ˈaɣwa koŋ ˈɡas/"
+        ],
+        [
+          "Paso en diez minutos a recoger la comida para llevar.",
+          "I'll stop by in ten minutes to pick up the takeaway food.",
+          "",
+          "/ˈpaso en ˈdjeθ miˈnutos a rekoˈxeɾ la koˈmiða ˈpaɾa ʎeˈβaɾ/"
+        ],
+        [
+          "El repartidor ha sido muy amable y ha llegado antes de lo previsto.",
+          "The courier was very polite and arrived earlier than expected.",
+          "",
+          "/el repaɾtiˈðoɾ ˈa ˈsiðo ˈmuj aˈmaβle i ˈa ʎeˈɣaðo ˈantes ðe lo pɾeˈβisto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's Eternal Debate: '¿Con cebolla o sin cebolla?'",
+        "body": "<code>Sin cebolla</code> isn't just handy for salads and burgers: in Spain, ordering a <code>tortilla de patatas</code> almost always sparks the friendly national debate — <code>¿con cebolla o sin cebolla?</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Calling a Madrid Restaurant About a Delayed Order",
+      "notes": [
+        "Olena ordered dinner for delivery in Madrid, but it is running late and a drink was left behind. Notice the calm, polite Spanish used to resolve the issue."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Restaurante",
+          "target": "Restaurante La Esquina, buenas noches. ¿En qué puedo ayudarle?",
+          "translation": "Restaurante La Esquina, good evening. How can I help you?",
+          "note": "Standard polite phone greeting from restaurant staff."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Hola, buenas noches. He hecho un pedido a domicilio hace casi una hora y lleva bastante retraso.",
+          "translation": "Hello, good evening. I placed a delivery order almost an hour ago and it's running quite late.",
+          "note": "<code>hacer un pedido</code> + <code>lleva bastante retraso</code>."
+        },
+        {
+          "speaker": "Restaurante",
+          "target": "Disculpe las molestias. ¿Me dice su nombre o el número de pedido para comprobarlo?",
+          "translation": "Sorry for the inconvenience. Could you give me your name or order number so I can check it?",
+          "note": "<code>Disculpe las molestias</code> is the polite hospitality apology."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, a nombre de Olena, pedido 418. Pedí una ensalada sin cebolla, pollo con poca sal y dos bebidas.",
+          "translation": "Yes, under Olena, order 418. I ordered a salad without onion, chicken with little salt, and two drinks.",
+          "note": "Clear itemised summary: <code>sin cebolla</code>, <code>con poca sal</code>."
+        },
+        {
+          "speaker": "Restaurante",
+          "target": "Justo acaba de salir el repartidor, llega en cinco minutos. ¡Uy, un momento! Veo aquí una limonada en la barra…",
+          "translation": "The courier just left — he'll be there in five minutes. Oh, hang on! I see a lemonade sitting here on the counter…",
+          "note": "<code>acaba de salir</code> means 'has just left'."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Ah, entonces falta una bebida en la bolsa. ¿Y habéis incluido cubiertos?",
+          "translation": "Ah, then one drink is missing from the bag. And did you include cutlery?",
+          "note": "<code>falta una bebida</code> (singular) + <code>cubiertos</code> (plural)."
+        },
+        {
+          "speaker": "Restaurante",
+          "target": "Sí, los cubiertos van dentro. Por el error, le devolvemos el importe de la bebida y en el próximo pedido le invitamos al postre.",
+          "translation": "Yes, the cutlery is inside. For the mix-up, we'll refund the drink and treat you to dessert on your next order.",
+          "note": "<code>le invitamos al postre</code> means 'dessert is on us'."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spanish Dinner Hours & Tipping Couriers",
+        "body": "Many local restaurants in Spain only open their evening delivery kitchens at 20:00 (<code>horario de cenas</code>). Tipping the courier (<code>propina al repartidor</code>) is never mandatory, though 1–2 € on a rainy or late night is warmly appreciated."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "a domicilio",
+      "para llevar",
+      "el pedido",
+      "el repartidor",
+      "los cubiertos",
+      "sin cebolla",
+      "poca sal",
+      "llevar retraso",
+      "faltar",
+      "pedir",
+      "traer",
+      "recoger"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy estoy muy cansado y no cocino: ___ comida a domicilio por el móvil. (yo, pedir)",
+        "solution": "pido",
+        "accepted": [
+          "pido"
+        ],
+        "hint": "<code>Pedir</code> is a stem-changing verb (<code>e → i</code>) in the <code>yo</code> form.",
+        "explanation": "The <code>yo</code> present-tense form of <code>pedir</code> is <code>pido</code>."
+      },
+      {
+        "prompt": "Hola, llamo por mi pedido 305: ___ veinte minutos de retraso. (llevar, it)",
+        "solution": "lleva",
+        "accepted": [
+          "lleva"
+        ],
+        "hint": "Set expression <code>llevar + time + de retraso</code> in 3rd-person singular.",
+        "explanation": "To report a delivery delay, use <code>lleva … de retraso</code>."
+      },
+      {
+        "prompt": "Acaba de llegar la bolsa, pero ___ una bebida que hemos pagado. (faltar)",
+        "solution": "falta",
+        "accepted": [
+          "falta"
+        ],
+        "hint": "<code>una bebida</code> is singular → 3rd-person singular of <code>faltar</code>.",
+        "explanation": "Because one drink (singular) is missing, use <code>falta una bebida</code>."
+      },
+      {
+        "prompt": "Como vamos a comer en el parque, por favor incluyan ___ de madera. (cutlery)",
+        "solution": "cubiertos",
+        "accepted": [
+          "cubiertos",
+          "los cubiertos"
+        ],
+        "hint": "Always-plural noun for fork, knife, and spoon.",
+        "explanation": "<code>Cubiertos</code> means cutlery and is always used in the plural."
+      },
+      {
+        "prompt": "No hace falta repartidor: paso yo a recoger el menú ___ en diez minutos. (takeaway / to go)",
+        "solution": "para llevar",
+        "accepted": [
+          "para llevar"
+        ],
+        "hint": "Standard Spanish phrase for takeaway / to go.",
+        "explanation": "<code>Para llevar</code> means takeaway, contrasting with <code>a domicilio</code> (home delivery)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Today we are ordering dinner for home delivery.",
+        "solution": "Hoy pedimos la cena a domicilio.",
+        "accepted": [
+          "Hoy pedimos la cena a domicilio.",
+          "Hoy pedimos cena a domicilio.",
+          "Hoy vamos a pedir la cena a domicilio."
+        ],
+        "hint": "<code>Hoy pedimos</code> + <code>la cena a domicilio</code>.",
+        "explanation": "<code>Pedir a domicilio</code> is the everyday phrase for ordering delivery."
+      },
+      {
+        "prompt": "Excuse me, a drink is missing from the bag.",
+        "solution": "Perdone, falta una bebida en la bolsa.",
+        "accepted": [
+          "Perdone, falta una bebida en la bolsa.",
+          "Disculpe, falta una bebida en la bolsa.",
+          "Perdona, falta una bebida en la bolsa."
+        ],
+        "hint": "<code>Perdone,</code> + <code>falta una bebida</code> + <code>en la bolsa</code>.",
+        "explanation": "<code>Falta</code> agrees with singular <code>una bebida</code>."
+      },
+      {
+        "prompt": "My order is running twenty minutes late.",
+        "solution": "Mi pedido lleva veinte minutos de retraso.",
+        "accepted": [
+          "Mi pedido lleva veinte minutos de retraso.",
+          "Mi pedido lleva 20 minutos de retraso."
+        ],
+        "hint": "<code>Mi pedido lleva</code> + <code>veinte minutos de retraso</code>.",
+        "explanation": "Fixed expression: <code>llevar + time + de retraso</code>."
+      },
+      {
+        "prompt": "Please prepare the salad without onion and with little salt.",
+        "solution": "Por favor, preparen la ensalada sin cebolla y con poca sal.",
+        "accepted": [
+          "Por favor, preparen la ensalada sin cebolla y con poca sal.",
+          "Por favor, la ensalada sin cebolla y con poca sal.",
+          "Por favor, preparad la ensalada sin cebolla y con poca sal."
+        ],
+        "hint": "<code>sin cebolla</code> + <code>y con poca sal</code>.",
+        "explanation": "Concise kitchen notes: <code>sin cebolla</code> and <code>con poca sal</code>."
+      },
+      {
+        "prompt": "The courier brings the order, but the cutlery is missing.",
+        "solution": "El repartidor trae el pedido, pero faltan los cubiertos.",
+        "accepted": [
+          "El repartidor trae el pedido, pero faltan los cubiertos.",
+          "El repartidor trae el pedido, pero faltan cubiertos."
+        ],
+        "hint": "<code>El repartidor trae el pedido</code> + <code>pero faltan (los) cubiertos</code>.",
+        "explanation": "<code>Traer</code> (deliver toward us) + plural <code>faltan</code> with <code>cubiertos</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ordering, Delivery & Customisations",
+      "items": [
+        {
+          "term": "a domicilio / para llevar",
+          "meaning": "for home delivery / takeaway (pickup)"
+        },
+        {
+          "term": "el pedido / el repartidor",
+          "meaning": "order / delivery courier"
+        },
+        {
+          "term": "sin cebolla / con poca sal",
+          "meaning": "without onion / light on salt"
+        },
+        {
+          "term": "los cubiertos",
+          "meaning": "cutlery"
+        }
+      ]
+    },
+    {
+      "title": "Core Verbs & Problem-Solving Phrases",
+      "items": [
+        {
+          "term": "pedir / traer / llevar",
+          "meaning": "to order / to bring here / to take away"
+        },
+        {
+          "term": "Falta una bebida / Faltan los cubiertos",
+          "meaning": "A drink is missing / The cutlery is missing"
+        },
+        {
+          "term": "Lleva veinte minutos de retraso",
+          "meaning": "It's running twenty minutes late"
+        },
+        {
+          "term": "Paso a recoger el pedido",
+          "meaning": "I'm stopping by to pick up the order"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence is grammatically CORRECT when cutlery is missing from the bag?",
+      "options": [
+        "Falta los cubiertos en la bolsa.",
+        "Faltan los cubiertos en la bolsa.",
+        "Lleva los cubiertos en la bolsa.",
+        "Pide los cubiertos en la bolsa."
+      ],
+      "answer": 1,
+      "why": "<code>Los cubiertos</code> is plural, so <code>faltar</code> must be in the 3rd-person plural: <code>faltan</code>."
+    },
+    {
+      "prompt": "What is the key difference between 'traer' and 'llevar' in food delivery?",
+      "options": [
+        "'Traer' means bringing toward you (here); 'llevar' means taking away or carrying elsewhere",
+        "'Traer' is only used for drinks and 'llevar' only for food",
+        "Both verbs mean 'to pay the bill'",
+        "'Llevar' is used only inside restaurants and 'traer' only in shops"
+      ],
+      "answer": 0,
+      "why": "<code>Traer</code> points toward the speaker (<code>el repartidor trae el pedido</code>), while <code>llevar</code> points away (<code>para llevar</code>)."
+    },
+    {
+      "prompt": "How do you naturally say 'My order is running half an hour late' in Spanish?",
+      "options": [
+        "Mi pedido trae media hora tarde.",
+        "Mi pedido falta media hora.",
+        "Mi pedido lleva media hora de retraso.",
+        "Mi pedido pide media hora de retraso."
+      ],
+      "answer": 2,
+      "why": "The idiomatic Spanish structure for delays is <code>llevar + time + de retraso</code>."
+    },
+    {
+      "prompt": "What is the Spanish word for the courier who delivers your food?",
+      "options": [
+        "El camarero",
+        "El repartidor",
+        "El cocinero",
+        "El sumiller"
+      ],
+      "answer": 1,
+      "why": "<code>El repartidor / la repartidora</code> (from <code>repartir</code>, to deliver/distribute) is the delivery courier."
+    },
+    {
+      "prompt": "Choose the correct 'yo' form of 'pedir' (e → i):",
+      "options": [
+        "Yo pedo una pizza sin cebolla.",
+        "Yo piedo una pizza sin cebolla.",
+        "Yo pido una pizza sin cebolla.",
+        "Yo pida una pizza sin cebolla."
+      ],
+      "answer": 2,
+      "why": "<code>Pedir</code> is an <code>e → i</code> stem-changing verb: <code>yo pido</code>."
+    }
+  ],
+  "mission": {
+    "title": "Ordering Dinner & Calling the Restaurant (Madrid)",
+    "prompt": "<p>Imagine ordering dinner to your apartment in Madrid. Write a short app note plus a 5–6 line follow-up phone call when something goes wrong:</p><ol><li><strong>App note (2 sentences):</strong> specify that it is <code>a domicilio</code>, request a dish <code>sin cebolla</code> and <code>con poca sal</code>, and ask for <code>cubiertos</code>.</li><li><strong>Phone call to the restaurant:</strong> politely explain that the order <code>lleva retraso</code> or that <code>falta una bebida</code>.</li><li><strong>Three core verbs:</strong> use <code>pedir</code>, <code>traer</code>, and <code>llevar</code> accurately.</li></ol>",
+    "criteria": [
+      "Included clear kitchen and delivery instructions ('a domicilio', 'sin cebolla', 'poca sal', 'cubiertos').",
+      "Correctly used 'faltar' ('falta / faltan') and 'llevar retraso' to report an issue politely.",
+      "Accurately distinguished and conjugated 'pedir', 'traer', and 'llevar'."
+    ]
+  }
+}

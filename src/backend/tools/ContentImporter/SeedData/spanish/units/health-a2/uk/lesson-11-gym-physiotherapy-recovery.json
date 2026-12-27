@@ -1,0 +1,596 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Описувати спортивні травми, розтягнення та м’язові затиски на прийомі у фізіотерапевта в Іспанії (<code>esguince, contractura, fisioterapia, masaje, recuperarse</code>).",
+    "Розуміти й давати реабілітаційні інструкції через <strong>стверджувальний та заперечний наказовий спосіб</strong> (<code>Haz estos estiramientos, Aplica frío, No fuerces la rodilla</code>).",
+    "Правильно називати етапи безпечного тренування та відновлення (<code>calentamiento, estiramiento, aplicar frío / calor</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Наказовий спосіб (Imperativo): стверджувальний vs заперечний для реабілітації",
+      "notes": [
+        "Фізіотерапевт (<code>el/la fisioterapeuta</code>, у розмовній іспанській — <code>el/la fisio</code>) майже завжди дає інструкції у формі <code>tú</code>, поєднуючи <strong>що робити</strong> і <strong>чого уникати</strong>!",
+        "<strong>Стверджувальний Imperativo (tú):</strong> для регулярних дієслів збігається з 3-ю особою однини теперішнього часу (<code>aplica frío, estira despacio, descansa</code>). Увага на короткі неправильні форми: <code>hacer → <strong>haz</strong></code> (<code>Haz estos estiramientos</code>), <code>poner → <strong>pon</strong></code> (<code>Pon hielo diez minutos</code>).",
+        "<strong>Заперечний Imperativo (No + tú):</strong> використовує форми <em>Presente de Subjuntivo</em> (міняємо голосну в закінченні: <code>-ar → -es</code>, <code>-er / -ir → -as</code>)! Тому: <code>forzar → <strong>No fuerces</strong> la rodilla</code> («Не перенавантажуй коліно»), <code>correr → <strong>No corras</strong> esta semana</code> («Не бігай цього тижня»), <code>levantar → <strong>No levantes</strong> peso</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "Стверджувальний (tú)",
+            "Заперечний (no + tú)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "hacer",
+              "Haz estos estiramientos.",
+              "No hagas movimientos bruscos.",
+              "Роби ці розтяжки. / Не роби різких рухів."
+            ],
+            [
+              "aplicar",
+              "Aplica frío veinte minutos.",
+              "No apliques calor hoy.",
+              "Прикладай холод 20 хв. / Не прикладай тепло сьогодні."
+            ],
+            [
+              "forzar (o→ue)",
+              "Fuerza menos el tobillo.",
+              "No fuerces la rodilla.",
+              "Менше навантажуй щиколотку. / Не перенавантажуй коліно."
+            ],
+            [
+              "poner",
+              "Pon la pierna en alto.",
+              "No pongas peso encima.",
+              "Поклади ногу вище. / Не давай вагу зверху."
+            ],
+            [
+              "correr / entrenar",
+              "Entrena suave y despacio.",
+              "No corras hasta el lunes.",
+              "Тренуйся м’яко й повільно. / Не бігай до понеділка."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Haz estos estiramientos suaves cada mañana durante diez minutos.",
+          "Роби ці м’які розтяжки щоранку протягом десяти хвилин.",
+          "",
+          "/ˈaθ ˈestos estiɾaˈmjentos ˈswaβes ˈkaða maˈɲana ðuˈɾante ˈdjeθ miˈnutos/"
+        ],
+        [
+          "No fuerces la rodilla ni levantes mucho peso en el gimnasio esta semana.",
+          "Не перенавантажуй коліно й не піднімай велику вагу в залі цього тижня.",
+          "",
+          "/ˈno ˈfweɾθes la roˈðiʎa ni leˈβantes ˈmutʃo ˈpeso en el ximˈnasjo ˈesta seˈmana/"
+        ],
+        [
+          "Aplica frío sobre el tobillo las primeras cuarenta y ocho horas para bajar la inflamación.",
+          "Прикладай холод до щиколотки перші 48 годин, щоб зняти запалення.",
+          "",
+          "/aˈplika ˈfɾio ˈsoβɾe el toˈβiʎo las pɾiˈmeɾas kwaˈɾenta i ˈotʃo ˈoɾas ˈpaɾa βaˈxaɾ la iɱflamaˈθjon/"
+        ],
+        [
+          "No te olvides del calentamiento antes de empezar a correr.",
+          "Не забувай про розминку перед тим, як почати бігати.",
+          "",
+          "/ˈno te olˈβiðes ðel kalentaˈmjento ˈantes ðe empeˈθaɾ a koˈreɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Куди ставити займенник: «Estírate» vs «No te estires»",
+        "body": "У стверджувальному наказовому способі займенник приєднується <strong>у кінці слова</strong>: <code>Relájate</code> («Розслабся»), <code>Aplícate crema</code> («Нанеси крем»). А в заперечному — стоїть <strong>перед дієсловом</strong>, одразу після <code>no</code>: <code>No <strong>te</strong> muevas</code> («Не рухайся»), <code>No <strong>te</strong> olvides</code> («Не забудь»)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Малага: активний спосіб життя, спорт і грамотне відновлення після травм.",
+        "altText": "Ілюстрація до уроку про спорт, реабілітацію та фізіотерапію в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "У спортзалі та у фізіотерапевта в Іспанії: холод чи тепло?",
+      "notes": [
+        "Найчастіші спортивні проблеми, з якими приходять у клініку <code>fisioterapia</code> в Іспанії: <code><strong>un esguince</strong></code> (розтягнення зв’язок, найчастіше щиколотки — <code>esguince de tobillo</code>) та <code><strong>una contractura</strong></code> (м’язовий спазм або затиск у спині чи шиї — <code>contractura en la espalda / en el cuello</code>).",
+        "Просте правило, яке часто пояснює фізіотерапевт: при свіжому розтягненні чи набряку треба <code><strong>aplicar frío</strong></code> (прикладати холод/лід), щоб зменшити запалення, а при хронічному м’язовому затиску (<code>contractura</code>) зазвичай допомагають <code><strong>aplicar calor</strong></code> (сухе тепло) та <code>un masaje descontracturante</code>.",
+        "Щоб уникнути травм у майбутньому, завжди робіть <code><strong>calentamiento</strong></code> (розминку до тренування) та <code><strong>estiramientos</strong></code> (розтяжку після). А коли процес відновлення йде добре, кажуть: <code>Me estoy recuperando muy rápido</code> («Я дуже швидко відновлююся»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Проблема",
+            "Типова рекомендація фізіо (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Esguince de tobillo",
+              "Aplica frío, pon el pie en alto y no apoyes demasiado.",
+              "Прикладай холод, тримай ногу вище і не спирайся надто сильно."
+            ],
+            [
+              "Contractura muscular",
+              "Aplica calor seco y haz estiramientos suaves de cuello.",
+              "Прикладай сухе тепло й роби м’яку розтяжку шиї."
+            ],
+            [
+              "Біль у коліні",
+              "No fuerces la rodilla y evita correr unos días.",
+              "Не перенавантажуй коліно й уникай бігу кілька днів."
+            ],
+            [
+              "Профілактика в залі",
+              "Haz siempre diez minutos de calentamiento antes de entrenar.",
+              "Завжди роби десять хвилин розминки перед тренуванням."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me hice un esguince leve de tobillo jugando al pádel el domingo.",
+          "У неділю я отримав(ла) легке розтягнення щиколотки під час гри в падел.",
+          "",
+          "/me ˈiθe un ezˈɣinθe ˈleβe ðe toˈβiʎo xuˈɣando al ˈpaðel el doˈmiŋɡo/"
+        ],
+        [
+          "Tengo una contractura fuerte en los hombros por entrenar sin calentamiento.",
+          "У мене сильний м’язовий затиск у плечах через тренування без розминки.",
+          "",
+          "/ˈteŋɡo ˈuna kontɾakˈtuɾa ˈfweɾte en los ˈombɾos poɾ entɾeˈnaɾ siŋ kalentaˈmjento/"
+        ],
+        [
+          "Con las sesiones de fisioterapia y el masaje me he recuperado en dos semanas.",
+          "Завдяки сеансам фізіотерапії та масажу я відновився(лася) за два тижні.",
+          "",
+          "/kon las seˈsjones ðe fisjoteˈɾapja i el maˈsaxe me ˈe rekupeˈɾaðo en ˈdos seˈmanas/"
+        ],
+        [
+          "¿Debo aplicar frío o calor en la espalda después del gimnasio?",
+          "Мені краще прикладати холод чи тепло до спини після спортзалу?",
+          "",
+          "/ˈdeβo apliˈkaɾ ˈfɾio o kaˈloɾ en la esˈpalda ðesˈpwes ðel ximˈnasjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське слово для крепатури: «agujetas»!",
+        "body": "Якщо наступного дня після тренування болять м’язи (крепатура), в Іспанії кажуть <code><strong>Tengo agujetas</strong></code> (буквально «голочки»!). Це не травма, а звичайна м’язова втома після навантаження."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 ключових слів для спорту та фізіотерапії",
+      "notes": [
+        "Незамінна лексика для занять у спортзалі, гри в падел чи бігу та візитів до фізіотерапевта в Іспанії.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>esguince</code>, <code>fuerces</code> та <code>/x/</code> у <code>masaje</code>, <code>gimnasio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la fisioterapia",
+              "фізіотерапія, реабілітація",
+              "ім. ж. р.",
+              "/la fisjoteˈɾapja/",
+              "Voy a fisioterapia dos veces por semana."
+            ],
+            [
+              "el/la fisioterapeuta (fisio)",
+              "фізіотерапевт",
+              "ім. ч./ж. р.",
+              "/el fisjoteɾaˈpewta/",
+              "Mi fisio me recomendó estos ejercicios."
+            ],
+            [
+              "el esguince",
+              "розтягнення зв’язок",
+              "ім. ч. р.",
+              "/el ezˈɣinθe/",
+              "Tuve un esguince de tobillo al correr."
+            ],
+            [
+              "la contractura",
+              "м’язовий спазм / затиск",
+              "ім. ж. р.",
+              "/la kontɾakˈtuɾa/",
+              "Tengo una contractura en el cuello."
+            ],
+            [
+              "el estiramiento",
+              "розтяжка",
+              "ім. ч. р.",
+              "/el estiɾaˈmjento/",
+              "Haz estiramientos al terminar de entrenar."
+            ],
+            [
+              "el calentamiento",
+              "розминка",
+              "ім. ч. р.",
+              "/el kalentaˈmjento/",
+              "Un buen calentamiento evita lesiones."
+            ],
+            [
+              "el masaje",
+              "масаж",
+              "ім. ч. р.",
+              "/el maˈsaxe/",
+              "Este masaje alivia mucho la tensión."
+            ],
+            [
+              "aplicar frío / calor",
+              "прикладати холод / тепло",
+              "вираз",
+              "/apliˈkaɾ ˈfɾio kaˈloɾ/",
+              "Aplica frío diez minutos después de andar."
+            ],
+            [
+              "recuperarse",
+              "відновлюватися, одужувати",
+              "дієсл. звор.",
+              "/rekupeˈɾaɾse/",
+              "Con paciencia te recuperarás muy pronto."
+            ],
+            [
+              "la lesión",
+              "травма (спортивна)",
+              "ім. ж. р.",
+              "/la leˈsjon/",
+              "Por suerte, no es una lesión grave."
+            ],
+            [
+              "la rodilla",
+              "коліно",
+              "ім. ж. р.",
+              "/la roˈðiʎa/",
+              "No fuerces la rodilla al subir escaleras."
+            ],
+            [
+              "el tobillo",
+              "щиколотка",
+              "ім. ч. р.",
+              "/el toˈβiʎo/",
+              "Tengo el tobillo un poco hinchado."
+            ],
+            [
+              "forzar (o→ue)",
+              "перенавантажувати, форсувати",
+              "дієсл. (-ar)",
+              "/foɾˈθaɾ/",
+              "No fuerces el músculo si notas dolor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes de levantar pesas, dedica cinco minutos al calentamiento de hombros.",
+          "Перед підняттям ваги присвяти п’ять хвилин розминці плечей.",
+          "",
+          "/ˈantes ðe leβanˈtaɾ ˈpesas deˈðika ˈθiŋko miˈnutos al kalentaˈmjento ðe ˈombɾos/"
+        ],
+        [
+          "No te preocupes: con reposo y fisioterapia te vas a recuperar enseguida.",
+          "Не хвилюйся: зі спокоєм і фізіотерапією ти відновишся дуже швидко.",
+          "",
+          "/ˈno te pɾeoˈkupes kon reˈposo i fisjoteˈɾapja te ˈβas a rekupeˈɾaɾ enseˈɣiða/"
+        ],
+        [
+          "Después del masaje noto la espalda mucho más suelta y sin dolor.",
+          "Після масажу я відчуваю, що спина набагато вільніша й не болить.",
+          "",
+          "/desˈpwes ðel maˈsaxe ˈnoto la esˈpalda ˈmutʃo ˈmas ˈswelta i sin doˈloɾ/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У клініці фізіотерапії в Малазі — «Не перенавантажуй коліно!»",
+      "notes": [
+        "Андрій підвернув ногу й перенавантажив коліно під час пробіжки набережною Малаги. Його фізіотерапевт Пабло оглядає ногу та дає чіткий план відновлення."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Fisio (Pablo)",
+          "target": "Hola, Andrii, túmbate en la camilla. Cuéntame, ¿cómo te hiciste la lesión?",
+          "translation": "Привіт, Андрію, лягай на кушетку. Розкажи, як ти отримав травму?",
+          "note": "<code>Túmbate en la camilla</code> («лягай на кушетку») — стверджувальний Imperativo із займенником у кінці."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Hola, Pablo. El sábado salí a correr por el paseo marítimo sin hacer calentamiento y me noté un tirón cerca de la rodilla y en el tobillo.",
+          "translation": "Привіт, Пабло. У суботу я вийшов побігати набережною без розминки й відчув різке потягування біля коліна та в щиколотці.",
+          "note": "<code>Sin hacer calentamiento</code> + <code>un tirón</code> (потягування м’яза)."
+        },
+        {
+          "speaker": "Fisio (Pablo)",
+          "target": "A ver… relaja la pierna. Vale, el tobillo solo tiene un esguince muy leve y en el gemelo hay una pequeña contractura. Nada grave.",
+          "translation": "Подивимося… розслаб ногу. Добре, на щиколотці лише дуже легке розтягнення, а в литковому м’язі — невеликий затиск. Нічого серйозного.",
+          "note": "<code>Relaja la pierna</code> (Imperativo) + <code>esguince leve</code> + <code>contractura</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Menos mal! ¿Cuándo puedo volver al gimnasio? ¿Me pongo calor en casa?",
+          "translation": "На щастя! Коли я можу повернутися в спортзал? Мені прикладати тепло вдома?",
+          "note": "Уточнення щодо відновлення: <code>volver al gimnasio</code>."
+        },
+        {
+          "speaker": "Fisio (Pablo)",
+          "target": "Hoy te hago un masaje suave aquí. En casa, aplica frío quince minutos en el tobillo, pero no apliques calor todavía donde está hinchado.",
+          "translation": "Сьогодні зроблю тобі тут м’який масаж. Удома прикладай холод на 15 хвилин до щиколотки, але поки не прикладай тепло туди, де є набряк.",
+          "note": "Контраст <code>aplica frío</code> (ствердж.) vs <code>no apliques calor</code> (запереч.)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Perfecto, entendido. ¿Y puedo hacer algún ejercicio suave esta semana?",
+          "translation": "Чудово, зрозумів. А чи можу я робити якісь легкі вправи цього тижня?",
+          "note": "<code>Entendido</code> («зрозумів / прийнято»)."
+        },
+        {
+          "speaker": "Fisio (Pablo)",
+          "target": "Sí: haz estos estiramientos de diez minutos cada día, pero no fuerces la rodilla ni corras hasta la próxima sesión. Verás cómo te recuperas rápido.",
+          "translation": "Так: роби ці десятихвилинні розтяжки щодня, але не перенавантажуй коліно й не бігай до наступного сеансу. Побачиш, як швидко ти відновишся.",
+          "note": "<code>Haz estos estiramientos</code> + <code>no fuerces la rodilla ni corras</code> + <code>recuperarse</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культура «ir al fisio» в Іспанії",
+        "body": "В Іспанії (особливо у спортивних містах на кшталт Малаги, де всі бігають уздовж моря й грають у падел) ходити до <code>fisio</code> цілком звично не лише після серйозних травм, а й профілактично — при <code>contracturas</code> у спині чи шиї. Сеанс у приватній клініці зазвичай триває 45–60 хвилин."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la fisioterapia",
+      "el esguince",
+      "la contractura",
+      "el estiramiento",
+      "el calentamiento",
+      "el masaje",
+      "aplicar frío",
+      "aplicar calor",
+      "recuperarse",
+      "la rodilla",
+      "el tobillo",
+      "no fuerces"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ estos estiramientos suaves todas las mañanas durante diez minutos. (hacer, tú, ствердж. наказ)",
+        "solution": "haz",
+        "accepted": [
+          "haz"
+        ],
+        "hint": "Коротка неправильна форма стверджувального Imperativo (<code>tú</code>) від <code>hacer</code>.",
+        "explanation": "<code>Hacer → Haz</code>: <code>Haz estos estiramientos</code>."
+      },
+      {
+        "prompt": "No ___ la rodilla ni levantes mucho peso hasta el lunes. (forzar, tú, запереч. наказ)",
+        "solution": "fuerces",
+        "accepted": [
+          "fuerces"
+        ],
+        "hint": "Заперечний Imperativo від <code>forzar</code> (o→ue, чергування <code>z → c</code> перед <code>e</code>).",
+        "explanation": "<code>No fuerces la rodilla</code> («Не перенавантажуй коліно»)."
+      },
+      {
+        "prompt": "___ frío en el tobillo quince minutos para reducir la inflamación. (aplicar, tú, ствердж. наказ)",
+        "solution": "aplica",
+        "accepted": [
+          "aplica"
+        ],
+        "hint": "Регулярний стверджувальний Imperativo (<code>tú</code>) від <code>aplicar</code> збігається з 3-ю особою однини.",
+        "explanation": "<code>Aplica frío</code> («Прикладай холод»)."
+      },
+      {
+        "prompt": "Antes de correr, siempre hay que hacer cinco minutos de ___ para evitar lesiones. (розминка)",
+        "solution": "calentamiento",
+        "accepted": [
+          "calentamiento"
+        ],
+        "hint": "Іменник чоловічого роду, що означає розминку перед тренуванням.",
+        "explanation": "<code>Hacer calentamiento</code> — «робити розминку»."
+      },
+      {
+        "prompt": "No ___ esta semana; camina despacio y descansa el tobillo. (correr, tú, запереч. наказ)",
+        "solution": "corras",
+        "accepted": [
+          "corras"
+        ],
+        "hint": "Заперечний Imperativo (<code>tú</code>) для дієслова на <code>-er</code> приймає закінчення <code>-as</code>.",
+        "explanation": "<code>Correr → No corras</code> («Не бігай»)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Роби ці розтяжки щодня після тренування.",
+        "solution": "Haz estos estiramientos todos los días después de entrenar.",
+        "accepted": [
+          "Haz estos estiramientos todos los días después de entrenar.",
+          "Haz estos estiramientos cada día después de entrenar.",
+          "Haz estos estiramientos todos los días después del entrenamiento."
+        ],
+        "hint": "<code>Haz estos estiramientos</code> + <code>todos los días / cada día</code> + <code>después de entrenar</code>.",
+        "explanation": "Стверджувальний Imperativo від <code>hacer</code> — <code>haz</code>."
+      },
+      {
+        "prompt": "Не перенавантажуй коліно цього тижня.",
+        "solution": "No fuerces la rodilla esta semana.",
+        "accepted": [
+          "No fuerces la rodilla esta semana.",
+          "No fuerces la rodilla esta semana"
+        ],
+        "hint": "Заперечний Imperativo: <code>No fuerces la rodilla</code> + <code>esta semana</code>.",
+        "explanation": "<code>Forzar → No fuerces</code> (заміна <code>z → c</code> перед <code>e</code>)."
+      },
+      {
+        "prompt": "Прикладай холод до щиколотки протягом п’ятнадцяти хвилин.",
+        "solution": "Aplica frío en el tobillo durante quince minutos.",
+        "accepted": [
+          "Aplica frío en el tobillo durante quince minutos.",
+          "Aplica frío sobre el tobillo durante quince minutos.",
+          "Aplica frío en el tobillo quince minutos."
+        ],
+        "hint": "<code>Aplica frío en el tobillo</code> + <code>durante quince minutos</code>.",
+        "explanation": "Регулярний стверджувальний Imperativo: <code>aplica</code>."
+      },
+      {
+        "prompt": "У мене м’язовий затиск у спині, і мені потрібен масаж.",
+        "solution": "Tengo una contractura en la espalda y necesito un masaje.",
+        "accepted": [
+          "Tengo una contractura en la espalda y necesito un masaje.",
+          "Tengo una contractura en la espalda y necesito masaje.",
+          "Tengo una contractura en la espalda y necesito un masaje"
+        ],
+        "hint": "<code>Tener una contractura en la espalda</code> + <code>necesito un masaje</code>.",
+        "explanation": "Природне пояснення проблеми на прийомі у фізіотерапевта."
+      },
+      {
+        "prompt": "Із фізіотерапією ти швидко відновишся після розтягнення.",
+        "solution": "Con la fisioterapia te recuperarás rápido del esguince.",
+        "accepted": [
+          "Con la fisioterapia te recuperarás rápido del esguince.",
+          "Con fisioterapia te recuperarás rápido del esguince.",
+          "Con la fisioterapia te vas a recuperar rápido del esguince."
+        ],
+        "hint": "<code>Con (la) fisioterapia</code> + <code>recuperarse del esguince</code>.",
+        "explanation": "Зворотне дієслово <code>recuperarse de + травма</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Інструкції у фізіо (Imperativo tú)",
+      "items": [
+        {
+          "term": "Haz estiramientos · Pon el pie en alto · Aplica frío",
+          "meaning": "Роби розтяжки · Поклади ногу вище · Прикладай холод"
+        },
+        {
+          "term": "No fuerces la rodilla · No corras · No apliques calor",
+          "meaning": "Не перенавантажуй коліно · Не бігай · Не прикладай тепло"
+        },
+        {
+          "term": "Relájate / No te muevas",
+          "meaning": "Розслабся / Не рухайся (позиція займенника!)"
+        }
+      ]
+    },
+    {
+      "title": "Травми та відновлення",
+      "items": [
+        {
+          "term": "el esguince · la contractura · la lesión",
+          "meaning": "розтягнення зв’язок · м’язовий затиск · травма"
+        },
+        {
+          "term": "el calentamiento · el estiramiento · el masaje",
+          "meaning": "розминка · розтяжка · масаж"
+        },
+        {
+          "term": "la fisioterapia · el/la fisio · recuperarse",
+          "meaning": "фізіотерапія · фізіотерапевт · відновлюватися"
+        },
+        {
+          "term": "la rodilla · el tobillo · tener agujetas",
+          "meaning": "коліно · щиколотка · мати крепатуру"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний стверджувальний наказ (tú): «___ estos estiramientos todos los días.»",
+      "options": [
+        "Haces",
+        "Haz",
+        "Hagas",
+        "Hacer"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>hacer</code> має коротку неправильну форму стверджувального Imperativo (<code>tú</code>): <code>Haz</code>."
+    },
+    {
+      "prompt": "Оберіть правильний заперечний наказ (tú): «No ___ la rodilla esta semana.»",
+      "options": [
+        "fuerzas",
+        "forzas",
+        "fuerces",
+        "fuerce"
+      ],
+      "answer": 2,
+      "why": "Заперечний Imperativo (<code>tú</code>) утворюється через Subjuntivo: <code>forzar → No fuerces</code> (із заміною <code>z → c</code> перед <code>e</code>)."
+    },
+    {
+      "prompt": "Як правильно сказати «Не рухайся під час масажу»?",
+      "options": [
+        "No muévete durante el masaje.",
+        "No te muevas durante el masaje.",
+        "No te mueves durante el masaje.",
+        "Te no muevas durante el masaje."
+      ],
+      "answer": 1,
+      "why": "У заперечному наказовому способі займенник <code>te</code> стоїть перед дієсловом (одразу після <code>no</code>), а дієслово — у Subjuntivo: <code>No te muevas</code>."
+    },
+    {
+      "prompt": "Що означає іспанська фраза «Hoy tengo muchas agujetas»?",
+      "options": [
+        "У мене перелом ноги.",
+        "У мене сильна крепатура (м’язи болять після тренування).",
+        "У мене висока температура.",
+        "У мене розтягнення зв’язок."
+      ],
+      "answer": 1,
+      "why": "<code>Tener agujetas</code> — дуже поширений іспанський вираз для м’язового болю (крепатури) після фізичного навантаження."
+    },
+    {
+      "prompt": "Що зазвичай радить фізіотерапевт робити перед тренуванням, щоб уникнути травм?",
+      "options": [
+        "Hacer un buen calentamiento",
+        "Tener una contractura",
+        "Forzar la rodilla",
+        "Hacer un esguince"
+      ],
+      "answer": 0,
+      "why": "<code>Hacer un buen calentamiento</code> («зробити добру розминку») допомагає підготувати м’язи й уникнути травм."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Малазі: План відновлення для друга після травми",
+    "prompt": "<p>Ваш друг у Малазі отримав легке розтягнення щиколотки (<code>esguince</code>) або затиск у спині (<code>contractura</code>) у спортзалі. Напишіть йому короткий план порад від фізіотерапевта (6–7 речень) іспанською:</p><ol><li>Дайте <strong>два стверджувальні накази</strong> (наприклад, <code>Haz estos estiramientos…</code>, <code>Aplica frío / calor…</code>, <code>Pon…</code>).</li><li>Дайте <strong>два заперечні накази</strong> (наприклад, <code>No fuerces la rodilla…</code>, <code>No corras…</code>, <code>No te olvides del calentamiento…</code>).</li><li>Підбадьорте друга наприкінці, використавши <code>recuperarse</code> та <code>fisioterapia</code> або <code>masaje</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше два стверджувальні та два заперечні накази (Imperativo tú), включно з коректною позицією займенників.",
+      "Ужито щонайменше п’ять слів зі словника уроку (esguince, contractura, estiramiento, calentamiento, masaje, aplicar frío/calor, fisioterapia, recuperarse).",
+      "Інструкції звучать чітко, доброзичливо та відповідають рівню CEFR A2."
+    ]
+  }
+}

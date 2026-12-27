@@ -1,0 +1,627 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Decode La Rioja's wine-aging tiers like a local: <code>joven</code>, <code>crianza</code>, <code>reserva</code>, and <code>gran reserva</code>.",
+    "Describe wine aromas and flavours during a winery tasting (<code>una cata</code>) at a <code>bodega</code>: <code>afrutado</code>, <code>seco</code>, <code>con cuerpo</code>, <code>maridaje</code>.",
+    "Ask for and give polite wine recommendations using <code>recomendar</code> + infinitive or noun: <code>Le recomiendo probar…</code>, <code>¿Qué me recomienda…?</code>.",
+    "Pair Spanish wines with artisanal cheeses (<code>queso curado / semicurado</code>) and navigate Logroño's wine-tourism culture."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite Recommendations at a Bodega: 'Le recomiendo probar…'",
+      "notes": [
+        "During a guided tour at a Spanish <code>bodega</code> or when chatting with a sommelier, polite <code>usted</code> or friendly <code>tú</code> both appear. The essential verb for advice is <strong>recomendar</strong> (stem-changing <code>e → ie</code>: <code>recomiendo, recomiendas, recomienda</code>).",
+        "Master this effortless A2 structure: <strong>indirect pronoun (me / te / le / les) + recomendar + infinitive or noun</strong>. For example: <code>Le recomiendo probar este crianza</code> ('I recommend you try this crianza') or <code>¿Qué vino me recomienda para un queso curado?</code> ('Which wine do you recommend for an aged cheese?').",
+        "To describe great food-and-wine pairings (<code>el maridaje</code>), use two natural Spanish expressions: <code>Queda muy bien con…</code> and <code>Va genial con…</code> ('It pairs brilliantly with…')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Formula (ES)",
+            "Register / Context",
+            "Meaning (EN)",
+            "Bodega Example (ES)"
+          ],
+          "rows": [
+            [
+              "Le recomiendo + infinitive",
+              "Polite advice (usted)",
+              "I recommend that you…",
+              "Le recomiendo probar primero el vino joven."
+            ],
+            [
+              "Te recomiendo + noun",
+              "Friendly advice (tú)",
+              "I recommend … to you",
+              "Te recomiendo este reserva con queso manchego."
+            ],
+            [
+              "¿Qué me recomienda para…?",
+              "Asking a sommelier",
+              "What do you recommend for…?",
+              "¿Qué me recomienda para un maridaje con queso?"
+            ],
+            [
+              "Queda / va muy bien con…",
+              "Describing pairings (maridaje)",
+              "It pairs really well with…",
+              "Este crianza queda muy bien con embutidos y queso."
+            ],
+            [
+              "Prefiero algo más…",
+              "Stating your taste",
+              "I prefer something more…",
+              "Prefiero un tinto seco y con cuerpo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Le recomiendo probar este Rioja crianza: es equilibrado y muy aromático.",
+          "I recommend you try this Rioja crianza: it's balanced and very aromatic.",
+          "",
+          "/le rekoˈmjendo pɾoˈβaɾ ˈeste ˈrjoxa kɾiˈanθa | ez ekiliˈβɾaðo i ˈmuj aɾoˈmatiko/"
+        ],
+        [
+          "¿Qué vino me recomienda para acompañar un queso curado de oveja?",
+          "Which wine do you recommend to accompany an aged sheep's milk cheese?",
+          "",
+          "/ˈke ˈβino me rekoˈmjenda ˈpaɾa akompaˈɲaɾ uŋ ˈkeso kuˈɾaðo ðe oˈβexa/"
+        ],
+        [
+          "Este blanco seco va genial con quesos suaves y aceitunas.",
+          "This dry white wine goes brilliantly with mild cheeses and olives.",
+          "",
+          "/ˈeste ˈβlaŋko ˈseko ˈβa xeˈnjal koŋ ˈkesos ˈswaβes i aθejˈtunas/"
+        ],
+        [
+          "Si le gustan los vinos afrutados, le recomiendo empezar por el joven.",
+          "If you enjoy fruity wines, I recommend starting with the joven.",
+          "",
+          "/si le ˈɣustan loz ˈβinos afɾuˈtaðos | le rekoˈmjendo empeˈθaɾ poɾ el ˈxoβen/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Don't Forget the Stem Change in 'recomendar' (e → ie)",
+        "body": "In the present tense, the stressed <code>e</code> shifts to <code>ie</code>: <code>yo recomiendo</code>, <code>tú recomiendas</code>, <code>usted recomienda</code>, while <code>nosotros recomendamos</code> and <code>vosotros recomendáis</code> stay regular!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Cheeses, olives, and La Rioja wines — classic tasting companions at a bodega.",
+        "altText": "Illustration of a Spanish gourmet market stall with cheeses and local produce"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "La Rioja Wine Aging Tiers & the Art of Cheese 'Maridaje'",
+      "notes": [
+        "Every <code>D.O.Ca. Rioja</code> back label proudly states how long the wine rested in oak barrels (<code>barrica de roble</code>) and in bottle. Know just four words — <code>joven, crianza, reserva, gran reserva</code> — and you can read any Spanish wine list effortlessly.",
+        "<strong>1. Joven</strong> (young) — fresh, lively, brightly fruity (<code>afrutado</code>), with little or no oak aging. <strong>2. Crianza</strong> — Logroño's everyday favourite: dry, balanced, aged at least one year in oak and one in bottle.",
+        "<strong>3. Reserva</strong> — deeper, structured, full-bodied (<code>con cuerpo</code>) with vanilla and spice notes (at least 3 years total aging). <strong>4. Gran Reserva</strong> — crafted only in top vintages (<code>añadas</code>) and aged at least 5 years: silky and celebratory.",
+        "<strong>Cheese pairing (maridaje con queso):</strong> fresh whites and <code>joven</code> love mild <code>queso fresco</code> or <code>tierno</code>; <code>crianza</code> shines with <code>queso semicurado</code> or <code>curado</code> (like Manchego); and <code>reserva</code> / <code>gran reserva</code> match rich, crumbly <code>queso añejo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Tier (ES)",
+            "Tasting Profile",
+            "Ideal Cheese Pairing (Maridaje)"
+          ],
+          "rows": [
+            [
+              "vino joven",
+              "Light, fresh, afrutado (fruity)",
+              "Queso fresco or soft queso tierno"
+            ],
+            [
+              "crianza",
+              "Balanced, dry (seco), gentle oak notes",
+              "Queso semicurado or queso curado"
+            ],
+            [
+              "reserva",
+              "Full-bodied (con cuerpo), spiced, long finish",
+              "Queso curado de oveja (aged sheep's cheese)"
+            ],
+            [
+              "gran reserva",
+              "Silky, complex, special-occasion wine",
+              "Queso añejo (extra-aged cheese)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El vino joven es más afrutado y ligero que un reserva.",
+          "Young wine is fruitier and lighter than a reserva.",
+          "",
+          "/el ˈβino ˈxoβen ez ˈmas afɾuˈtaðo i liˈxeɾo ke un reˈseɾβa/"
+        ],
+        [
+          "Durante la cata hemos probado un crianza seco y un gran reserva con mucho cuerpo.",
+          "During the tasting we tried a dry crianza and a very full-bodied gran reserva.",
+          "",
+          "/duˈɾante la ˈkata ˈemos pɾoˈβaðo uŋ kɾiˈanθa ˈseko i uŋ ˈɡɾan reˈseɾβa kom ˈmutʃo ˈkweɾpo/"
+        ],
+        [
+          "El maridaje de Rioja reserva con queso curado de oveja es un clásico infalible.",
+          "Pairing Rioja reserva with aged sheep's cheese is a foolproof classic.",
+          "",
+          "/el maɾiˈðaxe ðe ˈrjoxa reˈseɾβa koŋ ˈkeso kuˈɾaðo ðe oˈβexa ez uŋ ˈklasiko imfaˈliβle/"
+        ],
+        [
+          "Esta bodega familiar envejece sus vinos en barricas de roble francés y americano.",
+          "This family-run winery ages its wines in French and American oak barrels.",
+          "",
+          "/ˈesta βoˈðeɣa famiˈljaɾ emβeˈxeθe suz ˈβinos em baˈrikaz ðe ˈroβle fɾanˈθes i ameɾiˈkano/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Label Tip: Meet 'Tempranillo'",
+        "body": "La Rioja's signature red grape is <code>Tempranillo</code> (from <code>temprano</code>, 'early', because it ripens earlier than other grapes). It gives Rioja reds their classic red-berry aroma and smooth tannins."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essentials for Visiting a Spanish Bodega",
+      "notes": [
+        "Master these 12 winery and tasting words to book a tour in Logroño or Haro and talk naturally about what is in your glass.",
+        "Pay attention to peninsular <code>/θ/</code> in <code>crianza</code> and <code>/x/</code> in <code>joven</code> and <code>maridaje</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la bodega",
+              "winery, wine cellar",
+              "noun (f.)",
+              "/la βoˈðeɣa/",
+              "Mañana visitamos una bodega cerca de Logroño."
+            ],
+            [
+              "la cata",
+              "tasting (wine, cheese, olive oil)",
+              "noun (f.)",
+              "/la ˈkata/",
+              "La visita incluye una cata de tres vinos."
+            ],
+            [
+              "el vino joven",
+              "young wine (unoaked/lightly oaked)",
+              "noun (m.)",
+              "/el ˈβino ˈxoβen/",
+              "El vino joven es muy fresco y fácil de beber."
+            ],
+            [
+              "el crianza",
+              "crianza (aged at least 2 years)",
+              "noun (m.)",
+              "/el kɾiˈanθa/",
+              "En Logroño casi todos piden un crianza."
+            ],
+            [
+              "el reserva",
+              "reserva (aged at least 3 years)",
+              "noun (m.)",
+              "/el reˈseɾβa/",
+              "Este reserva tiene aromas de vainilla y madera."
+            ],
+            [
+              "el gran reserva",
+              "gran reserva (aged at least 5 years)",
+              "noun (m.)",
+              "/el ˈɡɾan reˈseɾβa/",
+              "Guardamos el gran reserva para una cena especial."
+            ],
+            [
+              "afrutado / afrutada",
+              "fruity (taste/aroma)",
+              "adj.",
+              "/afɾuˈtaðo/",
+              "Busco un tinto suave y afrutado."
+            ],
+            [
+              "seco / seca",
+              "dry (not sweet)",
+              "adj.",
+              "/ˈseko/",
+              "Prefiero el vino blanco seco antes que el dulce."
+            ],
+            [
+              "con cuerpo",
+              "full-bodied",
+              "phrase",
+              "/koŋ ˈkweɾpo/",
+              "Para la carne prefiero un tinto con cuerpo."
+            ],
+            [
+              "el maridaje",
+              "food-and-wine pairing",
+              "noun (m.)",
+              "/el maɾiˈðaxe/",
+              "El maridaje con queso curado es fantástico."
+            ],
+            [
+              "la barrica",
+              "oak barrel",
+              "noun (f.)",
+              "/la baˈrika/",
+              "El vino reposa doce meses en barrica."
+            ],
+            [
+              "recomendar (e→ie)",
+              "to recommend",
+              "verb (-ar)",
+              "/rekomenˈdaɾ/",
+              "¿Qué copa me recomienda para empezar?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Incluye la visita a la bodega una cata con tabla de quesos?",
+          "Does the winery tour include a tasting with a cheese board?",
+          "",
+          "/iŋˈkluʝe la βiˈsita a la βoˈðeɣa ˈuna ˈkata kon ˈtaβla ðe ˈkesos/"
+        ],
+        [
+          "Notamos aromas de fruta roja y un toque suave de barrica.",
+          "We notice red-berry aromas and a gentle hint of oak barrel.",
+          "",
+          "/noˈtamos aˈɾomaz ðe ˈfɾuta ˈroxa i un ˈtoke ˈswaβe ðe baˈrika/"
+        ],
+        [
+          "Me gusta este tinto porque es seco, equilibrado y nada ácido.",
+          "I like this red wine because it's dry, balanced, and not acidic at all.",
+          "",
+          "/me ˈɣusta ˈeste ˈtinto ˈpoɾke es ˈseko ekiliˈβɾaðo i ˈnaða ˈaθiðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Buying Bottles After the Tasting",
+        "body": "If you fall in love with a wine, head to the bodega shop and say: <code>Me llevo dos botellas de este crianza, por favor</code> ('I'll take two bottles of this crianza, please')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: A Guided Wine Tasting at a Family Bodega Near Logroño",
+      "notes": [
+        "After touring an underground cellar in La Rioja, sommelier Inés leads Olena through a tasting flight. Listen for polite <code>usted</code> recommendations."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Inés (Sumiller)",
+          "target": "Bienvenida a nuestra sala de catas. Hoy vamos a probar tres vinos de Rioja con un pequeño maridaje de quesos.",
+          "translation": "Welcome to our tasting room. Today we're going to taste three Rioja wines with a small cheese pairing.",
+          "note": "<code>sala de catas</code> means 'tasting room'."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué ilusión! Suelo preferir los vinos tintos secos, pero no conozco bien la diferencia entre crianza y reserva.",
+          "translation": "How exciting! I usually prefer dry red wines, though I don't really know the difference between crianza and reserva.",
+          "note": "<code>¡Qué ilusión!</code> is a warm Spanish expression for 'How exciting!'."
+        },
+        {
+          "speaker": "Inés (Sumiller)",
+          "target": "Le recomiendo empezar por este joven: es muy afrutado y ligero. Después probaremos el crianza y el reserva.",
+          "translation": "I recommend starting with this joven: it's very fruity and light. Afterwards we'll try the crianza and the reserva.",
+          "note": "<code>Le recomiendo empezar por…</code> — polite recommendation using <code>usted</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Mmm, el joven entra muy fácil, y el crianza tiene más aroma a madera. ¿Y qué me recomienda comer con el reserva?",
+          "translation": "Mmm, the joven is very easy to drink, and the crianza has more woody aroma. And what do you recommend eating with the reserva?",
+          "note": "<code>¿Qué me recomienda…?</code> is the go-to question for a sommelier."
+        },
+        {
+          "speaker": "Inés (Sumiller)",
+          "target": "El reserva es un vino con cuerpo, así que queda muy bien con este queso curado de oveja.",
+          "translation": "The reserva is a full-bodied wine, so it pairs really well with this aged sheep's milk cheese.",
+          "note": "<code>queda muy bien con…</code> means 'pairs really well with…'."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Es verdad, qué maridaje tan bueno! También veo un gran reserva en la tienda: ¿para qué ocasión lo recomienda?",
+          "translation": "You're right, what a great pairing! I also see a gran reserva in the shop: what occasion do you recommend it for?",
+          "note": "Direct object pronoun <code>lo</code> stands in for <code>el gran reserva</code>."
+        },
+        {
+          "speaker": "Inés (Sumiller)",
+          "target": "El gran reserva es perfecto para una cena de celebración o para regalar. Si quiere, le preparo una caja con dos botellas.",
+          "translation": "Gran reserva is ideal for a celebratory dinner or as a gift. If you like, I'll pack a box with two bottles for you.",
+          "note": "<code>para regalar</code> means 'as a gift'."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Driving or Skipping Alcohol? Ask for 'un mosto'",
+        "body": "If you are driving between wineries or prefer a non-alcoholic drink, order <code>un mosto</code> — fresh, unfermented grape juice served chilled across northern Spain."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Culture: Logroño, Calle Laurel & Enotourism Etiquette",
+      "notes": [
+        "After a morning at a <code>bodega</code>, Logroño's culinary heartbeat is the legendary <strong>Calle Laurel</strong>. More than 60 tiny bars line a few pedestrian blocks, and most specialise in one signature <code>pincho</code> — such as sizzling garlic mushrooms topped with a prawn.",
+        "Local etiquette is effortless: order one glass of <code>crianza</code> (often just 2.50–3.50 €) and that bar's signature <code>pincho</code>, then hop next door (<code>ir de pinchos por la Laurel</code>). For winery tours themselves, it is best to book ahead (<code>reservar la visita con antelación</code>)."
+      ],
+      "examples": [
+        [
+          "Por la tarde vamos a ir de pinchos por la calle Laurel con un buen Rioja crianza.",
+          "In the evening we're going pincho-hopping along Calle Laurel with a good Rioja crianza.",
+          "",
+          "/poɾ la ˈtaɾðe ˈβamos a ˈiɾ ðe ˈpintʃos poɾ la ˈkaʎe lawˈɾel kon um ˈbwen ˈrjoxa kɾiˈanθa/"
+        ],
+        [
+          "Hemos reservado la visita guiada con cata en una bodega histórica de Haro.",
+          "We've booked a guided tour with tasting at a historic winery in Haro.",
+          "",
+          "/ˈemos reseɾˈβaðo la βiˈsita ˈɣjaða koŋ ˈkata en ˈuna βoˈðeɣa isˈtoɾika ðe ˈaɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Wineries as Architectural Landmarks",
+        "body": "La Rioja and neighbouring Rioja Alavesa blend 16th-century hand-carved underground cellars with avant-garde bodegas designed by Frank Gehry and Santiago Calatrava — a dream weekend for wine and design lovers alike."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la bodega",
+      "la cata",
+      "el vino joven",
+      "el crianza",
+      "el reserva",
+      "el gran reserva",
+      "afrutado",
+      "seco",
+      "con cuerpo",
+      "el maridaje",
+      "la barrica",
+      "recomendar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenas tardes, ¿qué vino me ___ usted para un queso curado? (recomendar, usted)",
+        "solution": "recomienda",
+        "accepted": [
+          "recomienda"
+        ],
+        "hint": "<code>Recomendar</code> has a stem change <code>e → ie</code> in the <code>usted</code> form.",
+        "explanation": "For <code>usted</code>, the present tense of <code>recomendar</code> is <code>recomienda</code>."
+      },
+      {
+        "prompt": "Le ___ probar primero el vino joven y después el crianza. (recomendar, yo)",
+        "solution": "recomiendo",
+        "accepted": [
+          "recomiendo"
+        ],
+        "hint": "<code>yo</code> form of <code>recomendar</code> (e → ie).",
+        "explanation": "<code>Le recomiendo probar…</code> is the classic polite recommendation formula."
+      },
+      {
+        "prompt": "El vino tinto sin crianza en barrica, fresco y ligero, se llama vino ___.",
+        "solution": "joven",
+        "accepted": [
+          "joven"
+        ],
+        "hint": "The first Rioja aging category ('young').",
+        "explanation": "<code>Vino joven</code> is a fresh, fruity young wine with minimal or no barrel aging."
+      },
+      {
+        "prompt": "La combinación perfecta entre un vino y un plato o queso se llama ___.",
+        "solution": "maridaje",
+        "accepted": [
+          "maridaje",
+          "el maridaje"
+        ],
+        "hint": "The Spanish noun for wine-and-food pairing.",
+        "explanation": "<code>El maridaje</code> means pairing wine harmoniously with food."
+      },
+      {
+        "prompt": "No me gustan los vinos dulces; prefiero un vino tinto ___ y con cuerpo.",
+        "solution": "seco",
+        "accepted": [
+          "seco"
+        ],
+        "hint": "Opposite of <code>dulce</code> (sweet).",
+        "explanation": "<code>Seco</code> means 'dry' (not sweet)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I recommend you try this La Rioja crianza.",
+        "solution": "Le recomiendo probar este crianza de La Rioja.",
+        "accepted": [
+          "Le recomiendo probar este crianza de La Rioja.",
+          "Le recomiendo probar este Rioja crianza.",
+          "Le recomiendo probar este vino crianza de La Rioja."
+        ],
+        "hint": "<code>Le recomiendo probar</code> + <code>este crianza de La Rioja</code>.",
+        "explanation": "<code>Le recomiendo + infinitive</code> is an elegant, polite way to recommend something."
+      },
+      {
+        "prompt": "Which wine do you recommend for an aged cheese?",
+        "solution": "¿Qué vino me recomienda para un queso curado?",
+        "accepted": [
+          "¿Qué vino me recomienda para un queso curado?",
+          "¿Qué vino me recomienda con un queso curado?",
+          "¿Qué vino me recomienda para el queso curado?"
+        ],
+        "hint": "<code>¿Qué vino me recomienda</code> + <code>para un queso curado?</code>",
+        "explanation": "Polite <code>usted</code> question to a sommelier: <code>¿Qué vino me recomienda…?</code>"
+      },
+      {
+        "prompt": "This young wine is very fruity and light.",
+        "solution": "Este vino joven es muy afrutado y ligero.",
+        "accepted": [
+          "Este vino joven es muy afrutado y ligero.",
+          "Este vino joven está muy afrutado y ligero."
+        ],
+        "hint": "<code>Este vino joven</code> + <code>es muy afrutado y ligero</code>.",
+        "explanation": "Use <code>ser</code> to describe inherent wine characteristics (<code>es afrutado y ligero</code>)."
+      },
+      {
+        "prompt": "Reserva is a dry, full-bodied wine that pairs really well with cheese.",
+        "solution": "El reserva es un vino seco con cuerpo que queda muy bien con queso.",
+        "accepted": [
+          "El reserva es un vino seco con cuerpo que queda muy bien con queso.",
+          "El reserva es un vino seco y con cuerpo que queda muy bien con queso.",
+          "El reserva es un vino seco con cuerpo que va muy bien con queso."
+        ],
+        "hint": "<code>El reserva es un vino seco con cuerpo</code> + <code>que queda muy bien con queso</code>.",
+        "explanation": "<code>Con cuerpo</code> ('full-bodied') and <code>queda muy bien con</code> ('pairs really well with')."
+      },
+      {
+        "prompt": "Tomorrow we are visiting a family winery with a tasting in Logroño.",
+        "solution": "Mañana visitamos una bodega familiar con cata en Logroño.",
+        "accepted": [
+          "Mañana visitamos una bodega familiar con cata en Logroño.",
+          "Mañana vamos a visitar una bodega familiar con cata en Logroño."
+        ],
+        "hint": "<code>Mañana visitamos</code> + <code>una bodega familiar con cata en Logroño</code>.",
+        "explanation": "<code>Bodega</code> (winery) + <code>cata</code> (tasting) are the cornerstones of wine tourism."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Rioja Aging Tiers & Tasting Notes",
+      "items": [
+        {
+          "term": "joven / crianza / reserva / gran reserva",
+          "meaning": "four wine-aging levels from youngest to longest-aged"
+        },
+        {
+          "term": "afrutado / seco / con cuerpo",
+          "meaning": "fruity / dry / full-bodied"
+        },
+        {
+          "term": "la bodega / la cata / la barrica",
+          "meaning": "winery / wine tasting / oak barrel"
+        },
+        {
+          "term": "el maridaje",
+          "meaning": "food-and-wine pairing"
+        }
+      ]
+    },
+    {
+      "title": "Tasting & Recommendation Phrases",
+      "items": [
+        {
+          "term": "Le recomiendo probar…",
+          "meaning": "I recommend you try… (polite, usted)"
+        },
+        {
+          "term": "¿Qué vino me recomienda para…?",
+          "meaning": "Which wine do you recommend for…?"
+        },
+        {
+          "term": "Queda / va muy bien con…",
+          "meaning": "It pairs really well with…"
+        },
+        {
+          "term": "Me llevo una botella de…",
+          "meaning": "I'll take a bottle of…"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Put La Rioja's wine-aging tiers in order from youngest to longest-aged:",
+      "options": [
+        "crianza → joven → reserva → gran reserva",
+        "joven → crianza → reserva → gran reserva",
+        "joven → reserva → crianza → gran reserva",
+        "gran reserva → reserva → crianza → joven"
+      ],
+      "answer": 1,
+      "why": "Spain's official aging ladder moves from <code>joven</code> (young) → <code>crianza</code> → <code>reserva</code> → <code>gran reserva</code>."
+    },
+    {
+      "prompt": "Which form of 'recomendar' is CORRECT for polite 'usted'?",
+      "options": [
+        "¿Qué vino me recomendas?",
+        "¿Qué vino me recomenda?",
+        "¿Qué vino me recomienda?",
+        "¿Qué vino me recomiendo?"
+      ],
+      "answer": 2,
+      "why": "<code>Recomendar</code> is a stem-changing verb (<code>e → ie</code>), so the <code>usted</code> form is <code>recomienda</code>."
+    },
+    {
+      "prompt": "What does 'el maridaje' mean during a bodega tasting?",
+      "options": [
+        "Harvesting grapes in autumn",
+        "Pairing wine with matching dishes or cheeses",
+        "Aging wine inside an oak barrel",
+        "A variety of white wine grape"
+      ],
+      "answer": 1,
+      "why": "<code>El maridaje</code> refers to matching wine with food (such as <code>reserva</code> + <code>queso curado</code>)."
+    },
+    {
+      "prompt": "Which phrase best describes a rich, structured red 'reserva'?",
+      "options": [
+        "Un vino con cuerpo",
+        "Un vino de sobre",
+        "Un vino sin hielo",
+        "Un vino para llevar"
+      ],
+      "answer": 0,
+      "why": "<code>Con cuerpo</code> ('full-bodied') describes deep, structured wines with oak aging."
+    },
+    {
+      "prompt": "Which cheese is typically recommended alongside a full-bodied Rioja 'reserva'?",
+      "options": [
+        "Un queso curado de oveja",
+        "Un café con leche templada",
+        "Una sopa fría de tomate",
+        "Un helado de vainilla"
+      ],
+      "answer": 0,
+      "why": "Rich aged sheep's milk cheese (<code>queso curado de oveja</code>) balances a full-bodied <code>reserva</code> beautifully."
+    }
+  ],
+  "mission": {
+    "title": "Mini-Dialogue at a La Rioja Bodega",
+    "prompt": "<p>You are visiting a family winery in Logroño for a tasting and want to pick out two bottles to bring home. Write a 6–8 line dialogue with the sommelier:</p><ol><li><strong>Ask for advice:</strong> use <code>¿Qué me recomienda…?</code> and share your preferences (<code>afrutado</code>, <code>seco</code>, <code>con cuerpo</code>).</li><li><strong>Compare aging tiers:</strong> discuss at least two Rioja categories (<code>joven</code>, <code>crianza</code>, <code>reserva</code>, or <code>gran reserva</code>).</li><li><strong>Discuss <code>maridaje</code>:</strong> ask what cheese pairs best (<code>Queda muy bien con…</code>) and finish by choosing your bottles.</li></ol>",
+    "criteria": [
+      "Correctly used polite forms of 'recomendar' ('¿Qué me recomienda…?', 'Le recomiendo probar…').",
+      "Accurately used at least two Rioja aging tiers and two tasting descriptors ('afrutado', 'seco', 'con cuerpo').",
+      "Included a natural cheese 'maridaje' exchange and a clear closing bottle purchase."
+    ]
+  }
+}

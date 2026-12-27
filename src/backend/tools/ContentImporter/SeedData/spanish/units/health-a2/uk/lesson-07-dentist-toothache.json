@@ -1,0 +1,600 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Описувати зубний біль і його тригери в іспанській стоматологічній клініці (<code>me duele la muela al beber algo frío, tengo sensibilidad</code>).",
+    "Розуміти ключові терміни стоматології в Іспанії: <code>caries, empaste, limpieza dental, encías, radiografía, anestesia local</code>.",
+    "Впевнено спілкуватися зі стоматологом щодо огляду, знеболення та догляду після процедури."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Тригери болю: «al + інфінітив» та конструкція «tener sensibilidad»",
+      "notes": [
+        "Коли болить зуб, лікар обов’язково запитає, <em>у який саме момент</em> виникає біль. В іспанській для цього ідеально працює конструкція <code><strong>al + інфінітив</strong></code> («коли я роблю щось / під час…»): <code>Me duele <strong>al beber</strong> algo frío</code> («У мене болить, коли я п’ю щось холодне»).",
+        "Зверніть увагу на різницю між <code><strong>el diente</strong></code> (передній зуб, або зуб загалом) і <code><strong>la muela</strong></code> (кутній зуб). В Іспанії словосполучення «зубний біль» майже завжди звучить як <code><strong>dolor de muelas</strong></code> (множина, без артикля) або <code>me duele una muela</code>.",
+        "Для опису чутливості зубів чи ясен використовуйте <code><strong>tener sensibilidad</strong> a + іменник</code> (<code>tengo sensibilidad al frío / al calor / al dulce</code>) або <code>me sangran las encías</code> («у мене кровоточать ясна»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "doler + al + інфінітив",
+              "Me duele la muela al masticar.",
+              "У мене болить кутній зуб під час жування."
+            ],
+            [
+              "doler + al beber / comer",
+              "Me duele al beber algo muy frío.",
+              "Мені боляче, коли я п’ю щось дуже холодне."
+            ],
+            [
+              "tener sensibilidad a…",
+              "Tengo mucha sensibilidad al calor y al dulce.",
+              "У мене сильна чутливість до гарячого й солодкого."
+            ],
+            [
+              "tener dolor de muelas",
+              "Tengo dolor de muelas desde el martes.",
+              "У мене болить зуб із вівторка."
+            ],
+            [
+              "sangrar + las encías",
+              "Me sangran las encías al cepillarme.",
+              "У мене кровоточать ясна під час чищення зубів."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me duele esta muela de arriba al beber agua fría.",
+          "У мене болить цей верхній кутній зуб, коли я п’ю холодну воду.",
+          "",
+          "/me ˈðwele ˈesta ˈmwela ðe aˈriβa al βeˈβeɾ ˈaɣwa ˈfɾia/"
+        ],
+        [
+          "No puedo comer helado porque tengo mucha sensibilidad al frío.",
+          "Я не можу їсти морозиво, бо в мене сильна чутливість до холодного.",
+          "",
+          "/ˈno ˈpweðo koˈmeɾ eˈlaðo ˈpoɾke ˈteŋɡo ˈmutʃa sensiβiliˈðað al ˈfɾio/"
+        ],
+        [
+          "Me duele la mandíbula al masticar pan duro o frutos secos.",
+          "У мене болить щелепа, коли я жую твердий хліб або горіхи.",
+          "",
+          "/me ˈðwele la manˈdiβula al mastiˈkaɾ ˈpan ˈduɾo o ˈfɾutos ˈsekos/"
+        ],
+        [
+          "¿Os duelen las encías al usar el hilo dental?",
+          "У вас болять ясна, коли ви користуєтеся зубною ниткою?",
+          "",
+          "/os ˈðwelen las enˈθias al uˈsaɾ el ˈilo ðenˈtal/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Al + інфінітив» замість довгих підрядних речень",
+        "body": "В іспанській набагато природніше сказати <code>Me duele <strong>al masticar</strong></code>, ніж <code>Me duele cuando yo mastico</code>. Конструкція <code>al + інфінітив</code> звучить стисло, професійно та підходить до будь-якої особи!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Сарагоса: на прийомі в іспанській стоматологічній клініці.",
+        "altText": "Ілюстрація до уроку про візит до стоматолога в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "У стоматологічній клініці в Іспанії: огляд, рентген і лікування",
+      "notes": [
+        "В Іспанії державна медицина (<code>Seguridad Social</code>) зазвичай покриває для дорослих лише базовий огляд і видалення зуба, тому для <code>limpieza dental</code> (професійної чистки) або <code>empaste</code> (пломби) майже всі звертаються до приватної клініки (<code>clínica dental</code>).",
+        "На першому візиті стоматолог (<code>el/la dentista</code>) спочатку робить огляд (<code>una revisión</code>) і часто — знімок (<code>una radiografía</code>), щоб перевірити, чи глибокий карієс (<code>la caries</code> — слово <strong>жіночого роду</strong>, незмінне в однині й множині: <code>una caries / dos caries</code>!).",
+        "Перед лікуванням лікар зазвичай запитує, чи потрібна місцева анестезія: <code>¿Te pongo anestesia local?</code> («Поставити тобі місцеву анестезію?»). Після процедури можуть порадити не їсти, доки не мине дія знеболення (<code>hasta que se pase el efecto de la anestesia</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап візиту",
+            "Фраза лікаря або пацієнта (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Огляд",
+              "Abre bien la boca y dime dónde te duele.",
+              "Відкрий широко рот і скажи, де тобі болить."
+            ],
+            [
+              "Діагностика",
+              "Vamos a hacer una radiografía para ver la raíz.",
+              "Зробимо рентген, щоб подивитися на корінь."
+            ],
+            [
+              "Діагноз",
+              "Tienes una caries pequeña; hace falta un empaste.",
+              "У тебе невеликий карієс; потрібна пломба."
+            ],
+            [
+              "Знеболення",
+              "Te pongo un poco de anestesia local y no vas a notar nada.",
+              "Поставлю трохи місцевої анестезії, і ти нічого не відчуєш."
+            ],
+            [
+              "Профілактика",
+              "Conviene hacer una limpieza dental una vez al año.",
+              "Варто робити професійну чистку зубів раз на рік."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero pedir cita para una revisión y una limpieza dental.",
+          "Я хочу записатися на огляд і професійну чистку зубів.",
+          "",
+          "/ˈkjeɾo peˈðiɾ ˈθita ˈpaɾa ˈuna reβiˈsjon i ˈuna limˈpjeθa ðenˈtal/"
+        ],
+        [
+          "El dentista me ha hecho una radiografía y ha visto una caries.",
+          "Стоматолог зробив мені рентген і побачив карієс.",
+          "",
+          "/el ðenˈtista me ˈa ˈetʃo ˈuna raðjoɣɾaˈfia i ˈa ˈβisto ˈuna ˈkaɾjes/"
+        ],
+        [
+          "Por favor, póngame anestesia local porque soy muy sensible al dolor.",
+          "Будь ласка, зробіть мені місцеву анестезію, бо я дуже чутливий до болю.",
+          "",
+          "/poɾ faˈβoɾ ˈpoŋɡame anesˈtesja loˈkal ˈpoɾke ˈsoj muj senˈsiβle al doˈloɾ/"
+        ],
+        [
+          "Con el empaste nuevo ya no me duele nada al masticar.",
+          "Із новою пломбою мені вже зовсім не боляче жувати.",
+          "",
+          "/kon el emˈpaste ˈnweβo ˈʝa ˈno me ˈðwele ˈnaða al mastiˈkaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно з родом: «la caries» і «el/la dentista»",
+        "body": "Слово <code>caries</code> завжди закінчується на <code>-s</code>, але в однині вживається з жіночим артиклем <code><strong>una caries</strong></code> (множина: <code>dos caries</code>). А слово <code>dentista</code> має одну форму для обох родів — змінюється лише артикль: <code>el dentista / la dentista</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 ключових слів для стоматологічної клініки",
+      "notes": [
+        "Базова лексика, яка допоможе без стресу пройти огляд, пломбування або чистку зубів в Іспанії.",
+        "Звертайте увагу на кастильський звук <code>/θ/</code> у словах <code>las encías</code>, <code>la limpieza</code>, <code>el cepillo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la clínica dental",
+              "стоматологічна клініка",
+              "ім. ж. р.",
+              "/la ˈklinika ðenˈtal/",
+              "Voy a una clínica dental cerca de casa."
+            ],
+            [
+              "el dolor de muelas",
+              "зубний біль",
+              "ім. ч. р.",
+              "/el doˈloɾ ðe ˈmwelas/",
+              "Tengo un dolor de muelas muy molesto."
+            ],
+            [
+              "la muela",
+              "кутній зуб",
+              "ім. ж. р.",
+              "/la ˈmwela/",
+              "Me duele una muela del lado derecho."
+            ],
+            [
+              "el diente",
+              "зуб (передній / загалом)",
+              "ім. ч. р.",
+              "/el ˈdjente/",
+              "Se me ha roto un poco este diente."
+            ],
+            [
+              "las encías",
+              "ясна",
+              "ім. ж. р. мн.",
+              "/las enˈθias/",
+              "Tengo las encías un poco inflamadas."
+            ],
+            [
+              "la caries",
+              "карієс",
+              "ім. ж. р.",
+              "/la ˈkaɾjes/",
+              "Tienes una caries pequeña en esta muela."
+            ],
+            [
+              "el empaste",
+              "пломба",
+              "ім. ч. р.",
+              "/el emˈpaste/",
+              "Hoy te hacemos el empaste en media hora."
+            ],
+            [
+              "la limpieza dental",
+              "професійна чистка зубів",
+              "ім. ж. р.",
+              "/la limˈpjeθa ðenˈtal/",
+              "Quiero pedir cita para una limpieza dental."
+            ],
+            [
+              "la radiografía",
+              "рентгенівський знімок",
+              "ім. ж. р.",
+              "/la raðjoɣɾaˈfia/",
+              "Primero hacemos una radiografía rápida."
+            ],
+            [
+              "la anestesia local",
+              "місцева анестезія",
+              "ім. ж. р.",
+              "/la anesˈtesja loˈkal/",
+              "Con anestesia local no sientes ningún dolor."
+            ],
+            [
+              "la sensibilidad",
+              "чутливість (зубів)",
+              "ім. ж. р.",
+              "/la sensiβiliˈðað/",
+              "Tengo sensibilidad al beber café caliente."
+            ],
+            [
+              "masticar",
+              "жувати",
+              "дієсл. (-ar)",
+              "/mastiˈkaɾ/",
+              "Me molesta un poco al masticar."
+            ],
+            [
+              "el cepillo de dientes",
+              "зубна щітка",
+              "ім. ч. р.",
+              "/el θeˈpiʎo ðe ˈdjentes/",
+              "Usa un cepillo de dientes suave."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La dentista me recomendó un cepillo suave para proteger las encías.",
+          "Стоматологиня порадила мені м’яку щітку, щоб захистити ясна.",
+          "",
+          "/la ðenˈtista me rekomenˈdo un θeˈpiʎo ˈswaβe ˈpaɾa pɾoteˈxeɾ las enˈθias/"
+        ],
+        [
+          "¿Cuánto cuesta un empaste y una limpieza dental en esta clínica?",
+          "Скільки коштують пломба і чистка зубів у цій клініці?",
+          "",
+          "/ˈkwanto ˈkwesta un emˈpaste i ˈuna limˈpjeθa ðenˈtal en ˈesta ˈklinika/"
+        ],
+        [
+          "No comas nada durante dos horas después de la anestesia local.",
+          "Не їж нічого протягом двох годин після місцевої анестезії.",
+          "",
+          "/ˈno ˈkomas ˈnaða ðuˈɾante ˈdos ˈoɾas desˈpwes ðe la anesˈtesja loˈkal/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У клініці в Сарагосі — «Болить зуб від холодного»",
+      "notes": [
+        "Софія прийшла до стоматологічної клініки в центрі Сарагоси через чутливість кутнього зуба. Зверніть увагу на спокійний, доброзичливий тон іспанської лікарки."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dra. Navarro",
+          "target": "Hola, Sofía, pasa y siéntate. Cuéntame, ¿qué te trae hoy por aquí?",
+          "translation": "Привіт, Софіє, заходь і сідай. Розкажи, що тебе сьогодні привело?",
+          "note": "<code>¿Qué te trae por aquí?</code> — дуже природне привітне запитання на прийомі в Іспанії."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Hola, doctora. Desde hace una semana tengo dolor de muelas en el lado izquierdo, sobre todo al beber algo frío.",
+          "translation": "Доброго дня, лікарко. Уже тиждень у мене болить зуб з лівого боку, особливо коли п’ю щось холодне.",
+          "note": "<code>Tener dolor de muelas</code> + <code>al beber algo frío</code>."
+        },
+        {
+          "speaker": "Dra. Navarro",
+          "target": "¿Tienes sensibilidad también al masticar o al tomar algo dulce? ¿Te sangran las encías?",
+          "translation": "У тебе є чутливість також під час жування або від солодкого? Ясна не кровоточать?",
+          "note": "Уточнення симптомів через <code>al masticar / al tomar</code> та <code>sangrar las encías</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Al masticar me molesta un poco, sí. Las encías están bien, no me sangran.",
+          "translation": "Під час жування трохи турбує, так. Ясна в порядку, не кровоточать.",
+          "note": "<code>Me molesta un poco</code> — м’який опис дискомфорту («трохи турбує»)."
+        },
+        {
+          "speaker": "Dra. Navarro",
+          "target": "Vale, vamos a echar un vistazo y hacemos una radiografía rápida. Abre bien la boca… Ya lo veo: tienes una caries pequeña en la penúltima muela.",
+          "translation": "Добре, подивимося і зробимо швидкий рентген. Відкрий широко рот… Уже бачу: у тебе невеликий карієс на передостанньому кутньому зубі.",
+          "note": "<code>Echar un vistazo</code> («поглянути») + <code>una caries pequeña</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Uf, menos mal que no es grave. ¿Necesito un empaste hoy? ¿Duele mucho?",
+          "translation": "Ох, добре, що нічого серйозного. Мені сьогодні потрібна пломба? Це дуже боляче?",
+          "note": "<code>Menos mal que…</code> («на щастя / добре, що…»)."
+        },
+        {
+          "speaker": "Dra. Navarro",
+          "target": "Nada de dolor, tranquila. Te pongo un poco de anestesia local, hacemos el empaste en veinte minutos y, si quieres, la semana que viene te hacemos una limpieza dental.",
+          "translation": "Ніякого болю, не хвилюйся. Поставлю трохи місцевої анестезії, зробимо пломбу за двадцять хвилин, а якщо хочеш, наступного тижня зробимо чистку зубів.",
+          "note": "<code>Anestesia local</code> + <code>hacer un empaste</code> + <code>limpieza dental</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Стоматологія в Іспанії: «presupuesto sin compromiso»",
+        "body": "У приватних клініках Іспанії (зокрема в Сарагосі, Мадриді чи Валенсії) перший огляд та попередній кошторис (<code>presupuesto</code>) часто безкоштовні. Цілком нормально перед лікуванням запитати: <code>¿Me pueden dar un presupuesto antes de empezar?</code> («Чи можете дати мені кошторис перед початком?»)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la clínica dental",
+      "el dolor de muelas",
+      "la muela",
+      "las encías",
+      "la caries",
+      "el empaste",
+      "la limpieza dental",
+      "la radiografía",
+      "la anestesia local",
+      "la sensibilidad",
+      "masticar",
+      "al beber algo frío"
+    ],
+    "gaps": [
+      {
+        "prompt": "Me duele mucho esta muela ___ beber algo frío. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Перед інфінітивом для позначення моменту дії ставимо злиття <code>a + el = al</code>.",
+        "explanation": "Конструкція <code>al + інфінітив</code>: <code>Me duele al beber algo frío</code>."
+      },
+      {
+        "prompt": "El dentista ha encontrado una ___ pequeña y va a arreglarla hoy. (карієс)",
+        "solution": "caries",
+        "accepted": [
+          "caries"
+        ],
+        "hint": "Іменник жіночого роду, який закінчується на <code>-s</code> навіть в однині.",
+        "explanation": "<code>Una caries</code> — правильна форма однини."
+      },
+      {
+        "prompt": "Necesito un ___ porque el diente tiene un pequeño agujero. (пломба)",
+        "solution": "empaste",
+        "accepted": [
+          "empaste"
+        ],
+        "hint": "Іменник чоловічого роду, що означає стоматологічну пломбу.",
+        "explanation": "<code>Un empaste</code> («пломба») використовується з дієсловом <code>hacer</code> або <code>poner</code>."
+      },
+      {
+        "prompt": "No puedo comer helado porque tengo mucha ___ al frío. (чутливість)",
+        "solution": "sensibilidad",
+        "accepted": [
+          "sensibilidad"
+        ],
+        "hint": "Слово жіночого роду від прикметника <code>sensible</code>.",
+        "explanation": "<code>Tener sensibilidad al frío</code> — стандартний вираз для чутливості зубів."
+      },
+      {
+        "prompt": "Antes de empezar, el dentista me va a hacer una ___ para ver la raíz. (рентген)",
+        "solution": "radiografía",
+        "accepted": [
+          "radiografía",
+          "radiografia"
+        ],
+        "hint": "Медичний знімок (жіночий рід, наголос на <code>í</code>).",
+        "explanation": "<code>Hacer una radiografía</code> — «зробити рентген»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене болить кутній зуб, коли я п’ю щось холодне.",
+        "solution": "Me duele la muela al beber algo frío.",
+        "accepted": [
+          "Me duele la muela al beber algo frío.",
+          "Me duele una muela al beber algo frío.",
+          "Me duele la muela al beber algo frío"
+        ],
+        "hint": "Використайте <code>me duele la muela</code> + <code>al beber algo frío</code>.",
+        "explanation": "Класична конструкція <code>doler + al + інфінітив</code>."
+      },
+      {
+        "prompt": "Я хочу записатися на професійну чистку зубів.",
+        "solution": "Quiero pedir cita para una limpieza dental.",
+        "accepted": [
+          "Quiero pedir cita para una limpieza dental.",
+          "Quisiera pedir cita para una limpieza dental.",
+          "Quiero pedir cita para una limpieza dental"
+        ],
+        "hint": "<code>Pedir cita para</code> + <code>una limpieza dental</code>.",
+        "explanation": "Стандартна фраза для запису до стоматологічної клініки в Іспанії."
+      },
+      {
+        "prompt": "У мене сильна чутливість і кровоточать ясна.",
+        "solution": "Tengo mucha sensibilidad y me sangran las encías.",
+        "accepted": [
+          "Tengo mucha sensibilidad y me sangran las encías.",
+          "Tengo sensibilidad y me sangran las encías.",
+          "Tengo mucha sensibilidad y me sangran las encías"
+        ],
+        "hint": "<code>Tener mucha sensibilidad</code> + <code>me sangran las encías</code>.",
+        "explanation": "<code>Las encías</code> вживається у множині → <code>me sangran</code>."
+      },
+      {
+        "prompt": "Мені потрібна місцева анестезія для пломби.",
+        "solution": "Necesito anestesia local para el empaste.",
+        "accepted": [
+          "Necesito anestesia local para el empaste.",
+          "Necesito anestesia local para un empaste.",
+          "Necesito anestesia local para el empaste"
+        ],
+        "hint": "<code>Necesito anestesia local</code> + <code>para el empaste</code>.",
+        "explanation": "Після <code>necesitar</code> слово <code>anestesia local</code> вживається без артикля."
+      },
+      {
+        "prompt": "У мене зубний біль із учорашнього дня.",
+        "solution": "Tengo dolor de muelas desde ayer.",
+        "accepted": [
+          "Tengo dolor de muelas desde ayer.",
+          "Me duele la muela desde ayer.",
+          "Tengo dolor de muelas desde ayer"
+        ],
+        "hint": "<code>Tener dolor de muelas</code> + <code>desde ayer</code>.",
+        "explanation": "<code>Dolor de muelas</code> — сталий іспанський вираз для «зубного болю»."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Симптоми та тригери болю",
+      "items": [
+        {
+          "term": "Me duele la muela al beber algo frío / al masticar",
+          "meaning": "У мене болить зуб, коли п’ю холодне / жую"
+        },
+        {
+          "term": "tener dolor de muelas · tener sensibilidad al frío",
+          "meaning": "мати зубний біль · мати чутливість до холодного"
+        },
+        {
+          "term": "me sangran las encías · encías inflamadas",
+          "meaning": "у мене кровоточать ясна · запалені ясна"
+        },
+        {
+          "term": "me molesta un poco",
+          "meaning": "мені трохи докучає / заважає"
+        }
+      ]
+    },
+    {
+      "title": "Процедури в клініці",
+      "items": [
+        {
+          "term": "la clínica dental · el/la dentista",
+          "meaning": "стоматологічна клініка · стоматолог"
+        },
+        {
+          "term": "una revisión · una radiografía",
+          "meaning": "огляд · рентгенівський знімок"
+        },
+        {
+          "term": "una caries · un empaste · una limpieza dental",
+          "meaning": "карієс · пломба · професійна чистка зубів"
+        },
+        {
+          "term": "la anestesia local · el presupuesto",
+          "meaning": "місцева анестезія · кошторис лікування"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть найприродніший варіант фрази «У мене болить зуб, коли я жую»:",
+      "options": [
+        "Me duele la muela en masticar.",
+        "Me duele la muela al masticar.",
+        "Me duele la muela por masticar.",
+        "Me duelen la muela al masticar."
+      ],
+      "answer": 1,
+      "why": "Для опису тригера болю в момент дії іспанська використовує <code>al + інфінітив</code>: <code>al masticar</code>."
+    },
+    {
+      "prompt": "Який артикль правильний зі словом «caries» в однині?",
+      "options": [
+        "un caries",
+        "el caries",
+        "una caries",
+        "uno caries"
+      ],
+      "answer": 2,
+      "why": "Слово <code>caries</code> жіночого роду і має незмінну форму на <code>-s</code>: <code>una caries</code> (однина), <code>dos caries</code> (множина)."
+    },
+    {
+      "prompt": "Що означає процедура «un empaste» в іспанській стоматологічній клініці?",
+      "options": [
+        "Видалення зуба",
+        "Пломбування / пломба",
+        "Відбілювання зубів",
+        "Рентген щелепи"
+      ],
+      "answer": 1,
+      "why": "<code>El empaste</code> — це пломба (<code>hacer / poner un empaste</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Tengo mucha ___ al beber agua fría.»",
+      "options": [
+        "radiografía",
+        "limpieza",
+        "sensibilidad",
+        "anestesia"
+      ],
+      "answer": 2,
+      "why": "<code>Tener sensibilidad al frío / al beber agua fría</code> означає «мати чутливість зубів»."
+    },
+    {
+      "prompt": "Як ввічливо попросити в клініці попередній кошторис перед лікуванням?",
+      "options": [
+        "¿Me pueden dar un presupuesto antes de empezar?",
+        "¿Me pueden dar una receta de muelas?",
+        "¿Me pueden hacer un empaste gratis?",
+        "¿Cuándo se cierra la farmacia?"
+      ],
+      "answer": 0,
+      "why": "<code>Un presupuesto</code> — кошторис вартості лікування, який у приватних клініках Іспанії зазвичай надають заздалегідь."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Сарагосі: Повідомлення до стоматологічної клініки",
+    "prompt": "<p>У вас уже кілька днів реагує кутній зуб на холодну воду, і ви хочете записатися в клініку в Сарагосі. Напишіть коротке повідомлення (5–7 речень) іспанською:</p><ol><li>Привітайтеся та попросіть запис (<code>pedir cita</code>) на огляд (<code>revisión</code>).</li><li>Опишіть біль і тригер через <code>al + інфінітив</code> і <code>tener sensibilidad</code>.</li><li>Запитайте, чи зможуть зробити <code>radiografía</code> та <code>empaste</code> або <code>limpieza dental</code>, і попросіть орієнтовний <code>presupuesto</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано конструкцію «al + інфінітив» (наприклад, al beber algo frío / al masticar) та tener sensibilidad.",
+      "Ужито щонайменше п’ять ключових слів уроку (clínica dental, dolor de muelas, caries, empaste, radiografía, limpieza dental, encías).",
+      "Повідомлення звучить ввічливо, чітко та відповідає рівню CEFR A2."
+    ]
+  }
+}

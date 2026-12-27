@@ -1,0 +1,600 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Describe toothache and pain triggers clearly at a Spanish dental clinic (<code>me duele la muela al beber algo frío, tengo sensibilidad</code>).",
+    "Understand essential dental terms in Spain: <code>caries, empaste, limpieza dental, encías, radiografía, anestesia local</code>.",
+    "Communicate confidently with a dentist about exams, numbing, and follow-up care."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pain Triggers: 'al + Infinitive' & 'tener sensibilidad'",
+      "notes": [
+        "When a tooth hurts, the dentist will immediately ask <em>when</em> it hurts. Spanish expresses this crisply with <code><strong>al + infinitive</strong></code> ('when doing / upon doing'): <code>Me duele <strong>al beber</strong> algo frío</code> ('It hurts when I drink something cold').",
+        "Notice the difference between <code><strong>el diente</strong></code> (front tooth, or tooth in general) and <code><strong>la muela</strong></code> (molar). In Spain, 'toothache' is almost always <code><strong>dolor de muelas</strong></code> (plural, no article) or <code>me duele una muela</code>.",
+        "To describe tooth or gum sensitivity, use <code><strong>tener sensibilidad</strong> a + noun</code> (<code>tengo sensibilidad al frío / al calor / al dulce</code>) or <code>me sangran las encías</code> ('my gums bleed')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pattern",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "doler + al + infinitive",
+              "Me duele la muela al masticar.",
+              "My molar hurts when I chew."
+            ],
+            [
+              "doler + al beber / comer",
+              "Me duele al beber algo muy frío.",
+              "It hurts when I drink something very cold."
+            ],
+            [
+              "tener sensibilidad a…",
+              "Tengo mucha sensibilidad al calor y al dulce.",
+              "I have strong sensitivity to hot and sweet things."
+            ],
+            [
+              "tener dolor de muelas",
+              "Tengo dolor de muelas desde el martes.",
+              "I've had a toothache since Tuesday."
+            ],
+            [
+              "sangrar + las encías",
+              "Me sangran las encías al cepillarme.",
+              "My gums bleed when I brush my teeth."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me duele esta muela de arriba al beber agua fría.",
+          "This upper molar hurts when I drink cold water.",
+          "",
+          "/me ˈðwele ˈesta ˈmwela ðe aˈriβa al βeˈβeɾ ˈaɣwa ˈfɾia/"
+        ],
+        [
+          "No puedo comer helado porque tengo mucha sensibilidad al frío.",
+          "I can't eat ice cream because I have strong sensitivity to cold.",
+          "",
+          "/ˈno ˈpweðo koˈmeɾ eˈlaðo ˈpoɾke ˈteŋɡo ˈmutʃa sensiβiliˈðað al ˈfɾio/"
+        ],
+        [
+          "Me duele la mandíbula al masticar pan duro o frutos secos.",
+          "My jaw hurts when I chew hard bread or nuts.",
+          "",
+          "/me ˈðwele la manˈdiβula al mastiˈkaɾ ˈpan ˈduɾo o ˈfɾutos ˈsekos/"
+        ],
+        [
+          "¿Os duelen las encías al usar el hilo dental?",
+          "Do your gums hurt when you use dental floss?",
+          "",
+          "/os ˈðwelen las enˈθias al uˈsaɾ el ˈilo ðenˈtal/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'Al + Infinitive' Beats Wordy Clauses",
+        "body": "In Spanish, <code>Me duele <strong>al masticar</strong></code> sounds far more natural than <code>Me duele cuando yo mastico</code>. The <code>al + infinitive</code> pattern is concise, idiomatic, and works with any subject!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Zaragoza: visiting a Spanish dental clinic with confidence.",
+        "altText": "Illustration for the lesson on visiting a dentist in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "At a Spanish Dental Clinic: Checkup, X-Ray & Treatment",
+      "notes": [
+        "In Spain, public healthcare (<code>Seguridad Social</code>) typically covers only basic exams and extractions for adults, so almost everyone visits a private <code>clínica dental</code> for a <code>limpieza dental</code> (cleaning) or <code>empaste</code> (filling).",
+        "At your first visit, the dentist (<code>el/la dentista</code>) performs a checkup (<code>una revisión</code>) and often takes an X-ray (<code>una radiografía</code>) to check how deep a cavity is (<code>la caries</code>—note it is <strong>feminine</strong> and stays the same in singular and plural: <code>una caries / dos caries</code>!).",
+        "Before starting treatment, the dentist usually offers local anesthetic: <code>¿Te pongo anestesia local?</code> ('Shall I give you local anesthesia?'). Afterward they may advise waiting to eat until the numbness wears off (<code>hasta que se pase el efecto de la anestesia</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Stage",
+            "Doctor or Patient Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Exam",
+              "Abre bien la boca y dime dónde te duele.",
+              "Open wide and tell me where it hurts."
+            ],
+            [
+              "Diagnostics",
+              "Vamos a hacer una radiografía para ver la raíz.",
+              "Let's take an X-ray to check the root."
+            ],
+            [
+              "Diagnosis",
+              "Tienes una caries pequeña; hace falta un empaste.",
+              "You have a small cavity; you need a filling."
+            ],
+            [
+              "Numbing",
+              "Te pongo un poco de anestesia local y no vas a notar nada.",
+              "I'll give you a little local anesthetic and you won't feel a thing."
+            ],
+            [
+              "Prevention",
+              "Conviene hacer una limpieza dental una vez al año.",
+              "It's a good idea to get a dental cleaning once a year."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero pedir cita para una revisión y una limpieza dental.",
+          "I'd like to book an appointment for a checkup and a dental cleaning.",
+          "",
+          "/ˈkjeɾo peˈðiɾ ˈθita ˈpaɾa ˈuna reβiˈsjon i ˈuna limˈpjeθa ðenˈtal/"
+        ],
+        [
+          "El dentista me ha hecho una radiografía y ha visto una caries.",
+          "The dentist took an X-ray and spotted a cavity.",
+          "",
+          "/el ðenˈtista me ˈa ˈetʃo ˈuna raðjoɣɾaˈfia i ˈa ˈβisto ˈuna ˈkaɾjes/"
+        ],
+        [
+          "Por favor, póngame anestesia local porque soy muy sensible al dolor.",
+          "Please give me local anesthesia because I'm very sensitive to pain.",
+          "",
+          "/poɾ faˈβoɾ ˈpoŋɡame anesˈtesja loˈkal ˈpoɾke ˈsoj muj senˈsiβle al doˈloɾ/"
+        ],
+        [
+          "Con el empaste nuevo ya no me duele nada al masticar.",
+          "With the new filling it doesn't hurt at all when I chew.",
+          "",
+          "/kon el emˈpaste ˈnweβo ˈʝa ˈno me ˈðwele ˈnaða al mastiˈkaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch the Gender: 'la caries' & 'el/la dentista'",
+        "body": "<code>Caries</code> always ends in <code>-s</code>, yet takes a feminine singular article: <code><strong>una caries</strong></code> (plural: <code>dos caries</code>). Meanwhile, <code>dentista</code> has one form for both genders—only the article changes: <code>el dentista / la dentista</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 13 Essential Words for the Dental Clinic",
+      "notes": [
+        "Core vocabulary so you can handle a checkup, filling, or cleaning in Spain without stress.",
+        "Pay attention to the Castilian <code>/θ/</code> sound in <code>las encías</code>, <code>la limpieza</code>, and <code>el cepillo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la clínica dental",
+              "dental clinic",
+              "noun (f.)",
+              "/la ˈklinika ðenˈtal/",
+              "Voy a una clínica dental cerca de casa."
+            ],
+            [
+              "el dolor de muelas",
+              "toothache",
+              "noun (m.)",
+              "/el doˈloɾ ðe ˈmwelas/",
+              "Tengo un dolor de muelas muy molesto."
+            ],
+            [
+              "la muela",
+              "molar (back tooth)",
+              "noun (f.)",
+              "/la ˈmwela/",
+              "Me duele una muela del lado derecho."
+            ],
+            [
+              "el diente",
+              "tooth (front / general)",
+              "noun (m.)",
+              "/el ˈdjente/",
+              "Se me ha roto un poco este diente."
+            ],
+            [
+              "las encías",
+              "gums",
+              "noun (f. pl.)",
+              "/las enˈθias/",
+              "Tengo las encías un poco inflamadas."
+            ],
+            [
+              "la caries",
+              "cavity / tooth decay",
+              "noun (f.)",
+              "/la ˈkaɾjes/",
+              "Tienes una caries pequeña en esta muela."
+            ],
+            [
+              "el empaste",
+              "filling",
+              "noun (m.)",
+              "/el emˈpaste/",
+              "Hoy te hacemos el empaste en media hora."
+            ],
+            [
+              "la limpieza dental",
+              "dental cleaning",
+              "noun (f.)",
+              "/la limˈpjeθa ðenˈtal/",
+              "Quiero pedir cita para una limpieza dental."
+            ],
+            [
+              "la radiografía",
+              "X-ray",
+              "noun (f.)",
+              "/la raðjoɣɾaˈfia/",
+              "Primero hacemos una radiografía rápida."
+            ],
+            [
+              "la anestesia local",
+              "local anesthesia",
+              "noun (f.)",
+              "/la anesˈtesja loˈkal/",
+              "Con anestesia local no sientes ningún dolor."
+            ],
+            [
+              "la sensibilidad",
+              "sensitivity (tooth)",
+              "noun (f.)",
+              "/la sensiβiliˈðað/",
+              "Tengo sensibilidad al beber café caliente."
+            ],
+            [
+              "masticar",
+              "to chew",
+              "verb (-ar)",
+              "/mastiˈkaɾ/",
+              "Me molesta un poco al masticar."
+            ],
+            [
+              "el cepillo de dientes",
+              "toothbrush",
+              "noun (m.)",
+              "/el θeˈpiʎo ðe ˈdjentes/",
+              "Usa un cepillo de dientes suave."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La dentista me recomendó un cepillo suave para proteger las encías.",
+          "The dentist recommended a soft toothbrush to protect my gums.",
+          "",
+          "/la ðenˈtista me rekomenˈdo un θeˈpiʎo ˈswaβe ˈpaɾa pɾoteˈxeɾ las enˈθias/"
+        ],
+        [
+          "¿Cuánto cuesta un empaste y una limpieza dental en esta clínica?",
+          "How much do a filling and a dental cleaning cost at this clinic?",
+          "",
+          "/ˈkwanto ˈkwesta un emˈpaste i ˈuna limˈpjeθa ðenˈtal en ˈesta ˈklinika/"
+        ],
+        [
+          "No comas nada durante dos horas después de la anestesia local.",
+          "Don't eat anything for two hours after the local anesthesia.",
+          "",
+          "/ˈno ˈkomas ˈnaða ðuˈɾante ˈdos ˈoɾas desˈpwes ðe la anesˈtesja loˈkal/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Clinic in Zaragoza — 'My Tooth Hurts with Cold Drinks'",
+      "notes": [
+        "Sofía visits a dental clinic in central Zaragoza because of a sensitive molar. Notice the calm, reassuring tone of the Spanish dentist."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dra. Navarro",
+          "target": "Hola, Sofía, pasa y siéntate. Cuéntame, ¿qué te trae hoy por aquí?",
+          "translation": "Hi, Sofía, come in and have a seat. Tell me, what brings you in today?",
+          "note": "<code>¿Qué te trae por aquí?</code> is a warm, natural greeting at appointments in Spain."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Hola, doctora. Desde hace una semana tengo dolor de muelas en el lado izquierdo, sobre todo al beber algo frío.",
+          "translation": "Hello, doctor. For a week I've had a toothache on the left side, especially when I drink something cold.",
+          "note": "<code>Tener dolor de muelas</code> + <code>al beber algo frío</code>."
+        },
+        {
+          "speaker": "Dra. Navarro",
+          "target": "¿Tienes sensibilidad también al masticar o al tomar algo dulce? ¿Te sangran las encías?",
+          "translation": "Do you also feel sensitivity when chewing or having something sweet? Do your gums bleed?",
+          "note": "Checking triggers with <code>al masticar / al tomar</code> and <code>sangrar las encías</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Al masticar me molesta un poco, sí. Las encías están bien, no me sangran.",
+          "translation": "When I chew it bothers me a little, yes. My gums are fine, they don't bleed.",
+          "note": "<code>Me molesta un poco</code> expresses mild discomfort naturally."
+        },
+        {
+          "speaker": "Dra. Navarro",
+          "target": "Vale, vamos a echar un vistazo y hacemos una radiografía rápida. Abre bien la boca… Ya lo veo: tienes una caries pequeña en la penúltima muela.",
+          "translation": "Okay, let's take a look and do a quick X-ray. Open wide… I see it now: you have a small cavity on your second-to-last molar.",
+          "note": "<code>Echar un vistazo</code> ('take a look') + <code>una caries pequeña</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Uf, menos mal que no es grave. ¿Necesito un empaste hoy? ¿Duele mucho?",
+          "translation": "Phew, thank goodness it's not serious. Do I need a filling today? Does it hurt much?",
+          "note": "<code>Menos mal que…</code> ('thank goodness that…')."
+        },
+        {
+          "speaker": "Dra. Navarro",
+          "target": "Nada de dolor, tranquila. Te pongo un poco de anestesia local, hacemos el empaste en veinte minutos y, si quieres, la semana que viene te hacemos una limpieza dental.",
+          "translation": "No pain at all, don't worry. I'll give you a bit of local anesthetic, we'll do the filling in twenty minutes, and if you like, next week we'll do a dental cleaning.",
+          "note": "<code>Anestesia local</code> + <code>hacer un empaste</code> + <code>limpieza dental</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Dental Care in Spain: 'presupuesto sin compromiso'",
+        "body": "At private clinics across Spain (including Zaragoza, Madrid, and Valencia), an initial checkup and written quote (<code>presupuesto</code>) are often free. It is completely normal to ask beforehand: <code>¿Me pueden dar un presupuesto antes de empezar?</code> ('Can you give me a quote before we start?')."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la clínica dental",
+      "el dolor de muelas",
+      "la muela",
+      "las encías",
+      "la caries",
+      "el empaste",
+      "la limpieza dental",
+      "la radiografía",
+      "la anestesia local",
+      "la sensibilidad",
+      "masticar",
+      "al beber algo frío"
+    ],
+    "gaps": [
+      {
+        "prompt": "Me duele mucho esta muela ___ beber algo frío. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Before an infinitive expressing when pain happens, contract <code>a + el = al</code>.",
+        "explanation": "Pattern <code>al + infinitive</code>: <code>Me duele al beber algo frío</code>."
+      },
+      {
+        "prompt": "El dentista ha encontrado una ___ pequeña y va a arreglarla hoy. (cavity)",
+        "solution": "caries",
+        "accepted": [
+          "caries"
+        ],
+        "hint": "Feminine noun that ends in <code>-s</code> even in the singular.",
+        "explanation": "<code>Una caries</code> is the correct singular form."
+      },
+      {
+        "prompt": "Necesito un ___ porque el diente tiene un pequeño agujero. (filling)",
+        "solution": "empaste",
+        "accepted": [
+          "empaste"
+        ],
+        "hint": "Masculine noun meaning a dental filling.",
+        "explanation": "<code>Un empaste</code> ('a filling') pairs with <code>hacer</code> or <code>poner</code>."
+      },
+      {
+        "prompt": "No puedo comer helado porque tengo mucha ___ al frío. (sensitivity)",
+        "solution": "sensibilidad",
+        "accepted": [
+          "sensibilidad"
+        ],
+        "hint": "Feminine noun derived from the adjective <code>sensible</code>.",
+        "explanation": "<code>Tener sensibilidad al frío</code> is the standard phrase for tooth sensitivity."
+      },
+      {
+        "prompt": "Antes de empezar, el dentista me va a hacer una ___ para ver la raíz. (X-ray)",
+        "solution": "radiografía",
+        "accepted": [
+          "radiografía",
+          "radiografia"
+        ],
+        "hint": "Medical scan (feminine noun, accent on <code>í</code>).",
+        "explanation": "<code>Hacer una radiografía</code> means 'to take an X-ray'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My molar hurts when I drink something cold.",
+        "solution": "Me duele la muela al beber algo frío.",
+        "accepted": [
+          "Me duele la muela al beber algo frío.",
+          "Me duele una muela al beber algo frío.",
+          "Me duele la muela al beber algo frío"
+        ],
+        "hint": "Use <code>me duele la muela</code> + <code>al beber algo frío</code>.",
+        "explanation": "Classic <code>doler + al + infinitive</code> construction."
+      },
+      {
+        "prompt": "I want to book an appointment for a dental cleaning.",
+        "solution": "Quiero pedir cita para una limpieza dental.",
+        "accepted": [
+          "Quiero pedir cita para una limpieza dental.",
+          "Quisiera pedir cita para una limpieza dental.",
+          "Quiero pedir cita para una limpieza dental"
+        ],
+        "hint": "<code>Pedir cita para</code> + <code>una limpieza dental</code>.",
+        "explanation": "Standard phrase for booking an appointment at a Spanish dental clinic."
+      },
+      {
+        "prompt": "I have strong sensitivity and my gums bleed.",
+        "solution": "Tengo mucha sensibilidad y me sangran las encías.",
+        "accepted": [
+          "Tengo mucha sensibilidad y me sangran las encías.",
+          "Tengo sensibilidad y me sangran las encías.",
+          "Tengo mucha sensibilidad y me sangran las encías"
+        ],
+        "hint": "<code>Tener mucha sensibilidad</code> + <code>me sangran las encías</code>.",
+        "explanation": "<code>Las encías</code> is plural, so use <code>me sangran</code>."
+      },
+      {
+        "prompt": "I need local anesthesia for the filling.",
+        "solution": "Necesito anestesia local para el empaste.",
+        "accepted": [
+          "Necesito anestesia local para el empaste.",
+          "Necesito anestesia local para un empaste.",
+          "Necesito anestesia local para el empaste"
+        ],
+        "hint": "<code>Necesito anestesia local</code> + <code>para el empaste</code>.",
+        "explanation": "After <code>necesitar</code>, <code>anestesia local</code> is used without an article."
+      },
+      {
+        "prompt": "I have had a toothache since yesterday.",
+        "solution": "Tengo dolor de muelas desde ayer.",
+        "accepted": [
+          "Tengo dolor de muelas desde ayer.",
+          "Me duele la muela desde ayer.",
+          "Tengo dolor de muelas desde ayer"
+        ],
+        "hint": "<code>Tener dolor de muelas</code> + <code>desde ayer</code>.",
+        "explanation": "<code>Dolor de muelas</code> is the fixed Spanish expression for 'toothache'."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Pain Symptoms & Triggers",
+      "items": [
+        {
+          "term": "Me duele la muela al beber algo frío / al masticar",
+          "meaning": "My molar hurts when drinking something cold / chewing"
+        },
+        {
+          "term": "tener dolor de muelas · tener sensibilidad al frío",
+          "meaning": "to have a toothache · to have cold sensitivity"
+        },
+        {
+          "term": "me sangran las encías · encías inflamadas",
+          "meaning": "my gums bleed · swollen gums"
+        },
+        {
+          "term": "me molesta un poco",
+          "meaning": "it bothers me a bit"
+        }
+      ]
+    },
+    {
+      "title": "Procedures at the Clinic",
+      "items": [
+        {
+          "term": "la clínica dental · el/la dentista",
+          "meaning": "dental clinic · dentist"
+        },
+        {
+          "term": "una revisión · una radiografía",
+          "meaning": "checkup · X-ray"
+        },
+        {
+          "term": "una caries · un empaste · una limpieza dental",
+          "meaning": "cavity · filling · dental cleaning"
+        },
+        {
+          "term": "la anestesia local · el presupuesto",
+          "meaning": "local anesthesia · cost estimate / quote"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the most natural Spanish translation of 'My molar hurts when I chew':",
+      "options": [
+        "Me duele la muela en masticar.",
+        "Me duele la muela al masticar.",
+        "Me duele la muela por masticar.",
+        "Me duelen la muela al masticar."
+      ],
+      "answer": 1,
+      "why": "Spanish expresses a pain trigger during an action using <code>al + infinitive</code>: <code>al masticar</code>."
+    },
+    {
+      "prompt": "Which article is correct with the singular noun 'caries'?",
+      "options": [
+        "un caries",
+        "el caries",
+        "una caries",
+        "uno caries"
+      ],
+      "answer": 2,
+      "why": "<code>Caries</code> is feminine and invariable: <code>una caries</code> (singular), <code>dos caries</code> (plural)."
+    },
+    {
+      "prompt": "What does 'un empaste' mean at a Spanish dental clinic?",
+      "options": [
+        "A tooth extraction",
+        "A dental filling",
+        "Teeth whitening",
+        "A jaw X-ray"
+      ],
+      "answer": 1,
+      "why": "<code>El empaste</code> means a filling (<code>hacer / poner un empaste</code>)."
+    },
+    {
+      "prompt": "Fill in the blank: «Tengo mucha ___ al beber agua fría.»",
+      "options": [
+        "radiografía",
+        "limpieza",
+        "sensibilidad",
+        "anestesia"
+      ],
+      "answer": 2,
+      "why": "<code>Tener sensibilidad al frío / al beber agua fría</code> means 'to have tooth sensitivity'."
+    },
+    {
+      "prompt": "How do you politely ask a clinic for a price estimate before starting treatment?",
+      "options": [
+        "¿Me pueden dar un presupuesto antes de empezar?",
+        "¿Me pueden dar una receta de muelas?",
+        "¿Me pueden hacer un empaste gratis?",
+        "¿Cuándo se cierra la farmacia?"
+      ],
+      "answer": 0,
+      "why": "<code>Un presupuesto</code> is a treatment quote, normally provided in advance at private clinics in Spain."
+    }
+  ],
+  "mission": {
+    "title": "Mission in Zaragoza: Messaging a Dental Clinic",
+    "prompt": "<p>Your molar has been reacting to cold water for a few days and you want to book a visit at a clinic in Zaragoza. Write a short message (5–7 sentences) in Spanish:</p><ol><li>Greet the clinic and ask to book an appointment (<code>pedir cita</code>) for a checkup (<code>revisión</code>).</li><li>Describe the pain and trigger using <code>al + infinitive</code> and <code>tener sensibilidad</code>.</li><li>Ask if they can do a <code>radiografía</code> and an <code>empaste</code> or <code>limpieza dental</code>, and request a rough <code>presupuesto</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses 'al + infinitive' (e.g., al beber algo frío / al masticar) and tener sensibilidad.",
+      "Includes at least five key lesson terms (clínica dental, dolor de muelas, caries, empaste, radiografía, limpieza dental, encías).",
+      "Reads politely, clearly, and naturally at CEFR A2 level."
+    ]
+  }
+}
