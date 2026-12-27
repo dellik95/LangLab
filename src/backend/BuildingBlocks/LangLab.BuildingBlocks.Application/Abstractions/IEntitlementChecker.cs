@@ -4,7 +4,11 @@ public sealed record UserEntitlementSnapshot(
     Guid UserId,
     string PlanCode,
     string PlanName,
-    IReadOnlyDictionary<string, bool> Entitlements);
+    IReadOnlyDictionary<string, bool> Entitlements)
+{
+    public bool HasEntitlement(string featureKey) =>
+        Entitlements.TryGetValue(featureKey, out var allowed) && allowed;
+}
 
 public sealed record EntitlementCheckResult(
     bool IsAllowed,

@@ -18,6 +18,7 @@ import {
   AI_AGENT_KEYS,
   AI_UI_LIMITS,
   formatCompactCount,
+  isAiAgentAvailable,
   isTokenQuotaExhausted,
   isTranslationQuotaExhausted,
   TRANSLATION_OPERATIONS,
@@ -60,7 +61,6 @@ export class AiTranslatorPage implements OnInit {
 
   private readonly learningLanguage = computed(() => this.session.learningContext()?.language ?? '');
   private readonly context = aiContext(this.learningLanguage);
-  protected readonly canExplain = computed(() => this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator));
   protected readonly activeTab = signal<string>('translator');
   protected readonly sourceLanguage = linkedSignal<TranslationLangCode>(() => this.context.key().locale);
   protected readonly targetLanguage = linkedSignal<TranslationLangCode>(() => this.context.key().language);
@@ -80,6 +80,12 @@ export class AiTranslatorPage implements OnInit {
   protected readonly quota = signal<AiQuotaSummaryDto | null>(null);
   protected readonly translationQuotaExhausted = computed(() => isTranslationQuotaExhausted(this.quota()));
   protected readonly tokenQuotaExhausted = computed(() => isTokenQuotaExhausted(this.quota()));
+  protected readonly canExplain = computed(
+    () =>
+      this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator) &&
+      isAiAgentAvailable(this.quota()) &&
+      !this.tokenQuotaExhausted(),
+  );
   private readonly historyResource = rxResource({
     params: () => this.activeTab() === 'history' ? this.session.sessionGeneration() : undefined,
     stream: () => this.aiApi.getHistory(AI_UI_LIMITS.historyDefaultLimit),

@@ -29,7 +29,11 @@ public sealed class TranslationCharacterQuotaChecker(
         var retryAfter = Math.Max(MinimumRetrySeconds, (int)Math.Ceiling((nextMonth - nowUtc).TotalSeconds));
 
         var snapshot = await entitlements.GetUserEntitlementsAsync(userId, cancellationToken);
-        var limit = limits.ForPlan(snapshot.PlanCode);
+        var effectivePlan = string.Equals(snapshot.PlanCode, PlanCodes.Free, StringComparison.OrdinalIgnoreCase)
+            && snapshot.HasEntitlement(EntitlementKeys.AiTranslator)
+            ? PlanCodes.Pro
+            : snapshot.PlanCode;
+        var limit = limits.ForPlan(effectivePlan);
         var used = await usageReader.GetUserMonthlyCharactersAsync(userId, monthStart, cancellationToken);
         var remaining = Math.Max(0L, limit - used);
 

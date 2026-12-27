@@ -2,6 +2,7 @@ using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Contracts;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Translation.Contracts;
 
@@ -14,8 +15,12 @@ public sealed class GetAiQuotaQueryHandler(
     IClock clock,
     IEntitlementChecker entitlements,
     TranslationLimits? translationLimits = null,
-    ITranslationUsageReader? translationUsage = null)
+    ITranslationUsageReader? translationUsage = null,
+    IAiAvailabilityChecker? availabilityChecker = null,
+    ITranslationOperations? translationOperations = null)
 {
+    private const string AiTranslationProviderName = "AI";
+
     public async Task<AiQuotaSummaryDto> HandleAsync(
         Guid userId,
         string agentKey = AiAgentKeys.Translator,
@@ -34,12 +39,18 @@ public sealed class GetAiQuotaQueryHandler(
         if (translationLimits is not null)
         {
             var access = await entitlements.GetUserEntitlementsAsync(userId, cancellationToken);
-            charLimit = translationLimits.ForPlan(access.PlanCode);
+            var effectivePlan = string.Equals(access.PlanCode, PlanCodes.Free, StringComparison.OrdinalIgnoreCase)
+                && access.HasEntitlement(EntitlementKeys.AiTranslator)
+                ? PlanCodes.Pro
+                : access.PlanCode;
+            charLimit = translationLimits.ForPlan(effectivePlan);
             usedChars = translationUsage is not null
                 ? await translationUsage.GetUserMonthlyCharactersAsync(userId, monthStart, cancellationToken)
                 : 0L;
         }
         var remainingChars = Math.Max(0L, charLimit - usedChars);
+
+        var isAvailable = await ResolveAvailabilityAsync(key, cancellationToken);
 
         return new AiQuotaSummaryDto(
             key,
@@ -56,6 +67,35 @@ public sealed class GetAiQuotaQueryHandler(
             charLimit,
             usedChars,
             remainingChars,
-            resetsAt);
+            resetsAt,
+            isAvailable);
+    }
+
+    private async Task<bool> ResolveAvailabilityAsync(string agentKey, CancellationToken cancellationToken)
+    {
+        var activeAgent = await repository.GetActiveAgentVersionAsync(agentKey, cancellationToken);
+        if (activeAgent is null)
+        {
+            return false;
+        }
+
+        if (availabilityChecker is not null && !await availabilityChecker.IsProviderAvailableAsync(cancellationToken))
+        {
+            return false;
+        }
+
+        if (string.Equals(agentKey, AiAgentKeys.Translator, StringComparison.OrdinalIgnoreCase)
+            && translationOperations is not null)
+        {
+            var statuses = await translationOperations.GetProviderStatusesAsync(cancellationToken);
+            var aiProvider = statuses.FirstOrDefault(
+                s => string.Equals(s.Name, AiTranslationProviderName, StringComparison.OrdinalIgnoreCase));
+            if (aiProvider is not null && (!aiProvider.Enabled || !aiProvider.Configured))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

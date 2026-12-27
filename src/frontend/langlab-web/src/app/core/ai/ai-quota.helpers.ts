@@ -50,6 +50,10 @@ export function isTokenQuotaExhausted(quota: AiQuotaSummaryDto | null): boolean 
   return quota !== null && quota.remainingTokens <= 0;
 }
 
+export function isAiAgentAvailable(quota: AiQuotaSummaryDto | null): boolean {
+  return quota !== null && quota.isAvailable !== false;
+}
+
 export function isTranslationQuotaExhausted(quota: AiQuotaSummaryDto | null): boolean {
   return (
     quota !== null &&

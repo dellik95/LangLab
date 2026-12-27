@@ -2,6 +2,7 @@ import type { AiQuotaSummaryDto } from './ai.models';
 import {
   AI_UI_LIMITS,
   formatCompactCount,
+  isAiAgentAvailable,
   isTokenQuotaExhausted,
   isTranslationQuotaExhausted,
 } from './ai-quota.helpers';
@@ -37,6 +38,13 @@ describe('ai-quota.helpers', () => {
     expect(isTranslationQuotaExhausted(null)).toBe(false);
     expect(isTranslationQuotaExhausted(makeQuota({ remainingTranslationCharacters: 10 }))).toBe(false);
     expect(isTranslationQuotaExhausted(makeQuota({ remainingTranslationCharacters: 0 }))).toBe(true);
+  });
+
+  it('detects AI runtime availability cleanly', () => {
+    expect(isAiAgentAvailable(null)).toBe(false);
+    expect(isAiAgentAvailable(makeQuota({ isAvailable: false }))).toBe(false);
+    expect(isAiAgentAvailable(makeQuota({ isAvailable: true }))).toBe(true);
+    expect(isAiAgentAvailable(makeQuota())).toBe(true);
   });
 
   it('formats compact counts using the configured threshold', () => {

@@ -47,6 +47,7 @@ public static class DependencyInjection
         var ai = configuration.GetSection(AiGatewayOptions.SectionName);
         services.AddOptionsWithValidateOnStart<AiGatewayOptions, ValidateAiGatewayOptions>().Bind(ai);
         services.AddSingleton<IAiGatewayOptions>(sp => sp.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
+        services.AddScoped<IAiAvailabilityChecker, AiAvailabilityChecker>();
         services.AddHttpClient<IAiRuntimeCatalog, AiRuntimeCatalog>(client => client.Timeout = TimeSpan.FromSeconds(2))
             .RemoveAllLoggers().ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
             {
