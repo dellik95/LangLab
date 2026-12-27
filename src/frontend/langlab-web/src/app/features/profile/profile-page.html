@@ -217,12 +217,14 @@
               {{ 'landing.feature2Desc' | t }}
             </p>
             <ul class="space-y-2.5 pt-1 text-xs sm:text-sm text-[var(--color-text-primary)]">
-              <li class="flex items-center gap-2.5">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary)] text-white" aria-hidden="true">
-                  <ll-icon name="check" [size]="12" />
-                </span>
-                <span>{{ model().levelCode }}</span>
-              </li>
+              @if (model().levelCode) {
+                <li class="flex items-center gap-2.5">
+                  <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary)] text-white" aria-hidden="true">
+                    <ll-icon name="check" [size]="12" />
+                  </span>
+                  <span>{{ model().levelCode }}</span>
+                </li>
+              }
               <li class="flex items-center gap-2.5">
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]" aria-hidden="true">
                   <ll-icon name="bolt" [size]="12" />

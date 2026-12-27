@@ -105,12 +105,18 @@
             >
               {{ 'admin.userDetailBtn' | t }} →
             </a>
-            <ll-button variant="secondary" size="sm" (clicked)="promptRoleToggle(user)">
+            <ll-button
+              variant="secondary"
+              size="sm"
+              [disabled]="saving() || isCurrentUser(user)"
+              (clicked)="promptRoleToggle(user)"
+            >
               {{ 'admin.changeRole' | t }}
             </ll-button>
             <ll-button
               [variant]="user.status === 'Blocked' ? 'secondary' : 'danger'"
               size="sm"
+              [disabled]="saving() || isCurrentUser(user)"
               (clicked)="promptStatusToggle(user)"
             >
               {{ (user.status === 'Blocked' ? 'admin.unblockUser' : 'admin.blockUser') | t }}

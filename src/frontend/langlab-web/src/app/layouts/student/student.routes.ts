@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
 import { entitlementGuard } from '../../core/guards/auth.guards';
 import { ENTITLEMENT_KEYS } from '../../core/session/session.store';
@@ -180,8 +181,16 @@ export const STUDENT_ROUTES: Routes = [
       { path: 'search', redirectTo: APP_ROUTES.aiTutor, pathMatch: 'full' },
       { path: 'leaderboard', redirectTo: 'community', pathMatch: 'full' },
       { path: 'settings', redirectTo: APP_ROUTES.profile, pathMatch: 'full' },
-      { path: 'billing', redirectTo: APP_ROUTES.profile, pathMatch: 'full' },
-      { path: 'privacy', redirectTo: APP_ROUTES.profile, pathMatch: 'full' },
+      {
+        path: 'billing',
+        pathMatch: 'full',
+        redirectTo: () => inject(Router).createUrlTree(['/app', APP_ROUTES.profile], { queryParams: { tab: 'billing' } }),
+      },
+      {
+        path: 'privacy',
+        pathMatch: 'full',
+        redirectTo: () => inject(Router).createUrlTree(['/app', APP_ROUTES.profile], { queryParams: { tab: 'privacy' } }),
+      },
     ],
   },
 ];

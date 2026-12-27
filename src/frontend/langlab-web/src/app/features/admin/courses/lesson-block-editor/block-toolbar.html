@@ -32,10 +32,10 @@
           }
           @if (!embeddedMode() && lessonDetail(); as detail) {
             <ll-badge [tone]="detail.status === 'Published' ? 'success' : 'warning'" [dot]="true">
-              {{ detail.status }}
+              {{ statusLabelKey(detail.status) | t }}
             </ll-badge>
             <ll-badge [tone]="reviewTone(detail.reviewStatus)">
-              {{ detail.reviewStatus }}
+              {{ reviewStatusLabelKey(detail.reviewStatus) | t }}
             </ll-badge>
           }
         </div>

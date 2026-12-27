@@ -85,7 +85,7 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                   </div>
                   <div class="flex flex-wrap gap-1 pt-1">
                     @for (f of plan.features; track f) {
-                      <ll-badge tone="neutral">{{ f }}</ll-badge>
+                      <ll-badge tone="neutral">{{ featureLabel(f) }}</ll-badge>
                     }
                   </div>
                 </div>
@@ -214,6 +214,30 @@ export class SettingsBillingTab {
 
   reload(): void {
     this.billingResource.reload();
+  }
+
+  private static readonly FEATURE_LABEL_KEYS: Readonly<Record<string, string>> = {
+    'courses.all_levels': 'pricing.cmpCourses',
+    'practice.unlimited': 'pricing.cmpPractice',
+    'vocab.tap_translate': 'pricing.cmpVocab',
+    'srs.flashcards': 'pricing.cmpSrs',
+    'srs.fsrs5': 'admin.planFeatureSrsFsrs5',
+    'speech.neural_tts': 'pricing.cmpNeuralTts',
+    'ai.all_tools': 'admin.planFeatureAiAllTools',
+    'ai.translator': 'pricing.cmpAiTranslator',
+    'ai.tutor': 'ai.tutorTitle',
+    'ai.exercise_generator': 'ai.genTitle',
+    'ai.roleplay': 'ai.roleplayTitle',
+    'ai.writing_review': 'ai.writingTitle',
+    'ai.pronunciation': 'ai.speakingTitle',
+    'analytics.advanced': 'pricing.cmpAnalytics',
+    'mobile.offline': 'pricing.cmpOffline',
+    'team.manage': 'pricing.cmpTeam',
+  };
+
+  protected featureLabel(featureKey: string): string {
+    const i18nKey = SettingsBillingTab.FEATURE_LABEL_KEYS[featureKey];
+    return i18nKey ? this.i18n.translate(i18nKey) : featureKey;
   }
 
   protected amount(cents: number, currency: string): string {

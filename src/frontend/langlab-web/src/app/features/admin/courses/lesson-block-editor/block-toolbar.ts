@@ -40,6 +40,25 @@ export class BlockToolbar {
     { id: 'mobile', labelKey: 'builder.viewportMobile' },
   ];
 
+  protected statusLabelKey(status: string): string {
+    if (status === 'Published') return 'admin.statusPublished';
+    if (status === 'Archived') return 'admin.statusArchived';
+    return 'admin.statusDraft';
+  }
+
+  protected reviewStatusLabelKey(status: string): string {
+    switch (status) {
+      case 'Approved':
+        return 'admin.reviewStatusApproved';
+      case 'InReview':
+        return 'admin.reviewStatusInReview';
+      case 'Rejected':
+        return 'admin.reviewStatusRejected';
+      default:
+        return 'admin.reviewStatusDraft';
+    }
+  }
+
   protected reviewTone(status: string): 'success' | 'warning' | 'danger' | 'neutral' {
     switch (status) {
       case 'Approved':

@@ -6,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { IDENTITY_ROLES } from '../../../core/session/session.store';
+import { IDENTITY_ROLES, SessionStore } from '../../../core/session/session.store';
 import {
   BadgeTone,
   PillOption,
@@ -61,6 +61,7 @@ interface PendingUserAction {
 export class AdminUsersPage {
   private readonly api = inject(AdminUsersApiService);
   private readonly i18n = inject(I18nStore);
+  private readonly sessionStore = inject(SessionStore);
 
   protected readonly searchText = signal('');
   protected readonly statusFilter = signal('');
@@ -152,6 +153,10 @@ export class AdminUsersPage {
       default:
         return 'admin.userPending';
     }
+  }
+
+  protected isCurrentUser(user: AdminUserSummaryDto): boolean {
+    return this.sessionStore.user()?.id === user.id;
   }
 
   protected promptRoleToggle(user: AdminUserSummaryDto): void {

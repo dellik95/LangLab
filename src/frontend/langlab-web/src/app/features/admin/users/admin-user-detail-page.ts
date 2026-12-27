@@ -7,7 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SessionStore } from '../../../core/session/session.store';
-import { UiAlert, UiBadge, UiButton, UiCard, UiLink, UiPageHeader, UiStateBox } from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiLink, UiPageHeader, UiStateBox } from '../../../shared/ui';
 import { UserAvatar } from '../../../shared/ui/shell';
 import {
   AdminUserDetailDto,
@@ -23,6 +23,7 @@ import {
     UiBadge,
     UiButton,
     UiCard,
+    UiIcon,
     UiLink,
     UiPageHeader,
     UiStateBox,
@@ -44,9 +45,9 @@ import {
         <ll-page-header [title]="u.displayName" [subtitle]="u.email">
           <ll-user-avatar headerIcon [name]="u.displayName" size="sm" />
           <ll-badge headerActions [tone]="u.status === 'Active' ? 'success' : u.status === 'Blocked' ? 'danger' : 'warning'">
-            {{ u.status }}
+            {{ statusLabelKey(u.status) | t }}
           </ll-badge>
-          <ll-badge headerActions tone="primary">{{ u.planCode }}</ll-badge>
+          <ll-badge headerActions tone="primary">{{ u.planCode.toUpperCase() }}</ll-badge>
         </ll-page-header>
 
         <ll-alert tone="info" [message]="'admin.piiAuditLoggedNotice' | t" />
@@ -77,7 +78,13 @@ import {
                 </div>
                 <div>
                   <dt class="text-[var(--color-text-secondary)]">{{ 'controls.created' | t }}</dt>
-                  <dd class="font-bold text-[var(--color-text-primary)]">{{ u.createdAtUtc | date : 'medium' : undefined : formatLocale() }}</dd>
+                  <dd class="font-bold text-[var(--color-text-primary)]">
+                    @if (isValidDate(u.createdAtUtc)) {
+                      {{ u.createdAtUtc | date : 'medium' : undefined : formatLocale() }}
+                    } @else {
+                      —
+                    }
+                  </dd>
                 </div>
               </dl>
 
@@ -91,7 +98,9 @@ import {
                       <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs">
                         <span class="font-extrabold uppercase">{{ lp.targetLanguage }}</span>
                         <ll-badge tone="primary">{{ lp.levelCode ?? '—' }}</ll-badge>
-                        <span class="text-[var(--color-text-secondary)]">{{ lp.dailyGoalPoints }} pts/day · {{ lp.onboardingStep }}</span>
+                        <span class="text-[var(--color-text-secondary)]">
+                          {{ lp.dailyGoalPoints }} {{ 'onboarding.pointsSuffix' | t }} · {{ onboardingStepKey(lp.onboardingStep) | t }}
+                        </span>
                       </div>
                     }
                   </div>
@@ -104,8 +113,9 @@ import {
           <ll-card padding="lg">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-                  🛡️ {{ 'admin.scopedRolesTitle' | t }}
+                <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                  <ll-icon name="shield" [size]="17" class="text-[var(--color-primary)]" />
+                  {{ 'admin.scopedRolesTitle' | t }}
                 </h2>
                 <ll-link to="/admin/roles" variant="secondary" size="sm">
                   {{ 'nav.adminRoles' | t }} →
@@ -124,8 +134,9 @@ import {
                     @if (sessionStore.isAdmin() && role.roleCode !== 'Student') {
                       <button
                         type="button"
-                        [disabled]="pending.has(role.id)" (click)="onRevokeRole(role.id)"
-                        class="text-xs font-bold text-[var(--color-danger)] hover:underline cursor-pointer"
+                        [disabled]="pending.has(role.id) || isSelfAdminRole(u.id, role.roleCode)"
+                        (click)="onRevokeRole(role.id)"
+                        class="text-xs font-bold text-[var(--color-danger)] hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline"
                       >
                         {{ 'security.revokeBtn' | t }}
                       </button>
@@ -141,8 +152,9 @@ import {
         <ll-card padding="lg">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-                💻 {{ 'security.sessionsTitle' | t }} ({{ u.activeSessions.length }})
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="cpu" [size]="17" class="text-[var(--color-primary)]" />
+                {{ 'security.sessionsTitle' | t }} ({{ u.activeSessions.length }})
               </h2>
               <ll-button
                 variant="danger"
@@ -188,8 +200,9 @@ import {
         <!-- Audit Log Trail -->
         <ll-card padding="lg">
           <div class="space-y-4">
-            <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-              📜 {{ 'admin.auditTrailTitle' | t }}
+            <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+              <ll-icon name="file-text" [size]="17" class="text-[var(--color-primary)]" />
+              {{ 'admin.auditTrailTitle' | t }}
             </h2>
 
             <div class="overflow-x-auto">
@@ -283,6 +296,28 @@ export class AdminUserDetailPage implements OnInit {
     } finally {
       this.revoking.set(false);
     }
+  }
+
+  protected isValidDate(iso: string | null | undefined): boolean {
+    if (!iso) return false;
+    const parsed = new Date(iso);
+    return !Number.isNaN(parsed.getTime()) && parsed.getUTCFullYear() >= 2000;
+  }
+
+  protected isSelfAdminRole(userId: string, roleCode: string): boolean {
+    return this.sessionStore.user()?.id === userId && roleCode === 'Administrator';
+  }
+
+  protected statusLabelKey(status: string): string {
+    if (status === 'Active') return 'admin.userActive';
+    if (status === 'Blocked') return 'admin.userBlocked';
+    return 'admin.userPending';
+  }
+
+  protected onboardingStepKey(step: string): string {
+    if (step === 'Completed') return 'admin.onboardingCompleted';
+    if (step === 'NotStarted') return 'admin.onboardingNotStarted';
+    return 'admin.onboardingInProgress';
   }
 
   protected async onRevokeRole(assignmentId: string): Promise<void> {
