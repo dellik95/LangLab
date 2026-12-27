@@ -1,4 +1,5 @@
 import { Component, computed, input, output, signal } from '@angular/core';
+import { PluralPipe } from '../../../core/i18n/plural.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UserWordDto, VocabularyDeckDto } from '../../../core/vocabulary/vocabulary.models';
 import {
@@ -35,6 +36,7 @@ const STUDY_LAUNCHERS: readonly StudyLauncherOption[] = [
   selector: 'll-vocabulary-deck-detail',
   host: { class: 'block space-y-5' },
   imports: [
+    PluralPipe,
     TranslatePipe,
     UiBadge,
     UiButton,
@@ -60,7 +62,12 @@ const STUDY_LAUNCHERS: readonly StudyLauncherOption[] = [
           <ll-icon name="edit" [size]="14" />
           <span>{{ 'common.edit' | t }}</span>
         </ll-button>
-        <ll-button variant="ghost" size="sm" (clicked)="deleteRequested.emit(deck())">
+        <ll-button
+          variant="ghost"
+          size="sm"
+          [ariaLabel]="'common.delete' | t"
+          (clicked)="deleteRequested.emit(deck())"
+        >
           <ll-icon name="trash" [size]="14" class="text-[var(--color-danger)]" />
         </ll-button>
       </div>
@@ -79,7 +86,7 @@ const STUDY_LAUNCHERS: readonly StudyLauncherOption[] = [
             <div class="min-w-0 space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-xl font-extrabold text-[var(--color-text-primary)]">{{ deck().title }}</h2>
-                <ll-badge tone="primary">{{ deck().wordCount }} {{ 'vocab.wordsUnit' | t }}</ll-badge>
+                <ll-badge tone="primary">{{ deck().wordCount | plural : 'word' }}</ll-badge>
                 @if (deck().dueCount > 0) {
                   <ll-badge tone="warm">{{ deck().dueCount }} {{ 'vocab.statusDue' | t }}</ll-badge>
                 }
@@ -150,13 +157,18 @@ const STUDY_LAUNCHERS: readonly StudyLauncherOption[] = [
             <span class="text-sm font-extrabold text-[var(--color-text-primary)]">
               {{ 'vocab.pickWordsToAddTitle' | t }}
             </span>
-            <input
-              type="search"
-              [value]="pickerSearch()"
-              (input)="pickerSearch.set($any($event.target).value)"
-              [placeholder]="'vocab.searchPlaceholder' | t"
-              class="w-full sm:w-64 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
-            />
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <input
+                type="search"
+                [value]="pickerSearch()"
+                (input)="pickerSearch.set($any($event.target).value)"
+                [placeholder]="'vocab.searchPlaceholder' | t"
+                class="flex-1 sm:w-72 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
+              />
+              <ll-button size="sm" variant="ghost" (clicked)="showWordPicker.set(false)">
+                {{ 'common.close' | t }}
+              </ll-button>
+            </div>
           </div>
 
           @if (availableWordsToAdd().length === 0) {

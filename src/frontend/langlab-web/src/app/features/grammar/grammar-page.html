@@ -222,7 +222,8 @@
           <!-- Action Footer -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <ll-button [loading]="startingPractice()" (clicked)="onStartTopicPractice(topic.slug)">
-              🎯 {{ 'grammar.practiceTopicCta' | t }}
+              <ll-icon name="target" [size]="15" />
+              <span>{{ 'grammar.practiceTopicCta' | t }}</span>
             </ll-button>
 
             @if (canAskTutor()) {

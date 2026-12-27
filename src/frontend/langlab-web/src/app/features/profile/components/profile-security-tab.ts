@@ -124,10 +124,6 @@ import { UiAlert, UiBadge, UiButton, UiField, UiIcon, UiInput, UiStateBox } from
             <ll-icon name="plus" [size]="14" />
             Microsoft
           </ll-button>
-          <ll-button size="sm" variant="ghost" [loading]="mfaBusy()" (clicked)="linkOidcProvider('apple')">
-            <ll-icon name="lock" [size]="14" />
-            {{ 'controls.flagged' | t }}
-          </ll-button>
         </div>
 
         <div class="space-y-2">
@@ -138,7 +134,7 @@ import { UiAlert, UiBadge, UiButton, UiField, UiIcon, UiInput, UiStateBox } from
                 <span class="font-semibold text-[var(--color-text-primary)]">{{ acc.email }}</span>
                 <span class="text-[var(--color-text-muted)]">{{ acc.linkedAtUtc | date: 'shortDate' : undefined : formatLocale() }}</span>
               </div>
-              <ll-button size="sm" variant="ghost" [disabled]="mfaBusy()" (clicked)="unlinkExternal(acc.id)">
+              <ll-button size="sm" variant="ghost" [ariaLabel]="'common.delete' | t" [disabled]="mfaBusy()" (clicked)="unlinkExternal(acc.id)">
                 <ll-icon name="trash" [size]="13" />
               </ll-button>
             </div>

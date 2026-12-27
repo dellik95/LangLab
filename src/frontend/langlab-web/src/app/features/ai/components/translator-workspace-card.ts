@@ -98,9 +98,17 @@ export class TranslatorWorkspaceCard {
   }
 
   protected languageLabel(code: string): string {
+    const locale = this.i18n.locale();
     const language = this.registry.languages().find(lang => lang.code === code);
-    if (language) return language.displayNames?.[this.i18n.locale()] ?? language.nativeName;
-    try { return new Intl.DisplayNames([this.i18n.locale()], { type: 'language' }).of(code) ?? code; }
-    catch { return code; }
+    const raw = language
+      ? (language.displayNames?.[locale] ?? language.nativeName)
+      : (() => {
+          try {
+            return new Intl.DisplayNames([locale], { type: 'language' }).of(code) ?? code;
+          } catch {
+            return code;
+          }
+        })();
+    return raw ? raw.charAt(0).toLocaleUpperCase(locale) + raw.slice(1) : code;
   }
 }

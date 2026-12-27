@@ -6,13 +6,14 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angular/router';
 import {
   idempotencyKeyInterceptor,
   localeAndAuthInterceptor,
   problemDetailsErrorInterceptor,
   refreshTokenInterceptor,
 } from './core/api/api-interceptors';
+import { LangLabTitleStrategy } from './core/seo/route-title.strategy';
 import { SessionCoordinator } from './core/session/session-coordinator.service';
 import { I18nStore } from './core/i18n/i18n.store';
 import { routes } from './app.routes';
@@ -21,6 +22,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
+    { provide: TitleStrategy, useClass: LangLabTitleStrategy },
     provideHttpClient(
       withInterceptors([
         problemDetailsErrorInterceptor,

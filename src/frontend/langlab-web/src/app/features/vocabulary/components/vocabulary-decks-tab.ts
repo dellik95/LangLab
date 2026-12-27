@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { PluralPipe } from '../../../core/i18n/plural.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
 import {
@@ -31,6 +32,7 @@ export interface LaunchDeckStudyEvent {
   selector: 'll-vocabulary-decks-tab',
   host: { class: 'block space-y-6' },
   imports: [
+    PluralPipe,
     TranslatePipe,
     UiButton,
     UiCard,
@@ -136,7 +138,7 @@ export interface LaunchDeckStudyEvent {
                           {{ deck.title }}
                         </h3>
                         <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-xs text-[var(--color-text-secondary)]">
-                          <span>{{ deck.wordCount }} {{ 'vocab.wordsUnit' | t }}</span>
+                          <span>{{ deck.wordCount | plural : 'word' }}</span>
                           @if (deck.dueCount > 0) {
                             <span>·</span>
                             <span class="font-bold text-[var(--color-accent-warm-text)]">

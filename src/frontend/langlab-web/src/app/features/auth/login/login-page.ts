@@ -8,7 +8,7 @@ import { AuthApiService } from '../../../core/auth/auth-api.service';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { MfaApiService } from '../../../core/auth/mfa-api.service';
-import { AuthSessionDto, sanitizeLocalReturnUrl } from '../../../core/session/session.store';
+import { AuthSessionDto, sanitizeLocalReturnUrl, STAFF_ROLES } from '../../../core/session/session.store';
 import { SessionCoordinator } from '../../../core/session/session-coordinator.service';
 import { AuthSplitLayout } from '../../../shared/ui/shell';
 import { UiAlert, UiButton, UiCheckbox, UiField, UiFieldControl, UiIcon, UiInput } from '../../../shared/ui';
@@ -122,7 +122,14 @@ export class LoginPage implements OnInit {
   private async completeLoginSession(session: AuthSessionDto): Promise<void> {
     this.sessionCoordinator.establishOnlineSession(session);
     const rawReturnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-    const defaultDest = session.user.onboardingCompleted ? '/app' : '/app/onboarding';
+    const isStaff = session.user.roles.some((role) =>
+      STAFF_ROLES.some((staffRole) => staffRole.toLowerCase() === role.toLowerCase()),
+    );
+    const defaultDest = isStaff
+      ? '/admin'
+      : session.user.onboardingCompleted
+        ? '/app'
+        : '/app/onboarding';
     const destination = sanitizeLocalReturnUrl(rawReturnUrl, defaultDest);
 
     await this.router.navigateByUrl(destination);

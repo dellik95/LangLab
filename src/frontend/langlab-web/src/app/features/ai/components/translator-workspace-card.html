@@ -45,7 +45,7 @@
           (keydown)="onKeydown($event)"
           [attr.lang]="sourceLanguage()"
           [attr.aria-label]="'ai.inputLabel' | t"
-          [placeholder]="'ai.inputPlaceholder' | t"
+          [placeholder]="(canExplain() ? 'ai.inputPlaceholder' : 'ai.plainInputPlaceholder') | t"
           [attr.maxlength]="limits.translatorMaxChars"
           rows="5"
           class="w-full flex-1 resize-none bg-transparent text-base font-semibold text-[var(--color-text-primary)] placeholder:font-normal placeholder:text-[var(--color-text-secondary)] focus:outline-none leading-relaxed"
@@ -121,7 +121,7 @@
             }
           } @else {
             <p class="text-sm text-[var(--color-text-secondary)] py-1 leading-relaxed">
-              {{ 'ai.outputPlaceholder' | t }}
+              {{ (canExplain() ? 'ai.outputPlaceholder' : 'ai.plainOutputPlaceholder') | t }}
             </p>
           }
         </div>

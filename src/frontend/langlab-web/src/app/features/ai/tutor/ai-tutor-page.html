@@ -110,6 +110,12 @@
       </header>
 
       <!-- Alerts -->
+      @if (aiUnavailable()) {
+        <div class="px-6 pt-4">
+          <ll-ai-unavailable-banner [quota]="dialog.quota()" />
+        </div>
+      }
+
       @if (tokenQuotaExhausted()) {
         <div class="px-6 pt-4">
           <ll-alert tone="warning" [message]="'ai.quotaExhaustedBanner' | t" />
@@ -229,7 +235,7 @@
       }
 
       <ll-tutor-composer [language]="language()" [(draftText)]="dialog.draft"
-        [loading]="dialog.loading()" [sending]="dialog.sending()" [disabled]="tokenQuotaExhausted()" (send)="dialog.send()" (stop)="dialog.stop()" />
+        [loading]="dialog.loading()" [sending]="dialog.sending()" [disabled]="tokenQuotaExhausted() || aiUnavailable()" (send)="dialog.send()" (stop)="dialog.stop()" />
     </div>
 
     <ll-ai-rag-workflow-panel />

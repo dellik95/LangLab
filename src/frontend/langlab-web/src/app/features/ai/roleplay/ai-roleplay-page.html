@@ -56,6 +56,12 @@
 
     <!-- Main Roleplay Workspace Card -->
     <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-xs flex flex-col min-h-[640px]">
+      @if (aiUnavailable()) {
+        <div class="px-6 pt-5">
+          <ll-ai-unavailable-banner [quota]="quota()" />
+        </div>
+      }
+
       @if (errors.message(); as err) {
         <div class="px-6 pt-5">
           <ll-alert tone="error" [message]="err" [traceId]="errors.traceId()" />
@@ -138,6 +144,7 @@
                 variant="primary"
                 [fullWidth]="true"
                 [loading]="starting()"
+                [disabled]="starting() || aiUnavailable()"
                 (clicked)="onStartScenario(sc)"
               >
                 <span>{{ 'ai.roleplayStartCta' | t }}</span>

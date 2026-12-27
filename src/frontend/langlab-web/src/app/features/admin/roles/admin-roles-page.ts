@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom, forkJoin } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
+import { SessionStore } from '../../../core/session/session.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
   UiAlert,
@@ -157,11 +158,19 @@ import {
                       <td class="py-2.5 pr-4 font-mono text-xs">
                         {{ a.scopeType }}{{ a.scopeId ? ':' + a.scopeId : '' }}
                       </td>
-                      <td class="py-2.5 pr-4 text-xs">{{ a.grantedAtUtc | date : 'short' : undefined : formatLocale() }}</td>
+                      <td class="py-2.5 pr-4 text-xs">
+                        @if (isValidDate(a.grantedAtUtc)) {
+                          {{ a.grantedAtUtc | date : 'short' : undefined : formatLocale() }}
+                        } @else {
+                          —
+                        }
+                      </td>
                       <td class="py-2.5 text-right">
                         <ll-button
                           variant="danger"
                           size="sm"
+                          [disabled]="isOwnAdminAssignment(a)"
+                          [title]="isOwnAdminAssignment(a) ? ('admin.cannotRevokeSelfRole' | t) : ''"
                           [loading]="pending.has(a.assignmentId)" (clicked)="assignmentToRevoke.set(a)"
                         >
                           {{ 'security.revokeBtn' | t }}
@@ -241,8 +250,19 @@ import {
 })
 export class AdminRolesPage {
   private readonly i18n = inject(I18nStore);
+  private readonly session = inject(SessionStore);
   protected readonly formatLocale = this.i18n.intlLocale;
   private readonly api = inject(AdminUsersApiService);
+
+  protected isValidDate(iso: string | null | undefined): boolean {
+    if (!iso) return false;
+    const year = new Date(iso).getUTCFullYear();
+    return Number.isFinite(year) && year > 1970;
+  }
+
+  protected isOwnAdminAssignment(a: AdminRoleAssignmentOverviewDto): boolean {
+    return a.userId === this.session.user()?.id && a.roleCode === 'Administrator';
+  }
   protected readonly rolesResource = rxResource({
     stream: () => forkJoin({
       overview: this.api.getRolesOverview(),

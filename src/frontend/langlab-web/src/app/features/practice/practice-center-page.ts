@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
+import { PluralPipe } from '../../core/i18n/plural.pipe';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../core/practice/practice-api.service';
 import { ExerciseTypeValue, PracticeModeSummaryDto } from '../../core/practice/practice.models';
@@ -32,6 +33,7 @@ import {
   selector: 'll-practice-center-page',
   imports: [
     DatePipe,
+    PluralPipe,
     RouterLink,
     TranslatePipe,
     UiAlert,

@@ -102,7 +102,12 @@
   </ng-container>
 
   <ng-container sidebarExtra>
-    @if (!sessionStore.isAdmin() && !sessionStore.hasPaidPlan()) {
+    @if (sessionStore.isStaff()) {
+      <ll-link to="/admin" variant="soft" size="sm" [fullWidth]="true">
+        <ll-icon name="shield" [size]="15" />
+        <span>{{ 'nav.adminConsole' | t }}</span>
+      </ll-link>
+    } @else if (!sessionStore.hasPaidPlan()) {
       <a
         routerLink="/pricing"
         class="group block relative overflow-hidden rounded-2xl border border-[#F59E0B]/35 bg-gradient-to-br from-[var(--color-accent-warm-soft)] via-[var(--color-pastel-warm)] to-[var(--color-surface-card)] p-3.5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all space-y-1.5"

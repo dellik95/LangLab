@@ -1,5 +1,7 @@
 import { rxResource } from '@angular/core/rxjs-interop';
 import { AiQuota } from '../components/ai-quota';
+import { AiUnavailableBanner } from '../components/ai-unavailable-banner';
+import { isAiAgentUnavailable } from '../../../core/ai/ai-quota.helpers';
 import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
 import { SessionStore } from '../../../core/session/session.store';
 import { LanguageRegistryStore, optionSelection } from '../../../core/languages/language-registry.store';
@@ -32,6 +34,7 @@ export interface HighlightSegment {
   selector: 'll-ai-writing-page',
   imports: [
     AiQuota,
+    AiUnavailableBanner,
     AiToolsNav,
     TranslatePipe,
     UiAlert,
@@ -76,6 +79,7 @@ export class AiWritingPage {
     stream: () => this.usage.getQuota('writing-coach'),
   });
   protected readonly quota = computed(() => this.quotaSource.hasValue() ? this.quotaSource.value() : null);
+  protected readonly aiUnavailable = computed(() => isAiAgentUnavailable(this.quota()));
 
   protected readonly reviewing = this.context.local(false);
   protected readonly loadingHistory = this.history.loading;

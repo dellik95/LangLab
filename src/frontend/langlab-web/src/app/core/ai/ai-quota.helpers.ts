@@ -54,6 +54,10 @@ export function isAiAgentAvailable(quota: AiQuotaSummaryDto | null): boolean {
   return quota !== null && quota.isAvailable !== false;
 }
 
+export function isAiAgentUnavailable(quota: AiQuotaSummaryDto | null): boolean {
+  return quota !== null && quota.isAvailable === false;
+}
+
 export function isTranslationQuotaExhausted(quota: AiQuotaSummaryDto | null): boolean {
   return (
     quota !== null &&

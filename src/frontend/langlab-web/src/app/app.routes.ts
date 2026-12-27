@@ -19,6 +19,8 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: APP_ROUTES.root,
+    title: 'common.notFoundTitle',
+    loadComponent: () =>
+      import('./features/public/not-found-page').then((m) => m.NotFoundPage),
   },
 ];

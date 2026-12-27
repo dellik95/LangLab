@@ -138,20 +138,22 @@ import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
               <span>{{ 'ai.euResidencyBadge' | t }}</span>
             </div>
 
-            @if (reportSubmitted()) {
-              <span class="inline-flex items-center gap-1.5 font-bold text-[var(--color-success-text)]">
-                <ll-icon name="check" [size]="14" />
-                <span>{{ 'ai.reportSubmitted' | t }}</span>
-              </span>
-            } @else {
-              <button
-                type="button"
-                (click)="showReportForm.set(!showReportForm())"
-                class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] transition-colors cursor-pointer"
-              >
-                <ll-icon name="flag" [size]="14" />
-                <span>{{ 'ai.reportBtn' | t }}</span>
-              </button>
+            @if (res.explanation || res.operation === 'explain') {
+              @if (reportSubmitted()) {
+                <span class="inline-flex items-center gap-1.5 font-bold text-[var(--color-success-text)]">
+                  <ll-icon name="check" [size]="14" />
+                  <span>{{ 'ai.reportSubmitted' | t }}</span>
+                </span>
+              } @else {
+                <button
+                  type="button"
+                  (click)="showReportForm.set(!showReportForm())"
+                  class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] transition-colors cursor-pointer"
+                >
+                  <ll-icon name="flag" [size]="14" />
+                  <span>{{ 'ai.reportBtn' | t }}</span>
+                </button>
+              }
             }
           </div>
 

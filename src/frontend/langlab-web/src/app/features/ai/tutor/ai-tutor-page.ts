@@ -21,8 +21,10 @@ import {
   AI_MESSAGE_ROLES,
   AI_MESSAGE_STATES,
   AI_UI_LIMITS,
+  isAiAgentUnavailable,
   isTokenQuotaExhausted,
 } from '../../../core/ai/ai-quota.helpers';
+import { AiUnavailableBanner } from '../components/ai-unavailable-banner';
 import { aiContext } from '../ai-tool';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -40,6 +42,7 @@ import { AiToolsNav } from '../components/ai-tools-nav';
     TutorList,
     AiMessages,
     AiQuota,
+    AiUnavailableBanner,
     AiRagWorkflowPanelComponent,
     AiToolsNav,
     TranslatePipe,
@@ -86,6 +89,7 @@ export class AiTutorPage {
     levelCode: this.selectedLevel(), mode: this.selectedMode(),
   }));
   protected readonly tokenQuotaExhausted = computed(() => isTokenQuotaExhausted(this.dialog.quota()));
+  protected readonly aiUnavailable = computed(() => isAiAgentUnavailable(this.dialog.quota()));
   protected readonly infoBanner = this.context.local<string | null>(null);
   protected readonly savedTerms = this.context.local<ReadonlySet<string>>(new Set());
   protected readonly reportedTraceIds = this.context.local<ReadonlySet<string>>(new Set());

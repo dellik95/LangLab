@@ -169,7 +169,7 @@ import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
               </h2>
               <ll-badge tone="success">{{ publishedCourses() }} / {{ totalCourses() }}</ll-badge>
             </div>
-            <p class="text-xs text-[var(--color-text-secondary)]">{{ 'catalog.subtitle' | t }}</p>
+            <p class="text-xs text-[var(--color-text-secondary)]">{{ 'admin.coursesCardSubtitle' | t }}</p>
             <div class="flex items-center gap-3 text-xs font-semibold">
               <a routerLink="/admin/courses" class="text-[var(--color-primary)] hover:underline">
                 {{ 'nav.adminCourses' | t }} →

@@ -103,10 +103,10 @@ import { MediaUploadModal } from './media-upload-modal';
                   <span class="font-bold text-sm text-[var(--color-text-primary)] truncate">
                     {{ asset.fileName }}
                   </span>
-                  <ll-badge tone="success">{{ asset.scanStatus }}</ll-badge>
+                  <ll-badge tone="success">{{ scanStatusLabel(asset.scanStatus) }}</ll-badge>
                 </div>
                 <div class="text-xs text-[var(--color-text-secondary)]">
-                  {{ asset.kind }} · {{ formatSize(asset.sizeBytes) }} ·
+                  {{ kindLabel(asset.kind) }} · {{ formatSize(asset.sizeBytes) }} ·
                   {{ asset.createdAtUtc | date: 'shortDate' : undefined : formatLocale() }}
                 </div>
                 @if (asset.altText) {
@@ -132,6 +132,7 @@ import { MediaUploadModal } from './media-upload-modal';
                 <ll-button
                   size="sm"
                   variant="danger"
+                  [ariaLabel]="'common.delete' | t"
                   [disabled]="pending.has(asset.id)"
                   (clicked)="assetToDelete.set(asset)"
                 >
@@ -141,9 +142,11 @@ import { MediaUploadModal } from './media-upload-modal';
             </div>
           </ll-card>
         } @empty {
-          <div class="sm:col-span-2 lg:col-span-3 py-12 text-center text-sm text-[var(--color-text-muted)]">
-            {{ 'common.noResults' | t }}
-          </div>
+          @if (!mediaResource.loading()) {
+            <div class="sm:col-span-2 lg:col-span-3 py-12 text-center text-sm text-[var(--color-text-muted)]">
+              {{ 'common.noResults' | t }}
+            </div>
+          }
         }
       </div>
 
@@ -276,6 +279,23 @@ export class AdminMediaLibraryPage {
     navigator.clipboard?.writeText(url);
     this.feedbackTone.set('info');
     this.feedback.set(this.i18n.translate('notices.copied', { url }));
+  }
+
+  protected kindLabel(kind: string): string {
+    switch (kind) {
+      case 'Image':
+        return this.i18n.translate('admin.mediaKindImage');
+      case 'Audio':
+        return this.i18n.translate('admin.mediaKindAudio');
+      case 'Document':
+        return this.i18n.translate('admin.mediaKindDocument');
+      default:
+        return kind;
+    }
+  }
+
+  protected scanStatusLabel(status: string): string {
+    return status === 'Clean' ? this.i18n.translate('admin.mediaScanClean') : status;
   }
 
   protected formatSize(bytes: number): string {

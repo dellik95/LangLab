@@ -1,6 +1,8 @@
 import { ChatIntent, chatMessages } from '../chat-messages';
 import { AiMessages } from '../components/ai-messages';
 import { AiQuota } from '../components/ai-quota';
+import { AiUnavailableBanner } from '../components/ai-unavailable-banner';
+import { isAiAgentUnavailable } from '../../../core/ai/ai-quota.helpers';
 import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { SessionStore } from '../../../core/session/session.store';
@@ -28,6 +30,7 @@ import { AiToolsNav } from '../components/ai-tools-nav';
   imports: [
     AiMessages,
     AiQuota,
+    AiUnavailableBanner,
     AiToolsNav,
     TranslatePipe,
     UiAlert,
@@ -68,6 +71,7 @@ export class AiRoleplayPage {
     stream: () => this.usage.getQuota('roleplay'),
   });
   protected readonly quota = computed(() => this.quotaSource.hasValue() ? this.quotaSource.value() : null);
+  protected readonly aiUnavailable = computed(() => isAiAgentUnavailable(this.quota()));
 
   private readonly historyLoading = this.context.local(false);
   protected readonly loading = computed(() => this.historyLoading() || this.history.loading() || this.content.isLoading());

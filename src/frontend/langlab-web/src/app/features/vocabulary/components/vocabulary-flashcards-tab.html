@@ -362,8 +362,9 @@
             <span class="text-[var(--color-text-secondary)]">{{ 'vocab.algorithmLabel' | t }}</span>
             <ll-badge tone="primary">{{ dueQueue()!.algorithmVersion }}</ll-badge>
           </div>
-          <p class="text-[11px] text-[var(--color-text-secondary)] pt-2 border-t border-[var(--color-border)] leading-relaxed">
-            ⌨️ {{ 'vocab.srsKeyboardHint' | t }}
+          <p class="flex items-start gap-1.5 text-[11px] text-[var(--color-text-secondary)] pt-2 border-t border-[var(--color-border)] leading-relaxed">
+            <ll-icon name="info" [size]="13" class="mt-0.5 shrink-0" />
+            <span>{{ 'vocab.srsKeyboardHint' | t }}</span>
           </p>
         </div>
       </ll-card>

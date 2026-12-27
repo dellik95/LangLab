@@ -67,19 +67,20 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                     <span class="font-extrabold text-sm">{{ plan.name }}</span>
                     <ll-badge tone="primary">{{ plan.code }}</ll-badge>
                   </div>
-                  <div class="text-xl font-extrabold text-[var(--color-text-primary)]">
+                  <div class="space-y-0.5 text-[var(--color-text-primary)]">
                     @if (plan.requiresQuote) {
-                      {{ 'pricing.byAgreement' | t }}
+                      <div class="text-xl font-extrabold">{{ 'pricing.byAgreement' | t }}</div>
                     } @else {
-                      {{ amount(plan.monthlyPriceCents, plan.currency) }}
-                      <span class="text-xs font-normal text-[var(--color-text-secondary)]">{{
-                        'pricing.monthly' | t
-                      }}</span>
-                      ·
-                      {{ amount(plan.annualPriceCents, plan.currency) }}
-                      <span class="text-xs font-normal text-[var(--color-text-secondary)]">{{
-                        'pricing.annual' | t
-                      }}</span>
+                      <div class="text-lg font-extrabold">
+                        {{ amount(plan.monthlyPriceCents, plan.currency) }}
+                        <span class="text-xs font-normal text-[var(--color-text-secondary)]">
+                          {{ 'pricing.monthly' | t }}
+                        </span>
+                      </div>
+                      <div class="text-xs font-semibold text-[var(--color-text-secondary)]">
+                        {{ amount(plan.annualPriceCents, plan.currency) }}
+                        {{ 'pricing.annual' | t }}
+                      </div>
                     }
                   </div>
                   <div class="flex flex-wrap gap-1 pt-1">
@@ -120,13 +121,17 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                     <tr class="border-b border-[var(--color-border)]/50">
                       <td class="py-2.5 pr-3 font-mono font-semibold">{{ inv.invoiceNumber }}</td>
                       <td class="py-2.5 pr-3">
-                        <ll-badge [tone]="inv.kind === 'CreditNote' ? 'warning' : 'neutral'">{{ inv.kind }}</ll-badge>
+                        <ll-badge [tone]="inv.kind === 'CreditNote' ? 'warning' : 'neutral'">
+                          {{ (inv.kind === 'CreditNote' ? 'admin.invoiceKindCreditNote' : 'admin.invoiceKindInvoice') | t }}
+                        </ll-badge>
                       </td>
                       <td class="py-2.5 pr-3">{{ inv.customerName }}</td>
                       <td class="py-2.5 pr-3">{{ inv.countryCode }} ({{ inv.vatRatePercent }}%)</td>
                       <td class="py-2.5 pr-3 text-right font-mono font-bold">{{ amount(inv.totalCents, inv.currency) }}</td>
                       <td class="py-2.5 pr-3">
-                        <ll-badge [tone]="inv.status === 'Paid' ? 'success' : 'neutral'" [dot]="true">{{ inv.status }}</ll-badge>
+                        <ll-badge [tone]="inv.status === 'Paid' ? 'success' : 'neutral'" [dot]="true">
+                          {{ inv.status === 'Paid' ? ('admin.invoiceStatusPaid' | t) : inv.status === 'Refunded' ? ('admin.invoiceStatusRefunded' | t) : inv.status }}
+                        </ll-badge>
                       </td>
                       <td class="py-2.5 pr-3 text-[var(--color-text-muted)]">
                         {{ inv.issuedAtUtc | date: 'short' : undefined : formatLocale() }}

@@ -11,6 +11,8 @@
         </div>
       </ll-page-header>
 
+  <ll-ai-unavailable-banner [quota]="quota()" />
+
   @if (languageStore.failed()) {
     <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
     <ll-button variant="secondary" (clicked)="languageStore.reload()">{{ 'common.retry' | t }}</ll-button>

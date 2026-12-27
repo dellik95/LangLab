@@ -1,5 +1,6 @@
 /* Switch admin tables to labelled rows when the admin workspace narrows. */
 .admin-data-table { display: block; min-width: 0; container-type: inline-size; }
+.admin-data-table .overflow-x-auto { min-height: 15rem; }
 .admin-data-table td { overflow-wrap: anywhere; }
 .admin-data-table ll-badge span { white-space: normal; }
 @container (max-width: 60rem) {

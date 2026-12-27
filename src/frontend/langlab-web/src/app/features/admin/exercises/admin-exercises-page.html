@@ -160,19 +160,25 @@
   }
 
   <!-- Filters -->
-  <div class="flex flex-wrap items-center gap-3">
-    <input
-      type="search"
-      [value]="search()"
-      (input)="search.set($any($event.target).value)"
-      [placeholder]="'catalog.searchPlaceholder' | t"
-      [attr.aria-label]="'common.search' | t"
-      class="w-full sm:w-72 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2 text-sm"
-    />
+  <div class="grid gap-3 md:grid-cols-12 items-center">
+    <div class="md:col-span-6">
+      <input
+        type="search"
+        [value]="search()"
+        (input)="search.set($any($event.target).value)"
+        [placeholder]="'catalog.searchPlaceholder' | t"
+        [attr.aria-label]="'common.search' | t"
+        class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2 text-sm"
+      />
+    </div>
 
-    <ll-select [ariaLabel]="'admin.exerciseType' | t" [options]="filterTypes()" [value]="filterType() ?? ''" (valueChange)="setType($event, true)" />
+    <div class="md:col-span-3">
+      <ll-select [ariaLabel]="'admin.exerciseType' | t" [options]="filterTypes()" [value]="filterType() ?? ''" (valueChange)="setType($event, true)" />
+    </div>
 
-    <ll-select [ariaLabel]="'admin.courseLevel' | t" [options]="filterLevels()" [value]="filterLevel() ?? ''" (valueChange)="filterLevel.set($event || null)" />
+    <div class="md:col-span-3">
+      <ll-select [ariaLabel]="'admin.courseLevel' | t" [options]="filterLevels()" [value]="filterLevel() ?? ''" (valueChange)="filterLevel.set($event || null)" />
+    </div>
   </div>
 
   @if (exercisesResource.isLoading() && exercises().length === 0) {
@@ -188,7 +194,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <ll-badge tone="primary">{{ ('practice.mode_' + ex.type.toLowerCase()) | t }}</ll-badge>
                 <ll-badge tone="neutral">{{ ex.levelCode }}</ll-badge>
-                <ll-badge tone="warm">{{ ex.accentPolicy }}</ll-badge>
+                <ll-badge tone="warm">{{ (ex.accentPolicy === 'Strict' ? 'admin.accentPolicyStrict' : 'admin.accentPolicyLenient') | t }}</ll-badge>
                 @if (ex.topic) {
                   <span class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ ex.topic }}</span>
                 }

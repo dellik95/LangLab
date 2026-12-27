@@ -1,6 +1,8 @@
 import { newActionId } from '../../../core/api/action-id';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { AiQuota } from '../components/ai-quota';
+import { AiUnavailableBanner } from '../components/ai-unavailable-banner';
+import { isAiAgentUnavailable } from '../../../core/ai/ai-quota.helpers';
 import { AiUsageApi } from '../../../core/ai/ai-usage-api.service';
 import { SessionStore } from '../../../core/session/session.store';
 import { LanguageRegistryStore, optionSelection } from '../../../core/languages/language-registry.store';
@@ -23,6 +25,7 @@ import { AiToolsNav } from '../components/ai-tools-nav';
   selector: 'll-ai-exercise-generator-page',
   imports: [
     AiQuota,
+    AiUnavailableBanner,
     AiToolsNav,
     TranslatePipe,
     UiAlert,
@@ -76,6 +79,7 @@ export class AiExerciseGeneratorPage {
     stream: () => this.usage.getQuota('exercise-generator'),
   });
   protected readonly quota = computed(() => this.quotaSource.hasValue() ? this.quotaSource.value() : null);
+  protected readonly aiUnavailable = computed(() => isAiAgentUnavailable(this.quota()));
 
   protected readonly errors = aiErrors(this.context.key, () => this.history.error());
   protected readonly infoBanner = this.context.local<string | null>(null);
@@ -94,7 +98,7 @@ export class AiExerciseGeneratorPage {
 
   private readonly busy = computed(() => this.generating() || this.submittingReview() || this.startingSession());
   protected readonly canGenerate = computed(() => !!this.languageStore.data() && !!this.language() &&
-    !!this.selectedLevel() && !this.busy());
+    !!this.selectedLevel() && !this.busy() && !this.aiUnavailable());
 
   protected async onGenerate(): Promise<void> {
     if (!this.canGenerate()) {

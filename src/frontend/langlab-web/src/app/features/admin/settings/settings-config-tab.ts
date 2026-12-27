@@ -162,13 +162,15 @@ export interface SettingsFeedbackEvent {
                       </div>
                     </div>
                   } @empty {
-                    <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
-                      {{
-                        (settings().length === 0
-                          ? 'admin.settingsDeploymentManagedEmpty'
-                          : 'common.noResults') | t
-                      }}
-                    </p>
+                    @if (!settingsResource.isLoading()) {
+                      <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
+                        {{
+                          (settings().length === 0
+                            ? 'admin.settingsDeploymentManagedEmpty'
+                            : 'common.noResults') | t
+                        }}
+                      </p>
+                    }
                   }
                 </div>
               }
@@ -217,9 +219,11 @@ export interface SettingsFeedbackEvent {
                       />
                     </div>
                   } @empty {
-                    <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
-                      {{ 'common.noResults' | t }}
-                    </p>
+                    @if (!flagsResource.isLoading()) {
+                      <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
+                        {{ 'common.noResults' | t }}
+                      </p>
+                    }
                   }
                 </div>
               }

@@ -90,15 +90,22 @@ export const PUBLIC_ROUTES: Routes = [
       },
       {
         path: `${APP_ROUTES.legal}/${APP_ROUTES.privacy}`,
+        title: 'legal.privacyTitle',
         loadComponent: () =>
           import('../../features/legal/legal-page').then((m) => m.LegalPage),
         data: { documentType: 'privacy' },
       },
       {
         path: `${APP_ROUTES.legal}/${APP_ROUTES.terms}`,
+        title: 'legal.termsTitle',
         loadComponent: () =>
           import('../../features/legal/legal-page').then((m) => m.LegalPage),
         data: { documentType: 'terms' },
+      },
+      {
+        path: `${APP_ROUTES.legal}/cookies`,
+        redirectTo: `${APP_ROUTES.legal}/${APP_ROUTES.privacy}`,
+        pathMatch: 'full',
       },
     ],
   },
