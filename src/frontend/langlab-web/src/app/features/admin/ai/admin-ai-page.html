@@ -1,16 +1,20 @@
 <section class="space-y-6">
   <ll-page-header [title]="'admin.aiOpsTitle' | t" [subtitle]="'admin.aiOpsSubtitle' | t">
     <ll-icon headerIcon name="bot" [size]="22" />
-    <ll-button
-      [hidden]="selection.activeTab() === 'translations'"
-      headerActions
-      variant="secondary"
-      size="sm"
-      (clicked)="reloadAll()"
-    >
-      <ll-icon name="refresh" [size]="15" />
-      {{ 'common.refresh' | t }}
-    </ll-button>
+    <div headerActions class="flex flex-wrap items-center gap-2">
+      <a
+        routerLink="/admin/settings"
+        [queryParams]="{ tab: 'ai' }"
+        class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
+      >
+        <ll-icon name="cpu" [size]="14" />
+        {{ 'admin.settingsTabAi' | t }}
+      </a>
+      <ll-button variant="secondary" size="sm" (clicked)="reloadAll()">
+        <ll-icon name="refresh" [size]="15" />
+        {{ 'common.refresh' | t }}
+      </ll-button>
+    </div>
   </ll-page-header>
 
   <ll-tabs
@@ -37,15 +41,6 @@
       }
       @case ('knowledge') {
         <ll-ai-knowledge />
-      }
-      @case ('translations') {
-        @defer (on immediate) {
-          <ll-translation-management />
-        } @loading {
-          <p role="status">{{ 'common.loading' | t }}</p>
-        } @error {
-          <p role="alert">{{ 'common.errorGeneric' | t }}</p>
-        }
       }
     }
   </ll-tabs>

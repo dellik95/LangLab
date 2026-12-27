@@ -7,6 +7,7 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
 import {
   UiAlert,
   UiBadge,
+  UiButton,
   UiCard,
   UiIcon,
   UiPageHeader,
@@ -18,7 +19,7 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
 
 @Component({
   selector: 'll-admin-analytics-page',
-  imports: [DecimalPipe, TranslatePipe, UiAlert, UiBadge, UiCard, UiIcon, UiPageHeader, UiSelect, UiStateBox],
+  imports: [DecimalPipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiSelect, UiStateBox],
   template: `
     <section class="space-y-6 pb-10">
       <ll-page-header [title]="'nav.adminAnalytics' | t" [subtitle]="'admin.analyticsSubtitle' | t">
@@ -51,11 +52,23 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
               [ariaLabel]="'admin.courseTargetLanguage' | t"
             />
           </div>
+
+          <ll-button variant="secondary" size="sm" (clicked)="analyticsResource.reload()">
+            <ll-icon name="refresh" [size]="14" />
+            {{ 'common.refresh' | t }}
+          </ll-button>
         </div>
       </ll-page-header>
 
       @if (analyticsResource.isLoading()) {
         <ll-state-box kind="loading" [title]="'common.loading' | t" />
+      } @else if (analyticsResource.error()) {
+        <ll-state-box
+          kind="error"
+          [title]="'common.errorGeneric' | t"
+          [actionLabel]="'common.retry' | t"
+          (action)="analyticsResource.reload()"
+        />
       } @else if (analytics(); as data) {
         <!-- KPI Grid with % Deltas -->
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

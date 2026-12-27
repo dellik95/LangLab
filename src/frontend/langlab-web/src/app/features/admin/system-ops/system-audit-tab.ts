@@ -4,11 +4,11 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { SystemOperationsApiService } from '../../../core/admin/system-operations-api.service';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiAlert, UiBadge, UiCard, UiIcon, UiInput } from '../../../shared/ui';
+import { UiAlert, UiBadge, UiCard, UiIcon, UiInput, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-system-audit-tab',
-  imports: [DatePipe, TranslatePipe, UiAlert, UiBadge, UiCard, UiIcon, UiInput],
+  imports: [DatePipe, TranslatePipe, UiAlert, UiBadge, UiCard, UiIcon, UiInput, UiStateBox],
   template: `
     <ll-card>
       <div class="space-y-4">
@@ -21,14 +21,19 @@ import { UiAlert, UiBadge, UiCard, UiIcon, UiInput } from '../../../shared/ui';
             <ll-input
               size="sm"
               icon="search"
+              [clearable]="true"
               [(value)]="auditTraceFilter"
               [placeholder]="'m4.auditTracePlaceholder' | t"
             />
           </div>
         </div>
 
-        @if (auditResource.error()) {
+        @if (auditResource.isLoading() && auditEntries().length === 0) {
+          <ll-state-box kind="loading" [title]="'common.loading' | t" />
+        } @else if (auditResource.error()) {
           <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+        } @else if (auditEntries().length === 0) {
+          <ll-state-box kind="empty" [title]="'common.noResults' | t" />
         } @else {
           <div class="space-y-2">
             @for (entry of auditEntries(); track entry.id) {
@@ -39,7 +44,7 @@ import { UiAlert, UiBadge, UiCard, UiIcon, UiInput } from '../../../shared/ui';
                   <div class="flex flex-wrap items-center gap-2">
                     <ll-badge tone="primary">{{ entry.action }}</ll-badge>
                     <span class="font-mono text-[11px] text-[var(--color-text-secondary)]">
-                      trace: {{ entry.traceId }}
+                      {{ 'controls.trace' | t }}: {{ entry.traceId }}
                     </span>
                   </div>
                   <span class="text-[11px] text-[var(--color-text-muted)]">
@@ -69,10 +74,6 @@ import { UiAlert, UiBadge, UiCard, UiIcon, UiInput } from '../../../shared/ui';
                   </div>
                 }
               </div>
-            } @empty {
-              <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
-                {{ 'common.noResults' | t }}
-              </p>
             }
           </div>
         }

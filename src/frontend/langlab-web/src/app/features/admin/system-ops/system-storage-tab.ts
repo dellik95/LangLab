@@ -4,13 +4,15 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { SystemOperationsApiService } from '../../../core/admin/system-operations-api.service';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiAlert, UiIcon, UiStatCard } from '../../../shared/ui';
+import { UiAlert, UiCard, UiIcon, UiStatCard, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-system-storage-tab',
-  imports: [DatePipe, TranslatePipe, UiAlert, UiIcon, UiStatCard],
+  imports: [DatePipe, TranslatePipe, UiAlert, UiCard, UiIcon, UiStatCard, UiStateBox],
   template: `
-    @if (storageResource.error()) {
+    @if (storageResource.isLoading() && !storage()) {
+      <ll-state-box kind="loading" [title]="'common.loading' | t" />
+    } @else if (storageResource.error()) {
       <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
     } @else if (storage(); as s) {
       <div class="space-y-4">
@@ -28,11 +30,29 @@ import { UiAlert, UiIcon, UiStatCard } from '../../../shared/ui';
             <ll-icon statIcon name="shield" [size]="20" />
           </ll-stat-card>
         </div>
-        <p class="text-xs text-[var(--color-text-muted)]">
-          Media files: {{ s.mediaFilesCount }} · Courses: {{ s.coursesCount }} · Lessons:
-          {{ s.lessonsCount }} · Checked:
-          {{ s.checkedAtUtc | date: 'medium' : undefined : formatLocale() }}
-        </p>
+
+        <ll-card>
+          <div class="flex flex-wrap items-center justify-between gap-4 text-xs">
+            <dl class="flex flex-wrap items-center gap-6">
+              <div>
+                <dt class="text-[var(--color-text-secondary)]">{{ 'admin.storageMediaFilesLabel' | t }}</dt>
+                <dd class="font-extrabold text-sm text-[var(--color-text-primary)]">{{ s.mediaFilesCount }}</dd>
+              </div>
+              <div>
+                <dt class="text-[var(--color-text-secondary)]">{{ 'nav.adminCourses' | t }}</dt>
+                <dd class="font-extrabold text-sm text-[var(--color-text-primary)]">{{ s.coursesCount }}</dd>
+              </div>
+              <div>
+                <dt class="text-[var(--color-text-secondary)]">{{ 'admin.storageLessonsLabel' | t }}</dt>
+                <dd class="font-extrabold text-sm text-[var(--color-text-primary)]">{{ s.lessonsCount }}</dd>
+              </div>
+            </dl>
+            <div class="text-[var(--color-text-muted)]">
+              {{ 'admin.systemCheckedAt' | t }}:
+              {{ s.checkedAtUtc | date: 'medium' : undefined : formatLocale() }}
+            </div>
+          </div>
+        </ll-card>
       </div>
     }
   `,

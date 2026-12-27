@@ -11,7 +11,7 @@ import {
   ExerciseTypeValue,
 } from '../../../core/practice/practice.models';
 import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
-import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiIcon, UiModal, UiPageHeader, UiSelect, UiStateBox } from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiIcon, UiInput, UiModal, UiPageHeader, UiSelect, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-admin-exercises-page',
@@ -24,6 +24,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiIcon, UiModal, UiPageHea
     UiCard,
     UiField,
     UiIcon,
+    UiInput,
     UiModal,
     UiPageHeader,
     UiSelect,
@@ -89,7 +90,10 @@ export class AdminExercisesPage {
   protected readonly filterLevels = computed(() => [
     { value: '', label: this.i18n.translate('catalog.allLevels') }, ...this.levelOptions(),
   ]);
-  protected readonly accentOptions = ['Lenient', 'Strict'].map(value => ({ value, label: value }));
+  protected readonly accentOptions = computed(() => [
+    { value: 'Lenient', label: this.i18n.translate('admin.accentPolicyLenient') },
+    { value: 'Strict', label: this.i18n.translate('admin.accentPolicyStrict') },
+  ]);
 
   protected setAccent(value: string): void {
     if (value === 'Lenient' || value === 'Strict') this.newAccentPolicy.set(value);

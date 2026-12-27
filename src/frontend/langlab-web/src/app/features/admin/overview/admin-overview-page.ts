@@ -8,7 +8,7 @@ import { UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } from '../
 import { AdminAiApiService } from '../ai/admin-ai-api.service';
 import { AdminAnalyticsApiService } from '../analytics/admin-analytics-api.service';
 import { AdminCoursesApiService } from '../courses/admin-courses-api.service';
-import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
+import { DEPENDENCY_HEALTH_TONES, dependencyStatusLabelKey } from '../health-tones';
 
 @Component({
   selector: 'll-admin-overview-page',
@@ -59,7 +59,7 @@ import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
               }
               @for (dep of primaryDependencies(); track dep.name) {
                 <ll-badge [tone]="healthTones[dep.status]" [dot]="true">
-                  {{ dep.name }} · {{ dep.status }}
+                  {{ dep.name }} · {{ statusLabelKey(dep.status) | t }}
                 </ll-badge>
               }
             </div>
@@ -220,9 +220,16 @@ import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
               }
             </div>
             <p class="text-xs text-[var(--color-text-secondary)]">{{ 'admin.settingsHubSubtitle' | t }}</p>
-            <div class="flex items-center gap-3 text-xs font-semibold">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
               <a routerLink="/admin/settings" class="text-[var(--color-primary)] hover:underline">
                 {{ 'admin.settingsTabConfig' | t }} →
+              </a>
+              <a
+                routerLink="/admin/settings"
+                [queryParams]="{ tab: 'integrations' }"
+                class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+              >
+                {{ 'admin.settingsTabIntegrations' | t }}
               </a>
               <a
                 routerLink="/admin/settings"
@@ -230,6 +237,13 @@ import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
                 class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
               >
                 {{ 'admin.settingsTabBilling' | t }}
+              </a>
+              <a
+                routerLink="/admin/settings"
+                [queryParams]="{ tab: 'security' }"
+                class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+              >
+                {{ 'admin.settingsTabSecurity' | t }}
               </a>
             </div>
           </div>
@@ -360,6 +374,8 @@ export class AdminOverviewPage {
     const all = this.analytics()?.dailySeries ?? [];
     return all.length > 14 ? all.slice(all.length - 14) : all;
   });
+
+  protected readonly statusLabelKey = dependencyStatusLabelKey;
 
   protected reloadAll(): void {
     this.analyticsResource.reload();

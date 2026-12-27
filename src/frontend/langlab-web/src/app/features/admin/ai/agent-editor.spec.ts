@@ -76,6 +76,10 @@ it('loads only the active panel, reuses the agent detail and preserves a draft a
   await open('knowledge');
   await open('translations');
   expect(api.listAgents).not.toHaveBeenCalled();
+  expect(navigate).toHaveBeenCalledWith(['/admin/settings'], {
+    queryParams: { tab: 'integrations' },
+    replaceUrl: true,
+  });
   await open('logs');
   expect(api.getAgentDetail).not.toHaveBeenCalled();
   await open('agents');

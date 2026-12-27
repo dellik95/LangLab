@@ -1,5 +1,5 @@
-import { TranslationManagement } from './translation-management';
 import { Component, inject, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiAlert, UiButton, UiIcon, UiPageHeader, UiTabs } from '../../../shared/ui';
 import { AdminAiSelection } from './admin-ai-selection';
@@ -13,6 +13,7 @@ import { AiKnowledge } from './ai-knowledge';
 @Component({
   selector: 'll-admin-ai-page',
   imports: [
+    RouterLink,
     UiPageHeader,
     UiIcon,
     UiButton,
@@ -23,7 +24,6 @@ import { AiKnowledge } from './ai-knowledge';
     AiReports,
     AiLogs,
     AiKnowledge,
-    TranslationManagement,
     TranslatePipe,
   ],
   providers: [AdminAiSelection, AgentEditor],

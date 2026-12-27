@@ -18,11 +18,12 @@ import {
   UiCheckbox,
   UiIcon,
   UiInput,
+  UiStateBox,
 } from '../../../shared/ui';
-import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
 import { PendingRows } from '../pending-rows';
 import { acceptsSetting, type SettingDraft } from '../system-ops/setting-draft';
 import { SettingEditModal } from '../system-ops/setting-edit-modal';
+import { partitionFeatureFlags, partitionSettings } from './settings-classification';
 
 export interface SettingsFeedbackEvent {
   readonly tone: 'success' | 'error' | 'info';
@@ -41,31 +42,24 @@ export interface SettingsFeedbackEvent {
     UiCheckbox,
     UiIcon,
     UiInput,
+    UiStateBox,
     SettingEditModal,
   ],
   template: `
     <div class="space-y-5">
-      @if (health(); as h) {
+      @if (securityItemsCount() > 0) {
         <ll-card>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span
-                class="text-xs font-extrabold uppercase tracking-wide text-[var(--color-text-secondary)] flex items-center gap-1.5"
-              >
-                <ll-icon name="activity" [size]="14" class="text-[var(--color-primary)]" />
-                {{ 'controls.deps' | t }}
-              </span>
-              @for (dep of h.dependencies; track dep.name) {
-                <ll-badge [tone]="healthTones[dep.status]" [dot]="true">
-                  {{ dep.name }} · {{ dep.status }}
-                </ll-badge>
-              }
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2 text-[var(--color-text-secondary)]">
+              <ll-icon name="lock" [size]="15" class="text-[var(--color-primary)] shrink-0" />
+              <span>{{ 'admin.settingsSecurityMovedNotice' | t: { count: securityItemsCount() } }}</span>
             </div>
             <a
-              routerLink="/admin/system"
-              class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)] hover:underline"
+              routerLink="/admin/settings"
+              [queryParams]="{ tab: 'security' }"
+              class="inline-flex items-center gap-1 font-semibold text-[var(--color-primary)] hover:underline shrink-0"
             >
-              {{ 'admin.settingsOpenSystemOps' | t }}
+              {{ 'admin.settingsTabSecurity' | t }}
               <ll-icon name="arrow-right" [size]="13" />
             </a>
           </div>
@@ -73,20 +67,27 @@ export interface SettingsFeedbackEvent {
       }
 
       <div class="grid gap-5 lg:grid-cols-12">
+        <!-- General Platform Settings -->
         <div class="lg:col-span-7">
           <ll-card>
             <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <h2
-                  class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
-                >
-                  <ll-icon name="settings" [size]="17" class="text-[var(--color-primary)]" />
-                  {{ 'm4.systemSettingsTitle' | t }}
-                </h2>
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="space-y-0.5">
+                  <h2
+                    class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+                  >
+                    <ll-icon name="settings" [size]="17" class="text-[var(--color-primary)]" />
+                    {{ 'm4.systemSettingsTitle' | t }}
+                  </h2>
+                  <p class="text-xs text-[var(--color-text-secondary)]">
+                    {{ 'admin.settingsGeneralParamsHint' | t }}
+                  </p>
+                </div>
                 <div class="w-full sm:w-56">
                   <ll-input
                     size="sm"
                     icon="search"
+                    [clearable]="true"
                     [(value)]="settingsQuery"
                     [placeholder]="'admin.settingsSearchPlaceholder' | t"
                   />
@@ -105,7 +106,7 @@ export interface SettingsFeedbackEvent {
                     "
                     (click)="selectedCategory.set('all')"
                   >
-                    {{ 'common.all' | t }} ({{ settings().length }})
+                    {{ 'common.all' | t }} ({{ generalSettings().length }})
                   </button>
                   @for (cat of settingCategories(); track cat) {
                     <button
@@ -124,7 +125,9 @@ export interface SettingsFeedbackEvent {
                 </div>
               }
 
-              @if (settingsResource.error()) {
+              @if (settingsResource.isLoading() && generalSettings().length === 0) {
+                <ll-state-box kind="loading" [title]="'common.loading' | t" />
+              } @else if (settingsResource.error()) {
                 <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
               } @else {
                 <div class="space-y-2.5">
@@ -139,16 +142,11 @@ export interface SettingsFeedbackEvent {
                           </span>
                           <ll-badge tone="neutral">{{ setting.category }}</ll-badge>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                          @if (setting.isSecret) {
-                            <ll-badge tone="warning">{{ 'controls.secret' | t }}</ll-badge>
-                          }
-                          <ll-badge tone="neutral">v{{ setting.version }}</ll-badge>
-                        </div>
+                        <ll-badge tone="neutral">v{{ setting.version }}</ll-badge>
                       </div>
                       <div class="flex items-center justify-between gap-2">
                         <span class="font-mono text-[var(--color-text-secondary)] truncate">
-                          {{ setting.isSecret ? '••••••••' : (setting.displayValue || '—') }}
+                          {{ setting.displayValue || '—' }}
                         </span>
                         <ll-button
                           size="sm"
@@ -162,15 +160,13 @@ export interface SettingsFeedbackEvent {
                       </div>
                     </div>
                   } @empty {
-                    @if (!settingsResource.isLoading()) {
-                      <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
-                        {{
-                          (settings().length === 0
-                            ? 'admin.settingsDeploymentManagedEmpty'
-                            : 'common.noResults') | t
-                        }}
-                      </p>
-                    }
+                    <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
+                      {{
+                        (generalSettings().length === 0
+                          ? 'admin.settingsDeploymentManagedEmpty'
+                          : 'common.noResults') | t
+                      }}
+                    </p>
                   }
                 </div>
               }
@@ -178,20 +174,29 @@ export interface SettingsFeedbackEvent {
           </ll-card>
         </div>
 
+        <!-- Product Feature Flags -->
         <div class="lg:col-span-5">
           <ll-card>
             <div class="space-y-4">
-              <h2
-                class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
-              >
-                <ll-icon name="sliders" [size]="17" class="text-[var(--color-primary)]" />
-                {{ 'm4.featureFlagsTitle' | t }}
-              </h2>
-              @if (flagsResource.error()) {
+              <div class="space-y-0.5">
+                <h2
+                  class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+                >
+                  <ll-icon name="sliders" [size]="17" class="text-[var(--color-primary)]" />
+                  {{ 'm4.featureFlagsTitle' | t }}
+                </h2>
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ 'admin.settingsFeatureFlagsHint' | t }}
+                </p>
+              </div>
+
+              @if (flagsResource.isLoading() && generalFlags().length === 0) {
+                <ll-state-box kind="loading" [title]="'common.loading' | t" />
+              } @else if (flagsResource.error()) {
                 <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
               } @else {
                 <div class="space-y-2.5">
-                  @for (flag of flags(); track flag.key) {
+                  @for (flag of generalFlags(); track flag.key) {
                     <div class="rounded-xl border border-[var(--color-border)] p-3.5 space-y-2">
                       <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
@@ -219,11 +224,9 @@ export interface SettingsFeedbackEvent {
                       />
                     </div>
                   } @empty {
-                    @if (!flagsResource.isLoading()) {
-                      <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
-                        {{ 'common.noResults' | t }}
-                      </p>
-                    }
+                    <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
+                      {{ 'admin.settingsGeneralFlagsEmpty' | t }}
+                    </p>
                   }
                 </div>
               }
@@ -250,16 +253,12 @@ export class SettingsConfigTab {
 
   readonly feedback = output<SettingsFeedbackEvent>();
 
-  protected readonly healthTones = DEPENDENCY_HEALTH_TONES;
   protected readonly pending = new PendingRows();
   protected readonly settingsQuery = signal('');
   protected readonly selectedCategory = signal('all');
   protected readonly editingSetting = signal<SystemSettingDto | null>(null);
   private readonly drafts = signal(new Map<string, SettingDraft>());
 
-  protected readonly healthResource = rxResource({
-    stream: () => this.systemOperationsApi.getSystemHealth(),
-  });
   protected readonly settingsResource = rxResource({
     stream: () => this.systemOperationsApi.listSystemSettings(),
   });
@@ -267,36 +266,38 @@ export class SettingsConfigTab {
     stream: () => this.systemOperationsApi.listFeatureFlags(),
   });
 
-  protected readonly health = computed(() =>
-    this.healthResource.hasValue() ? this.healthResource.value() : null,
+  private readonly partitionedSettings = computed(() =>
+    partitionSettings(this.settingsResource.hasValue() ? this.settingsResource.value() : []),
   );
-  protected readonly settings = computed(() =>
-    this.settingsResource.hasValue() ? this.settingsResource.value() : [],
+  private readonly partitionedFlags = computed(() =>
+    partitionFeatureFlags(this.flagsResource.hasValue() ? this.flagsResource.value() : []),
   );
-  protected readonly flags = computed(() =>
-    this.flagsResource.hasValue() ? this.flagsResource.value() : [],
+
+  protected readonly generalSettings = computed(() => this.partitionedSettings().general);
+  protected readonly generalFlags = computed(() => this.partitionedFlags().general);
+  protected readonly securityItemsCount = computed(
+    () => this.partitionedSettings().security.length + this.partitionedFlags().security.length,
   );
 
   protected readonly settingCategories = computed(() =>
-    [...new Set(this.settings().map((s) => s.category))].sort(),
+    [...new Set(this.generalSettings().map((s) => s.category))].sort(),
   );
 
   protected readonly filteredSettings = computed(() => {
     const query = this.settingsQuery().trim().toLowerCase();
     const cat = this.selectedCategory();
-    return this.settings().filter((s) => {
+    return this.generalSettings().filter((s) => {
       if (cat !== 'all' && s.category !== cat) return false;
       if (!query) return true;
       return (
         s.key.toLowerCase().includes(query) ||
         s.category.toLowerCase().includes(query) ||
-        (!s.isSecret && s.displayValue.toLowerCase().includes(query))
+        s.displayValue.toLowerCase().includes(query)
       );
     });
   });
 
   reload(): void {
-    this.healthResource.reload();
     this.settingsResource.reload();
     this.flagsResource.reload();
   }

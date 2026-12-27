@@ -8,7 +8,7 @@ import { BillingApiService } from '../../../core/billing/billing-api.service';
 import { AdminAiApiService } from '../ai/admin-ai-api.service';
 import { AdminSettingsPage } from './admin-settings-page';
 
-function setup(initialTab = 'config') {
+function setup(initialTab = 'general') {
   const params = new BehaviorSubject(convertToParamMap({ tab: initialTab }));
   const sysApi = {
     getSystemHealth: vi.fn(() =>
@@ -61,6 +61,15 @@ function setup(initialTab = 'config') {
           version: 1,
           updatedAtUtc: '2026-12-25T10:00:00Z',
         },
+        {
+          key: 'oidc.google.enabled',
+          scope: 'Global',
+          targetLanguage: null,
+          enabled: true,
+          description: 'Enable Google OIDC sign-in',
+          version: 1,
+          updatedAtUtc: '2026-12-25T10:00:00Z',
+        },
       ]),
     ),
     updateFeatureFlag: vi.fn((key: string, enabled: boolean, version: number) =>
@@ -106,11 +115,15 @@ function setup(initialTab = 'config') {
             provider: 'Ollama',
             model: 'langlab-chat',
             label: 'LangLab Chat',
+            modelKind: 'chat',
             inputPricePer1kTokensUsd: 0,
             outputPricePer1kTokensUsd: 0,
             isInstalledLocally: true,
             isConfiguredDefault: true,
+            isConfiguredEmbedding: false,
             isRecommended: true,
+            canActivate: false,
+            canDelete: false,
           },
         ],
       }),
@@ -139,7 +152,6 @@ function setup(initialTab = 'config') {
         },
       ]),
     ),
-    toggleAgent: vi.fn((agentKey: string, isEnabled: boolean) => of({ agentKey, isEnabled })),
   };
 
   const billingApi = {
@@ -179,7 +191,7 @@ function setup(initialTab = 'config') {
   return { fixture, params, sysApi, aiApi, billingApi, navigate, stabilize };
 }
 
-it('loads platform configuration and feature flags on the config tab', async () => {
+it('shows only non-security settings and non-OIDC feature flags on the general tab (and supports legacy config alias)', async () => {
   const { fixture, sysApi, aiApi, billingApi, stabilize } = setup('config');
   await stabilize();
 
@@ -190,11 +202,27 @@ it('loads platform configuration and feature flags on the config tab', async () 
 
   const text = fixture.nativeElement.textContent as string;
   expect(text).toContain('ai.monthly_cap');
-  expect(text).toContain('••••••••');
   expect(text).toContain('ai.tutor.enabled');
+  expect(text).not.toContain('smtp.api_key');
+  expect(text).not.toContain('oidc.google.enabled');
 });
 
-it('loads AI runtime catalog and agents on the ai tab', async () => {
+it('shows OIDC sign-in flags and secret settings exclusively on the security tab', async () => {
+  const { fixture, sysApi, stabilize } = setup('security');
+  await stabilize();
+
+  expect(sysApi.listSystemSettings).toHaveBeenCalledOnce();
+  expect(sysApi.listFeatureFlags).toHaveBeenCalledOnce();
+
+  const text = fixture.nativeElement.textContent as string;
+  expect(text).toContain('oidc.google.enabled');
+  expect(text).toContain('smtp.api_key');
+  expect(text).toContain('••••••••');
+  expect(text).not.toContain('ai.monthly_cap');
+  expect(text).not.toContain('ai.tutor.enabled');
+});
+
+it('loads AI runtime catalog and agent count summary without duplicating the agents editor table', async () => {
   const { fixture, aiApi, stabilize } = setup('ai');
   await stabilize();
 
@@ -204,5 +232,5 @@ it('loads AI runtime catalog and agents on the ai tab', async () => {
   const text = fixture.nativeElement.textContent as string;
   expect(text).toContain('Ollama');
   expect(text).toContain('langlab-chat');
-  expect(text).toContain('tutor');
+  expect(text).toContain('1 / 1');
 });

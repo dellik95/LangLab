@@ -7,7 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SessionStore } from '../../../core/session/session.store';
-import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiLink, UiPageHeader, UiStateBox } from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiConfirmDialog, UiIcon, UiLink, UiPageHeader, UiStateBox } from '../../../shared/ui';
 import { UserAvatar } from '../../../shared/ui/shell';
 import {
   AdminUserDetailDto,
@@ -23,6 +23,7 @@ import {
     UiBadge,
     UiButton,
     UiCard,
+    UiConfirmDialog,
     UiIcon,
     UiLink,
     UiPageHeader,
@@ -44,10 +45,16 @@ import {
       } @else if (detail(); as u) {
         <ll-page-header [title]="u.displayName" [subtitle]="u.email">
           <ll-user-avatar headerIcon [name]="u.displayName" size="sm" />
-          <ll-badge headerActions [tone]="u.status === 'Active' ? 'success' : u.status === 'Blocked' ? 'danger' : 'warning'">
-            {{ statusLabelKey(u.status) | t }}
-          </ll-badge>
-          <ll-badge headerActions tone="primary">{{ u.planCode.toUpperCase() }}</ll-badge>
+          <div headerActions class="flex flex-wrap items-center gap-2">
+            <ll-badge [tone]="u.status === 'Active' ? 'success' : u.status === 'Blocked' ? 'danger' : 'warning'">
+              {{ statusLabelKey(u.status) | t }}
+            </ll-badge>
+            <ll-badge tone="primary">{{ u.planCode.toUpperCase() }}</ll-badge>
+            <ll-button variant="secondary" size="sm" (clicked)="loadDetail()">
+              <ll-icon name="refresh" [size]="14" />
+              {{ 'common.refresh' | t }}
+            </ll-button>
+          </div>
         </ll-page-header>
 
         <ll-alert tone="info" [message]="'admin.piiAuditLoggedNotice' | t" />
@@ -135,7 +142,7 @@ import {
                       <button
                         type="button"
                         [disabled]="pending.has(role.id) || isSelfAdminRole(u.id, role.roleCode)"
-                        (click)="onRevokeRole(role.id)"
+                        (click)="roleToRevoke.set(role.id)"
                         class="text-xs font-bold text-[var(--color-danger)] hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline"
                       >
                         {{ 'security.revokeBtn' | t }}
@@ -161,7 +168,7 @@ import {
                 size="sm"
                 [loading]="revoking()"
                 [disabled]="u.activeSessions.length === 0"
-                (clicked)="onRevokeAllSessions()"
+                (clicked)="confirmRevokeSessionsOpen.set(true)"
               >
                 {{ 'admin.revokeAllUserSessionsBtn' | t }}
               </ll-button>
@@ -233,6 +240,30 @@ import {
           </div>
         </ll-card>
       }
+
+      <ll-confirm-dialog
+        [open]="confirmRevokeSessionsOpen()"
+        [title]="'admin.confirmActionTitle' | t"
+        [message]="'editor.revokeSessions' | t"
+        [confirmLabel]="'admin.revokeAllUserSessionsBtn' | t"
+        [cancelLabel]="'common.cancel' | t"
+        [destructive]="true"
+        [loading]="revoking()"
+        (confirmed)="onRevokeAllSessions()"
+        (cancelled)="confirmRevokeSessionsOpen.set(false)"
+      />
+
+      <ll-confirm-dialog
+        [open]="roleToRevoke() !== null"
+        [title]="'admin.confirmActionTitle' | t"
+        [message]="'editor.revokeRole' | t"
+        [confirmLabel]="'security.revokeBtn' | t"
+        [cancelLabel]="'common.cancel' | t"
+        [destructive]="true"
+        [loading]="roleToRevoke() !== null && pending.has(roleToRevoke()!)"
+        (confirmed)="onRevokeRole()"
+        (cancelled)="roleToRevoke.set(null)"
+      />
     </section>
   `,
 })
@@ -246,6 +277,8 @@ export class AdminUserDetailPage implements OnInit {
   protected readonly loading = signal(true);
   protected readonly pending = new PendingRows();
   protected readonly revoking = signal(false);
+  protected readonly confirmRevokeSessionsOpen = signal(false);
+  protected readonly roleToRevoke = signal<string | null>(null);
   protected readonly detail = signal<AdminUserDetailDto | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
@@ -273,7 +306,7 @@ export class AdminUserDetailPage implements OnInit {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
       } else {
-        this.error.set('Failed to load user details.');
+        this.error.set(this.i18n.translate('common.errorGeneric'));
       }
     } finally {
       this.loading.set(false);
@@ -281,17 +314,22 @@ export class AdminUserDetailPage implements OnInit {
   }
 
   protected async onRevokeAllSessions(): Promise<void> {
-    if (this.revoking() || !confirm(this.i18n.translate('editor.revokeSessions'))) return;
+    if (this.revoking()) return;
     this.revoking.set(true);
     this.notice.set(null);
+    this.error.set(null);
     try {
       await firstValueFrom(this.api.revokeUserSessions(this.userId));
+      this.confirmRevokeSessionsOpen.set(false);
       this.notice.set('admin.userSessionsRevokedNotice');
       await this.loadDetail();
     } catch (err: unknown) {
+      this.confirmRevokeSessionsOpen.set(false);
       if (isApiError(err)) {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
+      } else {
+        this.error.set(this.i18n.translate('common.errorGeneric'));
       }
     } finally {
       this.revoking.set(false);
@@ -320,19 +358,24 @@ export class AdminUserDetailPage implements OnInit {
     return 'admin.onboardingInProgress';
   }
 
-  protected async onRevokeRole(assignmentId: string): Promise<void> {
-    if (this.pending.has(assignmentId) || !confirm(this.i18n.translate('editor.revokeRole'))) return;
+  protected async onRevokeRole(): Promise<void> {
+    const assignmentId = this.roleToRevoke();
+    if (!assignmentId || this.pending.has(assignmentId)) return;
     this.pending.start(assignmentId);
     this.notice.set(null);
     this.error.set(null);
     try {
       await firstValueFrom(this.api.revokeScopedRole(this.userId, assignmentId));
+      this.roleToRevoke.set(null);
       this.notice.set('admin.scopedRoleRevokedNotice');
       await this.loadDetail();
     } catch (err: unknown) {
+      this.roleToRevoke.set(null);
       if (isApiError(err)) {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
+      } else {
+        this.error.set(this.i18n.translate('common.errorGeneric'));
       }
     } finally {
       this.pending.finish(assignmentId);

@@ -1,6 +1,6 @@
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { I18nStore } from '../../../core/i18n/i18n.store';
-import { computed, inject, Injectable } from '@angular/core';
+import { computed, effect, inject, Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { UiSelectOption, UiTabItem } from '../../../shared/ui';
 import { AdminAiApiService, type AdminAiRuntimeDto } from './admin-ai-api.service';
@@ -11,11 +11,6 @@ export class AdminAiSelection {
   private readonly api = inject(AdminAiApiService);
   private readonly i18n = inject(I18nStore);
   readonly tabs = computed<readonly UiTabItem[]>(() => [
-    {
-      id: 'translations',
-      label: this.i18n.translate('controls.translations'),
-      iconName: 'book-open',
-    },
     { id: 'agents', label: this.i18n.translate('controls.agents'), iconName: 'cpu' },
     { id: 'playground', label: this.i18n.translate('controls.prompts'), iconName: 'sliders' },
     { id: 'knowledge', label: this.i18n.translate('controls.knowledge'), iconName: 'book-open' },
@@ -28,14 +23,32 @@ export class AdminAiSelection {
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
   });
+
+  constructor() {
+    // Seamless redirect for legacy deep links to Translation provider settings
+    effect(() => {
+      if (this.params().get('tab') === 'translations') {
+        void this.router.navigate(['/admin/settings'], {
+          queryParams: { tab: 'integrations' },
+          replaceUrl: true,
+        });
+      }
+    });
+  }
+
+  private readonly isRedirectingLegacyTab = computed(
+    () => this.params().get('tab') === 'translations',
+  );
   readonly activeTab = computed(
     () => this.tabs().find((t) => t.id === this.params().get('tab'))?.id ?? 'agents',
   );
   readonly agentTab = computed(
-    () => this.activeTab() === 'agents' || this.activeTab() === 'playground',
+    () =>
+      !this.isRedirectingLegacyTab() &&
+      (this.activeTab() === 'agents' || this.activeTab() === 'playground'),
   );
   private readonly requiresAgents = computed(
-    () => !['translations', 'knowledge'].includes(this.activeTab()),
+    () => !this.isRedirectingLegacyTab() && this.activeTab() !== 'knowledge',
   );
   readonly agentsResource = rxResource({
     params: () => (this.requiresAgents() ? true : undefined),

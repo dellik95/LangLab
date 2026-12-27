@@ -67,6 +67,7 @@ export class AdminUsersPage {
   protected readonly statusFilter = signal('');
   protected readonly page = signal(1);
   protected readonly saving = signal(false);
+  protected readonly successMessage = signal<string | null>(null);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
   protected readonly pendingAction = signal<PendingUserAction | null>(null);
@@ -181,6 +182,7 @@ export class AdminUsersPage {
     }
 
     this.saving.set(true);
+    this.successMessage.set(null);
     this.errorMessage.set(null);
     this.traceId.set(null);
 
@@ -190,6 +192,9 @@ export class AdminUsersPage {
           planCode: nextPlan,
           expectedCredentialsVersion: user.credentialsVersion,
         }),
+      );
+      this.successMessage.set(
+        this.i18n.translate('admin.userUpdatedNotice', { name: user.displayName }),
       );
       this.usersResource.reload();
     } catch (error: unknown) {
@@ -211,6 +216,7 @@ export class AdminUsersPage {
     }
 
     this.saving.set(true);
+    this.successMessage.set(null);
     this.errorMessage.set(null);
     this.traceId.set(null);
 
@@ -225,6 +231,9 @@ export class AdminUsersPage {
 
       await firstValueFrom(this.api.updateUser(action.user.id, payload));
       this.pendingAction.set(null);
+      this.successMessage.set(
+        this.i18n.translate('admin.userUpdatedNotice', { name: action.user.displayName }),
+      );
       this.usersResource.reload();
     } catch (error: unknown) {
       if (isApiError(error)) {

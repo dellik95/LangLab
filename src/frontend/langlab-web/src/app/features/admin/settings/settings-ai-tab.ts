@@ -14,11 +14,11 @@ import {
   UiConfirmDialog,
   UiIcon,
   UiStatCard,
+  UiStateBox,
 } from '../../../shared/ui';
 import {
   AI_MODEL_KINDS,
   AdminAiApiService,
-  type AdminAiAgentSummaryDto,
   type AdminAiModelActionResultDto,
   type AdminAiModelOptionDto,
 } from '../ai/admin-ai-api.service';
@@ -40,10 +40,13 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
     UiConfirmDialog,
     UiIcon,
     UiStatCard,
+    UiStateBox,
   ],
   template: `
     <div class="space-y-5">
-      @if (aiRuntimeResource.error() || aiAgentsResource.error()) {
+      @if (aiRuntimeResource.isLoading() && !aiRuntime()) {
+        <ll-state-box kind="loading" [title]="'common.loading' | t" />
+      } @else if (aiRuntimeResource.error()) {
         <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
       }
 
@@ -74,10 +77,15 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
         <ll-card>
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                <ll-icon name="cloud-ai" [size]="17" class="text-[var(--color-primary)]" />
-                {{ 'admin.aiProvidersTitle' | t }}
-              </h2>
+              <div class="space-y-0.5">
+                <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                  <ll-icon name="cloud-ai" [size]="17" class="text-[var(--color-primary)]" />
+                  {{ 'admin.aiProvidersTitle' | t }}
+                </h2>
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ 'admin.aiProvidersHint' | t }}
+                </p>
+              </div>
               <div class="flex flex-wrap items-center gap-1.5 text-xs">
                 <ll-badge [tone]="rt.allowRequestModelOverride ? 'success' : 'warning'">
                   {{
@@ -346,6 +354,46 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
         }
       }
 
+      <!-- Single-Source Handoff Card to AI Console (Agents, Prompts, Playground) -->
+      <ll-card>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="bot" [size]="17" class="text-[var(--color-primary)]" />
+                {{ 'admin.aiAgentsConfigTitle' | t }}
+              </h2>
+              @if (aiAgents().length > 0) {
+                <ll-badge tone="primary">
+                  {{ enabledAgentsCount() }} / {{ aiAgents().length }} {{ 'admin.aiEnabled' | t }}
+                </ll-badge>
+              }
+            </div>
+            <p class="text-xs text-[var(--color-text-secondary)]">
+              {{ 'admin.settingsAiAgentsHandoffHint' | t }}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              routerLink="/admin/ai"
+              [queryParams]="{ tab: 'agents' }"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors"
+            >
+              <ll-icon name="sliders" [size]="14" />
+              {{ 'admin.settingsOpenAiConsole' | t }}
+            </a>
+            <a
+              routerLink="/admin/ai"
+              [queryParams]="{ tab: 'playground' }"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
+            >
+              <ll-icon name="terminal" [size]="14" />
+              {{ 'admin.aiPlaygroundTitle' | t }}
+            </a>
+          </div>
+        </div>
+      </ll-card>
+
       <ll-confirm-dialog
         [open]="confirmDeleteModel() !== null"
         [title]="'admin.aiDeleteModelConfirmTitle' | t"
@@ -356,94 +404,6 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
         (confirmed)="deleteConfirmedModel()"
         (cancelled)="confirmDeleteModel.set(null)"
       />
-
-      <ll-card>
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-              <ll-icon name="bot" [size]="17" class="text-[var(--color-primary)]" />
-              {{ 'admin.aiAgentsConfigTitle' | t }}
-            </h2>
-            <a
-              routerLink="/admin/ai"
-              [queryParams]="{ tab: 'agents' }"
-              class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)] hover:underline"
-            >
-              {{ 'admin.settingsOpenAiConsole' | t }}
-              <ll-icon name="arrow-right" [size]="13" />
-            </a>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs">
-              <caption class="sr-only">{{ 'admin.aiAgentsConfigTitle' | t }}</caption>
-              <thead>
-                <tr class="border-b border-[var(--color-border)] text-left text-[var(--color-text-secondary)]">
-                  <th scope="col" class="py-2 pr-3">{{ 'admin.aiAgent' | t }}</th>
-                  <th scope="col" class="py-2 pr-3">{{ 'admin.aiProvider' | t }} / {{ 'admin.aiModel' | t }}</th>
-                  <th scope="col" class="py-2 pr-3">{{ 'admin.aiTemperature' | t }} / {{ 'admin.aiMaxTokens' | t }}</th>
-                  <th scope="col" class="py-2 pr-3">{{ 'common.status' | t }}</th>
-                  <th scope="col" class="py-2 text-right">{{ 'common.actions' | t }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (agent of aiAgents(); track agent.agentKey) {
-                  <tr class="border-b border-[var(--color-border)]/50">
-                    <td class="py-2.5 pr-3">
-                      <span class="font-mono font-bold text-[var(--color-text-primary)]">{{ agent.agentKey }}</span>
-                      <span class="ml-1.5 text-[var(--color-text-muted)]">v{{ agent.activeVersion }}</span>
-                    </td>
-                    <td class="py-2.5 pr-3 font-mono">
-                      {{ agent.provider }} / <strong>{{ agent.model }}</strong>
-                    </td>
-                    <td class="py-2.5 pr-3 text-[var(--color-text-secondary)]">
-                      T={{ agent.temperature }} · {{ agent.maxOutputTokens }} tok · {{ agent.timeoutSeconds }}s
-                    </td>
-                    <td class="py-2.5 pr-3">
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <ll-badge [tone]="agent.isEnabled ? 'success' : 'neutral'" [dot]="true">
-                          {{ (agent.isEnabled ? 'admin.aiEnabled' : 'admin.aiDisabled') | t }}
-                        </ll-badge>
-                        <ll-badge
-                          [tone]="agent.evalStatus === 'Passed' ? 'success' : agent.evalStatus === 'Failed' ? 'danger' : 'neutral'"
-                        >
-                          {{ agent.evalStatus }}
-                        </ll-badge>
-                      </div>
-                    </td>
-                    <td class="py-2.5 text-right">
-                      <div class="inline-flex items-center gap-1.5">
-                        <ll-button
-                          size="sm"
-                          [variant]="agent.isEnabled ? 'secondary' : 'primary'"
-                          [loading]="pending.has('agent:' + agent.agentKey)"
-                          (clicked)="toggleAiAgent(agent)"
-                        >
-                          {{ (agent.isEnabled ? 'admin.aiDisable' : 'admin.aiEnable') | t }}
-                        </ll-button>
-                        <a
-                          routerLink="/admin/ai"
-                          [queryParams]="{ tab: 'playground', agent: agent.agentKey }"
-                          class="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors"
-                        >
-                          <ll-icon name="sliders" [size]="13" />
-                          {{ 'admin.aiConfigureAndTest' | t }}
-                        </a>
-                      </div>
-                    </td>
-                  </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="5" class="py-6 text-center text-[var(--color-text-muted)]">
-                      {{ 'common.noResults' | t }}
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </ll-card>
     </div>
   `,
 })
@@ -474,6 +434,9 @@ export class SettingsAiTab {
   );
   protected readonly aiAgents = computed(() =>
     this.aiAgentsResource.hasValue() ? this.aiAgentsResource.value() : [],
+  );
+  protected readonly enabledAgentsCount = computed(
+    () => this.aiAgents().filter((a) => a.isEnabled).length,
   );
   protected readonly filteredModels = computed(() => {
     const models = this.aiRuntime()?.models ?? [];
@@ -553,28 +516,6 @@ export class SettingsAiTab {
       });
     } finally {
       this.deletingModel.set(false);
-    }
-  }
-
-  protected async toggleAiAgent(agent: AdminAiAgentSummaryDto): Promise<void> {
-    const key = `agent:${agent.agentKey}`;
-    if (!this.pending.start(key)) return;
-    this.feedback.emit({ tone: 'info', message: null });
-    try {
-      const next = !agent.isEnabled;
-      await firstValueFrom(this.aiApi.toggleAgent(agent.agentKey, next));
-      this.aiAgentsResource.reload();
-      this.feedback.emit({
-        tone: 'success',
-        message: `${agent.agentKey} · ${this.i18n.translate(next ? 'translations.enabled' : 'translations.disabled')}`,
-      });
-    } catch (err: unknown) {
-      this.feedback.emit({
-        tone: 'error',
-        message: extractApiError(err, this.i18n.translate('common.errorGeneric')),
-      });
-    } finally {
-      this.pending.finish(key);
     }
   }
 }

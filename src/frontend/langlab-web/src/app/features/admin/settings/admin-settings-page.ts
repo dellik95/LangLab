@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
@@ -14,13 +14,18 @@ import {
 import { SettingsAiTab } from './settings-ai-tab';
 import { SettingsBillingTab } from './settings-billing-tab';
 import { SettingsConfigTab, type SettingsFeedbackEvent } from './settings-config-tab';
+import { SettingsIntegrationsTab } from './settings-integrations-tab';
+import { SettingsSecurityTab } from './settings-security-tab';
 
-const VALID_TABS = new Set(['config', 'ai', 'billing']);
+const VALID_TABS = new Set(['general', 'ai', 'integrations', 'billing', 'security']);
+const TAB_ALIASES: Readonly<Record<string, string>> = {
+  config: 'general',
+  translations: 'integrations',
+};
 
 @Component({
   selector: 'll-admin-settings-page',
   imports: [
-    RouterLink,
     TranslatePipe,
     UiAlert,
     UiButton,
@@ -29,7 +34,9 @@ const VALID_TABS = new Set(['config', 'ai', 'billing']);
     UiTabs,
     SettingsConfigTab,
     SettingsAiTab,
+    SettingsIntegrationsTab,
     SettingsBillingTab,
+    SettingsSecurityTab,
   ],
   template: `
     <section class="space-y-6">
@@ -38,20 +45,10 @@ const VALID_TABS = new Set(['config', 'ai', 'billing']);
         [subtitle]="'admin.settingsHubSubtitle' | t"
       >
         <ll-icon headerIcon name="settings" [size]="22" />
-        <div headerActions class="flex items-center gap-2">
-          <a
-            routerLink="/admin/ai"
-            [queryParams]="{ tab: 'playground' }"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
-          >
-            <ll-icon name="terminal" [size]="14" />
-            {{ 'admin.aiPlaygroundTitle' | t }}
-          </a>
-          <ll-button variant="secondary" size="sm" (clicked)="reloadActiveTab()">
-            <ll-icon name="refresh" [size]="15" />
-            {{ 'common.refresh' | t }}
-          </ll-button>
-        </div>
+        <ll-button headerActions variant="secondary" size="sm" (clicked)="reloadActiveTab()">
+          <ll-icon name="refresh" [size]="15" />
+          {{ 'common.refresh' | t }}
+        </ll-button>
       </ll-page-header>
 
       @if (feedback(); as fb) {
@@ -65,14 +62,20 @@ const VALID_TABS = new Set(['config', 'ai', 'billing']);
         (activeIdChange)="selectTab($event)"
       >
         @switch (activeTab()) {
-          @case ('config') {
+          @case ('general') {
             <ll-settings-config-tab (feedback)="onFeedback($event)" />
           }
           @case ('ai') {
             <ll-settings-ai-tab (feedback)="onFeedback($event)" />
           }
+          @case ('integrations') {
+            <ll-settings-integrations-tab />
+          }
           @case ('billing') {
             <ll-settings-billing-tab (feedback)="onFeedback($event)" />
+          }
+          @case ('security') {
+            <ll-settings-security-tab (feedback)="onFeedback($event)" />
           }
         }
       </ll-tabs>
@@ -86,7 +89,9 @@ export class AdminSettingsPage {
 
   private readonly configTab = viewChild(SettingsConfigTab);
   private readonly aiTab = viewChild(SettingsAiTab);
+  private readonly integrationsTab = viewChild(SettingsIntegrationsTab);
   private readonly billingTab = viewChild(SettingsBillingTab);
+  private readonly securityTab = viewChild(SettingsSecurityTab);
 
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
@@ -97,26 +102,38 @@ export class AdminSettingsPage {
 
   protected readonly activeTab = computed(() => {
     const raw = this.params().get('tab');
-    return raw && VALID_TABS.has(raw) ? raw : 'config';
+    const normalized = raw ? (TAB_ALIASES[raw] ?? raw) : 'general';
+    return VALID_TABS.has(normalized) ? normalized : 'general';
   });
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => [
-    { id: 'config', label: this.i18n.translate('admin.settingsTabConfig'), iconName: 'sliders' },
+    { id: 'general', label: this.i18n.translate('admin.settingsTabConfig'), iconName: 'sliders' },
     { id: 'ai', label: this.i18n.translate('admin.settingsTabAi'), iconName: 'cpu' },
+    {
+      id: 'integrations',
+      label: this.i18n.translate('admin.settingsTabIntegrations'),
+      iconName: 'globe',
+    },
     {
       id: 'billing',
       label: this.i18n.translate('admin.settingsTabBilling'),
       iconName: 'credit-card',
     },
+    {
+      id: 'security',
+      label: this.i18n.translate('admin.settingsTabSecurity'),
+      iconName: 'shield',
+    },
   ]);
 
   protected selectTab(tab: string): void {
-    if (!VALID_TABS.has(tab)) return;
+    const normalized = TAB_ALIASES[tab] ?? tab;
+    if (!VALID_TABS.has(normalized)) return;
     this.feedback.set(null);
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParamsHandling: 'merge',
-      queryParams: { tab },
+      queryParams: { tab: normalized === 'general' ? null : normalized },
     });
   }
 
@@ -128,6 +145,8 @@ export class AdminSettingsPage {
   protected reloadActiveTab(): void {
     this.configTab()?.reload();
     this.aiTab()?.reload();
+    this.integrationsTab()?.reload();
     this.billingTab()?.reload();
+    this.securityTab()?.reload();
   }
 }

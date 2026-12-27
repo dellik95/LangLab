@@ -1,6 +1,10 @@
 <section class="space-y-6">
   <ll-page-header [title]="'admin.usersTitle' | t">
     <ll-icon headerIcon name="users" [size]="22" />
+    <ll-button headerActions variant="secondary" size="sm" (clicked)="usersResource.reload()">
+      <ll-icon name="refresh" [size]="14" />
+      {{ 'common.refresh' | t }}
+    </ll-button>
   </ll-page-header>
 
   <!-- 4 User KPI Cards -->
@@ -19,6 +23,9 @@
     </ll-stat-card>
   </div>
 
+  @if (successMessage(); as msg) {
+    <ll-alert tone="success" [message]="msg" />
+  }
   @if (errorMessage()) {
     <ll-alert tone="error" [message]="errorMessage()!" [traceId]="traceId()" />
   }

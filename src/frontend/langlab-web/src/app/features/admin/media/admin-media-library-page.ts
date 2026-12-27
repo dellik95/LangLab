@@ -16,6 +16,7 @@ import {
   UiPageHeader,
   UiSelect,
   type UiSelectOption,
+  UiStateBox,
 } from '../../../shared/ui';
 import { adminList, AdminPager } from '../admin-list';
 import { PendingRows } from '../pending-rows';
@@ -38,6 +39,7 @@ import { MediaUploadModal } from './media-upload-modal';
     UiInput,
     UiPageHeader,
     UiSelect,
+    UiStateBox,
     MediaUploadModal,
     MediaEditModal,
   ],
@@ -48,10 +50,16 @@ import { MediaUploadModal } from './media-upload-modal';
         [subtitle]="'admin.mediaSubtitle' | t"
       >
         <ll-icon headerIcon name="image" [size]="22" />
-        <ll-button headerActions variant="primary" (clicked)="uploadModalOpen.set(true)">
-          <ll-icon name="upload" [size]="16" />
-          {{ 'admin.mediaUploadBtn' | t }}
-        </ll-button>
+        <div headerActions class="flex flex-wrap items-center gap-2">
+          <ll-button variant="secondary" size="sm" (clicked)="mediaResource.reload()">
+            <ll-icon name="refresh" [size]="14" />
+            {{ 'common.refresh' | t }}
+          </ll-button>
+          <ll-button variant="primary" (clicked)="uploadModalOpen.set(true)">
+            <ll-icon name="upload" [size]="16" />
+            {{ 'admin.mediaUploadBtn' | t }}
+          </ll-button>
+        </div>
       </ll-page-header>
 
       @if (feedback(); as fb) {
@@ -143,8 +151,8 @@ import { MediaUploadModal } from './media-upload-modal';
           </ll-card>
         } @empty {
           @if (!mediaResource.loading()) {
-            <div class="sm:col-span-2 lg:col-span-3 py-12 text-center text-sm text-[var(--color-text-muted)]">
-              {{ 'common.noResults' | t }}
+            <div class="sm:col-span-2 lg:col-span-3">
+              <ll-state-box kind="empty" [title]="'common.noResults' | t" />
             </div>
           }
         }
@@ -204,9 +212,9 @@ export class AdminMediaLibraryPage {
 
   protected readonly kindFilterOptions = computed<readonly UiSelectOption[]>(() => [
     { value: 'all', label: this.i18n.translate('controls.allKinds') },
-    { value: 'Image', label: 'Images' },
-    { value: 'Audio', label: 'Audio' },
-    { value: 'Document', label: 'Documents (PDF)' },
+    { value: 'Image', label: this.i18n.translate('admin.mediaKindImage') },
+    { value: 'Audio', label: this.i18n.translate('admin.mediaKindAudio') },
+    { value: 'Document', label: this.i18n.translate('admin.mediaKindDocument') },
   ]);
 
   protected readonly languageOptions = computed<readonly UiSelectOption[]>(() => {
@@ -253,6 +261,8 @@ export class AdminMediaLibraryPage {
 
   protected onMetadataSaved(): void {
     this.editingAsset.set(null);
+    this.feedbackTone.set('success');
+    this.feedback.set(this.i18n.translate('admin.mediaSavedNotice'));
     this.mediaResource.reload();
   }
 
