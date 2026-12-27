@@ -1,6 +1,8 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal, untracked } from '@angular/core';
 import { HandbookPart } from './handbook-part';
 import { I18nStore } from '../../../core/i18n/i18n.store';
+import { UiIcon } from '../icon/ui-icon';
 import { UiTabs, UiTabItem } from '../tabs/ui-tabs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { TargetText } from '../target-text/target-text';
@@ -9,7 +11,7 @@ import type { HandbookPractice as HandbookPracticeData } from './handbook.models
 
 @Component({
   selector: 'll-handbook-practice',
-  imports: [TranslatePipe, UiTabs, TargetText, HandbookPrompts],
+  imports: [NgTemplateOutlet, TranslatePipe, UiIcon, UiTabs, TargetText, HandbookPrompts],
   host: { class: 'contents' },
   templateUrl: './handbook-practice.html',
 })
@@ -30,7 +32,7 @@ export class HandbookPractice extends HandbookPart {
     if (p.words.length) {
       tabs.push({
         id: 'reading',
-        icon: '🔊',
+        iconName: 'volume',
         label: this.i18n.translate('lesson.tabReading'),
         badge: p.words.length,
       });
@@ -39,7 +41,7 @@ export class HandbookPractice extends HandbookPart {
       const done = this.state().gapSolved.filter((i) => i >= gStart && i < gStart + p.gaps.length).length;
       tabs.push({
         id: 'gaps',
-        icon: '🧩',
+        iconName: 'puzzle',
         label: this.i18n.translate('lesson.tabGaps'),
         badge: `${done}/${p.gaps.length}`,
       });
@@ -50,7 +52,7 @@ export class HandbookPractice extends HandbookPart {
       ).length;
       tabs.push({
         id: 'translations',
-        icon: '🌐',
+        iconName: 'globe',
         label: this.i18n.translate('lesson.tabTranslations'),
         badge: `${done}/${p.translations.length}`,
       });

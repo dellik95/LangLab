@@ -31,23 +31,14 @@ import { UiIcon } from '../icon/ui-icon';
             [class.text-[var(--color-text-primary)]]="!menuOpen()"
             [class.hover:border-[var(--color-primary)]]="!menuOpen()"
           >
-            <span class="shrink-0" aria-hidden="true">{{ speech.neuralEnabled() ? '🎙️' : '🔊' }}</span>
+            <ll-icon [name]="speech.neuralEnabled() ? 'mic' : 'volume'" [size]="14" class="shrink-0 text-[var(--color-primary)]" />
             <span class="truncate min-w-0">{{ selectedVoiceLabel() }}</span>
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+            <ll-icon
+              name="chevron-down"
+              [size]="13"
               class="shrink-0 opacity-70 transition-transform duration-150"
               [class.rotate-180]="menuOpen()"
-            >
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
+            />
           </button>
 
           @if (menuOpen()) {
@@ -110,7 +101,7 @@ import { UiIcon } from '../icon/ui-icon';
         [class.text-[var(--color-text-primary)]]="speech.rate() !== 0.75"
         [class.hover:border-[var(--color-primary)]]="speech.rate() !== 0.75"
       >
-        <span aria-hidden="true">{{ speech.rate() === 0.75 ? '🐢' : '▶' }}</span>
+        <ll-icon [name]="speech.rate() === 0.75 ? 'clock' : 'play'" [size]="13" />
         <span>{{ (speech.rate() === 0.75 ? 'lesson.speedSlow' : 'lesson.speedNormal') | t }}</span>
       </button>
     </div>

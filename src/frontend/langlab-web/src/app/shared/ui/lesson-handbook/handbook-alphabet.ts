@@ -1,13 +1,14 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { HandbookPart } from './handbook-part';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { UiIcon } from '../icon/ui-icon';
 import { UiInteractiveText } from '../word-popover/ui-interactive-text';
 import { UiRichText } from '../rich-text/ui-rich-text';
 import type { HandbookAlphabetLetter } from './handbook.models';
 
 @Component({
   selector: 'll-handbook-alphabet',
-  imports: [TranslatePipe, UiInteractiveText, UiRichText],
+  imports: [TranslatePipe, UiIcon, UiInteractiveText, UiRichText],
   host: { class: 'contents' },
   templateUrl: './handbook-alphabet.html',
 })

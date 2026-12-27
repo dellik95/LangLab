@@ -64,7 +64,7 @@
           [class.text-[var(--color-primary)]]="!isSpeaking(activeLtr.word)"
           [class.hover:bg-[var(--color-primary-soft)]]="!isSpeaking(activeLtr.word)"
         >
-          <span aria-hidden="true">{{ isSpeaking(activeLtr.word) ? '⏹' : '🔊' }}</span>
+          <ll-icon [name]="isSpeaking(activeLtr.word) ? 'square' : 'volume'" [size]="14" />
           <span>{{ (isSpeaking(activeLtr.word) ? 'lesson.stopAudio' : 'lesson.listen') | t }}</span>
         </button>
       }

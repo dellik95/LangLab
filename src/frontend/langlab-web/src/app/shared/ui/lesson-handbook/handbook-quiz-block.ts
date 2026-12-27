@@ -3,12 +3,13 @@ import { HandbookPart } from './handbook-part';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
+import { UiIcon } from '../icon/ui-icon';
 import { UiRichText } from '../rich-text/ui-rich-text';
 import type { HandbookQuizQuestion } from './handbook.models';
 
 @Component({
   selector: 'll-handbook-quiz-block',
-  imports: [TranslatePipe, UiRichText, UiBadge, UiButton],
+  imports: [TranslatePipe, UiRichText, UiBadge, UiButton, UiIcon],
   host: { class: 'contents' },
   templateUrl: './handbook-quiz-block.html',
 })

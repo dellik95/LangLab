@@ -6,6 +6,8 @@ export type { BadgeTone } from './badge/ui-badge';
 export { UiButton } from './button/ui-button';
 export type { ButtonSize, ButtonVariant } from './button/ui-button';
 export { UiCard } from './card/ui-card';
+export { UiCardModeSwitcher } from './card-mode-switcher/ui-card-mode-switcher';
+export type { StudyCardMode } from './card-mode-switcher/ui-card-mode-switcher';
 export { UiCheckbox } from './checkbox/ui-checkbox';
 export type { CheckboxSize, CheckboxTone, CheckboxVariant } from './checkbox/ui-checkbox';
 export { UiConfirmDialog } from './confirm-dialog/ui-confirm-dialog';

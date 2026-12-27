@@ -6,6 +6,7 @@ import { resolveThemeImageUrl } from '../../../core/theme/theme-image.pipe';
 import { ThemeService } from '../../../core/theme/theme.service';
 import { UiAudioControls } from '../audio-controls/ui-audio-controls';
 import { UiBadge } from '../badge/ui-badge';
+import { UiIcon } from '../icon/ui-icon';
 import { UiProgressRing } from '../progress-ring/ui-progress-ring';
 import { UiRichText } from '../rich-text/ui-rich-text';
 
@@ -17,7 +18,7 @@ const HERO_IMAGES = [
 
 @Component({
   selector: 'll-handbook-header',
-  imports: [TranslatePipe, NgOptimizedImage, UiAudioControls, UiBadge, UiProgressRing, UiRichText],
+  imports: [TranslatePipe, NgOptimizedImage, UiAudioControls, UiBadge, UiIcon, UiProgressRing, UiRichText],
   host: { class: 'contents' },
   templateUrl: './handbook-header.html',
 })

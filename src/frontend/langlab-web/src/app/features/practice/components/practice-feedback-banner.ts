@@ -1,18 +1,19 @@
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ExerciseTypeValue, GradeResultDto } from '../../../core/practice/practice.models';
+import { UiIcon } from '../../../shared/ui';
 
 @Component({
   selector: 'll-practice-feedback-banner',
   host: { class: 'block' },
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, UiIcon],
   template: `
     <div aria-live="polite">
       @if (feedback(); as fb) {
         @if (fb.gradeStatus === 'ProviderUnavailable') {
           <div class="rounded-2xl border border-[#F5A623]/50 bg-[var(--color-accent-warm-soft)] p-4 space-y-3">
             <div class="text-sm font-extrabold text-[var(--color-accent-warm-text)] flex items-center gap-2">
-              <span aria-hidden="true">⚠️</span>
+              <ll-icon name="alert-triangle" [size]="16" />
               <span>{{ 'practice.aiUnavailableTitle' | t }}</span>
             </div>
             @if (fb.explanation) {
@@ -24,9 +25,10 @@ import { ExerciseTypeValue, GradeResultDto } from '../../../core/practice/practi
               <button
                 type="button"
                 (click)="retryRequested.emit()"
-                class="rounded-xl bg-[var(--color-primary)] px-3.5 py-2 text-xs font-bold text-white hover:opacity-95 cursor-pointer"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3.5 py-2 text-xs font-bold text-white hover:opacity-95 cursor-pointer"
               >
-                ↻ {{ 'practice.retryGradingBtn' | t }}
+                <ll-icon name="rotate-ccw" [size]="13" />
+                <span>{{ 'practice.retryGradingBtn' | t }}</span>
               </button>
               <button
                 type="button"
@@ -41,7 +43,7 @@ import { ExerciseTypeValue, GradeResultDto } from '../../../core/practice/practi
           <div class="rounded-2xl border border-[var(--color-success)]/40 bg-[var(--color-success-soft)] p-4 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-sm font-extrabold text-[var(--color-success)] flex items-center gap-2">
-                <span aria-hidden="true">✓</span>
+                <ll-icon name="check-circle" [size]="16" />
                 <span>{{ 'practice.feedbackCorrect' | t }}</span>
               </div>
               <span class="rounded-lg bg-[var(--color-surface-card)]/80 px-2 py-0.5 text-xs font-extrabold text-[var(--color-success)]">
@@ -84,7 +86,7 @@ import { ExerciseTypeValue, GradeResultDto } from '../../../core/practice/practi
         } @else if (fb.isCorrect && fb.accentWarning) {
           <div class="rounded-2xl border border-[#F5A623]/50 bg-[var(--color-accent-warm-soft)] p-4 space-y-1.5">
             <div class="text-sm font-extrabold text-[var(--color-accent-warm-text)] flex items-center gap-2">
-              <span aria-hidden="true">⚠️</span>
+              <ll-icon name="alert-triangle" [size]="16" />
               <span>{{ 'practice.feedbackAccentWarning' | t }}</span>
             </div>
             <p class="text-xs sm:text-sm font-bold text-[var(--color-text-primary)]">
@@ -100,7 +102,7 @@ import { ExerciseTypeValue, GradeResultDto } from '../../../core/practice/practi
           <div class="rounded-2xl border border-[var(--color-danger)]/40 bg-[var(--color-danger-soft)] p-4 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-sm font-extrabold text-[var(--color-danger)] flex items-center gap-2">
-                <span aria-hidden="true">✕</span>
+                <ll-icon name="x-circle" [size]="16" />
                 <span>{{ 'practice.feedbackIncorrect' | t }}</span>
               </div>
               @if (fb.score > 0) {

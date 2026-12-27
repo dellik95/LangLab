@@ -31,87 +31,11 @@
       }
     </div>
 
-    <div role="tablist" [attr.aria-label]="'lesson.cardModesLabel' | t" class="flex flex-wrap items-center gap-1.5">
-      <button
-        type="button"
-        role="tab"
-        [attr.aria-selected]="studyMode() === 'srs'"
-        (click)="studyMode.set('srs')"
-        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
-        [class.border-[var(--color-primary)]]="studyMode() === 'srs'"
-        [class.bg-[var(--color-primary)]]="studyMode() === 'srs'"
-        [class.text-white]="studyMode() === 'srs'"
-        [class.border-[var(--color-border)]]="studyMode() !== 'srs'"
-        [class.bg-[var(--color-surface-canvas)]]="studyMode() !== 'srs'"
-        [class.text-[var(--color-text-primary)]]="studyMode() !== 'srs'"
-      >
-        🔄 {{ 'vocab.studyModeSrs' | t }}
-      </button>
-      <button
-        type="button"
-        role="tab"
-        [disabled]="gameCards().length === 0"
-        [attr.aria-selected]="studyMode() === 'flashcards'"
-        (click)="studyMode.set('flashcards')"
-        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer disabled:opacity-45"
-        [class.border-[var(--color-primary)]]="studyMode() === 'flashcards'"
-        [class.bg-[var(--color-primary)]]="studyMode() === 'flashcards'"
-        [class.text-white]="studyMode() === 'flashcards'"
-        [class.border-[var(--color-border)]]="studyMode() !== 'flashcards'"
-        [class.bg-[var(--color-surface-canvas)]]="studyMode() !== 'flashcards'"
-        [class.text-[var(--color-text-primary)]]="studyMode() !== 'flashcards'"
-      >
-        🃏 {{ 'lesson.cardModeFlashcards' | t }}
-      </button>
-      <button
-        type="button"
-        role="tab"
-        [disabled]="gameCards().length < 3"
-        [attr.aria-selected]="studyMode() === 'learn'"
-        (click)="studyMode.set('learn')"
-        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer disabled:opacity-45"
-        [class.border-[var(--color-primary)]]="studyMode() === 'learn'"
-        [class.bg-[var(--color-primary)]]="studyMode() === 'learn'"
-        [class.text-white]="studyMode() === 'learn'"
-        [class.border-[var(--color-border)]]="studyMode() !== 'learn'"
-        [class.bg-[var(--color-surface-canvas)]]="studyMode() !== 'learn'"
-        [class.text-[var(--color-text-primary)]]="studyMode() !== 'learn'"
-      >
-        🧠 {{ 'lesson.cardModeLearn' | t }}
-      </button>
-      <button
-        type="button"
-        role="tab"
-        [disabled]="gameCards().length < 3"
-        [attr.aria-selected]="studyMode() === 'match-grid'"
-        (click)="studyMode.set('match-grid')"
-        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer disabled:opacity-45"
-        [class.border-[var(--color-primary)]]="studyMode() === 'match-grid'"
-        [class.bg-[var(--color-primary)]]="studyMode() === 'match-grid'"
-        [class.text-white]="studyMode() === 'match-grid'"
-        [class.border-[var(--color-border)]]="studyMode() !== 'match-grid'"
-        [class.bg-[var(--color-surface-canvas)]]="studyMode() !== 'match-grid'"
-        [class.text-[var(--color-text-primary)]]="studyMode() !== 'match-grid'"
-      >
-        ⚡ {{ 'lesson.cardModeMatchGrid' | t }}
-      </button>
-      <button
-        type="button"
-        role="tab"
-        [disabled]="gameCards().length < 3"
-        [attr.aria-selected]="studyMode() === 'blitz'"
-        (click)="studyMode.set('blitz')"
-        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer disabled:opacity-45"
-        [class.border-[var(--color-primary)]]="studyMode() === 'blitz'"
-        [class.bg-[var(--color-primary)]]="studyMode() === 'blitz'"
-        [class.text-white]="studyMode() === 'blitz'"
-        [class.border-[var(--color-border)]]="studyMode() !== 'blitz'"
-        [class.bg-[var(--color-surface-canvas)]]="studyMode() !== 'blitz'"
-        [class.text-[var(--color-text-primary)]]="studyMode() !== 'blitz'"
-      >
-        🔥 {{ 'lesson.cardModeBlitz' | t }}
-      </button>
-    </div>
+    <ll-card-mode-switcher
+      [(mode)]="studyMode"
+      [includeSrs]="true"
+      [cardCount]="gameCards().length"
+    />
   </div>
 }
 
@@ -163,7 +87,9 @@
 } @else if (srsSessionDone(); as summary) {
   <ll-card padding="lg">
     <div class="max-w-lg mx-auto text-center space-y-5 py-4">
-      <div class="text-4xl" aria-hidden="true">🎉</div>
+      <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-success-soft)] text-[var(--color-success)]" aria-hidden="true">
+        <ll-icon name="trophy" [size]="28" />
+      </div>
       <h2 class="text-2xl font-extrabold text-[var(--color-text-primary)]">
         {{ 'vocab.srsCompleteTitle' | t }}
       </h2>
@@ -171,15 +97,17 @@
         {{ 'vocab.srsCompleteSub' | t : { count: summary.reviewedCount } }}
       </p>
       <div class="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-soft)] px-5 py-2 text-base font-extrabold text-[var(--color-primary-on-soft)]">
-        <span aria-hidden="true">⚡</span>
+        <ll-icon name="bolt" [size]="16" />
         <span>+{{ summary.xpAwarded }} XP</span>
       </div>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <ll-button (clicked)="restartQueue()">
-          🔄 {{ 'vocab.checkMoreDueBtn' | t }}
+          <ll-icon name="refresh" [size]="15" />
+          <span>{{ 'vocab.checkMoreDueBtn' | t }}</span>
         </ll-button>
         <ll-button variant="secondary" (clicked)="switchToDictionary.emit()">
-          📖 {{ 'vocab.tabDictionary' | t }}
+          <ll-icon name="book-open" [size]="15" />
+          <span>{{ 'vocab.tabDictionary' | t }}</span>
         </ll-button>
       </div>
     </div>

@@ -3,12 +3,13 @@ import { HandbookPart } from './handbook-part';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
+import { UiIcon } from '../icon/ui-icon';
 import { UiLink } from '../link/ui-link';
 import { UiProgressRing } from '../progress-ring/ui-progress-ring';
 
 @Component({
   selector: 'll-handbook-summary',
-  imports: [TranslatePipe, UiBadge, UiLink, UiButton, UiProgressRing],
+  imports: [TranslatePipe, UiBadge, UiIcon, UiLink, UiButton, UiProgressRing],
   host: { class: 'contents' },
   templateUrl: './handbook-summary.html',
 })

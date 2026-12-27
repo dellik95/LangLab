@@ -26,13 +26,15 @@
     <div class="flex flex-wrap items-center gap-3 shrink-0">
       @if (!isCompleted()) {
         <ll-button variant="primary" size="lg" (clicked)="markLessonCompleted()">
-          ✓ {{ 'lesson.completeLessonCta' | t }} (+{{ handbook().xpReward }} XP)
+          <ll-icon name="check-circle" [size]="17" />
+          <span>{{ 'lesson.completeLessonCta' | t }} (+{{ handbook().xpReward }} XP)</span>
         </ll-button>
       } @else {
         <ll-badge tone="success" [dot]="true">{{ 'lesson.completedBadge' | t }}</ll-badge>
         @if (context().mode === 'student' && nextLessonId(); as nextId) {
           <ll-link [to]="['/app/lessons', nextId]" variant="primary" size="lg">
-            {{ 'lesson.nextLesson' | t }} →
+            <span>{{ 'lesson.nextLesson' | t }}</span>
+            <ll-icon name="arrow-right" [size]="16" />
           </ll-link>
         }
       }

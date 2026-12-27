@@ -17,7 +17,7 @@ import {
   UserWordDto,
   VocabularyDeckDto,
 } from '../../../core/vocabulary/vocabulary.models';
-import { UiBadge, UiButton, UiCard, UiIcon, UiProgressBar, UiSelect, UiSelectOption, UiStateBox } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiCardModeSwitcher, UiIcon, UiProgressBar, UiSelect, UiSelectOption, UiStateBox } from '../../../shared/ui';
 import { UiCardSpeedBlitz } from '../../../shared/ui/card-speed-blitz/ui-card-speed-blitz';
 import { FlashcardItem, UiFlashcardDeck } from '../../../shared/ui/flashcard-deck/ui-flashcard-deck';
 import { UiMemoryMatchGrid } from '../../../shared/ui/memory-match-grid/ui-memory-match-grid';
@@ -39,6 +39,7 @@ type CardDisplayMode = 'classic' | 'cloze';
     UiBadge,
     UiButton,
     UiCard,
+    UiCardModeSwitcher,
     UiCardSpeedBlitz,
     UiFlashcardDeck,
     UiIcon,

@@ -15,6 +15,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import type { MatchAttempt, TrainerChange } from '../lesson-handbook/handbook.models';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
+import { UiIcon } from '../icon/ui-icon';
 import { TargetText } from '../target-text/target-text';
 
 export interface WordPairItem {
@@ -36,7 +37,7 @@ export interface ArrowConnector {
 
 @Component({
   selector: 'll-word-match-game',
-  imports: [TargetText, TranslatePipe, UiBadge, UiButton],
+  imports: [TargetText, TranslatePipe, UiBadge, UiButton, UiIcon],
   templateUrl: './ui-word-match-game.html',
   host: {
     class: 'block w-full min-w-0 max-w-full [container-type:inline-size]',

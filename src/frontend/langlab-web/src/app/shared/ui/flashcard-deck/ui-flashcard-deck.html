@@ -6,7 +6,8 @@
           {{ currentIndex() + 1 }} / {{ cards().length }}
         </ll-badge>
         <ll-badge [tone]="studiedCount() === cards().length ? 'success' : 'neutral'">
-          ✓ {{ studiedCount() }} / {{ cards().length }}
+          <ll-icon name="check" [size]="12" />
+          <span>{{ studiedCount() }} / {{ cards().length }}</span>
         </ll-badge>
       </div>
       <span class="text-xs text-[var(--color-text-secondary)]">
@@ -57,8 +58,9 @@
                   }
                 </div>
               }
-              <span class="text-xs font-semibold text-[var(--color-text-secondary)] pt-2">
-                👆 {{ 'lesson.flashcardTapFlip' | t }}
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text-secondary)] pt-2">
+                <ll-icon name="refresh" [size]="13" />
+                <span>{{ 'lesson.flashcardTapFlip' | t }}</span>
               </span>
             </div>
 
@@ -107,7 +109,7 @@
         [class.hover:bg-[var(--color-primary-soft)]]="!isCurrentSpeaking()"
         [class.hover:text-[var(--color-primary)]]="!isCurrentSpeaking()"
       >
-        {{ isCurrentSpeaking() ? '⏹' : '🔊' }}
+        <ll-icon [name]="isCurrentSpeaking() ? 'square' : 'volume'" [size]="16" />
       </button>
     </div>
 
@@ -115,19 +117,23 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="hidden items-center gap-2 md:flex">
         <ll-button variant="secondary" size="sm" (clicked)="prev()">
-          ← {{ 'common.back' | t }}
+          <ll-icon name="chevron-left" [size]="15" />
+          <span>{{ 'common.back' | t }}</span>
         </ll-button>
         <ll-button variant="secondary" size="sm" (clicked)="next()">
-          {{ 'common.next' | t }} →
+          <span>{{ 'common.next' | t }}</span>
+          <ll-icon name="chevron-right" [size]="15" />
         </ll-button>
       </div>
 
       <div class="flex items-center gap-2">
-        <ll-button variant="ghost" size="sm" (clicked)="flip()">
-          ↻ {{ 'lesson.flashcardFlipBtn' | t }}
+        <ll-button variant="secondary" size="sm" (clicked)="flip()">
+          <ll-icon name="rotate-ccw" [size]="15" />
+          <span>{{ 'lesson.flashcardFlipBtn' | t }}</span>
         </ll-button>
         <ll-button variant="primary" size="sm" (clicked)="markKnown()">
-          ✓ {{ (isCurrentStudied() ? 'lesson.flashcardNextCard' : 'lesson.flashcardKnowIt') | t }}
+          <ll-icon [name]="isCurrentStudied() ? 'arrow-right' : 'check-circle'" [size]="15" />
+          <span>{{ (isCurrentStudied() ? 'lesson.flashcardNextCard' : 'lesson.flashcardKnowIt') | t }}</span>
         </ll-button>
       </div>
     </div>

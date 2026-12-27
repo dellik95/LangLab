@@ -3,7 +3,9 @@
     <div id="handbook-flashcards" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-6 shadow-2xs space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] pb-3">
         <div class="flex items-center gap-3">
-          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-base" aria-hidden="true">🃏</span>
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]" aria-hidden="true">
+            <ll-icon name="layers" [size]="18" />
+          </span>
           <div>
             <h3 class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)]">
               {{ heading() || ('lesson.flashcardsTitle' | t) }}
@@ -15,72 +17,7 @@
         </div>
 
         @if (hasQuizletModes()) {
-          <div
-            role="tablist"
-            [attr.aria-label]="'lesson.cardModesLabel' | t"
-            class="flex flex-wrap items-center gap-1.5"
-          >
-            <button
-              type="button"
-              role="tab"
-              [attr.aria-selected]="cardMode() === 'flashcards'"
-              (click)="cardMode.set('flashcards')"
-              class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
-              [class.border-[var(--color-primary)]]="cardMode() === 'flashcards'"
-              [class.bg-[var(--color-primary)]]="cardMode() === 'flashcards'"
-              [class.text-white]="cardMode() === 'flashcards'"
-              [class.border-[var(--color-border)]]="cardMode() !== 'flashcards'"
-              [class.bg-[var(--color-surface-canvas)]]="cardMode() !== 'flashcards'"
-              [class.text-[var(--color-text-primary)]]="cardMode() !== 'flashcards'"
-            >
-              🃏 {{ 'lesson.cardModeFlashcards' | t }}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              [attr.aria-selected]="cardMode() === 'learn'"
-              (click)="cardMode.set('learn')"
-              class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
-              [class.border-[var(--color-primary)]]="cardMode() === 'learn'"
-              [class.bg-[var(--color-primary)]]="cardMode() === 'learn'"
-              [class.text-white]="cardMode() === 'learn'"
-              [class.border-[var(--color-border)]]="cardMode() !== 'learn'"
-              [class.bg-[var(--color-surface-canvas)]]="cardMode() !== 'learn'"
-              [class.text-[var(--color-text-primary)]]="cardMode() !== 'learn'"
-            >
-              🧠 {{ 'lesson.cardModeLearn' | t }}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              [attr.aria-selected]="cardMode() === 'match-grid'"
-              (click)="cardMode.set('match-grid')"
-              class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
-              [class.border-[var(--color-primary)]]="cardMode() === 'match-grid'"
-              [class.bg-[var(--color-primary)]]="cardMode() === 'match-grid'"
-              [class.text-white]="cardMode() === 'match-grid'"
-              [class.border-[var(--color-border)]]="cardMode() !== 'match-grid'"
-              [class.bg-[var(--color-surface-canvas)]]="cardMode() !== 'match-grid'"
-              [class.text-[var(--color-text-primary)]]="cardMode() !== 'match-grid'"
-            >
-              ⚡ {{ 'lesson.cardModeMatchGrid' | t }}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              [attr.aria-selected]="cardMode() === 'blitz'"
-              (click)="cardMode.set('blitz')"
-              class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
-              [class.border-[var(--color-primary)]]="cardMode() === 'blitz'"
-              [class.bg-[var(--color-primary)]]="cardMode() === 'blitz'"
-              [class.text-white]="cardMode() === 'blitz'"
-              [class.border-[var(--color-border)]]="cardMode() !== 'blitz'"
-              [class.bg-[var(--color-surface-canvas)]]="cardMode() !== 'blitz'"
-              [class.text-[var(--color-text-primary)]]="cardMode() !== 'blitz'"
-            >
-              🔥 {{ 'lesson.cardModeBlitz' | t }}
-            </button>
-          </div>
+          <ll-card-mode-switcher [(mode)]="cardMode" [cardCount]="flashcards().length" />
         }
       </div>
 
@@ -130,7 +67,9 @@
   @if (hasGames()) {
     <div id="handbook-games" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-6 shadow-2xs space-y-4">
       <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-3">
-        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-base" aria-hidden="true">🎮</span>
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-[var(--color-info)]" aria-hidden="true">
+          <ll-icon name="award" [size]="18" />
+        </span>
         <div>
           <h3 class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)]">
             {{ 'lesson.gamesSectionTitle' | t }}
@@ -145,8 +84,9 @@
         @if (matchPairs().length >= 3) {
           <div id="handbook-game-match" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h4 class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
-                🔗 {{ 'lesson.matchGameTitle' | t }}
+              <h4 class="inline-flex items-center gap-2 text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
+                <ll-icon name="swap" [size]="16" class="text-[var(--color-primary)]" />
+                <span>{{ 'lesson.matchGameTitle' | t }}</span>
               </h4>
               @if (state().matchGameDone) {
                 <ll-badge tone="success" [dot]="true">{{ 'lesson.sectionDone' | t }}</ll-badge>
@@ -167,8 +107,9 @@
         @if (sentenceBuilderItems().length > 0) {
           <div id="handbook-game-sentence" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h4 class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
-                🧩 {{ 'lesson.sentenceBuilderTitle' | t }}
+              <h4 class="inline-flex items-center gap-2 text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
+                <ll-icon name="puzzle" [size]="16" class="text-[var(--color-primary)]" />
+                <span>{{ 'lesson.sentenceBuilderTitle' | t }}</span>
               </h4>
               @if (state().sentenceGameDone) {
                 <ll-badge tone="success" [dot]="true">{{ 'lesson.sectionDone' | t }}</ll-badge>
@@ -187,8 +128,9 @@
 
         @if (hasListeningQuiz()) {
           <div id="handbook-game-listening" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 sm:p-5 space-y-3">
-            <h4 class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
-              🎧 {{ 'builder.gameListeningTitle' | t }}
+            <h4 class="inline-flex items-center gap-2 text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
+              <ll-icon name="headphones" [size]="16" class="text-[var(--color-primary)]" />
+              <span>{{ 'builder.gameListeningTitle' | t }}</span>
             </h4>
             <ll-listening-quiz
               [cards]="allCards()"
@@ -201,8 +143,9 @@
 
         @if (hasWordScramble()) {
           <div id="handbook-game-scramble" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 sm:p-5 space-y-3">
-            <h4 class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
-              🔤 {{ 'builder.gameScrambleTitle' | t }}
+            <h4 class="inline-flex items-center gap-2 text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
+              <ll-icon name="sparkles" [size]="16" class="text-[var(--color-primary)]" />
+              <span>{{ 'builder.gameScrambleTitle' | t }}</span>
             </h4>
             <ll-word-scramble
               [cards]="allCards()"
@@ -216,8 +159,9 @@
   }
 
   @if (builderMode() && flashcards().length === 0 && !hasGames()) {
-    <div class="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-5 text-center text-xs text-[var(--color-text-secondary)]">
-      🎮 {{ 'builder.emptyGamesHint' | t }}
+    <div class="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-5 flex items-center justify-center gap-2 text-xs text-[var(--color-text-secondary)]">
+      <ll-icon name="award" [size]="15" />
+      <span>{{ 'builder.emptyGamesHint' | t }}</span>
     </div>
   }
 </div>

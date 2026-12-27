@@ -5,8 +5,9 @@
         {{ matchedIds().size }} / {{ pairs().length }}
       </ll-badge>
       @if (allMatched()) {
-        <span class="text-xs font-bold text-[var(--color-success)]">
-          🎉 {{ 'lesson.matchAllDone' | t }}
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-success)]">
+          <ll-icon name="trophy" [size]="14" />
+          <span>{{ 'lesson.matchAllDone' | t }}</span>
         </span>
       } @else {
         <span class="text-xs text-[var(--color-text-secondary)]">
@@ -17,7 +18,8 @@
 
     @if (matchedIds().size > 0 || wrongPairs().length > 0) {
       <ll-button variant="secondary" size="sm" (clicked)="reset()">
-        ↻ {{ 'lesson.playAgain' | t }}
+        <ll-icon name="rotate-ccw" [size]="14" />
+        <span>{{ 'lesson.playAgain' | t }}</span>
       </ll-button>
     }
   </div>
@@ -141,7 +143,7 @@
                 [class.hover:border-[var(--color-border)]]="!isItemSpeaking(item.target)"
                 [class.hover:bg-[var(--color-surface-canvas)]]="!isItemSpeaking(item.target)"
               >
-                {{ isItemSpeaking(item.target) ? '⏹' : '🔊' }}
+                <ll-icon [name]="isItemSpeaking(item.target) ? 'square' : 'volume'" [size]="13" />
               </button>
             </div>
 
@@ -199,7 +201,7 @@
             >
               <span class="min-w-0 [overflow-wrap:anywhere]">{{ item.translation }}</span>
               @if (matchedIds().has(item.id)) {
-                <span class="shrink-0 text-xs font-bold" aria-hidden="true">✓</span>
+                <ll-icon name="check" [size]="14" [strokeWidth]="2.5" class="shrink-0" />
               }
             </button>
           </div>

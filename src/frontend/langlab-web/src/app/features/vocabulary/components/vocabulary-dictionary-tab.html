@@ -296,7 +296,10 @@
 
             <div class="shrink-0 flex flex-wrap items-center gap-2">
               @if (word.isMastered) {
-                <ll-badge tone="success">✓ {{ 'vocab.statusMastered' | t }}</ll-badge>
+                <ll-badge tone="success">
+                  <ll-icon name="check" [size]="12" />
+                  <span>{{ 'vocab.statusMastered' | t }}</span>
+                </ll-badge>
               } @else if (word.isDue) {
                 <ll-badge tone="warm">{{ 'vocab.statusDue' | t }}</ll-badge>
               } @else {

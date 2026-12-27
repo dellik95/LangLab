@@ -3,6 +3,7 @@ import { Component, computed, inject, input, linkedSignal, output, signal } from
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
 import { UiButton } from '../button/ui-button';
+import { UiIcon } from '../icon/ui-icon';
 import { TargetText } from '../target-text/target-text';
 
 const DRAG_THRESHOLD_PX = 5;
@@ -18,7 +19,7 @@ export interface FlashcardItem {
 @Component({
   styleUrl: './flip.css',
   selector: 'll-flashcard-deck',
-  imports: [TargetText, TranslatePipe, UiBadge, UiButton],
+  imports: [TargetText, TranslatePipe, UiBadge, UiButton, UiIcon],
   templateUrl: './ui-flashcard-deck.html',
 })
 export class UiFlashcardDeck {

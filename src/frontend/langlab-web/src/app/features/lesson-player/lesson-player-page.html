@@ -26,7 +26,10 @@
           role="status"
           class="inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary-on-soft)]"
         >
-          <span>📍 {{ 'lesson.resumedPositionNotice' | t }}</span>
+          <span class="inline-flex items-center gap-1.5">
+            <ll-icon name="map-pin" [size]="13" />
+            <span>{{ 'lesson.resumedPositionNotice' | t }}</span>
+          </span>
           <button
             type="button"
             (click)="viewport.scrollToTop()"
@@ -110,7 +113,7 @@
             <div class="space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                  <span aria-hidden="true">📖</span>
+                  <ll-icon name="book-open" [size]="17" class="text-[var(--color-primary)]" />
                   <span>{{ 'vocab.lessonVocabTitle' | t }} ({{ lessonLexemes().length }})</span>
                 </h2>
                 <ll-link to="/app/vocabulary" variant="inline">
@@ -143,7 +146,10 @@
 
                     <div class="shrink-0">
                       @if (lex.savedUserWordId) {
-                        <ll-badge tone="success">✓ {{ 'vocab.savedInDictBadge' | t }}</ll-badge>
+                        <ll-badge tone="success">
+                          <ll-icon name="check" [size]="11" />
+                          <span>{{ 'vocab.savedInDictBadge' | t }}</span>
+                        </ll-badge>
                       } @else {
                         <button
                           type="button"
@@ -262,7 +268,7 @@
                   >
                     <span class="truncate">{{ secIdx + 1 }}. {{ sec.title || ('editor.sectionName' | t: { index: secIdx + 1 }) }}</span>
                     @if (completedSectionIds().has(sec.id)) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
+                      <ll-icon name="check" [size]="12" [strokeWidth]="2.5" class="shrink-0 text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t" />
                     }
                   </button>
                 }
@@ -278,9 +284,12 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-flashcards'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-flashcards'"
                   >
-                    <span class="truncate">🃏 {{ 'lesson.flashcardsTitle' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="layers" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'lesson.flashcardsTitle' | t }}</span>
+                    </span>
                     @if (flashcardsCompleted()) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
+                      <ll-icon name="check" [size]="12" [strokeWidth]="2.5" class="shrink-0 text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t" />
                     }
                   </button>
                 }
@@ -296,9 +305,12 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-games'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-games'"
                   >
-                    <span class="truncate">🎮 {{ 'lesson.gamesSectionTitle' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="award" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'lesson.gamesSectionTitle' | t }}</span>
+                    </span>
                     @if (liveLessonState().matchGameDone && liveLessonState().sentenceGameDone) {
-                      <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
+                      <ll-icon name="check" [size]="12" [strokeWidth]="2.5" class="shrink-0 text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t" />
                     }
                   </button>
                 }
@@ -314,7 +326,10 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-practice'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-practice'"
                   >
-                    <span class="truncate">✏️ {{ 'lesson.practiceSectionTitle' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="edit" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'lesson.practiceSectionTitle' | t }}</span>
+                    </span>
                   </button>
                 }
 
@@ -329,7 +344,10 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-quiz'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-quiz'"
                   >
-                    <span class="truncate">✅ {{ 'lesson.quizSectionTitle' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="check-circle" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'lesson.quizSectionTitle' | t }}</span>
+                    </span>
                     <span class="shrink-0 text-[11px] font-semibold text-[var(--color-text-secondary)]">
                       {{ handbookQuizAnsweredCount() }}/{{ handbookQuizCount() }}
                     </span>
@@ -347,7 +365,10 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-review'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-review'"
                   >
-                    <span class="truncate">📋 {{ 'lesson.reviewChecklistsTitle' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="file-text" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'lesson.reviewChecklistsTitle' | t }}</span>
+                    </span>
                   </button>
                 }
 
@@ -362,7 +383,10 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-true-false'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-true-false'"
                   >
-                    <span class="truncate">⚡ {{ 'builder.blockTrueFalse' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="bolt" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'builder.blockTrueFalse' | t }}</span>
+                    </span>
                   </button>
                 }
 
@@ -377,7 +401,10 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-categorize'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-categorize'"
                   >
-                    <span class="truncate">🗂 {{ 'builder.blockCategorize' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="layout-grid" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'builder.blockCategorize' | t }}</span>
+                    </span>
                   </button>
                 }
 
@@ -392,7 +419,10 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-listening'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-listening'"
                   >
-                    <span class="truncate">🎧 {{ 'builder.blockListening' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="headphones" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'builder.blockListening' | t }}</span>
+                    </span>
                   </button>
                 }
 
@@ -407,7 +437,10 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-mission'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-mission'"
                   >
-                    <span class="truncate">🚀 {{ 'lesson.missionSectionTitle' | t }}</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="rocket" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'lesson.missionSectionTitle' | t }}</span>
+                    </span>
                   </button>
                 }
 
@@ -422,7 +455,10 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-vocabulary'"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-vocabulary'"
                   >
-                    <span class="truncate">📖 {{ 'vocab.lessonVocabTitle' | t }} ({{ lessonLexemes().length }})</span>
+                    <span class="inline-flex items-center gap-2 min-w-0 truncate">
+                      <ll-icon name="book-open" [size]="13" class="shrink-0 opacity-75" />
+                      <span class="truncate">{{ 'vocab.lessonVocabTitle' | t }} ({{ lessonLexemes().length }})</span>
+                    </span>
                   </button>
                 }
               </nav>

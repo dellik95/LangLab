@@ -129,23 +129,23 @@ export class VocabularyPage {
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => {
     const items: UiTabItem[] = [
-      { id: 'dictionary', icon: '📖', label: this.i18n.translate('vocab.tabDictionary') },
+      { id: 'dictionary', iconName: 'book-open', label: this.i18n.translate('vocab.tabDictionary') },
     ];
     if (this.sessionStore.hasSrsFlashcards()) {
       items.push({
         id: 'flashcards',
-        icon: '🗂️',
+        iconName: 'layers',
         label: this.i18n.translate('vocab.tabFlashcards'),
         badge: this.dueQueue()?.totalDueCount ?? this.dictionary()?.summary.dueCount ?? 0,
       });
     }
     items.push({
       id: 'sets',
-      icon: '🧩',
+      iconName: 'layout-grid',
       label: this.i18n.translate('vocab.tabStudyModules'),
       badge: this.decks().length || undefined,
     });
-    items.push({ id: 'lists', icon: '✨', label: this.i18n.translate('vocab.tabWordLists') });
+    items.push({ id: 'lists', iconName: 'sparkles', label: this.i18n.translate('vocab.tabWordLists') });
     return items;
   });
 
