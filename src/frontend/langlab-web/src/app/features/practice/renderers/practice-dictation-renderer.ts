@@ -2,6 +2,7 @@ import { Component, inject, input, OnDestroy, output, signal } from '@angular/co
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../../core/practice/practice-api.service';
+import { SessionStore } from '../../../core/session/session.store';
 import { SpeechService } from '../../../core/speech/speech.service';
 import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
 import { UiAlert, UiIcon } from '../../../shared/ui';
@@ -69,6 +70,7 @@ import { UiAlert, UiIcon } from '../../../shared/ui';
 })
 export class PracticeDictationRenderer implements OnDestroy {
   private readonly practiceApi = inject(PracticeApiService);
+  private readonly session = inject(SessionStore);
   private readonly speech = inject(SpeechService);
 
   readonly sessionId = input.required<string>();
@@ -105,6 +107,15 @@ export class PracticeDictationRenderer implements OnDestroy {
 
     this.loadingAudio.set(true);
     this.audioFallbackNotice.set(false);
+
+    if (!this.session.hasNeuralTts()) {
+      try {
+        await this.fallbackSpeakOrTranscript(speed);
+      } finally {
+        this.loadingAudio.set(false);
+      }
+      return;
+    }
 
     try {
       const playback = await firstValueFrom(this.practiceApi.getDictationAudio(this.sessionId(), itemId));

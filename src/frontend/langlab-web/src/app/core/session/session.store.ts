@@ -48,6 +48,7 @@ export const ENTITLEMENT_KEYS = {
   practiceUnlimited: 'practice.unlimited',
   vocabTapTranslate: 'vocab.tap_translate',
   srsFlashcards: 'srs.flashcards',
+  speechNeuralTts: 'speech.neural_tts',
   aiTranslator: 'ai.translator',
   aiTutor: 'ai.tutor',
   aiExerciseGenerator: 'ai.exercise_generator',
@@ -185,6 +186,9 @@ export const SessionStore = signalStore(
       ),
       hasTapTranslate: computed(() =>
         resolveEntitlement(user(), ENTITLEMENT_KEYS.vocabTapTranslate),
+      ),
+      hasNeuralTts: computed(() =>
+        resolveEntitlement(user(), ENTITLEMENT_KEYS.speechNeuralTts),
       ),
     };
   }),

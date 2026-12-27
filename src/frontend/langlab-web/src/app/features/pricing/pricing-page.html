@@ -198,6 +198,16 @@
               </td>
             }
           </tr>
+          <tr>
+            <th scope="row" class="px-5 py-4 font-semibold">{{ 'pricing.cmpCloudTranslation' | t }}</th>
+            @for (plan of plans(); track plan.code) {
+              <td class="px-5 py-4">
+                @if (plan.monthlyTranslationCharacters) {
+                  {{ (plan.requiresQuote ? 'pricing.ownerTranslationQuota' : 'pricing.translationQuota') | t: { count: quotaFormat().format(plan.monthlyTranslationCharacters) } }}
+                } @else { {{ 'pricing.cmpNotIncluded' | t }} }
+              </td>
+            }
+          </tr>
           @for (row of comparisonRows; track row.key) {
             <tr>
               <th scope="row" class="px-5 py-4 font-semibold">{{ row.label | t }}</th>

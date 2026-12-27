@@ -75,8 +75,8 @@ export class PricingPage {
   protected readonly contact = computed(() => this.catalog()?.status.teamContactEmail);
   protected readonly planCodes = PLAN_CODES;
   protected readonly quotaFormat = computed(() => new Intl.NumberFormat(this.i18n.intlLocale()));
-  protected readonly freeFeatures = ['pricing.freeBullet1', 'pricing.freeBullet2', 'pricing.freeBullet3'];
-  protected readonly paidFeatures = ['pricing.allCourses', 'pricing.allTools', 'pricing.premiumBullet3', 'pricing.premiumBullet6'];
+  protected readonly freeFeatures = ['pricing.freeBullet1', 'pricing.freeBullet2', 'pricing.freeBullet3', 'pricing.freeBullet4'];
+  protected readonly paidFeatures = ['pricing.allTools', 'pricing.neuralTtsBullet', 'pricing.aiTranslatorBullet', 'pricing.premiumBullet6'];
   protected readonly teamFeatures = ['pricing.teamBullet2', 'pricing.teamBullet3', 'pricing.personalQuota'];
 
   protected price(plan: BillingPlanDto, annualTotal = false): string {
@@ -94,6 +94,8 @@ export class PricingPage {
     { label: 'pricing.cmpPractice', key: ENTITLEMENT_KEYS.practiceUnlimited, basic: 'pricing.cmpPracticeFree', paid: 'pricing.cmpPracticePaid' },
     { label: 'pricing.cmpVocab', key: ENTITLEMENT_KEYS.vocabTapTranslate, basic: 'pricing.cmpVocabFree', paid: 'pricing.cmpVocabPaid' },
     { label: 'pricing.cmpSrs', key: ENTITLEMENT_KEYS.srsFlashcards, basic: 'pricing.cmpNotIncluded', paid: 'pricing.cmpSrsPaid' },
+    { label: 'pricing.cmpNeuralTts', key: ENTITLEMENT_KEYS.speechNeuralTts, basic: 'pricing.cmpNeuralTtsFree', paid: 'pricing.cmpNeuralTtsPaid' },
+    { label: 'pricing.cmpAiTranslator', key: ENTITLEMENT_KEYS.aiTranslator, basic: 'pricing.cmpNotIncluded', paid: 'pricing.cmpAiTranslatorPaid' },
     { label: 'pricing.cmpAnalytics', key: ENTITLEMENT_KEYS.analyticsAdvanced, basic: 'pricing.cmpAnalyticsFree', paid: 'pricing.cmpAnalyticsPremium' },
     { label: 'pricing.cmpOffline', key: ENTITLEMENT_KEYS.mobileOffline, basic: 'pricing.cmpNotIncluded', paid: 'pricing.cmpOfflinePaid' },
     { label: 'pricing.cmpTeam', key: ENTITLEMENT_KEYS.teamManage, basic: 'pricing.cmpNotIncluded', paid: 'pricing.cmpTeamIncluded' },

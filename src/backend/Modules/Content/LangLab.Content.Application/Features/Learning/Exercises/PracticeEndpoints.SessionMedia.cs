@@ -51,9 +51,11 @@ public sealed partial class PracticeEndpoints
             return Results.Ok(playback);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.SpeechNeuralTts)
         .WithName("GetDictationItemAudio")
         .WithTags(ApiTags.Practice)
         .Produces<SpeechPlaybackUrl>()
+        .ProducesProblem(StatusCodes.Status403Forbidden)
         .Produces(StatusCodes.Status404NotFound)
         .Produces(StatusCodes.Status503ServiceUnavailable);
 

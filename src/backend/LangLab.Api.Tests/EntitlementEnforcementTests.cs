@@ -75,9 +75,9 @@ public sealed class EntitlementEnforcementTests
     [InlineData(EntitlementKeys.AiRoleplay)]
     [InlineData(EntitlementKeys.AiWritingReview)]
     [InlineData(EntitlementKeys.AiPronunciation)]
-    [InlineData(EntitlementKeys.SrsFlashcards)]
-    [InlineData(EntitlementKeys.PracticeUnlimited)]
-    [InlineData(EntitlementKeys.VocabTapTranslate)]
+    [InlineData(EntitlementKeys.SpeechNeuralTts)]
+    [InlineData(EntitlementKeys.AnalyticsAdvanced)]
+    [InlineData(EntitlementKeys.MobileOffline)]
     public async Task RequireEntitlementFilter_FreeUser_Returns403WithEntitlementRequiredCode(string entitlementKey)
     {
         await using var db = CreateIdentityDb();
@@ -124,6 +124,40 @@ public sealed class EntitlementEnforcementTests
         Assert.Equal("Pro", root.GetProperty("requiredPlan").GetString());
         Assert.Equal(PlanCodes.Free, root.GetProperty("currentPlan").GetString());
         Assert.Equal("trace-entitlement-403", root.GetProperty("traceId").GetString());
+    }
+
+    [Theory]
+    [InlineData(EntitlementKeys.CoursesAllLevels)]
+    [InlineData(EntitlementKeys.PracticeUnlimited)]
+    [InlineData(EntitlementKeys.VocabTapTranslate)]
+    [InlineData(EntitlementKeys.SrsFlashcards)]
+    public async Task RequireEntitlementFilter_FreeUser_AllowsCoreCourseAndLearningEntitlements(string entitlementKey)
+    {
+        await using var db = CreateIdentityDb();
+        using var cache = new MemoryCache(new MemoryCacheOptions());
+        var user = await SeedUserAsync(db, $"core-{entitlementKey}@langlab.local", PlanCodes.Free);
+        var checker = new UserEntitlementChecker(db, cache);
+
+        var services = new ServiceCollection()
+            .AddSingleton<ICurrentUser>(new StubCurrentUser(user.Id))
+            .AddSingleton<IEntitlementChecker>(checker)
+            .AddLogging()
+            .BuildServiceProvider();
+
+        var httpContext = new DefaultHttpContext { RequestServices = services };
+        var filter = new RequireEntitlementEndpointFilter(entitlementKey);
+        var invokedNext = false;
+
+        var rawResult = await filter.InvokeAsync(
+            new DefaultEndpointFilterInvocationContext(httpContext),
+            _ =>
+            {
+                invokedNext = true;
+                return ValueTask.FromResult<object?>(Results.Ok("allowed"));
+            });
+
+        Assert.True(invokedNext);
+        Assert.NotNull(rawResult);
     }
 
     [Theory]

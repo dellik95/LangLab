@@ -2,6 +2,8 @@ using LangLab.BuildingBlocks.Presentation.Endpoints;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Http;
 using LangLab.Speech.Contracts;
@@ -22,9 +24,24 @@ public sealed class SpeechEndpoints : IEndpoint
     {
         app.MapGet(VoicesRoute, async (
             string? language,
+            ICurrentUser currentUser,
+            IEntitlementChecker entitlements,
             SpeechSynthesisService speechService,
             CancellationToken ct) =>
-            Results.Ok(await speechService.GetVoicesAsync(language, ct)))
+        {
+            if (currentUser.UserId is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var access = await entitlements.CheckAsync(userId, EntitlementKeys.SpeechNeuralTts, ct);
+            if (!access.IsAllowed)
+            {
+                return Results.Ok(new SpeechVoicesResponseDto(false, "BrowserFallback", string.Empty, []));
+            }
+
+            return Results.Ok(await speechService.GetVoicesAsync(language, ct));
+        })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .WithName("GetSpeechVoices")
         .WithTags(ApiTags.Speech)
@@ -52,9 +69,11 @@ public sealed class SpeechEndpoints : IEndpoint
             return Results.Ok(playback);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.SpeechNeuralTts)
         .WithName("GetLexemeAudio")
         .WithTags(ApiTags.Speech)
         .Produces<LangLab.Speech.Contracts.SpeechPlaybackUrl>()
+        .ProducesProblem(StatusCodes.Status403Forbidden)
         .Produces(StatusCodes.Status404NotFound)
         .Produces(StatusCodes.Status503ServiceUnavailable);
 
@@ -79,10 +98,12 @@ public sealed class SpeechEndpoints : IEndpoint
             return Results.Ok(playback);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
+        .RequireEntitlement(EntitlementKeys.SpeechNeuralTts)
         .WithName("SynthesizeSpeech")
         .WithTags(ApiTags.Speech)
         .Produces<LangLab.Speech.Contracts.SpeechPlaybackUrl>()
         .Produces(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status403Forbidden)
         .Produces(StatusCodes.Status503ServiceUnavailable);
 
         app.MapPost(AdminPrewarmCourseRoute, async (

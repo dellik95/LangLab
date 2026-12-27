@@ -47,7 +47,7 @@ public sealed class CatalogOperations(
         await foreach (var lesson in lessons.AsAsyncEnumerable().WithCancellation(ct))
         {
             yield return new(lesson.CourseId, lesson.Id, lesson.PublishedRevisionId, lesson.TargetLanguage.Value,
-                lesson.InstructionLocale, lesson.LevelCode, lesson.Published, CourseAccess.IsFreeLevel(lesson.LevelCode) ? "Public" : "Premium",
+                lesson.InstructionLocale, lesson.LevelCode, lesson.Published, "Public",
                 $"{lesson.CourseTitle}: {lesson.Title}", string.Join("\n", new[] {lesson.Title, lesson.Summary,
                     lesson.TheoryText, lesson.ExamplesText, lesson.ContentJson}.Where(t => !string.IsNullOrWhiteSpace(t))));
         }

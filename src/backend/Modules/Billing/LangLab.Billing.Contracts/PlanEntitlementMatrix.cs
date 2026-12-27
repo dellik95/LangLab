@@ -12,10 +12,11 @@ public static class PlanEntitlementMatrix
 
         return new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase)
         {
-            [EntitlementKeys.CoursesAllLevels] = isPaid,
-            [EntitlementKeys.PracticeUnlimited] = isPaid,
-            [EntitlementKeys.VocabTapTranslate] = isPaid,
-            [EntitlementKeys.SrsFlashcards] = isPaid,
+            [EntitlementKeys.CoursesAllLevels] = true,
+            [EntitlementKeys.PracticeUnlimited] = true,
+            [EntitlementKeys.VocabTapTranslate] = true,
+            [EntitlementKeys.SrsFlashcards] = true,
+            [EntitlementKeys.SpeechNeuralTts] = isPaid,
             [EntitlementKeys.AiTranslator] = isPaid,
             [EntitlementKeys.AiTutor] = isPaid,
             [EntitlementKeys.AiExerciseGenerator] = isPaid,
