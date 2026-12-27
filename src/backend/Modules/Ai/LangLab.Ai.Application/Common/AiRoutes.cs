@@ -37,6 +37,10 @@ public static class AiRoutes
 
     public const string AgentsRoute = "/api/admin/ai/agents";
     public const string RuntimeRoute = "/api/admin/ai/runtime";
+    public const string SetDefaultModelRoute = "/api/admin/ai/runtime/default-model";
+    public const string PullOllamaModelRoute = "/api/admin/ai/models/ollama/pull";
+    public const string DeleteOllamaModelRoute = "/api/admin/ai/models/ollama/{*model}";
+    public const string CreateAzureDeploymentRoute = "/api/admin/ai/models/azure/deployments";
     public const string AgentDetailRoute = "/api/admin/ai/agents/{agentKey}";
     public const string AgentVersionsRoute = "/api/admin/ai/agents/{agentKey}/versions";
     public const string AgentVersionByIdRoute = "/api/admin/ai/agents/{agentKey}/versions/{versionId:guid}";

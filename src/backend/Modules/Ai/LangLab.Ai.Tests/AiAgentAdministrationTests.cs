@@ -9,6 +9,10 @@ using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
 using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Providers;
+using LangLab.Ai.Infrastructure.Providers.AzureAi;
+using LangLab.Ai.Infrastructure.Providers.Ollama;
+using LangLab.Ai.Infrastructure.Providers.OpenAi;
 using LangLab.Ai.Infrastructure.Testing;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using Microsoft.EntityFrameworkCore;
@@ -236,15 +240,12 @@ public sealed class AiAgentAdministrationTests
     }
 
     [Fact]
-    public async Task GetRuntimeConfig_CombinesCatalogDiscoveredOllamaAndPersistedAgentModels()
+    public async Task GetRuntimeConfig_ReturnsOnlyLiveDiscoveredProviderModels()
     {
-        await using var db = CreateDb();
-        await AiAgentSeeder.SeedAsync(db);
-
         var options = Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
         {
-            Provider = "Ollama",
-            EmbeddingProvider = "None",
+            Provider = AiProviderNames.Ollama,
+            EmbeddingProvider = AiGatewayOptions.Disabled,
             AllowRequestModelOverride = true,
             Timeout = 180,
             Ollama = new AiProviderOptions
@@ -260,26 +261,54 @@ public sealed class AiAgentAdministrationTests
             }
         });
 
-        using var http = new HttpClient(new StubOllamaTagsHandler("""
-            {"models":[{"name":"langlab-chat"},{"name":"custom-finetune:latest"}]}
+        using var ollamaHttp = new HttpClient(new StubJsonHandler("""
+            {"models":[{"name":"langlab-chat","size":4700000000,"details":{"parameter_size":"7B","quantization_level":"Q4_K_M"}},{"name":"custom-finetune:latest"}]}
             """));
-        var catalog = new AiRuntimeCatalog(options, http);
-        var handler = new GetRuntimeConfigQueryHandler(catalog, new AdminAiRepository(db));
+        using var azureHttp = new HttpClient(new StubJsonHandler("{}"));
+        using var openAiHttp = new HttpClient(new StubJsonHandler("""
+            {"data":[{"id":"gpt-4.1-mini"},{"id":"whisper-1"}]}
+            """));
+
+        var resolver = new AiProviderStrategyResolver([
+            new OllamaAiProviderStrategy(ollamaHttp),
+            new AzureAiProviderStrategy(azureHttp),
+            new OpenAiProviderStrategy(openAiHttp)
+        ]);
+        var catalog = new AiRuntimeCatalog(options, resolver);
+        var handler = new GetRuntimeConfigQueryHandler(catalog);
 
         var runtime = await handler.HandleAsync();
 
-        Assert.Equal("Ollama", runtime.ActiveProvider);
+        Assert.Equal(AiProviderNames.Ollama, runtime.ActiveProvider);
         Assert.Equal("langlab-chat", runtime.DefaultModel);
         Assert.True(runtime.AllowRequestModelOverride);
         Assert.True(runtime.IsLocalInference);
-        Assert.Contains(runtime.Providers, p => p.Name == "Ollama" && p.IsActive && p.Reachable == true);
-        Assert.Contains(runtime.Providers, p => p.Name == "OpenAI" && p.IsConfigured);
-        Assert.DoesNotContain(runtime.Providers, p => p.Name == "Mock");
-        Assert.DoesNotContain(runtime.Models, m => m.Provider == "Mock");
-        Assert.Contains(runtime.Models, m => m.Provider == "Ollama" && m.Model == "langlab-chat" && m.IsConfiguredDefault && m.IsInstalledLocally);
-        Assert.Contains(runtime.Models, m => m.Provider == "Ollama" && m.Model == "custom-finetune:latest" && m.IsInstalledLocally);
-        Assert.Contains(runtime.Models, m => m.Provider == "OpenAI" && m.Model == "gpt-4.1-mini" && m.IsConfiguredDefault);
-        Assert.True(AiRuntimeCatalog.TryBuildOllamaTagsUri("http://localhost:11434/v1", out var tagsUri));
+        Assert.Contains(runtime.Providers, p => p.Name == AiProviderNames.Ollama && p.IsActive && p.Reachable == true && p.CanManageModels);
+        Assert.Contains(runtime.Providers, p => p.Name == AiProviderNames.OpenAI && p.IsConfigured && p.Reachable == true);
+        Assert.DoesNotContain(runtime.Providers, p => p.Name == AiGatewayOptions.MockProvider);
+        Assert.DoesNotContain(runtime.Models, m => m.Provider == AiGatewayOptions.MockProvider);
+        Assert.Equal(3, runtime.Models.Count);
+        Assert.Contains(runtime.Models, m =>
+            m.Provider == AiProviderNames.Ollama
+            && m.Model == "langlab-chat"
+            && m.IsConfiguredDefault
+            && m.IsInstalledLocally
+            && m.SizeLabel == "4.4 GB"
+            && m.Details == "7B · Q4_K_M"
+            && !m.CanActivate
+            && !m.CanDelete);
+        Assert.Contains(runtime.Models, m =>
+            m.Provider == AiProviderNames.Ollama
+            && m.Model == "custom-finetune:latest"
+            && m.IsInstalledLocally
+            && m.CanActivate
+            && m.CanDelete);
+        Assert.Contains(runtime.Models, m =>
+            m.Provider == AiProviderNames.OpenAI
+            && m.Model == "gpt-4.1-mini"
+            && !m.IsConfiguredDefault);
+        Assert.DoesNotContain(runtime.Models, m => m.Model == "whisper-1");
+        Assert.True(OllamaAiProviderStrategy.TryBuildApiUri("http://localhost:11434/v1", OllamaAiProviderStrategy.TagsApiPath, out var tagsUri));
         Assert.Equal("http://localhost:11434/api/tags", tagsUri.ToString());
     }
 
@@ -320,7 +349,7 @@ public sealed class AiAgentAdministrationTests
         Assert.Equal(UpstreamErrorKind.GatewayTimeout, unexpected.Kind);
     }
 
-    private sealed class StubOllamaTagsHandler(string json) : HttpMessageHandler
+    private sealed class StubJsonHandler(string json) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
             Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)

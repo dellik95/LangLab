@@ -6,4 +6,5 @@ namespace LangLab.Ai.Application.Common.Abstractions;
 public interface IAiAvailabilityChecker
 {
     Task<bool> IsProviderAvailableAsync(CancellationToken cancellationToken = default);
+    void InvalidateCache();
 }

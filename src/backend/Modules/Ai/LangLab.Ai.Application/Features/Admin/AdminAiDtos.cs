@@ -238,7 +238,9 @@ public sealed record AdminAiProviderStatusDto(
     string DefaultModel,
     string? Region,
     bool EndpointConfigured,
-    bool? Reachable);
+    bool? Reachable,
+    bool CanManageModels = false,
+    string? ManagementMode = null);
 
 public sealed record AdminAiModelOptionDto(
     string Provider,
@@ -248,7 +250,34 @@ public sealed record AdminAiModelOptionDto(
     decimal OutputPricePer1kTokensUsd,
     bool IsInstalledLocally,
     bool IsConfiguredDefault,
-    bool IsRecommended);
+    bool IsRecommended,
+    string? SizeLabel = null,
+    string? Details = null,
+    bool CanActivate = false,
+    bool CanDelete = false);
+
+public sealed record PullOllamaModelRequest(
+    string Model,
+    bool SetAsDefault = false);
+
+public sealed record CreateAzureDeploymentRequest(
+    string DeploymentName,
+    string ModelName,
+    string? ModelVersion = null,
+    string SkuName = AiModelManagementLimits.DefaultAzureSkuName,
+    int SkuCapacity = AiModelManagementLimits.DefaultAzureSkuCapacity,
+    bool SetAsDefault = false);
+
+public sealed record SetDefaultAiModelRequest(
+    string Provider,
+    string Model);
+
+public sealed record AdminAiModelActionResultDto(
+    string Provider,
+    string Model,
+    bool Activated,
+    string Status,
+    string Message);
 
 public sealed record AdminAiRuntimeDto(
     string ActiveProvider,

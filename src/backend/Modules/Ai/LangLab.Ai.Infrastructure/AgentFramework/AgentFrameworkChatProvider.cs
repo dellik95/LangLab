@@ -5,6 +5,8 @@ using System.Text.Json;
 using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Application.Features.Safety;
 using LangLab.Ai.Infrastructure.Options;
+using LangLab.Ai.Infrastructure.Providers;
+using LangLab.Ai.Infrastructure.Providers.Ollama;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
@@ -27,6 +29,7 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
     private readonly ITokenCounter _tokenCounter;
     private readonly AiRetryPolicy _retryPolicy;
     private readonly ILogger<AgentFrameworkChatProvider> _logger;
+    private readonly IAiProviderStrategyResolver? _strategyResolver;
 
     public AgentFrameworkChatProvider(
         IChatClient chatClient,
@@ -35,7 +38,8 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         ILangLabAiToolRegistry toolRegistry,
         ITokenCounter tokenCounter,
         AiRetryPolicy retryPolicy,
-        ILogger<AgentFrameworkChatProvider> logger)
+        ILogger<AgentFrameworkChatProvider> logger,
+        IAiProviderStrategyResolver? strategyResolver = null)
     {
         _chatClient = chatClient;
         _options = options.Value;
@@ -44,6 +48,7 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         _tokenCounter = tokenCounter;
         _retryPolicy = retryPolicy;
         _logger = logger;
+        _strategyResolver = strategyResolver;
     }
 
     public string ProviderName => string.IsNullOrWhiteSpace(_options.Provider) ? "ChatClient" : _options.Provider;
@@ -320,8 +325,15 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
             }
         };
 
-        if (_options.IsLocalInference)
-            chatOptions.RawRepresentationFactory = _ => AiClientRegistration.OllamaCompletionOptions(request.MaxOutputTokens);
+        var strategy = _strategyResolver?.TryResolve(_options.Provider);
+        if (strategy is not null)
+        {
+            strategy.ConfigureChatOptions(chatOptions, request.MaxOutputTokens);
+        }
+        else if (_options.IsLocalInference)
+        {
+            chatOptions.RawRepresentationFactory = _ => OllamaAiProviderStrategy.CreateCompletionOptions(request.MaxOutputTokens);
+        }
 
         return new ChatClientAgentRunOptions(chatOptions);
     }

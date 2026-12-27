@@ -1,9 +1,11 @@
 using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Infrastructure.Providers;
 using Microsoft.Extensions.Options;
 
 namespace LangLab.Ai.Infrastructure.Options;
 
-internal sealed class ValidateAiGatewayOptions : IValidateOptions<AiGatewayOptions>
+internal sealed class ValidateAiGatewayOptions(IAiProviderStrategyResolver strategyResolver)
+    : IValidateOptions<AiGatewayOptions>
 {
     private const int RetryLimit = 5;
     private const int MinimumMaxDelayMs = 100;
@@ -34,43 +36,35 @@ internal sealed class ValidateAiGatewayOptions : IValidateOptions<AiGatewayOptio
             errors.AddError($"AI:Retry:JitterFactor must be between 0 and {MaximumJitter}.");
     }
 
-    private static void ValidateProviders(AiGatewayOptions options, ValidateOptionsResultBuilder errors)
+    private void ValidateProviders(AiGatewayOptions options, ValidateOptionsResultBuilder errors)
     {
-        var chat = options.Chat;
-        var embeddings = options.Embeddings;
-        if (chat is null && !string.Equals(options.Provider, AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase))
-            errors.AddError("AI:Provider must select Ollama, AzureAI, OpenAI or Mock.");
-        if (embeddings is null && !string.Equals(options.EmbeddingProvider, AiGatewayOptions.Disabled, StringComparison.OrdinalIgnoreCase))
-            errors.AddError("AI:EmbeddingProvider must select Ollama, AzureAI, OpenAI or None.");
+        var chatStrategy = strategyResolver.TryResolve(options.Provider);
+        var embeddingStrategy = strategyResolver.TryResolve(options.EmbeddingProvider);
 
-        if (chat is not null)
+        if (chatStrategy is null && !string.Equals(options.Provider, AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase))
+            errors.AddError($"AI:Provider must select {string.Join(", ", strategyResolver.All.Select(s => s.ProviderName))} or {AiGatewayOptions.MockProvider}.");
+        if (embeddingStrategy is null && !string.Equals(options.EmbeddingProvider, AiGatewayOptions.Disabled, StringComparison.OrdinalIgnoreCase))
+            errors.AddError($"AI:EmbeddingProvider must select {string.Join(", ", strategyResolver.All.Select(s => s.ProviderName))} or {AiGatewayOptions.Disabled}.");
+
+        if (chatStrategy is not null)
         {
-            ValidateConnection(options, options.Provider, chat, errors);
+            var chat = chatStrategy.GetOptions(options);
+            chatStrategy.ValidateConnection(chat, errors);
             if (string.IsNullOrWhiteSpace(chat.Model))
-                errors.AddError($"AI:{options.Provider}:Model is required for chat.");
+                errors.AddError($"AI:{chatStrategy.ProviderName}:Model is required for chat.");
             else if (chat.Model.Trim().Length > AiLimits.ModelMaxLength)
-                errors.AddError($"AI:{options.Provider}:Model cannot exceed {AiLimits.ModelMaxLength} characters.");
+                errors.AddError($"AI:{chatStrategy.ProviderName}:Model cannot exceed {AiLimits.ModelMaxLength} characters.");
         }
 
-        if (embeddings is not null)
+        if (embeddingStrategy is not null)
         {
-            if (embeddings != chat)
-                ValidateConnection(options, options.EmbeddingProvider, embeddings, errors);
+            var embeddings = embeddingStrategy.GetOptions(options);
+            if (!ReferenceEquals(embeddingStrategy, chatStrategy))
+                embeddingStrategy.ValidateConnection(embeddings, errors);
             if (string.IsNullOrWhiteSpace(embeddings.EmbeddingModel))
-                errors.AddError($"AI:{options.EmbeddingProvider}:EmbeddingModel is required for embeddings.");
+                errors.AddError($"AI:{embeddingStrategy.ProviderName}:EmbeddingModel is required for embeddings.");
             if (embeddings.EmbeddingDimensions <= 0)
-                errors.AddError($"AI:{options.EmbeddingProvider}:EmbeddingDimensions must be positive.");
+                errors.AddError($"AI:{embeddingStrategy.ProviderName}:EmbeddingDimensions must be positive.");
         }
-    }
-
-    private static void ValidateConnection(AiGatewayOptions options, string section, AiProviderOptions provider,
-        ValidateOptionsResultBuilder errors)
-    {
-        var local = provider == options.Ollama;
-        if (!Uri.TryCreate(provider.Endpoint, UriKind.Absolute, out var uri)
-            || (uri.Scheme != Uri.UriSchemeHttps && !(local && uri.Scheme == Uri.UriSchemeHttp)))
-            errors.AddError($"AI:{section}:Endpoint must be an absolute {(local ? "HTTP or HTTPS" : "HTTPS")} URL.");
-        if (provider == options.OpenAI && string.IsNullOrWhiteSpace(provider.ApiKey))
-            errors.AddError("AI:OpenAI:ApiKey is required.");
     }
 }

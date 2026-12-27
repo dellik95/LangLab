@@ -15,6 +15,10 @@ using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Health;
 using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Providers;
+using LangLab.Ai.Infrastructure.Providers.AzureAi;
+using LangLab.Ai.Infrastructure.Providers.Ollama;
+using LangLab.Ai.Infrastructure.Providers.OpenAi;
 using LangLab.Ai.Infrastructure.Retention;
 using LangLab.Ai.Infrastructure.Speaking;
 using LangLab.Ai.Infrastructure.Testing;
@@ -48,12 +52,17 @@ public static class DependencyInjection
         services.AddOptionsWithValidateOnStart<AiGatewayOptions, ValidateAiGatewayOptions>().Bind(ai);
         services.AddSingleton<IAiGatewayOptions>(sp => sp.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
         services.AddScoped<IAiAvailabilityChecker, AiAvailabilityChecker>();
-        services.AddHttpClient<IAiRuntimeCatalog, AiRuntimeCatalog>(client => client.Timeout = TimeSpan.FromSeconds(2))
-            .RemoveAllLoggers().ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
-            {
-                AllowAutoRedirect = false,
-                UseProxy = false
-            });
+        RegisterDiscoveryHttpClient<OllamaAiProviderStrategy>(services);
+        RegisterDiscoveryHttpClient<AzureAiProviderStrategy>(services);
+        RegisterDiscoveryHttpClient<OpenAiProviderStrategy>(services);
+        services.AddTransient<IAiProviderStrategy>(sp => sp.GetRequiredService<OllamaAiProviderStrategy>());
+        services.AddTransient<IAiProviderStrategy>(sp => sp.GetRequiredService<AzureAiProviderStrategy>());
+        services.AddTransient<IAiProviderStrategy>(sp => sp.GetRequiredService<OpenAiProviderStrategy>());
+        services.AddTransient<IAiProviderStrategyResolver, AiProviderStrategyResolver>();
+        services.AddScoped<IAiRuntimeCatalog, AiRuntimeCatalog>();
+        RegisterModelManagerHttpClient<IOllamaModelManager, OllamaModelManager>(services);
+        RegisterModelManagerHttpClient<IAzureAiModelManager, AzureAiModelManager>(services);
+        services.AddScoped<IAiModelManager, AiModelManager>();
 
         var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
         services.AddDbContext<AiDbContext>((sp, options) =>
@@ -90,7 +99,9 @@ public static class DependencyInjection
         });
         if (embeddingsEnabled)
         {
-            services.AddSingleton(sp => AiClientRegistration.CreateEmbeddingGenerator(sp.GetRequiredService<IOptions<AiGatewayOptions>>()));
+            services.AddSingleton(sp => AiClientRegistration.CreateEmbeddingGenerator(
+                sp.GetRequiredService<IOptions<AiGatewayOptions>>(),
+                sp.GetRequiredService<IAiProviderStrategyResolver>()));
         }
 
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
@@ -107,10 +118,39 @@ public static class DependencyInjection
         else
         {
             services.AddSingleton<IChatClient>(sp =>
-                AiClientRegistration.CreateChatClient(sp.GetRequiredService<IOptions<AiGatewayOptions>>()));
+                AiClientRegistration.CreateChatClient(
+                    sp.GetRequiredService<IOptions<AiGatewayOptions>>(),
+                    sp.GetRequiredService<IAiProviderStrategyResolver>()));
             services.AddScoped<IAiChatProvider, AgentFrameworkChatProvider>();
         }
 
         return services;
+    }
+
+    private static void RegisterDiscoveryHttpClient<TStrategy>(IServiceCollection services)
+        where TStrategy : class, IAiProviderStrategy
+    {
+        services.AddHttpClient<TStrategy>(client =>
+                client.Timeout = TimeSpan.FromSeconds(AiProviderTransport.DiscoveryProbeTimeoutSeconds + 2))
+            .RemoveAllLoggers()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = false,
+                UseProxy = false
+            });
+    }
+
+    private static void RegisterModelManagerHttpClient<TInterface, TImplementation>(IServiceCollection services)
+        where TInterface : class
+        where TImplementation : class, TInterface
+    {
+        services.AddHttpClient<TInterface, TImplementation>(client =>
+                client.Timeout = TimeSpan.FromMinutes(AiModelManagementLimits.ModelOperationTimeoutMinutes))
+            .RemoveAllLoggers()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = false,
+                UseProxy = false
+            });
     }
 }

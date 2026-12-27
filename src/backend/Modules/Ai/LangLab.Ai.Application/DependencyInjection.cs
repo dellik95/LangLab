@@ -67,6 +67,10 @@ public static class DependencyInjection
         services.AddScoped<AgentWorkflowCoordinator>();
         services.AddScoped<ListAgentsQueryHandler>();
         services.AddScoped<GetRuntimeConfigQueryHandler>();
+        services.AddScoped<PullOllamaModelCommandHandler>();
+        services.AddScoped<DeleteOllamaModelCommandHandler>();
+        services.AddScoped<CreateAzureDeploymentCommandHandler>();
+        services.AddScoped<SetDefaultAiModelCommandHandler>();
         services.AddScoped<GetAgentDetailQueryHandler>();
         services.AddScoped<CreateVersionCommandHandler>();
         services.AddScoped<UpdateDraftVersionCommandHandler>();

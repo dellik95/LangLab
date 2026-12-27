@@ -24,4 +24,6 @@ public sealed class AiAvailabilityChecker(
         cache.Set(AvailabilityCacheKey, available, ProviderAvailabilityCacheTtl);
         return available;
     }
+
+    public void InvalidateCache() => cache.Remove(AvailabilityCacheKey);
 }

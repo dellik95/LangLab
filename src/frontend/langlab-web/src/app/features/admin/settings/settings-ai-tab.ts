@@ -6,14 +6,40 @@ import { firstValueFrom } from 'rxjs';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiStatCard } from '../../../shared/ui';
-import { type AdminAiAgentSummaryDto, AdminAiApiService } from '../ai/admin-ai-api.service';
+import {
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiConfirmDialog,
+  UiIcon,
+  UiStatCard,
+} from '../../../shared/ui';
+import {
+  AdminAiApiService,
+  type AdminAiAgentSummaryDto,
+  type AdminAiModelActionResultDto,
+  type AdminAiModelOptionDto,
+} from '../ai/admin-ai-api.service';
 import { PendingRows } from '../pending-rows';
+import { AddAiModelModal } from './add-ai-model-modal';
 import type { SettingsFeedbackEvent } from './settings-config-tab';
 
 @Component({
   selector: 'll-settings-ai-tab',
-  imports: [DecimalPipe, RouterLink, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiStatCard],
+  imports: [
+    AddAiModelModal,
+    DecimalPipe,
+    RouterLink,
+    TranslatePipe,
+    UiAlert,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiConfirmDialog,
+    UiIcon,
+    UiStatCard,
+  ],
   template: `
     <div class="space-y-5">
       @if (aiRuntimeResource.error() || aiAgentsResource.error()) {
@@ -118,38 +144,59 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
         <ll-card>
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                <ll-icon name="sparkles" [size]="17" class="text-[var(--color-primary)]" />
-                {{ 'admin.aiModelCatalogTitle' | t }}
-              </h2>
-              <div class="flex flex-wrap gap-1.5">
+              <div class="space-y-0.5">
+                <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                  <ll-icon name="sparkles" [size]="17" class="text-[var(--color-primary)]" />
+                  {{ 'admin.aiModelCatalogTitle' | t }}
+                </h2>
+                <p class="text-xs text-[var(--color-text-secondary)]">
+                  {{ 'admin.aiModelCatalogLiveHint' | t }}
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <ll-button
+                  size="sm"
+                  variant="secondary"
+                  [disabled]="aiRuntimeResource.isLoading()"
+                  (clicked)="aiRuntimeResource.reload()"
+                >
+                  <ll-icon name="refresh" [size]="14" />
+                  {{ 'common.refresh' | t }}
+                </ll-button>
+                <ll-button size="sm" variant="primary" (clicked)="addModelOpen.set(true)">
+                  <ll-icon name="plus" [size]="14" />
+                  {{ 'admin.aiAddModelButton' | t }}
+                </ll-button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
+                [class]="
+                  selectedModelProvider() === 'all'
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
+                    : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
+                "
+                (click)="selectedModelProvider.set('all')"
+              >
+                {{ 'common.all' | t }} ({{ rt.models.length }})
+              </button>
+              @for (p of rt.providers; track p.name) {
                 <button
                   type="button"
                   class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
                   [class]="
-                    selectedModelProvider() === 'all'
+                    selectedModelProvider() === p.name
                       ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
                       : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
                   "
-                  (click)="selectedModelProvider.set('all')"
+                  (click)="selectedModelProvider.set(p.name)"
                 >
-                  {{ 'common.all' | t }} ({{ rt.models.length }})
+                  {{ p.name }}
                 </button>
-                @for (p of rt.providers; track p.name) {
-                  <button
-                    type="button"
-                    class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
-                    [class]="
-                      selectedModelProvider() === p.name
-                        ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
-                        : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
-                    "
-                    (click)="selectedModelProvider.set(p.name)"
-                  >
-                    {{ p.name }}
-                  </button>
-                }
-              </div>
+              }
             </div>
 
             <div class="overflow-x-auto">
@@ -159,28 +206,31 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                   <tr class="border-b border-[var(--color-border)] text-left text-[var(--color-text-secondary)]">
                     <th scope="col" class="py-2 pr-3">{{ 'admin.aiProvider' | t }}</th>
                     <th scope="col" class="py-2 pr-3">{{ 'admin.aiModel' | t }}</th>
-                    <th scope="col" class="py-2 pr-3">{{ 'admin.aiPricingColumn' | t }}</th>
-                    <th scope="col" class="py-2">{{ 'common.status' | t }}</th>
+                    <th scope="col" class="py-2 pr-3">{{ 'admin.aiModelDetailsColumn' | t }}</th>
+                    <th scope="col" class="py-2 pr-3">{{ 'common.status' | t }}</th>
+                    <th scope="col" class="py-2 text-right">{{ 'common.actions' | t }}</th>
                   </tr>
                 </thead>
                 <tbody>
                   @for (m of filteredModels(); track m.provider + '::' + m.model) {
                     <tr class="border-b border-[var(--color-border)]/50">
-                      <td class="py-2 pr-3 font-semibold">{{ m.provider }}</td>
-                      <td class="py-2 pr-3">
+                      <td class="py-2.5 pr-3 font-semibold">{{ m.provider }}</td>
+                      <td class="py-2.5 pr-3">
                         <span class="font-mono font-bold text-[var(--color-text-primary)]">{{ m.model }}</span>
                         @if (m.label && m.label !== m.model) {
                           <span class="ml-1.5 text-[var(--color-text-muted)]">{{ m.label }}</span>
                         }
                       </td>
-                      <td class="py-2 pr-3 font-mono text-[var(--color-text-secondary)]">
-                        @if (m.inputPricePer1kTokensUsd === 0 && m.outputPricePer1kTokensUsd === 0) {
-                          {{ 'admin.aiFreeLocalPricing' | t }}
+                      <td class="py-2.5 pr-3 text-[var(--color-text-secondary)]">
+                        @if (m.sizeLabel || m.details) {
+                          <span class="font-mono">
+                            {{ m.sizeLabel }}{{ m.sizeLabel && m.details ? ' · ' : '' }}{{ m.details }}
+                          </span>
                         } @else {
-                          \${{ m.inputPricePer1kTokensUsd | number: '1.4-5' : formatLocale() }} / \${{ m.outputPricePer1kTokensUsd | number: '1.4-5' : formatLocale() }}
+                          <span class="text-[var(--color-text-muted)]">—</span>
                         }
                       </td>
-                      <td class="py-2">
+                      <td class="py-2.5 pr-3">
                         <div class="flex flex-wrap gap-1">
                           @if (m.isConfiguredDefault) {
                             <ll-badge tone="primary">{{ 'admin.aiModelDefaultBadge' | t }}</ll-badge>
@@ -188,9 +238,48 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                           @if (m.isInstalledLocally) {
                             <ll-badge tone="success">{{ 'admin.aiModelLocalBadge' | t }}</ll-badge>
                           }
-                          @if (m.isRecommended) {
-                            <ll-badge tone="sky">{{ 'admin.aiModelRecommendedBadge' | t }}</ll-badge>
+                        </div>
+                      </td>
+                      <td class="py-2.5 text-right">
+                        <div class="inline-flex items-center gap-1.5">
+                          @if (m.canActivate) {
+                            <ll-button
+                              size="sm"
+                              variant="secondary"
+                              [disabled]="pending.has(modelKey(m))"
+                              (clicked)="activateModel(m)"
+                            >
+                              <ll-icon name="check" [size]="13" />
+                              {{ 'admin.aiUseModelButton' | t }}
+                            </ll-button>
                           }
+                          @if (m.canDelete) {
+                            <ll-button
+                              size="sm"
+                              variant="danger"
+                              [disabled]="pending.has(modelKey(m))"
+                              (clicked)="confirmDeleteModel.set(m)"
+                            >
+                              <ll-icon name="trash" [size]="13" />
+                              {{ 'common.delete' | t }}
+                            </ll-button>
+                          }
+                          @if (!m.canActivate && !m.canDelete) {
+                            <span class="text-[var(--color-text-muted)]">—</span>
+                          }
+                        </div>
+                      </td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="5" class="py-8 text-center">
+                        <div class="mx-auto max-w-md space-y-2">
+                          <p class="text-sm font-semibold text-[var(--color-text-primary)]">
+                            {{ 'admin.aiModelCatalogEmptyTitle' | t }}
+                          </p>
+                          <p class="text-xs text-[var(--color-text-secondary)]">
+                            {{ 'admin.aiModelCatalogEmptyHint' | t }}
+                          </p>
                         </div>
                       </td>
                     </tr>
@@ -200,7 +289,26 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
             </div>
           </div>
         </ll-card>
+
+        @if (addModelOpen()) {
+          <ll-add-ai-model-modal
+            [runtime]="rt"
+            (completed)="onModelAdded($event)"
+            (closed)="addModelOpen.set(false)"
+          />
+        }
       }
+
+      <ll-confirm-dialog
+        [open]="confirmDeleteModel() !== null"
+        [title]="'admin.aiDeleteModelConfirmTitle' | t"
+        [message]="deleteConfirmMessage()"
+        [confirmLabel]="'common.delete' | t"
+        [destructive]="true"
+        [loading]="deletingModel()"
+        (confirmed)="deleteConfirmedModel()"
+        (cancelled)="confirmDeleteModel.set(null)"
+      />
 
       <ll-card>
         <div class="space-y-3">
@@ -301,6 +409,9 @@ export class SettingsAiTab {
   protected readonly formatLocale = this.i18n.intlLocale;
   protected readonly pending = new PendingRows();
   protected readonly selectedModelProvider = signal('all');
+  protected readonly addModelOpen = signal(false);
+  protected readonly confirmDeleteModel = signal<AdminAiModelOptionDto | null>(null);
+  protected readonly deletingModel = signal(false);
 
   protected readonly aiRuntimeResource = rxResource({
     stream: () => this.aiApi.getRuntimeConfig(),
@@ -320,10 +431,75 @@ export class SettingsAiTab {
     const provider = this.selectedModelProvider();
     return provider === 'all' ? models : models.filter((m) => m.provider === provider);
   });
+  protected readonly deleteConfirmMessage = computed(() => {
+    const target = this.confirmDeleteModel();
+    return target
+      ? this.i18n.translate('admin.aiDeleteModelConfirmMessage', { model: target.model })
+      : '';
+  });
 
   reload(): void {
     this.aiRuntimeResource.reload();
     this.aiAgentsResource.reload();
+  }
+
+  protected modelKey(model: AdminAiModelOptionDto): string {
+    return `model:${model.provider}::${model.model}`;
+  }
+
+  protected onModelAdded(result: AdminAiModelActionResultDto): void {
+    this.addModelOpen.set(false);
+    this.aiRuntimeResource.reload();
+    this.feedback.emit({
+      tone: 'success',
+      message: result.message,
+    });
+  }
+
+  protected async activateModel(model: AdminAiModelOptionDto): Promise<void> {
+    const key = this.modelKey(model);
+    if (!this.pending.start(key)) return;
+    this.feedback.emit({ tone: 'info', message: null });
+    try {
+      await firstValueFrom(
+        this.aiApi.setDefaultAiModel({ provider: model.provider, model: model.model }),
+      );
+      this.aiRuntimeResource.reload();
+      this.feedback.emit({
+        tone: 'success',
+        message: this.i18n.translate('admin.aiModelActivatedSuccess', { model: model.model }),
+      });
+    } catch (err: unknown) {
+      this.feedback.emit({
+        tone: 'error',
+        message: extractApiError(err, this.i18n.translate('common.errorGeneric')),
+      });
+    } finally {
+      this.pending.finish(key);
+    }
+  }
+
+  protected async deleteConfirmedModel(): Promise<void> {
+    const target = this.confirmDeleteModel();
+    if (!target || this.deletingModel()) return;
+    this.deletingModel.set(true);
+    this.feedback.emit({ tone: 'info', message: null });
+    try {
+      const result = await firstValueFrom(this.aiApi.deleteOllamaModel(target.model));
+      this.confirmDeleteModel.set(null);
+      this.aiRuntimeResource.reload();
+      this.feedback.emit({
+        tone: 'success',
+        message: result.message,
+      });
+    } catch (err: unknown) {
+      this.feedback.emit({
+        tone: 'error',
+        message: extractApiError(err, this.i18n.translate('common.errorGeneric')),
+      });
+    } finally {
+      this.deletingModel.set(false);
+    }
   }
 
   protected async toggleAiAgent(agent: AdminAiAgentSummaryDto): Promise<void> {

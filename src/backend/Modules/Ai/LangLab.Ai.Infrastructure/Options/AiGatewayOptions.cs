@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Constants;
@@ -32,17 +33,42 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
     public AiRetryOptions Retry { get; set; } = new();
     public Dictionary<string, AgentOverrideConfig> Agents { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    private readonly ConcurrentDictionary<string, string> _runtimeModelOverrides = new(StringComparer.OrdinalIgnoreCase);
+
     internal AiProviderOptions? Chat => Resolve(Provider);
     internal AiProviderOptions? Embeddings => Resolve(EmbeddingProvider);
 
-    public string DefaultModel => Chat?.Model.Trim() ?? MockProvider;
+    public string DefaultModel => Chat is null ? MockProvider : GetEffectiveProviderModel(Provider);
     string IAiGatewayOptions.Region => Chat is null || Chat == Ollama ? Chat?.Region ?? Region : Chat.Region ?? string.Empty;
+
+    public string GetEffectiveProviderModel(string providerName)
+    {
+        if (string.IsNullOrWhiteSpace(providerName))
+        {
+            return string.Empty;
+        }
+
+        var normalized = providerName.Trim();
+        if (_runtimeModelOverrides.TryGetValue(normalized, out var overridden) && !string.IsNullOrWhiteSpace(overridden))
+        {
+            return overridden;
+        }
+
+        return Resolve(normalized)?.Model.Trim() ?? string.Empty;
+    }
+
+    public void SetRuntimeModel(string providerName, string model)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(providerName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(model);
+        _runtimeModelOverrides[providerName.Trim()] = model.Trim();
+    }
 
     private AiProviderOptions? Resolve(string name)
     {
-        if (string.Equals(name, nameof(Ollama), StringComparison.OrdinalIgnoreCase)) return Ollama;
-        if (string.Equals(name, nameof(AzureAI), StringComparison.OrdinalIgnoreCase)) return AzureAI;
-        if (string.Equals(name, nameof(OpenAI), StringComparison.OrdinalIgnoreCase)) return OpenAI;
+        if (string.Equals(name, AiProviderNames.Ollama, StringComparison.OrdinalIgnoreCase)) return Ollama;
+        if (string.Equals(name, AiProviderNames.AzureAI, StringComparison.OrdinalIgnoreCase)) return AzureAI;
+        if (string.Equals(name, AiProviderNames.OpenAI, StringComparison.OrdinalIgnoreCase)) return OpenAI;
         return null;
     }
 

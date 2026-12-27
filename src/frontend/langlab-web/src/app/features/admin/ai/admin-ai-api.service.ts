@@ -7,13 +7,17 @@ import type {
   AdminAgentVersionDto,
   AdminAiAgentSummaryDto,
   AdminAiExecutionLogsPageDto,
+  AdminAiModelActionResultDto,
   AdminAiRuntimeDto,
   AdminAiSafetyReportDto,
   AdminAiSafetyReportsPageDto,
   AdminAiUsageSummaryDto,
   CreateAgentVersionRequest,
+  CreateAzureDeploymentRequest,
   PlaygroundRunRequest,
   PlaygroundRunResultDto,
+  PullOllamaModelRequest,
+  SetDefaultAiModelRequest,
   StoredTranslation,
   TranslationPolicyRevision,
   TranslationRoutePreview,
@@ -98,6 +102,29 @@ export class AdminAiApiService {
 
   getRuntimeConfig(): Observable<AdminAiRuntimeDto> {
     return this.http.get<AdminAiRuntimeDto>('/api/admin/ai/runtime');
+  }
+
+  pullOllamaModel(request: PullOllamaModelRequest): Observable<AdminAiModelActionResultDto> {
+    return this.http.post<AdminAiModelActionResultDto>('/api/admin/ai/models/ollama/pull', request);
+  }
+
+  deleteOllamaModel(model: string): Observable<AdminAiModelActionResultDto> {
+    return this.http.delete<AdminAiModelActionResultDto>(
+      `/api/admin/ai/models/ollama/${encodeURIComponent(model)}`,
+    );
+  }
+
+  createAzureDeployment(
+    request: CreateAzureDeploymentRequest,
+  ): Observable<AdminAiModelActionResultDto> {
+    return this.http.post<AdminAiModelActionResultDto>(
+      '/api/admin/ai/models/azure/deployments',
+      request,
+    );
+  }
+
+  setDefaultAiModel(request: SetDefaultAiModelRequest): Observable<AdminAiRuntimeDto> {
+    return this.http.put<AdminAiRuntimeDto>('/api/admin/ai/runtime/default-model', request);
   }
 
   getAgentDetail(agentKey: string): Observable<AdminAgentDetailDto> {

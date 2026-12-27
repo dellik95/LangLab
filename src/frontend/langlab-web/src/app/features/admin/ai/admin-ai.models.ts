@@ -74,6 +74,31 @@ export interface AdminAgentEvalRunDto {
   readonly executedAtUtc: string;
 }
 
+export const AI_PROVIDER_NAMES = {
+  ollama: 'Ollama',
+  azureAi: 'AzureAI',
+  openAi: 'OpenAI',
+} as const;
+
+export const AI_MANAGEMENT_MODES = {
+  ollamaPull: 'ollama_pull',
+  azureDeployment: 'azure_deployment',
+} as const;
+
+export const AZURE_DEPLOYMENT_SKUS = [
+  'GlobalStandard',
+  'DataZoneStandard',
+  'Standard',
+  'ProvisionedManaged',
+] as const;
+
+export const AZURE_DEPLOYMENT_LIMITS = {
+  minCapacity: 1,
+  maxCapacity: 10000,
+  defaultCapacity: 10,
+  defaultSku: AZURE_DEPLOYMENT_SKUS[0],
+} as const;
+
 export interface AdminAiProviderStatusDto {
   readonly name: string;
   readonly isActive: boolean;
@@ -83,6 +108,8 @@ export interface AdminAiProviderStatusDto {
   readonly region: string | null;
   readonly endpointConfigured: boolean;
   readonly reachable: boolean | null;
+  readonly canManageModels: boolean;
+  readonly managementMode: string | null;
 }
 
 export interface AdminAiModelOptionDto {
@@ -94,6 +121,37 @@ export interface AdminAiModelOptionDto {
   readonly isInstalledLocally: boolean;
   readonly isConfiguredDefault: boolean;
   readonly isRecommended: boolean;
+  readonly sizeLabel: string | null;
+  readonly details: string | null;
+  readonly canActivate: boolean;
+  readonly canDelete: boolean;
+}
+
+export interface PullOllamaModelRequest {
+  readonly model: string;
+  readonly setAsDefault: boolean;
+}
+
+export interface CreateAzureDeploymentRequest {
+  readonly deploymentName: string;
+  readonly modelName: string;
+  readonly modelVersion: string | null;
+  readonly skuName: string;
+  readonly skuCapacity: number;
+  readonly setAsDefault: boolean;
+}
+
+export interface SetDefaultAiModelRequest {
+  readonly provider: string;
+  readonly model: string;
+}
+
+export interface AdminAiModelActionResultDto {
+  readonly provider: string;
+  readonly model: string;
+  readonly activated: boolean;
+  readonly status: string;
+  readonly message: string;
 }
 
 export interface AdminAiRuntimeDto {

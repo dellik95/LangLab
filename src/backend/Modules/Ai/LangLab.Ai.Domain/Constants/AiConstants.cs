@@ -98,6 +98,38 @@ public static class AiErrorCodes
     public const string RollbackUnavailable = "ai.rollback_unavailable";
     public const string SafetyReportNotFound = "ai.safety_report_not_found";
     public const string InvalidLanguageOverrides = "ai.invalid_language_overrides";
+    public const string ModelValidationFailed = "ai.model_validation_failed";
+    public const string ModelNotFound = "ai.model_not_found";
+    public const string ModelInUse = "ai.model_in_use";
+    public const string ModelOperationFailed = "ai.model_operation_failed";
+    public const string ProviderNotConfigured = "ai.provider_not_configured";
+    public const string ProviderNotActive = "ai.provider_not_active";
+}
+
+public static class AiProviderNames
+{
+    public const string Ollama = "Ollama";
+    public const string AzureAI = "AzureAI";
+    public const string OpenAI = "OpenAI";
+}
+
+public static class AiProviderManagementModes
+{
+    public const string OllamaPull = "ollama_pull";
+    public const string AzureDeployment = "azure_deployment";
+}
+
+public static class AiModelManagementLimits
+{
+    public const int MinAzureSkuCapacity = 1;
+    public const int MaxAzureSkuCapacity = 10_000;
+    public const int DefaultAzureSkuCapacity = 10;
+    public const string DefaultAzureSkuName = "GlobalStandard";
+    public const string DefaultAzureModelFormat = "OpenAI";
+    public const int ModelOperationTimeoutMinutes = 15;
+
+    public static IReadOnlyList<string> AllowedAzureSkuNames { get; } =
+        [DefaultAzureSkuName, "DataZoneStandard", "Standard", "ProvisionedManaged"];
 }
 
 public static class AiLimits

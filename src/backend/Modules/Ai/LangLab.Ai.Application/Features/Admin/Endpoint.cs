@@ -34,6 +34,62 @@ public sealed class AdminAiEndpoint : IEndpoint
         .WithTags(ApiTags.AdminAi)
         .Produces<AdminAiRuntimeDto>(StatusCodes.Status200OK);
 
+        app.MapPost(AiRoutes.PullOllamaModelRoute, async (
+            PullOllamaModelRequest request,
+            PullOllamaModelCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var outcome = await handler.HandleAsync(request, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .WithName("PullAdminAiOllamaModel")
+        .WithTags(ApiTags.AdminAi)
+        .Produces<AdminAiModelActionResultDto>(StatusCodes.Status200OK);
+
+        app.MapDelete(AiRoutes.DeleteOllamaModelRoute, async (
+            string model,
+            DeleteOllamaModelCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var outcome = await handler.HandleAsync(model, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .WithName("DeleteAdminAiOllamaModel")
+        .WithTags(ApiTags.AdminAi)
+        .Produces<AdminAiModelActionResultDto>(StatusCodes.Status200OK);
+
+        app.MapPost(AiRoutes.CreateAzureDeploymentRoute, async (
+            CreateAzureDeploymentRequest request,
+            CreateAzureDeploymentCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var outcome = await handler.HandleAsync(request, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .WithName("CreateAdminAiAzureDeployment")
+        .WithTags(ApiTags.AdminAi)
+        .Produces<AdminAiModelActionResultDto>(StatusCodes.Status200OK);
+
+        app.MapPut(AiRoutes.SetDefaultModelRoute, async (
+            SetDefaultAiModelRequest request,
+            SetDefaultAiModelCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var outcome = await handler.HandleAsync(request, ct);
+            return outcome.ToHttpResult(httpContext, Results.Ok);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .WithName("SetAdminAiDefaultModel")
+        .WithTags(ApiTags.AdminAi)
+        .Produces<AdminAiRuntimeDto>(StatusCodes.Status200OK);
+
         app.MapGet(AiRoutes.AgentDetailRoute, async (
             string agentKey,
             GetAgentDetailQueryHandler handler,

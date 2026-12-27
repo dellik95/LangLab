@@ -1,8 +1,7 @@
-using System.ClientModel;
 using System.ClientModel.Primitives;
-using Azure.AI.OpenAI;
-using Azure.Identity;
+using System.Collections.Concurrent;
 using LangLab.Ai.Infrastructure.Options;
+using LangLab.Ai.Infrastructure.Providers;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 using OpenAI;
@@ -11,55 +10,68 @@ namespace LangLab.Ai.Infrastructure.AgentFramework;
 
 internal static class AiClientRegistration
 {
-    internal static IChatClient CreateChatClient(IOptions<AiGatewayOptions> settings)
+    internal static IChatClient CreateChatClient(
+        IOptions<AiGatewayOptions> settings,
+        IAiProviderStrategyResolver strategyResolver)
     {
         var options = settings.Value;
-        return CreateClient(options, options.Chat!, chat: true)
-            .GetChatClient(options.DefaultModel).AsIChatClient();
+        var strategy = strategyResolver.ResolveRequired(options.Provider);
+        var rootClient = strategy.CreateOpenAiClient(options, strategy.GetOptions(options), chat: true);
+        return new DynamicModelChatClient(rootClient, options);
     }
 
-    internal static OpenAI.Chat.ChatCompletionOptions OllamaCompletionOptions(int limit)
-    {
-        // Ollama 0.40.22 ignores the SDK's max_completion_tokens. Send the same cap as max_tokens.
-        var request = new OpenAI.Chat.ChatCompletionOptions();
-#pragma warning disable SCME0001 // OpenAI SDK exposes additional wire properties only through JsonPatch.
-        request.Patch.Set("$.max_tokens"u8, limit);
-#pragma warning restore SCME0001
-        return request;
-    }
-
-    internal static IEmbeddingGenerator<string, Embedding<float>> CreateEmbeddingGenerator(IOptions<AiGatewayOptions> settings)
+    internal static IEmbeddingGenerator<string, Embedding<float>> CreateEmbeddingGenerator(
+        IOptions<AiGatewayOptions> settings,
+        IAiProviderStrategyResolver strategyResolver)
     {
         var options = settings.Value;
-        var provider = options.Embeddings!;
-        return CreateClient(options, provider, chat: false)
-            .GetEmbeddingClient(provider.EmbeddingModel).AsIEmbeddingGenerator();
+        var strategy = strategyResolver.ResolveRequired(options.EmbeddingProvider);
+        var provider = strategy.GetOptions(options);
+        return strategy.CreateOpenAiClient(options, provider, chat: false)
+            .GetEmbeddingClient(provider.EmbeddingModel)
+            .AsIEmbeddingGenerator();
     }
 
-    private static OpenAIClient CreateClient(AiGatewayOptions options, AiProviderOptions provider, bool chat)
+    internal static void ConfigureTransport(ClientPipelineOptions client, AiGatewayOptions options, bool chat) =>
+        AiProviderTransport.ConfigureClientPipeline(client, options, chat);
+
+    private sealed class DynamicModelChatClient(
+        OpenAIClient rootClient,
+        AiGatewayOptions options) : IChatClient
     {
-        var endpoint = new Uri(provider.Endpoint);
-        if (provider == options.AzureAI)
+        private readonly ConcurrentDictionary<string, IChatClient> _clients = new(StringComparer.OrdinalIgnoreCase);
+
+        private IChatClient ResolveClient(ChatOptions? chatOptions)
         {
-            var azure = new AzureOpenAIClientOptions();
-            ConfigureTransport(azure, options, chat);
-            return string.IsNullOrWhiteSpace(provider.ApiKey)
-                ? new AzureOpenAIClient(endpoint, new DefaultAzureCredential(), azure)
-                : new AzureOpenAIClient(endpoint, new ApiKeyCredential(provider.ApiKey), azure);
+            var model = !string.IsNullOrWhiteSpace(chatOptions?.ModelId)
+                ? chatOptions.ModelId.Trim()
+                : options.DefaultModel;
+            return _clients.GetOrAdd(model, m => rootClient.GetChatClient(m).AsIChatClient());
         }
 
-        var client = new OpenAIClientOptions { Endpoint = endpoint };
-        ConfigureTransport(client, options, chat);
-        // Ollama allows unauthenticated local requests. The SDK still requires a credential.
-        var key = provider == options.Ollama && string.IsNullOrWhiteSpace(provider.ApiKey)
-            ? nameof(options.Ollama) : provider.ApiKey!;
-        return new OpenAIClient(new ApiKeyCredential(key), client);
-    }
+        public Task<ChatResponse> GetResponseAsync(
+            IEnumerable<ChatMessage> messages,
+            ChatOptions? chatOptions = null,
+            CancellationToken cancellationToken = default) =>
+            ResolveClient(chatOptions).GetResponseAsync(messages, chatOptions, cancellationToken);
 
-    internal static void ConfigureTransport(ClientPipelineOptions client, AiGatewayOptions options, bool chat)
-    {
-        if (options.Timeout > 0) client.NetworkTimeout = TimeSpan.FromSeconds(options.Timeout);
-        // The chat policy checks tool side effects before retrying. Do not retry below that guard.
-        client.RetryPolicy = new ClientRetryPolicy(chat ? 0 : options.Retry.MaxRetries);
+        public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(
+            IEnumerable<ChatMessage> messages,
+            ChatOptions? chatOptions = null,
+            CancellationToken cancellationToken = default) =>
+            ResolveClient(chatOptions).GetStreamingResponseAsync(messages, chatOptions, cancellationToken);
+
+        public object? GetService(Type serviceType, object? serviceKey = null) =>
+            ResolveClient(null).GetService(serviceType, serviceKey);
+
+        public void Dispose()
+        {
+            foreach (var client in _clients.Values)
+            {
+                client.Dispose();
+            }
+
+            _clients.Clear();
+        }
     }
 }
