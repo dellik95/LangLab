@@ -9,14 +9,23 @@ import { BillingApiService, BillingPlanDto, EmbeddedCheckoutDto } from '../../co
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ENTITLEMENT_KEYS, PLAN_CODES, SessionStore } from '../../core/session/session.store';
 import { ThemeService } from '../../core/theme/theme.service';
-import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon } from '../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiModal } from '../../shared/ui';
 import { EmbeddedCheckout } from './embedded-checkout';
 
 type BillingCycle = 'monthly' | 'annual';
 
+const MONTHS_PER_YEAR = 12;
+const CENTS_PER_UNIT = 100;
+const MIN_RELATIVE_MULTIPLIER = 2;
+
+export interface PlanQuotaDisplay {
+  readonly key: string;
+  readonly params?: Readonly<Record<string, number>>;
+}
+
 @Component({
   selector: 'll-pricing-page',
-  imports: [RouterLink, TranslatePipe, UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, EmbeddedCheckout],
+  imports: [RouterLink, TranslatePipe, UiAlert, UiBadge, UiButton, UiCheckbox, UiIcon, UiModal, EmbeddedCheckout],
   templateUrl: './pricing-page.html',
 })
 export class PricingPage {
@@ -32,8 +41,9 @@ export class PricingPage {
   protected readonly billingCycle = signal<BillingCycle>(
     this.route.snapshot.queryParamMap.get('cycle') === 'annual' ? 'annual' : 'monthly',
   );
+  protected readonly pendingCheckoutPlan = signal<BillingPlanDto | null>(null);
   protected readonly consent = linkedSignal({
-    source: () => [this.sessionStore.sessionGeneration(), this.billingCycle()],
+    source: () => [this.sessionStore.sessionGeneration(), this.billingCycle(), this.pendingCheckoutPlan()?.code],
     computation: () => false,
   });
   protected readonly pricing = rxResource({
@@ -43,8 +53,8 @@ export class PricingPage {
   protected readonly checkingOutPlan = signal<string | null>(null);
   protected readonly checkoutError = signal<string | null>(null);
   protected readonly paymentsEnabled = computed(() => this.catalog()?.status.paymentsEnabled === true);
-  protected readonly blocked = computed(() => !this.paymentsEnabled() || this.checkingOutPlan() !== null ||
-    (this.sessionStore.isAuthenticated() && !this.consent()));
+  protected readonly blocked = computed(() => !this.paymentsEnabled() || this.checkingOutPlan() !== null);
+  protected readonly confirmCheckoutBlocked = computed(() => this.blocked() || !this.consent());
   private readonly embeddedSession = signal<{
     userId: string;
     session: EmbeddedCheckoutDto;
@@ -74,19 +84,54 @@ export class PricingPage {
   protected readonly plans = computed(() => this.catalog()?.plans ?? []);
   protected readonly contact = computed(() => this.catalog()?.status.teamContactEmail);
   protected readonly planCodes = PLAN_CODES;
-  protected readonly quotaFormat = computed(() => new Intl.NumberFormat(this.i18n.intlLocale()));
   protected readonly freeFeatures = ['pricing.freeBullet1', 'pricing.freeBullet2', 'pricing.freeBullet3', 'pricing.freeBullet4'];
   protected readonly paidFeatures = ['pricing.allTools', 'pricing.neuralTtsBullet', 'pricing.aiTranslatorBullet', 'pricing.premiumBullet6'];
   protected readonly teamFeatures = ['pricing.teamBullet2', 'pricing.teamBullet3', 'pricing.personalQuota'];
 
+  private readonly baseFreeTranslationChars = computed(
+    () => this.plans().find(p => p.code === PLAN_CODES.free)?.monthlyTranslationCharacters ?? 0,
+  );
+
+  private readonly baseProTokens = computed(
+    () => this.plans().find(p => p.code === PLAN_CODES.pro)?.monthlyTokensPerAgent ?? 0,
+  );
+
+  protected aiUsageDisplay(plan: BillingPlanDto): PlanQuotaDisplay {
+    if (!plan.monthlyTokensPerAgent || plan.monthlyTokensPerAgent <= 0) {
+      return { key: 'pricing.cmpNotIncluded' };
+    }
+    const base = this.baseProTokens();
+    if (base > 0 && plan.monthlyTokensPerAgent > base) {
+      const multiplier = Math.max(MIN_RELATIVE_MULTIPLIER, Math.round(plan.monthlyTokensPerAgent / base));
+      return {
+        key: plan.requiresQuote ? 'pricing.ownerAiMultiplier' : 'pricing.aiUsageMultiplier',
+        params: { multiplier },
+      };
+    }
+    return { key: plan.requiresQuote ? 'pricing.ownerAiStandard' : 'pricing.aiUsageStandard' };
+  }
+
+  protected translationDisplay(plan: BillingPlanDto): PlanQuotaDisplay {
+    if (!plan.monthlyTranslationCharacters || plan.monthlyTranslationCharacters <= 0) {
+      return { key: 'pricing.cmpNotIncluded' };
+    }
+    const base = this.baseFreeTranslationChars();
+    if (plan.code === PLAN_CODES.free || base <= 0 || plan.monthlyTranslationCharacters <= base) {
+      return { key: 'pricing.translationBaseQuota' };
+    }
+    const multiplier = Math.max(MIN_RELATIVE_MULTIPLIER, Math.round(plan.monthlyTranslationCharacters / base));
+    return {
+      key: plan.requiresQuote ? 'pricing.ownerTranslationMultiplier' : 'pricing.translationMultiplier',
+      params: { multiplier },
+    };
+  }
+
   protected price(plan: BillingPlanDto, annualTotal = false): string {
-    const monthsPerYear = 12;
-    const centsPerUnit = 100;
     const cents = annualTotal ? plan.annualPriceCents : this.billingCycle() === 'annual'
-      ? Math.round(plan.annualPriceCents / monthsPerYear) : plan.monthlyPriceCents;
+      ? Math.round(plan.annualPriceCents / MONTHS_PER_YEAR) : plan.monthlyPriceCents;
     return new Intl.NumberFormat(this.i18n.intlLocale(), {
       style: 'currency', currency: plan.currency,
-    }).format(cents / centsPerUnit);
+    }).format(cents / CENTS_PER_UNIT);
   }
 
   protected readonly comparisonRows = [
@@ -105,9 +150,31 @@ export class PricingPage {
     if (!this.checkingOutPlan()) this.billingCycle.set(cycle);
   }
 
+  protected openCheckoutConfirmation(planCode: string): void {
+    const requested = this.plans().find(item => item.code === planCode);
+    if (!requested || requested.requiresQuote || !requested.monthlyPriceCents || this.blocked()) return;
+    const user = this.sessionStore.user();
+    if (!user || !this.sessionStore.isAuthenticated()) {
+      const returnUrl = this.router.serializeUrl(this.router.createUrlTree(['/pricing'], {
+        queryParams: { cycle: this.billingCycle(), feature: this.requestedFeature() },
+      }));
+      void this.router.navigate(['/auth/login'], { queryParams: { returnUrl } });
+      return;
+    }
+
+    this.checkoutError.set(null);
+    this.pendingCheckoutPlan.set(requested);
+  }
+
+  protected closeCheckoutConfirmation(): void {
+    if (!this.checkingOutPlan()) {
+      this.pendingCheckoutPlan.set(null);
+    }
+  }
+
   protected async onRequestPaidPlan(plan: string): Promise<void> {
     const requested = this.plans().find(item => item.code === plan);
-    if (!requested || requested.requiresQuote || !requested.monthlyPriceCents || this.blocked()) return;
+    if (!requested || requested.requiresQuote || !requested.monthlyPriceCents || this.confirmCheckoutBlocked()) return;
     const user = this.sessionStore.user();
     if (!user || !this.sessionStore.isAuthenticated()) {
       const returnUrl = this.router.serializeUrl(this.router.createUrlTree(['/pricing'], {
@@ -137,6 +204,7 @@ export class PricingPage {
         this.checkingOutPlan.set(null);
         return;
       }
+      this.pendingCheckoutPlan.set(null);
       if (res.embeddedCheckout) {
         this.embeddedSession.set({
           userId: user.id,
@@ -158,6 +226,7 @@ export class PricingPage {
       const { code, detail, title } = normalizeHttpError(err);
       if (code === CHECKOUT_ERRORS.confirmed) {
         attempt.finish();
+        this.pendingCheckoutPlan.set(null);
         await this.router.navigate(['/app/profile'], { queryParams: { tab: 'billing' } });
         return;
       }
