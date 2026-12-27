@@ -30,6 +30,15 @@ function normalizeProvider(name: string): string {
   return value;
 }
 
+function canonicalProviderName(name: string): string {
+  const trimmed = name.trim();
+  const normalized = normalizeProvider(trimmed);
+  if (normalized === 'azureai') return 'AzureAI';
+  if (normalized === 'ollama') return 'Ollama';
+  if (normalized === 'openai') return 'OpenAI';
+  return trimmed;
+}
+
 function isValidJsonKind(raw: string, kind: 'object' | 'array'): boolean {
   const trimmed = raw.trim();
   if (!trimmed) return true;
@@ -63,7 +72,7 @@ class AgentDraft {
     copy = false,
   ) {
     this.editingDraftId.set(!copy && base.status === 'Draft' ? base.id : null);
-    this.draftProvider.set(base.provider);
+    this.draftProvider.set(canonicalProviderName(base.provider));
     this.draftModel.set(base.model);
     this.customModel.set('');
     this.draftPromptVersion.set(
@@ -106,16 +115,36 @@ export class AgentEditor {
       map.set(p.name, { value: p.name, label: p.name, badge });
     }
     for (const v of this.agentDetail()?.versions ?? []) {
-      if (v.provider && !map.has(v.provider)) {
-        map.set(v.provider, { value: v.provider, label: v.provider });
+      const canonical = canonicalProviderName(v.provider);
+      if (canonical && !map.has(canonical)) {
+        map.set(canonical, { value: canonical, label: canonical });
       }
     }
-    const current = this.draft()?.draftProvider().trim();
+    const current = canonicalProviderName(this.draft()?.draftProvider() ?? '');
     if (current && !map.has(current)) {
       map.set(current, { value: current, label: current });
     }
     return [...map.values()];
   });
+
+  readonly isDraftMatchingActiveRuntime = computed(() => {
+    const rt = this.runtime();
+    const draft = this.draft();
+    if (!rt || !draft) return true;
+    return (
+      normalizeProvider(draft.draftProvider()) === normalizeProvider(rt.activeProvider) &&
+      this.effectiveDraftModel().toLowerCase() === rt.defaultModel.trim().toLowerCase()
+    );
+  });
+
+  syncDraftWithActiveRuntime(): void {
+    const rt = this.runtime();
+    const draft = this.draft();
+    if (!rt || !draft) return;
+    draft.draftProvider.set(canonicalProviderName(rt.activeProvider));
+    draft.draftModel.set(rt.defaultModel);
+    draft.customModel.set('');
+  }
 
   readonly selectedProviderStatus = computed(() => {
     const selectedProvider = normalizeProvider(this.draft()?.draftProvider() ?? '');

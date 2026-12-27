@@ -1,32 +1,29 @@
 <section class="space-y-6">
   <ll-page-header [title]="'admin.aiOpsTitle' | t" [subtitle]="'admin.aiOpsSubtitle' | t">
     <ll-icon headerIcon name="bot" [size]="22" />
-    <div headerActions class="flex flex-wrap items-center gap-2">
-      <a
-        routerLink="/admin/settings"
-        [queryParams]="{ tab: 'ai' }"
-        class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors"
-      >
-        <ll-icon name="cpu" [size]="14" />
-        {{ 'admin.settingsTabAi' | t }}
-      </a>
-      <ll-button variant="secondary" size="sm" (clicked)="reloadAll()">
-        <ll-icon name="refresh" [size]="15" />
-        {{ 'common.refresh' | t }}
-      </ll-button>
-    </div>
+    <ll-button headerActions variant="secondary" size="sm" (clicked)="reloadAll()">
+      <ll-icon name="refresh" [size]="15" />
+      {{ 'common.refresh' | t }}
+    </ll-button>
   </ll-page-header>
+
+  @if (feedback(); as fb) {
+    <ll-alert [tone]="feedbackTone()" [message]="fb" />
+  }
 
   <ll-tabs
     [ariaLabel]="'nav.adminAi' | t"
     [items]="selection.tabs()"
     [activeId]="selection.activeTab()"
-    (activeIdChange)="selection.open($event)"
+    (activeIdChange)="selectTab($event)"
   >
     @if (selection.agentsResource.error() || selection.agentDetailResource.error()) {
       <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
     }
     @switch (selection.activeTab()) {
+      @case ('models') {
+        <ll-settings-ai-tab (feedback)="onFeedback($event)" />
+      }
       @case ('agents') {
         <ll-agent-versions />
       }

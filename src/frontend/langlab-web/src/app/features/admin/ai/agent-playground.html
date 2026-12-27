@@ -18,6 +18,12 @@
       }
     </div>
     <div class="flex flex-wrap items-center gap-2">
+      @if (editor.draft() && !editor.isDraftMatchingActiveRuntime()) {
+        <ll-button size="sm" variant="secondary" (clicked)="editor.syncDraftWithActiveRuntime()">
+          <ll-icon name="check" [size]="13" />
+          {{ 'admin.aiUseActiveRuntimeBtn' | t }}
+        </ll-button>
+      }
       <ll-badge [tone]="rt.allowRequestModelOverride ? 'success' : 'warning'">
         {{
           (rt.allowRequestModelOverride

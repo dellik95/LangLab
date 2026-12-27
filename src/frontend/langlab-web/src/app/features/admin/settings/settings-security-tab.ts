@@ -182,7 +182,8 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
               {{ 'admin.rolesSubtitle' | t }}
             </p>
             <a
-              routerLink="/admin/roles"
+              routerLink="/admin/users"
+              [queryParams]="{ tab: 'roles' }"
               class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)] hover:underline pt-1"
             >
               {{ 'admin.securityOpenRoles' | t }}

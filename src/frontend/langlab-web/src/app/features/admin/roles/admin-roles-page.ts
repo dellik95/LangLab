@@ -2,7 +2,7 @@ import { PendingRows } from '../pending-rows';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom, forkJoin } from 'rxjs';
@@ -52,13 +52,25 @@ import {
   ],
   template: `
     <section class="space-y-6 pb-8">
-      <ll-page-header [title]="'nav.adminRoles' | t" [subtitle]="'admin.rolesSubtitle' | t">
-        <ll-icon headerIcon name="shield" [size]="22" />
-        <ll-button headerActions variant="primary" (clicked)="openGrantModal()">
-          <ll-icon name="plus" [size]="16" />
-          {{ 'admin.grantScopedRoleTitle' | t }}
-        </ll-button>
-      </ll-page-header>
+      @if (!embedded()) {
+        <ll-page-header [title]="'nav.adminRoles' | t" [subtitle]="'admin.rolesSubtitle' | t">
+          <ll-icon headerIcon name="shield" [size]="22" />
+          <ll-button headerActions variant="primary" (clicked)="openGrantModal()">
+            <ll-icon name="plus" [size]="16" />
+            {{ 'admin.grantScopedRoleTitle' | t }}
+          </ll-button>
+        </ll-page-header>
+      } @else {
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-[var(--color-text-secondary)]">
+            {{ 'admin.rolesSubtitle' | t }}
+          </p>
+          <ll-button variant="primary" size="sm" (clicked)="openGrantModal()">
+            <ll-icon name="plus" [size]="15" />
+            {{ 'admin.grantScopedRoleTitle' | t }}
+          </ll-button>
+        </div>
+      }
 
       @if (rolesResource.error()) {
         <ll-state-box kind="error" [title]="'common.errorGeneric' | t"
@@ -258,6 +270,8 @@ import {
   `,
 })
 export class AdminRolesPage {
+  readonly embedded = input(false);
+
   private readonly i18n = inject(I18nStore);
   private readonly session = inject(SessionStore);
   protected readonly formatLocale = this.i18n.intlLocale;

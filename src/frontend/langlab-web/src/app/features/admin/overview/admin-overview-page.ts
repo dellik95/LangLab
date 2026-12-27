@@ -65,11 +65,11 @@ import { DEPENDENCY_HEALTH_TONES, dependencyStatusLabelKey } from '../health-ton
             </div>
             <div class="flex items-center gap-3">
               <a
-                routerLink="/admin/settings"
-                [queryParams]="{ tab: 'ai' }"
+                routerLink="/admin/ai"
+                [queryParams]="{ tab: 'models' }"
                 class="font-semibold text-[var(--color-primary)] hover:underline"
               >
-                {{ 'nav.adminSettings' | t }}
+                {{ 'admin.settingsTabAi' | t }}
               </a>
               <a
                 routerLink="/admin/system"
@@ -193,9 +193,20 @@ import { DEPENDENCY_HEALTH_TONES, dependencyStatusLabelKey } from '../health-ton
               }
             </div>
             <p class="text-xs text-[var(--color-text-secondary)]">{{ 'admin.aiOpsSubtitle' | t }}</p>
-            <div class="flex items-center gap-3 text-xs font-semibold">
-              <a routerLink="/admin/ai" class="text-[var(--color-primary)] hover:underline">
-                {{ 'controls.agents' | t }} →
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <a
+                routerLink="/admin/ai"
+                [queryParams]="{ tab: 'models' }"
+                class="text-[var(--color-primary)] hover:underline"
+              >
+                {{ 'admin.settingsTabAi' | t }} →
+              </a>
+              <a
+                routerLink="/admin/ai"
+                [queryParams]="{ tab: 'agents' }"
+                class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+              >
+                {{ 'controls.agents' | t }}
               </a>
               <a
                 routerLink="/admin/ai"
@@ -260,7 +271,11 @@ import { DEPENDENCY_HEALTH_TONES, dependencyStatusLabelKey } from '../health-ton
               <a routerLink="/admin/users" class="text-[var(--color-primary)] hover:underline">
                 {{ 'nav.adminUsers' | t }} →
               </a>
-              <a routerLink="/admin/roles" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]">
+              <a
+                routerLink="/admin/users"
+                [queryParams]="{ tab: 'roles' }"
+                class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+              >
                 {{ 'nav.adminRoles' | t }}
               </a>
             </div>

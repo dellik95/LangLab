@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, type Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
 import { AdminShell } from './admin-shell';
 
@@ -87,9 +88,8 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'roles',
-        title: 'nav.adminRoles',
-        loadComponent: () =>
-          import('../../features/admin/roles/admin-roles-page').then((m) => m.AdminRolesPage),
+        redirectTo: () =>
+          inject(Router).createUrlTree(['/admin/users'], { queryParams: { tab: 'roles' } }),
       },
       {
         path: 'ai',

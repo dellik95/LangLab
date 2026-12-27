@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -11,13 +11,12 @@ import {
   type UiTabItem,
   UiTabs,
 } from '../../../shared/ui';
-import { SettingsAiTab } from './settings-ai-tab';
 import { SettingsBillingTab } from './settings-billing-tab';
 import { SettingsConfigTab, type SettingsFeedbackEvent } from './settings-config-tab';
 import { SettingsIntegrationsTab } from './settings-integrations-tab';
 import { SettingsSecurityTab } from './settings-security-tab';
 
-const VALID_TABS = new Set(['general', 'ai', 'integrations', 'billing', 'security']);
+const VALID_TABS = new Set(['general', 'integrations', 'billing', 'security']);
 const TAB_ALIASES: Readonly<Record<string, string>> = {
   config: 'general',
   translations: 'integrations',
@@ -33,7 +32,6 @@ const TAB_ALIASES: Readonly<Record<string, string>> = {
     UiPageHeader,
     UiTabs,
     SettingsConfigTab,
-    SettingsAiTab,
     SettingsIntegrationsTab,
     SettingsBillingTab,
     SettingsSecurityTab,
@@ -61,21 +59,20 @@ const TAB_ALIASES: Readonly<Record<string, string>> = {
         [activeId]="activeTab()"
         (activeIdChange)="selectTab($event)"
       >
-        @switch (activeTab()) {
-          @case ('general') {
-            <ll-settings-config-tab (feedback)="onFeedback($event)" />
-          }
-          @case ('ai') {
-            <ll-settings-ai-tab (feedback)="onFeedback($event)" />
-          }
-          @case ('integrations') {
-            <ll-settings-integrations-tab />
-          }
-          @case ('billing') {
-            <ll-settings-billing-tab (feedback)="onFeedback($event)" />
-          }
-          @case ('security') {
-            <ll-settings-security-tab (feedback)="onFeedback($event)" />
+        @if (!isRedirectingLegacyAiTab()) {
+          @switch (activeTab()) {
+            @case ('general') {
+              <ll-settings-config-tab (feedback)="onFeedback($event)" />
+            }
+            @case ('integrations') {
+              <ll-settings-integrations-tab />
+            }
+            @case ('billing') {
+              <ll-settings-billing-tab (feedback)="onFeedback($event)" />
+            }
+            @case ('security') {
+              <ll-settings-security-tab (feedback)="onFeedback($event)" />
+            }
           }
         }
       </ll-tabs>
@@ -88,7 +85,6 @@ export class AdminSettingsPage {
   private readonly router = inject(Router);
 
   private readonly configTab = viewChild(SettingsConfigTab);
-  private readonly aiTab = viewChild(SettingsAiTab);
   private readonly integrationsTab = viewChild(SettingsIntegrationsTab);
   private readonly billingTab = viewChild(SettingsBillingTab);
   private readonly securityTab = viewChild(SettingsSecurityTab);
@@ -100,6 +96,20 @@ export class AdminSettingsPage {
     initialValue: this.route.snapshot.queryParamMap,
   });
 
+  protected readonly isRedirectingLegacyAiTab = computed(() => this.params().get('tab') === 'ai');
+
+  constructor() {
+    // Seamless redirect for legacy deep links from /admin/settings?tab=ai into the unified AI Platform hub
+    effect(() => {
+      if (this.isRedirectingLegacyAiTab()) {
+        void this.router.navigate(['/admin/ai'], {
+          queryParams: { tab: 'models' },
+          replaceUrl: true,
+        });
+      }
+    });
+  }
+
   protected readonly activeTab = computed(() => {
     const raw = this.params().get('tab');
     const normalized = raw ? (TAB_ALIASES[raw] ?? raw) : 'general';
@@ -108,7 +118,6 @@ export class AdminSettingsPage {
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => [
     { id: 'general', label: this.i18n.translate('admin.settingsTabConfig'), iconName: 'sliders' },
-    { id: 'ai', label: this.i18n.translate('admin.settingsTabAi'), iconName: 'cpu' },
     {
       id: 'integrations',
       label: this.i18n.translate('admin.settingsTabIntegrations'),
@@ -144,7 +153,6 @@ export class AdminSettingsPage {
 
   protected reloadActiveTab(): void {
     this.configTab()?.reload();
-    this.aiTab()?.reload();
     this.integrationsTab()?.reload();
     this.billingTab()?.reload();
     this.securityTab()?.reload();

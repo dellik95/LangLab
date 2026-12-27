@@ -1,7 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { extractApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -31,7 +30,6 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
   imports: [
     AddAiModelModal,
     DecimalPipe,
-    RouterLink,
     TranslatePipe,
     UiAlert,
     UiBadge,
@@ -354,46 +352,6 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
         }
       }
 
-      <!-- Single-Source Handoff Card to AI Console (Agents, Prompts, Playground) -->
-      <ll-card>
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-                <ll-icon name="bot" [size]="17" class="text-[var(--color-primary)]" />
-                {{ 'admin.aiAgentsConfigTitle' | t }}
-              </h2>
-              @if (aiAgents().length > 0) {
-                <ll-badge tone="primary">
-                  {{ enabledAgentsCount() }} / {{ aiAgents().length }} {{ 'admin.aiEnabled' | t }}
-                </ll-badge>
-              }
-            </div>
-            <p class="text-xs text-[var(--color-text-secondary)]">
-              {{ 'admin.settingsAiAgentsHandoffHint' | t }}
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a
-              routerLink="/admin/ai"
-              [queryParams]="{ tab: 'agents' }"
-              class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors"
-            >
-              <ll-icon name="sliders" [size]="14" />
-              {{ 'admin.settingsOpenAiConsole' | t }}
-            </a>
-            <a
-              routerLink="/admin/ai"
-              [queryParams]="{ tab: 'playground' }"
-              class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[var(--color-primary-start)] to-[var(--color-primary)] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
-            >
-              <ll-icon name="terminal" [size]="14" />
-              {{ 'admin.aiPlaygroundTitle' | t }}
-            </a>
-          </div>
-        </div>
-      </ll-card>
-
       <ll-confirm-dialog
         [open]="confirmDeleteModel() !== null"
         [title]="'admin.aiDeleteModelConfirmTitle' | t"
@@ -425,18 +383,9 @@ export class SettingsAiTab {
   protected readonly aiRuntimeResource = rxResource({
     stream: () => this.aiApi.getRuntimeConfig(),
   });
-  protected readonly aiAgentsResource = rxResource({
-    stream: () => this.aiApi.listAgents(),
-  });
 
   protected readonly aiRuntime = computed(() =>
     this.aiRuntimeResource.hasValue() ? this.aiRuntimeResource.value() : null,
-  );
-  protected readonly aiAgents = computed(() =>
-    this.aiAgentsResource.hasValue() ? this.aiAgentsResource.value() : [],
-  );
-  protected readonly enabledAgentsCount = computed(
-    () => this.aiAgents().filter((a) => a.isEnabled).length,
   );
   protected readonly filteredModels = computed(() => {
     const models = this.aiRuntime()?.models ?? [];
@@ -457,7 +406,6 @@ export class SettingsAiTab {
 
   reload(): void {
     this.aiRuntimeResource.reload();
-    this.aiAgentsResource.reload();
   }
 
   protected modelKey(model: AdminAiModelOptionDto): string {

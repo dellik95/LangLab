@@ -11,6 +11,7 @@ export class AdminAiSelection {
   private readonly api = inject(AdminAiApiService);
   private readonly i18n = inject(I18nStore);
   readonly tabs = computed<readonly UiTabItem[]>(() => [
+    { id: 'models', label: this.i18n.translate('admin.settingsTabAi'), iconName: 'cloud-ai' },
     { id: 'agents', label: this.i18n.translate('controls.agents'), iconName: 'cpu' },
     { id: 'playground', label: this.i18n.translate('controls.prompts'), iconName: 'sliders' },
     { id: 'knowledge', label: this.i18n.translate('controls.knowledge'), iconName: 'book-open' },
@@ -48,7 +49,10 @@ export class AdminAiSelection {
       (this.activeTab() === 'agents' || this.activeTab() === 'playground'),
   );
   private readonly requiresAgents = computed(
-    () => !this.isRedirectingLegacyTab() && this.activeTab() !== 'knowledge',
+    () =>
+      !this.isRedirectingLegacyTab() &&
+      this.activeTab() !== 'knowledge' &&
+      this.activeTab() !== 'models',
   );
   readonly agentsResource = rxResource({
     params: () => (this.requiresAgents() ? true : undefined),

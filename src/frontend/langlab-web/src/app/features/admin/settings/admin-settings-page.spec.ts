@@ -222,15 +222,12 @@ it('shows OIDC sign-in flags and secret settings exclusively on the security tab
   expect(text).not.toContain('ai.tutor.enabled');
 });
 
-it('loads AI runtime catalog and agent count summary without duplicating the agents editor table', async () => {
-  const { fixture, aiApi, stabilize } = setup('ai');
+it('redirects legacy ai tab query parameter to the unified AI Platform models tab', async () => {
+  const { navigate, stabilize } = setup('ai');
   await stabilize();
 
-  expect(aiApi.getRuntimeConfig).toHaveBeenCalledOnce();
-  expect(aiApi.listAgents).toHaveBeenCalledOnce();
-
-  const text = fixture.nativeElement.textContent as string;
-  expect(text).toContain('Ollama');
-  expect(text).toContain('langlab-chat');
-  expect(text).toContain('1 / 1');
+  expect(navigate).toHaveBeenCalledWith(['/admin/ai'], {
+    queryParams: { tab: 'models' },
+    replaceUrl: true,
+  });
 });
