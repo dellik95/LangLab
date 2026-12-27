@@ -35,22 +35,29 @@ internal static class AzureStructuredOutputSchema<T>
                     return node;
                 }
             });
+        // Dynamic JSON types (e.g. JsonElement, JsonNode, object) export as a boolean schema (`true`)
+        // rather than a JsonObject; normalize them to a generic object schema so Playground and dynamic JSON calls succeed.
+        if (schema is not JsonObject schemaObj)
+        {
+            return """{"type":"object"}""";
+        }
+
         // The .NET exporter can reference an earlier property. Azure accepts references to named definitions.
-        schema["type"] = "object";
+        schemaObj["type"] = "object";
         var definitions = new JsonObject();
-        var refs = FindReferences(schema).ToList();
+        var refs = FindReferences(schemaObj).ToList();
         foreach (var reference in refs)
         {
             var path = reference["$ref"]!.GetValue<string>();
-            var target = schema;
+            JsonNode? target = schemaObj;
             foreach (var segment in path[2..].Split('/'))
                 target = target![segment]!;
             var name = $"type{definitions.Count}";
             definitions[name] = target!.DeepClone();
             reference["$ref"] = $"#/$defs/{name}";
         }
-        if (definitions.Count > 0) schema["$defs"] = definitions;
-        return schema.ToJsonString();
+        if (definitions.Count > 0) schemaObj["$defs"] = definitions;
+        return schemaObj.ToJsonString();
     }
 
     private static IReadOnlyDictionary<string, HashSet<JsonValueKind>> ExtractPropertyKinds(JsonElement root)

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Application.Features.Safety;
@@ -52,6 +53,36 @@ public sealed class StructuredChatOutputTests
         var badJsonEx = await Assert.ThrowsAsync<AiProviderException>(() =>
             badJsonProvider.CompleteStructuredAsync<AiTranslationAgentOutput>(BuildRequest()));
         Assert.Equal(AiProviderErrorKind.InvalidOutput, badJsonEx.Kind);
+    }
+
+    [Fact]
+    public async Task AgentFrameworkChatProvider_SupportsDynamicJsonElementOutputForPlayground()
+    {
+        var tokenCounter = new TiktokenTokenCounter();
+        var playgroundJson = """
+            {
+              "translation": "¡Hola! ¿Cómo llego a la estación central?",
+              "notes": "Polite travel phrase."
+            }
+            """;
+
+        var provider = BuildProvider(new FakeOutcomeChatClient(playgroundJson, ChatFinishReason.Stop, usage: null), tokenCounter);
+        var result = await provider.CompleteStructuredAsync<JsonElement>(BuildRequest());
+
+        Assert.Equal(JsonValueKind.Object, result.TypedOutput.ValueKind);
+        Assert.Equal(
+            "¡Hola! ¿Cómo llego a la estación central?",
+            result.TypedOutput.GetProperty("translation").GetString());
+        Assert.True(result.InputTokens > 0);
+        Assert.True(result.OutputTokens > 0);
+
+        // Strict schema mode (NativeJsonSchema) must also handle JsonElement safely without TypeInitializationException.
+        var (parsedStrict, _) = StructuredOutputParser.ParseAndValidate<JsonElement>(playgroundJson, validateStrictSchema: true);
+        Assert.Equal(JsonValueKind.Object, parsedStrict.ValueKind);
+
+        var arrayEx = Assert.Throws<AiProviderException>(() =>
+            StructuredOutputParser.ParseAndValidate<JsonElement>("[1, 2, 3]", validateStrictSchema: false));
+        Assert.Equal(AiProviderErrorKind.InvalidOutput, arrayEx.Kind);
     }
 
     private static AgentFrameworkChatProvider BuildProvider(IChatClient client, ITokenCounter tokenCounter)

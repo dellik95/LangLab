@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using LangLab.Ai.Application.Common.Abstractions;
 
 namespace LangLab.Ai.Infrastructure.AgentFramework;
@@ -104,6 +105,13 @@ public static class StructuredOutputParser
                 AiProviderErrorKind.InvalidOutput,
                 $"Expected JSON object root for '{typeof(TOutput).Name}', but received '{root.ValueKind}'.",
                 detailCategory: "schema_mismatch");
+        }
+
+        if (typeof(TOutput) == typeof(JsonElement) ||
+            typeof(TOutput) == typeof(JsonNode) ||
+            typeof(TOutput) == typeof(JsonObject))
+        {
+            return;
         }
 
         var expectedKinds = AzureStructuredOutputSchema<TOutput>.ExpectedPropertyKinds;
