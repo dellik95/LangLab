@@ -201,8 +201,80 @@ describe('VocabularyPage', () => {
     fixture.detectChanges();
 
     const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
-    expect(tabs.length).toBe(2);
+    expect(tabs.length).toBe(3);
     expect(dueReviewsCalled).toBe(false);
+  });
+
+  it('renders Study Modules tab with Quizlet-style deck cards and launches study modes', async () => {
+    const sampleDecks = {
+      targetLanguage: 'es',
+      totalWordsCount: 1,
+      unassignedWordsCount: 0,
+      decks: [
+        {
+          id: 'deck-1',
+          targetLanguage: 'es',
+          title: 'Кафе в Мадриді',
+          description: 'Фрази для кави',
+          icon: 'sparkles',
+          color: 'warm' as const,
+          isPinned: true,
+          wordCount: 1,
+          dueCount: 1,
+          masteredCount: 0,
+          masteryPercent: 0,
+          previewWords: ['la ciudad'],
+          updatedAtUtc: '2026-12-27T10:00:00Z',
+        },
+      ],
+    };
+    const apiStub = {
+      revision: () => 0,
+      getDictionary: () => of({ ...sampleDict, items: [{ ...sampleDict.items[0], deckIds: ['deck-1'] }] }),
+      getDecks: () => of(sampleDecks),
+      getDueReviews: () => of(sampleQueue),
+      getCuratedLexemes: () => of([]),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [VocabularyPage],
+      providers: [{ provide: VocabularyApiService, useValue: apiStub }],
+    });
+
+    const sessionStore = TestBed.inject(SessionStore);
+    sessionStore.setSession({
+      accessToken: 'token-premium',
+      expiresAtUtc: '2026-12-03T00:00:00Z',
+      user: {
+        id: 'u-premium',
+        email: 'premium@langlab.local',
+        displayName: 'Premium Learner',
+        roles: [IDENTITY_ROLES.student],
+        uiLocale: 'uk',
+        activeTargetLanguage: 'es',
+        onboardingCompleted: true,
+        planCode: PLAN_CODES.pro,
+        entitlements: { 'srs.flashcards': true },
+      },
+    });
+
+    const fixture = TestBed.createComponent(VocabularyPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    // Module strip on dictionary tab displays the custom module
+    expect(fixture.nativeElement.textContent as string).toContain('Кафе в Мадриді');
+
+    // Switch to Study Modules tab (index 2)
+    const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
+    tabs[2].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('ll-vocabulary-decks-tab')).toBeTruthy();
+    expect(fixture.nativeElement.textContent as string).toContain('Кафе в Мадриді');
   });
 
   it('omits CEFR level selector in the add-word form and saves without levelCode', async () => {

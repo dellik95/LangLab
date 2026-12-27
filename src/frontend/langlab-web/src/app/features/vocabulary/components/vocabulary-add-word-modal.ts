@@ -1,9 +1,10 @@
 import { UiModal } from '../../../shared/ui/confirm-dialog/ui-modal';
-import { Component, computed, inject, input, model, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, model, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
+import { VocabularyDeckDto } from '../../../core/vocabulary/vocabulary.models';
 import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
 import { UiAlert, UiButton, UiField, UiIcon, UiSelect, UiSelectOption } from '../../../shared/ui';
 
@@ -120,6 +121,21 @@ import { UiAlert, UiButton, UiField, UiIcon, UiSelect, UiSelectOption } from '..
                   />
                 </ll-field>
               </div>
+
+              @if (decks().length > 0) {
+                <ll-field
+                  fieldId="vocab-deck"
+                  [label]="('vocab.deckAssignLabel' | t) + ' (' + ('vocab.optionalHint' | t) + ')'"
+                >
+                  <ll-select
+                    inputId="vocab-deck"
+                    [options]="deckOptions()"
+                    [value]="selectedDeckId()"
+                    (valueChange)="selectedDeckId.set($event)"
+                    [ariaLabel]="'vocab.deckAssignLabel' | t"
+                  />
+                </ll-field>
+              }
             </div>
 
             <!-- Footer Actions -->
@@ -143,6 +159,8 @@ export class VocabularyAddWordModal {
 
   readonly open = model(false);
   readonly activeLanguage = input.required<string>();
+  readonly decks = input<readonly VocabularyDeckDto[]>([]);
+  readonly defaultDeckId = input<string | null>(null);
 
   readonly saved = output<void>();
 
@@ -151,8 +169,22 @@ export class VocabularyAddWordModal {
   protected readonly example = signal('');
   protected readonly topic = signal('');
   protected readonly partOfSpeech = signal('');
+  protected readonly selectedDeckId = signal('');
   protected readonly saving = signal(false);
   protected readonly formError = signal<string | null>(null);
+
+  protected readonly deckOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: '', label: this.i18n.translate('vocab.noDeckOption') },
+    ...this.decks().map((d) => ({ value: d.id, label: d.title })),
+  ]);
+
+  constructor() {
+    effect(() => {
+      if (this.open()) {
+        this.selectedDeckId.set(this.defaultDeckId() ?? '');
+      }
+    });
+  }
 
   protected readonly posOptions = computed<readonly UiSelectOption[]>(() => [
     { value: '', label: this.i18n.translate('vocab.posPlaceholder') },
@@ -196,6 +228,7 @@ export class VocabularyAddWordModal {
           topic: topic || null,
           partOfSpeech: pos || null,
           sourceType: 'Manual',
+          deckId: this.selectedDeckId() || null,
         }),
       );
 

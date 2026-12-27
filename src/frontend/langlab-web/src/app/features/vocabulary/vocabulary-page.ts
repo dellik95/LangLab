@@ -1,6 +1,6 @@
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { SessionStore } from '../../core/session/session.store';
@@ -8,6 +8,11 @@ import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.servi
 import { LessonLexemeItemDto } from '../../core/vocabulary/vocabulary.models';
 import { UiAlert, UiButton, UiIcon, UiPageHeader, UiStatCard, UiTabItem, UiTabs } from '../../shared/ui';
 import { VocabularyAddWordModal } from './components/vocabulary-add-word-modal';
+import {
+  type LaunchDeckStudyEvent,
+  VocabularyDecksTab,
+  type VocabularyStudyMode,
+} from './components/vocabulary-decks-tab';
 import { VocabularyDictionaryTab } from './components/vocabulary-dictionary-tab';
 import { VocabularyFlashcardsTab } from './components/vocabulary-flashcards-tab';
 import { VocabularyListsTab } from './components/vocabulary-lists-tab';
@@ -23,6 +28,7 @@ import { VocabularyListsTab } from './components/vocabulary-lists-tab';
     UiStatCard,
     UiTabs,
     VocabularyAddWordModal,
+    VocabularyDecksTab,
     VocabularyDictionaryTab,
     VocabularyFlashcardsTab,
     VocabularyListsTab,
@@ -40,6 +46,7 @@ export class VocabularyPage {
   protected readonly activeTab = linkedSignal({ source: this.scope, computation: (): string => 'dictionary' });
   protected readonly refreshTick = signal(0);
   protected readonly showAddForm = linkedSignal({ source: this.scope, computation: (): boolean => false });
+  protected readonly addWordDefaultDeckId = signal<string | null>(null);
   protected readonly importingStarter = signal(false);
   protected readonly actionNotice = linkedSignal({ source: this.scope, computation: (): string | null => null });
   protected readonly actionError = linkedSignal({ source: this.scope, computation: (): string | null => null });
@@ -48,6 +55,11 @@ export class VocabularyPage {
   protected readonly levelFilter = linkedSignal({ source: this.scope, computation: (): string | null => null });
   protected readonly statusFilter = linkedSignal({ source: this.scope, computation: (): string | null => null });
   protected readonly favoritesOnly = linkedSignal({ source: this.scope, computation: (): boolean => false });
+  protected readonly selectedDeckId = linkedSignal({ source: this.scope, computation: (): string | null => null });
+  protected readonly unassignedOnly = linkedSignal({ source: this.scope, computation: (): boolean => false });
+  protected readonly studyDeckId = linkedSignal({ source: this.scope, computation: (): string | null => null });
+  protected readonly studyPracticeAll = linkedSignal({ source: this.scope, computation: (): boolean => false });
+  protected readonly studyMode = linkedSignal({ source: this.scope, computation: (): VocabularyStudyMode => 'srs' });
 
   protected readonly activeLanguage = computed(
     () => this.sessionStore.user()?.activeTargetLanguage ?? 'es',
@@ -60,9 +72,24 @@ export class VocabularyPage {
       level: this.levelFilter(),
       status: this.statusFilter(),
       favoritesOnly: this.favoritesOnly(),
-      tick: this.refreshTick(), revision: this.revision(),
+      deckId: this.activeTab() === 'dictionary' ? this.selectedDeckId() : null,
+      unassignedOnly: this.activeTab() === 'dictionary' ? this.unassignedOnly() : false,
+      tick: this.refreshTick(),
+      revision: this.revision(),
     }),
     stream: ({ params }) => this.vocabApi.getDictionary(params),
+  });
+
+  protected readonly decksResource = rxResource({
+    params: () => ({
+      ...this.localizedScope(),
+      tick: this.refreshTick(),
+      revision: this.revision(),
+    }),
+    stream: ({ params }) =>
+      typeof this.vocabApi.getDecks === 'function'
+        ? this.vocabApi.getDecks(params.language)
+        : of({ targetLanguage: params.language, totalWordsCount: 0, unassignedWordsCount: 0, decks: [] }),
   });
 
   protected readonly dueQueueResource = rxResource({
@@ -70,22 +97,34 @@ export class VocabularyPage {
       this.activeTab() === 'flashcards' && this.sessionStore.hasSrsFlashcards()
         ? {
             ...this.localizedScope(),
-            tick: this.refreshTick(), revision: this.revision(),
+            deckId: this.studyDeckId(),
+            practiceAll: this.studyPracticeAll(),
+            tick: this.refreshTick(),
+            revision: this.revision(),
           }
         : undefined,
-    stream: ({ params }) => this.vocabApi.getDueReviews(params.language),
+    stream: ({ params }) =>
+      this.vocabApi.getDueReviews(params.language, 30, {
+        deckId: params.deckId,
+        practiceAll: params.practiceAll,
+      }),
   });
 
   protected readonly curatedLexemesResource = rxResource({
-    params: () => this.activeTab() === 'lists'
-      ? { ...this.localizedScope(), tick: this.refreshTick(), revision: this.revision() } : undefined,
+    params: () =>
+      this.activeTab() === 'lists'
+        ? { ...this.localizedScope(), tick: this.refreshTick(), revision: this.revision() }
+        : undefined,
     stream: ({ params }) => this.vocabApi.getCuratedLexemes(params.language),
   });
 
-  protected readonly dictionary = computed(() => this.dictionaryResource.hasValue() ? this.dictionaryResource.value() : null);
-  protected readonly dueQueue = computed(() => this.dueQueueResource.hasValue() ? this.dueQueueResource.value() : null);
+  protected readonly dictionary = computed(() => (this.dictionaryResource.hasValue() ? this.dictionaryResource.value() : null));
+  protected readonly decksResponse = computed(() => (this.decksResource.hasValue() ? this.decksResource.value() : null));
+  protected readonly decks = computed(() => this.decksResponse()?.decks ?? []);
+  protected readonly allWords = computed(() => this.dictionary()?.items ?? []);
+  protected readonly dueQueue = computed(() => (this.dueQueueResource.hasValue() ? this.dueQueueResource.value() : null));
   protected readonly curatedLexemes = computed<readonly LessonLexemeItemDto[]>(
-    () => this.curatedLexemesResource.hasValue() ? this.curatedLexemesResource.value() : [],
+    () => (this.curatedLexemesResource.hasValue() ? this.curatedLexemesResource.value() : []),
   );
 
   protected readonly tabs = computed<readonly UiTabItem[]>(() => {
@@ -100,6 +139,12 @@ export class VocabularyPage {
         badge: this.dueQueue()?.totalDueCount ?? this.dictionary()?.summary.dueCount ?? 0,
       });
     }
+    items.push({
+      id: 'sets',
+      icon: '🧩',
+      label: this.i18n.translate('vocab.tabStudyModules'),
+      badge: this.decks().length || undefined,
+    });
     items.push({ id: 'lists', icon: '✨', label: this.i18n.translate('vocab.tabWordLists') });
     return items;
   });
@@ -120,6 +165,28 @@ export class VocabularyPage {
 
   protected onError(errorKey: string): void {
     this.actionError.set(errorKey);
+  }
+
+  protected openAddWordModal(deckId: string | null = null): void {
+    this.addWordDefaultDeckId.set(deckId);
+    this.showAddForm.set(true);
+  }
+
+  protected onLaunchDeckStudy(event: LaunchDeckStudyEvent): void {
+    this.studyDeckId.set(event.deckId);
+    this.studyMode.set(event.mode);
+    this.studyPracticeAll.set(event.mode === 'srs');
+    if (this.sessionStore.hasSrsFlashcards()) {
+      this.activeTab.set('flashcards');
+    } else {
+      this.activeTab.set('sets');
+    }
+  }
+
+  protected onStudyDeckFromDictionary(deckId: string): void {
+    const deck = this.decks().find((d) => d.id === deckId);
+    const mode: VocabularyStudyMode = (deck?.wordCount ?? 0) >= 3 ? 'learn' : 'flashcards';
+    this.onLaunchDeckStudy({ deckId, mode });
   }
 
   protected async onImportStarterPack(): Promise<void> {

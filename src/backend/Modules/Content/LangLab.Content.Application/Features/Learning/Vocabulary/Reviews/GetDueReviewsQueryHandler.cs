@@ -17,6 +17,8 @@ public sealed class GetDueReviewsQueryHandler(
         string targetLanguageCode,
         string instructionLocale,
         int? limit = null,
+        Guid? deckId = null,
+        bool practiceAll = false,
         CancellationToken cancellationToken = default)
     {
         var nowUtc = _timeProvider.GetUtcNow();
@@ -24,8 +26,13 @@ public sealed class GetDueReviewsQueryHandler(
         var take = Math.Clamp(limit ?? VocabularyLimits.DefaultDueQueueLimit, 1, VocabularyLimits.MaxDueQueueLimit);
 
         var allWords = await repository.GetUserWordsAsync(userId, lang, instructionLocale, cancellationToken);
-        var dueWords = allWords
-            .Where(w => (w.ReviewState?.DueAtUtc ?? nowUtc) <= nowUtc)
+        var scopedWords = deckId is { } did
+            ? allWords.Where(w => w.DeckLinks.Any(d => d.DeckId == did)).ToArray()
+            : allWords;
+
+        var dueWords = (practiceAll
+                ? scopedWords
+                : scopedWords.Where(w => (w.ReviewState?.DueAtUtc ?? nowUtc) <= nowUtc))
             .OrderBy(w => w.ReviewState?.DueAtUtc ?? nowUtc)
             .ThenBy(w => w.CreatedAtUtc)
             .ToArray();
@@ -61,7 +68,7 @@ public sealed class GetDueReviewsQueryHandler(
             lang.Value,
             VocabularyLimits.Fsrs5AlgorithmVersion,
             dueWords.Length,
-            allWords.Count,
+            scopedWords.Count,
             cards);
     }
 

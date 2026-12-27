@@ -26,6 +26,8 @@ public sealed partial class VocabularyEndpoints
         app.MapGet(DueReviewsRoute, async (
             string? language,
             int? limit,
+            Guid? deckId,
+            bool? practiceAll,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             GetDueReviewsQueryHandler handler,
@@ -38,7 +40,14 @@ public sealed partial class VocabularyEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var queue = await handler.HandleAsync(userId, context.ActiveTargetLanguage, session.Current.UiLocale, limit, ct);
+            var queue = await handler.HandleAsync(
+                userId,
+                context.ActiveTargetLanguage,
+                session.Current.UiLocale,
+                limit,
+                deckId,
+                practiceAll ?? false,
+                ct);
             return Results.Ok(queue);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

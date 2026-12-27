@@ -30,6 +30,8 @@ public sealed partial class VocabularyEndpoints
             string? level,
             string? status,
             bool? favoritesOnly,
+            Guid? deckId,
+            bool? unassignedOnly,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             GetDictionaryQueryHandler handler,
@@ -51,6 +53,8 @@ public sealed partial class VocabularyEndpoints
                 level,
                 status,
                 favoritesOnly ?? false,
+                deckId,
+                unassignedOnly ?? false,
                 ct);
             return Results.Ok(response);
         })

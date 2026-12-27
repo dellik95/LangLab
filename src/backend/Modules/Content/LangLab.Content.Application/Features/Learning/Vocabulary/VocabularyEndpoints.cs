@@ -44,6 +44,7 @@ public sealed partial class VocabularyEndpoints : IEndpoint
         MapLearningPath(app);
         MapLexemes(app);
         MapDictionary(app);
+        MapDecks(app);
         MapReviews(app);
         MapAdminLexemes(app);
         return app;

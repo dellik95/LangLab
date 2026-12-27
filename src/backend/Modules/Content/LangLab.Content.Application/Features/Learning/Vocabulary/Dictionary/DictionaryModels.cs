@@ -22,7 +22,8 @@ public sealed record UserWordDto(
     int Repetitions,
     bool IsDue,
     bool IsMastered,
-    DateTimeOffset CreatedAtUtc);
+    DateTimeOffset CreatedAtUtc,
+    IReadOnlyList<Guid>? DeckIds = null);
 
 public sealed record DictionarySummaryDto(
     int TotalWords,
@@ -47,7 +48,8 @@ public sealed record SaveUserWordRequest(
     string? PartOfSpeech = null,
     string? PronunciationIpa = null,
     WordSourceType SourceType = WordSourceType.Manual,
-    string? SourceId = null);
+    string? SourceId = null,
+    Guid? DeckId = null);
 
 public sealed record PatchUserWordRequest(
     string? Translation = null,

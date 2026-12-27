@@ -35,6 +35,8 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<UserWord> UserWords => Set<UserWord>();
     public DbSet<UserWordReviewState> UserWordReviewStates => Set<UserWordReviewState>();
     public DbSet<WordReviewEvent> WordReviewEvents => Set<WordReviewEvent>();
+    public DbSet<VocabularyDeck> VocabularyDecks => Set<VocabularyDeck>();
+    public DbSet<VocabularyDeckItem> VocabularyDeckItems => Set<VocabularyDeckItem>();
     public DbSet<UserMistake> UserMistakes => Set<UserMistake>();
     public DbSet<GrammarTopic> GrammarTopics => Set<GrammarTopic>();
     public DbSet<GrammarExample> GrammarExamples => Set<GrammarExample>();
@@ -89,6 +91,8 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.ApplyConfiguration(new UserWordConfiguration());
         modelBuilder.ApplyConfiguration(new UserWordReviewStateConfiguration());
         modelBuilder.ApplyConfiguration(new WordReviewEventConfiguration());
+        modelBuilder.ApplyConfiguration(new VocabularyDeckConfiguration());
+        modelBuilder.ApplyConfiguration(new VocabularyDeckItemConfiguration());
         modelBuilder.ApplyConfiguration(new UserMistakeConfiguration());
         modelBuilder.ApplyConfiguration(new GrammarTopicConfiguration());
         modelBuilder.ApplyConfiguration(new GrammarExampleConfiguration());

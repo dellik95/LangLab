@@ -126,6 +126,8 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext) : ID
             languageStats = stats,
             lessonProgress,
             personalDictionary = words,
+            vocabularyDecks = await dbContext.VocabularyDecks.AsNoTracking().Where(d => d.UserId == userId)
+                .Select(d => new { d.Id, targetLanguage = d.TargetLanguage.Value, d.Title, d.Description, d.Icon, d.Color, d.IsPinned, d.CreatedAtUtc }).ToListAsync(cancellationToken),
             mistakes,
             practiceSessions = sessions,
             offlineActions = await dbContext.OfflineSyncEvents.AsNoTracking().Where(x => x.UserId == userId)
@@ -167,6 +169,9 @@ public sealed class ContentDataRetentionHandler(ContentDbContext dbContext) : ID
 
         var wordReviews = await dbContext.WordReviewEvents.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
         if (wordReviews.Count > 0) { dbContext.WordReviewEvents.RemoveRange(wordReviews); deleted += wordReviews.Count; }
+
+        var decks = await dbContext.VocabularyDecks.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        if (decks.Count > 0) { dbContext.VocabularyDecks.RemoveRange(decks); deleted += decks.Count; }
 
         var words = await dbContext.UserWords.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
         if (words.Count > 0) { dbContext.UserWords.RemoveRange(words); deleted += words.Count; }

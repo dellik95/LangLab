@@ -7,7 +7,7 @@
         <ll-icon name="sparkles" [size]="15" />
         <span>{{ 'vocab.importStarterBtn' | t }}</span>
       </ll-button>
-      <ll-button size="sm" (clicked)="showAddForm.set(true)">
+      <ll-button size="sm" (clicked)="openAddWordModal(selectedDeckId())">
         <ll-icon name="plus" [size]="15" />
         <span>{{ 'vocab.addWordBtn' | t }}</span>
       </ll-button>
@@ -49,14 +49,19 @@
       <ll-vocabulary-dictionary-tab
         [activeLanguage]="activeLanguage()"
         [dictionary]="dictionary()"
+        [decks]="decks()"
+        [unassignedCount]="decksResponse()?.unassignedWordsCount ?? 0"
         [loading]="dictionaryResource.isLoading()"
         [(searchQuery)]="searchQuery"
         [(levelFilter)]="levelFilter"
         [(statusFilter)]="statusFilter"
         [(favoritesOnly)]="favoritesOnly"
+        [(selectedDeckId)]="selectedDeckId"
+        [(unassignedOnly)]="unassignedOnly"
         (changed)="onDictionaryChanged($event)"
         (errorOccurred)="onError($event)"
         (importStarterRequested)="onImportStarterPack()"
+        (studyDeckRequested)="onStudyDeckFromDictionary($event)"
       />
     }
     @case ('flashcards') {
@@ -68,7 +73,12 @@
             <ll-vocabulary-flashcards-tab
               [activeLanguage]="activeLanguage()"
               [dueQueue]="dueQueue()"
+              [decks]="decks()"
+              [allWords]="allWords()"
               [loading]="dueQueueResource.isLoading()"
+              [(selectedDeckId)]="studyDeckId"
+              [(practiceAll)]="studyPracticeAll"
+              [(studyMode)]="studyMode"
               (queueRefreshRequested)="dueQueueResource.reload()"
               (sessionCompleted)="onDictionaryChanged(null)"
               (switchToDictionary)="onTabChange('dictionary')"
@@ -81,6 +91,24 @@
         } @error {
           <p role="alert">{{ 'common.errorGeneric' | t }}</p>
         }
+      }
+    }
+    @case ('sets') {
+      @defer (on immediate) {
+        <ll-vocabulary-decks-tab
+          [activeLanguage]="activeLanguage()"
+          [decksResponse]="decksResponse()"
+          [allWords]="allWords()"
+          [loading]="decksResource.isLoading()"
+          (changed)="onDictionaryChanged($event)"
+          (errorOccurred)="onError($event)"
+          (launchStudy)="onLaunchDeckStudy($event)"
+          (addNewWordToDeck)="openAddWordModal($event)"
+        />
+      } @placeholder {
+        <div class="min-h-24" aria-busy="true"></div>
+      } @error {
+        <p role="alert">{{ 'common.errorGeneric' | t }}</p>
       }
     }
     @case ('lists') {
@@ -107,7 +135,9 @@
     <ll-vocabulary-add-word-modal
       [(open)]="showAddForm"
       [activeLanguage]="activeLanguage()"
-      (saved)="actionNotice.set('vocab.wordAdded')"
+      [decks]="decks()"
+      [defaultDeckId]="addWordDefaultDeckId()"
+      (saved)="onDictionaryChanged('vocab.wordAdded')"
     />
   } @error {
     <p role="alert">{{ 'common.errorGeneric' | t }}</p>

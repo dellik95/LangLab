@@ -33,6 +33,7 @@ internal static class DictionaryWordMapping
             reps,
             dueAt <= nowUtc,
             state == SrsCardState.Review && intervalDays >= 7.0,
-            w.CreatedAtUtc);
+            w.CreatedAtUtc,
+            w.DeckLinks.Select(d => d.DeckId).ToArray());
     }
 }

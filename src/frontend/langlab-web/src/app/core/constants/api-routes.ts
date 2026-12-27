@@ -16,6 +16,8 @@ export const API_ROUTES = {
   meLearningPath: '/api/me/learning-path',
   meWords: '/api/me/words',
   meWordsImportStarter: '/api/me/words/import-starter',
+  meVocabularyDecks: '/api/me/vocabulary-decks',
+  meVocabularyDecksAutoOrganize: '/api/me/vocabulary-decks/auto-organize',
   meReviewsDue: '/api/me/reviews/due',
   meReviews: '/api/me/reviews',
   lexemes: '/api/lexemes',

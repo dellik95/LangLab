@@ -2,6 +2,7 @@ using static LangLab.Content.Application.Features.Learning.Vocabulary.Vocabulary
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Decks;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -11,7 +12,8 @@ namespace LangLab.Content.Application.Features.Learning.Vocabulary.PersonalDicti
 
 public sealed class SaveWordCommandHandler(
     IPersonalDictionaryRepository repository,
-    TimeProvider? timeProvider = null)
+    TimeProvider? timeProvider = null,
+    IVocabularyDeckRepository? deckRepository = null)
 {
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
 
@@ -42,6 +44,7 @@ public sealed class SaveWordCommandHandler(
             var existing = await repository.FindUserWordByLexemeAsync(userId, lid, locale, cancellationToken);
             if (existing is not null)
             {
+                await AttachToDeckIfRequestedAsync(userId, existing, request.DeckId, nowUtc, cancellationToken);
                 return MapUserWordDto(existing, nowUtc);
             }
 
@@ -98,6 +101,32 @@ public sealed class SaveWordCommandHandler(
         await repository.AddUserWordAsync(word, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
 
+        await AttachToDeckIfRequestedAsync(userId, word, request.DeckId, nowUtc, cancellationToken);
+
         return MapUserWordDto(word, nowUtc);
+    }
+
+    private async Task AttachToDeckIfRequestedAsync(
+        Guid userId,
+        UserWord word,
+        Guid? deckId,
+        DateTimeOffset nowUtc,
+        CancellationToken cancellationToken)
+    {
+        if (deckId is not { } did || deckRepository is null)
+        {
+            return;
+        }
+
+        var deck = await deckRepository.FindDeckByIdAsync(did, cancellationToken);
+        if (deck is null || deck.UserId != userId || deck.TargetLanguage != word.TargetLanguage)
+        {
+            return;
+        }
+
+        if (deck.AddWord(word.Id, nowUtc))
+        {
+            await deckRepository.SaveChangesAsync(cancellationToken);
+        }
     }
 }

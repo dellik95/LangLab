@@ -19,6 +19,8 @@ public sealed class GetDictionaryQueryHandler(
         string? levelCode = null,
         string? statusFilter = null,
         bool favoritesOnly = false,
+        Guid? deckId = null,
+        bool unassignedOnly = false,
         CancellationToken cancellationToken = default)
     {
         var nowUtc = _timeProvider.GetUtcNow();
@@ -64,7 +66,8 @@ public sealed class GetDictionaryQueryHandler(
                 reps,
                 isDue,
                 isMastered,
-                w.CreatedAtUtc);
+                w.CreatedAtUtc,
+                w.DeckLinks.Select(d => d.DeckId).ToArray());
         }).ToArray();
 
         var topics = mappedAll
@@ -97,6 +100,15 @@ public sealed class GetDictionaryQueryHandler(
         if (favoritesOnly)
         {
             filtered = filtered.Where(w => w.IsFavorite);
+        }
+
+        if (deckId is { } did)
+        {
+            filtered = filtered.Where(w => w.DeckIds is not null && w.DeckIds.Contains(did));
+        }
+        else if (unassignedOnly)
+        {
+            filtered = filtered.Where(w => w.DeckIds is null || w.DeckIds.Count == 0);
         }
 
         if (!string.IsNullOrWhiteSpace(statusFilter))

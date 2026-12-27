@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261225131946_ExtractPlacementModule";
+    public override string LastMigrationId => "20261227104925_AddVocabularyDecks";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2064,6 +2064,77 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("UserWordReviewStates", "content");
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.VocabularyDeck", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Color")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .HasColumnType("nvarchar(24)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(400)
+                    .HasColumnType("nvarchar(400)");
+
+                b.Property<string>("Icon")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<bool>("IsPinned")
+                    .HasColumnType("bit");
+
+                b.Property<string>("TargetLanguage")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<DateTimeOffset>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "TargetLanguage", "IsPinned", "UpdatedAtUtc");
+
+                b.ToTable("VocabularyDecks", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.VocabularyDeckItem", b =>
+            {
+                b.Property<Guid>("DeckId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("UserWordId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTimeOffset>("AddedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<int>("Position")
+                    .HasColumnType("int");
+
+                b.HasKey("DeckId", "UserWordId");
+
+                b.HasIndex("UserWordId");
+
+                b.ToTable("VocabularyDeckItems", "content");
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.WordReviewEvent", b =>
             {
                 b.Property<Guid>("Id")
@@ -2562,6 +2633,21 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
             });
 
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.VocabularyDeckItem", b =>
+            {
+                b.HasOne("LangLab.Content.Domain.Entities.VocabularyDeck", null)
+                    .WithMany("Items")
+                    .HasForeignKey("DeckId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("LangLab.Content.Domain.Entities.UserWord", null)
+                    .WithMany("DeckLinks")
+                    .HasForeignKey("UserWordId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("LangLab.Content.Domain.Entities.WordReviewEvent", b =>
             {
                 b.HasOne("LangLab.Content.Domain.Entities.UserWord", null)
@@ -2611,7 +2697,14 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.UserWord", b =>
             {
+                b.Navigation("DeckLinks");
+
                 b.Navigation("ReviewState");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.VocabularyDeck", b =>
+            {
+                b.Navigation("Items");
             });
 #pragma warning restore 612, 618
     }

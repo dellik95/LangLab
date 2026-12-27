@@ -13,6 +13,7 @@ using LangLab.Content.Application.Features.Learning.Offline;
 using LangLab.Content.Application.Features.Learning.Progress;
 using LangLab.Content.Application.Features.Curriculum.Taxonomy;
 using LangLab.Content.Application.Features.Learning.Vocabulary;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Decks;
 using LangLab.Content.Application.Features.Learning.Vocabulary.LearningPaths;
 using LangLab.Content.Application.Features.Learning.Vocabulary.Lexemes;
 using LangLab.Content.Application.Features.Learning.Vocabulary.Lookup;
@@ -68,6 +69,7 @@ public static class DependencyInjection
         services.AddScoped<ILexemeLookupRepository, LexemeLookupRepository>();
         services.AddScoped<ILexemeCatalogRepository, LexemeCatalogRepository>();
         services.AddScoped<IPersonalDictionaryRepository, PersonalDictionaryRepository>();
+        services.AddScoped<IVocabularyDeckRepository, VocabularyDeckRepository>();
         services.AddScoped<ILearningPathRepository, LearningPathRepository>();
         services.AddScoped<IGrammarRepository, GrammarRepository>();
         services.AddScoped<IGamificationRepository, GamificationRepository>();

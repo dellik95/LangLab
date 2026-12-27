@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Features.Learning.Vocabulary.Decks;
 using LangLab.Content.Application.Features.Learning.Vocabulary.LearningPaths;
 using LangLab.Content.Application.Features.Learning.Vocabulary.Lexemes;
 using LangLab.Content.Application.Features.Learning.Vocabulary.Lookup;
@@ -82,6 +83,13 @@ public static class DependencyInjection
         services.AddScoped<ImportStarterPackCommandHandler>();
         services.AddScoped<PatchWordCommandHandler>();
         services.AddScoped<DeleteWordCommandHandler>();
+        services.AddScoped<GetDecksQueryHandler>();
+        services.AddScoped<CreateDeckCommandHandler>();
+        services.AddScoped<UpdateDeckCommandHandler>();
+        services.AddScoped<DeleteDeckCommandHandler>();
+        services.AddScoped<AddWordsToDeckCommandHandler>();
+        services.AddScoped<RemoveWordFromDeckCommandHandler>();
+        services.AddScoped<AutoOrganizeDecksCommandHandler>();
         services.AddScoped<GetDueReviewsQueryHandler>();
         services.AddScoped<RateCardCommandHandler>();
         services.AddScoped<CompleteSrsSessionCommandHandler>();

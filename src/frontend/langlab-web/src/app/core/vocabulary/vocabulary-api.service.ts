@@ -3,8 +3,10 @@ import { inject, Service, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { API_ROUTES } from '../constants/api-routes';
 import {
+  AutoOrganizeDecksResponseDto,
   CompleteSrsSessionResponse,
   CourseEnrollmentDto,
+  CreateVocabularyDeckRequest,
   DictionaryResponseDto,
   DueReviewsQueueDto,
   LearningPathDto,
@@ -13,7 +15,10 @@ import {
   RateReviewCardResponse,
   SaveUserWordRequest,
   SrsRatingValue,
+  UpdateVocabularyDeckRequest,
   UserWordDto,
+  VocabularyDeckDto,
+  VocabularyDecksResponseDto,
 } from './vocabulary.models';
 
 @Service()
@@ -56,6 +61,8 @@ export class VocabularyApiService {
     level?: string | null;
     status?: string | null;
     favoritesOnly?: boolean;
+    deckId?: string | null;
+    unassignedOnly?: boolean;
   }): Observable<DictionaryResponseDto> {
     let params = new HttpParams();
     if (filters.language) params = params.set('language', filters.language);
@@ -64,6 +71,8 @@ export class VocabularyApiService {
     if (filters.level) params = params.set('level', filters.level);
     if (filters.status) params = params.set('status', filters.status);
     if (filters.favoritesOnly) params = params.set('favoritesOnly', 'true');
+    if (filters.deckId) params = params.set('deckId', filters.deckId);
+    if (filters.unassignedOnly) params = params.set('unassignedOnly', 'true');
     return this.http.get<DictionaryResponseDto>(API_ROUTES.meWords, { params });
   }
 
@@ -93,10 +102,68 @@ export class VocabularyApiService {
     return this.http.delete<void>(`${API_ROUTES.meWords}/${encodeURIComponent(wordId)}`);
   }
 
-  getDueReviews(language?: string, limit = 20): Observable<DueReviewsQueueDto> {
+  getDueReviews(
+    language?: string,
+    limit = 20,
+    options?: { readonly deckId?: string | null; readonly practiceAll?: boolean },
+  ): Observable<DueReviewsQueueDto> {
     let params = new HttpParams().set('limit', String(limit));
     if (language) params = params.set('language', language);
+    if (options?.deckId) params = params.set('deckId', options.deckId);
+    if (options?.practiceAll) params = params.set('practiceAll', 'true');
     return this.http.get<DueReviewsQueueDto>(API_ROUTES.meReviewsDue, { params });
+  }
+
+  getDecks(language?: string): Observable<VocabularyDecksResponseDto> {
+    let params = new HttpParams();
+    if (language) params = params.set('language', language);
+    return this.http.get<VocabularyDecksResponseDto>(API_ROUTES.meVocabularyDecks, { params });
+  }
+
+  createDeck(request: CreateVocabularyDeckRequest): Observable<VocabularyDeckDto> {
+    return this.http.post<VocabularyDeckDto>(API_ROUTES.meVocabularyDecks, request).pipe(
+      tap((deck) => this.bumpRevision(deck.targetLanguage)),
+    );
+  }
+
+  updateDeck(deckId: string, request: UpdateVocabularyDeckRequest): Observable<VocabularyDeckDto> {
+    return this.http.patch<VocabularyDeckDto>(
+      `${API_ROUTES.meVocabularyDecks}/${encodeURIComponent(deckId)}`,
+      request,
+    ).pipe(tap((deck) => this.bumpRevision(deck.targetLanguage)));
+  }
+
+  deleteDeck(deckId: string, language?: string): Observable<void> {
+    return this.http.delete<void>(
+      `${API_ROUTES.meVocabularyDecks}/${encodeURIComponent(deckId)}`,
+    ).pipe(tap(() => { if (language) this.bumpRevision(language); }));
+  }
+
+  addWordsToDeck(deckId: string, wordIds: readonly string[]): Observable<VocabularyDeckDto> {
+    return this.http.post<VocabularyDeckDto>(
+      `${API_ROUTES.meVocabularyDecks}/${encodeURIComponent(deckId)}/words`,
+      { wordIds },
+    ).pipe(tap((deck) => this.bumpRevision(deck.targetLanguage)));
+  }
+
+  removeWordFromDeck(deckId: string, wordId: string): Observable<VocabularyDeckDto> {
+    return this.http.delete<VocabularyDeckDto>(
+      `${API_ROUTES.meVocabularyDecks}/${encodeURIComponent(deckId)}/words/${encodeURIComponent(wordId)}`,
+    ).pipe(tap((deck) => this.bumpRevision(deck.targetLanguage)));
+  }
+
+  autoOrganizeDecks(language?: string): Observable<AutoOrganizeDecksResponseDto> {
+    let params = new HttpParams();
+    if (language) params = params.set('language', language);
+    return this.http.post<AutoOrganizeDecksResponseDto>(
+      API_ROUTES.meVocabularyDecksAutoOrganize,
+      {},
+      { params },
+    ).pipe(tap(() => { if (language) this.bumpRevision(language); }));
+  }
+
+  private bumpRevision(language: string): void {
+    this.revisions.update((values) => new Map(values).set(language, (values.get(language) ?? 0) + 1));
   }
 
   rateCard(

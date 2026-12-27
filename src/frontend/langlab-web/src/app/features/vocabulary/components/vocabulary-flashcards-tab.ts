@@ -1,8 +1,9 @@
+import { I18nStore } from '../../../core/i18n/i18n.store';
 import { SessionStore } from '../../../core/session/session.store';
 import { reviewInterval } from '../review-interval';
 import { CardGesture, reviewShortcut } from '../review-controls';
 import { ReviewSession } from '../review-session';
-import { Component, computed, DestroyRef, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, linkedSignal, model, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { normalizeHttpError } from '../../../core/api/api-error.model';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -13,9 +14,16 @@ import {
   DueReviewCardDto,
   DueReviewsQueueDto,
   SrsRatingValue,
+  UserWordDto,
+  VocabularyDeckDto,
 } from '../../../core/vocabulary/vocabulary.models';
-import { UiBadge, UiButton, UiCard, UiIcon, UiProgressBar, UiStateBox } from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiProgressBar, UiSelect, UiSelectOption, UiStateBox } from '../../../shared/ui';
+import { UiCardSpeedBlitz } from '../../../shared/ui/card-speed-blitz/ui-card-speed-blitz';
+import { FlashcardItem, UiFlashcardDeck } from '../../../shared/ui/flashcard-deck/ui-flashcard-deck';
+import { UiMemoryMatchGrid } from '../../../shared/ui/memory-match-grid/ui-memory-match-grid';
+import { UiQuizletLearn } from '../../../shared/ui/quizlet-learn/ui-quizlet-learn';
 import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
+import { type VocabularyStudyMode } from './vocabulary-decks-tab';
 
 type CardDisplayMode = 'classic' | 'cloze';
 
@@ -31,14 +39,20 @@ type CardDisplayMode = 'classic' | 'cloze';
     UiBadge,
     UiButton,
     UiCard,
+    UiCardSpeedBlitz,
+    UiFlashcardDeck,
     UiIcon,
+    UiMemoryMatchGrid,
     UiProgressBar,
+    UiQuizletLearn,
+    UiSelect,
     UiSpeakButton,
     UiStateBox,
   ],
   templateUrl: './vocabulary-flashcards-tab.html',
 })
 export class VocabularyFlashcardsTab {
+  private readonly i18n = inject(I18nStore);
   private readonly session = inject(SessionStore);
   private readonly destroy = inject(DestroyRef);
   protected readonly gesture = new CardGesture(() => this.flipCard());
@@ -49,7 +63,13 @@ export class VocabularyFlashcardsTab {
 
   readonly activeLanguage = input.required<string>();
   readonly dueQueue = input<DueReviewsQueueDto | null>(null);
+  readonly decks = input<readonly VocabularyDeckDto[]>([]);
+  readonly allWords = input<readonly UserWordDto[]>([]);
   readonly loading = input(false);
+
+  readonly selectedDeckId = model<string | null>(null);
+  readonly practiceAll = model(false);
+  readonly studyMode = model<VocabularyStudyMode>('srs');
 
   readonly sessionCompleted = output<void>();
   readonly queueRefreshRequested = output<void>();
@@ -58,6 +78,50 @@ export class VocabularyFlashcardsTab {
   readonly errorOccurred = output<string>();
 
   protected readonly cardMode = signal<CardDisplayMode>('classic');
+  protected readonly studiedGameWords = signal<readonly string[]>([]);
+
+  protected readonly deckFilterOptions = computed<readonly UiSelectOption[]>(() => [
+    { value: '', label: this.i18n.translate('vocab.allWordsStudyOption') },
+    ...this.decks().map((d) => ({ value: d.id, label: `${d.title} (${d.wordCount})` })),
+  ]);
+
+  protected readonly gameCards = computed<readonly FlashcardItem[]>(() => {
+    const deckId = this.selectedDeckId();
+    const words = this.allWords();
+    const scoped = deckId ? words.filter((w) => w.deckIds?.includes(deckId)) : words;
+    if (scoped.length > 0) {
+      return scoped.map((w) => ({
+        target: w.lemma,
+        translation: w.translation,
+        ipa: w.pronunciationIpa,
+      }));
+    }
+    return (this.dueQueue()?.cards ?? []).map((c) => ({
+      target: c.lemma,
+      translation: c.translation,
+      ipa: c.pronunciationIpa,
+    }));
+  });
+
+  protected readonly gameDeckKey = computed(
+    () => `vocab-${this.activeLanguage()}-${this.selectedDeckId() ?? 'all'}`,
+  );
+
+  protected readonly activeSpeakingText = computed(() =>
+    this.speech.isSpeaking() ? this.speech.speakingText() : null,
+  );
+
+  protected onDeckSelectChange(val: string): void {
+    this.selectedDeckId.set(val || null);
+  }
+
+  protected markGameWordStudied(word: string): void {
+    this.studiedGameWords.update((list) => (list.includes(word) ? list : [...list, word]));
+  }
+
+  protected speakText(text: string): void {
+    void this.speech.speak(text, this.activeLanguage());
+  }
   private readonly scope = computed(() => ({
     user: this.session.user()?.id, generation: this.session.sessionGeneration(), language: this.activeLanguage(),
   }));
@@ -153,6 +217,7 @@ export class VocabularyFlashcardsTab {
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
+    if (this.studyMode() !== 'srs') return;
     if (!this.currentCard() || this.ratingBusy() || this.srsSessionDone() || this.pendingCompletion() || this.pendingRating()) return;
     const command = reviewShortcut(event);
     if (!command) return;
