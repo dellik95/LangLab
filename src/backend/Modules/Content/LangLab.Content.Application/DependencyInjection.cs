@@ -138,6 +138,7 @@ public static class DependencyInjection
         services.AddScoped<ImportCoursePackageCommandHandler>();
         services.AddScoped<ListContentImportJobsQueryHandler>();
         services.AddScoped<ReportLessonIssueCommandHandler>();
+        services.AddScoped<UploadIssueScreenshotCommandHandler>();
         services.AddScoped<QueryIssuesQueryHandler>();
         services.AddScoped<UpdateIssueStatusCommandHandler>();
         services.AddScoped<GetHealthSummaryQueryHandler>();

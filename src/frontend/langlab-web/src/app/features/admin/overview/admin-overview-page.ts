@@ -170,12 +170,23 @@ import { DEPENDENCY_HEALTH_TONES, dependencyStatusLabelKey } from '../health-ton
               <ll-badge tone="success">{{ publishedCourses() }} / {{ totalCourses() }}</ll-badge>
             </div>
             <p class="text-xs text-[var(--color-text-secondary)]">{{ 'admin.coursesCardSubtitle' | t }}</p>
-            <div class="flex items-center gap-3 text-xs font-semibold">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
               <a routerLink="/admin/courses" class="text-[var(--color-primary)] hover:underline">
                 {{ 'nav.adminCourses' | t }} →
               </a>
-              <a routerLink="/admin/content-ops" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]">
-                {{ 'nav.adminContentOps' | t }}
+              <a
+                routerLink="/admin/courses"
+                [queryParams]="{ tab: 'qa' }"
+                class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+              >
+                {{ 'controls.qa' | t }}
+              </a>
+              <a
+                routerLink="/admin/courses"
+                [queryParams]="{ tab: 'import' }"
+                class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+              >
+                {{ 'controls.import' | t }}
               </a>
             </div>
           </div>

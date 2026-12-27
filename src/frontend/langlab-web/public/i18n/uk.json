@@ -629,9 +629,18 @@
     "mediaUploadBtn": "Завантажити файл",
     "mediaAltText": "Alt-текст (WCAG)",
     "mediaAltPlaceholder": "Опис зображення для скрінрідерів...",
-    "mediaAllowedFormatsHint": "Підтримуються PNG, JPEG, WebP, MP3, WAV, OGG, WebM, PDF (до 10 МБ). SVG і скрипти заблоковано.",
+    "mediaAllowedFormatsHint": "Підтримуються PNG, JPEG, WebP, GIF, MP3, WAV, OGG, WebM, PDF (до 10 МБ). SVG і скрипти заблоковано.",
+    "coursesHubSubtitle": "Усі курси, перевірка якості (QA), таксономія, локалізація та імпорт/експорт пакетів у єдиному робочому просторі.",
+    "coursesTabCatalog": "Каталог курсів",
     "contentOpsTitle": "Операції з контентом і QA",
     "contentOpsSubtitle": "Перевірка якості курсів, скарги студентів, веб-імпорт із dry-run та експорт пакетів JSON.",
+    "cmsPublishIssueBtn": "Повідомити про проблему",
+    "cmsPublishIssueTitle": "Публікація проблеми контенту",
+    "cmsPublishIssueHint": "Опишіть проблему з форматуванням тексту та додайте будь-які зображення для деталей.",
+    "cmsSelectLessonLabel": "Урок",
+    "cmsSelectLessonPlaceholder": "Оберіть урок...",
+    "cmsSelectLessonBeforeUploadHint": "Спочатку оберіть курс і урок, щоб прикріпити зображення.",
+    "issueStatusOpen": "Відкрито",
     "cmsWithBlocksKpi": "З інтерактивними блоками",
     "cmsInReviewKpi": "На погодженні",
     "cmsOpenReportsKpi": "Відкриті скарги",
@@ -2558,5 +2567,17 @@
     "importing": "Імпорт пакета курсу…",
     "processingRefund": "Оформлення повернення коштів…",
     "generatingAudio": "Генерація озвучення…"
+  },
+  "richText": {
+    "pasteScreenshotHint": "Підтримується форматування (Ctrl+B, Ctrl+I, Ctrl+U) та вставка зображень із буфера (Ctrl+V).",
+    "screenshotsLabel": "Зображення для деталей",
+    "addScreenshotBtn": "Додати зображення",
+    "uploadingScreenshot": "Завантаження...",
+    "dropScreenshotHint": "Перетягніть будь-яке зображення (PNG, JPG, WebP, GIF до 5 МБ) або вставте через Ctrl+V",
+    "screenshotLimitError": "Можна прикріпити щонайбільше 4 зображення.",
+    "screenshotTypeError": "Підтримуються лише зображення PNG, JPEG, WebP або GIF.",
+    "screenshotSizeError": "Розмір зображення не повинен перевищувати 5 МБ.",
+    "openScreenshot": "Відкрити зображення",
+    "openOriginal": "Відкрити оригінал"
   }
 }

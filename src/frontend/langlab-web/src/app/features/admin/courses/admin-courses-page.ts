@@ -3,7 +3,8 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
 import { CourseDetailsForm } from './course-details-form';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, resource, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -22,7 +23,14 @@ import {
   UiPageHeader,
   UiPillFilter,
   UiStatCard,
+  type UiTabItem,
+  UiTabs,
 } from '../../../shared/ui';
+import { AdminTaxonomyTabComponent } from '../content-ops/admin-taxonomy-tab';
+import { ContentExportTab } from '../content-ops/content-export-tab';
+import { ContentImportTab } from '../content-ops/content-import-tab';
+import { ContentOperationsApiService } from '../content-ops/content-operations-api.service';
+import { type ContentOpsFeedbackEvent, ContentQaTab } from '../content-ops/content-qa-tab';
 import {
   AdminCoursesApiService,
   AdminCourseSummaryDto,
@@ -30,10 +38,15 @@ import {
 } from './admin-courses-api.service';
 
 const DEFAULT_PAGE_SIZE = 20;
+const VALID_TABS = new Set(['catalog', 'qa', 'taxonomy', 'import', 'export']);
 
 @Component({
   selector: 'll-admin-courses-page',
   imports: [
+    AdminTaxonomyTabComponent,
+    ContentExportTab,
+    ContentImportTab,
+    ContentQaTab,
     CourseDetailsForm,
     NgOptimizedImage,
     RouterLink,
@@ -50,13 +63,17 @@ const DEFAULT_PAGE_SIZE = 20;
     UiPageHeader,
     UiPillFilter,
     UiStatCard,
+    UiTabs,
   ],
   templateUrl: './admin-courses-page.html',
 })
 export class AdminCoursesPage {
   private readonly languageStore = inject(LanguageRegistryStore);
   private readonly api = inject(AdminCoursesApiService);
+  private readonly contentOpsApi = inject(ContentOperationsApiService);
   private readonly i18n = inject(I18nStore);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   protected readonly searchText = signal('');
   protected readonly levelFilter = signal('');
@@ -70,7 +87,62 @@ export class AdminCoursesPage {
   protected readonly saving = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
+  protected readonly opsFeedback = signal<ContentOpsFeedbackEvent | null>(null);
+  protected readonly pendingImportJson = signal('');
 
+  private readonly params = toSignal(this.route.queryParamMap, {
+    initialValue: this.route.snapshot.queryParamMap,
+  });
+
+  protected readonly activeTab = computed(() => {
+    const raw = this.params().get('tab');
+    return raw && VALID_TABS.has(raw) ? raw : 'catalog';
+  });
+
+  private readonly healthSummaryResource = rxResource({
+    stream: () => this.contentOpsApi.getContentHealth('all'),
+  });
+
+  protected readonly openIssuesCount = computed(() =>
+    this.healthSummaryResource.hasValue() ? this.healthSummaryResource.value().openIssueReports : 0,
+  );
+
+  protected readonly tabs = computed<readonly UiTabItem[]>(() => [
+    { id: 'catalog', label: this.i18n.translate('admin.coursesTabCatalog'), iconName: 'book-open' },
+    {
+      id: 'qa',
+      label: this.i18n.translate('controls.qa'),
+      iconName: 'flag',
+      badge: this.openIssuesCount() > 0 ? this.openIssuesCount() : null,
+    },
+    { id: 'taxonomy', label: this.i18n.translate('controls.taxonomy'), iconName: 'folder' },
+    { id: 'import', label: this.i18n.translate('controls.import'), iconName: 'upload' },
+    { id: 'export', label: this.i18n.translate('controls.export'), iconName: 'download' },
+  ]);
+
+  protected selectTab(tabId: string): void {
+    if (!VALID_TABS.has(tabId)) return;
+    this.opsFeedback.set(null);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab: tabId === 'catalog' ? null : tabId },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  }
+
+  protected onOpsFeedback(event: ContentOpsFeedbackEvent): void {
+    this.opsFeedback.set(event);
+    if (event.tone === 'success') {
+      this.coursesResource.reload();
+      this.healthSummaryResource.reload();
+    }
+  }
+
+  protected sendExportToImport(json: string): void {
+    this.pendingImportJson.set(json);
+    this.selectTab('import');
+  }
 
   protected readonly statusOptions = computed<readonly PillOption[]>(() => [
     { value: '', label: this.i18n.translate('common.all') },
@@ -166,5 +238,4 @@ export class AdminCoursesPage {
       this.saving.set(false);
     }
   }
-
 }

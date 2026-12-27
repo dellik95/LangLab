@@ -144,6 +144,7 @@ export class UiRichTextEditor {
   readonly compact = input<boolean>(false);
 
   readonly valueChange = output<string>();
+  readonly imagePasted = output<File>();
 
   private readonly lastEmitted = signal<string | null>(null);
 
@@ -214,6 +215,21 @@ export class UiRichTextEditor {
   }
 
   protected onPaste(event: ClipboardEvent): void {
+    const items = event.clipboardData?.items;
+    if (items) {
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (item.kind === 'file' && item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            event.preventDefault();
+            this.imagePasted.emit(file);
+            return;
+          }
+        }
+      }
+    }
+
     event.preventDefault();
     const html = event.clipboardData?.getData('text/html');
     const plain = event.clipboardData?.getData('text/plain') ?? '';

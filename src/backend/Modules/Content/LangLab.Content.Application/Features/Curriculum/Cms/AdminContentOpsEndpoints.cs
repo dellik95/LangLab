@@ -19,6 +19,7 @@ public sealed class AdminContentOpsEndpoints : IEndpoint
     public const string ContentReportsRoute = "/api/admin/content/reports";
     public const string ContentReportByIdRoute = "/api/admin/content/reports/{reportId:guid}";
     public const string StudentLessonReportRoute = "/api/lessons/{lessonId:guid}/reports";
+    public const string StudentLessonReportScreenshotRoute = "/api/lessons/{lessonId:guid}/reports/screenshots";
 
     public void MapEndpoint(IEndpointRouteBuilder app) => MapAdminContentOpsEndpoints(app);
 
@@ -106,6 +107,42 @@ public sealed class AdminContentOpsEndpoints : IEndpoint
         .RequireAuthorization(AuthorizationPolicies.ContentEdit)
         .WithName("UpdateAdminContentIssueReport")
         .WithTags(ApiTags.AdminContentOps);
+
+        // Student & staff endpoint: Upload screenshot image for a lesson issue report
+        app.MapPost(StudentLessonReportScreenshotRoute, async (
+            Guid lessonId,
+            HttpRequest request,
+            ICurrentUser currentUser,
+            UploadIssueScreenshotCommandHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            if (currentUser.UserId is not { } userId) return Results.Unauthorized();
+            var (upload, error) = await MultipartUpload.ReadAsync(
+                request,
+                isMedia: true,
+                maxFileSizeBytes: ContentIssueAttachments.MaxScreenshotSizeBytes,
+                ct);
+            if (upload is null) return ApiOutcomeMapper.InvalidRequest(httpContext, error);
+
+            using var ms = new MemoryStream((int)upload.File.Length);
+            await upload.File.CopyToAsync(ms, ct);
+
+            var outcome = await handler.HandleAsync(
+                lessonId,
+                ms.ToArray(),
+                upload.File.FileName,
+                upload.File.ContentType,
+                userId,
+                ct);
+
+            return outcome.ToHttpResult(httpContext, created => Results.Created(created.Url, created));
+        })
+        .RequireAuthorization()
+        .DisableAntiforgery()
+        .WithName("UploadLessonIssueScreenshot")
+        .WithTags(ApiTags.AdminContentOps)
+        .Produces<ContentIssueAttachmentDto>(StatusCodes.Status201Created);
 
         // Student endpoint (#87 [H04]): Report typo / translation error in a lesson
         app.MapPost(StudentLessonReportRoute, async (

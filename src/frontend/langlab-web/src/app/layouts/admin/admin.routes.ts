@@ -66,11 +66,12 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'content-ops',
-        title: 'nav.adminContentOps',
-        loadComponent: () =>
-          import('../../features/admin/content-ops/admin-content-ops-page').then(
-            (m) => m.AdminContentOpsPage,
-          ),
+        redirectTo: (route) => {
+          const rawTab = route.queryParamMap.get('tab');
+          const tab =
+            rawTab && ['qa', 'taxonomy', 'import', 'export'].includes(rawTab) ? rawTab : 'qa';
+          return inject(Router).createUrlTree(['/admin/courses'], { queryParams: { tab } });
+        },
       },
       {
         path: APP_ROUTES.users,

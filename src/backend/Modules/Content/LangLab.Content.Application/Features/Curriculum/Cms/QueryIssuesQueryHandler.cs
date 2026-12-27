@@ -39,7 +39,8 @@ public sealed class QueryIssuesQueryHandler(IContentIssues repository)
                 x.Report.ResolvedBy,
                 x.Report.ResolutionNote,
                 x.Report.ResolvedAtUtc,
-                x.Report.CreatedAtUtc)).ToArray(),
+                x.Report.CreatedAtUtc,
+                ContentIssueAttachments.Deserialize(x.Report.AttachmentsJson))).ToArray(),
             totalCount,
             safePage,
             safePageSize);

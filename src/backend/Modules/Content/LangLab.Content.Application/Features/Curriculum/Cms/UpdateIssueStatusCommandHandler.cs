@@ -43,6 +43,7 @@ public sealed class UpdateIssueStatusCommandHandler(
             report.ResolvedBy,
             report.ResolutionNote,
             report.ResolvedAtUtc,
-            report.CreatedAtUtc);
+            report.CreatedAtUtc,
+            ContentIssueAttachments.Deserialize(report.AttachmentsJson));
     }
 }

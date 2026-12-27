@@ -7,7 +7,7 @@
   backLinkTo="/app"
   [backLinkLabel]="'nav.dashboard' | t"
 >
-  <!-- Domain-Grouped Admin Sidebar Navigation (10 focused items across 4 domains) -->
+  <!-- Domain-Grouped Admin Sidebar Navigation (9 focused items across 4 domains) -->
   <ng-container sidebarNav>
     <!-- Group 1: Overview & Analytics -->
     <div class="space-y-1">
@@ -41,10 +41,6 @@
         <ll-link to="/admin/media" variant="sidebar">
           <ll-icon name="image" [size]="18" />
           <span>{{ 'nav.adminMedia' | t }}</span>
-        </ll-link>
-        <ll-link to="/admin/content-ops" variant="sidebar">
-          <ll-icon name="folder" [size]="18" />
-          <span>{{ 'nav.adminContentOps' | t }}</span>
         </ll-link>
       </div>
     }

@@ -1,10 +1,18 @@
-using LangLab.Content.Domain.Enums;
+using System.Text.Json;
 
 namespace LangLab.Content.Application.Features.Curriculum.Cms;
 
+public sealed record ContentIssueAttachmentDto(
+    Guid MediaId,
+    string Url,
+    string FileName,
+    string MimeType,
+    long SizeBytes);
+
 public sealed record ReportContentIssueRequest(
     string Category,
-    string Description);
+    string Description,
+    IReadOnlyList<Guid>? AttachmentMediaIds = null);
 
 public sealed record UpdateContentIssueStatusRequest(
     string Status,
@@ -23,7 +31,8 @@ public sealed record ContentIssueReportDto(
     Guid? ResolvedBy,
     string? ResolutionNote,
     DateTimeOffset? ResolvedAtUtc,
-    DateTimeOffset CreatedAtUtc);
+    DateTimeOffset CreatedAtUtc,
+    IReadOnlyList<ContentIssueAttachmentDto>? Attachments = null);
 
 public sealed record ContentIssueReportsPageDto(
     IReadOnlyList<ContentIssueReportDto> Items,
@@ -52,3 +61,32 @@ public sealed record ContentHealthSummaryDto(
     int OpenIssueReports,
     int MediaAssetsMissingAltOrTranscript,
     IReadOnlyList<ContentHealthIssueItemDto> AttentionItems);
+
+internal static class ContentIssueAttachments
+{
+    public const int MaxAttachmentsPerReport = 4;
+    public const int MaxDescriptionLength = 4000;
+    public const long MaxScreenshotSizeBytes = 5 * 1024 * 1024;
+
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+
+    public static string Serialize(IReadOnlyList<ContentIssueAttachmentDto> attachments) =>
+        attachments.Count == 0 ? "[]" : JsonSerializer.Serialize(attachments, JsonOptions);
+
+    public static IReadOnlyList<ContentIssueAttachmentDto> Deserialize(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json) || json.Trim() == "[]")
+        {
+            return [];
+        }
+
+        try
+        {
+            return JsonSerializer.Deserialize<ContentIssueAttachmentDto[]>(json, JsonOptions) ?? [];
+        }
+        catch (JsonException)
+        {
+            return [];
+        }
+    }
+}

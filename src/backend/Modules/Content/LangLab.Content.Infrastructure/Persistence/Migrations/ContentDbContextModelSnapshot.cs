@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261227104925_AddVocabularyDecks";
+    public override string LastMigrationId => "20261227214808_AddContentIssueAttachments";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -278,6 +278,12 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<string>("AttachmentsJson")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("nvarchar(max)")
+                    .HasDefaultValue("[]");
+
                 b.Property<string>("Category")
                     .IsRequired()
                     .HasMaxLength(64)
@@ -288,8 +294,8 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .IsRequired()
-                    .HasMaxLength(2000)
-                    .HasColumnType("nvarchar(2000)");
+                    .HasMaxLength(4000)
+                    .HasColumnType("nvarchar(4000)");
 
                 b.Property<Guid>("LessonId")
                     .HasColumnType("uniqueidentifier");

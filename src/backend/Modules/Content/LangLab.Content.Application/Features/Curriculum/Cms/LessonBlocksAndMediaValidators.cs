@@ -56,6 +56,13 @@ public static partial class MagicByteMediaScanner
             return new MediaScanResult(true, "image/webp", MediaAssetKind.Image, sha256, null);
         }
 
+        // GIF: GIF87a or GIF89a
+        if (bytes.Length >= 6 && bytes[0] == 'G' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == '8'
+            && (bytes[4] == '7' || bytes[4] == '9') && bytes[5] == 'a')
+        {
+            return new MediaScanResult(true, "image/gif", MediaAssetKind.Image, sha256, null);
+        }
+
         // WAV: RIFF....WAVE
         if (bytes.Length >= 12 && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F'
             && bytes[8] == 'W' && bytes[9] == 'A' && bytes[10] == 'V' && bytes[11] == 'E')

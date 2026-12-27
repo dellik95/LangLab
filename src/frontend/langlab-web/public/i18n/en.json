@@ -629,9 +629,18 @@
     "mediaUploadBtn": "Upload File",
     "mediaAltText": "Alt Text (WCAG)",
     "mediaAltPlaceholder": "Describe image for screen readers...",
-    "mediaAllowedFormatsHint": "Allowed: PNG, JPEG, WebP, MP3, WAV, OGG, WebM, PDF (max 10 MB). SVG and scripts are blocked.",
+    "mediaAllowedFormatsHint": "Allowed: PNG, JPEG, WebP, GIF, MP3, WAV, OGG, WebM, PDF (max 10 MB). SVG and scripts are blocked.",
+    "coursesHubSubtitle": "All courses, QA issue reports, taxonomy, localization, and JSON import/export in one workspace.",
+    "coursesTabCatalog": "Course Catalog",
     "contentOpsTitle": "Content Operations & QA",
     "contentOpsSubtitle": "Content health diagnostics, student issue reports, dry-run JSON import wizard, and course export.",
+    "cmsPublishIssueBtn": "Report issue",
+    "cmsPublishIssueTitle": "Publish content issue",
+    "cmsPublishIssueHint": "Describe the issue with rich formatting and attach any images for details.",
+    "cmsSelectLessonLabel": "Lesson",
+    "cmsSelectLessonPlaceholder": "Select a lesson...",
+    "cmsSelectLessonBeforeUploadHint": "Select a course and lesson first to attach images.",
+    "issueStatusOpen": "Open",
     "cmsWithBlocksKpi": "With Handbook Blocks",
     "cmsInReviewKpi": "In Review",
     "cmsOpenReportsKpi": "Open Issue Reports",
@@ -2558,5 +2567,17 @@
     "importing": "Importing course package…",
     "processingRefund": "Processing refund…",
     "generatingAudio": "Generating audio…"
+  },
+  "richText": {
+    "pasteScreenshotHint": "Supports formatting (Ctrl+B, Ctrl+I, Ctrl+U) and pasting images from clipboard (Ctrl+V).",
+    "screenshotsLabel": "Images for details",
+    "addScreenshotBtn": "Add image",
+    "uploadingScreenshot": "Uploading...",
+    "dropScreenshotHint": "Drag & drop any image (PNG, JPG, WebP, GIF up to 5 MB) or paste with Ctrl+V",
+    "screenshotLimitError": "You can attach up to 4 images.",
+    "screenshotTypeError": "Only PNG, JPEG, WebP, or GIF images are supported.",
+    "screenshotSizeError": "Each image must be 5 MB or smaller.",
+    "openScreenshot": "Open image",
+    "openOriginal": "Open original"
   }
 }

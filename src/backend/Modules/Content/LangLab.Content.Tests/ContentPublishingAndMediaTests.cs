@@ -356,4 +356,60 @@ public sealed class ContentPublishingAndMediaTests
         Assert.Equal(1, health.TotalLessons);
         Assert.Equal(0, health.OpenIssueReports);
     }
+
+    [Fact]
+    public async Task UploadIssueAttachment_AndReportIssue_SupportsAnyRasterImageAndRichText()
+    {
+        var clock = new TestClock(new DateTimeOffset(2026, 6, 1, 12, 0, 0, TimeSpan.Zero));
+        var repo = new FakeCmsRepository();
+        var userId = Guid.NewGuid();
+        var course = (Course)Course.Create((Slug)Slug.Create("es-attach").Value!, LanguageCode.FromTrusted("es"), "uk", (Level)Level.Create("CEFR", "A1").Value!, "Spanish A1", "Summary").Value!;
+        var module = (CourseModule)CourseModule.Create(course.Id, "Module 1", "Summary", 1).Value!;
+        var lesson = (Lesson)Lesson.Create(module.Id, (Slug)Slug.Create("lesson-1").Value!, "Greetings", "Summary", "Theory", "Examples", 1).Value!;
+        repo.Courses.Add(course);
+        repo.Modules.Add(module);
+        repo.Lessons.Add(lesson);
+
+        var uploadHandler = new UploadIssueScreenshotCommandHandler(repo, repo, clock);
+        var reportHandler = new ReportLessonIssueCommandHandler(repo, clock, repo);
+
+        // PNG and GIF are both accepted as issue detail images
+        byte[] pngBytes = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x01];
+        byte[] gifBytes = [(byte)'G', (byte)'I', (byte)'F', (byte)'8', (byte)'9', (byte)'a', 0x01, 0x00];
+        byte[] pdfBytes = [(byte)'%', (byte)'P', (byte)'D', (byte)'F', (byte)'-', 0x31, 0x2E, 0x34];
+
+        var pngDto = Assert.IsType<ContentIssueAttachmentDto>((await uploadHandler.HandleAsync(lesson.Id, pngBytes, "diagram.png", "image/png", userId)).Value);
+        Assert.Equal("image/png", pngDto.MimeType);
+
+        var gifDto = Assert.IsType<ContentIssueAttachmentDto>((await uploadHandler.HandleAsync(lesson.Id, gifBytes, "animation.gif", "image/gif", userId)).Value);
+        Assert.Equal("image/gif", gifDto.MimeType);
+
+        // Non-image files (e.g. PDF) are rejected
+        var pdfUpload = await uploadHandler.HandleAsync(lesson.Id, pdfBytes, "doc.pdf", "application/pdf", userId);
+        Assert.IsType<DomainFailure>(pdfUpload.Value);
+
+        // Oversized files (> 5 MB) are rejected
+        var oversized = new byte[5 * 1024 * 1024 + 1];
+        oversized[0] = 0x89; oversized[1] = 0x50; oversized[2] = 0x4E; oversized[3] = 0x47;
+        var tooLarge = await uploadHandler.HandleAsync(lesson.Id, oversized, "huge.png", "image/png", userId);
+        Assert.IsType<DomainFailure>(tooLarge.Value);
+
+        // Report with formatted rich HTML + 2 attached images succeeds and round-trips attachments
+        var richDesc = "<p><strong>Accent typo</strong> in <code>está</code>:</p><ul><li>Line 2 missing tilde</li></ul>";
+        var reported = Assert.IsType<ContentIssueReportDto>((await reportHandler.HandleAsync(
+            lesson.Id,
+            new ReportContentIssueRequest("Typo", richDesc, [pngDto.MediaId, gifDto.MediaId]),
+            userId)).Value);
+        Assert.Equal(richDesc, reported.Description);
+        Assert.Equal(2, reported.Attachments!.Count);
+        Assert.Equal("diagram.png", reported.Attachments[0].FileName);
+        Assert.Equal("animation.gif", reported.Attachments[1].FileName);
+
+        // More than 4 attachments is rejected
+        var tooMany = await reportHandler.HandleAsync(
+            lesson.Id,
+            new ReportContentIssueRequest("Typo", "Too many images", [Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid()]),
+            userId);
+        Assert.IsType<DomainFailure>(tooMany.Value);
+    }
 }
