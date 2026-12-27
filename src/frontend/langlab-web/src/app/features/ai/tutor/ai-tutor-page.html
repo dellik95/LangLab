@@ -110,6 +110,12 @@
       </header>
 
       <!-- Alerts -->
+      @if (tokenQuotaExhausted()) {
+        <div class="px-6 pt-4">
+          <ll-alert tone="warning" [message]="'ai.quotaExhaustedBanner' | t" />
+        </div>
+      }
+
       @if (dialog.errors.message(); as err) {
         <div class="px-6 pt-4">
           <ll-alert tone="error" [message]="err" [traceId]="dialog.errors.traceId()" />
@@ -223,7 +229,7 @@
       }
 
       <ll-tutor-composer [language]="language()" [(draftText)]="dialog.draft"
-        [loading]="dialog.loading()" [sending]="dialog.sending()" (send)="dialog.send()" (stop)="dialog.stop()" />
+        [loading]="dialog.loading()" [sending]="dialog.sending()" [disabled]="tokenQuotaExhausted()" (send)="dialog.send()" (stop)="dialog.stop()" />
     </div>
 
     <ll-ai-rag-workflow-panel />

@@ -2,6 +2,9 @@ using System.Text.Json;
 using LangLab.Ai.Application.Features.Speaking;
 using LangLab.Ai.Application.Features.Writing;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
+using LangLab.BuildingBlocks.Application.FeatureAccess;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 
 namespace LangLab.Ai.Application.Features.Exercises;
@@ -9,26 +12,42 @@ namespace LangLab.Ai.Application.Features.Exercises;
 /// <summary>
 /// Implements IAiExerciseGrader (#121 [L06b]) by delegating open-ended practice exercises
 /// (FreeWriting, RoleplayPrompt, SpokenResponse) to the AI Writing Coach and Speaking Coach
-/// pipelines while preserving quota enforcement, safety guardrails, and graceful provider fallback.
+/// pipelines while preserving entitlement/quota enforcement, safety guardrails, and graceful fallback.
 /// </summary>
 public sealed class AiExerciseGrader(
     CreateWritingReviewCommandHandler writingReviewHandler,
-    CreateSpeakingAttemptCommandHandler speakingHandler) : IAiExerciseGrader
+    CreateSpeakingAttemptCommandHandler speakingHandler,
+    IFeatureAccessPipeline? featureAccess = null) : IAiExerciseGrader
 {
+    private const string FreeWritingType = "FreeWriting";
+    private const string RoleplayPromptType = "RoleplayPrompt";
+    private const string SpokenResponseType = "SpokenResponse";
+    private const string GradeStatusGraded = "Graded";
+    private const string GradeStatusProviderUnavailable = "ProviderUnavailable";
+    private const string WritingTypeEssay = "essay";
+    private const string WritingTypeMessage = "message";
+    private const string DefaultAudioContentType = "audio/webm";
+    private const int MinWritingCharacters = 10;
+    private const int MaxSuggestionsCount = 5;
+    private const int ScorePrecisionDigits = 2;
+    private const double ScorePercentDivisor = 100.0;
+    private const double PassScoreThreshold = 0.6;
+    private const double MaxCriterionScore = 1.0;
+
     public async Task<AiExerciseGradeResult> GradeAsync(
         AiExerciseGradeRequest request,
         CancellationToken cancellationToken = default)
     {
         return request.ExerciseType switch
         {
-            "FreeWriting" => await GradeFreeWritingAsync(request, "essay", cancellationToken),
-            "RoleplayPrompt" => await GradeFreeWritingAsync(request, "message", cancellationToken),
-            "SpokenResponse" => await GradeSpokenResponseAsync(request, cancellationToken),
+            FreeWritingType => await GradeFreeWritingAsync(request, WritingTypeEssay, cancellationToken),
+            RoleplayPromptType => await GradeFreeWritingAsync(request, WritingTypeMessage, cancellationToken),
+            SpokenResponseType => await GradeSpokenResponseAsync(request, cancellationToken),
             _ => new AiExerciseGradeResult(
                 IsCorrect: false,
                 Score: 0,
-                MaxScore: 1.0,
-                GradeStatus: "ProviderUnavailable",
+                MaxScore: MaxCriterionScore,
+                GradeStatus: GradeStatusProviderUnavailable,
                 CanonicalAnswer: string.Empty,
                 Explanation: $"Unsupported AI exercise type '{request.ExerciseType}'.",
                 RubricSummary: null,
@@ -44,15 +63,30 @@ public sealed class AiExerciseGrader(
         CancellationToken cancellationToken)
     {
         var submittedText = ExtractString(request.SubmittedAnswerJson, "text", "response", "message");
-        var isEn = string.Equals(request.InstructionLocale, "en", StringComparison.OrdinalIgnoreCase);
+        var isEn = string.Equals(request.InstructionLocale, DefaultLocales.English, StringComparison.OrdinalIgnoreCase);
 
-        if (string.IsNullOrWhiteSpace(submittedText) || submittedText.Trim().Length < 10)
+        if (featureAccess is not null)
+        {
+            var decision = await featureAccess.EvaluateAsync(
+                new FeatureAccessContext(
+                    request.UserId,
+                    RequiredFeature: EntitlementKeys.AiWritingReview,
+                    QuotaResource: QuotaResourceKeys.AiTokens,
+                    QuotaScope: AiAgentKeys.WritingCoach),
+                cancellationToken);
+            if (!decision.IsAllowed && decision.Denial is not null)
+            {
+                return BuildProviderUnavailableResult(decision.Denial.Message, isEn, request.AnswerKeyJson);
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(submittedText) || submittedText.Trim().Length < MinWritingCharacters)
         {
             return new AiExerciseGradeResult(
                 IsCorrect: false,
                 Score: 0.0,
-                MaxScore: 1.0,
-                GradeStatus: "Graded",
+                MaxScore: MaxCriterionScore,
+                GradeStatus: GradeStatusGraded,
                 CanonicalAnswer: ExtractSampleAnswer(request.AnswerKeyJson),
                 Explanation: isEn
                     ? "Please write at least a full sentence (10+ characters) so AI can evaluate your response."
@@ -84,19 +118,19 @@ public sealed class AiExerciseGrader(
             }
 
             var review = (WritingReviewDto)outcome.Value;
-            var normalizedScore = Math.Round(Math.Clamp(review.OverallScore, 0, 100) / 100.0, 2);
-            var isCorrect = normalizedScore >= 0.6;
+            var normalizedScore = Math.Round(Math.Clamp(review.OverallScore, 0, 100) / ScorePercentDivisor, ScorePrecisionDigits);
+            var isCorrect = normalizedScore >= PassScoreThreshold;
 
             var rubric = new List<AiRubricCriterionDto>
             {
-                new(isEn ? "Grammar" : "Граматика", Math.Round(review.GrammarScore / 100.0, 2), 1.0, string.Empty),
-                new(isEn ? "Vocabulary" : "Словниковий запас", Math.Round(review.VocabularyScore / 100.0, 2), 1.0, string.Empty),
-                new(isEn ? "Coherence" : "Зв'язність", Math.Round(review.CoherenceScore / 100.0, 2), 1.0, string.Empty),
-                new(isEn ? "Style & Pragmatics" : "Стиль та доречність", Math.Round(review.StyleScore / 100.0, 2), 1.0, string.Empty)
+                new(isEn ? "Grammar" : "Граматика", Math.Round(review.GrammarScore / ScorePercentDivisor, ScorePrecisionDigits), MaxCriterionScore, string.Empty),
+                new(isEn ? "Vocabulary" : "Словниковий запас", Math.Round(review.VocabularyScore / ScorePercentDivisor, ScorePrecisionDigits), MaxCriterionScore, string.Empty),
+                new(isEn ? "Coherence" : "Зв'язність", Math.Round(review.CoherenceScore / ScorePercentDivisor, ScorePrecisionDigits), MaxCriterionScore, string.Empty),
+                new(isEn ? "Style & Pragmatics" : "Стиль та доречність", Math.Round(review.StyleScore / ScorePercentDivisor, ScorePrecisionDigits), MaxCriterionScore, string.Empty)
             };
 
             var suggestions = review.Annotations
-                .Take(5)
+                .Take(MaxSuggestionsCount)
                 .Select(a => string.IsNullOrWhiteSpace(a.OriginalText)
                     ? $"{a.Replacement} — {a.Explanation}"
                     : $"{a.OriginalText} → {a.Replacement}: {a.Explanation}")
@@ -105,8 +139,8 @@ public sealed class AiExerciseGrader(
             return new AiExerciseGradeResult(
                 IsCorrect: isCorrect,
                 Score: normalizedScore,
-                MaxScore: 1.0,
-                GradeStatus: "Graded",
+                MaxScore: MaxCriterionScore,
+                GradeStatus: GradeStatusGraded,
                 CanonicalAnswer: string.IsNullOrWhiteSpace(review.CorrectedText) ? ExtractSampleAnswer(request.AnswerKeyJson) : review.CorrectedText,
                 Explanation: review.SummaryFeedback,
                 RubricSummary: review.SummaryFeedback,
@@ -128,10 +162,26 @@ public sealed class AiExerciseGrader(
         AiExerciseGradeRequest request,
         CancellationToken cancellationToken)
     {
-        var isEn = string.Equals(request.InstructionLocale, "en", StringComparison.OrdinalIgnoreCase);
+        var isEn = string.Equals(request.InstructionLocale, DefaultLocales.English, StringComparison.OrdinalIgnoreCase);
+
+        if (featureAccess is not null)
+        {
+            var decision = await featureAccess.EvaluateAsync(
+                new FeatureAccessContext(
+                    request.UserId,
+                    RequiredFeature: EntitlementKeys.AiPronunciation,
+                    QuotaResource: QuotaResourceKeys.AiTokens,
+                    QuotaScope: AiAgentKeys.SpeakingCoach),
+                cancellationToken);
+            if (!decision.IsAllowed && decision.Denial is not null)
+            {
+                return BuildProviderUnavailableResult(decision.Denial.Message, isEn, request.AnswerKeyJson);
+            }
+        }
+
         var expectedText = ExtractExpectedPhrase(request.AnswerKeyJson, request.PayloadJson, request.Prompt);
         var audioBase64 = ExtractString(request.SubmittedAnswerJson, "audioBase64");
-        var audioContentType = ExtractString(request.SubmittedAnswerJson, "audioContentType") ?? "audio/webm";
+        var audioContentType = ExtractString(request.SubmittedAnswerJson, "audioContentType") ?? DefaultAudioContentType;
         var spokenHint = ExtractString(request.SubmittedAnswerJson, "transcript", "text", "spokenTranscriptHint");
         var consentGranted = ExtractBool(request.SubmittedAnswerJson, "consentGranted");
 
@@ -140,8 +190,8 @@ public sealed class AiExerciseGrader(
             return new AiExerciseGradeResult(
                 IsCorrect: false,
                 Score: 0.0,
-                MaxScore: 1.0,
-                GradeStatus: "Graded",
+                MaxScore: MaxCriterionScore,
+                GradeStatus: GradeStatusGraded,
                 CanonicalAnswer: expectedText,
                 Explanation: isEn
                     ? "Please record your voice or enter your spoken response using the text fallback."
@@ -178,29 +228,29 @@ public sealed class AiExerciseGrader(
             double normalizedScore;
             if (attempt.OverallScore is int overall && attempt.AccuracyScore is int accuracy)
             {
-                normalizedScore = overall / 100.0;
-                rubric.Add(new(isEn ? "Phonetic similarity" : "Фонетична подібність", accuracy / 100.0, 1, string.Empty));
+                normalizedScore = overall / ScorePercentDivisor;
+                rubric.Add(new(isEn ? "Phonetic similarity" : "Фонетична подібність", accuracy / ScorePercentDivisor, MaxCriterionScore, string.Empty));
                 if (attempt.FluencyScore is int fluency)
-                    rubric.Add(new(isEn ? "Continuity" : "Безперервність мовлення", fluency / 100.0, 1, string.Empty));
+                    rubric.Add(new(isEn ? "Continuity" : "Безперервність мовлення", fluency / ScorePercentDivisor, MaxCriterionScore, string.Empty));
             }
             else
             {
                 normalizedScore = string.Equals(NormalizeText(attempt.Transcript), NormalizeText(expectedText),
-                    StringComparison.OrdinalIgnoreCase) ? 1 : 0;
-                rubric.Add(new(isEn ? "Text match" : "Збіг тексту", normalizedScore, 1, string.Empty));
+                    StringComparison.OrdinalIgnoreCase) ? MaxCriterionScore : 0;
+                rubric.Add(new(isEn ? "Text match" : "Збіг тексту", normalizedScore, MaxCriterionScore, string.Empty));
             }
-            var isCorrect = normalizedScore >= 0.6;
+            var isCorrect = normalizedScore >= PassScoreThreshold;
 
             var suggestions = attempt.FeedbackItems
-                .Take(5)
+                .Take(MaxSuggestionsCount)
                 .Select(f => $"{f.Segment}: {(string.IsNullOrWhiteSpace(f.Suggestion) ? f.Comment : f.Suggestion)}")
                 .ToArray();
 
             return new AiExerciseGradeResult(
                 IsCorrect: isCorrect,
                 Score: normalizedScore,
-                MaxScore: 1.0,
-                GradeStatus: "Graded",
+                MaxScore: MaxCriterionScore,
+                GradeStatus: GradeStatusGraded,
                 CanonicalAnswer: expectedText,
                 Explanation: attempt.SummaryFeedback,
                 RubricSummary: attempt.SummaryFeedback,
@@ -218,8 +268,8 @@ public sealed class AiExerciseGrader(
         new(
             IsCorrect: false,
             Score: 0.0,
-            MaxScore: 1.0,
-            GradeStatus: "ProviderUnavailable",
+            MaxScore: MaxCriterionScore,
+            GradeStatus: GradeStatusProviderUnavailable,
             CanonicalAnswer: ExtractSampleAnswer(answerKeyJson),
             Explanation: isEn
                 ? $"AI evaluation is temporarily unavailable ({message}). Your draft has been saved — you can retry or skip this item."

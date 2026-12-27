@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using LangLab.Translation.Application.Common;
 using LangLab.Translation.Contracts;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Endpoints;
@@ -22,6 +23,11 @@ public sealed record PublicDemoTranslateResponse(
 public sealed class TranslationEndpoint : IEndpoint
 {
     private const string GuestCookie = "langlab.demo.translation";
+    private const int DefaultHistoryLimit = 20;
+    private const int GuestTokenByteLength = 32;
+    private const int GuestTokenHexLength = GuestTokenByteLength * 2;
+    private const int GuestCookieLifetimeDays = 180;
+    private const int GuidByteLength = 16;
 
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
@@ -38,7 +44,7 @@ public sealed class TranslationEndpoint : IEndpoint
             CancellationToken ct) =>
         {
             var userId = httpContext.GetRequiredUserId();
-            httpContext.Response.Headers.CacheControl = "private, no-store";
+            httpContext.Response.Headers.CacheControl = HttpCacheHeaders.PrivateNoStore;
             var headerIdempotencyKey = httpContext.Request.Headers[ApiHeaders.IdempotencyKey].FirstOrDefault();
             var effectiveRequest = string.IsNullOrWhiteSpace(request.RequestId) && !string.IsNullOrWhiteSpace(headerIdempotencyKey)
                 ? request with { RequestId = headerIdempotencyKey.Trim() }
@@ -54,15 +60,15 @@ public sealed class TranslationEndpoint : IEndpoint
             var outcome = await translator.TranslateAsync(userId, effectiveRequest, traceId, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
+        .RequireQuota(QuotaResourceKeys.TranslationCharacters)
         .WithName("CreateAiTranslation")
         .Produces<TranslationResultDto>(StatusCodes.Status200OK)
-        .ProducesProblem(StatusCodes.Status400BadRequest)
-        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 
         group.MapPost(TranslationRoutes.TranslationsRoute + "/batch", async (TranslateTextRequest[] inputs, IUserLearningContextReader context,
             ResolveTranslationBatchCommandHandler handler, HttpContext http, CancellationToken ct) =>
         {
-            http.Response.Headers.CacheControl = "private, no-store";
+            http.Response.Headers.CacheControl = HttpCacheHeaders.PrivateNoStore;
             if (!TranslateTextRequest.IsValidBatch(inputs)) return ApiOutcomeMapper.InvalidRequest(http, "Invalid translation batch.");
             var owner = http.GetRequiredUserId();
             if (inputs.Any(x => string.IsNullOrWhiteSpace(x.LevelCode)))
@@ -74,7 +80,9 @@ public sealed class TranslationEndpoint : IEndpoint
             return Results.Ok(results.Select(x => x.Value is TranslationResultDto result
                 ? new TranslationBatchItem(result, null)
                 : new TranslationBatchItem(null, ((DomainFailure)x.Value!).GetCode())));
-        }).WithName("BatchTranslate");
+        })
+        .RequireQuota(QuotaResourceKeys.TranslationCharacters)
+        .WithName("BatchTranslate");
 
         group.MapGet(TranslationRoutes.MyTranslationsRoute, async (
             int? limit,
@@ -82,8 +90,8 @@ public sealed class TranslationEndpoint : IEndpoint
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            httpContext.Response.Headers.CacheControl = "private, no-store";
-            var history = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            httpContext.Response.Headers.CacheControl = HttpCacheHeaders.PrivateNoStore;
+            var history = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? DefaultHistoryLimit, ct);
             return Results.Ok(history);
         })
         .WithName("GetMyTranslations")
@@ -112,7 +120,7 @@ public sealed class TranslationEndpoint : IEndpoint
         {
             var outcome = await translator.TranslateAsync(user.UserId ?? GuestOwner(http), request,
                 ApiOutcomeMapper.ResolveTraceId(http), ct);
-            http.Response.Headers.CacheControl = "private, no-store";
+            http.Response.Headers.CacheControl = HttpCacheHeaders.PrivateNoStore;
             return outcome.ToHttpResult(http, result => Results.Ok(new PublicDemoTranslateResponse(result.Translation,
                 result.Explanation, result.SourceLanguage, result.TargetLanguage)));
         })
@@ -138,15 +146,15 @@ public sealed class TranslationEndpoint : IEndpoint
 
     private static Guid GuestOwner(HttpContext http)
     {
-        if (!http.Request.Cookies.TryGetValue(GuestCookie, out var token) || token.Length != 64 || !token.All(Uri.IsHexDigit))
+        if (!http.Request.Cookies.TryGetValue(GuestCookie, out var token) || token.Length != GuestTokenHexLength || !token.All(Uri.IsHexDigit))
         {
-            token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+            token = Convert.ToHexString(RandomNumberGenerator.GetBytes(GuestTokenByteLength));
             http.Response.Cookies.Append(GuestCookie, token, new CookieOptions
             {
                 HttpOnly = true, Secure = http.Request.IsHttps, SameSite = SameSiteMode.Strict, Path = TranslationRoutes.GuestTranslateRoute,
-                MaxAge = TimeSpan.FromDays(180)
+                MaxAge = TimeSpan.FromDays(GuestCookieLifetimeDays)
             });
         }
-        return new Guid(SHA256.HashData(Convert.FromHexString(token)).AsSpan(0, 16));
+        return new Guid(SHA256.HashData(Convert.FromHexString(token)).AsSpan(0, GuidByteLength));
     }
 }

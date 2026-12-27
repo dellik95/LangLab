@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Common;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Endpoints;
@@ -13,6 +14,8 @@ namespace LangLab.Ai.Application.Features.Tutor;
 
 public sealed class TutorEndpoint : IEndpoint
 {
+    private const int DefaultConversationListLimit = 25;
+
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         var group = app.MapGroup(string.Empty)
@@ -26,7 +29,7 @@ public sealed class TutorEndpoint : IEndpoint
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 25, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? DefaultConversationListLimit, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
@@ -92,12 +95,12 @@ public sealed class TutorEndpoint : IEndpoint
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
+        .RequireQuota(QuotaResourceKeys.AiTokens, AiAgentKeys.Tutor)
         .WithName("SendAiTutorMessage")
         .Produces<SendTutorMessageResponse>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status400BadRequest)
         .ProducesProblem(StatusCodes.Status403Forbidden)
-        .ProducesProblem(StatusCodes.Status404NotFound)
-        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapDelete(AiRoutes.ConversationByIdRoute, async (
             Guid id,

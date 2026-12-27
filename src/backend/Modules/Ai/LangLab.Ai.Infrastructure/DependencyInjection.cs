@@ -2,6 +2,7 @@ using LangLab.Ai.Application;
 using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Application.Features.Admin;
 using LangLab.Ai.Application.Features.ExerciseGenerator;
+using LangLab.Ai.Application.Features.Gateway;
 using LangLab.Ai.Application.Features.Roleplay;
 using LangLab.Ai.Application.Features.Speaking;
 using LangLab.Ai.Application.Features.StudyPlanner;
@@ -19,6 +20,7 @@ using LangLab.Ai.Infrastructure.Speaking;
 using LangLab.Ai.Infrastructure.Testing;
 using LangLab.Ai.Infrastructure.Tokenization;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.FeatureAccess;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
@@ -39,6 +41,7 @@ public static class DependencyInjection
         services.AddScoped<ExerciseJobRecovery>();
         services.AddHostedService<ExerciseJobRecoveryWorker>();
         services.AddScoped<IModuleDependencyHealthProbe, AiDependencyHealthProbe>();
+        services.AddScoped<IQuotaResourceChecker, AiTokenQuotaChecker>();
         services.AddAiApplication();
 
         var ai = configuration.GetSection(AiGatewayOptions.SectionName);

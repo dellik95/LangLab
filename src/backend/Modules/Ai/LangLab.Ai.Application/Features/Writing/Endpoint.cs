@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Common;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Endpoints;
@@ -13,6 +14,8 @@ namespace LangLab.Ai.Application.Features.Writing;
 
 public sealed class WritingEndpoint : IEndpoint
 {
+    private const int DefaultReviewListLimit = 20;
+
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         var group = app.MapGroup(string.Empty)
@@ -26,7 +29,7 @@ public sealed class WritingEndpoint : IEndpoint
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? DefaultReviewListLimit, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiWritingReview)
@@ -41,14 +44,14 @@ public sealed class WritingEndpoint : IEndpoint
         {
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
             var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
-            return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/writing-reviews/{dto.Id}", dto));
+            return outcome.ToHttpResult(httpContext, dto => Results.Created($"{AiRoutes.WritingReviewsRoute}/{dto.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiWritingReview)
+        .RequireQuota(QuotaResourceKeys.AiTokens, AiAgentKeys.WritingCoach)
         .WithName("CreateAiWritingReview")
         .Produces<WritingReviewDto>(StatusCodes.Status201Created)
         .ProducesProblem(StatusCodes.Status400BadRequest)
-        .ProducesProblem(StatusCodes.Status403Forbidden)
-        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        .ProducesProblem(StatusCodes.Status403Forbidden);
 
         group.MapGet(AiRoutes.WritingReviewByIdRoute, async (
             Guid id,

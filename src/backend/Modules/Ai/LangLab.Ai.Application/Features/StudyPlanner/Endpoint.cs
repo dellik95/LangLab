@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Common;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Endpoints;
@@ -59,10 +60,10 @@ public sealed class StudyPlannerEndpoint : IEndpoint
             return outcome.ToHttpResult(httpContext, dto => Results.Created(AiRoutes.CurrentStudyPlanRoute, dto));
         })
         .RequireEntitlement(EntitlementKeys.AiTutor)
+        .RequireQuota(QuotaResourceKeys.AiTokens, AiAgentKeys.StudyPlanner)
         .WithName("GenerateStudyPlan")
         .Produces<StudyPlansOverviewDto>(StatusCodes.Status201Created)
-        .ProducesProblem(StatusCodes.Status400BadRequest)
-        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 
         group.MapPost(AiRoutes.AcceptStudyPlanRoute, async (
             Guid id,

@@ -40,6 +40,10 @@
     />
   }
 
+  @if (translationQuotaExhausted()) {
+    <ll-alert tone="warning" [message]="'ai.translationQuotaExhaustedBanner' | t" />
+  }
+
   @if (infoBanner(); as notice) {
     <ll-alert tone="success" [message]="notice" />
   }
@@ -69,6 +73,8 @@
       [savingWord]="savingWord()"
       [savedMainPhrase]="savedMainPhrase()"
       [canExplain]="canExplain()"
+      [translationQuotaExhausted]="translationQuotaExhausted()"
+      [tokenQuotaExhausted]="tokenQuotaExhausted()"
       (explanationRequested)="onTranslate('explain')"
       (translateRequested)="onTranslate()"
       (swapRequested)="onSwapLanguages()"

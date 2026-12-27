@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.FeatureAccess;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Http;
@@ -17,6 +18,7 @@ public sealed class SpeechEndpoints : IEndpoint
     public const string SynthesizeRoute = "/api/speech/synthesize";
     public const string LexemeAudioRoute = "/api/audio/lexemes/{id:guid}";
     public const string AdminPrewarmCourseRoute = "/api/admin/speech/prewarm-course/{courseId:guid}";
+    private const string BrowserFallbackProvider = "BrowserFallback";
 
     public void MapEndpoint(IEndpointRouteBuilder app) => MapSpeechEndpoints(app);
 
@@ -25,7 +27,7 @@ public sealed class SpeechEndpoints : IEndpoint
         app.MapGet(VoicesRoute, async (
             string? language,
             ICurrentUser currentUser,
-            IEntitlementChecker entitlements,
+            IFeatureAccessPipeline featureAccess,
             SpeechSynthesisService speechService,
             CancellationToken ct) =>
         {
@@ -34,10 +36,12 @@ public sealed class SpeechEndpoints : IEndpoint
                 return Results.Unauthorized();
             }
 
-            var access = await entitlements.CheckAsync(userId, EntitlementKeys.SpeechNeuralTts, ct);
+            var access = await featureAccess.EvaluateAsync(
+                new FeatureAccessContext(userId, RequiredFeature: EntitlementKeys.SpeechNeuralTts),
+                ct);
             if (!access.IsAllowed)
             {
-                return Results.Ok(new SpeechVoicesResponseDto(false, "BrowserFallback", string.Empty, []));
+                return Results.Ok(new SpeechVoicesResponseDto(false, BrowserFallbackProvider, string.Empty, []));
             }
 
             return Results.Ok(await speechService.GetVoicesAsync(language, ct));
@@ -65,7 +69,7 @@ public sealed class SpeechEndpoints : IEndpoint
                 return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
             }
 
-            httpContext.Response.Headers.CacheControl = "private, no-store";
+            httpContext.Response.Headers.CacheControl = HttpCacheHeaders.PrivateNoStore;
             return Results.Ok(playback);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -94,7 +98,7 @@ public sealed class SpeechEndpoints : IEndpoint
                 return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
             }
 
-            httpContext.Response.Headers.CacheControl = "private, no-store";
+            httpContext.Response.Headers.CacheControl = HttpCacheHeaders.PrivateNoStore;
             return Results.Ok(playback);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

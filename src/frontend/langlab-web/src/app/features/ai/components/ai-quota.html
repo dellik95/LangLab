@@ -1,9 +1,15 @@
 @if (quota(); as q) {
   <span
-    class="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-[11px] font-semibold text-[var(--color-text-secondary)]"
+    class="hidden xl:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold"
+    [class.border-[var(--color-danger)]/50]="isExhausted()"
+    [class.bg-[var(--color-danger-soft)]]="isExhausted()"
+    [class.text-[var(--color-danger)]]="isExhausted()"
+    [class.border-[var(--color-border)]]="!isExhausted()"
+    [class.bg-[var(--color-surface-subtle)]]="!isExhausted()"
+    [class.text-[var(--color-text-secondary)]]="!isExhausted()"
     [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString(formatLocale())"
   >
-    <ll-icon name="shield" [size]="13" class="text-[var(--color-primary-on-soft)]" />
+    <ll-icon [name]="isExhausted() ? 'alert-triangle' : 'shield'" [size]="13" [class]="isExhausted() ? '' : 'text-[var(--color-primary-on-soft)]'" />
     <span>@if (q.euDataResidencyEnforced) { EU · }{{ compactRemainingTokens() }}</span>
   </span>
 }

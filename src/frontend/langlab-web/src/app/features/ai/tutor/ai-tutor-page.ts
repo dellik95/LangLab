@@ -16,6 +16,13 @@ import {
   TutorMode,
   TutorVocabItemDto,
 } from '../../../core/ai/ai.models';
+import {
+  AI_AGENT_KEYS,
+  AI_MESSAGE_ROLES,
+  AI_MESSAGE_STATES,
+  AI_UI_LIMITS,
+  isTokenQuotaExhausted,
+} from '../../../core/ai/ai-quota.helpers';
 import { aiContext } from '../ai-tool';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -78,6 +85,7 @@ export class AiTutorPage {
     targetLanguage: this.language(), instructionLocale: this.i18n.locale(),
     levelCode: this.selectedLevel(), mode: this.selectedMode(),
   }));
+  protected readonly tokenQuotaExhausted = computed(() => isTokenQuotaExhausted(this.dialog.quota()));
   protected readonly infoBanner = this.context.local<string | null>(null);
   protected readonly savedTerms = this.context.local<ReadonlySet<string>>(new Set());
   protected readonly reportedTraceIds = this.context.local<ReadonlySet<string>>(new Set());
@@ -85,7 +93,7 @@ export class AiTutorPage {
   protected readonly latestAssistantMessage = computed<AiMessageDto | null>(() => {
     const list = this.dialog.messages();
     for (let i = list.length - 1; i >= 0; i--) {
-      if (list[i].role === 'Assistant' && list[i].state === 'Completed') {
+      if (list[i].role === AI_MESSAGE_ROLES.assistant && list[i].state === AI_MESSAGE_STATES.completed) {
         return list[i];
       }
     }
@@ -135,7 +143,7 @@ export class AiTutorPage {
   }
 
   protected onUseStarterChip(prompt: string, mode: TutorMode) {
-    if (this.dialog.sending()) return;
+    if (this.dialog.sending() || this.tokenQuotaExhausted()) return;
     this.selectedMode.set(mode);
     this.dialog.draft.set(prompt);
     this.dialog.send();
@@ -195,10 +203,10 @@ export class AiTutorPage {
     try {
       await firstValueFrom(
         this.usage.submitReport({
-          agentKey: 'tutor',
+          agentKey: AI_AGENT_KEYS.tutor,
           traceId: msg.traceId,
           reason: 'Flagged by learner from AI Tutor conversation',
-          snippet: msg.content.slice(0, 200),
+          snippet: msg.content.slice(0, AI_UI_LIMITS.tutorReportSnippetMaxChars),
         }),
       );
       if (!current()) return;

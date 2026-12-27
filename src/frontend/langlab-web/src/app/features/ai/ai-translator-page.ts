@@ -14,6 +14,16 @@ import {
   TranslationLangCode,
   TranslationResultDto,
 } from '../../core/ai/ai.models';
+import {
+  AI_AGENT_KEYS,
+  AI_UI_LIMITS,
+  formatCompactCount,
+  isTokenQuotaExhausted,
+  isTranslationQuotaExhausted,
+  TRANSLATION_OPERATIONS,
+  type TranslationOperation,
+  VOCAB_TRANSLATOR_DEFAULTS,
+} from '../../core/ai/ai-quota.helpers';
 import { ApiErrorKind, isApiError } from '../../core/api/api-error.model';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -68,9 +78,11 @@ export class AiTranslatorPage implements OnInit {
   protected readonly infoBanner = signal<string | null>(null);
 
   protected readonly quota = signal<AiQuotaSummaryDto | null>(null);
+  protected readonly translationQuotaExhausted = computed(() => isTranslationQuotaExhausted(this.quota()));
+  protected readonly tokenQuotaExhausted = computed(() => isTokenQuotaExhausted(this.quota()));
   private readonly historyResource = rxResource({
     params: () => this.activeTab() === 'history' ? this.session.sessionGeneration() : undefined,
-    stream: () => this.aiApi.getHistory(20),
+    stream: () => this.aiApi.getHistory(AI_UI_LIMITS.historyDefaultLimit),
   });
   protected readonly history = computed(() => this.historyResource.hasValue() ? this.historyResource.value() : []);
   protected readonly historyLoading = this.historyResource.isLoading;
@@ -101,15 +113,14 @@ export class AiTranslatorPage implements OnInit {
     );
   });
 
-  protected readonly compactRemainingTokens = computed(() => {
-    const tokens = this.quota()?.remainingTokens ?? 0;
-    return tokens >= 1000 ? `${(tokens / 1000).toFixed(1)}k` : String(tokens);
-  });
+  protected readonly compactRemainingTokens = computed(() =>
+    formatCompactCount(this.quota()?.remainingTokens ?? 0),
+  );
 
   protected readonly compactRemainingChars = computed(() => {
     const chars = this.quota()?.remainingTranslationCharacters;
     if (chars === undefined || chars === null) return null;
-    return chars >= 1000 ? `${(chars / 1000).toFixed(1)}k` : String(chars);
+    return formatCompactCount(chars);
   });
 
   protected readonly quotaResetDate = computed(() => {
@@ -182,8 +193,9 @@ export class AiTranslatorPage implements OnInit {
     this.retryAfterSeconds.set(null);
   }
 
-  protected async onTranslate(operation: 'plain' | 'explain' = 'plain'): Promise<void> {
-    if (operation === 'explain' && !this.canExplain()) return;
+  protected async onTranslate(operation: TranslationOperation = TRANSLATION_OPERATIONS.plain): Promise<void> {
+    if (operation === TRANSLATION_OPERATIONS.explain && (!this.canExplain() || this.tokenQuotaExhausted())) return;
+    if (operation === TRANSLATION_OPERATIONS.plain && this.translationQuotaExhausted()) return;
     const text = this.sourceText().trim();
     if (!text || this.translating()) {
       return;
@@ -230,7 +242,7 @@ export class AiTranslatorPage implements OnInit {
       if (isApiError(error)) {
         this.errorTraceId.set(error.traceId);
         if (error.kind === ApiErrorKind.RateLimited) {
-          this.retryAfterSeconds.set(error.retryAfterSeconds ?? 60);
+          this.retryAfterSeconds.set(error.retryAfterSeconds ?? AI_UI_LIMITS.defaultRetryAfterSeconds);
           this.errorMessage.set(
             error.detail || this.i18n.translate('ai.rateLimitFallback'),
           );
@@ -262,13 +274,13 @@ export class AiTranslatorPage implements OnInit {
       await firstValueFrom(
         this.vocabApi.saveWord({
           targetLanguage: language,
-          lemma: term.slice(0, 120),
-          translation: translatedGloss.slice(0, 200),
-          example: res.examples[0] ?? term.slice(0, 240),
-          topic: 'AI Translator',
+          lemma: term.slice(0, AI_UI_LIMITS.vocabLemmaMaxChars),
+          translation: translatedGloss.slice(0, AI_UI_LIMITS.vocabTranslationMaxChars),
+          example: res.examples[0] ?? term.slice(0, AI_UI_LIMITS.vocabExampleMaxChars),
+          topic: VOCAB_TRANSLATOR_DEFAULTS.topic,
           levelCode: res.levelCode,
-          partOfSpeech: 'phrase',
-          sourceType: 'AiTranslator',
+          partOfSpeech: VOCAB_TRANSLATOR_DEFAULTS.partOfSpeech,
+          sourceType: VOCAB_TRANSLATOR_DEFAULTS.sourceType,
           sourceId: res.entryId,
         }, glossLocale),
       );
@@ -290,13 +302,13 @@ export class AiTranslatorPage implements OnInit {
       await firstValueFrom(
         this.vocabApi.saveWord({
           targetLanguage: this.learningLanguage(),
-          lemma: expr.expression.slice(0, 120),
-          translation: expr.translation.slice(0, 200),
+          lemma: expr.expression.slice(0, AI_UI_LIMITS.vocabLemmaMaxChars),
+          translation: expr.translation.slice(0, AI_UI_LIMITS.vocabTranslationMaxChars),
           example: res.targetLanguage === this.learningLanguage() ? res.translation : res.sourceText,
-          topic: 'AI Translator',
+          topic: VOCAB_TRANSLATOR_DEFAULTS.topic,
           levelCode: res.levelCode,
-          partOfSpeech: 'phrase',
-          sourceType: 'AiTranslator',
+          partOfSpeech: VOCAB_TRANSLATOR_DEFAULTS.partOfSpeech,
+          sourceType: VOCAB_TRANSLATOR_DEFAULTS.sourceType,
           sourceId: res.entryId,
         }, res.instructionLocale),
       );
@@ -318,10 +330,10 @@ export class AiTranslatorPage implements OnInit {
     try {
       await firstValueFrom(
         this.usage.submitReport({
-          agentKey: 'translator',
+          agentKey: AI_AGENT_KEYS.translator,
           traceId: res.traceId,
           reason,
-          snippet: `${res.sourceText} -> ${res.translation}`.slice(0, 400),
+          snippet: `${res.sourceText} -> ${res.translation}`.slice(0, AI_UI_LIMITS.reportSnippetMaxChars),
         }),
       );
       this.reportSubmitted.set(true);
@@ -375,7 +387,7 @@ export class AiTranslatorPage implements OnInit {
   private async loadQuota(): Promise<void> {
     const current = this.context.capture();
     try {
-      const q = await firstValueFrom(this.usage.getQuota('translator'));
+      const q = await firstValueFrom(this.usage.getQuota(AI_AGENT_KEYS.translator));
       if (current()) this.quota.set(q);
     } catch {
       // Non-blocking quota pill

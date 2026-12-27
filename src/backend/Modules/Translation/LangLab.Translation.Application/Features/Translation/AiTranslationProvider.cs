@@ -1,5 +1,6 @@
 using LangLab.Ai.Contracts;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.FeatureAccess;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Translation.Contracts;
@@ -11,8 +12,11 @@ namespace LangLab.Translation.Application.Features.Translation;
 public sealed class AiTranslationProvider(
     IAiTranslatorAgent translatorAgent,
     IEntitlementChecker entitlements,
-    IClock? clock = null) : ITranslationProvider
+    IClock? clock = null,
+    IFeatureAccessPipeline? featureAccess = null) : ITranslationProvider
 {
+    private const string TranslatorQuotaScope = "translator";
+    private readonly IFeatureAccessPipeline _featureAccess = featureAccess ?? FeatureAccessPipeline.FromEntitlementChecker(entitlements);
     public string Name => TranslationProviderNames.Ai;
     public TranslationProviderLimits Limits { get; } = new(1, TranslationLimits.TextMaxLength, TranslationUnitTypes.Utf16Chars);
 
@@ -50,9 +54,15 @@ public sealed class AiTranslationProvider(
     private async Task<Outcome<TranslationProviderResult>> GenerateAsync(
         Guid userId, PreparedTranslation input, string correlationId, bool isAdminProbe, CancellationToken cancellationToken)
     {
-        var access = await entitlements.CheckAsync(userId, EntitlementKeys.AiTranslator, cancellationToken);
-        if (!access.IsAllowed)
-            return new DomainFailure(new ForbiddenFailure(EntitlementKeys.EntitlementRequiredErrorCode, $"AI translation requires {access.RequiredPlan}."));
+        var decision = await _featureAccess.EvaluateAsync(
+            new FeatureAccessContext(
+                userId,
+                RequiredFeature: EntitlementKeys.AiTranslator,
+                QuotaResource: isAdminProbe ? null : QuotaResourceKeys.AiTokens,
+                QuotaScope: TranslatorQuotaScope),
+            cancellationToken);
+        if (!decision.IsAllowed && decision.Denial is not null)
+            return decision.Denial.ToDomainFailure();
 
         var request = input.Request;
         var sourceLang = request.SourceLanguage;

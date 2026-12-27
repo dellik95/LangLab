@@ -6,6 +6,7 @@ using LangLab.Api.Middleware;
 using LangLab.Billing.Application;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Presentation.Constants;
+using LangLab.BuildingBlocks.Presentation.Http;
 using LangLab.Community.Application;
 using LangLab.Content.Application;
 using LangLab.Identity.Application;
@@ -58,6 +59,7 @@ internal static class ApiPipeline
         app.UseAuthentication();
         app.UseAuthorization();
         app.UseMiddleware<UserSessionMiddleware>();
+        app.UseMiddleware<FeatureAccessMiddleware>();
 
         if (app.Environment.IsDevelopment()
             || app.Environment.IsEnvironment(TestingEnvironment)

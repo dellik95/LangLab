@@ -1,5 +1,6 @@
 using LangLab.Ai.Contracts;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.FeatureAccess;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Contracts;
@@ -23,8 +24,11 @@ public sealed class TranslationPolicy(
     ILanguageRegistryReader registry,
     IEntitlementChecker entitlements,
     IAiTranslatorAgent translatorAgent,
-    IUserSessionAccessor session)
+    IUserSessionAccessor session,
+    IFeatureAccessPipeline? featureAccess = null)
 {
+    private const string TranslatorQuotaScope = "translator";
+    private readonly IFeatureAccessPipeline _featureAccess = featureAccess ?? FeatureAccessPipeline.FromEntitlementChecker(entitlements);
     internal async Task<Outcome<TranslationWork>[]> PrepareAsync(Guid userId, IReadOnlyList<TranslateTextRequest> inputs,
         LessonTranslationScope? lesson, CancellationToken ct)
     {
@@ -76,9 +80,15 @@ public sealed class TranslationPolicy(
 
     private async Task<Outcome<string>> AiFingerprintAsync(Guid userId, CancellationToken ct)
     {
-        var access = await entitlements.CheckAsync(userId, EntitlementKeys.AiTranslator, ct);
-        if (!access.IsAllowed)
-            return (DomainFailure)new ForbiddenFailure(EntitlementKeys.EntitlementRequiredErrorCode, $"AI translation requires {access.RequiredPlan}.");
+        var decision = await _featureAccess.EvaluateAsync(
+            new FeatureAccessContext(
+                userId,
+                RequiredFeature: EntitlementKeys.AiTranslator,
+                QuotaResource: QuotaResourceKeys.AiTokens,
+                QuotaScope: TranslatorQuotaScope),
+            ct);
+        if (!decision.IsAllowed && decision.Denial is not null)
+            return decision.Denial.ToDomainFailure();
         return await translatorAgent.GetConfigFingerprintAsync(ct);
     }
 

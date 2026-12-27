@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Common;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Endpoints;
@@ -13,6 +14,8 @@ namespace LangLab.Ai.Application.Features.Speaking;
 
 public sealed class SpeakingEndpoint : IEndpoint
 {
+    private const int DefaultAttemptListLimit = 20;
+
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         var group = app.MapGroup(string.Empty)
@@ -35,7 +38,7 @@ public sealed class SpeakingEndpoint : IEndpoint
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? DefaultAttemptListLimit, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
@@ -50,15 +53,15 @@ public sealed class SpeakingEndpoint : IEndpoint
         {
             var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
             var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
-            return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/speech-attempts/{dto.Id}", dto));
+            return outcome.ToHttpResult(httpContext, dto => Results.Created($"{AiRoutes.SpeechAttemptsRoute}/{dto.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
+        .RequireQuota(QuotaResourceKeys.AiTokens, AiAgentKeys.SpeakingCoach)
         .WithName("CreateAiSpeechAttempt")
         .Produces<SpeechAttemptDto>(StatusCodes.Status201Created)
         .ProducesProblem(StatusCodes.Status503ServiceUnavailable)
         .ProducesProblem(StatusCodes.Status400BadRequest)
-        .ProducesProblem(StatusCodes.Status403Forbidden)
-        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        .ProducesProblem(StatusCodes.Status403Forbidden);
 
         group.MapGet(AiRoutes.SpeechAttemptByIdRoute, async (
             Guid id,
@@ -84,7 +87,7 @@ public sealed class SpeakingEndpoint : IEndpoint
             var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), id, ct);
             if (outcome.Value is SpeechAudioPayload audio)
             {
-                httpContext.Response.Headers.CacheControl = "private, no-store";
+                httpContext.Response.Headers.CacheControl = HttpCacheHeaders.PrivateNoStore;
                 return Results.File(audio.Data, audio.ContentType);
             }
 

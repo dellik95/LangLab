@@ -3,6 +3,7 @@ using LangLab.Ai.Application.Features.Roleplay.Sessions;
 using LangLab.Ai.Application.Features.Roleplay.Summary;
 using LangLab.Ai.Application.Features.Roleplay.Turns;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Endpoints;
@@ -16,6 +17,8 @@ namespace LangLab.Ai.Application.Features.Roleplay;
 
 public sealed class RoleplayEndpoint : IEndpoint
 {
+    private const int DefaultSessionListLimit = 20;
+
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         var group = app.MapGroup(string.Empty)
@@ -41,7 +44,7 @@ public sealed class RoleplayEndpoint : IEndpoint
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? DefaultSessionListLimit, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
@@ -55,7 +58,7 @@ public sealed class RoleplayEndpoint : IEndpoint
             CancellationToken ct) =>
         {
             var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, ct);
-            return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/ai/roleplays/{dto.Id}", dto));
+            return outcome.ToHttpResult(httpContext, dto => Results.Created($"{AiRoutes.RoleplaysRoute}/{dto.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
         .WithName("StartAiRoleplaySession")
@@ -89,13 +92,13 @@ public sealed class RoleplayEndpoint : IEndpoint
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
+        .RequireQuota(QuotaResourceKeys.AiTokens, AiAgentKeys.Roleplay)
         .WithName("SendAiRoleplayMessage")
         .Produces<SendRoleplayMessageResponse>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status400BadRequest)
         .ProducesProblem(StatusCodes.Status403Forbidden)
         .ProducesProblem(StatusCodes.Status404NotFound)
-        .ProducesProblem(StatusCodes.Status409Conflict)
-        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost(AiRoutes.RoleplayFinishRoute, async (
             Guid id,
@@ -108,6 +111,7 @@ public sealed class RoleplayEndpoint : IEndpoint
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireEntitlement(EntitlementKeys.AiRoleplay)
+        .RequireQuota(QuotaResourceKeys.AiTokens, AiAgentKeys.Roleplay)
         .WithName("FinishAiRoleplaySession")
         .Produces<RoleplaySessionDetailDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status403Forbidden)

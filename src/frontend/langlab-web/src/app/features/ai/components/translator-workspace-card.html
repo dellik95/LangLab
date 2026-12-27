@@ -46,7 +46,7 @@
           [attr.lang]="sourceLanguage()"
           [attr.aria-label]="'ai.inputLabel' | t"
           [placeholder]="'ai.inputPlaceholder' | t"
-          maxlength="4000"
+          [attr.maxlength]="limits.translatorMaxChars"
           rows="5"
           class="w-full flex-1 resize-none bg-transparent text-base font-semibold text-[var(--color-text-primary)] placeholder:font-normal placeholder:text-[var(--color-text-secondary)] focus:outline-none leading-relaxed"
         ></textarea>
@@ -70,10 +70,10 @@
 
           <span
             class="text-xs font-semibold tabular-nums"
-            [class.text-[var(--color-danger)]]="charCount() >= 480"
-            [class.text-[var(--color-text-secondary)]]="charCount() < 480"
+            [class.text-[var(--color-danger)]]="charCount() >= limits.translatorWarningChars"
+            [class.text-[var(--color-text-secondary)]]="charCount() < limits.translatorWarningChars"
           >
-            {{ charCount() }} / 4000
+            {{ charCount() }} / {{ limits.translatorMaxChars }}
           </span>
         </div>
       </div>
@@ -169,7 +169,7 @@
         {{ 'ai.shortcutHint' | t }}
       </span>
       @if (canExplain()) {
-        <ll-button variant="secondary" [disabled]="!canTranslate()" (clicked)="explanationRequested.emit()">
+        <ll-button variant="secondary" [disabled]="!canRequestExplanation()" (clicked)="explanationRequested.emit()">
           <ll-icon name="sparkles" [size]="15" />
           <span>{{ 'ai.explainWithAi' | t }}</span>
         </ll-button>

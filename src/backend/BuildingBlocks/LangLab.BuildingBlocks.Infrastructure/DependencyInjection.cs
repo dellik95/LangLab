@@ -1,4 +1,5 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.FeatureAccess;
 using LangLab.BuildingBlocks.Infrastructure.Constants;
 using LangLab.BuildingBlocks.Infrastructure.Localization;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
@@ -24,6 +25,10 @@ public static class DependencyInjection
         services.AddScoped<ScopedUserSessionAccessor>();
         services.AddScoped<IUserSessionAccessor>(sp => sp.GetRequiredService<ScopedUserSessionAccessor>());
         services.AddScoped<IUserSessionContextInitializer>(sp => sp.GetRequiredService<ScopedUserSessionAccessor>());
+
+        services.AddScoped<IFeatureAccessRule, SubscriptionEntitlementRule>();
+        services.AddScoped<IFeatureAccessRule, QuotaBudgetRule>();
+        services.AddScoped<IFeatureAccessPipeline, FeatureAccessPipeline>();
 
         services.AddScoped<AuditingSaveChangesInterceptor>();
         services.AddScoped<SoftDeleteSaveChangesInterceptor>();

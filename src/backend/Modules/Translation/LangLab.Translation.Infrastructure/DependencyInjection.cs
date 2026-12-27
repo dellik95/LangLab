@@ -1,5 +1,6 @@
 using Google.Apis.Auth.OAuth2;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Application.FeatureAccess;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.Translation.Application;
@@ -44,6 +45,7 @@ public static class DependencyInjection
         services.AddScoped<IModuleDependencyHealthProbe, TranslationDependencyHealthProbe>();
         services.AddScoped<TranslationAdmission>();
         services.AddScoped<ITranslationUsageReader>(sp => sp.GetRequiredService<TranslationAdmission>());
+        services.AddScoped<IQuotaResourceChecker, TranslationCharacterQuotaChecker>();
         services.AddScoped<TranslationAttemptRecovery>();
         services.AddScoped<ITranslationStore, TranslationStore>();
         services.AddScoped<ITranslationProvider, AzureTranslationProvider>();

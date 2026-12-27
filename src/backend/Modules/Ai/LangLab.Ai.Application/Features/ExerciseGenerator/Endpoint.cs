@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Common;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Endpoints;
@@ -13,6 +14,8 @@ namespace LangLab.Ai.Application.Features.ExerciseGenerator;
 
 public sealed class ExerciseGeneratorEndpoint : IEndpoint
 {
+    private const int DefaultSetListLimit = 20;
+
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         var group = app.MapGroup(string.Empty)
@@ -26,7 +29,7 @@ public sealed class ExerciseGeneratorEndpoint : IEndpoint
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
+            var items = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? DefaultSetListLimit, ct);
             return Results.Ok(items);
         })
         .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
@@ -61,10 +64,10 @@ public sealed class ExerciseGeneratorEndpoint : IEndpoint
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"{AiRoutes.ExerciseSetsRoute}/{dto.Job.Id}", dto));
         })
         .RequireEntitlement(EntitlementKeys.AiExerciseGenerator)
+        .RequireQuota(QuotaResourceKeys.AiTokens, AiAgentKeys.ExerciseGenerator)
         .WithName("GenerateAiExerciseSet")
         .Produces<ExerciseSetDetailDto>(StatusCodes.Status201Created)
-        .ProducesProblem(StatusCodes.Status400BadRequest)
-        .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 
         group.MapGet(AiRoutes.ExerciseSetByIdRoute, async (
             Guid id,
