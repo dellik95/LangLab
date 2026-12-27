@@ -1,35 +1,58 @@
 using LangLab.Translation.Application.Features.Translation;
-using LangLab.BuildingBlocks.Domain.Compliance;
-using LangLab.Translation.Infrastructure.Options;
-using LangLab.Translation.Domain.Constants;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LangLab.Translation.Infrastructure.Translation;
 
 public sealed class TranslationEndpoints : ITranslationEndpointPolicy
 {
-    // Exact EU service origins prevent credential forwarding to arbitrary hosts.
-    private static readonly Dictionary<string, string> Origins = new()
+    private static readonly ITranslationProviderPolicyStrategy[] DefaultPolicies =
+    [
+        new AzureTranslationEndpointPolicy(),
+        new GoogleTranslationEndpointPolicy()
+    ];
+
+    private static readonly Dictionary<string, ITranslationProviderPolicyStrategy> DefaultByName =
+        DefaultPolicies.ToDictionary(p => p.ProviderName, StringComparer.OrdinalIgnoreCase);
+
+    private readonly Dictionary<string, ITranslationProviderPolicyStrategy> _policies;
+
+    [ActivatorUtilitiesConstructor]
+    public TranslationEndpoints(IEnumerable<ITranslationProviderPolicyStrategy> policies)
     {
-        [TranslationProviderNames.Azure] = "https://api-eur.cognitive.microsofttranslator.com",
-        [TranslationProviderNames.Google] = "https://translate-eu.googleapis.com"
-    };
+        ArgumentNullException.ThrowIfNull(policies);
+        _policies = policies.ToDictionary(p => p.ProviderName, StringComparer.OrdinalIgnoreCase);
+    }
+
+    public TranslationEndpoints()
+        : this(DefaultPolicies)
+    {
+    }
 
     public bool IsAllowed(string provider, string? endpoint, string? region = null) =>
-        Matches(provider, endpoint) && RegionAllowed(provider, region);
+        MatchesCore(_policies, provider, endpoint) && RegionAllowedCore(_policies, provider, region);
 
     internal static bool RegionAllowed(string provider, string? region) =>
-        string.IsNullOrEmpty(region) || provider switch
-        {
-            TranslationProviderNames.Google => region == GoogleTranslationOptions.EuLocation,
-            TranslationProviderNames.Azure => EuDataResidencyValidator.IsApprovedEuRegion(region) &&
-                !region.Equals("norwayeast", StringComparison.OrdinalIgnoreCase) &&
-                !region.Equals("switzerlandnorth", StringComparison.OrdinalIgnoreCase),
-            _ => false
-        };
+        RegionAllowedCore(DefaultByName, provider, region);
 
-    internal static bool Matches(string provider, string? endpoint) => endpoint == "" ||
-        Origins.TryGetValue(provider, out var origin) && origin == endpoint;
+    internal static bool Matches(string provider, string? endpoint) =>
+        MatchesCore(DefaultByName, provider, endpoint);
 
-    public static string Resolve(string provider, string endpoint) => Matches(provider, endpoint) && Origins.TryGetValue(provider, out var origin)
-        ? origin : throw new InvalidOperationException("Unsupported translation endpoint.");
+    public static string Resolve(string provider, string endpoint) =>
+        MatchesCore(DefaultByName, provider, endpoint) && DefaultByName.TryGetValue(provider, out var policy)
+            ? policy.AllowedOrigin
+            : throw new InvalidOperationException("Unsupported translation endpoint.");
+
+    private static bool RegionAllowedCore(
+        IReadOnlyDictionary<string, ITranslationProviderPolicyStrategy> policies,
+        string provider,
+        string? region) =>
+        string.IsNullOrEmpty(region)
+        || (policies.TryGetValue(provider, out var policy) && policy.IsRegionAllowed(region));
+
+    private static bool MatchesCore(
+        IReadOnlyDictionary<string, ITranslationProviderPolicyStrategy> policies,
+        string provider,
+        string? endpoint) =>
+        endpoint == ""
+        || (policies.TryGetValue(provider, out var policy) && policy.AllowedOrigin == endpoint);
 }

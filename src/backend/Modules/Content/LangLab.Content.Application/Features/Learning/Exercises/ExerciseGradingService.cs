@@ -1,17 +1,32 @@
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Domain.Normalization;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LangLab.Content.Application.Features.Learning.Exercises;
 
 /// <summary>
-/// Server-side type-dispatched grading engine (#23 [L04]) backed by LanguageNormalizerRegistry (#112 [ML03]).
+/// Server-side strategy-dispatched grading engine (#23 [L04]) backed by <see cref="IExerciseGradingStrategy"/>
+/// and <see cref="LanguageNormalizerRegistry"/> (#112 [ML03]).
 /// Implements partial scoring (correct_items / total_items rounded to 0.1) and 25% hint penalty.
 /// </summary>
-public sealed class ExerciseGradingService(LanguageNormalizerRegistry normalizerRegistry)
+public sealed class ExerciseGradingService
 {
+    private readonly Dictionary<ExerciseType, IExerciseGradingStrategy> _strategies;
+
+    [ActivatorUtilitiesConstructor]
+    public ExerciseGradingService(IEnumerable<IExerciseGradingStrategy> strategies)
+    {
+        ArgumentNullException.ThrowIfNull(strategies);
+        _strategies = strategies.ToDictionary(s => s.ExerciseType);
+    }
+
+    public ExerciseGradingService(LanguageNormalizerRegistry normalizerRegistry)
+        : this(CreateDefaultStrategies(normalizerRegistry))
+    {
+    }
+
     public Outcome<GradeResultDto> Grade(
         ExerciseType type,
         string targetLanguage,
@@ -27,22 +42,35 @@ public sealed class ExerciseGradingService(LanguageNormalizerRegistry normalizer
             return (DomainFailure)ValidationFailure.ForField("answer", "Answer payload is required.");
         }
 
-        using var keyDoc = JsonDocument.Parse(string.IsNullOrWhiteSpace(answerKeyJson) ? "{}" : answerKeyJson);
-        var keyRoot = keyDoc.RootElement;
-
-        return type switch
+        if (!_strategies.TryGetValue(type, out var strategy))
         {
-            ExerciseType.MultipleChoice => ChoiceGrading.GradeMultipleChoice(keyRoot, submittedAnswer, explanation, usedHint),
-            ExerciseType.TrueFalse => ChoiceGrading.GradeTrueFalse(keyRoot, submittedAnswer, explanation, usedHint),
-            ExerciseType.FillInBlank => TextGrading.GradeFillInBlank(normalizerRegistry, keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
-            ExerciseType.Translation => TextGrading.GradeTranslation(normalizerRegistry, keyRoot, submittedAnswer, targetLanguage, accentPolicy, direction, explanation, usedHint),
-            ExerciseType.WordOrder => ArrangementGrading.GradeWordOrder(normalizerRegistry, keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
-            ExerciseType.Matching => ArrangementGrading.GradeMatching(normalizerRegistry, keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
-            ExerciseType.Conjugation => ArrangementGrading.GradeConjugation(normalizerRegistry, keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
-            ExerciseType.Dictation => TextGrading.GradeDictation(normalizerRegistry, keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
-            ExerciseType.ReadingComprehension => ChoiceGrading.GradeReadingComprehension(keyRoot, submittedAnswer, explanation, usedHint),
-            ExerciseType.ErrorCorrection => TextGrading.GradeErrorCorrection(normalizerRegistry, keyRoot, submittedAnswer, targetLanguage, accentPolicy, explanation, usedHint),
-            _ => (DomainFailure)ValidationFailure.ForField("type", $"Unsupported deterministic exercise type '{type}'.")
-        };
+            return (DomainFailure)ValidationFailure.ForField("type", $"Unsupported deterministic exercise type '{type}'.");
+        }
+
+        using var keyDoc = JsonDocument.Parse(string.IsNullOrWhiteSpace(answerKeyJson) ? "{}" : answerKeyJson);
+        var context = new ExerciseGradingContext(
+            targetLanguage,
+            accentPolicy,
+            direction,
+            keyDoc.RootElement,
+            submittedAnswer,
+            explanation,
+            usedHint);
+
+        return strategy.Grade(context);
     }
+
+    private static IExerciseGradingStrategy[] CreateDefaultStrategies(LanguageNormalizerRegistry normalizerRegistry) =>
+    [
+        new MultipleChoiceGradingStrategy(),
+        new TrueFalseGradingStrategy(),
+        new ReadingComprehensionGradingStrategy(),
+        new FillInBlankGradingStrategy(normalizerRegistry),
+        new TranslationGradingStrategy(normalizerRegistry),
+        new DictationGradingStrategy(normalizerRegistry),
+        new ErrorCorrectionGradingStrategy(normalizerRegistry),
+        new WordOrderGradingStrategy(normalizerRegistry),
+        new MatchingGradingStrategy(normalizerRegistry),
+        new ConjugationGradingStrategy(normalizerRegistry)
+    ];
 }

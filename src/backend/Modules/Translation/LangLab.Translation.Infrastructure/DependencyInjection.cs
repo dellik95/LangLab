@@ -37,7 +37,10 @@ public static class DependencyInjection
             .Bind(configuration.GetSection(TranslationOptions.SectionName));
         services.AddSingleton<ITranslationExecutionOptions>(sp => sp.GetRequiredService<IOptions<TranslationOptions>>().Value);
 
-        services.AddSingleton<ITranslationEndpointPolicy, TranslationEndpoints>();
+        services.AddSingleton<ITranslationProviderPolicyStrategy, AzureTranslationEndpointPolicy>();
+        services.AddSingleton<ITranslationProviderPolicyStrategy, GoogleTranslationEndpointPolicy>();
+        services.AddSingleton<ITranslationEndpointPolicy>(sp =>
+            new TranslationEndpoints(sp.GetServices<ITranslationProviderPolicyStrategy>()));
         services.AddScoped<TranslationAuditDispatcher>();
         services.AddHostedService<TranslationAuditWorker>();
         services.AddScoped<ITranslationAdministrationStore, TranslationAdministrationStore>();

@@ -26,7 +26,18 @@ public static class DependencyInjection
     {
         services.AddSingleton<ITextNormalizer, SpanishTextNormalizer>();
         services.AddSingleton<LanguageNormalizerRegistry>();
-        services.AddSingleton<ExerciseGradingService>();
+        services.AddSingleton<IExerciseGradingStrategy, MultipleChoiceGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, TrueFalseGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, ReadingComprehensionGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, FillInBlankGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, TranslationGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, DictationGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, ErrorCorrectionGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, WordOrderGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, MatchingGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, ConjugationGradingStrategy>();
+        services.AddSingleton<ExerciseGradingService>(sp =>
+            new ExerciseGradingService(sp.GetServices<IExerciseGradingStrategy>()));
         services.AddScoped<TargetLanguageValidator>();
         services.AddScoped<SearchAdminCoursesQueryHandler>();
         services.AddScoped<GetAdminCourseQueryHandler>();

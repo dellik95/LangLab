@@ -29,10 +29,18 @@ public static class DependencyInjection
         services.AddHttpClient(SpeechAudioProvider.HttpClientName, (sp, client) =>
             client.Timeout = TimeSpan.FromSeconds(sp.GetRequiredService<IOptions<SpeechOptions>>().Value.TimeoutSeconds));
         services.AddSingleton<ISpeechAvailabilityCache, SpeechAvailabilityCache>();
-        services.AddScoped<ISpeechAudioProvider, SpeechAudioProvider>();
+        services.AddSingleton<ISpeechProviderStrategy, DisabledSpeechProviderStrategy>();
+        services.AddSingleton<ISpeechProviderStrategy, OpenAiCompatibleSpeechProviderStrategy>();
+        services.AddSingleton<ISpeechProviderStrategy, AzureSpeechProviderStrategy>();
+        services.AddSingleton<ISpeechProviderStrategyResolver, SpeechProviderStrategyResolver>();
+        services.AddScoped<ISpeechAudioProvider>(sp =>
+            new SpeechAudioProvider(sp.GetRequiredService<ISpeechProviderStrategyResolver>()));
         services.AddSingleton<ISpeechBlobStore, AzureSpeechBlobStore>();
         services.AddScoped<ISpeechAudioCacheStore, SpeechAudioCacheStore>();
-        services.AddScoped<IModuleDependencyHealthProbe, SpeechDependencyHealthProbe>();
+        services.AddScoped<IModuleDependencyHealthProbe>(sp =>
+            new SpeechDependencyHealthProbe(
+                sp.GetRequiredService<IOptions<SpeechOptions>>(),
+                sp.GetRequiredService<ISpeechProviderStrategyResolver>()));
         services.AddScoped<IDataRetentionHandler, SpeechDataRetentionHandler>();
         services.AddSpeechApplication();
 

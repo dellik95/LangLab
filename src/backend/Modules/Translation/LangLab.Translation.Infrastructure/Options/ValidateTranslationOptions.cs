@@ -1,11 +1,11 @@
 using LangLab.Translation.Application.Features.Translation;
-using LangLab.Translation.Domain.Constants;
 using LangLab.Translation.Infrastructure.Translation;
 using Microsoft.Extensions.Options;
 
 namespace LangLab.Translation.Infrastructure.Options;
 
-internal sealed class ValidateTranslationOptions : IValidateOptions<TranslationOptions>
+internal sealed class ValidateTranslationOptions(
+    IEnumerable<ITranslationProviderPolicyStrategy> providerPolicies) : IValidateOptions<TranslationOptions>
 {
     public ValidateOptionsResult Validate(string? name, TranslationOptions options)
     {
@@ -26,16 +26,17 @@ internal sealed class ValidateTranslationOptions : IValidateOptions<TranslationO
             errors.AddError("Translation:TicketWaitMaxSeconds must be between 1 and 60.");
         if (options.AttemptRecoveryCutoffSeconds is < 30 or > 3600)
             errors.AddError("Translation:AttemptRecoveryCutoffSeconds must be between 30 and 3600.");
-        if (!string.IsNullOrWhiteSpace(options.Google.Project) && options.Google.Location != GoogleTranslationOptions.EuLocation)
-            errors.AddError("Translation:Google:Location must match the supported EU location.");
-        if (!TranslationEndpoints.RegionAllowed(TranslationProviderNames.Azure, options.Azure.Region))
-            errors.AddError("Translation:Azure:Region must match an allowed EU region.");
-        foreach (var direction in options.Azure.Directions.Concat(options.Google.Directions))
+
+        foreach (var policy in providerPolicies)
         {
-            var pair = direction?.Split('>');
-            if (pair is not [var source, var target] || source == target ||
-                !TranslationGeneration.IsLanguageCode(source) || !TranslationGeneration.IsLanguageCode(target))
-                errors.AddError("Translation directions must use two distinct language codes, e.g. es>uk.");
+            policy.ValidateOptions(options, errors);
+            foreach (var direction in policy.GetDirections(options))
+            {
+                var pair = direction?.Split('>');
+                if (pair is not [var source, var target] || source == target ||
+                    !TranslationGeneration.IsLanguageCode(source) || !TranslationGeneration.IsLanguageCode(target))
+                    errors.AddError("Translation directions must use two distinct language codes, e.g. es>uk.");
+            }
         }
 
         return errors.Build();

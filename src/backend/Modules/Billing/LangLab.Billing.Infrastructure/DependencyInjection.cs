@@ -59,19 +59,23 @@ public static class DependencyInjection
         services.AddHostedService<BillingPlanWorker>();
         services.AddScoped<IDataRetentionHandler, BillingDataRetentionHandler>();
 
-        var useStripe = string.Equals(configuration[$"{BillingOptions.SectionName}:{nameof(BillingOptions.Provider)}"],
-            BillingProviders.Stripe, StringComparison.OrdinalIgnoreCase);
-        if (useStripe)
+        IPaymentProviderStrategy[] paymentStrategies =
+        [
+            new DisabledPaymentProviderStrategy(),
+            new StripePaymentProviderStrategy()
+        ];
+        foreach (var strategy in paymentStrategies)
         {
-            services.AddScoped<IPaymentGateway, StripePaymentGateway>();
-            services.AddScoped<IStripeEventSource, StripePaymentGateway>();
-            services.AddScoped<ReconcileStripeEventCommandHandler>();
-            services.AddHostedService<WebhookReconciliationWorker>();
+            services.AddSingleton(strategy);
         }
-        else
-        {
-            services.AddSingleton<IPaymentGateway, DisabledPaymentGateway>();
-        }
+
+        var paymentResolver = new PaymentProviderStrategyResolver(paymentStrategies);
+        services.AddSingleton<IPaymentProviderStrategyResolver>(paymentResolver);
+
+        var configuredProvider = configuration[$"{BillingOptions.SectionName}:{nameof(BillingOptions.Provider)}"];
+        var activeStrategy = paymentResolver.TryResolve(configuredProvider)
+            ?? paymentResolver.TryResolve(BillingOptions.Disabled)!;
+        activeStrategy.RegisterServices(services);
 
         return services;
     }
