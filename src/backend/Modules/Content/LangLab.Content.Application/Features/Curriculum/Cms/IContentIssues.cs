@@ -8,6 +8,8 @@ public interface IContentIssues : ILessonContext, ICmsChanges
 {
     Task AddIssueReportAsync(ContentIssueReport report, CancellationToken cancellationToken = default);
     Task<ContentIssueReport?> FindIssueReportByIdAsync(Guid issueId, CancellationToken cancellationToken = default);
+    Task AddIssueAttachmentAsync(ContentIssueAttachment attachment, CancellationToken cancellationToken = default);
+    Task<ContentIssueAttachment?> FindIssueAttachmentByIdAsync(Guid attachmentId, CancellationToken cancellationToken = default);
     Task<(IReadOnlyList<(ContentIssueReport Report, string LessonTitle, string CourseTitle)> Items, int TotalCount)> QueryIssueReportsAsync(
         ContentIssueStatus? status,
         string? targetLanguage,

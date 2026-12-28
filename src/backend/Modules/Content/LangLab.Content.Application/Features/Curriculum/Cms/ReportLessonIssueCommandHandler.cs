@@ -8,8 +8,7 @@ namespace LangLab.Content.Application.Features.Curriculum.Cms;
 
 public sealed class ReportLessonIssueCommandHandler(
     IContentIssues repository,
-    IClock clock,
-    IMediaLibrary? mediaLibrary = null)
+    IClock clock)
 {
     public async Task<Outcome<ContentIssueReportDto>> HandleAsync(
         Guid lessonId,
@@ -38,7 +37,7 @@ public sealed class ReportLessonIssueCommandHandler(
         {
             return (DomainFailure)ValidationFailure.ForField(
                 "attachmentMediaIds",
-                $"At most {ContentIssueAttachments.MaxAttachmentsPerReport} screenshots can be attached.");
+                $"At most {ContentIssueAttachments.MaxAttachmentsPerReport} images can be attached.");
         }
 
         var ctx = await repository.FindLessonWithContextAsync(lessonId, cancellationToken);
@@ -48,30 +47,22 @@ public sealed class ReportLessonIssueCommandHandler(
         }
 
         var attachments = new List<ContentIssueAttachmentDto>(attachmentIds.Length);
-        if (attachmentIds.Length > 0)
+        foreach (var attachmentId in attachmentIds)
         {
-            if (mediaLibrary is null)
+            var attachment = await repository.FindIssueAttachmentByIdAsync(attachmentId, cancellationToken);
+            if (attachment is null)
             {
-                return (DomainFailure)ValidationFailure.ForField("attachmentMediaIds", "Screenshot attachments are unavailable.");
+                return (DomainFailure)ValidationFailure.ForField(
+                    "attachmentMediaIds",
+                    "One or more attached images could not be found.");
             }
 
-            foreach (var mediaId in attachmentIds)
-            {
-                var asset = await mediaLibrary.FindMediaAssetByIdAsync(mediaId, cancellationToken);
-                if (asset is null || asset.Kind != MediaAssetKind.Image)
-                {
-                    return (DomainFailure)ValidationFailure.ForField(
-                        "attachmentMediaIds",
-                        "One or more attached screenshots could not be found or are not valid images.");
-                }
-
-                attachments.Add(new ContentIssueAttachmentDto(
-                    asset.Id,
-                    asset.PublicUrl,
-                    asset.FileName,
-                    asset.MimeType,
-                    asset.SizeBytes));
-            }
+            attachments.Add(new ContentIssueAttachmentDto(
+                attachment.Id,
+                $"{UploadIssueScreenshotCommandHandler.AttachmentUrlPrefix}{attachment.Id}",
+                attachment.FileName,
+                attachment.MimeType,
+                attachment.SizeBytes));
         }
 
         var (lesson, _, course) = ctx.Value;

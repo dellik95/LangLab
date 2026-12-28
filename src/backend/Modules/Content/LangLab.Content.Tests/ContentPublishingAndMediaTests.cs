@@ -66,6 +66,7 @@ public sealed class ContentPublishingAndMediaTests
         public List<MediaAsset> MediaAssets { get; } = [];
         public List<ContentImportJob> ImportJobs { get; } = [];
         public List<ContentIssueReport> IssueReports { get; } = [];
+        public List<ContentIssueAttachment> IssueAttachments { get; } = [];
 
         public Task<(Lesson Lesson, CourseModule Module, Course Course)?> FindLessonWithContextAsync(Guid lessonId, CancellationToken cancellationToken = default)
         {
@@ -127,6 +128,9 @@ public sealed class ContentPublishingAndMediaTests
         public Task AddIssueReportAsync(ContentIssueReport report, CancellationToken cancellationToken = default) { IssueReports.Add(report); return Task.CompletedTask; }
         public Task<ContentIssueReport?> FindIssueReportByIdAsync(Guid issueId, CancellationToken cancellationToken = default) =>
             Task.FromResult(IssueReports.FirstOrDefault(r => r.Id == issueId));
+        public Task AddIssueAttachmentAsync(ContentIssueAttachment attachment, CancellationToken cancellationToken = default) { IssueAttachments.Add(attachment); return Task.CompletedTask; }
+        public Task<ContentIssueAttachment?> FindIssueAttachmentByIdAsync(Guid attachmentId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(IssueAttachments.FirstOrDefault(a => a.Id == attachmentId));
         public Task<(IReadOnlyList<(ContentIssueReport Report, string LessonTitle, string CourseTitle)> Items, int TotalCount)> QueryIssueReportsAsync(ContentIssueStatus? status, string? targetLanguage, int page, int pageSize, CancellationToken cancellationToken = default)
         {
             var list = IssueReports.Select(r => (r, Lessons.FirstOrDefault(l => l.Id == r.LessonId)?.Title ?? "", Courses.FirstOrDefault()?.Title ?? "")).ToList();
@@ -370,8 +374,9 @@ public sealed class ContentPublishingAndMediaTests
         repo.Modules.Add(module);
         repo.Lessons.Add(lesson);
 
-        var uploadHandler = new UploadIssueScreenshotCommandHandler(repo, repo, clock);
-        var reportHandler = new ReportLessonIssueCommandHandler(repo, clock, repo);
+        var uploadHandler = new UploadIssueScreenshotCommandHandler(repo, clock);
+        var getAttachmentHandler = new GetIssueAttachmentQueryHandler(repo);
+        var reportHandler = new ReportLessonIssueCommandHandler(repo, clock);
 
         // PNG and GIF are both accepted as issue detail images
         byte[] pngBytes = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x01];
@@ -380,9 +385,17 @@ public sealed class ContentPublishingAndMediaTests
 
         var pngDto = Assert.IsType<ContentIssueAttachmentDto>((await uploadHandler.HandleAsync(lesson.Id, pngBytes, "diagram.png", "image/png", userId)).Value);
         Assert.Equal("image/png", pngDto.MimeType);
+        Assert.StartsWith("/api/content/issue-attachments/", pngDto.Url);
 
         var gifDto = Assert.IsType<ContentIssueAttachmentDto>((await uploadHandler.HandleAsync(lesson.Id, gifBytes, "animation.gif", "image/gif", userId)).Value);
         Assert.Equal("image/gif", gifDto.MimeType);
+
+        // Critical invariant: user issue attachments must NEVER enter the lesson Media Library
+        Assert.Empty(repo.MediaAssets);
+        Assert.Equal(2, repo.IssueAttachments.Count);
+
+        var servedPng = Assert.IsType<ContentIssueAttachment>((await getAttachmentHandler.HandleAsync(pngDto.MediaId)).Value);
+        Assert.Equal(pngBytes, servedPng.ContentBytes);
 
         // Non-image files (e.g. PDF) are rejected
         var pdfUpload = await uploadHandler.HandleAsync(lesson.Id, pdfBytes, "doc.pdf", "application/pdf", userId);

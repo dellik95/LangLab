@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261227214808_AddContentIssueAttachments";
+    public override string LastMigrationId => "20261228101557_SeparateContentIssueAttachments";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -270,6 +270,52 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CreatedAtUtc");
 
                 b.ToTable("ContentImportJobs", "content");
+            });
+
+        modelBuilder.Entity("LangLab.Content.Domain.Entities.ContentIssueAttachment", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<byte[]>("ContentBytes")
+                    .IsRequired()
+                    .HasColumnType("varbinary(max)");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("FileName")
+                    .IsRequired()
+                    .HasMaxLength(255)
+                    .HasColumnType("nvarchar(255)");
+
+                b.Property<Guid>("LessonId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("MimeType")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("Sha256")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<long>("SizeBytes")
+                    .HasColumnType("bigint");
+
+                b.Property<Guid>("UploadedBy")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CreatedAtUtc");
+
+                b.HasIndex("LessonId");
+
+                b.ToTable("ContentIssueAttachments", "content");
             });
 
         modelBuilder.Entity("LangLab.Content.Domain.Entities.ContentIssueReport", b =>

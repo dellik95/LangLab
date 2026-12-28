@@ -222,6 +222,19 @@ public sealed class CmsRepository(
         return dbContext.ContentIssueReports.FirstOrDefaultAsync(r => r.Id == issueId, cancellationToken);
     }
 
+    public Task AddIssueAttachmentAsync(ContentIssueAttachment attachment, CancellationToken cancellationToken = default)
+    {
+        dbContext.ContentIssueAttachments.Add(attachment);
+        return Task.CompletedTask;
+    }
+
+    public Task<ContentIssueAttachment?> FindIssueAttachmentByIdAsync(Guid attachmentId, CancellationToken cancellationToken = default)
+    {
+        return dbContext.ContentIssueAttachments
+            .AsNoTracking()
+            .FirstOrDefaultAsync(a => a.Id == attachmentId, cancellationToken);
+    }
+
     public async Task<(IReadOnlyList<(ContentIssueReport Report, string LessonTitle, string CourseTitle)> Items, int TotalCount)> QueryIssueReportsAsync(
         ContentIssueStatus? status,
         string? targetLanguage,

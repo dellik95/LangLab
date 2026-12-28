@@ -8,9 +8,10 @@ namespace LangLab.Content.Application.Features.Curriculum.Cms;
 
 public sealed class UploadIssueScreenshotCommandHandler(
     IContentIssues issuesRepository,
-    IMediaLibrary mediaLibrary,
     IClock clock)
 {
+    public const string AttachmentUrlPrefix = "/api/content/issue-attachments/";
+
     public async Task<Outcome<ContentIssueAttachmentDto>> HandleAsync(
         Guid lessonId,
         byte[] fileBytes,
@@ -46,43 +47,25 @@ public sealed class UploadIssueScreenshotCommandHandler(
         }
 
         var id = Guid.CreateVersion7();
-        var ext = scan.DetectedMimeType switch
-        {
-            "image/png" => ".png",
-            "image/jpeg" => ".jpg",
-            "image/webp" => ".webp",
-            "image/gif" => ".gif",
-            _ => ".png"
-        };
-        var storageKey = $"issue-attachments/{clock.UtcNow:yyyy/MM}/{id:N}{ext}";
-        var publicUrl = $"/api/media/{id}";
-
-        var asset = MediaAsset.Create(
+        var attachment = ContentIssueAttachment.Create(
             id: id,
-            storageKey: storageKey,
-            publicUrl: publicUrl,
+            lessonId: lessonId,
             fileName: safeFileName,
             mimeType: scan.DetectedMimeType,
             sizeBytes: fileBytes.LongLength,
             sha256: scan.Sha256,
-            kind: MediaAssetKind.Image,
-            altText: $"Issue attachment for {lessonCtx.Value.Lesson.Title}",
-            language: lessonCtx.Value.Course.TargetLanguage.Value,
-            transcriptText: null,
-            subtitlesVtt: null,
-            scanStatus: MediaScanStatus.Clean,
+            contentBytes: fileBytes,
             uploadedBy: uploadedBy,
-            createdAtUtc: clock.UtcNow,
-            imageBase64: Convert.ToBase64String(fileBytes));
+            createdAtUtc: clock.UtcNow);
 
-        await mediaLibrary.AddMediaAssetAsync(asset, cancellationToken);
-        await mediaLibrary.SaveChangesAsync(cancellationToken);
+        await issuesRepository.AddIssueAttachmentAsync(attachment, cancellationToken);
+        await issuesRepository.SaveChangesAsync(cancellationToken);
 
         return new ContentIssueAttachmentDto(
-            asset.Id,
-            asset.PublicUrl,
-            asset.FileName,
-            asset.MimeType,
-            asset.SizeBytes);
+            attachment.Id,
+            $"{AttachmentUrlPrefix}{attachment.Id}",
+            attachment.FileName,
+            attachment.MimeType,
+            attachment.SizeBytes);
     }
 }

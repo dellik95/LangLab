@@ -20,6 +20,7 @@ public sealed class AdminContentOpsEndpoints : IEndpoint
     public const string ContentReportByIdRoute = "/api/admin/content/reports/{reportId:guid}";
     public const string StudentLessonReportRoute = "/api/lessons/{lessonId:guid}/reports";
     public const string StudentLessonReportScreenshotRoute = "/api/lessons/{lessonId:guid}/reports/screenshots";
+    public const string IssueAttachmentBinaryRoute = "/api/content/issue-attachments/{attachmentId:guid}";
 
     public void MapEndpoint(IEndpointRouteBuilder app) => MapAdminContentOpsEndpoints(app);
 
@@ -143,6 +144,25 @@ public sealed class AdminContentOpsEndpoints : IEndpoint
         .WithName("UploadLessonIssueScreenshot")
         .WithTags(ApiTags.AdminContentOps)
         .Produces<ContentIssueAttachmentDto>(StatusCodes.Status201Created);
+
+        // Serve user-uploaded issue attachment images (kept completely separate from the lesson Media Library)
+        app.MapGet(IssueAttachmentBinaryRoute, async (
+            Guid attachmentId,
+            GetIssueAttachmentQueryHandler handler,
+            HttpContext httpContext,
+            CancellationToken ct) =>
+        {
+            var outcome = await handler.HandleAsync(attachmentId, ct);
+            return outcome.ToHttpResult(httpContext, attachment =>
+            {
+                httpContext.Response.Headers.CacheControl = "private, max-age=86400";
+                httpContext.Response.Headers["X-Content-Type-Options"] = "nosniff";
+                return Results.File(attachment.ContentBytes, attachment.MimeType);
+            });
+        })
+        .AllowAnonymous()
+        .WithName("GetContentIssueAttachmentBinary")
+        .WithTags(ApiTags.AdminContentOps);
 
         // Student endpoint (#87 [H04]): Report typo / translation error in a lesson
         app.MapPost(StudentLessonReportRoute, async (

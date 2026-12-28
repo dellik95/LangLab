@@ -50,6 +50,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
     public DbSet<ContentImportJob> ContentImportJobs => Set<ContentImportJob>();
     public DbSet<ContentIssueReport> ContentIssueReports => Set<ContentIssueReport>();
+    public DbSet<ContentIssueAttachment> ContentIssueAttachments => Set<ContentIssueAttachment>();
     public DbSet<CustomBlockTemplate> CustomBlockTemplates => Set<CustomBlockTemplate>();
     public DbSet<ContentCategory> ContentCategories => Set<ContentCategory>();
     public DbSet<ContentTag> ContentTags => Set<ContentTag>();
@@ -106,6 +107,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.ApplyConfiguration(new MediaAssetConfiguration());
         modelBuilder.ApplyConfiguration(new ContentImportJobConfiguration());
         modelBuilder.ApplyConfiguration(new ContentIssueReportConfiguration());
+        modelBuilder.ApplyConfiguration(new ContentIssueAttachmentConfiguration());
         modelBuilder.ApplyConfiguration(new CustomBlockTemplateConfiguration());
         modelBuilder.ApplyConfiguration(new ContentCategoryConfiguration());
         modelBuilder.ApplyConfiguration(new ContentTagConfiguration());
