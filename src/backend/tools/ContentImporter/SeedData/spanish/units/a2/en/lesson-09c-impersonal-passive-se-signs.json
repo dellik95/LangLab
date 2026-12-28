@@ -1,0 +1,683 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Use <strong>impersonal <code>se</code></strong> (<code>se + 3rd-person singular</code>) fluently to talk about customs, general rules, and everyday questions without naming a specific subject (<code>En España se cena tarde</code>, <code>¿Cómo se dice…?</code>, <code>¿Se puede pagar con tarjeta?</code>).",
+    "Master singular vs. plural verb agreement in <strong>passive <code>se</code> (Pasiva Refleja)</strong>: singular with singular nouns (<code>Se alquila piso</code>, <code>Se habla español</code>) vs. plural with plural nouns (<code>Se alquilan pisos</code>, <code>Se venden entradas</code>, <code>Se aceptan tarjetas</code>).",
+    "Decode authentic Spanish street signs, shop window notices, and museum rules on sight (<code>Se prohíbe fumar</code>, <code>Se busca dependiente</code>, <code>No se admiten devoluciones</code>, <code>Se ruega silencio</code>).",
+    "Navigate everyday situations in Zaragoza (the Basilica of El Pilar, El Tubo tapas quarter, museum etiquette, and local shops)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Impersonal & Passive 'SE': Singular vs. Plural on Street Signs & in Speech",
+      "notes": [
+        "Walk down any street in Zaragoza, Madrid, or Valencia and the tiny word <strong><code>se</code></strong> jumps out from every storefront! <code>Se vende piso</code> ('Apartment for sale'), <code>Se venden entradas</code> ('Tickets sold here'), <code>Se habla inglés</code> ('English spoken'), <code>No se permite hacer fotos</code> ('Photos not allowed'). Why does Spanish love <code>se</code> so much? Because it expresses 'people do / one does / is done' whenever the specific doer is unknown or irrelevant!",
+        "<strong>1. Impersonal <code>se</code> (ALWAYS 3rd-person SINGULAR!):</strong> used with verbs that have no direct noun object (<code>vivir, comer, cenar, llegar, entrar, poder</code>) or with people introduced by personal <code>a</code>: <code>En España se cena tarde</code> ('In Spain people eat dinner late'), <code>Aquí se vive muy bien</code> ('Life is great here'), <code>¿Cómo se va al Pilar?</code> ('How do you get to El Pilar?'), <code>¿Se puede pagar con tarjeta?</code> ('Can one pay by card?').",
+        "<strong>2. Passive <code>se</code> — Pasiva Refleja (SINGULAR vs. PLURAL agreement!):</strong> when a concrete <strong>thing / noun</strong> follows the verb (what is being sold, rented, spoken, or accepted), the verb <mark>MUST AGREE IN NUMBER</mark> with that noun! Singular noun → <strong>3rd-person singular</strong>: <code>Se alquila piso</code> ('Apartment for rent'), <code>Se vende coche</code>, <code>Se habla español</code>. Plural noun → <strong>3rd-person plural</strong>: <code>Se alquilan pisos</code> ('Apartments for rent'), <code>Se venden entradas</code> ('Tickets for sale'), <code>Se hablan tres idiomas</code> ('Three languages spoken'), <code>Se aceptan tarjetas</code> ('Cards accepted').",
+        "The 2-second check: look at what follows the verb. Is it a singular noun or a plural noun? <code>piso</code> (sg.) → <code>Se alquila</code>; <code>entradas</code> (pl.) → <code>Se venden</code>! And if an <strong>infinitive</strong> follows (<code>Se prohíbe fumar</code>, <code>¿Se puede pasar?</code>), the verb is ALWAYS singular!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Construction Type",
+            "Verb Agreement Rule",
+            "Spanish Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Impersonal se (customs / habits)",
+              "se + 3rd-person SINGULAR",
+              "En España se come a las dos y se cena tarde.",
+              "In Spain people have lunch at two and dinner late."
+            ],
+            [
+              "Impersonal se + infinitive",
+              "se + 3rd-person SINGULAR + inf.",
+              "¿Se puede pagar con tarjeta aquí?",
+              "Can you pay by card here?"
+            ],
+            [
+              "Language questions (¿Cómo se…?)",
+              "se + 3rd-person SINGULAR",
+              "¿Cómo se dice / se escribe esta palabra?",
+              "How do you say / spell this word?"
+            ],
+            [
+              "Passive se + SINGULAR noun",
+              "se + 3rd-person SG. + sg. noun",
+              "Se alquila piso céntrico. / Se habla español.",
+              "Central apartment for rent. / Spanish spoken."
+            ],
+            [
+              "Passive se + PLURAL noun",
+              "se + 3rd-person PL. + pl. noun",
+              "Se venden entradas. / Se arreglan zapatos.",
+              "Tickets sold here. / Shoes repaired."
+            ],
+            [
+              "Negative passive se",
+              "No se + sg. / pl.",
+              "No se admiten devoluciones ni mascotas.",
+              "No returns or pets allowed."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En Zaragoza se come de maravilla en el Tubo y se puede llegar a pie casi a todas partes.",
+          "In Zaragoza you eat wonderfully in El Tubo and you can walk almost everywhere.",
+          "",
+          "/en θaɾaˈɣoθa se ˈkome ðe maɾaˈβiʎa en el ˈtuβo i se ˈpweðe ʎeˈɣaɾ a ˈpje ˈkasi a ˈtoðas ˈpaɾtes/"
+        ],
+        [
+          "En esta tienda se vende cerámica de Aragón y se hacen envíos a toda Europa.",
+          "In this shop Aragonese ceramics are sold and deliveries are shipped all across Europe.",
+          "",
+          "/en ˈesta ˈtjenda se ˈβende θeˈɾamika ðe aɾaˈɣon i se ˈaθen emˈbios a ˈtoða ewˈɾopa/"
+        ],
+        [
+          "Perdone, ¿cómo se pronuncia «Aljafería» y dónde se compran las entradas?",
+          "Excuse me, how is 'Aljafería' pronounced and where do you buy tickets?",
+          "",
+          "/peɾˈðone ˈkomo se pɾoˈnunθja alxafeˈɾia i ˈdonde se ˈkompɾan las enˈtɾaðas/"
+        ],
+        [
+          "En la Basílica del Pilar se ruega silencio y no se permiten fotos durante la misa.",
+          "In the Basilica of El Pilar silence is kindly requested and photos are not allowed during mass.",
+          "",
+          "/en la βaˈsilika ðel piˈlaɾ se ˈrweɣa siˈlenθjo i no se peɾˈmiten ˈfotos duˈɾante la ˈmisa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "The #1 A2 Trap: '*Se vende entradas'!",
+        "body": "Because English often translates passive <code>se</code> with 'you/they sell…', learners forget to pluralize the verb! Lock in the pair: <code>Se vende una entrada</code> (singular) → <code>Se venden entradas</code> (plural!). Same for job ads: <code>Se busca camarero</code> (1 waiter) → <code>Se buscan camareros</code> (waiters wanted)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Signs and customs in Zaragoza: impersonal and passive se in real city life.",
+        "altText": "Spanish city signs illustrating impersonal and passive se"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Field Guide to Spanish Signs: Shops, Museums, Transit & Streets",
+      "notes": [
+        "Once you know <code>se</code>, Spain's entire visual landscape opens up! Shop doors and museum walls constantly use <code>admitir</code> (to allow/accept), <code>aceptar</code> (to accept), <code>permitir</code> (to permit), <code>prohibir</code> (to forbid), and formal <code>rogar</code> ('to kindly request': <code>Se ruega silencio</code>).",
+        "Notice how brief storefront notices drop articles completely: Spaniards post <code>Se alquila habitación</code>, <code>Se vende local</code>, <code>Se reparan móviles</code>, <code>Se necesitan profesores</code> (no <code>una / un / los</code>—that telegraphic punch is authentic sign style!).",
+        "Watch out for <strong>people preceded by personal <code>a</code></strong>: when impersonal <code>se</code> refers to people with <code>a</code> ('customers are treated well here'), the verb stays <strong>SINGULAR</strong>: <code>En este hotel se trata muy bien a los clientes</code> (never <code>*se tratan</code>!).",
+        "And keep the ultimate everyday key in your pocket: <code>¿Se puede + infinitivo?</code> ('Is it allowed to… / Can one…?') lets you ask polite permission anywhere in Spain: <code>¿Se puede pasar?</code> ('May I come in?'), <code>¿Se puede sentar aquí?</code> ('Can one sit here?'), <code>¿Se puede pagar en efectivo?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish Sign (ES)",
+            "Where You'll See It",
+            "Natural English Meaning (EN)",
+            "Singular / Plural"
+          ],
+          "rows": [
+            [
+              "Se prohíbe fumar / comer.",
+              "Transit, museums, hospitals",
+              "No smoking / No eating.",
+              "singular (+ infinitive)"
+            ],
+            [
+              "Se ruega silencio.",
+              "Cathedrals, libraries, theaters",
+              "Silence requested / Quiet please.",
+              "singular (el silencio)"
+            ],
+            [
+              "No se admiten devoluciones.",
+              "Shops (especially during sales)",
+              "No returns / No refunds.",
+              "plural (devoluciones)"
+            ],
+            [
+              "No se admiten perros / mascotas.",
+              "Restaurants, supermarkets",
+              "No dogs / pets allowed.",
+              "plural (perros)"
+            ],
+            [
+              "Se aceptan tarjetas.",
+              "Cafés, taxis, boutiques",
+              "Cards accepted.",
+              "plural (tarjetas)"
+            ],
+            [
+              "Se alquila piso / Se venden plazas de garaje.",
+              "Apartment balconies",
+              "Flat to rent / Parking spaces for sale.",
+              "singular vs. plural!"
+            ],
+            [
+              "Se busca dependiente / Se necesitan camareros.",
+              "Shop & bar windows",
+              "Shop assistant wanted / Waiters needed.",
+              "singular vs. plural!"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Se puede entrar al Palacio de la Aljafería gratis los domingos? — Sí, el primer domingo de cada mes no se paga entrada.",
+          "Can you enter the Aljafería Palace for free on Sundays? — Yes, on the first Sunday of every month there's no admission fee.",
+          "",
+          "/se ˈpweðe enˈtɾaɾ al paˈlaθjo ðe la alxafeˈɾia ˈɣɾatis loz ðoˈmiŋɡos ˈsi el pɾiˈmeɾ ðoˈmiŋɡo ðe ˈkaða ˈmez no se ˈpaɣa enˈtɾaða/"
+        ],
+        [
+          "En aquel escaparate pone «Se buscan profesores de inglés» y justo al lado «Se reparan bicicletas».",
+          "That shop window says 'English teachers wanted' and right next door 'Bicycles repaired'.",
+          "",
+          "/en aˈkel eskapaˈɾate ˈpone se ˈβuskam pɾofeˈsoɾez ðe iŋˈɡles i ˈxusto al ˈlaðo se reˈpaɾam biθiˈkletas/"
+        ],
+        [
+          "¿Qué se hace tradicionalmente en Zaragoza durante las Fiestas del Pilar?",
+          "What do people traditionally do in Zaragoza during the Fiestas del Pilar?",
+          "",
+          "/ˈke se ˈaθe tɾaðiθjonalˈmente en θaɾaˈɣoθa ðʊˈɾante las ˈfjestaz ðel piˈlaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Why Spaniards Say 'En el cartel pone…'",
+        "body": "To quote what a sign, label, or menu says, Spaniards almost never say <code>*está escrito</code>—they use <code>pone</code> ('it says'): <code>En el cartel pone «Se ruega no tocar»</code> ('The sign says: Please do not touch')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Signs, Rules, Services & Zaragoza",
+      "notes": [
+        "Learn 15 high-frequency verbs and nouns found on real Spanish street signs, rental ads, and shop windows across Zaragoza and all of Spain.",
+        "Watch the spelling of <code>prohibir</code>: in the 3rd person Presente it takes a tilde on <code>í</code> — <code>Se prohíbe</code> (sg.) / <code>Se prohíben</code> (pl.)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "alquilar",
+              "to rent / to let",
+              "verb (-ar)",
+              "/alkiˈlaɾ/",
+              "Se alquila piso luminoso cerca del Ebro."
+            ],
+            [
+              "vender",
+              "to sell",
+              "verb (-er)",
+              "/benˈdeɾ/",
+              "Aquí se venden dulces típicos de Aragón."
+            ],
+            [
+              "prohibir (se prohíbe)",
+              "to prohibit, forbid",
+              "verb (-ir)",
+              "/pɾoiˈβiɾ/",
+              "Se prohíbe el paso a personas no autorizadas."
+            ],
+            [
+              "permitir",
+              "to permit, allow",
+              "verb (-ir)",
+              "/peɾmiˈtiɾ/",
+              "No se permiten mochilas grandes en la sala."
+            ],
+            [
+              "admitir",
+              "to allow, accept (returns/pets)",
+              "verb (-ir)",
+              "/aðmiˈtiɾ/",
+              "No se admiten cambios sin el tique."
+            ],
+            [
+              "aceptar",
+              "to accept (cards, payments)",
+              "verb (-ar)",
+              "/aθepˈtaɾ/",
+              "Se aceptan tarjetas de crédito y débito."
+            ],
+            [
+              "rogar (se ruega)",
+              "to kindly request (formal)",
+              "verb (-ar)",
+              "/roˈɣaɾ/",
+              "Se ruega guardar silencio en la basílica."
+            ],
+            [
+              "reparar / arreglar",
+              "to repair, fix",
+              "verb (-ar)",
+              "/repaˈɾaɾ/",
+              "En esta calle se arreglan relojes antiguos."
+            ],
+            [
+              "la devolución",
+              "return, refund (shopping)",
+              "noun (f.)",
+              "/deβoluˈθjon/",
+              "Se admiten devoluciones durante quince días."
+            ],
+            [
+              "el tique / el recibo",
+              "receipt",
+              "noun (m.)",
+              "/ˈtike/",
+              "Sin tique no se cambia la ropa."
+            ],
+            [
+              "el cartel / el letrero",
+              "sign, notice, poster",
+              "noun (m.)",
+              "/kaɾˈtel/",
+              "Mira lo que pone en ese cartel."
+            ],
+            [
+              "el escaparate",
+              "shop window",
+              "noun (m.)",
+              "/eskapaˈɾate/",
+              "En el escaparate pone «Se busca dependiente»."
+            ],
+            [
+              "la mascota",
+              "pet",
+              "noun (f.)",
+              "/masˈkota/",
+              "En esta cafetería sí se admiten mascotas."
+            ],
+            [
+              "el dependiente / la dependienta",
+              "shop assistant, salesclerk",
+              "noun (m./f.)",
+              "/depenˈdjente/",
+              "Se necesita dependienta con idiomas."
+            ],
+            [
+              "la basílica",
+              "basilica",
+              "noun (f.)",
+              "/baˈsilika/",
+              "La Basílica del Pilar es el símbolo de Zaragoza."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spelling Watch: 'el tique' & 'se prohíbe'",
+        "body": "In Spain, a store receipt is everyday <code>el tique</code> (also often spelled <code>ticket</code>). And in <code>se prohíbe</code>, never drop the silent <code>h</code> or the tilde on <code>í</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Strolling Through Zaragoza — Signs, El Pilar & El Tubo",
+      "notes": [
+        "Oleh is visiting Zaragoza for the first time with his local friend Beatriz. As they explore Plaza del Pilar and the historic El Tubo tapas alleys, watch how singular and plural <code>se</code> constructions appear on real signs and in natural Spanish speech!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Oleh",
+          "target": "¡Qué bonita es la Plaza del Pilar, Beatriz! Oye, ¿se puede entrar gratis a la Basílica del Pilar?",
+          "translation": "Plaza del Pilar is so gorgeous, Beatriz! Hey, can you enter the Basilica of El Pilar for free?",
+          "note": "Impersonal <code>¿se puede entrar…?</code> (always singular + infinitive)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, la entrada a la basílica es gratuita, pero para subir a la torre en ascensor se compran entradas en la puerta de al lado.",
+          "translation": "Yes, entry to the basilica is free, though to take the elevator up the tower, tickets are bought at the door next to it.",
+          "note": "PLURAL passive <code>se</code>: <code>se compran entradas</code>!"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Mira ese cartel en la entrada: pone «Se ruega silencio» y «No se permiten fotos con flash». Qué claro está todo.",
+          "translation": "Look at that sign at the entrance: it says 'Silence requested' and 'Flash photos not allowed'. Everything is super clear.",
+          "note": "Number contrast: <code>Se ruega silencio</code> (sg.) vs. <code>No se permiten fotos</code> (pl.) + <code>pone</code>!"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Claro. Y después de la visita, ¿dónde te apetece comer? Aquí en Zaragoza se tapea genial por la zona del Tubo.",
+          "translation": "Sure. And after the visit, where do you feel like eating? Here in Zaragoza you can get amazing tapas around El Tubo.",
+          "note": "Impersonal <code>se tapea</code> (from Spain's verb <code>tapear</code> — to go for tapas!)."
+        },
+        {
+          "speaker": "Oleh",
+          "target": "¡Me encanta la idea! Por cierto, mira ese edificio antiguo junto al Ebro: pone «Se alquila piso» en el tercero y «Se venden plazas de garaje» abajo.",
+          "translation": "Love the idea! By the way, look at that historic building by the Ebro: it says 'Flat for rent' on the third floor and 'Parking spaces for sale' downstairs.",
+          "note": "Classic street-sign pair: <code>Se alquila piso</code> (sg.) vs. <code>Se venden plazas</code> (pl.)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, en esta zona se vive muy bien; además, casi todo está cerca y se va a pie a cualquier sitio.",
+          "translation": "Yes, life is wonderful in this neighborhood; besides, almost everything is close and you can walk anywhere.",
+          "note": "Impersonal <code>se vive</code> and <code>se va</code> (always singular)."
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Oye, en esta pastelería pone «Se elaboran adoquines del Pilar». ¿Cómo se come un «adoquín»? ¡Suena a piedra de la calle!",
+          "translation": "Hey, this pastry shop says 'Adoquines del Pilar made here'. How do you eat a 'cobblestone'? It sounds like a paving stone!",
+          "note": "<code>Se elaboran adoquines</code> (pl.) + <code>¿Cómo se come…?</code> (sg.)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "¡Jaja, no te asustes! Son caramelos tradicionales gigantes de Zaragoza; normalmente se parten en trocitos. ¿Entramos a comprar unos para tu familia?",
+          "translation": "Haha, don't worry! They're giant traditional Zaragoza hard candies; usually you break them into pieces. Shall we pop in and buy some for your family?",
+          "note": "<code>se parten</code> (pl., matching <code>caramelos</code>)."
+        },
+        {
+          "speaker": "Oleh",
+          "target": "¡Sí! Mira, en la puerta pone «Se aceptan tarjetas» y «Se admiten mascotas». ¡Qué simpática es Zaragoza!",
+          "translation": "Yes! Look, the door says 'Cards accepted' and 'Pets welcome'. Zaragoza is so friendly!",
+          "note": "Two plural shop notices: <code>Se aceptan tarjetas</code>, <code>Se admiten mascotas</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Zaragoza: El Pilar, El Tubo & Giant 'Cobblestone' Candies",
+        "body": "Zaragoza is the capital of Aragon on the mighty Ebro River. Its landmarks include the Baroque <code>Basílica del Pilar</code> (with frescoes by Francisco de Goya), the bustling tapas labyrinth <code>El Tubo</code>, and a quirky local souvenir: <code>adoquines del Pilar</code>—giant cobblestone-shaped hard candies wrapped in traditional Aragonese <em>jota</em> verses."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "se habla español",
+      "se cena tarde",
+      "¿cómo se dice…?",
+      "¿se puede pagar…?",
+      "se alquila piso",
+      "se venden entradas",
+      "se prohíbe fumar",
+      "se ruega silencio",
+      "se aceptan tarjetas",
+      "no se admiten devoluciones",
+      "se buscan camareros",
+      "en el cartel pone"
+    ],
+    "gaps": [
+      {
+        "prompt": "En esta librería del centro ___ libros en español, inglés y francés. (vender)",
+        "solution": "se venden",
+        "accepted": [
+          "se venden"
+        ],
+        "hint": "The noun <code>libros</code> is PLURAL → passive <code>se</code> + 3rd-person plural!",
+        "explanation": "The verb agrees with plural <code>libros</code>: <code>se venden libros</code>."
+      },
+      {
+        "prompt": "En el cartel del balcón pone: «___ piso de dos habitaciones cerca del río Ebro.» (alquilar)",
+        "solution": "Se alquila",
+        "accepted": [
+          "Se alquila",
+          "se alquila"
+        ],
+        "hint": "The noun <code>piso</code> is SINGULAR → passive <code>se</code> + 3rd-person singular!",
+        "explanation": "Singular agreement with <code>piso</code>: <code>Se alquila piso</code>."
+      },
+      {
+        "prompt": "Perdone, ¿___ pagar con tarjeta en este bar del Tubo? (poder)",
+        "solution": "se puede",
+        "accepted": [
+          "se puede"
+        ],
+        "hint": "Impersonal permission question ('can one…?'): <code>se</code> + singular <code>poder</code>.",
+        "explanation": "Before an infinitive (<code>pagar</code>), impersonal <code>se</code> is always singular: <code>¿se puede pagar?</code>"
+      },
+      {
+        "prompt": "En España normalmente ___ entre las nueve y las diez de la noche. (cenar)",
+        "solution": "se cena",
+        "accepted": [
+          "se cena"
+        ],
+        "hint": "Impersonal general custom (always 3rd-person singular!).",
+        "explanation": "General custom without a named subject: <code>se cena</code> ('people have dinner')."
+      },
+      {
+        "prompt": "Lo siento, señora, en época de rebajas no ___ devoluciones sin tique. (admitir)",
+        "solution": "se admiten",
+        "accepted": [
+          "se admiten"
+        ],
+        "hint": "The noun <code>devoluciones</code> is PLURAL → <code>se</code> + 3rd-person plural of <code>admitir</code>!",
+        "explanation": "Plural agreement with <code>devoluciones</code>: <code>no se admiten devoluciones</code>."
+      },
+      {
+        "prompt": "En el interior de la Basílica del Pilar ___ guardar silencio y no hacer fotos con flash. (rogar)",
+        "solution": "se ruega",
+        "accepted": [
+          "se ruega"
+        ],
+        "hint": "Classic polite sign formula from <code>rogar (o → ue)</code> in the singular.",
+        "explanation": "Before infinitive <code>guardar</code>, use singular <code>se ruega</code> ('kindly requested')."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "In Spain people usually have dinner late.",
+        "solution": "En España normalmente se cena tarde.",
+        "accepted": [
+          "En España normalmente se cena tarde.",
+          "En España se cena tarde normalmente.",
+          "Normalmente en España se cena tarde."
+        ],
+        "hint": "Impersonal <code>se cena</code> (3rd-person singular).",
+        "explanation": "General cultural habits use impersonal singular <code>se</code>: <code>se cena tarde</code>."
+      },
+      {
+        "prompt": "How do you spell this word in Spanish?",
+        "solution": "¿Cómo se escribe esta palabra en español?",
+        "accepted": [
+          "¿Cómo se escribe esta palabra en español?",
+          "¿Cómo se escribe esa palabra en español?"
+        ],
+        "hint": "Everyday formula <code>¿Cómo se escribe…?</code>",
+        "explanation": "Singular agreement with <code>esta palabra</code>: <code>¿Cómo se escribe esta palabra en español?</code>"
+      },
+      {
+        "prompt": "Can you pay by card here?",
+        "solution": "¿Se puede pagar con tarjeta aquí?",
+        "accepted": [
+          "¿Se puede pagar con tarjeta aquí?",
+          "¿Aquí se puede pagar con tarjeta?"
+        ],
+        "hint": "Universal question <code>¿Se puede pagar con tarjeta…?</code>",
+        "explanation": "Impersonal <code>se puede + infinitivo</code> is Spain's go-to way to ask about rules."
+      },
+      {
+        "prompt": "An apartment is for rent downtown and tickets are sold at the box office.",
+        "solution": "Se alquila piso en el centro y se venden entradas en la taquilla.",
+        "accepted": [
+          "Se alquila piso en el centro y se venden entradas en la taquilla.",
+          "Se alquila un piso en el centro y se venden entradas en la taquilla.",
+          "Se alquila piso en el centro y se venden las entradas en la taquilla."
+        ],
+        "hint": "Number contrast: <code>Se alquila piso</code> (sg.) vs. <code>se venden entradas</code> (pl.!).",
+        "explanation": "Textbook agreement test: <code>piso → se alquila</code>, <code>entradas → se venden</code>."
+      },
+      {
+        "prompt": "Smoking is forbidden in this museum and pets are not allowed.",
+        "solution": "En este museo se prohíbe fumar y no se admiten mascotas.",
+        "accepted": [
+          "En este museo se prohíbe fumar y no se admiten mascotas.",
+          "En este museo está prohibido fumar y no se admiten mascotas.",
+          "En este museo se prohíbe fumar y no se permiten mascotas."
+        ],
+        "hint": "<code>se prohíbe fumar</code> (sg. + inf., remember the tilde!) and <code>no se admiten mascotas</code> (pl.!).",
+        "explanation": "<code>se prohíbe</code> (tilde on <code>í</code>!) before an infinitive, and <code>se admiten</code> with plural <code>mascotas</code>."
+      },
+      {
+        "prompt": "Spanish is spoken in this shop and cards are accepted.",
+        "solution": "En esta tienda se habla español y se aceptan tarjetas.",
+        "accepted": [
+          "En esta tienda se habla español y se aceptan tarjetas.",
+          "En esta tienda se habla español y se admiten tarjetas."
+        ],
+        "hint": "<code>español</code> (sg.) → <code>se habla</code>; <code>tarjetas</code> (pl.) → <code>se aceptan</code>!",
+        "explanation": "Accurate agreement in both halves: <code>se habla español</code> (sg.) + <code>se aceptan tarjetas</code> (pl.)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Impersonal & Passive 'SE' (Singular vs. Plural)",
+      "items": [
+        {
+          "term": "Impersonal se (ALWAYS SINGULAR!)",
+          "meaning": "En España se cena tarde · Aquí se vive bien · ¿Se puede pasar?"
+        },
+        {
+          "term": "Language questions with se",
+          "meaning": "¿Cómo se dice…? · ¿Cómo se escribe…? · ¿Cómo se pronuncia…?"
+        },
+        {
+          "term": "Passive se + SINGULAR",
+          "meaning": "Se habla español · Se alquila piso · Se busca camarero"
+        },
+        {
+          "term": "Passive se + PLURAL",
+          "meaning": "Se venden entradas · Se alquilan pisos · Se hablan tres idiomas"
+        },
+        {
+          "term": "se + a + people (SINGULAR!)",
+          "meaning": "Aquí se trata muy bien a los clientes (never *se tratan!)"
+        },
+        {
+          "term": "En el cartel pone…",
+          "meaning": "The sign says… (idiomatic Spain Spanish)"
+        }
+      ]
+    },
+    {
+      "title": "Spanish Street Signs & Shop Notices",
+      "items": [
+        {
+          "term": "Se prohíbe fumar / comer",
+          "meaning": "No smoking / No eating (tilde on í!)"
+        },
+        {
+          "term": "Se ruega silencio",
+          "meaning": "Silence kindly requested"
+        },
+        {
+          "term": "Se aceptan tarjetas",
+          "meaning": "Credit/debit cards accepted"
+        },
+        {
+          "term": "No se admiten devoluciones / mascotas",
+          "meaning": "No returns / No pets allowed"
+        },
+        {
+          "term": "Se arreglan zapatos / Se reparan móviles",
+          "meaning": "Shoe repair / Phone repair"
+        },
+        {
+          "term": "el escaparate · el cartel · el tique",
+          "meaning": "shop window · sign/notice · receipt"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the row where singular/plural verb agreement with <code>se</code> is CORRECT in BOTH signs:",
+      "options": [
+        "Se vende entradas / Se alquilan piso",
+        "Se venden entradas / Se alquila piso",
+        "Se venden entrada / Se alquila pisos",
+        "Se vende entradas / Se alquila pisos"
+      ],
+      "answer": 1,
+      "why": "Passive <code>se</code> verbs must agree with the noun: <code>entradas</code> (pl.) → <code>se venden</code>; <code>piso</code> (sg.) → <code>se alquila</code>."
+    },
+    {
+      "prompt": "Fill in the blank: 'En esta agencia de viajes de Zaragoza ___ cuatro idiomas.' (hablar)",
+      "options": [
+        "se habla",
+        "se hablan",
+        "hablan se",
+        "se hablar"
+      ],
+      "answer": 1,
+      "why": "<code>cuatro idiomas</code> is plural, so passive <code>se</code> requires the 3rd-person plural: <code>se hablan cuatro idiomas</code>."
+    },
+    {
+      "prompt": "Which 'No smoking' sign is spelled and conjugated CORRECTLY?",
+      "options": [
+        "Se prohíben fumar.",
+        "Se prohíbe fumar.",
+        "Se prohibe fumando.",
+        "No se prohíbe fumar."
+      ],
+      "answer": 1,
+      "why": "Before an infinitive (<code>fumar</code>), the verb is always singular, and <code>prohíbe</code> requires a tilde on <code>í</code>."
+    },
+    {
+      "prompt": "What does the Spanish storefront notice 'No se admiten devoluciones sin tique' mean?",
+      "options": [
+        "Train tickets are not sold here.",
+        "Returns without a receipt are not accepted.",
+        "You can return items without a receipt.",
+        "The shop is closed for renovations."
+      ],
+      "answer": 1,
+      "why": "<code>admitir</code> = 'to accept/allow', <code>devoluciones</code> = 'returns', and <code>tique</code> = 'receipt'."
+    },
+    {
+      "prompt": "How do you idiomatically say 'The sign says that cards are accepted here'?",
+      "options": [
+        "En el cartel pone que aquí se aceptan tarjetas.",
+        "En el cartel pone que aquí se acepta tarjetas.",
+        "En el cartel está escribiendo que se aceptan tarjetas.",
+        "En el cartel dice que aquí se aceptamos tarjetas."
+      ],
+      "answer": 0,
+      "why": "Spain's idiomatic phrase for quoting signs is <code>En el cartel pone…</code>, paired with plural <code>se aceptan tarjetas</code>."
+    },
+    {
+      "prompt": "Fill in the blank: 'En este restaurante familiar ___ muy bien a todos los clientes.' (tratar)",
+      "options": [
+        "se tratan",
+        "se trata",
+        "tratan se",
+        "se tratamos"
+      ],
+      "answer": 1,
+      "why": "When people follow personal <code>a</code> (<code>a todos los clientes</code>), the construction is impersonal and ALWAYS stays singular: <code>se trata</code>!"
+    }
+  ],
+  "mission": {
+    "title": "A Traveler's Field Guide to Zaragoza: Customs, Signs & Rules",
+    "prompt": "<p>Write a mini-guide for a friend visiting Zaragoza for the first time (8–10 sentences), showcasing both impersonal and passive <code>se</code>:</p><ol><li><strong>Local customs & daily rhythm (3 sentences, impersonal <code>se</code>):</strong> explain when people eat lunch/dinner in Spain (<code>se come / se cena</code>), how people get around downtown (<code>se va a pie</code>), and how great the atmosphere is (<code>se tapea / se vive</code>).</li><li><strong>Street & shop signs (3 sentences, passive <code>se</code> — SINGULAR vs. PLURAL):</strong> describe notices you spotted on windows and balconies using <code>En el cartel pone…</code>, with at least 2 singular forms (<code>se alquila…, se habla…, se vende…</code>) and 2 plural forms (<code>se venden…, se aceptan…, se buscan…</code>).</li><li><strong>Museum or cathedral etiquette (2–3 sentences):</strong> explain what is allowed and forbidden inside (<code>¿Se puede…?</code>, <code>Se ruega…</code>, <code>Se prohíbe…</code>, <code>No se permiten / admiten…</code>).</li></ol>",
+    "criteria": [
+      "Accurately uses impersonal se (3rd-person singular) for customs, movement, and ¿Se puede…? questions.",
+      "Demonstrates strict singular vs. plural agreement in passive se (at least 2 singular and 2 plural examples).",
+      "Incorporates at least 3 authentic sign formulas (se prohíbe, se ruega, se aceptan, no se admiten, se alquila, se venden) plus 'En el cartel / escaparate pone…'.",
+      "Maintains accurate spelling (tilde in se prohíbe, singular verb before infinitives)."
+    ]
+  }
+}

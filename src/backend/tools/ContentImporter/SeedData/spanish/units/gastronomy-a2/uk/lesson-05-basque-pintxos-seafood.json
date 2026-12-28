@@ -1,0 +1,668 @@
+{
+  "place": "San Sebastián, España",
+  "heroImage": "/images/cities/san-sebastian.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Замовляти баскські <code>pintxos</code> та морепродукти в Сан-Себастьяні: <code>gildas, calamares, pulpo, gambas, mejillones, pescado a la plancha</code>.",
+    "Грамотно розпитувати офіціанта про склад і спосіб приготування страв: <code>¿Qué lleva este pintxo?</code>, <code>¿Cómo va preparado el pescado?</code>, <code>¿Es picante?</code>",
+    "Опанувати способи приготування в іспанських меню (<code>a la plancha, frito, al vapor, al ajillo, a la brasa</code>) та безособову конструкцію <code>se + 3-тя особа</code> (<code>Se sirve caliente / Se prepara a la plancha</code>).",
+    "Упевнено поєднувати прямі займенники та <code>Pretérito Perfecto / Indefinido</code>, обговорюючи дегустацію в Старому місті Доностії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Як запитати про склад і приготування страви: «¿Qué lleva?» · «¿Cómo va preparado?» · безособове «se»",
+      "notes": [
+        "Коли перед вами барна стійка Сан-Себастьяна, заставлена десятками вишуканих <code>pintxos</code>, два найголовніші питання рівня A2 — це <code>¿Qué lleva?</code> («Що всередині / які інгредієнти?», буквально «що несе») та <code>¿Cómo va preparado / preparada?</code> («Як це приготовано?»).",
+        "Зверніть увагу на узгодження дієприкметника з <code>ir + participio</code> (дуже жива іспанська конструкція для меню!): <code>¿Cómo va preparado el pulpo?</code> (ч.р. одн.), <code>¿Cómo va preparada la merluza?</code> (ж.р. одн.), <code>¿Cómo van preparadas las gambas?</code> (ж.р. мн.).",
+        "Офіціанти дуже часто пояснюють подачу через безособову конструкцію <code>se + дієслово (3-тя ос. одн. або мн.)</code>: <code>El pescado se hace a la plancha</code> («Рибу готують на грилі/плиті»), <code>Los mejillones se sirven al vapor</code> («Мідії подають на парі»), <code>Los pintxos calientes se piden en la barra</code> («Гарячі пінчос замовляють біля стійки»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Спосіб приготування (ES)",
+            "Значення (UK)",
+            "Приклад страви (ES)",
+            "Речення з «ir / se»"
+          ],
+          "rows": [
+            [
+              "a la plancha",
+              "на гарячій плиті / грилі (мінімум олії)",
+              "pescado a la plancha",
+              "El pescado va preparado a la plancha."
+            ],
+            [
+              "al ajillo",
+              "у часниковій оливковій олії з чилі",
+              "gambas al ajillo",
+              "Las gambas al ajillo se sirven muy calientes."
+            ],
+            [
+              "al vapor",
+              "на парі",
+              "mejillones al vapor",
+              "Los mejillones se hacen al vapor con limón."
+            ],
+            [
+              "frito / rebozado",
+              "смажений / у клярі",
+              "calamares a la romana",
+              "Los calamares van fritos y crujientes."
+            ],
+            [
+              "a la brasa",
+              "на вугіллі / мангалі",
+              "pulpo a la brasa",
+              "El pulpo se cocina a la brasa con pimentón."
+            ],
+            [
+              "¿Qué lleva…? / ¿Cómo va preparado?",
+              "Що всередині? / Як приготовано?",
+              "gilda / pintxo de bacalao",
+              "Perdona, ¿qué lleva este pintxo y cómo va preparado?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdona, ¿qué lleva este pintxo de arriba? —Lleva anchoa, aceituna y guindilla: es una gilda.",
+          "Перепрошую, що всередині цього пінчо зверху? —Там анчоус, оливка й маринований перчик: це хільда.",
+          "",
+          "/peɾˈðona ˈke ˈʎeβa ˈeste ˈpintʃo ðe aˈriβa | ˈʎeβa anˈtʃoa aθejˈtuna i ɣinˈdiʎa es ˈuna ˈxilda/"
+        ],
+        [
+          "¿Cómo van preparadas las gambas? —Van al ajillo, pero también las hacemos a la plancha.",
+          "Як приготовані креветки? —У часниковій олії, але ми також готуємо їх на грилі.",
+          "",
+          "/ˈkomo ˈβam pɾepaˈɾaðas las ˈɣambas | ˈban al aˈxiʎo ˈpeɾo tamˈbjen las aˈθemos a la ˈplantʃa/"
+        ],
+        [
+          "Los mejillones se sirven al vapor con un poco de limón y están buenísimos.",
+          "Мідії подають на парі з краплею лимона, і вони неймовірно смачні.",
+          "",
+          "/los mexiˈʎones se ˈsiɾβen al baˈpoɾ kon um ˈpoko ðe liˈmon i esˈtam bweˈnisimos/"
+        ],
+        [
+          "El pulpo a la brasa lleva aceite de oliva, sal gorda y pimentón.",
+          "Восьминіг на вугіллі подається з оливковою олією, крупною сіллю та паприкою.",
+          "",
+          "/el ˈpulpo a la ˈβɾasa ˈʎeβa aˈθejte ðe oˈliβa ˈsal ˈɣoɾða i pimenˈton/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з «pez» vs «pescado»!",
+        "body": "В іспанській мові жива риба у морі — це <code>el pez</code>, а риба на тарілці в ресторані — ЗАВЖДИ <code>el pescado</code>! Тому в меню замовляємо лише <code>pescado a la plancha</code> або <code>pescado fresco del día</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Старе місто Сан-Себастьяна (Parte Vieja): вітрина з баскськими pintxos і свіжими морепродуктами.",
+        "altText": "Ілюстрація іспанської барної стійки з закусками пінчос"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Баскська культура «pintxos» у Сан-Себастьяні: холодні, гарячі та дари моря",
+      "notes": [
+        "У Країні Басків (і особливо в Сан-Себастьяні / <code>Donostia</code>) замість слова <code>tapas</code> кажуть <code>pintxos</code> (від дієслова <code>pinchar</code> — «наколювати», бо шматочок багета з начинкою часто скріплюють дерев’яною шпажкою <code>palillo</code>). Справжній місцевий маршрут — <code>ir de pintxos</code> по <code>Parte Vieja</code> (Старому місту).",
+        "Найголовніший етикет баскського бару: на стійці стоять <mark>холодні <code>pintxos fríos</code></mark> (як-от легендарна <code>gilda</code> — шпажка з оливкою, анчоусом <code>anchoa</code> і маринованим зеленим перчиком <code>guindilla</code>), але головні шедеври — <mark>гарячі <code>pintxos calientes</code></mark> — написані на дошці (<code>la pizarra</code>) за спиною бармена і готуються щойно після замовлення!",
+        "Сан-Себастьян лежить на березі Біскайської затоки, тому свіжі морепродукти (<code>el marisco</code>) та риба (<code>el pescado</code>) тут неперевершені: <code>calamares</code> (кальмари в клярі <code>rabas</code>), <code>pulpo</code> (восьминіг), <code>gambas al ajillo</code> (креветки в часниковій олії), <code>mejillones al vapor</code> (мідії на парі) та <code>pescado a la plancha</code> (свіжа риба на гарячій плиті, наприклад, хек <code>merluza</code> або тріска <code>bacalao</code>).",
+        "Наприкінці вечора в деяких класичних барах бармен рахує ваші шпажки, але сьогодні в більшості барів Сан-Себастьяна ви просто називаєте, що замовили, і розраховуєтеся біля стійки!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Страва / морепродукт (ES)",
+            "Що це",
+            "Типове приготування"
+          ],
+          "rows": [
+            [
+              "la gilda",
+              "Класичний баскський пінчо на шпажці",
+              "Оливка + анчоус + маринований перчик guindilla"
+            ],
+            [
+              "los calamares (rabas)",
+              "Кільця або смужки кальмара",
+              "Fritos / rebozados із лимоном"
+            ],
+            [
+              "el pulpo",
+              "Восьминіг",
+              "A la brasa або a la gallega (з олією і паприкою)"
+            ],
+            [
+              "las gambas",
+              "Креветки",
+              "Al ajillo (у часниковій олії) або a la plancha"
+            ],
+            [
+              "los mejillones",
+              "Мідії",
+              "Al vapor (на парі) або a la marinera"
+            ],
+            [
+              "el pescado a la plancha",
+              "Свіжа риба на грилі / плиті",
+              "З оливковою олією, часником і зеленню"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis pintxos calientes en la pizarra o solo los de la barra?",
+          "У вас є гарячі пінчос на дошці чи лише ті, що на стійці?",
+          "",
+          "/teˈnejs ˈpintʃos kaˈljentes en la piˈθara o ˈsolo los de la ˈβara/"
+        ],
+        [
+          "La gilda lleva anchoa, aceituna y guindilla; es un poco picante y salada.",
+          "У хільді є анчоус, оливка і перчик гіндилья; вона трохи пікантна й солона.",
+          "",
+          "/la ˈxilda ˈʎeβa anˈtʃoa aθejˈtuna i ɣinˈdiʎa es um ˈpoko piˈkante i saˈlaða/"
+        ],
+        [
+          "Hoy hemos probado pulpo a la brasa y calamares recién fritos en la Parte Vieja.",
+          "Сьогодні ми скуштували восьминога на вугіллі й щойно смажених кальмарів у Старому місті.",
+          "",
+          "/ˈoj ˈemos pɾoˈβaðo ˈpulpo a la ˈβɾasa i kalaˈmaɾes reˈθjem ˈfɾitos en la ˈpaɾte ˈβjexa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Секрет знавців: завжди дивіться на «la pizarra»!",
+        "body": "Найсмачніші баскські пінчос не стоять на вітрині, а написані крейдою на чорній дошці (<code>la pizarra</code>) — їх готують <code>al momento</code> (прямо на замовлення). Сміливо запитуйте: <code>¿Qué pintxo caliente me recomiendas?</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для баскських pintxos і морепродуктів",
+      "notes": [
+        "Вивчіть 15 ключових слів для барів Сан-Себастьяна та рибних ресторанів узбережжя Іспанії.",
+        "Звертайте увагу на вимову <code>/x/</code> у <code>mejillones, al ajillo, gilda</code> та <code>/θ/</code> у <code>pizarra</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el pintxo",
+              "пінчо (баскська міні-закуска)",
+              "ім. ч.р.",
+              "/el ˈpintʃo/",
+              "En San Sebastián nos encanta ir de pintxos."
+            ],
+            [
+              "la gilda",
+              "хільда (шпажка з оливкою, анчоусом і перчиком)",
+              "ім. ж.р.",
+              "/la ˈxilda/",
+              "¿Me pones dos gildas para empezar?"
+            ],
+            [
+              "los calamares",
+              "кальмари",
+              "ім. ч.р. мн.",
+              "/los kalaˈmaɾes/",
+              "Los calamares fritos están muy crujientes."
+            ],
+            [
+              "el pulpo",
+              "восьминіг",
+              "ім. ч.р.",
+              "/el ˈpulpo/",
+              "¿Cómo va preparado el pulpo hoy?"
+            ],
+            [
+              "las gambas",
+              "креветки",
+              "ім. ж.р. мн.",
+              "/las ˈɣambas/",
+              "Hemos pedido unas gambas al ajillo."
+            ],
+            [
+              "los mejillones",
+              "мідії",
+              "ім. ч.р. мн.",
+              "/los mexiˈʎones/",
+              "Los mejillones se hacen al vapor."
+            ],
+            [
+              "el pescado a la plancha",
+              "риба на грилі / гарячій плиті",
+              "ім. ч.р.",
+              "/el pesˈkaðo a la ˈplantʃa/",
+              "Prefiero el pescado a la plancha con verduras."
+            ],
+            [
+              "el marisco",
+              "морепродукти",
+              "ім. ч.р.",
+              "/el maˈɾisko/",
+              "El marisco del norte de España es fresquísimo."
+            ],
+            [
+              "al ajillo",
+              "у часниковій олії",
+              "вираз",
+              "/al aˈxiʎo/",
+              "Las gambas al ajillo llevan ajo y guindilla."
+            ],
+            [
+              "al vapor",
+              "на парі",
+              "вираз",
+              "/al baˈpoɾ/",
+              "Estos mejillones van preparados al vapor."
+            ],
+            [
+              "a la brasa",
+              "на вугіллі / мангалі",
+              "вираз",
+              "/a la ˈβɾasa/",
+              "El pulpo a la brasa está riquísimo."
+            ],
+            [
+              "llevar (¿qué lleva?)",
+              "містити (про інгредієнти страви)",
+              "дієсл. (-ar)",
+              "/ʎeˈβaɾ/",
+              "Perdona, ¿qué lleva este pintxo caliente?"
+            ],
+            [
+              "picante",
+              "гострий, пікантний",
+              "прикм.",
+              "/piˈkante/",
+              "¿La salsa de las gambas es muy picante?"
+            ],
+            [
+              "fresco / fresca",
+              "свіжий",
+              "прикм.",
+              "/ˈfɾesko/",
+              "Hoy tenemos pescado fresco del Cantábrico."
+            ],
+            [
+              "la pizarra",
+              "дошка з меню гарячих страв",
+              "ім. ж.р.",
+              "/la piˈθara/",
+              "Los pintxos calientes están en la pizarra."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисне дієслово «picar»",
+        "body": "Замість <code>¿Es picante?</code> іспанці ще частіше питають через дієслово <code>picar</code>: <code>¿Pica mucho esta guindilla?</code> («Цей перчик дуже гострий?») — <code>No, pica solo un poquito</code> («Ні, зовсім трошки»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Маршрут по pintxos у Старому місті Сан-Себастьяна",
+      "notes": [
+        "Андрій та його дружина Наталя зайшли до традиційного бару в <code>Parte Vieja</code> Сан-Себастьяна. Простежте за запитаннями <code>¿Qué lleva?</code>, <code>¿Cómo va preparado?</code>, безособовим <code>se</code> та лексикою морепродуктів."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarera",
+          "target": "¡Kaixo, buenas tardes! ¿Qué os apetece probar hoy? Tenemos pintxos fríos en la barra y calientes en la pizarra.",
+          "translation": "Кайшо (привіт баскською), доброго дня! Що вам сьогодні хочеться скуштувати? У нас є холодні пінчос на стійці й гарячі на дошці.",
+          "note": "<code>Kaixo</code> (/ˈkajʃo/) — традиційне баскське вітання, яке ви почуєте всюди в Сан-Себастьяні!"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Hola! Primero quería preguntarte: ¿qué lleva este pintxo de la esquina con aceituna?",
+          "translation": "Привіт! Спершу хотів тебе запитати: що всередині цього пінчо з краю з оливкою?",
+          "note": "<code>¿Qué lleva…?</code> — найприродніше запитання про склад страви."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Esa es nuestra famosa gilda: lleva aceituna, anchoa del Cantábrico y guindilla. Es un poco picante, pero suavita.",
+          "translation": "Це наша знаменита хільда: вона містить оливку, кантабрійський анчоус і перчик гіндилья. Трохи пікантна, але м’яка.",
+          "note": "<code>lleva…</code> + <code>picante</code>."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "¡Qué pinta tiene! Ponnos dos gildas, por favor. Y de marisco, ¿cómo va preparado el pulpo de la pizarra?",
+          "translation": "Як апетитно виглядає! Поклади нам дві хільди, будь ласка. А з морепродуктів, як приготований восьминіг із дошки?",
+          "note": "<code>¡Qué pinta tiene!</code> («Як апетитно виглядає!») + <code>¿cómo va preparado el pulpo?</code>"
+        },
+        {
+          "speaker": "Camarera",
+          "target": "El pulpo se hace a la brasa y se sirve con crema de patata y pimentón. También tenemos mejillones al vapor y gambas al ajillo.",
+          "translation": "Восьминога готують на вугіллі й подають із картопляним кремом і паприкою. Також маємо мідії на парі й креветки в часниковій олії.",
+          "note": "Безособове <code>se hace / se sirve</code> + способи приготування <code>a la brasa, al vapor, al ajillo</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Me encantan las gambas al ajillo y los mejillones al vapor. ¿Y tenéis algún pescado a la plancha fresco hoy?",
+          "translation": "Я обожнюю креветки в часниковій олії та мідії на парі. А у вас є сьогодні якась свіжа риба на грилі?",
+          "note": "<code>pescado a la plancha fresco</code> — правильне слово <code>pescado</code> (не <code>pez</code>!)."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Sí, hoy nos han traído merluza fresquísima y también calamares recién fritos. Todo se prepara al momento en la cocina.",
+          "translation": "Так, сьогодні нам привезли свіжесенького хека, а також щойно смажених кальмарів. Усе готується прямо на замовлення на кухні.",
+          "note": "<code>nos han traído</code> (<code>Pretérito Perfecto</code>) + <code>se prepara al momento</code>."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Entonces pedimos el pulpo a la brasa, unas gambas al ajillo y una ración pequeña de calamares para compartir.",
+          "translation": "Тоді ми замовляємо восьминога на вугіллі, креветки в часниковій олії та маленьку порцію кальмарів на двох.",
+          "note": "Упевнене замовлення морепродуктів із <code>para compartir</code>."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Estupendo, os lo marcho todo ahora mismo. Mientras tanto, disfrutad de las gildas.",
+          "translation": "Чудово, зараз усе запущу на кухню. А поки насолоджуйтесь хільдами.",
+          "note": "Імператив <code>vosotros</code> (<code>disfrutad</code>) + <code>os lo marcho</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Історія «la gilda» — першого пінчо Сан-Себастьяна",
+        "body": "Кажуть, що <code>la gilda</code> з’явилася у 1940-х роках у барі <code>Casa Vallés</code> у Сан-Себастьяні й отримала назву на честь легендарного фільму «Гільда» з Ритою Гейворт, бо вона «зелена, солона і трішки пікантна» (<code>verde, salada y un poco picante</code>)!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el pintxo",
+      "la gilda",
+      "los calamares",
+      "el pulpo",
+      "las gambas",
+      "los mejillones",
+      "el pescado a la plancha",
+      "el marisco",
+      "al ajillo",
+      "al vapor",
+      "a la brasa",
+      "¿Qué lleva? / ¿Cómo va preparado?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdona, ¿qué ___ este pintxo caliente de la pizarra? (llevar)",
+        "solution": "lleva",
+        "accepted": [
+          "lleva"
+        ],
+        "hint": "3-тя особа однини від дієслова <code>llevar</code> (про інгредієнти однієї страви).",
+        "explanation": "Щоб дізнатися склад страви в однині (<code>este pintxo</code>), питаємо <code>¿qué lleva…?</code>"
+      },
+      {
+        "prompt": "¿Cómo ___ preparado el pulpo hoy? (ir — 3-тя ос. одн.)",
+        "solution": "va",
+        "accepted": [
+          "va"
+        ],
+        "hint": "Конструкція <code>ir + participio</code> для однини (<code>el pulpo</code>).",
+        "explanation": "Із підметом в однині (<code>el pulpo</code>) вживаємо <code>va preparado</code>."
+      },
+      {
+        "prompt": "En este bar los mejillones ___ sirven al vapor con limón. (безособове «se»)",
+        "solution": "se",
+        "accepted": [
+          "se"
+        ],
+        "hint": "Займенник безособової конструкції «їх подають» = <code>___ sirven</code>.",
+        "explanation": "Безособове <code>se sirven</code> означає «подаються / їх подають»."
+      },
+      {
+        "prompt": "Me encantan las gambas ___ porque tienen mucho sabor a ajo y aceite de oliva.",
+        "solution": "al ajillo",
+        "accepted": [
+          "al ajillo"
+        ],
+        "hint": "У часниковій олії (від слова <code>ajo</code> — часник).",
+        "explanation": "<code>Gambas al ajillo</code> — класика іспанських барів: креветки в киплячій часниковій олії."
+      },
+      {
+        "prompt": "Para cenar ligero prefiero el ___ a la plancha porque hoy está muy fresco.",
+        "solution": "pescado",
+        "accepted": [
+          "pescado"
+        ],
+        "hint": "Риба як страва в ресторані (не <code>pez</code>!).",
+        "explanation": "У меню та ресторанах риба завжди називається <code>el pescado</code>."
+      },
+      {
+        "prompt": "La gilda lleva aceituna, anchoa y guindilla; es un poco ___, pero muy rica.",
+        "solution": "picante",
+        "accepted": [
+          "picante"
+        ],
+        "hint": "Прикметник «гострий / пікантний».",
+        "explanation": "<code>Picante</code> — незмінний за родом прикметник, що описує гостроту страви."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Перепрошую, що всередині цього пінчо? Воно гостре?",
+        "solution": "Perdona, ¿qué lleva este pintxo? ¿Es picante?",
+        "accepted": [
+          "Perdona, ¿qué lleva este pintxo? ¿Es picante?",
+          "Perdona, ¿qué lleva este pintxo? ¿Pica?"
+        ],
+        "hint": "<code>Perdona, ¿qué lleva este pintxo?</code> + <code>¿Es picante?</code>",
+        "explanation": "Дві ключові фрази біля вітрини з пінчос: <code>¿qué lleva?</code> і <code>¿es picante?</code>"
+      },
+      {
+        "prompt": "Як приготований восьминіг сьогодні? — Його готують на вугіллі.",
+        "solution": "¿Cómo va preparado el pulpo hoy? —Se hace a la brasa.",
+        "accepted": [
+          "¿Cómo va preparado el pulpo hoy? —Se hace a la brasa.",
+          "¿Cómo va preparado el pulpo hoy? Se prepara a la brasa.",
+          "¿Cómo va preparado el pulpo hoy? Va preparado a la brasa."
+        ],
+        "hint": "<code>¿Cómo va preparado el pulpo hoy?</code> + <code>Se hace a la brasa</code> (або <code>Se prepara a la brasa</code>).",
+        "explanation": "Поєднання питання <code>¿Cómo va preparado…?</code> і безособової відповіді <code>Se hace a la brasa</code>."
+      },
+      {
+        "prompt": "Поклади нам дві хільди і порцію смажених кальмарів, будь ласка.",
+        "solution": "Ponnos dos gildas y una ración de calamares fritos, por favor.",
+        "accepted": [
+          "Ponnos dos gildas y una ración de calamares fritos, por favor.",
+          "¿Nos pones dos gildas y una ración de calamares fritos, por favor?"
+        ],
+        "hint": "<code>Ponnos</code> (або <code>¿Nos pones</code>) + <code>dos gildas y una ración de calamares fritos, por favor</code>.",
+        "explanation": "Імператив <code>pon</code> + <code>nos</code> = <code>ponnos</code>, або ввічливе питання <code>¿Nos pones…?</code>"
+      },
+      {
+        "prompt": "Мідії подають на парі, а креветки — у часниковій олії.",
+        "solution": "Los mejillones se sirven al vapor y las gambas al ajillo.",
+        "accepted": [
+          "Los mejillones se sirven al vapor y las gambas al ajillo.",
+          "Los mejillones van al vapor y las gambas al ajillo."
+        ],
+        "hint": "<code>Los mejillones se sirven al vapor</code> + <code>y las gambas al ajillo</code>.",
+        "explanation": "Безособове <code>se sirven</code> у множині узгоджується з <code>los mejillones</code>."
+      },
+      {
+        "prompt": "Мені хочеться свіжої риби на грилі та трохи морепродуктів.",
+        "solution": "Me apetece pescado a la plancha fresco y un poco de marisco.",
+        "accepted": [
+          "Me apetece pescado a la plancha fresco y un poco de marisco.",
+          "Me apetece pescado fresco a la plancha y un poco de marisco."
+        ],
+        "hint": "<code>Me apetece</code> + <code>pescado fresco a la plancha</code> + <code>y un poco de marisco</code>.",
+        "explanation": "<code>Pescado a la plancha</code> і <code>marisco</code> — головні слова морської кухні Іспанії."
+      },
+      {
+        "prompt": "Гарячі пінчос написані на дошці й готуються на замовлення.",
+        "solution": "Los pintxos calientes están en la pizarra y se preparan al momento.",
+        "accepted": [
+          "Los pintxos calientes están en la pizarra y se preparan al momento.",
+          "Los pintxos calientes están en la pizarra y se hacen al momento."
+        ],
+        "hint": "<code>Los pintxos calientes están en la pizarra</code> + <code>y se preparan al momento</code>.",
+        "explanation": "Розташування (<code>están en la pizarra</code>) + безособове <code>se preparan al momento</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Баскські pintxos і морепродукти",
+      "items": [
+        {
+          "term": "el pintxo · la pizarra",
+          "meaning": "баскська закуска · дошка з гарячими пінчос"
+        },
+        {
+          "term": "la gilda",
+          "meaning": "шпажка з оливкою, анчоусом і перчиком guindilla"
+        },
+        {
+          "term": "los calamares · el pulpo",
+          "meaning": "кальмари · восьминіг"
+        },
+        {
+          "term": "las gambas · los mejillones",
+          "meaning": "креветки · мідії"
+        },
+        {
+          "term": "el pescado fresco · el marisco",
+          "meaning": "свіжа риба (страва) · морепродукти"
+        },
+        {
+          "term": "picante / ¿Pica mucho?",
+          "meaning": "гострий / Це дуже гостре?"
+        }
+      ]
+    },
+    {
+      "title": "Способи приготування і питання офіціанту",
+      "items": [
+        {
+          "term": "¿Qué lleva este plato / pintxo?",
+          "meaning": "Що всередині (які інгредієнти)?"
+        },
+        {
+          "term": "¿Cómo va preparado / preparada?",
+          "meaning": "Як приготована ця страва?"
+        },
+        {
+          "term": "a la plancha",
+          "meaning": "на гарячій плиті / грилі"
+        },
+        {
+          "term": "al ajillo",
+          "meaning": "у часниковій оливковій олії"
+        },
+        {
+          "term": "al vapor",
+          "meaning": "на парі"
+        },
+        {
+          "term": "a la brasa · se sirve / se prepara",
+          "meaning": "на вугіллі · подається / готується (безособове se)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як найприродніше запитати бармена в Сан-Себастьяні, які інгредієнти входять до певного пінчо?",
+      "options": [
+        "¿Qué tiene dentro esta casa?",
+        "¿Qué lleva este pintxo?",
+        "¿Cómo camina este pintxo?",
+        "¿Dónde vive este pintxo?"
+      ],
+      "answer": 1,
+      "why": "У гастрономії дієслово <code>llevar</code> означає «містити інгредієнти»: <code>¿Qué lleva este pintxo?</code>"
+    },
+    {
+      "prompt": "Оберіть правильне узгодження в питанні про креветки: «¿Cómo ___ las gambas?»",
+      "options": [
+        "va preparado",
+        "van preparado",
+        "van preparadas",
+        "va preparadas"
+      ],
+      "answer": 2,
+      "why": "<code>Las gambas</code> — жіночий рід, множина → <code>van preparadas</code>."
+    },
+    {
+      "prompt": "З чого складається легендарна баскська «gilda»?",
+      "options": [
+        "Із хамону, сиру та тосту",
+        "Із оливки, анчоуса та маринованого перчику guindilla",
+        "Із восьминога, картоплі та паприки",
+        "Із мідій, лимона та часнику"
+      ],
+      "answer": 1,
+      "why": "Класична <code>gilda</code> — це шпажка з оливкою (<code>aceituna</code>), анчоусом (<code>anchoa</code>) і зеленим перчиком (<code>guindilla</code>)."
+    },
+    {
+      "prompt": "Як іспанською сказати «риба на грилі / на гарячій плиті» в меню ресторану?",
+      "options": [
+        "pez a la plancha",
+        "pescado a la plancha",
+        "pescado al vapor frío",
+        "pez al ajillo"
+      ],
+      "answer": 1,
+      "why": "Риба як їжа завжди <code>el pescado</code> (а не <code>el pez</code>), а «на грилі / плиті» — <code>a la plancha</code>."
+    },
+    {
+      "prompt": "Що означає вираз «gambas al ajillo»?",
+      "options": [
+        "Креветки на парі без солі",
+        "Сирі креветки з льодом",
+        "Креветки, приготовані в гарячій оливковій олії з часником",
+        "Креветки в солодкому томатному соусі"
+      ],
+      "answer": 2,
+      "why": "<code>Al ajillo</code> (від <code>ajo</code> — часник) означає приготування в гарячій оливковій олії зі скибочками часнику й дрібкою перцю чилі."
+    },
+    {
+      "prompt": "Де зазвичай шукати гарячі баскські пінчос, які готують щойно на замовлення?",
+      "options": [
+        "Тільки на вулиці на візку",
+        "На чорній дошці «la pizarra» за барною стійкою",
+        "У холодильнику для морозива",
+        "У книжці скарг"
+      ],
+      "answer": 1,
+      "why": "У барах Сан-Себастьяна гарячі пінчос написані на <code>la pizarra</code> (дошці за барменом) і готуються <code>al momento</code>."
+    }
+  ],
+  "mission": {
+    "title": "Дегустація pintxos і морепродуктів у Сан-Себастьяні",
+    "prompt": "<p>Складіть діалог біля барної стійки в Старому місті Сан-Себастьяна (6–8 реплік):</p><ol><li><strong>Запитання про інгредієнти:</strong> запитайте про холодний пінчо на вітрині (наприклад, <code>la gilda</code>) через <code>¿Qué lleva…?</code> і уточніть, чи він <code>picante</code>.</li><li><strong>Запитання про приготування гарячих страв із «la pizarra»:</strong> використайте <code>¿Cómo va preparado/a…?</code> або <code>¿Cómo van preparados/as…?</code> щодо щонайменше двох морепродуктів (<code>pulpo, gambas, mejillones, calamares, pescado a la plancha</code>).</li><li><strong>Відповідь бармена й замовлення:</strong> додайте безособові фрази з <code>se</code> (<code>se hace a la brasa, se sirve al vapor</code>) і замовте 3–4 позиції для двох.</li></ol>",
+    "criteria": [
+      "Правильно вжито питання «¿Qué lleva…?» та узгоджене «¿Cómo va preparado / van preparadas…?».",
+      "Точно використано баскську та морську лексику (pintxo, gilda, pizarra, pulpo, gambas, mejillones, calamares, pescado fresco, marisco).",
+      "Коректно застосовано способи приготування (a la plancha, al ajillo, al vapor, a la brasa).",
+      "Включено щонайменше два безособові речення з «se» (se sirve, se hace, se prepara)."
+    ]
+  }
+}

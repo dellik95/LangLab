@@ -11,7 +11,7 @@ import {
   ExerciseTypeValue,
 } from '../../../core/practice/practice.models';
 import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
-import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiIcon, UiModal, UiPageHeader, UiSelect, UiStateBox } from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiIcon, UiInput, UiModal, UiPageHeader, UiSelect, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-admin-exercises-page',
@@ -24,6 +24,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiIcon, UiModal, UiPageHea
     UiCard,
     UiField,
     UiIcon,
+    UiInput,
     UiModal,
     UiPageHeader,
     UiSelect,
@@ -89,7 +90,10 @@ export class AdminExercisesPage {
   protected readonly filterLevels = computed(() => [
     { value: '', label: this.i18n.translate('catalog.allLevels') }, ...this.levelOptions(),
   ]);
-  protected readonly accentOptions = ['Lenient', 'Strict'].map(value => ({ value, label: value }));
+  protected readonly accentOptions = computed(() => [
+    { value: 'Lenient', label: this.i18n.translate('admin.accentPolicyLenient') },
+    { value: 'Strict', label: this.i18n.translate('admin.accentPolicyStrict') },
+  ]);
 
   protected setAccent(value: string): void {
     if (value === 'Lenient' || value === 'Strict') this.newAccentPolicy.set(value);
@@ -97,8 +101,13 @@ export class AdminExercisesPage {
 
   protected setType(value: string, filter: boolean): void {
     const type = this.exerciseTypes.find(t => t === value);
-    if (filter) this.filterType.set(type ?? null);
-    else if (type) this.newType.set(type);
+    if (filter) {
+      this.filterType.set(type ?? null);
+    } else if (type && this.newType() !== type) {
+      this.newType.set(type);
+      this.newCorrectIndex.set(0);
+      this.createError.set(null);
+    }
   }
 
   protected readonly exercisesResource = resource({
@@ -250,7 +259,7 @@ export class AdminExercisesPage {
       await firstValueFrom(
         this.practiceApi.createAdminExercise({
           targetLanguage,
-          instructionLocale: 'uk',
+          instructionLocale: this.i18n.locale(),
           levelCode: this.newLevel(),
           type,
           difficulty: this.newDifficulty(),

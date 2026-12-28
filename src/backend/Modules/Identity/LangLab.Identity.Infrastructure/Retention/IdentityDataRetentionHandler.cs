@@ -1,6 +1,6 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
-using LangLab.Identity.Application.Constants;
+using LangLab.Identity.Application.Common.Constants;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
@@ -204,25 +204,14 @@ public sealed class IdentityDataRetentionHandler(IdentityDbContext dbContext) : 
         var oidcStates = await dbContext.OidcAuthStates.Where(x => x.InitiatingUserId == userId).ToListAsync(cancellationToken);
         if (oidcStates.Count > 0) { deleted += oidcStates.Count; dbContext.OidcAuthStates.RemoveRange(oidcStates); }
 
-        var reminderPrefs = await dbContext.ReminderPreferences.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
-        if (reminderPrefs.Count > 0) { deleted += reminderPrefs.Count; dbContext.ReminderPreferences.RemoveRange(reminderPrefs); }
-
-        var pushSubs = await dbContext.PushSubscriptions.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
-        if (pushSubs.Count > 0) { deleted += pushSubs.Count; dbContext.PushSubscriptions.RemoveRange(pushSubs); }
-
-        var reminderDeliveries = await dbContext.ReminderDeliveries.Where(x => x.UserId == userId).ToListAsync(cancellationToken);
-        if (reminderDeliveries.Count > 0) { deleted += reminderDeliveries.Count; dbContext.ReminderDeliveries.RemoveRange(reminderDeliveries); }
-
         // Activation and reset messages contain addresses and raw tokens even after delivery.
         // Match the exact, delimited owner key, never free text from another user's message.
         var activation = OutboxMessageTypes.ActivationPrefix(userId);
         var resend = OutboxMessageTypes.ResendPrefix(userId);
         var reset = OutboxMessageTypes.PasswordResetPrefix(userId);
-        var study = OutboxMessageTypes.StudyPrefix(userId);
         var emails = await dbContext.OutboxMessages.Where(m => m.DedupeKey != null &&
             ((m.Type == OutboxMessageTypes.ActivationEmail && (m.DedupeKey.StartsWith(activation) || m.DedupeKey.StartsWith(resend))) ||
-             (m.Type == OutboxMessageTypes.PasswordResetEmail && m.DedupeKey.StartsWith(reset)) ||
-             (m.Type == OutboxMessageTypes.StudyReminder && m.DedupeKey.StartsWith(study)))).ToListAsync(cancellationToken);
+             (m.Type == OutboxMessageTypes.PasswordResetEmail && m.DedupeKey.StartsWith(reset)))).ToListAsync(cancellationToken);
         if (emails.Count > 0)
         {
             var ids = emails.Select(m => m.Id).ToArray();

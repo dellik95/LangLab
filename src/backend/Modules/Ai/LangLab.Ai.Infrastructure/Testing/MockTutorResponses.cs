@@ -1,4 +1,4 @@
-using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Application.Features.Tutor;
 using LangLab.Ai.Contracts;
 
 namespace LangLab.Ai.Infrastructure.Testing;

@@ -1,0 +1,621 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 19,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено користуватися іспанською поштою <strong>Correos</strong> та пунктами видачі: відправляти листи й посилки (<code>Quería enviar un paquete por correo certificado</code>) і забирати замовлення (<code>Vengo a recoger un paquete</code>).",
+    "Запитувати про строки доставки, вагу, тарифи й вимоги за допомогою конструкцій <code>¿Cuánto tarda en llegar…?</code>, <code>hay que + інфінітив</code> та <code>tener que + інфінітив</code>.",
+    "Правильно вказувати поштові дані в Іспанії (<code>remitente, destinatario, código postal, dirección</code>) та відстежувати доставку (<code>número de seguimiento</code>).",
+    "Опанувати 14 ключових слів для пошти, кур’єрів і онлайн-замовлень (<code>paquete, sobre, sello, correo certificado, punto de recogida, entrega a domicilio</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "На пошті Correos: «tardar en», обов’язок («tener que / hay que») і спосіб доставки («por»)",
+      "notes": [
+        "У відділенні <strong>Correos</strong> або в пункті видачі посилок вам знадобляться три прості, але надзвичайно корисні структури рівня A2.",
+        "<strong>1. Скільки часу йде посилка — <code>tardar en + інфінітив</code>:</strong> запитуйте <code>¿Cuánto tarda en llegar a Ucrania / a Madrid?</code> («Скільки часу йде до України / Мадрида?»). Відповідь: <code>Tarda entre tres y cinco días laborables</code> («Йде від трьох до п’яти робочих днів»).",
+        "<strong>2. Правила та інструкції — <code>hay que</code> (загальне правило) vs <code>tener que</code> (конкретна особа):</strong> <code>Hay que escribir el código postal</code> («Потрібно написати поштовий індекс» — для всіх), <code>Tienes que enseñar tu NIE o pasaporte</code> («Ти маєш показати NIE або паспорт» — особисто тобі).",
+        "<strong>3. Спосіб відправлення з прийменником <code>por</code>:</strong> <code>por correo ordinario</code> (звичайною поштою), <code>por correo certificado</code> (рекомендованим листом із трекінгом і підписом), <code>por envío urgente</code> (експрес-доставкою)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація на пошті",
+            "Граматична формула",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Надіслати посилку / лист",
+              "Quería enviar… por…",
+              "Quería enviar este paquete a Polonia por correo certificado.",
+              "Я хотів(ла) б надіслати цю посилку до Польщі рекомендованим відправленням."
+            ],
+            [
+              "Забрати посилку",
+              "Vengo a recoger…",
+              "Buenos días, vengo a recoger un paquete a mi nombre.",
+              "Добрий день, я прийшов(ла) забрати посилку на моє ім’я."
+            ],
+            [
+              "Уточнити строк доставки",
+              "¿Cuánto tarda en llegar…?",
+              "¿Cuánto tarda en llegar este envío urgente?",
+              "Скільки часу йде це термінове відправлення?"
+            ],
+            [
+              "Загальна вимога",
+              "Hay que + інфінітив",
+              "Hay que poner el remitente y el código postal en la caja.",
+              "Потрібно вказати відправника й поштовий індекс на коробці."
+            ],
+            [
+              "Особиста дія клієнта",
+              "Tener que + інфінітив",
+              "Tiene que firmar aquí para confirmar la entrega.",
+              "Вам потрібно підписатися тут, щоб підтвердити отримання."
+            ],
+            [
+              "Відстеження доставки",
+              "tener número de seguimiento",
+              "¿Este envío incluye número de seguimiento?",
+              "Це відправлення включає номер відстеження?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quería enviar este paquete por correo certificado: ¿me lo puede pesar, por favor?",
+          "Я хотів(ла) б надіслати цю посилку рекомендованою поштою: чи можете зважити її, будь ласка?",
+          "",
+          "/keˈɾia emˈbjaɾ ˈeste paˈkete poɾ koˈreo θeɾtifiˈkaðo me lo ˈpweðe peˈsaɾ poɾ faˈβoɾ/"
+        ],
+        [
+          "¿Cuánto tarda en llegar una carta certificada desde Córdoba hasta Valencia?",
+          "Скільки часу йде рекомендований лист із Кордови до Валенсії?",
+          "",
+          "/ˈkwanto ˈtaɾða en ʎeˈɣaɾ ˈuna ˈkaɾta θeɾtifiˈkaða ˈdezðe ˈkoɾðoβa ˈasta βaˈlenθja/"
+        ],
+        [
+          "Para recoger el pedido en el punto de recogida, tienes que enseñar tu documento de identidad.",
+          "Щоб забрати замовлення в пункті видачі, ти маєш показати документ, що посвідчує особу.",
+          "",
+          "/ˈpaɾa rekoˈxeɾ el peˈðiðo en el ˈpunto ðe rekoˈxiða ˈtjenes ke enseˈɲaɾ tu ðokuˈmento ðe iðentiˈðað/"
+        ],
+        [
+          "Hay que comprobar bien el código postal antes de pegar la etiqueta de envío.",
+          "Потрібно уважно перевірити поштовий індекс, перш ніж клеїти транспортну етикетку.",
+          "",
+          "/ˈaj ke kompɾoˈβaɾ ˈbjen el ˈkoðiɣo posˈtal ˈantes ðe peˈɣaɾ la etiˈketa ðe emˈbio/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Важливо в Іспанії: «código postal» має 5 цифр!",
+        "body": "Поштовий індекс в Іспанії (<code>el código postal</code>) завжди складається з <strong>5 цифр</strong>, де перші дві позначають провінцію (наприклад, <code>14001</code> — Кордова, <code>28001</code> — Мадрид, <code>08001</code> — Барселона). Без точного індексу посилку можуть не прийняти!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Пошта Correos і міська логістика в Кордові: посилки, трекінг і пункти видачі.",
+        "altText": "Ілюстрація до уроку про поштові послуги Correos та доставку посилок в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як працює Correos і пункти видачі посилок в Іспанії",
+      "notes": [
+        "Жовто-синій логотип <strong>Correos</strong> — символ національної пошти Іспанії. У Кордові й інших містах у відділенні спочатку візьміть талончик у терміналі біля входу (<code>sacar turno</code>), обравши кнопку <code>Envíos</code> (відправлення) або <code>Recogida</code> (отримання).",
+        "Якщо ви чекаєте онлайн-замовлення, в Іспанії дуже популярні два варіанти: <strong>entrega a domicilio</strong> (доставка додому кур’єром — <code>el repartidor</code>) та <mark><strong>punto de recogida</strong></mark> (пункт видачі — найчастіше сусідня <code>papelería</code>, <code>estanco</code> або автоматизована скринька <code>Citypaq</code>).",
+        "<code>El punto de recogida</code> особливо зручний, коли вас немає вдома вдень: посилка чекає на вас кілька днів, а ви просто приходите з паспортом / NIE і QR-кодом чи <code>código de recogida</code>.",
+        "Заповнюючи коробку чи конверт (<code>el sobre</code>), не плутайте дві ролі: <strong>el remitente</strong> (відправник — ви) та <strong>el destinatario</strong> (отримувач — кому йде посилка). І завжди зберігайте чек із номером <code>número de seguimiento</code> (трек-номер)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап відправлення / отримання",
+            "Корисна фраза (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "У відділенні Correos",
+              "Quería enviar este sobre por correo certificado.",
+              "Я хотів(ла) б надіслати цей конверт рекомендованим листом."
+            ],
+            [
+              "Купити коробку або марку",
+              "¿Tenéis cajas medianas / sellos para Europa?",
+              "У вас є середні коробки / марки для Європи?"
+            ],
+            [
+              "Отримати в пункті видачі",
+              "Vengo a recoger un paquete; aquí tiene el código.",
+              "Я прийшов(ла) забрати посилку; ось код отримання."
+            ],
+            [
+              "Уточнити адресу доставки",
+              "Mi dirección es calle Gondomar, 12, tercero B.",
+              "Моя адреса: вулиця Гондомар, 12, 3-й поверх, кв. B."
+            ],
+            [
+              "Якщо кур’єр не застав удома",
+              "Me dejaron un aviso en el buzón para recogerlo aquí.",
+              "Мені залишили повідомлення в поштовій скриньці, щоб забрати тут."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El repartidor pasó esta mañana, pero no estaba en casa y dejó el paquete en el punto de recogida.",
+          "Кур’єр заїжджав сьогодні зранку, але мене не було вдома, і він залишив посилку в пункті видачі.",
+          "",
+          "/el repaɾtiˈðoɾ paˈso ˈesta maˈɲana ˈpeɾo ˈno esˈtaβa eŋ ˈkasa i ðeˈxo el paˈkete en el ˈpunto ðe rekoˈxiða/"
+        ],
+        [
+          "¿Tenéis sobres acolchados para enviar un libro frágil?",
+          "У вас є конверти з пухирчастою плівкою, щоб надіслати крихку книжку?",
+          "",
+          "/teˈnejs ˈsoβɾes akolˈtʃaðos paɾa emˈbjaɾ un ˈliβɾo ˈfɾaxil/"
+        ],
+        [
+          "Con el número de seguimiento puedes ver en internet dónde está tu paquete en cada momento.",
+          "За номером відстеження ти можеш побачити в інтернеті, де зараз твоя посилка.",
+          "",
+          "/kon el ˈnumeɾo ðe seɣiˈmjento ˈpweðes ˈbeɾ en inteɾˈnet ˈdonde esˈta tu paˈkete eŋ ˈkaða moˈmento/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленький лайфхак Іспанії: «Citypaq» та «estanco»",
+        "body": "У багатьох торгових центрах і житлових районах Іспанії стоять жовті поштомати <code>Citypaq</code> від Correos, які працюють 24/7. А якщо ваш пункт видачі — <code>el estanco</code> (тютюново-поштова крамниця), там також завжди продаються поштові марки (<code>los sellos</code>)!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для пошти Correos, посилок і кур’єрської доставки",
+      "notes": [
+        "14 базових слів, щоб без стресу відправляти документи, подарунки й забирати онлайн-замовлення в Іспанії.",
+        "Звертайте увагу на <code>/θ/</code> у <code>certificado, dirección</code> та <code>/x/</code> у <code>caja, recoger</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el paquete",
+              "посилка, пакунок",
+              "ім. ч. р.",
+              "/el paˈkete/",
+              "Quería enviar este paquete a Barcelona."
+            ],
+            [
+              "enviar",
+              "надсилати, відправляти",
+              "дієсл. (-ar)",
+              "/emˈbjaɾ/",
+              "Tengo que enviar unos documentos hoy mismo."
+            ],
+            [
+              "recoger",
+              "забирати (посилку, замовлення)",
+              "дієсл. (-er)",
+              "/rekoˈxeɾ/",
+              "Vengo a recoger un pedido de internet."
+            ],
+            [
+              "el correo certificado",
+              "рекомендоване відправлення (з трекінгом)",
+              "ім. вираз",
+              "/el koˈreo θeɾtifiˈkaðo/",
+              "Mejor envía el contrato por correo certificado."
+            ],
+            [
+              "el código postal",
+              "поштовий індекс",
+              "ім. ч. р.",
+              "/el ˈkoðiɣo posˈtal/",
+              "El código postal del centro de Córdoba es 14001."
+            ],
+            [
+              "el punto de recogida",
+              "пункт видачі посилок",
+              "ім. ч. р.",
+              "/el ˈpunto ðe rekoˈxiða/",
+              "He elegido un punto de recogida al lado de casa."
+            ],
+            [
+              "el seguimiento",
+              "відстеження (трекінг)",
+              "ім. ч. р.",
+              "/el seɣiˈmjento/",
+              "Aquí en el recibo tienes el número de seguimiento."
+            ],
+            [
+              "el sobre",
+              "конверт",
+              "ім. ч. р.",
+              "/el ˈsoβɾe/",
+              "Necesito un sobre grande para estos papeles."
+            ],
+            [
+              "el sello",
+              "поштова марка",
+              "ім. ч. р.",
+              "/el ˈseʎo/",
+              "¿Cuánto cuesta un sello para una postal a Europa?"
+            ],
+            [
+              "el remitente",
+              "відправник",
+              "ім. ч. р.",
+              "/el remiˈtente/",
+              "Escribe los datos del remitente arriba a la izquierda."
+            ],
+            [
+              "el destinatario",
+              "отримувач",
+              "ім. ч. р.",
+              "/el destinaˈtaɾjo/",
+              "¿Tienes el teléfono del destinatario?"
+            ],
+            [
+              "el repartidor / la repartidora",
+              "кур’єр / кур’єрка",
+              "ім. ч./ж. р.",
+              "/el repaɾtiˈðoɾ/",
+              "El repartidor me ha llamado antes de llegar."
+            ],
+            [
+              "el buzón",
+              "поштова скринька",
+              "ім. ч. р.",
+              "/el buˈθon/",
+              "Había un aviso de Correos en el buzón."
+            ],
+            [
+              "tardar (en llegar)",
+              "займати часу (на доставку)",
+              "дієсл. (-ar)",
+              "/taɾˈðaɾ/",
+              "El paquete tarda unos cuatro días en llegar."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Увага на вимову й орфографію «recoger»!",
+        "body": "У 1-й особі однини теперішнього часу дієслово <code>recoger</code> змінює <code>g → j</code>, щоб зберегти звук /x/: <code>yo reco<strong>j</strong>o</code> («я забираю»), але <code>tú recoges, vosotros recogéis</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У відділенні Correos у Кордові",
+      "notes": [
+        "Данило прийшов до поштового відділення Correos у Кордові, щоб відправити подарунок родині й водночас забрати своє інтернет-замовлення. Зверніть увагу на <code>tardar en</code>, <code>hay que</code> і <code>tener que</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Empleada",
+          "target": "¡Hola, buenos días! ¿Qué necesitas hoy?",
+          "translation": "Привіт, добрий ранок! Що тобі сьогодні потрібно?",
+          "note": "У відділеннях Correos працівники зазвичай викликають за номером талона на екрані."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Buenos días. Quería enviar este paquete a Alemania por correo certificado, por favor.",
+          "translation": "Добрий ранок. Я хотів би надіслати цю посилку до Німеччини рекомендованим відправленням, будь ласка.",
+          "note": "<code>enviar … por correo certificado</code> — безпечне відправлення з трекінгом."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Muy bien, ponlo en la báscula… Pesa un kilo doscientos. A ver: falta el código postal del destinatario y tu dirección de remitente.",
+          "translation": "Добре, поклади його на ваги… Важить кіло двісті. Гляньмо: бракує поштового індексу отримувача й твоєї адреси відправника.",
+          "note": "<code>código postal, destinatario, remitente</code> — трійка головних реквізитів."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¡Perdón! Lo apunto ahora mismo. ¿Cuánto tarda en llegar y cuánto cuesta?",
+          "translation": "Перепрошую! Я запишу просто зараз. Скільки часу вона йде й скільки коштує?",
+          "note": "<code>¿Cuánto tarda en llegar…?</code> — ключове питання про термін доставки."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Por correo certificado tarda unos cinco días laborables y son dieciocho euros con cincuenta. Incluye número de seguimiento.",
+          "translation": "Рекомендованою поштою йде близько п’яти робочих днів і коштує вісімнадцять євро п’ятдесят. Номер відстеження включено.",
+          "note": "<code>días laborables</code> (робочі дні) + <code>número de seguimiento</code>."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Perfecto, así está genial. Ah, y también vengo a recoger un paquete: me dejaron este aviso en el buzón ayer.",
+          "translation": "Чудово, так просто супер. А, і я ще прийшов забрати посилку: мені вчора залишили це повідомлення в поштовій скриньці.",
+          "note": "<code>vengo a recoger</code> + <code>aviso en el buzón</code>."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Estupendo. Para recogerlo tienes que enseñarme tu NIE o pasaporte y firmar aquí en la pantalla.",
+          "translation": "Чудово. Щоб забрати її, ти маєш показати мені свій NIE або паспорт і підписатися ось тут на екрані.",
+          "note": "<code>tienes que + інфінітив</code> для конкретної вимоги до клієнта."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Aquí tienes el pasaporte y ya he firmado. ¡Muchas gracias por todo!",
+          "translation": "Ось паспорт, і я вже підписався. Дуже дякую за все!",
+          "note": "<code>ya he firmado</code> (Pretérito Perfecto для щойно виконаної дії)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Графік роботи Correos в Іспанії та поштова етикетка",
+        "body": "У великих містах (як-от центр Кордови, Мадрида чи Валенсії) головні відділення <code>Correos</code> працюють без обіду з 8:30 до 20:30, але в менших районах і містечках часто зачиняються о 14:30. Порада: на сайті або в додатку <code>Correos</code> можна заздалегідь заповнити адресу й навіть записатися на <code>cita previa</code>, щоб пройти без черги!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el paquete",
+      "enviar",
+      "recoger",
+      "el correo certificado",
+      "el código postal",
+      "el punto de recogida",
+      "el seguimiento",
+      "el sobre",
+      "el sello",
+      "el remitente",
+      "el destinatario",
+      "tardar"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Cuánto ___ en llegar este paquete desde Córdoba hasta Madrid? (tardar)",
+        "solution": "tarda",
+        "accepted": [
+          "tarda"
+        ],
+        "hint": "3-тя особа однини від <code>tardar</code> (підмет — <code>este paquete</code>).",
+        "explanation": "Конструкція <code>¿Cuánto tarda en llegar…?</code> запитує тривалість доставки."
+      },
+      {
+        "prompt": "Quería enviar estos documentos importantes ___ correo certificado.",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Прийменник для каналу / способу відправлення.",
+        "explanation": "Спосіб доставки завжди передається прийменником <code>por</code>: <code>por correo certificado</code>."
+      },
+      {
+        "prompt": "Para enviar una carta a otro país, ___ que escribir bien el código postal. (загальне правило)",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Безособовий обов’язок «потрібно»: <code>… que + інфінітив</code>.",
+        "explanation": "<code>Hay que + інфінітив</code> виражає загальне правило для всіх."
+      },
+      {
+        "prompt": "Buenos días, vengo a ___ un paquete que llegó ayer al punto de recogida.",
+        "solution": "recoger",
+        "accepted": [
+          "recoger"
+        ],
+        "hint": "Дієслово «забрати» посилку або замовлення.",
+        "explanation": "<code>Vengo a recoger un paquete</code> — стандартна фраза в пункті видачі або на пошті."
+      },
+      {
+        "prompt": "Aquí tienes el número de ___ para ver en internet dónde está tu pedido.",
+        "solution": "seguimiento",
+        "accepted": [
+          "seguimiento"
+        ],
+        "hint": "Трек-номер / відстеження посилки.",
+        "explanation": "<code>El número de seguimiento</code> дозволяє відстежувати маршрут доставки онлайн."
+      },
+      {
+        "prompt": "Para que te entreguen el paquete, ___ que enseñar tu pasaporte o NIE. (tener, tú)",
+        "solution": "tienes",
+        "accepted": [
+          "tienes"
+        ],
+        "hint": "Особистий обов’язок для <code>tú</code>: <code>… que + інфінітив</code>.",
+        "explanation": "<code>Tienes que enseñar…</code> вживається, коли звертаємося до конкретної людини."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хотів(ла) б надіслати цю посилку рекомендованим відправленням.",
+        "solution": "Quería enviar este paquete por correo certificado.",
+        "accepted": [
+          "Quería enviar este paquete por correo certificado.",
+          "Quiero enviar este paquete por correo certificado."
+        ],
+        "hint": "<code>Quería enviar</code> + <code>por correo certificado</code>.",
+        "explanation": "Найввічливіший і найточніший запит у відділенні <code>Correos</code>."
+      },
+      {
+        "prompt": "Добрий день, я прийшов(ла) забрати посилку в пункті видачі.",
+        "solution": "Buenos días, vengo a recoger un paquete en el punto de recogida.",
+        "accepted": [
+          "Buenos días, vengo a recoger un paquete en el punto de recogida.",
+          "Buenos días, vengo a recoger un paquete."
+        ],
+        "hint": "<code>vengo a recoger un paquete</code> + <code>punto de recogida</code>.",
+        "explanation": "Природне звернення до працівника пункту видачі."
+      },
+      {
+        "prompt": "Скільки часу йде цей конверт до Мадрида?",
+        "solution": "¿Cuánto tarda en llegar este sobre a Madrid?",
+        "accepted": [
+          "¿Cuánto tarda en llegar este sobre a Madrid?",
+          "¿Cuánto tarda este sobre en llegar a Madrid?"
+        ],
+        "hint": "<code>¿Cuánto tarda en llegar…</code> + <code>este sobre</code>.",
+        "explanation": "<code>Tardar en + інфінітив</code> — головна конструкція для строків доставки."
+      },
+      {
+        "prompt": "Потрібно написати поштовий індекс і адресу отримувача.",
+        "solution": "Hay que escribir el código postal y la dirección del destinatario.",
+        "accepted": [
+          "Hay que escribir el código postal y la dirección del destinatario.",
+          "Hay que poner el código postal y la dirección del destinatario."
+        ],
+        "hint": "<code>Hay que escribir</code> + <code>código postal</code> + <code>destinatario</code>.",
+        "explanation": "Загальна вимога через <code>hay que</code> плюс ключові поштові терміни."
+      },
+      {
+        "prompt": "Чи включає це відправлення номер відстеження?",
+        "solution": "¿Este envío incluye número de seguimiento?",
+        "accepted": [
+          "¿Este envío incluye número de seguimiento?",
+          "¿Incluye número de seguimiento este envío?",
+          "¿Tiene número de seguimiento este envío?"
+        ],
+        "hint": "<code>¿Este envío incluye…</code> + <code>número de seguimiento</code>.",
+        "explanation": "Корисне питання перед оплатою пересилання."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Фрази й граматика на пошті Correos",
+      "items": [
+        {
+          "term": "Quería enviar un paquete / un sobre",
+          "meaning": "Я хотів(ла) б надіслати посилку / конверт"
+        },
+        {
+          "term": "Vengo a recoger un paquete",
+          "meaning": "Я прийшов(ла) забрати посилку"
+        },
+        {
+          "term": "¿Cuánto tarda en llegar…?",
+          "meaning": "Скільки часу йде доставка…?"
+        },
+        {
+          "term": "hay que + inf. vs tener que + inf.",
+          "meaning": "потрібно (взагалі) vs ти маєш (конкретна особа)"
+        },
+        {
+          "term": "por correo ordinario / certificado",
+          "meaning": "звичайною / рекомендованою поштою"
+        }
+      ]
+    },
+    {
+      "title": "Посилки, адреси та пункти видачі",
+      "items": [
+        {
+          "term": "el remitente · el destinatario",
+          "meaning": "відправник · отримувач"
+        },
+        {
+          "term": "el código postal · la dirección",
+          "meaning": "поштовий індекс (5 цифр) · адреса"
+        },
+        {
+          "term": "el punto de recogida · el buzón",
+          "meaning": "пункт видачі · поштова скринька"
+        },
+        {
+          "term": "el número de seguimiento",
+          "meaning": "номер відстеження (трек-номер)"
+        },
+        {
+          "term": "el sobre · el sello · el repartidor",
+          "meaning": "конверт · марка · кур’єр"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як запитати на пошті в Іспанії, скільки днів ітиме посилка?",
+      "options": [
+        "¿Cuánto tarda en llegar este paquete?",
+        "¿Cuánto queda en llegar este paquete?",
+        "¿Cuánto pesa en llegar este paquete?",
+        "¿Cuánto vuelve en llegar este paquete?"
+      ],
+      "answer": 0,
+      "why": "Тривалість доставки завжди питаємо через <code>tardar en llegar</code>: <code>¿Cuánto tarda en llegar…?</code>"
+    },
+    {
+      "prompt": "Хто такий «el remitente» на поштовій коробці?",
+      "options": [
+        "Кур’єр, який доставляє посилку",
+        "Людина, яка надсилає посилку (відправник)",
+        "Людина, яка отримує посилку (отримувач)",
+        "Працівник пункту видачі"
+      ],
+      "answer": 1,
+      "why": "<code>El remitente</code> — це відправник, а <code>el destinatario</code> — отримувач."
+    },
+    {
+      "prompt": "Оберіть правильний прийменник: «Quiero enviar esta carta ___ correo certificado.»",
+      "options": [
+        "en",
+        "a",
+        "por",
+        "de"
+      ],
+      "answer": 2,
+      "why": "Спосіб пересилання в іспанській передається прийменником <code>por</code>: <code>por correo certificado</code>."
+    },
+    {
+      "prompt": "Де зазвичай зручно забрати інтернет-замовлення, якщо вас немає вдома вдень?",
+      "options": [
+        "en el probador",
+        "en el punto de recogida",
+        "en el tique regalo",
+        "en el vale de compra"
+      ],
+      "answer": 1,
+      "why": "<code>El punto de recogida</code> — це пункт видачі посилок (найближча крамниця або поштомат <code>Citypaq</code>)."
+    },
+    {
+      "prompt": "Яка форма 1-ї особи однини (yo) теперішнього часу від дієслова «recoger» є правильною?",
+      "options": [
+        "recogo",
+        "recojo",
+        "recogio",
+        "recoge"
+      ],
+      "answer": 1,
+      "why": "Щоб зберегти звук /x/ перед <code>o</code>, буква <code>g</code> змінюється на <code>j</code>: <code>yo recojo</code>."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Кордові: відправлення й отримання посилки в Correos",
+    "prompt": "<p>Уявіть, що ви зайшли до відділення <strong>Correos</strong> у Кордові, щоб відправити подарункову коробку другу в інше місто чи країну та водночас забрати інтернет-замовлення. Напишіть діалог із працівником пошти (7–9 реплік):</p><ol><li>Скажіть, що хочете надіслати посилку (<code>Quería enviar un paquete por correo certificado</code>), і уточніть <code>remitente, destinatario, código postal</code>.</li><li>Запитайте про строк доставки (<code>¿Cuánto tarda en llegar…?</code>) і трек-номер (<code>número de seguimiento</code>).</li><li>Додайте прохання забрати свою посилку (<code>Vengo a recoger…</code>) та використайте <code>hay que</code> або <code>tener que</code> (наприклад, показати паспорт/NIE й підписатися).</li></ol>",
+    "criteria": [
+      "Правильно вжито конструкції tardar en llegar та por correo certificado.",
+      "Використано hay que та/або tener que для поштових правил і вимог.",
+      "Природно включено щонайменше шість слів уроку (paquete, enviar, recoger, código postal, remitente, destinatario, punto de recogida, seguimiento, buzón).",
+      "Діалог логічний, ввічливий і відповідає рівню CEFR A2."
+    ]
+  }
+}

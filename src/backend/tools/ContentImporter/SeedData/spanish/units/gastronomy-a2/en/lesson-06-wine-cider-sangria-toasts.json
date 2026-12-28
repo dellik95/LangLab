@@ -1,0 +1,670 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Order drinks across Spain like a local: <code>caña, clara, tinto de verano, vino tinto / blanco / rosado, copa, botella, sidra, cerveza sin alcohol</code>.",
+    "Express cravings and preferences naturally at CEFR A2 using <code>me apetece / nos apetece</code>, <code>prefiero</code> (e→ie), and comparisons (<code>más suave que…, menos dulce que…</code>).",
+    "Navigate La Rioja wine culture in Logroño (<code>Calle Laurel</code>: <code>crianza, reserva, joven</code>) and northern cider traditions (<code>sidra</code>).",
+    "Use authentic Spanish toasts (<code>¡Salud!</code>, <code>¡Chin-chin!</code>, <code>¡Por nosotros!</code>) and group bar etiquette (<code>otra ronda</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Expressing Drink Preferences: 'me apetece' · 'prefiero (e→ie)' · Comparisons",
+      "notes": [
+        "When ordering drinks with friends in Logroño, pair two essential A2 structures: <code>apetecer</code> ('to fancy right now', behaving like <code>gustar</code>) and <code>preferir</code> ('to prefer', stem-changing <code>e → ie</code>: <code>prefiero, prefieres, prefiere, preferimos, preferís, prefieren</code>).",
+        "Notice the grammatical contrast: with <code>preferir</code>, the person is the subject (<code>Yo prefiero un vino tinto crianza</code>, <code>¿Vosotros preferís cerveza o vino?</code>); with <code>apetecer</code>, the drink is the subject (<code>Me apetece una caña bien fría</code> — singular; <code>Nos apetecen dos copas de Rioja</code> — plural!).",
+        "Compare drinks smoothly using <code>más + adjective + que</code>, <code>menos + adjective + que</code>, and <code>tan + adjective + como</code>: <code>El tinto de verano es más refrescante que la sangría</code>, <code>El vino rosado es más suave que el tinto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure (ES)",
+            "Grammar Pattern",
+            "Wine Bar Example (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "me / te / nos apetece + sg.",
+              "Singular drink or infinitive",
+              "Hoy me apetece una copa de vino tinto.",
+              "Today I fancy a glass of red wine."
+            ],
+            [
+              "me / te / nos apetecen + pl.",
+              "Plural drinks",
+              "¿Os apetecen unas cañas en la terraza?",
+              "Do you all feel like some small draft beers on the terrace?"
+            ],
+            [
+              "prefiero / prefieres / prefiere",
+              "preferir (e→ie) + noun / inf.",
+              "Prefiero un tinto de verano con limón.",
+              "I prefer a tinto de verano with lemon soda."
+            ],
+            [
+              "preferimos / preferís / prefieren",
+              "no stem change in nosotros/vosotros",
+              "¿Preferís una botella de Rioja o copas?",
+              "Do you prefer a bottle of Rioja or glasses?"
+            ],
+            [
+              "más / menos … que",
+              "Comparing flavour & strength",
+              "La clara es más suave que la caña.",
+              "A shandy is lighter than a regular draft beer."
+            ],
+            [
+              "¡Salud! / ¡Chin-chin! / ¡Por…!",
+              "Spanish toasts",
+              "¡Salud! ¡Por este viaje a La Rioja!",
+              "Cheers! To this trip to La Rioja!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me apetece una caña bien fresquita, pero mi amiga prefiere una clara con limón.",
+          "I fancy a nice cold small draft beer, whereas my friend prefers a lemon shandy.",
+          "",
+          "/me apeˈteθe ˈuna ˈkaɲa βjem fɾesˈkita ˈpeɾo mi aˈmiɣa pɾeˈfjeɾe ˈuna ˈklaɾa kon liˈmon/"
+        ],
+        [
+          "¿Pedimos una botella de vino tinto de Rioja para compartir o preferís copas sueltas?",
+          "Shall we order a bottle of Rioja red wine to share, or do you prefer individual glasses?",
+          "",
+          "/peˈðimos ˈuna βoˈteʎa ðe ˈβino ˈtinto ðe ˈrjoxa ˈpaɾa kompaɾˈtiɾ o pɾefeˈɾis ˈkopas ˈsweltas/"
+        ],
+        [
+          "En verano el tinto de verano es más popular entre los locales que la sangría.",
+          "In summer, tinto de verano is more popular among locals than sangría.",
+          "",
+          "/em beˈɾano el ˈtinto ðe βeˈɾano es mas popuˈlaɾ ˈentɾe los loˈkales ke la saŋˈɡɾia/"
+        ],
+        [
+          "¡Chin-chin, chicos! ¡Salud y por nuestras vacaciones en Logroño!",
+          "Chin-chin, everyone! Cheers, and to our holidays in Logroño!",
+          "",
+          "/ˈtʃin ˈtʃin ˈtʃikos | saˈluð i poɾ ˈnwestɾas bakaˈθjones en loˈɣɾoɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Local Secret: Order 'tinto de verano' Instead of Sangría!",
+        "body": "While visitors often order <code>sangría</code>, Spaniards in hot weather almost always drink <code>tinto de verano</code> — red wine over ice topped with lemon soda (<code>con limón</code>) or lightly sweet soda water (<code>con gaseosa</code>). It's crisper, lighter, and far more refreshing!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Evening vibe on Calle Laurel in Logroño: Rioja crianza, cold cañas, and friendly toasts.",
+        "altText": "Illustration of friends celebrating with drinks in a Spanish plaza"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spain's Drinks Guide: Beer, La Rioja Wine, Cider & Toast Etiquette",
+      "notes": [
+        "In a Spanish bar, beer is served small and ice-cold so it never goes warm: order <code>una caña</code> (~200 ml draft beer) or <code>un doble</code> if you want a larger glass. For something lighter, ask for <code>una clara</code> (beer mixed with lemon soda <code>con limón</code> or soda water <code>con gaseosa</code>). Spain also has one of Europe's best alcohol-free beer cultures — simply order <code>una cerveza sin alcohol</code> (or <code>una 0,0</code>).",
+        "In Logroño, capital of La Rioja, the star of every bar is <code>una copa de vino</code>. Know the three colours: <code>vino tinto</code> (red — never <code>vino rojo</code>!), <code>vino blanco</code> (white), and <code>vino rosado</code> (rosé). By oak ageing, Rioja wines run from <code>joven</code> (young) to <code>crianza</code> (the everyday bar favourite — just say <code>un crianza</code>) and <code>reserva</code> (aged longer).",
+        "Along Spain's green north (Asturias and the Basque Country), <code>la sidra</code> (dry natural apple cider) reigns supreme. In Asturian cider houses, servers pour it from high above their head (<code>escanciar la sidra</code>) to aerate each small pour (<code>un culín</code>), which you drink straight away!",
+        "When clinking glasses in Spain, say <code>¡Salud!</code> or <code>¡Chin-chin!</code> (making eye contact!). Ready for another drink with your group? Ask the bartender: <code>¿Nos pones otra ronda, por favor?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Drink (ES)",
+            "What It Is",
+            "How to Order It"
+          ],
+          "rows": [
+            [
+              "una caña",
+              "Small glass of crisp draft beer (~200 ml)",
+              "¿Me pones una caña bien fría?"
+            ],
+            [
+              "una clara",
+              "Beer shandy with lemon soda or gaseosa",
+              "Quería una clara con limón, por favor."
+            ],
+            [
+              "un tinto de verano",
+              "Chilled red wine with lemon soda & ice",
+              "Un tinto de verano con limón y mucho hielo."
+            ],
+            [
+              "una copa de vino tinto (crianza)",
+              "Glass of oak-aged Spanish red wine",
+              "Una copa de Rioja crianza, por favor."
+            ],
+            [
+              "vino blanco / rosado",
+              "White (e.g., Verdejo, Albariño) / rosé wine",
+              "Prefiero una copa de vino blanco muy frío."
+            ],
+            [
+              "una botella de sidra",
+              "Bottle of natural apple cider",
+              "¿Tenéis sidra natural para compartir?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nunca se dice «vino rojo» en español: siempre es «vino tinto».",
+          "In Spanish you never say 'vino rojo': it is always 'vino tinto'.",
+          "",
+          "/ˈnuŋka se ˈðiθe ˈβino ˈroxo en espaˈɲol | ˈsjempɾe es ˈβino ˈtinto/"
+        ],
+        [
+          "¿Nos pones otra ronda? Dos crianzas, una caña y una cerveza sin alcohol.",
+          "Could you get us another round? Two crianzas, one caña, and one alcohol-free beer.",
+          "",
+          "/nos ˈpones ˈotɾa ˈronda | dos kɾiˈanθas ˈuna ˈkaɲa i ˈuna θeɾˈβeθa sin alkoˈol/"
+        ],
+        [
+          "Esta botella de Rioja crianza es menos fuerte que el reserva y marida genial con queso.",
+          "This bottle of Rioja crianza is less bold than the reserva and pairs brilliantly with cheese.",
+          "",
+          "/ˈesta βoˈteʎa ðe ˈrjoxa kɾiˈanθa es ˈmenos ˈfweɾte ke el reˈseɾβa i maˈɾiða xeˈnjal koŋ ˈkeso/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The Magic of Logroño's 'Calle Laurel'",
+        "body": "Logroño's famous <code>Calle Laurel</code> packs over 60 tiny bars into a few pedestrian blocks, each specialising in one signature pintxo (like garlic grilled mushrooms, <code>champiñones a la plancha</code>) paired with a 2–3 € glass of local <code>Rioja crianza</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Drinks, Wine & Toasts in Spain",
+      "notes": [
+        "These 15 words give you effortless command of any Spanish drinks menu — from a cold <code>caña</code> to Rioja wines and toasts.",
+        "Pay attention to the peninsular <code>/θ/</code> in <code>cerveza, crianza</code>, the <code>ñ</code> in <code>caña</code>, and the mandatory phrase <code>vino tinto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la caña",
+              "small glass of draft beer",
+              "noun (f.)",
+              "/la ˈkaɲa/",
+              "¿Me pones una caña bien fría, por favor?"
+            ],
+            [
+              "la clara",
+              "beer shandy (with lemon soda or gaseosa)",
+              "noun (f.)",
+              "/la ˈklaɾa/",
+              "En verano prefiero una clara con limón."
+            ],
+            [
+              "el tinto de verano",
+              "red wine with lemon soda & ice",
+              "noun (m.)",
+              "/el ˈtinto ðe βeˈɾano/",
+              "Un tinto de verano es más refrescante que la sangría."
+            ],
+            [
+              "el vino tinto",
+              "red wine",
+              "noun (m.)",
+              "/el ˈβino ˈtinto/",
+              "Me apetece una copa de vino tinto de Rioja."
+            ],
+            [
+              "el vino blanco",
+              "white wine",
+              "noun (m.)",
+              "/el ˈβino ˈβlaŋko/",
+              "Con el pescado prefiero un vino blanco seco."
+            ],
+            [
+              "el vino rosado",
+              "rosé wine",
+              "noun (m.)",
+              "/el ˈβino roˈsaðo/",
+              "El vino rosado está muy fresquito hoy."
+            ],
+            [
+              "la copa",
+              "wine glass / stemmed glass",
+              "noun (f.)",
+              "/la ˈkopa/",
+              "¿Nos traes dos copas de crianza?"
+            ],
+            [
+              "la botella",
+              "bottle",
+              "noun (f.)",
+              "/la βoˈteʎa/",
+              "Vamos a pedir una botella para la cena."
+            ],
+            [
+              "la sidra",
+              "apple cider",
+              "noun (f.)",
+              "/la ˈsiðɾa/",
+              "Nunca he probado la sidra natural de Asturias."
+            ],
+            [
+              "la cerveza sin alcohol",
+              "alcohol-free beer",
+              "noun (f.)",
+              "/la θeɾˈβeθa sin alkoˈol/",
+              "Hoy conduzco, así que pido una cerveza sin alcohol."
+            ],
+            [
+              "el crianza",
+              "oak-aged Spanish wine (Crianza)",
+              "noun (m.)",
+              "/el kɾiˈanθa/",
+              "En Logroño casi todo el mundo pide un crianza."
+            ],
+            [
+              "¡Salud!",
+              "Cheers! (to your health)",
+              "interjection",
+              "/saˈluð/",
+              "¡Salud, amigos! ¡Por este buen momento!"
+            ],
+            [
+              "¡Chin-chin!",
+              "Chin-chin! (clinking glasses)",
+              "interjection",
+              "/ˈtʃin ˈtʃin/",
+              "¡Chin-chin! Qué rico está este vino."
+            ],
+            [
+              "la ronda (otra ronda)",
+              "round of drinks (another round)",
+              "noun (f.)",
+              "/la ˈronda/",
+              "¿Nos pones otra ronda, por favor?"
+            ],
+            [
+              "preferir (e→ie)",
+              "to prefer",
+              "verb (-ir)",
+              "/pɾefeˈɾiɾ/",
+              "¿Prefieres vino blanco o rosado?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Expect the Follow-Up: '¿Con limón o con gaseosa?'",
+        "body": "Whenever you order <code>una clara</code> or <code>un tinto de verano</code>, the server will almost always ask <code>¿Con limón o con gaseosa?</code> — <code>con limón</code> is bright and citrusy (lemon soda), while <code>con gaseosa</code> is lighter and less sweet (lightly sweetened soda water)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Wine & Tapas Evening on Calle Laurel in Logroño",
+      "notes": [
+        "Oleh, his friend Mariia, and their Spanish friend Sergio celebrate the weekend on Logroño's iconic <code>Calle Laurel</code>. Notice how <code>me apetece</code>, <code>prefiero</code>, drink vocabulary, comparisons, and toasts flow naturally."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas noches! Bienvenidos a la Calle Laurel. ¿Qué os apetece beber?",
+          "translation": "Good evening! Welcome to Calle Laurel. What would you like to drink?",
+          "note": "Warm, natural opening with <code>¿Qué os apetece…?</code>"
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Hola, pues estamos en Logroño, así que a mí me apetece una copa de vino tinto, un Rioja crianza.",
+          "translation": "Hi, well we're in Logroño, so I fancy a glass of red wine, a Rioja crianza.",
+          "note": "<code>me apetece una copa de vino tinto</code> + <code>crianza</code>."
+        },
+        {
+          "speaker": "Mariia",
+          "target": "Yo hoy prefiero algo más suave que el vino tinto. ¿Tenéis vino blanco o vino rosado bien frío?",
+          "translation": "Today I prefer something lighter than red wine. Do you have very cold white or rosé wine?",
+          "note": "<code>prefiero</code> (e→ie) + comparison <code>más suave que</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sí, claro, tenemos un vino blanco de Rioja estupendo y un rosado de Navarra fresquísimo. También tenemos sidra y tinto de verano.",
+          "translation": "Yes, of course, we have a terrific white Rioja and an ice-cold Navarra rosé. We also have cider and tinto de verano.",
+          "note": "Full snapshot of a northern Spanish bar's drinks selection."
+        },
+        {
+          "speaker": "Mariia",
+          "target": "El vino blanco suena genial, pónmelo muy frío. Y quizás luego pruebo un poco de sidra.",
+          "translation": "The white wine sounds great, pour it for me very cold. And maybe later I'll try a bit of cider.",
+          "note": "<code>pónmelo</code> (imperative + <code>me</code> + <code>lo</code>)."
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Yo hoy conduzco después de cenar, así que ¿me pones una cerveza sin alcohol? Si no, normalmente pido una caña o una clara con limón.",
+          "translation": "I'm driving after dinner today, so could you pour me an alcohol-free beer? Otherwise I usually order a small draft beer or a lemon shandy.",
+          "note": "<code>cerveza sin alcohol</code>, <code>caña</code>, <code>clara con limón</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Perfecto: una copa de crianza, una copa de vino blanco y una cerveza sin alcohol. Si queréis una botella para la cena, avisadme.",
+          "translation": "Perfect: one glass of crianza, one glass of white wine, and one alcohol-free beer. If you want a bottle for dinner, let me know.",
+          "note": "Contrast <code>copa</code> (glass) vs. <code>botella</code> (bottle) + <code>vosotros</code> imperative (<code>avisadme</code>)."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "¡Muchas gracias! Venga, chicos, arriba las copas: ¡salud y chin-chin por nuestra noche en Logroño!",
+          "translation": "Thank you very much! Come on, folks, glasses up: cheers and chin-chin to our night in Logroño!",
+          "note": "Spanish toasts <code>¡Salud!</code> and <code>¡Chin-chin!</code> + <code>por…</code> ('to…')."
+        },
+        {
+          "speaker": "Mariia",
+          "target": "¡Salud! Mmm, este vino blanco está buenísimo. Cuando terminemos los pintxos, pedimos otra ronda o un tinto de verano.",
+          "translation": "Cheers! Mmm, this white wine is amazing. When we finish the pintxos, let's order another round or a tinto de verano.",
+          "note": "<code>otra ronda</code> — another round of drinks for the group."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "La Rioja & the Ritual of 'ir de vinos'",
+        "body": "In Logroño, locals don't just 'go to a bar' — they say <code>ir de vinos por la Laurel</code>! In this historic <code>DOCa Rioja</code> wine region, a glass of oak-aged <code>crianza</code> often costs as little as a coffee, and friends typically take turns paying for each <code>ronda</code> (<code>esta ronda la pago yo</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la caña",
+      "la clara",
+      "el tinto de verano",
+      "el vino tinto",
+      "el vino blanco / rosado",
+      "la copa",
+      "la botella",
+      "la sidra",
+      "la cerveza sin alcohol",
+      "el crianza",
+      "¡Salud! / ¡Chin-chin!",
+      "otra ronda"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo hoy ___ una copa de vino blanco muy frío. (yo, preferir — e→ie)",
+        "solution": "prefiero",
+        "accepted": [
+          "prefiero"
+        ],
+        "hint": "<code>e → ie</code> stem change in the <code>yo</code> form of <code>preferir</code>.",
+        "explanation": "In the <code>yo</code> form, <code>preferir</code> becomes <code>prefiero</code>."
+      },
+      {
+        "prompt": "¿A vosotros ___ pedir una botella de Rioja crianza para compartir? (apetecer)",
+        "solution": "os apetece",
+        "accepted": [
+          "os apetece"
+        ],
+        "hint": "<code>vosotros</code> pronoun (<code>os</code>) + 3rd person singular before infinitive <code>pedir</code>.",
+        "explanation": "With <code>vosotros</code> and an infinitive, use <code>¿os apetece pedir…?</code>"
+      },
+      {
+        "prompt": "En verano una ___ con limón es más suave que una caña normal.",
+        "solution": "clara",
+        "accepted": [
+          "clara"
+        ],
+        "hint": "Beer mixed with lemon soda (<code>una ___ con limón</code>).",
+        "explanation": "<code>La clara</code> is Spain's refreshing beer shandy (<code>con limón</code> or <code>con gaseosa</code>)."
+      },
+      {
+        "prompt": "En español nunca decimos «vino rojo»: siempre pedimos una copa de vino ___.",
+        "solution": "tinto",
+        "accepted": [
+          "tinto"
+        ],
+        "hint": "The exact Spanish word for red wine.",
+        "explanation": "Red wine in Spanish is always <code>vino tinto</code>."
+      },
+      {
+        "prompt": "El tinto de verano es ___ refrescante que la sangría cuando hace calor.",
+        "solution": "más",
+        "accepted": [
+          "más"
+        ],
+        "hint": "Comparative 'more … than': <code>___ + adjective + que</code> (with accent!).",
+        "explanation": "Comparative 'more … than' is <code>más … que</code> (always accented on <code>á</code>)."
+      },
+      {
+        "prompt": "¡Arriba las copas! ¡___ por nuestro viaje a La Rioja!",
+        "solution": "Salud",
+        "accepted": [
+          "Salud",
+          "Chin-chin"
+        ],
+        "hint": "The quintessential Spanish toast ('Cheers!').",
+        "explanation": "<code>¡Salud!</code> (or <code>¡Chin-chin!</code>) is the standard Spanish toast."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I fancy a nice cold small draft beer, and my friend prefers a lemon shandy.",
+        "solution": "Me apetece una caña bien fría, y mi amigo prefiere una clara con limón.",
+        "accepted": [
+          "Me apetece una caña bien fría, y mi amigo prefiere una clara con limón.",
+          "Me apetece una caña muy fría y mi amigo prefiere una clara con limón.",
+          "Me apetece una caña bien fría, pero mi amigo prefiere una clara con limón."
+        ],
+        "hint": "<code>Me apetece una caña bien fría</code> + <code>y mi amigo prefiere una clara con limón</code>.",
+        "explanation": "Combines <code>me apetece</code>, <code>prefiere</code> (e→ie), and authentic bar words <code>caña</code> and <code>clara</code>."
+      },
+      {
+        "prompt": "Could you get us a glass of Rioja crianza red wine and a glass of rosé wine?",
+        "solution": "¿Nos pones una copa de vino tinto Rioja crianza y una copa de vino rosado?",
+        "accepted": [
+          "¿Nos pones una copa de vino tinto Rioja crianza y una copa de vino rosado?",
+          "¿Nos pones una copa de vino tinto de Rioja crianza y una copa de vino rosado?",
+          "¿Nos pones una copa de crianza y una copa de vino rosado?"
+        ],
+        "hint": "<code>¿Nos pones una copa de vino tinto…</code> + <code>y una copa de vino rosado?</code>",
+        "explanation": "A glass of wine is <code>una copa de vino</code> paired with <code>tinto, rosado, crianza</code>."
+      },
+      {
+        "prompt": "Tinto de verano is lighter and more refreshing than sangría.",
+        "solution": "El tinto de verano es más ligero y más refrescante que la sangría.",
+        "accepted": [
+          "El tinto de verano es más ligero y más refrescante que la sangría.",
+          "El tinto de verano es más suave y más refrescante que la sangría."
+        ],
+        "hint": "<code>El tinto de verano es más ligero y más refrescante que la sangría.</code>",
+        "explanation": "Use <code>ser</code> for a general drink characteristic and <code>más … que</code> for comparisons."
+      },
+      {
+        "prompt": "I'm driving today, so I prefer an alcohol-free beer.",
+        "solution": "Hoy conduzco, así que prefiero una cerveza sin alcohol.",
+        "accepted": [
+          "Hoy conduzco, así que prefiero una cerveza sin alcohol.",
+          "Hoy conduzco, por eso prefiero una cerveza sin alcohol."
+        ],
+        "hint": "<code>Hoy conduzco, así que prefiero</code> + <code>una cerveza sin alcohol</code>.",
+        "explanation": "<code>Cerveza sin alcohol</code> is a hugely common, everyday order across Spain."
+      },
+      {
+        "prompt": "Do you all prefer to order a bottle of white wine or cider?",
+        "solution": "¿Preferís pedir una botella de vino blanco o de sidra?",
+        "accepted": [
+          "¿Preferís pedir una botella de vino blanco o de sidra?",
+          "¿Vosotros preferís pedir una botella de vino blanco o de sidra?"
+        ],
+        "hint": "<code>vosotros</code> form of <code>preferir</code> (no stem change): <code>¿Preferís pedir una botella…?</code>",
+        "explanation": "In the <code>vosotros</code> form, <code>preferir</code> keeps its stem <code>e</code>: <code>preferís</code>."
+      },
+      {
+        "prompt": "Cheers, chin-chin! Could you get us another round, please?",
+        "solution": "¡Salud, chin-chin! ¿Nos pones otra ronda, por favor?",
+        "accepted": [
+          "¡Salud, chin-chin! ¿Nos pones otra ronda, por favor?",
+          "¡Salud! ¡Chin-chin! ¿Nos pones otra ronda, por favor?"
+        ],
+        "hint": "<code>¡Salud, chin-chin!</code> + <code>¿Nos pones otra ronda, por favor?</code>",
+        "explanation": "The natural phrase for another round of drinks is <code>otra ronda</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ordering Drinks in Spain",
+      "items": [
+        {
+          "term": "una caña · una clara",
+          "meaning": "small draft beer (~200 ml) · beer shandy"
+        },
+        {
+          "term": "un tinto de verano",
+          "meaning": "red wine with lemon soda / gaseosa & ice"
+        },
+        {
+          "term": "vino tinto · blanco · rosado",
+          "meaning": "red (never rojo!) · white · rosé wine"
+        },
+        {
+          "term": "una copa · una botella · un crianza",
+          "meaning": "glass · bottle · oak-aged Crianza wine"
+        },
+        {
+          "term": "la sidra · la cerveza sin alcohol",
+          "meaning": "apple cider · alcohol-free beer"
+        },
+        {
+          "term": "¡Salud! · ¡Chin-chin! · otra ronda",
+          "meaning": "Cheers! · Chin-chin! · another round"
+        }
+      ]
+    },
+    {
+      "title": "A2 Grammar: Preferences & Comparisons",
+      "items": [
+        {
+          "term": "me / te / nos / os apetece (+ sg. / inf.)",
+          "meaning": "to fancy right now"
+        },
+        {
+          "term": "me / nos apetecen (+ pl.)",
+          "meaning": "to fancy (plural items)"
+        },
+        {
+          "term": "preferir (prefiero, prefieres, prefiere, preferimos, preferís, prefieren)",
+          "meaning": "to prefer (e→ie stem change)"
+        },
+        {
+          "term": "más + adj. + que",
+          "meaning": "more … than (más suave que)"
+        },
+        {
+          "term": "menos + adj. + que",
+          "meaning": "less … than (menos dulce que)"
+        },
+        {
+          "term": "¡Por + noun! (¡Por nuestro viaje!)",
+          "meaning": "To…! (in toasts)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you CORRECTLY say 'a glass of red wine' in Spanish?",
+      "options": [
+        "una copa de vino rojo",
+        "una copa de vino tinto",
+        "una taza de vino rojo",
+        "una botella de vino negro"
+      ],
+      "answer": 1,
+      "why": "Red wine is always <code>vino tinto</code> in Spanish, and a wine glass is <code>una copa</code>."
+    },
+    {
+      "prompt": "What is 'una clara' in a Spanish bar?",
+      "options": [
+        "Plain still mineral water",
+        "Dry white Rioja wine",
+        "Draft beer mixed with lemon soda or gaseosa",
+        "Sweet fruit sangría"
+      ],
+      "answer": 2,
+      "why": "<code>Una clara</code> is a refreshing beer shandy mixed either <code>con limón</code> or <code>con gaseosa</code>."
+    },
+    {
+      "prompt": "Choose the correct 'vosotros' form of 'preferir': '¿Vosotros ___ vino blanco o rosado?'",
+      "options": [
+        "prefierís",
+        "preferís",
+        "prefieres",
+        "preferéis"
+      ],
+      "answer": 1,
+      "why": "In the <code>nosotros</code> and <code>vosotros</code> forms, <code>preferir</code> (an <code>-ir</code> verb) does NOT change its stem: <code>vosotros preferís</code>."
+    },
+    {
+      "prompt": "Which chilled wine drink do locals in Spain overwhelmingly order instead of sangría in summer?",
+      "options": [
+        "tinto de verano",
+        "cortado con hielo",
+        "horchata con vino",
+        "café americano"
+      ],
+      "answer": 0,
+      "why": "<code>El tinto de verano</code> (red wine with lemon soda or <code>gaseosa</code> over ice) is Spain's authentic local summer favourite."
+    },
+    {
+      "prompt": "Which sentence with 'apetecer' is grammatically CORRECT?",
+      "options": [
+        "Me apetece dos copas de vino.",
+        "Me apetecen dos copas de vino.",
+        "Yo apetezco dos copas de vino.",
+        "Nos apetecemos una caña."
+      ],
+      "answer": 1,
+      "why": "With a plural subject (<code>dos copas de vino</code>), <code>apetecer</code> takes the 3rd person plural: <code>Me apetecen dos copas</code>."
+    },
+    {
+      "prompt": "How do you ask the bartender for another round of drinks for your group?",
+      "options": [
+        "¿Nos pones otra ronda, por favor?",
+        "¿Nos pones otra silla, por favor?",
+        "¿Nos traes otro tenedor, por favor?",
+        "¿Nos das otra calle, por favor?"
+      ],
+      "answer": 0,
+      "why": "<code>Otra ronda</code> means 'another round' of drinks for everyone."
+    }
+  ],
+  "mission": {
+    "title": "Drinks & Toasts on Calle Laurel (Logroño)",
+    "prompt": "<p>Write a 6–8 line bar scene for three friends on Logroño's <code>Calle Laurel</code>:</p><ol><li><strong>Different tastes:</strong> each friend expresses what they want using <code>me apetece</code> or <code>prefiero</code> (include at least 4 distinct drinks: <code>vino tinto crianza, vino blanco/rosado, caña, clara, tinto de verano, sidra</code>, or <code>cerveza sin alcohol</code>).</li><li><strong>Drink comparisons:</strong> include at least two comparisons with <code>más… que</code> or <code>menos… que</code> (for instance comparing <code>tinto de verano</code>, <code>clara</code>, or wine styles).</li><li><strong>Toast & second round:</strong> raise a toast (<code>¡Salud! / ¡Chin-chin! ¡Por…!</code>) and order <code>otra ronda</code> or <code>una botella</code>.</li></ol>",
+    "criteria": [
+      "Used 'me/nos apetece(n)' and 'preferir' (prefiero, prefiere, preferís) accurately.",
+      "Included authentic Spanish drink vocabulary (caña, clara, tinto de verano, vino tinto/blanco/rosado, crianza, copa, botella, sidra, cerveza sin alcohol).",
+      "Used at least two accurate comparisons ('más… que / menos… que').",
+      "Included a Spanish toast ('¡Salud!', '¡Chin-chin!') and ordered 'otra ronda'."
+    ]
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Впевнено обговорювати новини, екологію та суспільні теми Іспанії: <code>medio ambiente, reciclaje, vivienda, transporte sostenible, actualidad, debatir, punto de vista</code>.",
+    "Безпомилково вживати головний контраст думки на рівні B1: <code>creo que / pienso que / me parece que + Indicativo</code> проти <code>no creo que / no pienso que / no me parece que + Presente de Subjuntivo</code>.",
+    "Ввічливо погоджуватися, не погоджуватися та структурувати аргументи в дискусії (<code>estar de acuerdo, desde mi punto de vista, por un lado… por otro lado</code>).",
+    "Розуміти актуальний суспільний контекст сучасної Іспанії: житло (<code>vivienda / alquiler</code>), клімат, <code>energía renovable</code> та міський транспорт."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Вираження думки на рівні B1: creo que + Indicativo vs no creo que + Subjuntivo",
+      "notes": [
+        "Одна з найважливіших граматичних межових ліній рівня CEFR B1 — різниця між <mark>стверджувальною думкою (<code>Indicativo</code>)</mark> і <mark>заперечною думкою (<code>Subjuntivo</code>)</mark>!",
+        "<strong>1. Ствердження (<code>creo que, pienso que, opino que, me parece que, está claro que</code>) → <code>Indicativo</code>:</strong> ви сприймаєте свою думку як реальність, у яку вірите: <code>Creo que el transporte sostenible es fundamental para el medio ambiente.</code>",
+        "<strong>2. Заперечення (<code>no creo que, no pienso que, no opino que, no me parece que, no está claro que</code>) → <code>Presente de Subjuntivo</code>:</strong> частка <code>no</code> перед дієсловом думки ставить твердження під сумнів і запускає <code>Subjuntivo</code>! Порівняйте: <code>Creo que el alquiler <strong>es</strong> caro</code> → <code>No creo que el alquiler <strong>baje</strong> pronto</code>; <code>Pienso que el reciclaje <strong>ayuda</strong></code> → <code>No pienso que el reciclaje <strong>sea</strong> suficiente por sí solo</code>.",
+        "Зверніть увагу на незмінність при обговоренні: якщо ви ставите <code>no</code> у <em>другій</em> частині (<code>Creo que el reciclaje <strong>no es</strong> suficiente</code>), головне дієслово <code>creo</code> стверджувальне, тому залишається <code>Indicativo</code>! <code>Subjuntivo</code> вмикається саме тоді, коли заперечується дієслово думки (<code>No creo que sea…</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Стверджувальна думка (Indicativo)",
+            "Заперечна думка (Presente de Subjuntivo)",
+            "Дієслово у парі",
+            "Пояснення (UK)"
+          ],
+          "rows": [
+            [
+              "Creo que la vivienda es muy cara.",
+              "No creo que la vivienda sea asequible ahora.",
+              "ser: es → sea",
+              "Заперечення creo que запускає Subjuntivo."
+            ],
+            [
+              "Pienso que el reciclaje funciona bien.",
+              "No pienso que el reciclaje funcione sin educación.",
+              "funcionar: funciona → funcione",
+              "Дієслово -ar змінює -a на -e."
+            ],
+            [
+              "Me parece que hay buenas medidas.",
+              "No me parece que haya suficientes medidas.",
+              "haber: hay → haya",
+              "Неправильна форма Subjuntivo від hay → haya!"
+            ],
+            [
+              "Opino que el alquiler sube demasiado.",
+              "No opino que el alquiler baje este verano.",
+              "bajar: baja → baje",
+              "Дієслово -ar у 3-й ос. одн. Subjuntivo."
+            ],
+            [
+              "Está claro que tenemos que actuar.",
+              "No está claro que tengamos tiempo de sobra.",
+              "tener: tenemos → tengamos",
+              "Основа від tengo → teng- + -amos."
+            ],
+            [
+              "Estoy seguro de que podemos cambiar.",
+              "No estoy seguro de que podamos lograrlo solos.",
+              "poder: podemos → podamos",
+              "Зміна кореня o→ue зберігається лише в 1/2/3 одн. і 3 мн."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Desde mi punto de vista, creo que el transporte sostenible mejora muchísimo la calidad del aire en la ciudad.",
+          "З моєї точки зору, я вважаю, що екологічний транспорт значно покращує якість повітря в місті.",
+          "",
+          "/ˈdesðe mi ˈpunto ðe ˈβista ˈkɾeo ke el tɾansˈpoɾte sosteˈniβle meˈxoɾa muˈtʃisimo la kaliˈðað del ˈajɾe en la θjuˈðað/"
+        ],
+        [
+          "No creo que el problema de la vivienda se resuelva sin medidas claras sobre el alquiler.",
+          "Я не думаю, що проблема житла вирішиться без чітких заходів щодо оренди.",
+          "",
+          "/ˈno ˈkɾeo ke el pɾoˈβlema ðe la βiˈβjenda se reˈswelβa sim meˈðiðas ˈklaɾas ˈsoβɾe el alkiˈleɾ/"
+        ],
+        [
+          "Pienso que la energía renovable es el futuro, aunque no me parece que toda la opinión pública esté bien informada.",
+          "Я вважаю, що відновлювана енергія — це майбутнє, хоча мені не здається, що вся громадська думка добре поінформована.",
+          "",
+          "/ˈpjenso ke la eneɾˈxia renoˈβaβle ˈes el fuˈtuɾo ˈaŋke ˈno me paˈɾeθe ke ˈtoða la opiˈnjom ˈpuβlika esˈte ˈβjen infoɾˈmaða/"
+        ],
+        [
+          "¿Creéis vosotros que el coste de la vida ha subido igual en Salamanca que en Madrid?",
+          "Чи вважаєте ви, що вартість життя зросла так само в Саламанці, як у Мадриді?",
+          "",
+          "/kɾeˈejs βoˈsotɾos ke el ˈkoste ðe la ˈβiða ˈa suˈβiðo iˈɣwal en salaˈmaŋka ke em maˈðɾið/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Мінімальна пара, яку обожнюють на іспиті DELE B1!",
+        "body": "Запам’ятайте: <code>Creo que <strong>no es</strong> fácil</code> (стверджувальне <code>creo</code> → <strong>Indicativo</strong>) проти <code><strong>No creo</strong> que <strong>sea</strong> fácil</code> (заперечне <code>no creo</code> → <strong>Subjuntivo</strong>)! Позиція частки <code>no</code> вирішує все."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Саламанка: жваві суспільні дебати за кавою на Plaza Mayor.",
+        "altText": "Ілюстрація до уроку про новини, екологію та суспільні дебати в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Актуальні теми Іспанії: житло, екологія, переробка та культура дебатів",
+      "notes": [
+        "У кафе, університетах і на вечірніх зустрічах в Іспанії (особливо в історичному університетському місті Саламанці) люди дуже люблять <code>debatir</code> про <code>la actualidad</code> — новини та суспільні зміни. При цьому жвава суперечка в Іспанії майже ніколи не означає конфлікту: це інтелектуальне задоволення!",
+        "Три найгарячіші суспільні теми сучасної Іспанії: 1) <code>la vivienda</code> та зростання цін на <code>el alquiler</code> і <code>el coste de la vida</code> у великих містах; 2) <code>el medio ambiente</code> і <code>el cambio climático</code> (спекотні літа, посухи та потужний розвиток <code>la energía renovable</code> — сонячної й вітрової енергетики, де Іспанія є лідером ЄС); 3) <code>el transporte sostenible</code> (велодоріжки, пішохідні центри, доступні проїзні на поїзди <code>Cercanías / Media Distancia</code>).",
+        "Важливий побутовий аспект <code>el reciclaje</code> в Іспанії: у кожному районі стоять різнокольорові вуличні контейнери — <strong>жовтий</strong> (пластик, бляшанки, тетрапак), <strong>синій</strong> (папір і картон), <strong>зелений</strong> (скляні пляшки й банки) та <strong>коричневий</strong> (органіка). Згадати про роздільний збір сміття й <code>concienciar</code> («підвищувати обізнаність») — дуже природна частина розмов про екологію.",
+        "Щоб звучати культурно й переконливо в іспанських дебатах, використовуйте м’які рамки аргументації: <code>Desde mi punto de vista…</code>, <code>Estoy de acuerdo contigo en parte, pero…</code>, <code>Por un lado… por otro lado…</code>, <code>Entiendo tu postura, aunque no creo que…</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція у дискусії",
+            "Природна фраза рівня B1 (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Представити свою думку",
+              "Desde mi punto de vista, creo que…",
+              "З моєї точки зору, я вважаю, що…"
+            ],
+            [
+              "Погодитися з аргументом",
+              "Estoy totalmente de acuerdo contigo en que…",
+              "Я повністю згоден(на) із тобою в тому, що…"
+            ],
+            [
+              "М’яко не погодитися (+ Subj.)",
+              "Entiendo tu punto de vista, pero no creo que sea así.",
+              "Розумію твою позицію, але не думаю, що це так."
+            ],
+            [
+              "Зважити два боки проблеми",
+              "Por un lado ayuda, pero por otro lado sube el coste.",
+              "З одного боку допомагає, але з іншого — підвищує вартість."
+            ],
+            [
+              "Запропонувати суспільний захід",
+              "Hace falta concienciar y tomar medidas reales.",
+              "Потрібно підвищувати обізнаність і вживати реальних заходів."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España la opinión pública debate cada día sobre el acceso a la vivienda y el coste de la vida.",
+          "В Іспанії громадська думка щодня обговорює доступність житла та вартість життя.",
+          "",
+          "/en esˈpaɲa la opiˈnjom ˈpuβlika ðeˈβate ˈkaða ˈðia ˈsoβɾe el akˈθeso a la βiˈβjenda i el ˈkoste ðe la ˈβiða/"
+        ],
+        [
+          "Es necesario concienciar a los jóvenes sobre el reciclaje y el cuidado del medio ambiente.",
+          "Необхідно підвищувати обізнаність молоді щодо переробки відходів та охорони довкілля.",
+          "",
+          "/ˈes neθeˈsaɾjo konθjenˈθjaɾ a los ˈxoβenes ˈsoβɾe el reθiˈklaxe i el kwiˈðaðo ðel ˈmeðjo amˈbjente/"
+        ],
+        [
+          "Estoy de acuerdo con impulsar el transporte sostenible, pero no pienso que haya suficientes trenes regionales.",
+          "Я підтримую розвиток екологічного транспорту, але не вважаю, що регіональних поїздів достатньо.",
+          "",
+          "/esˈtoj ðe aˈkweɾðo kon impulˈsaɾ el tɾansˈpoɾte sosteˈniβle ˈpeɾo ˈno ˈpjenso ke ˈaʝa sufiˈθjentes ˈtɾenes rexjoˈnales/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Підказка про «estar de acuerdo»",
+        "body": "В іспанській ніколи не кажуть <code>Estoy acuerdo</code>! Правильна формула завжди з прийменником <code>de</code>: <code>Estoy <strong>de</strong> acuerdo contigo</code> («Я згоден із тобою») або <code>No estoy <strong>de</strong> acuerdo con esa medida</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для новин, екології та суспільних дебатів",
+      "notes": [
+        "Вивчіть 15 ключових слів для впевнених дискусій про суспільство, новини, екологію та житло на рівні B1.",
+        "Звертайте увагу на кастильську вимову <code>/θ/</code> у <code>reciclaje, concienciar</code> та <code>/x/</code> у <code>reciclaje</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el medio ambiente",
+              "довкілля, навколишнє середовище",
+              "ім. ч. р.",
+              "/el ˈmeðjo amˈbjente/",
+              "Proteger el medio ambiente es responsabilidad de todos."
+            ],
+            [
+              "el reciclaje",
+              "переробка відходів, сортування сміття",
+              "ім. ч. р.",
+              "/el reθiˈklaxe/",
+              "El reciclaje en los barrios ha mejorado mucho."
+            ],
+            [
+              "la vivienda",
+              "житло (ринок житла, оселя)",
+              "ім. ж. р.",
+              "/la βiˈβjenda/",
+              "El acceso a la vivienda preocupa a muchos jóvenes."
+            ],
+            [
+              "el transporte sostenible",
+              "екологічний / сталий транспорт",
+              "ім. ч. р.",
+              "/el tɾansˈpoɾte sosteˈniβle/",
+              "La ciudad invierte cada año en transporte sostenible."
+            ],
+            [
+              "la actualidad",
+              "актуальні події, сучасні новини",
+              "ім. ж. р.",
+              "/la aktwaliˈðað/",
+              "Me gusta seguir la actualidad en la radio española."
+            ],
+            [
+              "debatir",
+              "дискутувати, обговорювати (аргументовано)",
+              "дієсл. (-ir)",
+              "/deβaˈtiɾ/",
+              "En Salamanca siempre nos encanta debatir con respeto."
+            ],
+            [
+              "el punto de vista",
+              "точка зору, погляд",
+              "ім. ч. р.",
+              "/el ˈpunto ðe ˈβista/",
+              "Respeto tu punto de vista, aunque pienso distinto."
+            ],
+            [
+              "el cambio climático",
+              "зміна клімату",
+              "ім. ч. р.",
+              "/el ˈkambjo kliˈmatiko/",
+              "El cambio climático provoca veranos más calurosos."
+            ],
+            [
+              "el coste de la vida",
+              "вартість життя",
+              "ім. ч. р.",
+              "/el ˈkoste ðe la ˈβiða/",
+              "El coste de la vida es menor en ciudades medianas."
+            ],
+            [
+              "la energía renovable",
+              "відновлювана енергетика",
+              "ім. ж. р.",
+              "/la eneɾˈxia renoˈβaβle/",
+              "España produce cada vez más energía renovable."
+            ],
+            [
+              "el alquiler",
+              "оренда, орендна плата",
+              "ім. ч. р.",
+              "/el alkiˈleɾ/",
+              "No creo que el alquiler baje este próximo curso."
+            ],
+            [
+              "la opinión pública",
+              "громадська думка",
+              "ім. ж. р.",
+              "/la opiˈnjom ˈpuβlika/",
+              "Esta noticia ha generado debate en la opinión pública."
+            ],
+            [
+              "concienciar",
+              "підвищувати обізнаність, привертати увагу",
+              "дієсл. (-ar)",
+              "/konθjenˈθjaɾ/",
+              "Las campañas buscan concienciar sobre el consumo."
+            ],
+            [
+              "la medida",
+              "захід, політичне чи практичне рішення",
+              "ім. ж. р.",
+              "/la meˈðiða/",
+              "El ayuntamiento aprobó nuevas medidas ecológicas."
+            ],
+            [
+              "estar de acuerdo",
+              "бути згодним(ою), погоджуватися",
+              "дієсл. вираз",
+              "/esˈtaɾ ðe aˈkweɾðo/",
+              "Estoy de acuerdo contigo en este tema."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Кастильський нюанс: «el coste» vs «el costo»",
+        "body": "В Іспанії (Castellano) майже завжди кажуть <code>el coste de la vida</code> (а в Латинській Америці частіше <code>el costo de la vida</code>). Уживаючи <code>el coste</code>, ви звучите абсолютно природно в Іспанії!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Кава й суспільні дебати на Plaza Mayor у Саламанці",
+      "notes": [
+        "Дмитро навчається в магістратурі в Саламанці й обговорює <code>la actualidad</code> Іспанії зі своїми однокурсниками Пабло та Інес. Стежте за контрастом <code>creo que + Indicativo</code> і <code>no creo que + Subjuntivo</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Inés",
+          "target": "¿Habéis leído las noticias de actualidad hoy? El ayuntamiento quiere ampliar las zonas de transporte sostenible y peatonalizar más calles del centro.",
+          "translation": "Ви читали сьогоднішні новини? Мерія хоче розширити зони екологічного транспорту й зробити пішохідними ще більше вулиць у центрі.",
+          "note": "<code>actualidad, transporte sostenible</code> + <code>vosotros</code> (<code>¿Habéis leído…?</code>)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Sí, lo he visto esta mañana. Desde mi punto de vista, creo que es una medida excelente para proteger el medio ambiente y frenar el cambio climático.",
+          "translation": "Так, я бачив це сьогодні вранці. З моєї точки зору, я вважаю, що це чудовий захід для захисту довкілля та стримування зміни клімату.",
+          "note": "Стверджувальне <code>creo que es</code> (Indicativo) + <code>punto de vista, medida, medio ambiente, cambio climático</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Estoy de acuerdo contigo en la parte ecológica, pero no creo que el transporte público tenga todavía suficientes frecuencias para quienes viven en los pueblos cercanos.",
+          "translation": "Я згоден із тобою щодо екологічної частини, але не думаю, що громадський транспорт уже має достатньо рейсів для тих, хто живе в сусідніх містечках.",
+          "note": "Заперечне <code>no creo que… tenga</code> (Subjuntivo!) + <code>estar de acuerdo</code>."
+        },
+        {
+          "speaker": "Inés",
+          "target": "Es un buen argumento para debatir. Por un lado, España avanza mucho en energía renovable y reciclaje; por otro lado, falta mejorar las conexiones rurales.",
+          "translation": "Це гарний аргумент для дискусії. З одного боку, Іспанія сильно просувається у відновлюваній енергетиці й переробці відходів; з іншого — бракує кращого сполучення із селами.",
+          "note": "<code>debatir, energía renovable, reciclaje</code> + <code>Por un lado… por otro lado…</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Exacto. Y en cuanto al reciclaje, no pienso que baste con poner contenedores: también hay que concienciar a la opinión pública desde el colegio.",
+          "translation": "Точно. А щодо переробки відходів, я не вважаю, що достатньо просто поставити контейнери: також потрібно підвищувати обізнаність суспільства ще зі школи.",
+          "note": "<code>no pienso que baste</code> (Subjuntivo!) + <code>concienciar, opinión pública</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Totalmente. Aunque, si me preguntáis, lo que más preocupa ahora a nuestra generación es la vivienda y el coste de la vida.",
+          "translation": "Цілком. Хоча, якщо запитаєте мене, найбільше наше покоління зараз хвилює житло та вартість життя.",
+          "note": "<code>vivienda, coste de la vida</code>."
+        },
+        {
+          "speaker": "Inés",
+          "target": "Ya te digo. Aquí en Salamanca todavía se puede vivir bien, pero no me parece que el alquiler vaya a bajar en las grandes ciudades a corto plazo.",
+          "translation": "І не кажи. Тут, у Саламанці, ще можна добре жити, але мені не здається, що оренда знизиться у великих містах у найближчій перспективі.",
+          "note": "<code>no me parece que… vaya</code> (Subjuntivo від <code>ir</code>!) + <code>alquiler</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Creo que precisamente por eso cada vez más gente valora ciudades universitarias como Salamanca: buena calidad de vida y debates como este en la Plaza Mayor.",
+          "translation": "Думаю, саме тому дедалі більше людей цінують університетські міста на кшталт Саламанки: висока якість життя та ось такі дискусії на Пласа Майор.",
+          "note": "Стверджувальне <code>Creo que… valora</code> (Indicativo)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Саламанка: 800 років університетських дебатів і чиста кастильська вимова",
+        "body": "Університет Саламанки (заснований у 1218 році) — найстаріший в Іспанії. Саме тому місто славиться живою культурою <code>tertulias</code> (інтелектуальних бесід у кав’ярнях на знаменитій бароковій <code>Plaza Mayor</code>) і вважається еталоном чіткого <code>castellano</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el medio ambiente",
+      "el reciclaje",
+      "la vivienda",
+      "el transporte sostenible",
+      "la actualidad",
+      "debatir",
+      "el punto de vista",
+      "el cambio climático",
+      "el coste de la vida",
+      "la energía renovable",
+      "el alquiler",
+      "concienciar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Creo que el transporte sostenible ___ la mejor solución para reducir la contaminación. (ser)",
+        "solution": "es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "Стверджувальна думка <code>Creo que</code> → <code>Indicativo</code>!",
+        "explanation": "Після стверджувального <code>creo que</code> завжди вживається <code>Indicativo</code>: <code>es</code>."
+      },
+      {
+        "prompt": "No creo que el precio de la vivienda y del alquiler ___ mucho este año. (bajar)",
+        "solution": "baje",
+        "accepted": [
+          "baje"
+        ],
+        "hint": "Заперечна думка <code>No creo que</code> → <code>Presente de Subjuntivo</code> (3-тя ос. одн., підмет: el precio).",
+        "explanation": "Заперечене дієслово думки (<code>no creo que</code>) вимагає <code>Subjuntivo</code>: <code>bajar → baje</code>."
+      },
+      {
+        "prompt": "No me parece que ___ suficientes campañas para concienciar sobre el reciclaje. (haber)",
+        "solution": "haya",
+        "accepted": [
+          "haya"
+        ],
+        "hint": "Заперечне <code>No me parece que</code> + безособове <code>haber</code> (<code>hay</code> у Subjuntivo!).",
+        "explanation": "Безособове <code>hay</code> у <code>Presente de Subjuntivo</code> завжди має форму <code>haya</code>."
+      },
+      {
+        "prompt": "No pienso que el reciclaje por sí solo ___ suficiente frente al cambio climático. (ser)",
+        "solution": "sea",
+        "accepted": [
+          "sea"
+        ],
+        "hint": "Заперечне <code>No pienso que</code> + <code>Presente de Subjuntivo</code> від <code>ser</code>.",
+        "explanation": "Неправильне <code>ser</code> у <code>Presente de Subjuntivo</code> має форму <code>sea</code>."
+      },
+      {
+        "prompt": "Desde mi ___ de vista, España es un ejemplo europeo en energía renovable. (точка)",
+        "solution": "punto",
+        "accepted": [
+          "punto"
+        ],
+        "hint": "Стійкий вираз для висловлення власної думки: <code>desde mi ___ de vista</code>.",
+        "explanation": "<code>Desde mi punto de vista</code> («з моєї точки зору») — елегантний маркер думки рівня B1."
+      },
+      {
+        "prompt": "Estoy totalmente de ___ contigo: necesitamos medidas urgentes para el medio ambiente. (згоден)",
+        "solution": "acuerdo",
+        "accepted": [
+          "acuerdo"
+        ],
+        "hint": "Формула згоди в іспанській: <code>estar de ___</code>.",
+        "explanation": "<code>Estar de acuerdo (con alguien / con algo)</code> — базовий вираз для дискусій."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я вважаю, що екологічний транспорт захищає довкілля.",
+        "solution": "Creo que el transporte sostenible protege el medio ambiente.",
+        "accepted": [
+          "Creo que el transporte sostenible protege el medio ambiente.",
+          "Pienso que el transporte sostenible protege el medio ambiente.",
+          "Creo que el transporte sostenible protege al medio ambiente."
+        ],
+        "hint": "Стверджувальне <code>Creo que</code> + <code>Indicativo</code> (<code>protege</code>).",
+        "explanation": "Після стверджувального <code>creo que</code> дієслово стоїть в <code>Indicativo</code>."
+      },
+      {
+        "prompt": "Я не думаю, що оренда й вартість життя стануть дешевшими найближчим часом.",
+        "solution": "No creo que el alquiler y el coste de la vida sean más baratos pronto.",
+        "accepted": [
+          "No creo que el alquiler y el coste de la vida sean más baratos pronto.",
+          "No pienso que el alquiler y el coste de la vida sean más baratos pronto."
+        ],
+        "hint": "Заперечне <code>No creo que</code> + <code>Subjuntivo</code> у множині (<code>sean</code>).",
+        "explanation": "Два підмети (<code>el alquiler y el coste de la vida</code>) → <code>sean</code> (Presente de Subjuntivo)."
+      },
+      {
+        "prompt": "Мені не здається, що громадська думка добре розуміє цю нову міру.",
+        "solution": "No me parece que la opinión pública entienda bien esta nueva medida.",
+        "accepted": [
+          "No me parece que la opinión pública entienda bien esta nueva medida.",
+          "No me parece que la opinión pública comprenda bien esta nueva medida."
+        ],
+        "hint": "<code>No me parece que</code> + <code>Subjuntivo</code> від <code>entender</code> (<code>entienda</code>).",
+        "explanation": "<code>No me parece que</code> запускає <code>Subjuntivo</code>: <code>entender (e→ie) → entienda</code>."
+      },
+      {
+        "prompt": "З моєї точки зору, потрібно підвищувати обізнаність про переробку відходів і зміну клімату.",
+        "solution": "Desde mi punto de vista, hay que concienciar sobre el reciclaje y el cambio climático.",
+        "accepted": [
+          "Desde mi punto de vista, hay que concienciar sobre el reciclaje y el cambio climático.",
+          "Desde mi punto de vista, hace falta concienciar sobre el reciclaje y el cambio climático."
+        ],
+        "hint": "<code>Desde mi punto de vista</code> + <code>hay que concienciar sobre…</code>.",
+        "explanation": "Чіткий і природний аргумент рівня B1 для екологічної дискусії."
+      },
+      {
+        "prompt": "Я згоден(на) із тобою: нам подобається обговорювати актуальні новини та відновлювану енергетику.",
+        "solution": "Estoy de acuerdo contigo: nos gusta debatir sobre la actualidad y la energía renovable.",
+        "accepted": [
+          "Estoy de acuerdo contigo: nos gusta debatir sobre la actualidad y la energía renovable.",
+          "Estoy de acuerdo contigo, nos gusta debatir sobre la actualidad y la energía renovable."
+        ],
+        "hint": "<code>Estoy de acuerdo contigo</code> + <code>debatir sobre la actualidad y la energía renovable</code>.",
+        "explanation": "Дієслово <code>debatir</code> природно поєднується з прийменником <code>sobre</code>."
+      },
+      {
+        "prompt": "Я не вважаю, що в нас достатньо доступного житла в центрі міста.",
+        "solution": "No pienso que tengamos suficiente vivienda asequible en el centro de la ciudad.",
+        "accepted": [
+          "No pienso que tengamos suficiente vivienda asequible en el centro de la ciudad.",
+          "No creo que tengamos suficiente vivienda asequible en el centro de la ciudad.",
+          "No pienso que haya suficiente vivienda asequible en el centro de la ciudad."
+        ],
+        "hint": "<code>No pienso que tengamos</code> (Subjuntivo від <code>tener</code>) + <code>vivienda</code>.",
+        "explanation": "<code>Tener → tenga / tengamos</code> після заперечного дієслова думки <code>no pienso que</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Контраст думки: Indicativo vs Subjuntivo",
+      "items": [
+        {
+          "term": "Creo / Pienso / Me parece que + Indicativo",
+          "meaning": "стверджувальна думка: Creo que es importante"
+        },
+        {
+          "term": "No creo / No pienso / No me parece que + Subjuntivo",
+          "meaning": "заперечна думка: No creo que sea fácil"
+        },
+        {
+          "term": "Creo que NO es… (Indicativo!)",
+          "meaning": "заперечення в другій частині НЕ вмикає Subjuntivo"
+        },
+        {
+          "term": "ser → sea · haber → haya · ir → vaya",
+          "meaning": "топ-3 неправильні дієслова після no creo que"
+        },
+        {
+          "term": "Desde mi punto de vista… / Por un lado… por otro…",
+          "meaning": "елегантне структурування аргументів B1"
+        },
+        {
+          "term": "Estoy de acuerdo contigo / No estoy de acuerdo con…",
+          "meaning": "ввічлива згода й незгода в дебатах"
+        }
+      ]
+    },
+    {
+      "title": "Новини, екологія та суспільство Іспанії",
+      "items": [
+        {
+          "term": "el medio ambiente · el cambio climático",
+          "meaning": "довкілля · зміна клімату"
+        },
+        {
+          "term": "el reciclaje · la energía renovable",
+          "meaning": "переробка відходів · відновлювана енергія"
+        },
+        {
+          "term": "el transporte sostenible · la medida",
+          "meaning": "екологічний транспорт · суспільний захід / рішення"
+        },
+        {
+          "term": "la vivienda · el alquiler · el coste de la vida",
+          "meaning": "житло · оренда · вартість життя"
+        },
+        {
+          "term": "la actualidad · la opinión pública",
+          "meaning": "актуальні новини · громадська думка"
+        },
+        {
+          "term": "debatir · concienciar · el punto de vista",
+          "meaning": "дискутувати · підвищувати обізнаність · точка зору"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «No creo que esa nueva medida ___ suficiente para bajar el alquiler.» (ser)",
+      "options": [
+        "es",
+        "era",
+        "sea",
+        "será"
+      ],
+      "answer": 2,
+      "why": "Заперечна думка <code>No creo que</code> завжди вимагає <code>Subjuntivo</code> → <code>sea</code>."
+    },
+    {
+      "prompt": "Порівняйте та оберіть правильний варіант: «Creo que el reciclaje no ___ difícil si todos colaboramos.» (ser)",
+      "options": [
+        "sea",
+        "es",
+        "seas",
+        "fuera"
+      ],
+      "answer": 1,
+      "why": "Головне дієслово думки (<code>Creo que</code>) стоїть у стверджувальній формі! Частка <code>no</code> у підрядному реченні НЕ запускає Subjuntivo → <code>es</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «No me parece que ___ suficientes carriles bici para fomentar el transporte sostenible.» (haber)",
+      "options": [
+        "hay",
+        "haya",
+        "había",
+        "habrá"
+      ],
+      "answer": 1,
+      "why": "Після заперечного <code>No me parece que</code> безособове <code>haber</code> переходить у форму <code>Subjuntivo</code>: <code>haya</code>."
+    },
+    {
+      "prompt": "В який контейнер в Іспанії викидають пластикові пляшки, бляшанки та тетрапак під час «reciclaje»?",
+      "options": [
+        "У синій (azul)",
+        "У зелений (verde)",
+        "У жовтий (amarillo)",
+        "У коричневий (marrón)"
+      ],
+      "answer": 2,
+      "why": "В Іспанії жовтий контейнер (<code>amarillo</code>) призначений для пакування — пластику, металевих банок і тетрапаків (синій — папір, зелений — скло)."
+    },
+    {
+      "prompt": "Оберіть граматично правильну фразу для вираження згоди в дискусії:",
+      "options": [
+        "Estoy acuerdo contigo en este punto.",
+        "Soy de acuerdo contigo en este punto.",
+        "Estoy de acuerdo contigo en este punto.",
+        "Tengo de acuerdo contigo en este punto."
+      ],
+      "answer": 2,
+      "why": "Єдина правильна іспанська конструкція — <code>estar de acuerdo (con alguien / con algo)</code>."
+    },
+    {
+      "prompt": "Що означає дієслово «concienciar» у новинах про «medio ambiente»?",
+      "options": [
+        "Штрафувати за порушення.",
+        "Підвищувати обізнаність і формувати свідоме ставлення суспільства.",
+        "Будувати нові дороги.",
+        "Рахувати вартість життя."
+      ],
+      "answer": 1,
+      "why": "<code>Concienciar (a la sociedad / sobre un problema)</code> — просвіщати, пробуджувати екологічну чи громадянську свідомість."
+    }
+  ],
+  "mission": {
+    "title": "Колонка думок із Саламанки: мій погляд на місто майбутнього",
+    "prompt": "<p>Уявіть, що ви берете участь у дискусійному клубі в Саламанці на тему <em>«Як зробити життя в містах Іспанії комфортнішим і екологічнішим?»</em>. Напишіть коротке есе-думку (8–10 речень):</p><ol><li>Сформулюйте <strong>дві стверджувальні думки</strong> через <code>Creo que / Pienso que / Desde mi punto de vista + Indicativo</code> (наприклад, про <code>transporte sostenible, energía renovable</code> або <code>reciclaje</code>).</li><li>Сформулюйте <strong>три заперечні думки</strong> через <code>No creo que / No pienso que / No me parece que + Presente de Subjuntivo</code> (наприклад, про <code>vivienda, alquiler, coste de la vida</code> або <code>cambio climático</code>).</li><li>Використайте структуру <code>Por un lado… por otro lado…</code> і завершіть пропозицією конкретної <code>medida</code>, щоб <code>concienciar</code> суспільство.</li></ol>",
+    "criteria": [
+      "Безпомилково дотримано контрасту «creo/pienso que + Indicativo» vs «no creo/pienso/me parece que + Presente de Subjuntivo».",
+      "Природно використано щонайменше сім термінів уроку (medio ambiente, reciclaje, vivienda, transporte sostenible, actualidad, debatir, punto de vista, cambio climático, coste de la vida, energía renovable, alquiler, concienciar, medida).",
+      "Аргументи логічно поєднано маркерами дискусії (Desde mi punto de vista, Por un lado… por otro lado, Estoy de acuerdo).",
+      "Текст звучить зріло, зв’язно та переконливо на рівні CEFR B1."
+    ]
+  }
+}

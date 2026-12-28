@@ -45,11 +45,86 @@
         <p class="text-xs text-[var(--color-text-secondary)]">
           {{ 'm4.ragAdminSubtitle' | t }}
         </p>
+        @if (knowledgeStats()?.lastIndexedAtUtc; as lastIndexed) {
+          <p class="text-[11px] font-mono text-[var(--color-text-muted)]">
+            {{ 'admin.aiLastIndexedAt' | t }}:
+            {{ lastIndexed | date: 'medium' : undefined : formatLocale() }}
+          </p>
+        }
       </div>
       <ll-button variant="primary" [loading]="busy()" (clicked)="reindexKnowledge()">
         <ll-icon name="refresh" [size]="15" />
         {{ 'm4.ragReindexBtn' | t }}
       </ll-button>
+    </div>
+  </ll-card>
+
+  <!-- Live RAG Retrieval Tester -->
+  <ll-card>
+    <div class="space-y-4">
+      <div class="space-y-1">
+        <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+          <ll-icon name="search" [size]="16" class="text-[var(--color-primary)]" />
+          {{ 'admin.aiRagSearchTestTitle' | t }}
+        </h3>
+        <p class="text-xs text-[var(--color-text-secondary)]">
+          {{ 'admin.aiRagSearchTestSubtitle' | t }}
+        </p>
+      </div>
+
+      <form class="grid gap-3 sm:grid-cols-12 items-end" (submit)="runRetrievalTest($event)">
+        <div class="sm:col-span-6">
+          <ll-input
+            icon="search"
+            type="search"
+            [clearable]="true"
+            [(value)]="searchQuery"
+            [placeholder]="'admin.aiRagSearchPlaceholder' | t"
+          />
+        </div>
+        <div class="sm:col-span-3">
+          <ll-select [options]="languageOptions()" [(value)]="searchLanguage" icon="globe" />
+        </div>
+        <div class="sm:col-span-3">
+          <ll-button
+            type="submit"
+            variant="primary"
+            [loading]="searching()"
+            [disabled]="!searchQuery().trim()"
+          >
+            <ll-icon name="play" [size]="14" />
+            {{ 'common.search' | t }}
+          </ll-button>
+        </div>
+      </form>
+
+      @if (searchError(); as err) {
+        <ll-alert tone="error" [message]="err" />
+      }
+
+      @if (searchHits(); as hits) {
+        <div class="space-y-2.5 pt-2 border-t border-[var(--color-border)]">
+          @for (hit of hits; track hit.chunkId) {
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-1.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-bold text-[var(--color-text-primary)]">{{ hit.title }}</span>
+                  <ll-badge tone="primary">{{ hit.levelCode }}</ll-badge>
+                  <ll-badge tone="neutral">{{ hit.targetLanguage.toUpperCase() }}</ll-badge>
+                </div>
+                <ll-badge tone="success">
+                  score {{ hit.score | number: '1.2-3' : formatLocale() }}
+                </ll-badge>
+              </div>
+              <p class="text-[var(--color-text-secondary)] leading-relaxed">{{ hit.excerpt }}</p>
+            </div>
+          } @empty {
+            <p class="py-4 text-center text-xs text-[var(--color-text-muted)]">
+              {{ 'common.noResults' | t }}
+            </p>
+          }
+        </div>
+      }
     </div>
   </ll-card>
 </div>

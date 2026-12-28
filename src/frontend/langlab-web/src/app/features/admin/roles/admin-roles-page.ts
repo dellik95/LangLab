@@ -2,11 +2,12 @@ import { PendingRows } from '../pending-rows';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom, forkJoin } from 'rxjs';
 import { isApiError } from '../../../core/api/api-error.model';
+import { SessionStore } from '../../../core/session/session.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
   UiAlert,
@@ -23,6 +24,7 @@ import {
   UiSelectOption,
   UiStateBox,
 } from '../../../shared/ui';
+import { AdminCoursesApiService } from '../courses/admin-courses-api.service';
 import {
   AdminRoleAssignmentOverviewDto,
   AdminUsersApiService,
@@ -50,13 +52,25 @@ import {
   ],
   template: `
     <section class="space-y-6 pb-8">
-      <ll-page-header [title]="'nav.adminRoles' | t" [subtitle]="'admin.rolesSubtitle' | t">
-        <ll-icon headerIcon name="shield" [size]="22" />
-        <ll-button headerActions variant="primary" (clicked)="openGrantModal()">
-          <ll-icon name="plus" [size]="16" />
-          {{ 'admin.grantScopedRoleTitle' | t }}
-        </ll-button>
-      </ll-page-header>
+      @if (!embedded()) {
+        <ll-page-header [title]="'nav.adminRoles' | t" [subtitle]="'admin.rolesSubtitle' | t">
+          <ll-icon headerIcon name="shield" [size]="22" />
+          <ll-button headerActions variant="primary" (clicked)="openGrantModal()">
+            <ll-icon name="plus" [size]="16" />
+            {{ 'admin.grantScopedRoleTitle' | t }}
+          </ll-button>
+        </ll-page-header>
+      } @else {
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-[var(--color-text-secondary)]">
+            {{ 'admin.rolesSubtitle' | t }}
+          </p>
+          <ll-button variant="primary" size="sm" (clicked)="openGrantModal()">
+            <ll-icon name="plus" [size]="15" />
+            {{ 'admin.grantScopedRoleTitle' | t }}
+          </ll-button>
+        </div>
+      }
 
       @if (rolesResource.error()) {
         <ll-state-box kind="error" [title]="'common.errorGeneric' | t"
@@ -157,11 +171,19 @@ import {
                       <td class="py-2.5 pr-4 font-mono text-xs">
                         {{ a.scopeType }}{{ a.scopeId ? ':' + a.scopeId : '' }}
                       </td>
-                      <td class="py-2.5 pr-4 text-xs">{{ a.grantedAtUtc | date : 'short' : undefined : formatLocale() }}</td>
+                      <td class="py-2.5 pr-4 text-xs">
+                        @if (isValidDate(a.grantedAtUtc)) {
+                          {{ a.grantedAtUtc | date : 'short' : undefined : formatLocale() }}
+                        } @else {
+                          —
+                        }
+                      </td>
                       <td class="py-2.5 text-right">
                         <ll-button
                           variant="danger"
                           size="sm"
+                          [disabled]="isOwnAdminAssignment(a)"
+                          [title]="isOwnAdminAssignment(a) ? ('admin.cannotRevokeSelfRole' | t) : ''"
                           [loading]="pending.has(a.assignmentId)" (clicked)="assignmentToRevoke.set(a)"
                         >
                           {{ 'security.revokeBtn' | t }}
@@ -207,8 +229,16 @@ import {
               <ll-field [label]="'admin.scopeIdLabel' | t" fieldId="role-scope-id">
                 @if (selectedScopeType() === 'Language') {
                   <ll-select inputId="role-scope-id" [options]="registry.languageOptions()" [(value)]="scopeLanguage" />
+                } @else if (selectedScopeType() === 'Course') {
+                  <ll-select
+                    inputId="role-scope-id"
+                    [options]="courseSelectOptions()"
+                    [(value)]="scopeIdInput"
+                    [disabled]="coursesResource.isLoading()"
+                    [placeholder]="'admin.selectCoursePlaceholder' | t"
+                  />
                 } @else {
-                  <ll-input inputId="role-scope-id" [disabled]="selectedScopeType() === 'Global'" [(value)]="scopeIdInput" />
+                  <ll-input inputId="role-scope-id" [disabled]="true" value="—" />
                 }
               </ll-field>
             </div>
@@ -240,9 +270,23 @@ import {
   `,
 })
 export class AdminRolesPage {
+  readonly embedded = input(false);
+
   private readonly i18n = inject(I18nStore);
+  private readonly session = inject(SessionStore);
   protected readonly formatLocale = this.i18n.intlLocale;
   private readonly api = inject(AdminUsersApiService);
+  private readonly coursesApi = inject(AdminCoursesApiService);
+
+  protected isValidDate(iso: string | null | undefined): boolean {
+    if (!iso) return false;
+    const year = new Date(iso).getUTCFullYear();
+    return Number.isFinite(year) && year > 1970;
+  }
+
+  protected isOwnAdminAssignment(a: AdminRoleAssignmentOverviewDto): boolean {
+    return a.userId === this.session.user()?.id && a.roleCode === 'Administrator';
+  }
   protected readonly rolesResource = rxResource({
     stream: () => forkJoin({
       overview: this.api.getRolesOverview(),
@@ -273,6 +317,25 @@ export class AdminRolesPage {
     }
   });
   protected readonly grantModalOpen = signal(false);
+  protected readonly coursesResource = rxResource({
+    params: () => (this.grantModalOpen() && this.selectedScopeType() === 'Course' ? true : undefined),
+    stream: () =>
+      this.coursesApi.queryCourses({
+        search: null,
+        targetLanguage: null,
+        levelCode: null,
+        status: null,
+        page: 1,
+        pageSize: 100,
+      }),
+  });
+  protected readonly courseSelectOptions = computed<readonly UiSelectOption[]>(() =>
+    (this.coursesResource.hasValue() ? this.coursesResource.value().items : []).map((c) => ({
+      value: c.id,
+      label: c.title,
+      badge: `${c.targetLanguage.toUpperCase()} ${c.levelCode}`,
+    })),
+  );
   protected readonly assignmentToRevoke = signal<AdminRoleAssignmentOverviewDto | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);

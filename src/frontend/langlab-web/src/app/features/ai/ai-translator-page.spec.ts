@@ -242,4 +242,43 @@ describe('AiTranslatorPage', () => {
     expect(text).toContain('Потребує перевірки');
     expect(text).toContain('AI-пояснення тимчасово недоступне');
   });
+
+  it('hides the AI Explain button when AI runtime is unavailable even if the user has the entitlement', async () => {
+    const unavailableQuota: AiQuotaSummaryDto = {
+      ...sampleQuota,
+      isAvailable: false,
+    };
+    const aiStub = {
+      getQuota: () => of(unavailableQuota),
+      getHistory: () => of([]),
+      translate: () => of(sampleResult),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [AiTranslatorPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: SessionStore,
+          useValue: {
+            learningContext: () => ({ language: 'es' }),
+            sessionGeneration: () => 1,
+            user: () => ({ activeTargetLanguage: 'es' }),
+            isAuthenticated: () => true,
+            hasEntitlement: () => true,
+          },
+        },
+        { provide: TranslationApi, useValue: aiStub },
+        { provide: AiUsageApi, useValue: aiStub },
+        { provide: VocabularyApiService, useValue: {} },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(AiTranslatorPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent as string).not.toContain('Перекласти й пояснити з AI');
+  });
 });

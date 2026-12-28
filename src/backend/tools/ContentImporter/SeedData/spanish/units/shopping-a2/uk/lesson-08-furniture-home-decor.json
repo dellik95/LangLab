@@ -1,0 +1,600 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Називати розміри меблів і кімнат іспанською за допомогою формули <code>mide … de ancho / de largo / de alto / de fondo</code>.",
+    "Правильно вживати дієслова <strong>caber</strong> («вміщатися»: <code>¿Cabe en el ascensor?</code>) та <strong>quedar bien</strong> («гарно виглядати в інтер’єрі»).",
+    "Запитувати в меблевому магазині про наявність, доставку додому та збирання (<code>agotado, envío a domicilio, montaje, plazo de entrega</code>).",
+    "Опанувати 12 практичних слів для облаштування житла (<code>la estantería, la lámpara, el colchón, las medidas, el montaje, agotado</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Розміри («de ancho / de largo / de alto»), «caber» і «quedar bien» в інтер’єрі",
+      "notes": [
+        "Облаштовуючи квартиру у Валенсії (наприклад, у світлому районі <code>Ruzafa</code>), мало просто вибрати красивий диван чи шафу — потрібно перевірити точні габарити, ліфт і умови доставки!",
+        "<strong>1. Як називати габарити (<code>medir</code>):</strong> використовуємо модель <strong><code>mide + число + centímetros / metros + de ancho / de largo / de alto / de fondo</code></strong> («має … завширшки / завдовжки / заввишки / завглибшки»). Дієслово <code>medir</code> має зміну голосної <code>e → i</code>: <code>mide</code> (одн.), <code>miden</code> (мн.).",
+        "<strong>2. Чи вміститься? — дієслово <code>caber</code>:</strong> у 3-й особі воно просте й дуже корисне: <code>¿<strong>Cabe</strong> en el ascensor?</code> («Чи вміститься в ліфт?»), <code>No <strong>caben</strong> las cajas en el coche</code> («Коробки не вміщаються в машину»). Запам’ятайте лише форму <code>yo</code>: <code>quepo</code>.",
+        "<strong>3. Як річ виглядає в кімнаті — <code>quedar bien / genial</code>:</strong> це те саме <code>quedar</code>, що й для одягу, але без <code>me</code>! Кажемо: <code>Esta lámpara <strong>queda genial</strong> en el salón</code> («Ця лампа чудово виглядає у вітальні»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Конструкція (ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Ширина",
+              "medir … de ancho",
+              "La estantería mide ochenta centímetros de ancho.",
+              "Стелаж має вісімдесят сантиметрів завширшки."
+            ],
+            [
+              "Довжина / висота",
+              "medir … de largo / de alto",
+              "El colchón mide dos metros de largo.",
+              "Матрац має два метри завдовжки."
+            ],
+            [
+              "Чи пройде / вміститься",
+              "caber en + місце",
+              "¿Esta caja cabe en el ascensor o hay que subirla por las escaleras?",
+              "Ця коробка вміститься в ліфт чи її треба нести сходами?"
+            ],
+            [
+              "Пасувати до інтер’єру",
+              "quedar bien / fatal en + кімната",
+              "Esa lámpara de madera queda muy bien en el dormitorio.",
+              "Та дерев’яна лампа дуже гарно виглядає в спальні."
+            ],
+            [
+              "Немає в наявності",
+              "estar agotado / agotada",
+              "El sofá beige está agotado hasta el viernes.",
+              "Бежевий диван розпроданий (немає в наявності) до п’ятниці."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuáles son las medidas exactas de esta estantería? Mide dos metros de alto y noventa de ancho.",
+          "Які точні розміри цього стелажа? Він має два метри заввишки й дев’яносто завширшки.",
+          "",
+          "/ˈkwales ˈson laz meˈðiðas ekˈsaktas ðe ˈesta estanteˈɾia ˈmiðe ˈðos ˈmetɾos ðe ˈalto i noˈβenta ðe ˈantʃo/"
+        ],
+        [
+          "Me preocupa el colchón: ¿cabe en el ascensor de mi edificio?",
+          "Мене хвилює матрац: чи вміститься він у ліфт мого будинку?",
+          "",
+          "/me pɾeoˈkupa el kolˈtʃon ˈkaβe en el asθenˈsoɾ ðe mi eðiˈfiθjo/"
+        ],
+        [
+          "Esta lámpara cálida queda genial al lado del sofá.",
+          "Ця лампа з теплим світлом чудово виглядає біля дивана.",
+          "",
+          "/ˈesta ˈlampaɾa ˈkaliða ˈkeða xeˈnjal al ˈlaðo ðel soˈfa/"
+        ],
+        [
+          "Si el modelo blanco está agotado, ¿cuándo vuelve a estar disponible?",
+          "Якщо білої моделі немає в наявності, коли вона знову буде доступна?",
+          "",
+          "/si el moˈðelo ˈβlaŋko esˈta aɣoˈtaðo ˈkwando ˈβwelβe a esˈtaɾ dispoˈniβle/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на ліфти в Іспанії: «¿Suben los muebles a casa?»",
+        "body": "В іспанських будинках ліфти нерідко вузькі! Під час оформлення доставки уточнюйте різницю між <code>entrega a pie de calle</code> (доставка лише до під’їзду) і <code>envío a domicilio con subida a casa</code> (занесення прямо у квартиру)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Облаштування квартири у Валенсії: точні розміри, світло й затишні меблі.",
+        "altText": "Ілюстрація світлої іспанської квартири з меблями та декором"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Доставка, збирання («montaje») і перевірка наявності у Валенсії",
+      "notes": [
+        "У великих меблевих магазинах Іспанії багато речей продаються в пласких коробках (<code>en paquete plano</code>). Тому завжди питайте про дві окремі послуги: <mark><code>¿Cuánto cuesta el envío a domicilio?</code></mark> («Скільки коштує доставка додому?») та <code>¿Incluye el montaje?</code> («Чи входить збирання?»).",
+        "В Іспанії для ширини матраців поширені типові стандарти: <code>90 × 190</code> (односпальний), <code>135 × 190</code> (класичний іспанський двоспальний) і <code>150 × 200</code> (великий двоспальний — <code>cama de matrimonio</code>). Багато сучасних матраців продаються скрученими в рулон (<code>enrollado al vacío</code>), тому легко поміщаються в ліфт!",
+        "Якщо потрібного кольору немає в залі, запитайте: <code>¿Lo tenéis en el almacén o está agotado?</code> («У вас є це на складі чи товар закінчився?»). У відповідь вам можуть запропонувати замовити його з доставкою (<code>hacer un pedido</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза в меблевому (ES)",
+            "Коли сказати",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¿Tenéis esta estantería en el almacén?",
+              "Перевірити наявність на складі",
+              "У вас є цей стелаж на складі?"
+            ],
+            [
+              "¿Cuánto cuesta el envío a domicilio?",
+              "Дізнатися вартість доставки",
+              "Скільки коштує доставка додому?"
+            ],
+            [
+              "¿El servicio incluye el montaje?",
+              "Уточнити, чи зберуть меблі майстри",
+              "Чи включає послуга збирання?"
+            ],
+            [
+              "¿El colchón viene enrollado? Así cabe en el ascensor.",
+              "Перевірити пакування великого матраца",
+              "Матрац іде скрученим? Так він вміститься в ліфт."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El envío a domicilio tarda cuatro días laborables y el montaje se paga aparte.",
+          "Доставка додому триває чотири робочі дні, а збирання оплачується окремо.",
+          "",
+          "/el emˈbio a ðomiˈθiljo ˈtaɾða ˈkwatɾo ˈðias laβoˈɾaβles i el monˈtaxe se ˈpaɣa aˈpaɾte/"
+        ],
+        [
+          "Esta mesa de madera mide ciento cuarenta de largo y ochenta de ancho.",
+          "Цей дерев’яний стіл має сто сорок завдовжки та вісімдесят завширшки.",
+          "",
+          "/ˈesta ˈmesa ðe maˈðeɾa ˈmiðe ˈθjento kwaˈɾenta ðe ˈlaɾɣo i oˈtʃenta ðe ˈantʃo/"
+        ],
+        [
+          "El sillón verde está agotado hoy, pero llega el martes al almacén.",
+          "Зеленого крісла сьогодні немає в наявності, але у вівторок воно надійде на склад.",
+          "",
+          "/el siˈʎom ˈbeɾðe esˈta aɣoˈtaðo ˈoj ˈpeɾo ˈʎeɣa el ˈmaɾtes al almaˈθen/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисна підказка: беріть рулетку («el metro»)",
+        "body": "Перед походом до меблевого магазину виміряйте двері ліфта й стіну вдома. У розмові сміливо кажіть: <code>He tomado las medidas de la pared y del ascensor</code> («Я зняв/зняла заміри стіни й ліфта»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 слів для меблів, розмірів і доставки",
+      "notes": [
+        "12 практичних слів, які допоможуть облаштувати квартиру в Іспанії без неприємних сюрпризів із доставкою.",
+        "Звертайте увагу на <code>/θ/</code> у <code>ascensor, domicilio, almacén</code> та <code>/x/</code> у <code>montaje</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la estantería",
+              "стелаж, книжкова полиця",
+              "ім. ж. р.",
+              "/la estanteˈɾia/",
+              "Quiero poner una estantería blanca en el estudio."
+            ],
+            [
+              "la lámpara",
+              "лампа, світильник",
+              "ім. ж. р.",
+              "/la ˈlampaɾa/",
+              "Esta lámpara de pie da una luz muy acogedora."
+            ],
+            [
+              "el colchón",
+              "матрац",
+              "ім. ч. р.",
+              "/el kolˈtʃon/",
+              "Busco un colchón firme de ciento cincuenta de ancho."
+            ],
+            [
+              "las medidas",
+              "розміри, заміри, габарити",
+              "ім. ж. р. мн.",
+              "/laz meˈðiðas/",
+              "Aquí tengo apuntadas las medidas del salón."
+            ],
+            [
+              "el montaje",
+              "збирання (меблів)",
+              "ім. ч. р.",
+              "/el monˈtaxe/",
+              "El montaje cuesta treinta euros adicionales."
+            ],
+            [
+              "el envío a domicilio",
+              "доставка додому",
+              "ім. ч. р.",
+              "/el emˈbio a ðomiˈθiljo/",
+              "Ofrecemos envío a domicilio en toda Valencia."
+            ],
+            [
+              "agotado / agotada",
+              "розпроданий, немає в наявності",
+              "прикм.",
+              "/aɣoˈtaðo/",
+              "Lo siento, ese color está agotado esta semana."
+            ],
+            [
+              "caber",
+              "вміщатися, проходити за розміром",
+              "дієсл. (-er)",
+              "/kaˈβeɾ/",
+              "¿Esta mesa cabe en el ascensor?"
+            ],
+            [
+              "medir",
+              "мати розмір, вимірювати",
+              "дієсл. (-ir)",
+              "/meˈðiɾ/",
+              "El armario mide dos metros de alto."
+            ],
+            [
+              "el ascensor",
+              "ліфт",
+              "ім. ч. р.",
+              "/el asθenˈsoɾ/",
+              "Vivo en un cuarto piso con un ascensor pequeño."
+            ],
+            [
+              "el almacén",
+              "склад",
+              "ім. ч. р.",
+              "/el almaˈθen/",
+              "Voy a comprobar si queda una unidad en el almacén."
+            ],
+            [
+              "la madera",
+              "дерево (матеріал)",
+              "ім. ж. р.",
+              "/la maˈðeɾa/",
+              "Los muebles de madera clara quedan muy bien."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta estantería de madera mide sesenta centímetros de ancho y ciento ochenta de alto.",
+          "Цей дерев’яний стелаж має шістдесят сантиметрів завширшки і сто вісімдесят заввишки.",
+          "",
+          "/ˈesta estanteˈɾia ðe maˈðeɾa ˈmiðe seˈsenta θenˈtimetɾos ðe ˈantʃo i ˈθjento oˈtʃenta ðe ˈalto/"
+        ],
+        [
+          "¿El colchón de ciento cincuenta cabe en un ascensor pequeño?",
+          "Чи вміститься матрац шириною сто п’ятдесят у маленький ліфт?",
+          "",
+          "/el kolˈtʃon de ˈθjento θiŋˈkwenta ˈkaβe en un asθenˈsoɾ peˈkeɲo/"
+        ],
+        [
+          "Queremos contratar el envío a domicilio con montaje incluido.",
+          "Ми хочемо замовити доставку додому зі збиранням у комплекті.",
+          "",
+          "/keˈɾemos kontɾaˈtaɾ el emˈbio a ðomiˈθiljo kom monˈtaxe iŋkluˈiðo/"
+        ],
+        [
+          "La lámpara de mesa queda muy bien junto a la ventana.",
+          "Настільна лампа дуже гарно виглядає біля вікна.",
+          "",
+          "/la ˈlampaɾa ðe ˈmesa ˈkeða ˈmuj ˈβjen ˈxunto a la βenˈtana/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У магазині меблів і декору у Валенсії",
+      "notes": [
+        "Ірина облаштовує нову квартиру у Валенсії та обирає стелаж і матрац. Зверніть увагу на розміри, <code>caber</code>, <code>agotado</code> та <code>envío a domicilio</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "Hola, perdona. Me gusta mucho esta estantería de madera, ¿qué medidas tiene exactamente?",
+          "translation": "Привіт, перепрошую. Мені дуже подобається цей дерев’яний стелаж, які в нього точні розміри?",
+          "note": "<code>¿qué medidas tiene?</code> — найприродніше питання про габарити."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Hola. Mide ochenta centímetros de ancho, dos metros de alto y treinta de fondo.",
+          "translation": "Привіт. Він має вісімдесят сантиметрів завширшки, два метри заввишки і тридцять завглибшки.",
+          "note": "Трійка розмірів: <code>de ancho, de alto, de fondo</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Genial, queda muy bien en mi salón. ¿La tenéis en blanco o solo en madera clara?",
+          "translation": "Чудово, він дуже гарно виглядатиме в моїй вітальні. У вас він є в білому кольорі чи лише у світлому дереві?",
+          "note": "<code>queda muy bien</code> — про гармонію в інтер’єрі."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "En blanco está agotada ahora mismo, pero en madera clara nos quedan dos en el almacén.",
+          "translation": "У білому кольорі зараз немає в наявності, але у світлому дереві на складі лишилося два.",
+          "note": "<code>estar agotado/a</code> = товар закінчився."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Vale, prefiero la de madera. También necesito un colchón de ciento cincuenta de ancho. ¿Cabe en el ascensor?",
+          "translation": "Добре, я обираю дерев’яний. Ще мені потрібен матрац шириною сто п’ятдесят. Він вміститься в ліфт?",
+          "note": "<code>¿Cabe en el ascensor?</code> — 3-тя особа однини від <code>caber</code>."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Sí, sin problema, porque este colchón viene enrollado en una caja compacta.",
+          "translation": "Так, без проблем, бо цей матрац іде скрученим у компактній коробці.",
+          "note": "<code>venir enrollado</code> — типовий формат доставки матраців в Іспанії."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Perfecto. ¿Tenéis envío a domicilio esta semana? Y si es posible, quiero añadir el montaje de la estantería.",
+          "translation": "Ідеально. У вас є доставка додому цього тижня? І якщо можливо, хочу додати збирання стелажа.",
+          "note": "<code>envío a domicilio</code> + <code>añadir el montaje</code>."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Claro, podemos entregártelo el jueves por la tarde con montaje incluido.",
+          "translation": "Звісно, можемо доставити тобі в четвер пообіді зі збиранням у комплекті.",
+          "note": "<code>entregártelo</code> = доставити його тобі."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культура інтер’єру в Іспанії: «piso amueblado» vs «sin amueblar»",
+        "body": "В Іспанії більшість орендних квартир здаються вже з меблями (<code>piso amueblado</code>), але для власного затишку орендарі часто докуповують <code>una lámpara</code>, <code>una estantería</code> або кращий <code>colchón</code>. А непотрібні меблі перед переїздом зазвичай продають на <code>Wallapop</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la estantería",
+      "la lámpara",
+      "el colchón",
+      "las medidas",
+      "el montaje",
+      "el envío a domicilio",
+      "agotado",
+      "caber",
+      "medir",
+      "el ascensor",
+      "el almacén",
+      "la madera"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta mesa de madera ___ ciento veinte centímetros de largo. (medir)",
+        "solution": "mide",
+        "accepted": [
+          "mide"
+        ],
+        "hint": "Дієслово <code>medir</code> змінює <code>e → i</code> у 3-й особі однини.",
+        "explanation": "Правильна форма: <code>mide … de largo / de ancho / de alto</code>."
+      },
+      {
+        "prompt": "La estantería tiene dos metros ___ alto y ochenta centímetros de ancho.",
+        "solution": "de",
+        "accepted": [
+          "de"
+        ],
+        "hint": "Який прийменник стоїть перед <code>alto / ancho / largo</code>?",
+        "explanation": "Для позначення розмірів завжди вживаємо <code>de alto / de ancho / de largo</code>."
+      },
+      {
+        "prompt": "Perdone, ¿esta caja tan grande ___ en el ascensor? (caber)",
+        "solution": "cabe",
+        "accepted": [
+          "cabe"
+        ],
+        "hint": "3-тя особа однини від дієслова <code>caber</code> («вміщатися»).",
+        "explanation": "Для одного предмета (<code>esta caja</code>) використовуємо <code>cabe</code>."
+      },
+      {
+        "prompt": "Lo siento, la lámpara negra está ___ hoy, pero llega el lunes.",
+        "solution": "agotada",
+        "accepted": [
+          "agotada"
+        ],
+        "hint": "Прикметник «немає в наявності» у жіночому роді (<code>la lámpara</code>).",
+        "explanation": "Узгоджуємо з іменником жіночого роду <code>la lámpara</code>: <code>está agotada</code>."
+      },
+      {
+        "prompt": "Esa estantería blanca ___ muy bien en tu dormitorio. (quedar)",
+        "solution": "queda",
+        "accepted": [
+          "queda"
+        ],
+        "hint": "3-тя особа однини від <code>quedar</code> (гарно пасувати до кімнати).",
+        "explanation": "Для опису того, як меблі виглядають у кімнаті, кажемо <code>queda bien / genial</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Чи вміститься цей матрац у ліфт?",
+        "solution": "¿Este colchón cabe en el ascensor?",
+        "accepted": [
+          "¿Este colchón cabe en el ascensor?",
+          "¿Cabe este colchón en el ascensor?"
+        ],
+        "hint": "<code>el colchón</code> + <code>cabe</code> + <code>en el ascensor</code>.",
+        "explanation": "Дієслово <code>caber</code> («вміщатися») у 3-й особі однини має форму <code>cabe</code>."
+      },
+      {
+        "prompt": "Цей стелаж має вісімдесят сантиметрів завширшки і два метри заввишки.",
+        "solution": "Esta estantería mide ochenta centímetros de ancho y dos metros de alto.",
+        "accepted": [
+          "Esta estantería mide ochenta centímetros de ancho y dos metros de alto.",
+          "Esta estantería mide 80 centímetros de ancho y 2 metros de alto.",
+          "Esta estantería mide 80 cm de ancho y 2 m de alto."
+        ],
+        "hint": "<code>mide</code> + <code>de ancho</code> + <code>de alto</code>.",
+        "explanation": "Габарити передаємо конструкцією <code>medir + число + de ancho / de alto</code>."
+      },
+      {
+        "prompt": "Скільки коштує доставка додому зі збиранням?",
+        "solution": "¿Cuánto cuesta el envío a domicilio con montaje?",
+        "accepted": [
+          "¿Cuánto cuesta el envío a domicilio con montaje?",
+          "¿Cuánto cuesta el envío a domicilio con el montaje?",
+          "¿Cuánto cuesta el envío a domicilio con montaje incluido?"
+        ],
+        "hint": "<code>¿Cuánto cuesta…?</code> + <code>envío a domicilio</code> + <code>montaje</code>.",
+        "explanation": "У меблевих магазинах Іспанії доставка й збирання часто розраховуються окремо."
+      },
+      {
+        "prompt": "Ця дерев’яна лампа дуже гарно виглядає у вітальні.",
+        "solution": "Esta lámpara de madera queda muy bien en el salón.",
+        "accepted": [
+          "Esta lámpara de madera queda muy bien en el salón.",
+          "Esta lámpara de madera queda genial en el salón."
+        ],
+        "hint": "<code>de madera</code> + <code>queda muy bien en el salón</code>.",
+        "explanation": "<code>Quedar bien</code> без займенника <code>me</code> описує, як річ виглядає в інтер’єрі."
+      },
+      {
+        "prompt": "Білий стелаж зараз розпроданий, але є на складі дерев’яний.",
+        "solution": "La estantería blanca está agotada ahora, pero hay una de madera en el almacén.",
+        "accepted": [
+          "La estantería blanca está agotada ahora, pero hay una de madera en el almacén.",
+          "La estantería blanca está agotada ahora mismo, pero hay una de madera en el almacén.",
+          "La estantería blanca está agotada, pero queda una de madera en el almacén."
+        ],
+        "hint": "<code>está agotada</code> + <code>en el almacén</code>.",
+        "explanation": "<code>La estantería</code> — жіночого роду, тому <code>blanca</code> і <code>agotada</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Розміри та інтер’єр",
+      "items": [
+        {
+          "term": "las medidas · medir (mide)",
+          "meaning": "розміри / габарити · мати розмір"
+        },
+        {
+          "term": "de ancho · de largo · de alto · de fondo",
+          "meaning": "завширшки · завдовжки · заввишки · завглибшки"
+        },
+        {
+          "term": "¿Cabe en el ascensor?",
+          "meaning": "Чи вміститься в ліфт?"
+        },
+        {
+          "term": "quedar bien / genial en el salón",
+          "meaning": "гарно / чудово виглядати у вітальні"
+        }
+      ]
+    },
+    {
+      "title": "Меблі, склад і доставка",
+      "items": [
+        {
+          "term": "la estantería · la lámpara · el colchón",
+          "meaning": "стелаж · лампа · матрац"
+        },
+        {
+          "term": "el envío a domicilio · el montaje",
+          "meaning": "доставка додому · збирання меблів"
+        },
+        {
+          "term": "estar agotado / agotada",
+          "meaning": "бути розпроданим (немає в наявності)"
+        },
+        {
+          "term": "en el almacén · de madera",
+          "meaning": "на складі · з дерева"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний варіант: «El armario ___ dos metros de alto.»",
+      "options": [
+        "mede",
+        "mide",
+        "mido",
+        "cabo"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>medir</code> має чергування <code>e → i</code>: у 3-й особі однини це <code>mide</code>."
+    },
+    {
+      "prompt": "Як запитати іспанською «Чи вміститься це в ліфт?»?",
+      "options": [
+        "¿Queda en el ascensor?",
+        "¿Cabe en el ascensor?",
+        "¿Mide en el ascensor?",
+        "¿Agota en el ascensor?"
+      ],
+      "answer": 1,
+      "why": "«Вміщатися» іспанською — <code>caber</code>, у 3-й особі однини — <code>cabe</code>."
+    },
+    {
+      "prompt": "Що означає табличка «Agotado» біля меблів у магазині?",
+      "options": [
+        "Товар зі знижкою",
+        "Товар із безкоштовним збиранням",
+        "Товар закінчився (немає в наявності)",
+        "Товар виготовлений із дерева"
+      ],
+      "answer": 2,
+      "why": "<code>Agotado / agotada</code> означає, що товару наразі немає в наявності."
+    },
+    {
+      "prompt": "Який прийменник вживається в розмірах «ochenta centímetros ___ ancho»?",
+      "options": [
+        "en",
+        "por",
+        "de",
+        "con"
+      ],
+      "answer": 2,
+      "why": "Габарити завжди будуються з прийменником <code>de</code>: <code>de ancho, de largo, de alto</code>."
+    },
+    {
+      "prompt": "Яку послугу ви замовляєте, коли просите «el montaje»?",
+      "options": [
+        "Повернення товару",
+        "Збирання меблів",
+        "Пакування для подарунка",
+        "Оплату частинами"
+      ],
+      "answer": 1,
+      "why": "<code>El montaje</code> — це послуга зі збирання меблів (від дієслова <code>montar</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Місія у Валенсії: замовляємо меблі для нової квартири",
+    "prompt": "<p>Уявіть, що ви купуєте меблі для квартири у Валенсії (наприклад, стелаж, лампу й матрац). Напишіть короткий діалог із консультантом магазину (6–8 реплік):</p><ol><li>Уточніть точні розміри (<code>medidas, mide … de ancho / de alto / de largo</code>) і спитайте, чи вміститься товар у ліфт (<code>¿Cabe en el ascensor?</code>).</li><li>Прокоментуйте, як одна з речей виглядатиме вдома за допомогою <code>queda bien / genial</code>, і відреагуйте на те, що один колір <code>está agotado</code>.</li><li>Домовтеся про <code>envío a domicilio</code> і <code>montaje</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано розміри (mide … de ancho / de largo / de alto) і дієслово caber (cabe en el ascensor).",
+      "Природно вжито конструкцію quedar bien для інтер’єру та слово agotado/a.",
+      "Запитано про envío a domicilio та montaje з використанням щонайменше п’яти слів уроку."
+    ]
+  }
+}

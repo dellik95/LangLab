@@ -1,0 +1,599 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 70,
+  "objectives": [
+    "Debate urban life, overtourism, and housing policy in Spain using precise CEFR B2 vocabulary (<code>turistificación, vivienda asequible, barrio tradicional, movilidad sostenible, zona de bajas emisiones</code>).",
+    "Propose balanced, diplomatic policy solutions with <strong><code>Conviene que + Subjuntivo</code></strong> and <strong><code>Habría que + Infinitivo</code></strong>.",
+    "Weigh the competing interests of residents, local businesses, and visitors in cities like Barcelona without sounding dogmatic.",
+    "Hold a natural conversation about changing neighborhoods and public transit using Peninsular <code>vosotros</code> comfortably."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Balanced Policy Proposals at B2: Conviene que + Subjuntivo vs. Habría que + Infinitivo",
+      "notes": [
+        "In civic debates over rent, tourism, or traffic, blunt <em>tenéis que</em> sounds confrontational. At B2 level, speakers frame constructive, persuasive recommendations with two go-to structures:",
+        "<strong>1. <code>Habría que + Infinitivo</code> ('we ought to / one should…'):</strong> an impersonal <code>Condicional</code> structure for general, pragmatic proposals without pointing fingers at a specific person: <code>Habría que regular mejor el alquiler turístico</code>.",
+        "<strong>2. <code>Conviene que + Subjuntivo</code> ('it is advisable that…'):</strong> specifies <strong>who</strong> should take action, which triggers a clause in <strong>Subjuntivo</strong>: <code>Conviene que el ayuntamiento <strong>amplíe</strong> la oferta de vivienda asequible</code>. When no subject is named, use <code>Conviene + Infinitivo</code>!",
+        "<strong>3. Polished B2 variations:</strong> <code>Sería recomendable que + Subjuntivo</code> ('it would be advisable that…') and <code>Resulta imprescindible + Infinitivo / que + Subjuntivo</code> ('it is essential to / that…')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Function & Tone",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Habría que + Infinitivo",
+              "General balanced proposal",
+              "Habría que proteger el comercio del barrio tradicional.",
+              "We ought to protect local shops in the traditional neighborhood."
+            ],
+            [
+              "Conviene + Infinitivo",
+              "General advisability (no subject)",
+              "Conviene mejorar la frecuencia del transporte público.",
+              "It is advisable to increase public transit frequency."
+            ],
+            [
+              "Conviene que + Subjuntivo",
+              "Targeted policy recommendation",
+              "Conviene que los vecinos participen en el plan urbano.",
+              "It is advisable for residents to take part in the urban plan."
+            ],
+            [
+              "Sería recomendable que + Subj.",
+              "Polite expert recommendation",
+              "Sería recomendable que se revisara la tasa turística.",
+              "It would be advisable to review the tourist tax."
+            ],
+            [
+              "Resulta imprescindible que + Subj.",
+              "Firm policy priority",
+              "Resulta imprescindible que exista vivienda asequible.",
+              "It is essential that affordable housing exist."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Habría que equilibrar la llegada de visitantes con el derecho a una vivienda asequible.",
+          "We ought to balance visitor arrivals with the right to affordable housing.",
+          "",
+          "/aˈβɾia ke ekiliˈβɾaɾ la ʎeˈɣaða ðe βisiˈtantes kon el deˈɾetʃo a ˈuna βiˈβjenda aseˈkiβle/"
+        ],
+        [
+          "Conviene que los ayuntamientos amplíen las zonas de bajas emisiones sin perjudicar a quienes viven lejos.",
+          "It is advisable for city councils to expand low-emission zones without penalizing people who live far away.",
+          "",
+          "/komˈbjene ke los aʝuntaˈmjentos amˈplien las ˈθonaz ðe ˈβaxas emiˈsjones sim peɾxuðiˈkaɾ a ˈkjenez ˈβiβen ˈlexos/"
+        ],
+        [
+          "Sería recomendable que fomentemos la movilidad sostenible antes de restringir más carriles.",
+          "It would be advisable for us to promote sustainable mobility before restricting additional lanes.",
+          "",
+          "/seˈɾia rekomenˈdaβle ke fomenˈtemos la moβiliˈðað sosteˈniβle ˈantes ðe restɾiŋˈxiɾ mas kaˈriles/"
+        ],
+        [
+          "Habría que escuchar tanto a los comerciantes como a las asociaciones de cada barrio tradicional.",
+          "We should listen to both shopkeepers and neighborhood associations in every traditional district.",
+          "",
+          "/aˈβɾia ke eskuˈtʃaɾ ˈtanto a los komeɾˈθjantes ˈkomo a las asoθjaˈθjonez ðe ˈkaða ˈbarjo tɾaðiθjoˈnal/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'Conviene + Infinitivo' vs. 'Conviene que + Subjuntivo'",
+        "body": "Simple rule: no specific subject → <strong>Infinitive</strong> (<code>Conviene peatonalizar la plaza</code>); explicit subject introduced by <code>que</code> → <strong>Subjuntivo</strong> (<code>Conviene que el consistorio <strong>peatonalice</strong> la plaza</code>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Barcelona: debating sustainable mobility, greener streets, and affordable housing.",
+        "altText": "Illustration for the lesson on urban life, housing, and sustainable mobility in Barcelona"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Barcelona & Spanish Cities: Tourism, Housing, and 'Superblocks'",
+      "notes": [
+        "Across Barcelona, Madrid, Málaga, and Palma, housing and overtourism dominate local headlines. The Spanish term <mark><code>la turistificación</code></mark> describes how entire districts pivot toward short-term visitors while longtime bakeries and hardware shops give way to souvenir outlets.",
+        "To protect <strong><code>la convivencia vecinal</code></strong> (neighborhood harmony), Spanish cities debate tighter rules on holiday flats (<code>alquiler turístico</code>), a municipal tourist tax (<code>tasa turística</code>), and expanding public affordable housing (<code>vivienda asequible</code>).",
+        "Urban mobility is evolving in parallel: major Spanish cities now enforce <strong><code>zonas de bajas emisiones (ZBE)</code></strong>, and Barcelona drew international attention for its <em>superilles</em> (superblocks)—traffic-calmed green zones prioritizing pedestrians and cyclists."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Urban Expression (ES)",
+            "What It Means in Spain",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "zona de bajas emisiones (ZBE)",
+              "City zone restricting high-emission vehicles",
+              "low-emission zone"
+            ],
+            [
+              "acceso a la vivienda asequible",
+              "Ability to rent or buy housing at fair prices",
+              "access to affordable housing"
+            ],
+            [
+              "frenar la turistificación",
+              "Curb the saturation of districts by mass tourism",
+              "to curb overtourism / touristification"
+            ],
+            [
+              "mejorar la convivencia vecinal",
+              "Safeguard residents' peace and daily comfort",
+              "to improve neighborhood coexistence"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La zona de bajas emisiones ha reducido el ruido en el centro, aunque exige reforzar los trenes de cercanías.",
+          "The low-emission zone has cut noise in the center, though it calls for stronger commuter rail service.",
+          "",
+          "/la ˈθona ðe ˈβaxas emiˈsjones a reðuˈθiðo el ˈrwiðo en el ˈθentɾo ˈauŋke ekˈsixe refoɾˈθaɾ los ˈtɾenez ðe θeɾkaˈnias/"
+        ],
+        [
+          "Muchos jóvenes temen que la gentrificación les impida quedarse en su barrio tradicional.",
+          "Many young people fear gentrification will prevent them from staying in their traditional neighborhood.",
+          "",
+          "/ˈmutʃos ˈxoβenes ˈtemeŋ ke la xentɾifikaˈθjon les imˈpiða keˈðaɾse en su ˈbarjo tɾaðiθjoˈnal/"
+        ],
+        [
+          "Peatonalizar varias calles ha dado nueva vida a las plazas y a las pequeñas librerías locales.",
+          "Pedestrianizing several streets has breathed new life into squares and small local bookshops.",
+          "",
+          "/peatonaliˈθaɾ ˈβaɾjas ˈkaʎes a ˈðaðo ˈnweβa ˈβiða a las ˈplaθas i a las peˈkeɲaz liβɾeˈɾiaz loˈkales/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Cercanías / Rodalies' — Key Local Detail in Spain",
+        "body": "When debating transit in Madrid or Barcelona, Spaniards talk about <code>los trenes de cercanías</code> (known as <code>Rodalies</code> in Catalonia)—the commuter trains whose reliability directly determines how well <code>movilidad sostenible</code> works."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Core Terms for Urban Life, Housing & Tourism",
+      "notes": [
+        "12 timely CEFR B2 terms for taking part in urban planning, housing, and tourism debates in Spain.",
+        "Notice Castilian <code>/θ/</code> in <code>turistificación, tradicional, zona, emisiones, peatonalizar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la turistificación",
+              "overtourism / touristification",
+              "noun (f.)",
+              "/la tuɾistifikaˈθjon/",
+              "La turistificación cambia la identidad del casco antiguo."
+            ],
+            [
+              "la vivienda asequible",
+              "affordable housing",
+              "noun phrase (f.)",
+              "/la βiˈβjenda aseˈkiβle/",
+              "Garantizar vivienda asequible es la prioridad de muchos municipios."
+            ],
+            [
+              "el barrio tradicional",
+              "traditional neighborhood",
+              "noun phrase (m.)",
+              "/el ˈbarjo tɾaðiθjoˈnal/",
+              "Gràcia todavía conserva el espíritu de barrio tradicional."
+            ],
+            [
+              "la movilidad sostenible",
+              "sustainable mobility",
+              "noun phrase (f.)",
+              "/la moβiliˈðað sosteˈniβle/",
+              "Los carriles bici impulsan la movilidad sostenible."
+            ],
+            [
+              "la zona de bajas emisiones",
+              "low-emission zone (ZBE)",
+              "noun phrase (f.)",
+              "/la ˈθona ðe ˈβaxas emiˈsjones/",
+              "Para entrar en la zona de bajas emisiones hace falta etiqueta."
+            ],
+            [
+              "el alquiler turístico",
+              "short-term holiday rental",
+              "noun phrase (m.)",
+              "/el alkiˈleɾ tuˈɾistiko/",
+              "El ayuntamiento ha limitado las licencias de alquiler turístico."
+            ],
+            [
+              "la gentrificación",
+              "gentrification",
+              "noun (f.)",
+              "/la xentɾifikaˈθjon/",
+              "La gentrificación encarece los alquileres en los barrios céntricos."
+            ],
+            [
+              "la convivencia vecinal",
+              "neighborhood coexistence / harmony",
+              "noun phrase (f.)",
+              "/la kombiˈβenθja βeθiˈnal/",
+              "El respeto al descanso nocturno favorece la convivencia vecinal."
+            ],
+            [
+              "peatonalizar",
+              "to pedestrianize",
+              "verb (-ar)",
+              "/peatonaliˈθaɾ/",
+              "Decidieron peatonalizar la avenida principal el año pasado."
+            ],
+            [
+              "la regulación",
+              "regulation / policy framework",
+              "noun (f.)",
+              "/la reɣulaˈθjon/",
+              "Piden una regulación clara y justa para propietarios e inquilinos."
+            ],
+            [
+              "la tasa turística",
+              "tourist tax",
+              "noun phrase (f.)",
+              "/la ˈtasa tuˈɾistika/",
+              "Lo recaudado con la tasa turística financia mejoras urbanas."
+            ],
+            [
+              "el transporte público",
+              "public transport",
+              "noun phrase (m.)",
+              "/el tɾansˈpoɾte ˈpuβliko/",
+              "Un transporte público puntual reduce el uso del coche privado."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Conviene que el ayuntamiento invierta la tasa turística en transporte público y limpieza urbana.",
+          "It is advisable for the city council to invest the tourist tax in public transit and street cleaning.",
+          "",
+          "/komˈbjene ke el aʝuntaˈmjento imˈbjeɾta la ˈtasa tuˈɾistika en tɾansˈpoɾte ˈpuβliko i limˈpjeθa uɾˈβana/"
+        ],
+        [
+          "Habría que aplicar una regulación equilibrada para que el alquiler turístico no desplace a las familias.",
+          "We ought to enforce balanced regulation so that holiday rentals do not displace families.",
+          "",
+          "/aˈβɾia ke apliˈkaɾ ˈuna reɣulaˈθjon ekiliˈβɾaða ˈpaɾa ke el alkiˈleɾ tuˈɾistiko no ðesˈplaθe a las faˈmiljas/"
+        ],
+        [
+          "Una buena movilidad sostenible mejora el aire y refuerza la convivencia vecinal en las calles.",
+          "Good sustainable mobility improves air quality and strengthens neighborhood harmony on the streets.",
+          "",
+          "/ˈuna ˈβwena moβiliˈðað sosteˈniβle meˈxoɾa el ˈajɾe i reˈfweɾθa la kombiˈβenθja βeθiˈnal en las ˈkaʎes/"
+        ],
+        [
+          "Para frenar la turistificación, muchos proponen proteger los mercados municipales de cada barrio tradicional.",
+          "To curb overtourism, many propose protecting the municipal food markets in every traditional neighborhood.",
+          "",
+          "/ˈpaɾa fɾeˈnaɾ la tuɾistifikaˈθjon ˈmutʃos pɾoˈponem pɾoteˈxeɾ loz meɾˈkaðoz muniθiˈpales de ˈkaða ˈbarjo tɾaðiθjoˈnal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "False-Pair Watch: 'asequible' vs. 'accesible'",
+        "body": "<code>Vivienda asequible</code> means <strong>affordable</strong> housing (fairly priced), whereas <code>vivienda accesible</code> means <strong>wheelchair-accessible</strong> housing (barrier-free design)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: In a Gràcia Square (Barcelona) — Keeping the Soul of the City",
+      "notes": [
+        "Laura, Pablo, and Sofía chat in Plaça de la Vila de Gràcia in Barcelona about tourism, rent, and greener streets. Notice how tactfully they pitch solutions with <strong><code>Habría que + Infinitivo</code></strong> and <strong><code>Conviene que + Subjuntivo</code></strong>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura",
+          "target": "¿Habéis visto cuántos locales de toda la vida han cerrado este año en el centro? La turistificación avanza rapidísimo.",
+          "translation": "Have you guys seen how many longtime neighborhood shops have closed downtown this year? Touristification is moving so fast.",
+          "note": "<code>locales de toda la vida</code> — idiomatic Spanish for beloved longtime local businesses."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Ya, es un dilema enorme. El turismo genera empleo, pero habría que poner límites claros al alquiler turístico para proteger la vivienda asequible.",
+          "translation": "Yeah, it's a huge dilemma. Tourism creates jobs, yet we ought to set clear limits on holiday rentals to protect affordable housing.",
+          "note": "<code>habría que + Infinitivo (poner)</code> — constructive, balanced suggestion."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Totalmente de acuerdo. Además, conviene que la regulación también ofrezca seguridad a los pequeños propietarios que alquilan a largo plazo.",
+          "translation": "Totally agree. Plus, it's advisable that regulation also offer security to small landlords who rent out long-term.",
+          "note": "<code>conviene que + Subjuntivo (ofrezca)</code> — <code>ofrecer → ofrezca</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Qué buen matiz. Porque si desaparecen los vecinos de siempre, un barrio tradicional pierde su convivencia vecinal y se convierte en un decorado.",
+          "translation": "Great nuance. Because if longtime residents disappear, a traditional neighborhood loses its community life and turns into a stage set.",
+          "note": "<code>barrio tradicional</code> + <code>convivencia vecinal</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "En cambio, lo que sí ha funcionado muy bien aquí es la movilidad sostenible: peatonalizar estas calles ha hecho el barrio mucho más agradable.",
+          "translation": "On the other hand, what really has worked great here is sustainable mobility: pedestrianizing these streets has made the neighborhood far more pleasant.",
+          "note": "<code>En cambio</code> — crisp contrast marker."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, pero para que la zona de bajas emisiones sea justa, habría que reforzar el transporte público metropolitano; si no, quien viene de fuera lo pasa fatal.",
+          "translation": "Yes, though for the low-emission zone to be fair, we ought to strengthen metropolitan public transport; otherwise commuters from outside have a really rough time.",
+          "note": "<code>habría que reforzar</code> + <code>pasarlo fatal</code> (natural everyday Spanish)."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Pues sí: conviene que el turismo, la vivienda y la movilidad se planifiquen juntos, no cada uno por su lado.",
+          "translation": "Indeed: it makes sense for tourism, housing, and mobility to be planned together, not each in isolation.",
+          "note": "<code>conviene que… se planifiquen</code> (passive <code>se</code> in Subjuntivo)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Gràcia & Barcelona's Neighborhood Square Culture",
+        "body": "An independent town until 1897, <em>Vila de Gràcia</em> still keeps its tight-knit pedestrian streets and lively plazas (<em>Plaça del Sol, Plaça de la Virreina</em>), where neighbors of every generation gather outdoors each evening."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la turistificación",
+      "la vivienda asequible",
+      "el barrio tradicional",
+      "la movilidad sostenible",
+      "la zona de bajas emisiones",
+      "el alquiler turístico",
+      "la gentrificación",
+      "la convivencia vecinal",
+      "peatonalizar",
+      "la regulación",
+      "la tasa turística",
+      "el transporte público"
+    ],
+    "gaps": [
+      {
+        "prompt": "Conviene que el ayuntamiento ___ más suelo para vivienda asequible en los próximos años. (destinar)",
+        "solution": "destine",
+        "accepted": [
+          "destine"
+        ],
+        "hint": "After <code>conviene que</code> with an explicit subject, always use <code>Subjuntivo</code>.",
+        "explanation": "<code>Conviene que + Presente de Subjuntivo</code>: <code>destinar → destine</code>."
+      },
+      {
+        "prompt": "Para evitar la saturación del centro, habría que ___ los flujos turísticos hacia otros barrios culturales. (to distribute)",
+        "solution": "distribuir",
+        "accepted": [
+          "distribuir"
+        ],
+        "hint": "The impersonal structure <code>habría que</code> always takes an <code>Infinitivo</code>!",
+        "explanation": "Impersonal recommendation <code>habría que + Infinitivo</code>: <code>distribuir</code>."
+      },
+      {
+        "prompt": "Conviene que los visitantes ___ el descanso nocturno para cuidar la convivencia vecinal. (respetar)",
+        "solution": "respeten",
+        "accepted": [
+          "respeten"
+        ],
+        "hint": "<code>Conviene que + Subjuntivo</code> for <code>ellos (los visitantes)</code>.",
+        "explanation": "<code>Respetar → respeten</code> in <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Sería recomendable que vosotros ___ la propuesta antes del pleno municipal. (revisar, vosotros)",
+        "solution": "revisarais",
+        "accepted": [
+          "revisarais",
+          "revisaseis",
+          "reviséis"
+        ],
+        "hint": "After <code>Sería recomendable que…</code>, the most natural match is <code>Imperfecto de Subjuntivo</code> for <code>vosotros</code> (<code>-arais</code>).",
+        "explanation": "Sequence of tenses with conditional <code>Sería recomendable que</code>: <code>revisar → revisarais</code>."
+      },
+      {
+        "prompt": "La vivienda ___ es clave para que los jóvenes puedan independizarse en su propia ciudad. (adjective: affordable)",
+        "solution": "asequible",
+        "accepted": [
+          "asequible"
+        ],
+        "hint": "Don't confuse with <em>accesible</em>! Use the adjective meaning 'affordable / reasonably priced'.",
+        "explanation": "Standard B2 urban-policy collocation: <code>vivienda asequible</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "We ought to strengthen public transport before expanding the low-emission zone.",
+        "solution": "Habría que reforzar el transporte público antes de ampliar la zona de bajas emisiones.",
+        "accepted": [
+          "Habría que reforzar el transporte público antes de ampliar la zona de bajas emisiones.",
+          "Habría que mejorar el transporte público antes de ampliar la zona de bajas emisiones."
+        ],
+        "hint": "<code>Habría que reforzar…</code> + <code>zona de bajas emisiones</code>.",
+        "explanation": "<code>Habría que + Infinitivo</code> expresses a measured, diplomatic recommendation."
+      },
+      {
+        "prompt": "It is advisable for the city council to protect shops in the traditional neighborhood.",
+        "solution": "Conviene que el ayuntamiento proteja el comercio del barrio tradicional.",
+        "accepted": [
+          "Conviene que el ayuntamiento proteja el comercio del barrio tradicional.",
+          "Conviene que el ayuntamiento proteja el comercio en el barrio tradicional."
+        ],
+        "hint": "<code>Conviene que… proteja</code> (g → j in Subjuntivo) + <code>barrio tradicional</code>.",
+        "explanation": "<code>Proteger → proteja</code> in <code>Presente de Subjuntivo</code> after <code>conviene que</code>."
+      },
+      {
+        "prompt": "We ought to balance holiday rentals and affordable housing.",
+        "solution": "Habría que equilibrar el alquiler turístico y la vivienda asequible.",
+        "accepted": [
+          "Habría que equilibrar el alquiler turístico y la vivienda asequible.",
+          "Habría que equilibrar el alquiler turístico con la vivienda asequible."
+        ],
+        "hint": "<code>Habría que equilibrar…</code> + <code>alquiler turístico, vivienda asequible</code>.",
+        "explanation": "Natural civic-policy phrasing without sounding overly rigid."
+      },
+      {
+        "prompt": "It is advisable for the tourist tax to fund sustainable mobility projects.",
+        "solution": "Conviene que la tasa turística financie proyectos de movilidad sostenible.",
+        "accepted": [
+          "Conviene que la tasa turística financie proyectos de movilidad sostenible.",
+          "Conviene que la tasa turística financie los proyectos de movilidad sostenible."
+        ],
+        "hint": "<code>Conviene que la tasa turística financie…</code> + <code>movilidad sostenible</code>.",
+        "explanation": "After <code>conviene que</code>, <code>financiar</code> takes <code>Subjuntivo</code>: <code>financie</code>."
+      },
+      {
+        "prompt": "It is essential to curb overtourism and preserve neighborhood coexistence.",
+        "solution": "Resulta imprescindible frenar la turistificación y preservar la convivencia vecinal.",
+        "accepted": [
+          "Resulta imprescindible frenar la turistificación y preservar la convivencia vecinal.",
+          "Resulta imprescindible frenar la turistificación y cuidar la convivencia vecinal.",
+          "Es imprescindible frenar la turistificación y preservar la convivencia vecinal."
+        ],
+        "hint": "<code>Resulta imprescindible + Infinitivo</code> + <code>turistificación, convivencia vecinal</code>.",
+        "explanation": "Without a specific subject, <code>resulta imprescindible</code> takes the infinitive."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Proposing Balanced Solutions (B2)",
+      "items": [
+        {
+          "term": "Habría que + Infinitivo",
+          "meaning": "we ought to / one should (impersonal)"
+        },
+        {
+          "term": "Conviene que + Subjuntivo",
+          "meaning": "it is advisable that (specific subject)"
+        },
+        {
+          "term": "Conviene + Infinitivo",
+          "meaning": "it is advisable to (general recommendation)"
+        },
+        {
+          "term": "Sería recomendable que + Subj.",
+          "meaning": "it would be advisable that…"
+        }
+      ]
+    },
+    {
+      "title": "Urban Life, Housing & Tourism (B2)",
+      "items": [
+        {
+          "term": "turistificación · gentrificación",
+          "meaning": "overtourism / touristification · gentrification"
+        },
+        {
+          "term": "vivienda asequible · alquiler turístico",
+          "meaning": "affordable housing · holiday rental"
+        },
+        {
+          "term": "barrio tradicional · convivencia vecinal",
+          "meaning": "traditional neighborhood · neighborhood harmony"
+        },
+        {
+          "term": "movilidad sostenible · zona de bajas emisiones",
+          "meaning": "sustainable mobility · low-emission zone"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right form: «Conviene que las administraciones ___ nuevas rutas de autobús eléctrico.»",
+      "options": [
+        "crean",
+        "creen",
+        "crearán",
+        "crear"
+      ],
+      "answer": 1,
+      "why": "After <code>conviene que</code>, always use <code>Subjuntivo</code>: <code>crear → creen</code>."
+    },
+    {
+      "prompt": "Which verb form follows «Habría que»?",
+      "options": [
+        "Presente de Subjuntivo",
+        "Imperfecto de Subjuntivo",
+        "Infinitivo",
+        "Participio"
+      ],
+      "answer": 2,
+      "why": "The impersonal structure <code>habría que</code> always takes an <code>Infinitivo</code> (<code>Habría que regular…</code>)."
+    },
+    {
+      "prompt": "What does «vivienda asequible» mean?",
+      "options": [
+        "Housing in the historic center",
+        "Housing affordable for average incomes",
+        "Housing reserved exclusively for tourists",
+        "A building with underground parking"
+      ],
+      "answer": 1,
+      "why": "<code>Asequible</code> means 'affordable / fairly priced' (distinct from <code>accesible</code>, 'barrier-free')."
+    },
+    {
+      "prompt": "Which sentence uses «conviene» correctly without a named subject?",
+      "options": [
+        "Conviene que peatonalizar el centro.",
+        "Conviene peatonalizar varias calles del centro.",
+        "Conviene peatonalice el centro.",
+        "Conviene a peatonalizar el centro."
+      ],
+      "answer": 1,
+      "why": "Without a specific subject, <code>conviene</code> links directly to an infinitive with no <code>que</code>."
+    },
+    {
+      "prompt": "What does the Spanish acronym ZBE stand for?",
+      "options": [
+        "Zona de Bienestar Escolar",
+        "Zona de Bajas Emisiones",
+        "Zona de Barrios Europeos",
+        "Zona de Billetes Especiales"
+      ],
+      "answer": 1,
+      "why": "<code>ZBE</code> stands for <code>Zona de Bajas Emisiones</code> (low-emission zone in Spanish cities)."
+    }
+  ],
+  "mission": {
+    "title": "Barcelona Mission: Balanced Action Plan for Your Neighborhood",
+    "prompt": "<p>Imagine submitting a written proposal to a Barcelona neighborhood assembly on <strong>'How to Balance Vibrant Tourism, Affordable Housing, and Sustainable Mobility'</strong> (8–10 sentences):</p><ol><li>Outline the main challenge facing your chosen district (overtourism, rental prices, or traffic).</li><li>Use <strong><code>Habría que + Infinitivo</code></strong> at least twice and <strong><code>Conviene que + Subjuntivo</code></strong> at least twice.</li><li>Naturally weave in at least six lesson terms: <code>turistificación, vivienda asequible, barrio tradicional, movilidad sostenible, zona de bajas emisiones, convivencia vecinal, tasa turística</code>.</li></ol>",
+    "criteria": [
+      "Accurately uses Habría que + Infinitivo and Conviene que + Subjuntivo for diplomatic policy proposals.",
+      "Naturally incorporates at least six CEFR B2 urban-life and housing terms.",
+      "Balances the interests of residents, local businesses, and visitors without extremes."
+    ]
+  }
+}

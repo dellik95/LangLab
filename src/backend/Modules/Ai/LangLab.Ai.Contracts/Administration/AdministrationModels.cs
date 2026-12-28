@@ -29,4 +29,5 @@ public sealed record AiQuotaSummaryDto(
     int MonthlyTranslationCharacterLimit = 0,
     long UsedTranslationCharacters = 0,
     long RemainingTranslationCharacters = 0,
-    DateTimeOffset? TranslationResetsAtUtc = null);
+    DateTimeOffset? TranslationResetsAtUtc = null,
+    bool IsAvailable = true);

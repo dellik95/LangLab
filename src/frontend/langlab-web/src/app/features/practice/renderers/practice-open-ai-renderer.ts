@@ -2,7 +2,7 @@ import { AudioCapture } from '../../../core/speech/audio-capture';
 import { Component, computed, DestroyRef, effect, inject, input, output, untracked } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ExerciseTypeValue } from '../../../core/practice/practice.models';
-import { UiBadge, UiCheckbox } from '../../../shared/ui';
+import { UiBadge, UiCheckbox, UiIcon } from '../../../shared/ui';
 import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
 
 export interface OpenAiAnswerDraft {
@@ -15,7 +15,7 @@ export interface OpenAiAnswerDraft {
 @Component({
   selector: 'll-practice-open-ai-renderer',
   host: { class: 'block space-y-4' },
-  imports: [TranslatePipe, UiBadge, UiCheckbox, UiSpeakButton],
+  imports: [TranslatePipe, UiBadge, UiCheckbox, UiIcon, UiSpeakButton],
   template: `
     <!-- Context Card -->
     @if (exerciseType() === 'RoleplayPrompt' && npcLine()) {
@@ -65,7 +65,7 @@ export interface OpenAiAnswerDraft {
               (click)="startRecording()"
               class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-white hover:opacity-95 disabled:opacity-45 cursor-pointer"
             >
-              <span aria-hidden="true">🎙️</span>
+              <ll-icon name="mic" [size]="14" />
               <span>{{ 'practice.startRecordingBtn' | t }}</span>
             </button>
           } @else {
@@ -74,14 +74,15 @@ export interface OpenAiAnswerDraft {
               (click)="capture.stop()"
               class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-danger-solid)] px-4 py-2 text-xs font-bold text-white cursor-pointer"
             >
-              <span aria-hidden="true">⏹</span>
+              <ll-icon name="square" [size]="14" />
               <span>{{ 'practice.stopRecordingBtn' | t }}</span>
             </button>
           }
 
           @if (draft().audioBase64) {
-            <span class="text-xs font-bold text-[var(--color-success)]">
-              ✓ {{ 'practice.audioRecordedReady' | t }}
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-success)]">
+              <ll-icon name="check" [size]="13" />
+              <span>{{ 'practice.audioRecordedReady' | t }}</span>
             </span>
           }
 

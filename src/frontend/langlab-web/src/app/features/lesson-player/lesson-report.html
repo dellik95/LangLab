@@ -3,9 +3,8 @@
 }
 
 @if (showIssueForm()) {
-  @if (failed()) { <ll-alert tone="error" [message]="'common.errorGeneric' | t" /> }
   <ll-card>
-    <div class="space-y-3">
+    <div class="space-y-4">
       <div class="flex items-center justify-between gap-2">
         <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
           <ll-icon name="flag" [size]="15" class="text-[var(--color-primary)]" />
@@ -15,27 +14,48 @@
           <ll-icon name="x" [size]="14" />
         </ll-button>
       </div>
-      <div class="grid gap-3 sm:grid-cols-3">
+
+      @if (errorMessage(); as err) {
+        <ll-alert tone="error" [message]="err" />
+      }
+
+      <div class="max-w-xs">
         <ll-field [label]="'lesson.reportCategoryLabel' | t" fieldId="issue-cat">
           <ll-select inputId="issue-cat" [options]="issueCategoryOptions()" [(value)]="issueCategory" />
         </ll-field>
-        <div class="sm:col-span-2">
-          <ll-field [label]="'lesson.reportDescLabel' | t" fieldId="issue-desc">
-            <ll-textarea
-              inputId="issue-desc"
-              [rows]="2"
-              [(value)]="issueDescription"
-              [placeholder]="'lesson.reportDescPlaceholder' | t"
-            />
-          </ll-field>
-        </div>
       </div>
-      <div class="flex justify-end">
+
+      <ll-field
+        [label]="'lesson.reportDescLabel' | t"
+        [hint]="'richText.pasteScreenshotHint' | t"
+        fieldId="issue-desc"
+      >
+        <ll-rich-text-editor
+          [value]="issueDescription()"
+          [placeholder]="'lesson.reportDescPlaceholder' | t"
+          [ariaLabel]="'lesson.reportDescLabel' | t"
+          (valueChange)="issueDescription.set($event)"
+          (imagePasted)="onPastedImage($event)"
+        />
+      </ll-field>
+
+      <ll-screenshot-uploader
+        [items]="attachments()"
+        [uploading]="uploadingScreenshot()"
+        [disabled]="submittingIssue()"
+        (filesPicked)="uploadScreenshots($event)"
+        (removed)="removeAttachment($event)"
+      />
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+        <ll-button variant="secondary" size="sm" [disabled]="submittingIssue()" (clicked)="showIssueForm.set(false)">
+          {{ 'common.cancel' | t }}
+        </ll-button>
         <ll-button
           variant="primary"
           size="sm"
           [loading]="submittingIssue()"
-          [disabled]="issueDescription().trim().length < 5"
+          [disabled]="!canSubmit()"
           (clicked)="submitLessonIssue()"
         >
           {{ 'lesson.reportSubmitBtn' | t }}

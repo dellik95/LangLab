@@ -1,0 +1,604 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено спілкуватися в чатах <strong>Wallapop</strong> і на блошиних ринках Іспанії (<code>El Rastro, mercadillo de segunda mano</code>).",
+    "Запитувати про наявність і стан речі: <code>¿Sigue disponible?, ¿Está como nuevo?, de segunda mano</code>.",
+    "Ввічливо торгуватися, не звучачи грубо, за допомогою пом’якшувальних формул (<code>¿El precio es negociable?, ¿Te parece bien si…?, ¿Podrías bajarlo un poco?</code>).",
+    "Домовлятися про зустріч і зручну оплату (<code>quedar para recogerlo, pagar en mano, pagar por Bizum</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дружній торг у Wallapop і на ринку: пом’якшувальні формули без грубості",
+      "notes": [
+        "У Севільї (від недільного ринку на <code>El Jueves</code> чи знаменитого мадридського <code>El Rastro</code> до мільйонів щоденних оголошень у застосунку <strong>Wallapop</strong>) вживані речі (<code>de segunda mano</code>) — звична частина життя.",
+        "<strong>1. Перше питання в чаті — <code>seguir + прикметник</code>:</strong> найчастіша фраза у Wallapop — <code>¡Hola! <strong>¿Sigue disponible?</strong></code> («Привіт! Ще актуально / доступно?»). <code>Seguir</code> («продовжувати бути») тут звучить набагато природніше за просте <code>¿Está?</code>.",
+        "<strong>2. Ввічливий торг (без різкості!):</strong> у Wallapop часто дратує повідомлення з одного числа («20€?»). Натомість іспанці використовують м’які формули: <code>¿El precio es algo negociable?</code> («Ціна трохи обговорюється?»), <code>¿Te parece bien si lo dejamos en 35 €?</code> («Як тобі ідея зупинитися на 35 €?») або <code>¿Podrías bajarlo un poco si paso a recogerlo hoy?</code>.",
+        "<strong>3. Зустріч і оплата:</strong> дієслово <strong>quedar</strong> тут означає «домовитися про зустріч» (<code>¿Cuándo podemos quedar para recogerlo?</code>), а розрахунок при зустрічі — <code>pagar en mano</code> («готівкою в руки») або <code>pagar por Bizum</code> («переказом через Bizum»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап угоди",
+            "Ввічлива фраза (ES)",
+            "Приклад у чаті / на ринку (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Перевірити актуальність",
+              "¿Sigue disponible?",
+              "¡Hola! Me interesa la bici, ¿sigue disponible?",
+              "Привіт! Мене цікавить велосипед, ще актуально?"
+            ],
+            [
+              "Запитати про стан",
+              "¿Está como nuevo / tiene algún fallo?",
+              "¿Está como nueva o tiene algún arañazo?",
+              "Вона як нова чи є якісь подряпини?"
+            ],
+            [
+              "Почати м’який торг",
+              "¿El precio es negociable?",
+              "¿El precio es un poco negociable si voy hoy?",
+              "Ціна трохи обговорюється, якщо я заїду сьогодні?"
+            ],
+            [
+              "Запропонувати свою ціну",
+              "¿Te parece bien… / Lo dejamos en…?",
+              "¿Te parece bien si lo dejamos en cuarenta euros?",
+              "Тобі підійде, якщо зупинимося на сорока євро?"
+            ],
+            [
+              "Домовитися про зустріч і оплату",
+              "quedar para recogerlo · en mano / por Bizum",
+              "¿Podemos quedar mañana en Triana? Te pago por Bizum.",
+              "Можемо зустрітися завтра в Тріані? Заплачу через Bizum."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! Me encanta esta lámpara de segunda mano, ¿sigue disponible?",
+          "Привіт! Мені дуже подобається ця вживана лампа, вона ще доступна?",
+          "",
+          "/ˈola me eŋˈkanta ˈesta ˈlampaɾa ðe seˈɣunda ˈmano ˈsiɣe ðispoˈniβle/"
+        ],
+        [
+          "Está como nuevo: solo lo he usado dos veces este año.",
+          "Він як новий: я користувався(лася) ним лише двічі цього року.",
+          "",
+          "/esˈta ˈkomo ˈnweβo ˈsolo lo ˈe uˈsaðo ˈðoz ˈβeθes ˈeste ˈaɲo/"
+        ],
+        [
+          "¿El precio es negociable? Si te parece bien, te ofrezco treinta euros y paso hoy.",
+          "Ціна обговорюється? Якщо тобі підійде, пропоную тридцять євро й заїду сьогодні.",
+          "",
+          "/el ˈpɾeθjo ˈez neɣoˈθjaβle si te paˈɾeθe ˈβjen te oˈfɾeθko ˈtɾejnta ˈewɾos i ˈpaso ˈoj/"
+        ],
+        [
+          "¿A qué hora podemos quedar para recogerlo? Puedo pagar en mano o por Bizum.",
+          "О котрій ми можемо зустрітися, щоб забрати його? Можу заплатити в руки або через Bizum.",
+          "",
+          "/a ˈke ˈoɾa poˈðemos keˈðaɾ ˈpaɾa rekoˈxeɾlo ˈpweðo paˈɣaɾ em ˈmano o poɾ ˈbiθum/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три значення дієслова «quedar» — не плутайте!",
+        "body": "На рівні A2 ви вже знаєте три суперкорисні значення <code>quedar</code>: 1) одяг/декор (<code>Me queda bien</code> — «мені пасує»), 2) залишок (<code>Quedan dos</code> — «залишилося два»), 3) зустріч (<code>Quedamos a las seis para recogerlo</code> — «зустрінемося о шостій, щоб забрати його»)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Ярмарки й культура другої руки в Іспанії: ввічливий торг і вдалі знахідки.",
+        "altText": "Ілюстрація іспанського вуличного ринку та шопінгу"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Етикет Wallapop та іспанських барахолок (El Rastro, El Jueves)",
+      "notes": [
+        "В Іспанії <strong>Wallapop</strong> — головний застосунок для купівлі й продажу вживаних речей між сусідами (від велосипедів і книг до меблів і техніки). Поряд із ним живуть історичні блошині ринки, як-от мадридський <strong>El Rastro</strong> по неділях або старовинний севільський ринок <strong>El Jueves</strong> по четвергах.",
+        "Головне правило ввічливого торгу в Іспанії — <strong>починайте з привітання та помірної пропозиції</strong> (зазвичай мінус 10–20%, а не пів ціни). Фраза <mark><code>¿Te parece bien si…?</code></mark> («Як тобі, якщо…?») або <code>Sin compromiso</code> («Без зобов’язань») зберігає теплу атмосферу, навіть якщо продавець відповість <code>El precio es fijo</code> («Ціна фіксована»).",
+        "На зустрічі (<code>entrega en mano</code>) завжди спокійно огляньте річ перед оплатою: <code>¿Puedo comprobar que funciona?</code> («Можна перевірити, що працює?»). А якщо продавець у іншому місті, у Wallapop користуються безпечною доставкою <code>Wallapop Envíos</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза в чаті / на ринку (ES)",
+            "Коли сказати",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Está en muy buen estado, como nuevo.",
+              "Описати чудовий стан речі",
+              "У дуже гарному стані, як нове."
+            ],
+            [
+              "¿Puedes reservarlo hasta esta tarde?",
+              "Попросити притримати річ до зустрічі",
+              "Можеш зарезервувати до сьогоднішнього вечора?"
+            ],
+            [
+              "Lo siento, el precio no es negociable.",
+              "Чемна відмова продавця від знижки",
+              "Вибач, ціна не обговорюється."
+            ],
+            [
+              "¡Trato hecho! Quedamos a las seis.",
+              "Коли обидві сторони погодилися",
+              "Домовилися! Зустрічаємося о шостій."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los domingos mucha gente pasea por El Rastro buscando muebles y discos de segunda mano.",
+          "По неділях багато людей прогулюються по Ель-Растро у пошуках вживаних меблів і платівок.",
+          "",
+          "/loz ðoˈmiŋɡos ˈmutʃa ˈxente paˈsea poɾ el ˈrastɾo βusˈkando ˈmweβles i ˈðiskoz ðe seˈɣunda ˈmano/"
+        ],
+        [
+          "¿Me lo puedes reservar hasta mañana por la mañana? Te pago en mano.",
+          "Можеш зарезервувати його для мене до завтрашнього ранку? Заплачу в руки.",
+          "",
+          "/me lo ˈpweðez reseɾˈβaɾ ˈasta maˈɲana poɾ la maˈɲana te ˈpaɣo em ˈmano/"
+        ],
+        [
+          "¡Trato hecho! Nos vemos en la plaza y te hago el Bizum allí mismo.",
+          "Домовилися! Побачимося на площі, і я одразу скину тобі на Bizum.",
+          "",
+          "/ˈtɾato ˈetʃo noz ˈβemos en la ˈplaθa i te ˈaɣo el ˈbiθum aˈʎi ˈmizmo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанська фраза успішної угоди: «¡Trato hecho!»",
+        "body": "Коли ви погодили ціну й місце зустрічі, іспанці залюбки пишуть або кажуть <code>¡Trato hecho!</code> («По руках! / Домовилися!») або дружнє <code>¡Hecho, gracias!</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 слів для Wallapop, блошиних ринків і торгу",
+      "notes": [
+        "12 найпотрібніших слів і виразів для вживаних покупок і дружньої домовленості в Іспанії.",
+        "Звертайте увагу на <code>/θ/</code> у <code>precio, negociable, Bizum</code> та <code>/x/</code> у <code>recoger, rebajar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "de segunda mano",
+              "вживаний, секонд-хенд",
+              "прикм. вираз",
+              "/de seˈɣunda ˈmano/",
+              "Compré una bicicleta de segunda mano en Sevilla."
+            ],
+            [
+              "como nuevo / como nueva",
+              "як новий / як нова",
+              "прикм. вираз",
+              "/ˈkomo ˈnweβo/",
+              "La silla está como nueva, sin ningún arañazo."
+            ],
+            [
+              "disponible",
+              "доступний, у наявності",
+              "прикм.",
+              "/dispoˈniβle/",
+              "Hola, ¿la guitarra sigue disponible?"
+            ],
+            [
+              "negociable",
+              "такий, що обговорюється (про ціну)",
+              "прикм.",
+              "/neɣoˈθjaβle/",
+              "El precio es algo negociable si vienes hoy."
+            ],
+            [
+              "quedar (con alguien)",
+              "домовитися про зустріч",
+              "дієсл. (-ar)",
+              "/keˈðaɾ/",
+              "¿Dónde quedamos para recoger el espejo?"
+            ],
+            [
+              "recoger",
+              "забирати (річ / посилку)",
+              "дієсл. (-er)",
+              "/rekoˈxeɾ/",
+              "Puedo pasar a recogerlo a las siete."
+            ],
+            [
+              "pagar en mano",
+              "платити готівкою при зустрічі",
+              "дієсл. вираз",
+              "/paˈɣaɾ em ˈmano/",
+              "Prefiero entrega y pago en mano."
+            ],
+            [
+              "pagar por Bizum",
+              "платити через Bizum",
+              "дієсл. вираз",
+              "/paˈɣaɾ poɾ ˈbiθum/",
+              "¿Te va bien si te pago por Bizum al verlo?"
+            ],
+            [
+              "el estado",
+              "стан (речі)",
+              "ім. ч. р.",
+              "/el esˈtaðo/",
+              "El teclado está en perfecto estado."
+            ],
+            [
+              "reservar",
+              "резервувати, притримати",
+              "дієсл. (-ar)",
+              "/reseɾˈβaɾ/",
+              "Te lo reservo hasta esta noche, tranquilo."
+            ],
+            [
+              "bajar el precio",
+              "знизити ціну",
+              "дієсл. вираз",
+              "/baˈxaɾ el ˈpɾeθjo/",
+              "¿Podrías bajar un poco el precio?"
+            ],
+            [
+              "¡trato hecho!",
+              "домовилися! по руках!",
+              "вираз",
+              "/ˈtɾato ˈetʃo/",
+              "Por cuarenta y cinco euros, ¡trato hecho!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta bicicleta de segunda mano está en muy buen estado, casi como nueva.",
+          "Цей вживаний велосипед у дуже гарному стані, майже як новий.",
+          "",
+          "/ˈesta βiθiˈkleta ðe seˈɣunda ˈmano esˈta em ˈmuj ˈβwen esˈtaðo ˈkasi ˈkomo ˈnweβa/"
+        ],
+        [
+          "¿Sigue disponible el escritorio? ¿El precio es un poco negociable?",
+          "Письмовий стіл ще актуальний? Ціна трохи обговорюється?",
+          "",
+          "/ˈsiɣe ðispoˈniβle el eskɾiˈtoɾjo el ˈpɾeθjo ˈes um ˈpoko neɣoˈθjaβle/"
+        ],
+        [
+          "Podemos quedar mañana por la tarde para recogerlo cerca del metro.",
+          "Можемо зустрітися завтра пообіді, щоб забрати його біля метро.",
+          "",
+          "/poˈðemos keˈðaɾ maˈɲana poɾ la ˈtaɾðe ˈpaɾa rekoˈxeɾlo ˈθeɾka ðel ˈmetɾo/"
+        ],
+        [
+          "Al entregarlo en mano, puedes pagarme en efectivo o por Bizum.",
+          "При передачі з рук у руки можеш заплатити мені готівкою або через Bizum.",
+          "",
+          "/al entɾeˈɣaɾlo em ˈmano ˈpweðes paˈɣaɾme en efekˈtiβo o poɾ ˈbiθum/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог (чат у Wallapop): Купуємо велосипед у Севільї",
+      "notes": [
+        "Софія шукає міський велосипед у Севільї через Wallapop і ввічливо домовляється з продавцем Карлосом. Зверніть увагу на доброзичливий тон торгу!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, Carlos! Me interesa mucho tu bici urbana. ¿Sigue disponible?",
+          "translation": "Привіт, Карлосе! Мене дуже цікавить твій міський велосипед. Він ще доступний?",
+          "note": "Дружнє привітання по імені + класичне <code>¿Sigue disponible?</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¡Hola, Sofía! Sí, todavía está disponible. Está como nueva, casi no la he usado.",
+          "translation": "Привіт, Софіє! Так, ще доступний. Він як новий, я майже на ньому не їздив.",
+          "note": "<code>como nueva</code> — узгодження з <code>la bici</code> (ж. р.)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Qué bien, en las fotos se ve genial. Una pregunta: ¿el precio es un poco negociable?",
+          "translation": "Як добре, на фото він виглядає чудово. Одне питання: ціна трохи обговорюється?",
+          "note": "Комплімент + м’яке запитання <code>¿el precio es un poco negociable?</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "La tengo a ciento veinte euros, pero podría bajarlo un poco si vienes a recogerla esta semana.",
+          "translation": "Він у мене за сто двадцять євро, але я міг би трохи скинути, якщо ти приїдеш забрати його цього тижня.",
+          "note": "<code>podría bajarlo</code> — умовний спосіб для м’якої пропозиції."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Te parece bien si lo dejamos en ciento cinco euros? Puedo pasar mañana por la tarde.",
+          "translation": "Як тобі, якщо зупинимося на ста п’яти євро? Можу заїхати завтра пообіді.",
+          "note": "Ввічлива зустрічна пропозиція з конкретним часом."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Venga, ¡trato hecho! Te la reservo entonces. ¿Te viene bien quedar a las seis cerca de la Alameda?",
+          "translation": "Давай, домовилися! Тоді я його для тебе резервую. Тобі підійде зустрітися о шостій біля Аламеди?",
+          "note": "<code>Venga, ¡trato hecho!</code> — живе іспанське «Домовилися!»."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Perfecto, allí nos vemos. ¿Prefieres que te pague en mano o por Bizum?",
+          "translation": "Чудово, там і побачимося. Тобі зручніше, щоб я заплатила в руки чи через Bizum?",
+          "note": "<code>en mano o por Bizum</code> — два головні способи оплати при зустрічі."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Por Bizum me viene fenomenal. ¡Hasta mañana!",
+          "translation": "Через Bizum мені чудово підійде. До завтра!",
+          "note": "<code>me viene fenomenal</code> = «мені чудово підходить»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Блошині ринки Іспанії: «El Rastro» і «El Jueves»",
+        "body": "У Севільї щочетверга на вулиці <code>Calle Feria</code> працює <strong>El Jueves</strong> — найстаріший блошиний ринок міста, де продають вінтаж, кераміку й книжки. А в Мадриді щонеділі оживає знаменитий <strong>El Rastro</strong>. На обох ринках доброзичливий торг — частина місцевого шарму!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "de segunda mano",
+      "como nuevo",
+      "disponible",
+      "negociable",
+      "quedar",
+      "recoger",
+      "pagar en mano",
+      "pagar por Bizum",
+      "el estado",
+      "reservar",
+      "bajar el precio",
+      "trato hecho"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Hola! Me interesa la cafetera del anuncio, ¿___ disponible? (seguir)",
+        "solution": "sigue",
+        "accepted": [
+          "sigue"
+        ],
+        "hint": "3-тя особа однини від <code>seguir</code> («досі / ще є»).",
+        "explanation": "Найпопулярніше перше питання у Wallapop: <code>¿Sigue disponible?</code>"
+      },
+      {
+        "prompt": "Compré esta mesa de ___ mano en el mercadillo de Sevilla.",
+        "solution": "segunda",
+        "accepted": [
+          "segunda"
+        ],
+        "hint": "Стале словосполучення «вживаний / секонд-хенд»: <code>de ___ mano</code>.",
+        "explanation": "<code>De segunda mano</code> буквально означає «з других рук» (вживаний)."
+      },
+      {
+        "prompt": "Perdona, ¿el precio es un poco ___ si paso hoy?",
+        "solution": "negociable",
+        "accepted": [
+          "negociable"
+        ],
+        "hint": "Прикметник «такий, про який можна домовитися / поторгуватися».",
+        "explanation": "<code>¿El precio es negociable?</code> — ввічливий спосіб запитати про можливу знижку."
+      },
+      {
+        "prompt": "¿Cuándo podemos ___ para recoger el espejo en el centro?",
+        "solution": "quedar",
+        "accepted": [
+          "quedar"
+        ],
+        "hint": "Дієслово, яке означає «домовитися про зустріч».",
+        "explanation": "<code>Quedar para recogerlo</code> — зустрітися, щоб забрати річ."
+      },
+      {
+        "prompt": "Si te viene bien, puedo pagar en ___ o por Bizum.",
+        "solution": "mano",
+        "accepted": [
+          "mano"
+        ],
+        "hint": "Оплата особисто при передачі речі: <code>pagar en ___</code>.",
+        "explanation": "<code>Pagar en mano</code> означає оплату готівкою прямо при зустрічі."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Привіт! Мене цікавить лампа, вона ще доступна?",
+        "solution": "¡Hola! Me interesa la lámpara, ¿sigue disponible?",
+        "accepted": [
+          "¡Hola! Me interesa la lámpara, ¿sigue disponible?",
+          "Hola, me interesa la lámpara, ¿sigue disponible?",
+          "¡Hola! Me interesa esta lámpara, ¿sigue disponible?"
+        ],
+        "hint": "<code>Me interesa</code> + <code>¿sigue disponible?</code>",
+        "explanation": "Це ідеальне перше повідомлення в чаті Wallapop."
+      },
+      {
+        "prompt": "Він як новий і в дуже гарному стані.",
+        "solution": "Está como nuevo y en muy buen estado.",
+        "accepted": [
+          "Está como nuevo y en muy buen estado.",
+          "Está como nuevo y está en muy buen estado."
+        ],
+        "hint": "<code>Está como nuevo</code> + <code>en muy buen estado</code>.",
+        "explanation": "Для опису стану речі вживаємо дієслово <code>estar</code>."
+      },
+      {
+        "prompt": "Ціна трохи обговорюється?",
+        "solution": "¿El precio es un poco negociable?",
+        "accepted": [
+          "¿El precio es un poco negociable?",
+          "¿El precio es algo negociable?",
+          "¿Es el precio un poco negociable?"
+        ],
+        "hint": "<code>El precio</code> + <code>es un poco negociable</code>.",
+        "explanation": "Додавання <code>un poco / algo</code> робить торг дружнім і ввічливим."
+      },
+      {
+        "prompt": "Можемо зустрітися завтра, щоб забрати його?",
+        "solution": "¿Podemos quedar mañana para recogerlo?",
+        "accepted": [
+          "¿Podemos quedar mañana para recogerlo?",
+          "¿Podemos quedar mañana para recogerla?"
+        ],
+        "hint": "<code>quedar</code> («зустрітися») + <code>para recogerlo</code>.",
+        "explanation": "Поєднуємо <code>quedar</code> із метою зустрічі через <code>para + інфінітив</code>."
+      },
+      {
+        "prompt": "Я можу заплатити в руки або через Bizum.",
+        "solution": "Puedo pagar en mano o por Bizum.",
+        "accepted": [
+          "Puedo pagar en mano o por Bizum.",
+          "Te puedo pagar en mano o por Bizum.",
+          "Puedo pagarte en mano o por Bizum."
+        ],
+        "hint": "<code>en mano</code> + <code>por Bizum</code>.",
+        "explanation": "Запам’ятайте прийменники: <code>en mano</code> і <code>por Bizum</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Чат у Wallapop і стан речі",
+      "items": [
+        {
+          "term": "de segunda mano · como nuevo",
+          "meaning": "вживаний · як новий"
+        },
+        {
+          "term": "¿Sigue disponible?",
+          "meaning": "Ще доступно / актуально?"
+        },
+        {
+          "term": "en muy buen estado",
+          "meaning": "у дуже гарному стані"
+        },
+        {
+          "term": "reservar (hasta mañana)",
+          "meaning": "зарезервувати (до завтра)"
+        }
+      ]
+    },
+    {
+      "title": "Ввічливий торг, зустріч і оплата",
+      "items": [
+        {
+          "term": "¿El precio es negociable?",
+          "meaning": "Ціна обговорюється?"
+        },
+        {
+          "term": "¿Te parece bien si lo dejamos en…?",
+          "meaning": "Як тобі, якщо зупинимося на…?"
+        },
+        {
+          "term": "quedar para recogerlo",
+          "meaning": "зустрітися, щоб забрати"
+        },
+        {
+          "term": "pagar en mano / por Bizum",
+          "meaning": "заплатити в руки / через Bizum"
+        },
+        {
+          "term": "¡Trato hecho!",
+          "meaning": "Домовилися! По руках!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка фраза є найприроднішим першим питанням у чаті Wallapop?",
+      "options": [
+        "¿Sigue disponible?",
+        "¿Está agotado el ascensor?",
+        "¿Tiene garantía de tres años?",
+        "¿Dónde están los probadores?"
+      ],
+      "answer": 0,
+      "why": "<code>¿Sigue disponible?</code> («Ще актуально?») — стандартний початок розмови на Wallapop."
+    },
+    {
+      "prompt": "Який варіант торгу звучить найввічливіше та найприродніше в Іспанії?",
+      "options": [
+        "20€ ya.",
+        "Es muy caro, baja ahora.",
+        "¿El precio es un poco negociable? ¿Te parece bien 25 €?",
+        "No quiero pagar tu precio."
+      ],
+      "answer": 2,
+      "why": "Пом’якшувальні формули <code>un poco negociable</code> і <code>¿Te parece bien…?</code> звучать дружньо й поважно."
+    },
+    {
+      "prompt": "Що означає дієслово «quedar» у фразі «¿Podemos quedar a las seis para recogerlo?»?",
+      "options": [
+        "Сидіти (про одяг)",
+        "Домовитися про зустріч",
+        "Заощаджувати гроші",
+        "Відправляти поштою"
+      ],
+      "answer": 1,
+      "why": "У цьому контексті <code>quedar</code> означає «зустрітися / домовитися про зустріч»."
+    },
+    {
+      "prompt": "Що означає вираз «de segunda mano»?",
+      "options": [
+        "Зі знижкою на розпродажі",
+        "Вживаний товар",
+        "Товар із безкоштовним збиранням",
+        "Товар ручної роботи"
+      ],
+      "answer": 1,
+      "why": "<code>De segunda mano</code> — це «вживаний» (секонд-хенд)."
+    },
+    {
+      "prompt": "Коли ви кажете «¡Trato hecho!» наприкінці переговорів, що це означає?",
+      "options": [
+        "Товар пошкоджений.",
+        "Ціна не підходить.",
+        "Домовилися! По руках!",
+        "Потрібен чек."
+      ],
+      "answer": 2,
+      "why": "<code>¡Trato hecho!</code> — тепле іспанське підтвердження, що обидві сторони погодили умови."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Севільї: дружні переговори у Wallapop",
+    "prompt": "<p>Уявіть, що ви знайшли на <strong>Wallapop</strong> у Севільї річ, яку давно хотіли (наприклад, велосипед, гітару або крісло <code>de segunda mano</code>). Напишіть короткий чат-діалог із продавцем (6–8 реплік):</p><ol><li>Привітайтеся, запитайте <code>¿Sigue disponible?</code> та уточніть стан (<code>como nuevo / buen estado</code>).</li><li>Ввічливо поторгуйтеся без різкості (<code>¿El precio es negociable?, ¿Te parece bien…?</code>).</li><li>Домовтеся <code>quedar para recogerlo</code>, оберіть спосіб оплати (<code>en mano / por Bizum</code>) і завершіть угоду фразою <code>¡Trato hecho!</code>.</li></ol>",
+    "criteria": [
+      "Вжито природний початок у Wallapop («¿Sigue disponible?») та питання про стан (como nuevo / buen estado).",
+      "Торг звучить ввічливо й дружньо («¿El precio es negociable?», «¿Te parece bien…?»).",
+      "Погоджено зустріч (quedar para recogerlo), оплату (en mano або por Bizum) і використано щонайменше п’ять слів уроку."
+    ]
+  }
+}

@@ -1,0 +1,668 @@
+{
+  "place": "San Sebastián, España",
+  "heroImage": "/images/cities/san-sebastian.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Order Basque <code>pintxos</code> and coastal seafood in San Sebastián: <code>gildas, calamares, pulpo, gambas, mejillones, pescado a la plancha</code>.",
+    "Ask servers naturally about ingredients and cooking methods: <code>¿Qué lleva este pintxo?</code>, <code>¿Cómo va preparado el pescado?</code>, <code>¿Es picante?</code>",
+    "Master Spanish cooking styles on menus (<code>a la plancha, frito, al vapor, al ajillo, a la brasa</code>) and the impersonal <code>se</code> construction (<code>Se sirve caliente / Se prepara a la plancha</code>).",
+    "Combine object pronouns and past tenses smoothly while exploring Donostia's Old Town."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Asking About Ingredients & Preparation: '¿Qué lleva?' · '¿Cómo va preparado?' · Impersonal 'se'",
+      "notes": [
+        "When facing a San Sebastián bar counter piled high with jewel-like <code>pintxos</code>, two CEFR A2 questions unlock everything: <code>¿Qué lleva?</code> ('What's in it / what ingredients does it have?', literally 'what does it carry?') and <code>¿Cómo va preparado / preparada?</code> ('How is it prepared?').",
+        "Notice how the participle agrees with the dish in <code>ir + participio</code> (a favourite Spanish restaurant structure): <code>¿Cómo va preparado el pulpo?</code> (m. sg.), <code>¿Cómo va preparada la merluza?</code> (f. sg.), <code>¿Cómo van preparadas las gambas?</code> (f. pl.).",
+        "Servers routinely explain cooking and serving styles with impersonal <code>se + 3rd-person verb</code>: <code>El pescado se hace a la plancha</code> ('The fish is grilled on the flat-top'), <code>Los mejillones se sirven al vapor</code> ('The mussels are served steamed'), <code>Los pintxos calientes se piden en la barra</code> ('Hot pintxos are ordered at the bar')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Cooking Style (ES)",
+            "Meaning (EN)",
+            "Classic Dish (ES)",
+            "Sentence with 'ir / se'"
+          ],
+          "rows": [
+            [
+              "a la plancha",
+              "griddled / flat-top grilled (light oil)",
+              "pescado a la plancha",
+              "El pescado va preparado a la plancha."
+            ],
+            [
+              "al ajillo",
+              "sizzling in garlic olive oil with chilli",
+              "gambas al ajillo",
+              "Las gambas al ajillo se sirven muy calientes."
+            ],
+            [
+              "al vapor",
+              "steamed",
+              "mejillones al vapor",
+              "Los mejillones se hacen al vapor con limón."
+            ],
+            [
+              "frito / rebozado",
+              "fried / battered",
+              "calamares a la romana",
+              "Los calamares van fritos y crujientes."
+            ],
+            [
+              "a la brasa",
+              "charcoal-grilled / over embers",
+              "pulpo a la brasa",
+              "El pulpo se cocina a la brasa con pimentón."
+            ],
+            [
+              "¿Qué lleva…? / ¿Cómo va preparado?",
+              "What's in it? / How is it prepared?",
+              "gilda / pintxo de bacalao",
+              "Perdona, ¿qué lleva este pintxo y cómo va preparado?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdona, ¿qué lleva este pintxo de arriba? —Lleva anchoa, aceituna y guindilla: es una gilda.",
+          "Excuse me, what's in this pintxo on top? —It has anchovy, olive, and pickled pepper: it's a gilda.",
+          "",
+          "/peɾˈðona ˈke ˈʎeβa ˈeste ˈpintʃo ðe aˈriβa | ˈʎeβa anˈtʃoa aθejˈtuna i ɣinˈdiʎa es ˈuna ˈxilda/"
+        ],
+        [
+          "¿Cómo van preparadas las gambas? —Van al ajillo, pero también las hacemos a la plancha.",
+          "How are the prawns prepared? —They're in garlic oil, though we also grill them on the flat-top.",
+          "",
+          "/ˈkomo ˈβam pɾepaˈɾaðas las ˈɣambas | ˈban al aˈxiʎo ˈpeɾo tamˈbjen las aˈθemos a la ˈplantʃa/"
+        ],
+        [
+          "Los mejillones se sirven al vapor con un poco de limón y están buenísimos.",
+          "The mussels are served steamed with a splash of lemon and they are super delicious.",
+          "",
+          "/los mexiˈʎones se ˈsiɾβen al baˈpoɾ kon um ˈpoko ðe liˈmon i esˈtam bweˈnisimos/"
+        ],
+        [
+          "El pulpo a la brasa lleva aceite de oliva, sal gorda y pimentón.",
+          "The charcoal-grilled octopus comes with olive oil, coarse salt, and paprika.",
+          "",
+          "/el ˈpulpo a la ˈβɾasa ˈʎeβa aˈθejte ðe oˈliβa ˈsal ˈɣoɾða i pimenˈton/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out: 'pez' vs. 'pescado'!",
+        "body": "In Spanish, a live fish swimming in the sea is <code>el pez</code>, while fish on your restaurant plate is ALWAYS <code>el pescado</code>! On menus, always order <code>pescado a la plancha</code> or <code>pescado fresco del día</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "San Sebastián's Old Town (Parte Vieja): a counter of Basque pintxos and fresh coastal seafood.",
+        "altText": "Illustration of a Spanish bar counter with pintxos and drinks"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Basque 'Pintxos' Culture in San Sebastián: Cold Counter, Hot Chalkboard & Seafood",
+      "notes": [
+        "In the Basque Country — especially San Sebastián (<code>Donostia</code>) — tapas are called <code>pintxos</code> (from <code>pinchar</code>, 'to pierce', as bites on crusty bread are often held together with a cocktail stick, <code>palillo</code>). Going bar to bar in the <code>Parte Vieja</code> (Old Town) is known as <code>ir de pintxos</code>.",
+        "Key Basque bar etiquette: the counter displays <mark>cold <code>pintxos fríos</code></mark> (like the iconic <code>gilda</code> — a skewer of olive, Cantabrian anchovy <code>anchoa</code>, and pickled green pepper <code>guindilla</code>), whereas the true culinary stars are <mark>hot <code>pintxos calientes</code></mark> written on the chalkboard (<code>la pizarra</code>) behind the bartender and cooked fresh to order!",
+        "Facing the Bay of Biscay, San Sebastián excels in fresh seafood (<code>el marisco</code>) and fish (<code>el pescado</code>): <code>calamares</code> (fried squid rings or strips, locally <code>rabas</code>), <code>pulpo</code> (octopus), <code>gambas al ajillo</code> (garlic prawns), <code>mejillones al vapor</code> (steamed mussels), and <code>pescado a la plancha</code> (griddled fresh fish such as hake <code>merluza</code> or cod <code>bacalao</code>).",
+        "While old-school bars once counted toothpicks at the end, in most modern San Sebastián bars you simply tell the bartender what you had and pay at the counter before strolling to the next bar!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Dish / Seafood (ES)",
+            "What It Is",
+            "Typical Preparation"
+          ],
+          "rows": [
+            [
+              "la gilda",
+              "Classic Basque skewered pintxo",
+              "Olive + anchovy + pickled guindilla pepper"
+            ],
+            [
+              "los calamares (rabas)",
+              "Squid rings or strips",
+              "Fritos / rebozados with fresh lemon"
+            ],
+            [
+              "el pulpo",
+              "Octopus",
+              "A la brasa or a la gallega (olive oil & paprika)"
+            ],
+            [
+              "las gambas",
+              "Prawns / shrimp",
+              "Al ajillo (garlic oil) or a la plancha"
+            ],
+            [
+              "los mejillones",
+              "Mussels",
+              "Al vapor (steamed) or a la marinera"
+            ],
+            [
+              "el pescado a la plancha",
+              "Fresh fish on a flat-top grill",
+              "With olive oil, garlic, and herbs"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis pintxos calientes en la pizarra o solo los de la barra?",
+          "Do you have hot pintxos on the chalkboard, or only the ones on the counter?",
+          "",
+          "/teˈnejs ˈpintʃos kaˈljentes en la piˈθara o ˈsolo los de la ˈβara/"
+        ],
+        [
+          "La gilda lleva anchoa, aceituna y guindilla; es un poco picante y salada.",
+          "The gilda has anchovy, olive, and pickled pepper; it's slightly spicy and savoury.",
+          "",
+          "/la ˈxilda ˈʎeβa anˈtʃoa aθejˈtuna i ɣinˈdiʎa es um ˈpoko piˈkante i saˈlaða/"
+        ],
+        [
+          "Hoy hemos probado pulpo a la brasa y calamares recién fritos en la Parte Vieja.",
+          "Today we tried charcoal-grilled octopus and freshly fried squid in the Old Town.",
+          "",
+          "/ˈoj ˈemos pɾoˈβaðo ˈpulpo a la ˈβɾasa i kalaˈmaɾes reˈθjem ˈfɾitos en la ˈpaɾte ˈβjexa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Insider Habit: Always Read 'la pizarra'!",
+        "body": "The best Basque pintxos aren't sitting cold on the bar — they're chalked onto <code>la pizarra</code> and cooked <code>al momento</code> (fresh to order). Ask the bartender: <code>¿Qué pintxo caliente me recomiendas?</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Basque Pintxos & Seafood",
+      "notes": [
+        "Learn these 15 core words for pintxos bars in San Sebastián and seafood dining across Spain's coasts.",
+        "Pay close attention to the crisp Spanish <code>/x/</code> in <code>mejillones, al ajillo, gilda</code> and <code>/θ/</code> in <code>pizarra</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el pintxo",
+              "pintxo (Basque small bite)",
+              "noun (m.)",
+              "/el ˈpintʃo/",
+              "En San Sebastián nos encanta ir de pintxos."
+            ],
+            [
+              "la gilda",
+              "gilda (skewer of olive, anchovy & pickled pepper)",
+              "noun (f.)",
+              "/la ˈxilda/",
+              "¿Me pones dos gildas para empezar?"
+            ],
+            [
+              "los calamares",
+              "squid, calamari",
+              "noun (m. pl.)",
+              "/los kalaˈmaɾes/",
+              "Los calamares fritos están muy crujientes."
+            ],
+            [
+              "el pulpo",
+              "octopus",
+              "noun (m.)",
+              "/el ˈpulpo/",
+              "¿Cómo va preparado el pulpo hoy?"
+            ],
+            [
+              "las gambas",
+              "prawns, shrimp",
+              "noun (f. pl.)",
+              "/las ˈɣambas/",
+              "Hemos pedido unas gambas al ajillo."
+            ],
+            [
+              "los mejillones",
+              "mussels",
+              "noun (m. pl.)",
+              "/los mexiˈʎones/",
+              "Los mejillones se hacen al vapor."
+            ],
+            [
+              "el pescado a la plancha",
+              "griddled / grilled fish",
+              "noun (m.)",
+              "/el pesˈkaðo a la ˈplantʃa/",
+              "Prefiero el pescado a la plancha con verduras."
+            ],
+            [
+              "el marisco",
+              "seafood, shellfish",
+              "noun (m.)",
+              "/el maˈɾisko/",
+              "El marisco del norte de España es fresquísimo."
+            ],
+            [
+              "al ajillo",
+              "in sizzling garlic olive oil",
+              "phrase",
+              "/al aˈxiʎo/",
+              "Las gambas al ajillo llevan ajo y guindilla."
+            ],
+            [
+              "al vapor",
+              "steamed",
+              "phrase",
+              "/al baˈpoɾ/",
+              "Estos mejillones van preparados al vapor."
+            ],
+            [
+              "a la brasa",
+              "charcoal-grilled",
+              "phrase",
+              "/a la ˈβɾasa/",
+              "El pulpo a la brasa está riquísimo."
+            ],
+            [
+              "llevar (¿qué lleva?)",
+              "to contain / have as ingredients",
+              "verb (-ar)",
+              "/ʎeˈβaɾ/",
+              "Perdona, ¿qué lleva este pintxo caliente?"
+            ],
+            [
+              "picante",
+              "spicy, piquant",
+              "adjective",
+              "/piˈkante/",
+              "¿La salsa de las gambas es muy picante?"
+            ],
+            [
+              "fresco / fresca",
+              "fresh",
+              "adjective",
+              "/ˈfɾesko/",
+              "Hoy tenemos pescado fresco del Cantábrico."
+            ],
+            [
+              "la pizarra",
+              "chalkboard menu (hot pintxos)",
+              "noun (f.)",
+              "/la piˈθara/",
+              "Los pintxos calientes están en la pizarra."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Natural Verb for Spiciness: 'picar'",
+        "body": "Besides <code>¿Es picante?</code>, locals constantly use the verb <code>picar</code>: <code>¿Pica mucho esta guindilla?</code> ('Is this pepper very spicy?') — <code>No, pica solo un poquito</code> ('No, just a tiny kick')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Pintxos & Seafood in San Sebastián's Old Town",
+      "notes": [
+        "Andrii and his wife Natalia step up to a classic bar in San Sebastián's <code>Parte Vieja</code>. Watch how <code>¿Qué lleva?</code>, <code>¿Cómo va preparado?</code>, impersonal <code>se</code>, and seafood vocabulary come together."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarera",
+          "target": "¡Kaixo, buenas tardes! ¿Qué os apetece probar hoy? Tenemos pintxos fríos en la barra y calientes en la pizarra.",
+          "translation": "Kaixo (hello in Basque), good afternoon! What would you like to try today? We have cold pintxos on the counter and hot ones on the chalkboard.",
+          "note": "<code>Kaixo</code> (/ˈkajʃo/) is the warm Basque greeting you'll hear all over San Sebastián!"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Hola! Primero quería preguntarte: ¿qué lleva este pintxo de la esquina con aceituna?",
+          "translation": "Hi! First I wanted to ask you: what's in this pintxo on the corner with the olive?",
+          "note": "<code>¿Qué lleva…?</code> is the go-to phrase for asking about ingredients."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Esa es nuestra famosa gilda: lleva aceituna, anchoa del Cantábrico y guindilla. Es un poco picante, pero suavita.",
+          "translation": "That's our famous gilda: it has olive, Cantabrian anchovy, and pickled pepper. It's a little spicy, but mild.",
+          "note": "<code>lleva…</code> + <code>picante</code>."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "¡Qué pinta tiene! Ponnos dos gildas, por favor. Y de marisco, ¿cómo va preparado el pulpo de la pizarra?",
+          "translation": "That looks delicious! Put two gildas for us, please. And for seafood, how is the octopus on the chalkboard prepared?",
+          "note": "<code>¡Qué pinta tiene!</code> ('That looks awesome!') + <code>¿cómo va preparado el pulpo?</code>"
+        },
+        {
+          "speaker": "Camarera",
+          "target": "El pulpo se hace a la brasa y se sirve con crema de patata y pimentón. También tenemos mejillones al vapor y gambas al ajillo.",
+          "translation": "The octopus is charcoal-grilled and served with potato cream and paprika. We also have steamed mussels and garlic prawns.",
+          "note": "Impersonal <code>se hace / se sirve</code> + cooking styles <code>a la brasa, al vapor, al ajillo</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Me encantan las gambas al ajillo y los mejillones al vapor. ¿Y tenéis algún pescado a la plancha fresco hoy?",
+          "translation": "I love garlic prawns and steamed mussels. And do you have any fresh griddled fish today?",
+          "note": "<code>pescado a la plancha fresco</code> — always <code>pescado</code> (never <code>pez</code>!)."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Sí, hoy nos han traído merluza fresquísima y también calamares recién fritos. Todo se prepara al momento en la cocina.",
+          "translation": "Yes, today they brought us super fresh hake and also freshly fried squid. Everything is cooked to order in the kitchen.",
+          "note": "<code>nos han traído</code> (<code>Pretérito Perfecto</code>) + <code>se prepara al momento</code>."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Entonces pedimos el pulpo a la brasa, unas gambas al ajillo y una ración pequeña de calamares para compartir.",
+          "translation": "Then let's order the charcoal-grilled octopus, some garlic prawns, and a small plate of fried squid to share.",
+          "note": "Confident seafood order with <code>para compartir</code>."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Estupendo, os lo marcho todo ahora mismo. Mientras tanto, disfrutad de las gildas.",
+          "translation": "Wonderful, I'll fire all of that right away. Meanwhile, enjoy the gildas.",
+          "note": "<code>vosotros</code> imperative (<code>disfrutad</code>) + <code>os lo marcho</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "The Story of 'la gilda' — San Sebastián's Original Pintxo",
+        "body": "Legend says <code>la gilda</code> was invented in the 1940s at San Sebastián's <code>Casa Vallés</code> bar and named after Rita Hayworth's iconic film <em>Gilda</em> — because it is 'green, salty, and just a little spicy' (<code>verde, salada y un poco picante</code>)!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el pintxo",
+      "la gilda",
+      "los calamares",
+      "el pulpo",
+      "las gambas",
+      "los mejillones",
+      "el pescado a la plancha",
+      "el marisco",
+      "al ajillo",
+      "al vapor",
+      "a la brasa",
+      "¿Qué lleva? / ¿Cómo va preparado?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdona, ¿qué ___ este pintxo caliente de la pizarra? (llevar)",
+        "solution": "lleva",
+        "accepted": [
+          "lleva"
+        ],
+        "hint": "3rd person singular of <code>llevar</code> (asking what ingredients are inside one dish).",
+        "explanation": "To ask what ingredients are in a singular dish (<code>este pintxo</code>), ask <code>¿qué lleva…?</code>"
+      },
+      {
+        "prompt": "¿Cómo ___ preparado el pulpo hoy? (ir — 3rd person sing.)",
+        "solution": "va",
+        "accepted": [
+          "va"
+        ],
+        "hint": "The <code>ir + participio</code> structure in singular (matching <code>el pulpo</code>).",
+        "explanation": "With a singular subject (<code>el pulpo</code>), use <code>va preparado</code>."
+      },
+      {
+        "prompt": "En este bar los mejillones ___ sirven al vapor con limón. (impersonal 'se')",
+        "solution": "se",
+        "accepted": [
+          "se"
+        ],
+        "hint": "Impersonal pronoun for 'they are served' = <code>___ sirven</code>.",
+        "explanation": "Impersonal <code>se sirven</code> means 'are served / they serve them'."
+      },
+      {
+        "prompt": "Me encantan las gambas ___ porque tienen mucho sabor a ajo y aceite de oliva.",
+        "solution": "al ajillo",
+        "accepted": [
+          "al ajillo"
+        ],
+        "hint": "In sizzling garlic olive oil (from <code>ajo</code>, garlic).",
+        "explanation": "<code>Gambas al ajillo</code> is a Spanish bar classic: prawns sizzling in garlic olive oil."
+      },
+      {
+        "prompt": "Para cenar ligero prefiero el ___ a la plancha porque hoy está muy fresco.",
+        "solution": "pescado",
+        "accepted": [
+          "pescado"
+        ],
+        "hint": "Fish as food on a menu (not <code>pez</code>!).",
+        "explanation": "On menus and in restaurants, fish is always <code>el pescado</code>."
+      },
+      {
+        "prompt": "La gilda lleva aceituna, anchoa y guindilla; es un poco ___, pero muy rica.",
+        "solution": "picante",
+        "accepted": [
+          "picante"
+        ],
+        "hint": "Adjective meaning 'spicy / piquant'.",
+        "explanation": "<code>Picante</code> is invariable for gender and describes spiciness."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Excuse me, what's in this pintxo? Is it spicy?",
+        "solution": "Perdona, ¿qué lleva este pintxo? ¿Es picante?",
+        "accepted": [
+          "Perdona, ¿qué lleva este pintxo? ¿Es picante?",
+          "Perdona, ¿qué lleva este pintxo? ¿Pica?"
+        ],
+        "hint": "<code>Perdona, ¿qué lleva este pintxo?</code> + <code>¿Es picante?</code>",
+        "explanation": "Two essential counter questions for pintxos: <code>¿qué lleva?</code> and <code>¿es picante?</code>"
+      },
+      {
+        "prompt": "How is the octopus prepared today? —It's charcoal-grilled.",
+        "solution": "¿Cómo va preparado el pulpo hoy? —Se hace a la brasa.",
+        "accepted": [
+          "¿Cómo va preparado el pulpo hoy? —Se hace a la brasa.",
+          "¿Cómo va preparado el pulpo hoy? Se prepara a la brasa.",
+          "¿Cómo va preparado el pulpo hoy? Va preparado a la brasa."
+        ],
+        "hint": "<code>¿Cómo va preparado el pulpo hoy?</code> + <code>Se hace a la brasa</code> (or <code>Se prepara a la brasa</code>).",
+        "explanation": "Pairing <code>¿Cómo va preparado…?</code> with an impersonal answer <code>Se hace a la brasa</code>."
+      },
+      {
+        "prompt": "Give us two gildas and a portion of fried squid, please.",
+        "solution": "Ponnos dos gildas y una ración de calamares fritos, por favor.",
+        "accepted": [
+          "Ponnos dos gildas y una ración de calamares fritos, por favor.",
+          "¿Nos pones dos gildas y una ración de calamares fritos, por favor?"
+        ],
+        "hint": "<code>Ponnos</code> (or <code>¿Nos pones</code>) + <code>dos gildas y una ración de calamares fritos, por favor</code>.",
+        "explanation": "Imperative <code>pon</code> + <code>nos</code> = <code>ponnos</code>, or the polite question <code>¿Nos pones…?</code>"
+      },
+      {
+        "prompt": "The mussels are served steamed and the prawns in garlic oil.",
+        "solution": "Los mejillones se sirven al vapor y las gambas al ajillo.",
+        "accepted": [
+          "Los mejillones se sirven al vapor y las gambas al ajillo.",
+          "Los mejillones van al vapor y las gambas al ajillo."
+        ],
+        "hint": "<code>Los mejillones se sirven al vapor</code> + <code>y las gambas al ajillo</code>.",
+        "explanation": "Impersonal plural <code>se sirven</code> agrees with <code>los mejillones</code>."
+      },
+      {
+        "prompt": "I feel like fresh griddled fish and some seafood.",
+        "solution": "Me apetece pescado a la plancha fresco y un poco de marisco.",
+        "accepted": [
+          "Me apetece pescado a la plancha fresco y un poco de marisco.",
+          "Me apetece pescado fresco a la plancha y un poco de marisco."
+        ],
+        "hint": "<code>Me apetece</code> + <code>pescado fresco a la plancha</code> + <code>y un poco de marisco</code>.",
+        "explanation": "<code>Pescado a la plancha</code> and <code>marisco</code> are the cornerstones of Spanish coastal dining."
+      },
+      {
+        "prompt": "The hot pintxos are on the chalkboard and are prepared to order.",
+        "solution": "Los pintxos calientes están en la pizarra y se preparan al momento.",
+        "accepted": [
+          "Los pintxos calientes están en la pizarra y se preparan al momento.",
+          "Los pintxos calientes están en la pizarra y se hacen al momento."
+        ],
+        "hint": "<code>Los pintxos calientes están en la pizarra</code> + <code>y se preparan al momento</code>.",
+        "explanation": "Location (<code>están en la pizarra</code>) + impersonal <code>se preparan al momento</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Basque Pintxos & Coastal Seafood",
+      "items": [
+        {
+          "term": "el pintxo · la pizarra",
+          "meaning": "Basque bar bite · chalkboard menu for hot pintxos"
+        },
+        {
+          "term": "la gilda",
+          "meaning": "skewer of olive, anchovy, and pickled guindilla pepper"
+        },
+        {
+          "term": "los calamares · el pulpo",
+          "meaning": "squid / calamari · octopus"
+        },
+        {
+          "term": "las gambas · los mejillones",
+          "meaning": "prawns · mussels"
+        },
+        {
+          "term": "el pescado fresco · el marisco",
+          "meaning": "fresh fish (dish) · seafood / shellfish"
+        },
+        {
+          "term": "picante / ¿Pica mucho?",
+          "meaning": "spicy / Is it very spicy?"
+        }
+      ]
+    },
+    {
+      "title": "Cooking Styles & Server Questions",
+      "items": [
+        {
+          "term": "¿Qué lleva este plato / pintxo?",
+          "meaning": "What ingredients are in it?"
+        },
+        {
+          "term": "¿Cómo va preparado / preparada?",
+          "meaning": "How is this dish prepared?"
+        },
+        {
+          "term": "a la plancha",
+          "meaning": "griddled / grilled on a flat-top"
+        },
+        {
+          "term": "al ajillo",
+          "meaning": "sizzling in garlic olive oil"
+        },
+        {
+          "term": "al vapor",
+          "meaning": "steamed"
+        },
+        {
+          "term": "a la brasa · se sirve / se prepara",
+          "meaning": "charcoal-grilled · is served / is prepared (impersonal se)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the most natural way to ask a San Sebastián bartender what ingredients are in a pintxo?",
+      "options": [
+        "¿Qué tiene dentro esta casa?",
+        "¿Qué lleva este pintxo?",
+        "¿Cómo camina este pintxo?",
+        "¿Dónde vive este pintxo?"
+      ],
+      "answer": 1,
+      "why": "In Spanish food contexts, <code>llevar</code> means 'to contain as ingredients': <code>¿Qué lleva este pintxo?</code>"
+    },
+    {
+      "prompt": "Choose the right gender/number agreement for prawns: '¿Cómo ___ las gambas?'",
+      "options": [
+        "va preparado",
+        "van preparado",
+        "van preparadas",
+        "va preparadas"
+      ],
+      "answer": 2,
+      "why": "<code>Las gambas</code> is feminine plural → <code>van preparadas</code>."
+    },
+    {
+      "prompt": "What makes up a classic Basque 'gilda'?",
+      "options": [
+        "Ham, cheese, and toast",
+        "Olive, anchovy, and pickled guindilla pepper",
+        "Octopus, potato, and paprika",
+        "Mussels, lemon, and garlic"
+      ],
+      "answer": 1,
+      "why": "The traditional <code>gilda</code> skewers an olive (<code>aceituna</code>), anchovy (<code>anchoa</code>), and pickled green pepper (<code>guindilla</code>)."
+    },
+    {
+      "prompt": "How do you say 'griddled / grilled fish' on a Spanish restaurant menu?",
+      "options": [
+        "pez a la plancha",
+        "pescado a la plancha",
+        "pescado al vapor frío",
+        "pez al ajillo"
+      ],
+      "answer": 1,
+      "why": "Fish as food is always <code>el pescado</code> (never <code>el pez</code>), and 'griddled' is <code>a la plancha</code>."
+    },
+    {
+      "prompt": "What does 'gambas al ajillo' mean?",
+      "options": [
+        "Steamed prawns without salt",
+        "Raw prawns on ice",
+        "Prawns cooked in sizzling garlic olive oil",
+        "Prawns in sweet tomato sauce"
+      ],
+      "answer": 2,
+      "why": "<code>Al ajillo</code> (from <code>ajo</code>, garlic) means cooked in hot olive oil with sliced garlic and a hint of chilli."
+    },
+    {
+      "prompt": "Where should you look in a San Sebastián bar for hot pintxos cooked fresh to order?",
+      "options": [
+        "Only on a street cart outside",
+        "On the chalkboard ('la pizarra') behind the bar",
+        "Inside the ice-cream freezer",
+        "In the complaints book"
+      ],
+      "answer": 1,
+      "why": "In San Sebastián bars, hot made-to-order pintxos are listed on <code>la pizarra</code> behind the counter."
+    }
+  ],
+  "mission": {
+    "title": "Pintxos & Seafood Tasting in San Sebastián",
+    "prompt": "<p>Write a 6–8 line dialogue at a bar counter in San Sebastián's Old Town:</p><ol><li><strong>Asking about ingredients:</strong> ask about a cold pintxo on the bar (such as <code>la gilda</code>) using <code>¿Qué lleva…?</code> and check whether it is <code>picante</code>.</li><li><strong>Asking about hot dishes from 'la pizarra':</strong> use <code>¿Cómo va preparado/a…?</code> or <code>¿Cómo van preparados/as…?</code> for at least two seafood items (<code>pulpo, gambas, mejillones, calamares, pescado a la plancha</code>).</li><li><strong>Bartender explanation & order:</strong> include impersonal <code>se</code> sentences (<code>se hace a la brasa, se sirve al vapor</code>) and order 3–4 items for two.</li></ol>",
+    "criteria": [
+      "Correctly used '¿Qué lleva…?' and properly agreed '¿Cómo va preparado / van preparadas…?'.",
+      "Used authentic Basque and coastal vocabulary (pintxo, gilda, pizarra, pulpo, gambas, mejillones, calamares, pescado fresco, marisco).",
+      "Accurately applied Spanish cooking methods (a la plancha, al ajillo, al vapor, a la brasa).",
+      "Included at least two impersonal 'se' sentences (se sirve, se hace, se prepara)."
+    ]
+  }
+}

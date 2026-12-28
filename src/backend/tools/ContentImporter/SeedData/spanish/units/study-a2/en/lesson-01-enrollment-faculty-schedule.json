@@ -1,0 +1,667 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Navigate core Spanish university vocabulary: <code>matrícula, carrera, grado, facultad, asignatura, créditos, optativa, horario</code>.",
+    "Express semester and degree study plans using <code>ir a + infinitive</code>, <code>pensar + infinitive</code>, <code>querer + infinitive</code>, and <code>tener pensado + infinitive</code>.",
+    "Distinguish compulsory (<code>obligatorias</code>) from elective (<code>optativas</code>) courses and discuss timetable clashes.",
+    "Talk naturally about enrolling (<code>hacer la matrícula</code>) in Spain Spanish, including the <code>vosotros</code> form."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Study Plans: ir a / pensar / querer / tener pensado + Infinitive",
+      "notes": [
+        "When university students in Spain pick courses for a new <code>curso</code> (academic year) or build their <code>horario</code> (timetable), they constantly share study plans. At CEFR A2, four infinitive structures do the heavy lifting: <code>ir a + inf.</code>, <code>pensar + inf.</code>, <code>querer + inf.</code>, and <code>tener pensado + inf.</code>.",
+        "<code>Ir a + infinitive</code> expresses a concrete, decided near-future plan (<code>Voy a hacer la matrícula mañana</code> — 'I'm going to enroll tomorrow'). Watch the stem-changing verb <code>pensar</code> (<code>e → ie</code> in every present form except <code>nosotros</code> and <code>vosotros</code>): <code>pienso elegir dos optativas</code> ('I plan to choose two electives'), vs. <code>pensamos / pensáis</code>.",
+        "<code>Tener pensado + infinitive</code> is a hallmark of natural Spain Spanish meaning 'to have it in mind / to intend to' (<code>¿Qué asignatura tienes pensado coger?</code>). Notice that <code>pensado</code> is strictly invariable—always masculine singular!",
+        "Pay special attention to the reflexive verb <code>matricularse en</code> ('to enroll in a course/degree'): <code>me matriculo, te matriculas, se matricula, nos matriculamos, os matriculáis, se matriculan</code>, always paired with the preposition <code>en</code>: <code>Me voy a matricular en seis asignaturas</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Nuance",
+            "Conjugation (yo / tú / nosotros / vosotros)",
+            "University Example (ES)"
+          ],
+          "rows": [
+            [
+              "ir a + inf.",
+              "decided near-future plan",
+              "voy a / vas a / vamos a / vais a",
+              "Voy a hacer la matrícula hoy por la tarde."
+            ],
+            [
+              "pensar + inf.",
+              "to plan / intend (e → ie)",
+              "pienso / piensas / pensamos / pensáis",
+              "Pienso elegir una optativa de historia del arte."
+            ],
+            [
+              "querer + inf.",
+              "to want to (e → ie)",
+              "quiero / quieres / queremos / queréis",
+              "Queremos estudiar el grado en la Facultad de Letras."
+            ],
+            [
+              "tener pensado + inf.",
+              "to have in mind (invariable pensado)",
+              "tengo / tienes / tenemos / tenéis pensado",
+              "¿Cuántos créditos tenéis pensado cursar este cuatrimestre?"
+            ],
+            [
+              "matricularse en",
+              "to enroll in a subject / degree",
+              "me matriculo / te matriculas / nos matriculamos / os matriculáis",
+              "Me matriculo en el turno de mañana para tener tardes libres."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este año voy a hacer la matrícula en el grado de Filología Hispánica.",
+          "This year I am going to enroll in the Hispanic Philology degree.",
+          "",
+          "/ˈeste ˈaɲo ˈβoj a aˈθeɾ la maˈtɾikula en el ˈɣɾaðo ðe filoloˈxia isˈpanika/"
+        ],
+        [
+          "Pienso elegir dos asignaturas optativas para completar los sesenta créditos.",
+          "I plan to choose two elective subjects to complete the sixty credits.",
+          "",
+          "/ˈpjenso eleˈxiɾ ˈdos asiɣnaˈtuɾas optaˈtiβas ˈpaɾa kompleˈtaɾ los seˈsenta ˈkɾeðitos/"
+        ],
+        [
+          "¿Vosotros tenéis pensado coger el horario de mañana o el de tarde?",
+          "Are you all planning to take the morning timetable or the afternoon one?",
+          "",
+          "/boˈsotɾos teˈnejs penˈsaðo koˈxeɾ el oˈɾaɾjo ðe maˈɲana o el de ˈtaɾðe/"
+        ],
+        [
+          "Queremos comprobar el plan de estudios antes de matricularnos.",
+          "We want to check the curriculum before enrolling.",
+          "",
+          "/keˈɾemos kompɾoˈβaɾ el ˈplan de esˈtuðjos ˈantes de matɾikuˈlaɾnos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "False-Friend Alert: 'carrera' vs. 'grado'",
+        "body": "In Spain, <code>la carrera</code> does NOT mean 'job career'—it means your <mark>university degree / major</mark> (<code>¿Qué carrera estudias?</code> = 'What are you majoring in?'). The official name of a 4-year Bologna bachelor's degree is <code>el grado</code> (240 <code>créditos ECTS</code>, 60 per year)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "University of Salamanca: completing your matrícula, picking asignaturas optativas, and organizing your horario.",
+        "altText": "Illustration for university enrollment, faculty, and schedule in Salamanca"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How the Academic Year Works at Spanish Universities",
+      "notes": [
+        "Most Spanish universities divide the academic year (<code>curso académico</code>) into two semesters traditionally called <code>cuatrimestres</code> (literally four-month terms): the first runs September–January and the second February–June.",
+        "Every <code>grado</code> follows a <code>plan de estudios</code> (curriculum) made up of subjects (<code>asignaturas</code>): compulsory courses (<code>obligatorias</code>) and electives (<code>optativas</code>). Most subjects are worth <code>6 créditos</code> (ECTS credits).",
+        "When completing your <code>matrícula</code>, you select both your subjects and a class shift: <code>turno de mañana</code> (morning shift, roughly 9:00–14:00) or <code>turno de tarde</code> (afternoon shift, 15:00–20:00). Courses typically combine <code>clases teóricas</code> (lectures) and <code>clases prácticas</code> (seminars/labs).",
+        "Keep two handy verbs ready: <code>asistir a clase</code> ('to attend class', always with <code>a</code>!) and <code>coincidir</code> ('to clash/overlap on a timetable': <code>Dos asignaturas me coinciden el martes</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish Term",
+            "Meaning (EN)",
+            "Everyday Campus Sentence (ES)"
+          ],
+          "rows": [
+            [
+              "hacer la matrícula / matricularse",
+              "to enroll / register for classes",
+              "Tengo que hacer la matrícula antes del viernes."
+            ],
+            [
+              "el grado / la carrera",
+              "bachelor's degree / university major",
+              "Estudio el grado de Traducción en Salamanca."
+            ],
+            [
+              "la facultad",
+              "faculty / school (and its building)",
+              "Mi facultad está muy cerca de la Plaza Mayor."
+            ],
+            [
+              "asignatura obligatoria / optativa",
+              "compulsory / elective course",
+              "Este cuatrimestre tengo cuatro obligatorias y una optativa."
+            ],
+            [
+              "los créditos (ECTS)",
+              "university credits",
+              "Cada asignatura vale seis créditos."
+            ],
+            [
+              "el horario / el turno de mañana",
+              "timetable / morning shift",
+              "Mi horario es perfecto porque voy en el turno de mañana."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El primer cuatrimestre empieza en septiembre y termina en enero.",
+          "The first semester starts in September and ends in January.",
+          "",
+          "/el pɾiˈmeɾ kwatɾiˈmestɾe emˈpjeθa en sepˈtjembɾe i teɾˈmina en eˈneɾo/"
+        ],
+        [
+          "No puedo elegir esa optativa porque coincide con mi clase obligatoria.",
+          "I can't choose that elective because it clashes with my compulsory class.",
+          "",
+          "/ˈno ˈpweðo eleˈxiɾ ˈesa optaˈtiβa ˈpoɾke koinˈθiðe kom mi ˈklase oβliɣaˈtoɾja/"
+        ],
+        [
+          "Los lunes tengo tres clases teóricas y una clase práctica en el aula cuatro.",
+          "On Mondays I have three lectures and one practical seminar in room four.",
+          "",
+          "/los ˈlunes ˈteŋɡo ˈtɾes ˈklases teˈoɾikas i ˈuna ˈklase ˈpɾaktika en el ˈawla ˈkwatɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Student Idiom: 'coger una asignatura'",
+        "body": "In Spain, students casually say <code>coger una asignatura</code> ('to take a course') alongside <code>elegir una optativa</code>: <code>¿Qué optativas vas a coger este curso?</code> In European Spanish (<code>Castellano</code>), <code>coger</code> is 100% neutral and ubiquitous."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Enrollment, Faculty & Schedule",
+      "notes": [
+        "Master these 15 core terms you will hear during your very first week at any Spanish university.",
+        "Watch the European Spanish <code>/θ/</code> sound in <code>coincidir</code> and the <code>/x/</code> sound in <code>elegir</code> (<code>elijo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la matrícula",
+              "enrollment, registration",
+              "noun (f.)",
+              "/la maˈtɾikula/",
+              "Voy a hacer la matrícula por internet hoy."
+            ],
+            [
+              "matricularse (en)",
+              "to enroll (in a course/degree)",
+              "reflexive verb",
+              "/matɾikuˈlaɾse/",
+              "Me matriculo en cinco asignaturas este cuatrimestre."
+            ],
+            [
+              "la carrera",
+              "university degree, major",
+              "noun (f.)",
+              "/la kaˈreɾa/",
+              "¿Qué carrera estudias en Salamanca?"
+            ],
+            [
+              "el grado",
+              "bachelor's degree (4 years, 240 ECTS)",
+              "noun (m.)",
+              "/el ˈɣɾaðo/",
+              "Estudio el grado de Filología Hispánica."
+            ],
+            [
+              "la facultad",
+              "faculty, university school",
+              "noun (f.)",
+              "/la fakulˈtað/",
+              "La Facultad de Letras está en el centro."
+            ],
+            [
+              "la asignatura",
+              "academic subject, course",
+              "noun (f.)",
+              "/la asiɣnaˈtuɾa/",
+              "Mi asignatura favorita es Historia Contemporánea."
+            ],
+            [
+              "la optativa",
+              "elective course",
+              "noun (f.) / adj.",
+              "/la optaˈtiβa/",
+              "Pienso elegir dos optativas este curso."
+            ],
+            [
+              "obligatorio / obligatoria",
+              "compulsory, mandatory",
+              "adjective",
+              "/oβliɣaˈtoɾjo/",
+              "La asistencia a las prácticas es obligatoria."
+            ],
+            [
+              "los créditos",
+              "credits (ECTS)",
+              "noun (m. pl.)",
+              "/los ˈkɾeðitos/",
+              "Necesito sesenta créditos para completar el curso."
+            ],
+            [
+              "el horario",
+              "schedule, timetable",
+              "noun (m.)",
+              "/el oˈɾaɾjo/",
+              "¿Ya tienes tu horario definitivo?"
+            ],
+            [
+              "el cuatrimestre",
+              "semester (at Spanish universities)",
+              "noun (m.)",
+              "/el kwatɾiˈmestɾe/",
+              "El segundo cuatrimestre empieza en febrero."
+            ],
+            [
+              "el plan de estudios",
+              "curriculum, study plan",
+              "noun phrase",
+              "/el ˈplan de esˈtuðjos/",
+              "He revisado el plan de estudios en la web."
+            ],
+            [
+              "el turno de mañana",
+              "morning shift / schedule",
+              "noun phrase",
+              "/el ˈtuɾno ðe maˈɲana/",
+              "Prefiero el turno de mañana para estudiar por la tarde."
+            ],
+            [
+              "elegir",
+              "to choose (e → i: elijo)",
+              "verb (-ir)",
+              "/eleˈxiɾ/",
+              "¿Qué optativa vas a elegir tú?"
+            ],
+            [
+              "coincidir",
+              "to clash, overlap (in time)",
+              "verb (-ir)",
+              "/koinθiˈðiɾ/",
+              "Esas dos clases coinciden el miércoles a las diez."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spelling Watch: 'elegir → elijo'",
+        "body": "In the 1st-person singular, <code>elegir</code> undergoes both stem change (<code>e → i</code>) and spelling change (<code>g → j</code>) to keep the <code>/x/</code> sound: <code>yo elijo</code>, while the other forms keep <code>g</code>: <code>eliges, elige, elegimos, elegís, eligen</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Planning the Timetable Outside the Faculty of Philology in Salamanca",
+      "notes": [
+        "Sofía has just arrived to study at the University of Salamanca and meets her classmates Pablo and Lucía in the historic <code>Patio de Escuelas</code> courtyard to compare courses and shifts before completing her <code>matrícula</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "¡Hola, Sofía! ¿Qué tal tus primeros días en Salamanca? ¿Ya has visto el plan de estudios de nuestro grado?",
+          "translation": "Hi, Sofía! How are your first days in Salamanca going? Have you seen the curriculum for our degree yet?",
+          "note": "<code>el plan de estudios</code> and <code>grado</code> — core enrollment terms."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, chicos! Me encanta esta facultad, es preciosa. Sí, lo he mirado, pero hoy voy a hacer la matrícula y tengo una duda.",
+          "translation": "Hi guys! I love this faculty, it's gorgeous. Yes, I looked at it, and today I'm going to enroll, so I have a question.",
+          "note": "<code>voy a hacer la matrícula</code> — concrete near-future plan."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Dinos, ¿cuántos créditos tienes pensado cursar este cuatrimestre?",
+          "translation": "Tell us—how many credits are you planning to take this semester?",
+          "note": "<code>tienes pensado + inf.</code> — natural spoken way to ask about plans."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Quiero matricularme en treinta créditos: cuatro asignaturas obligatorias y una optativa.",
+          "translation": "I want to enroll in thirty credits: four compulsory subjects and one elective.",
+          "note": "<code>matricularse en</code> + <code>créditos</code>, <code>asignaturas obligatorias</code>, and <code>optativa</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Muy buena idea! ¿Y qué optativa piensas elegir? Nosotros pensamos elegir Cine Español Contemporáneo.",
+          "translation": "Great idea! And which elective do you plan to choose? We're planning to choose Contemporary Spanish Cinema.",
+          "note": "Contrast <code>pensar</code> forms: <code>piensas</code> (e → ie) vs. <code>pensamos</code> (no stem change)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "A mí también me interesa mucho esa carrera y esa optativa, pero tengo que comprobar el horario antes.",
+          "translation": "I'm really interested in this degree and that elective too, but I have to check the timetable first.",
+          "note": "<code>comprobar el horario</code> — to check the timetable."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Espera, lo miramos ahora. ¿Vas a elegir el turno de mañana o el turno de tarde?",
+          "translation": "Wait, let's look right now. Are you going to pick the morning shift or the afternoon shift?",
+          "note": "<code>turno de mañana</code> vs. <code>turno de tarde</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Prefiero el turno de mañana. ¡Qué bien! Las clases de Cine no coinciden con ninguna obligatoria.",
+          "translation": "I prefer the morning shift. Awesome! The Cinema classes don't clash with any compulsory course.",
+          "note": "<code>no coinciden con</code> — don't clash/overlap with."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Genial! Entonces vamos a ser compañeros de clase todo el cuatrimestre. ¿Os matriculáis esta tarde desde casa?",
+          "translation": "Awesome! Then we'll be classmates all semester. Are you two enrolling this afternoon from home?",
+          "note": "<code>¿Os matriculáis…?</code> — Spain's <code>vosotros/vosotras</code> form."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "University of Salamanca (1218) & the Famous Stone Frog",
+        "body": "The <code>Universidad de Salamanca</code> is Spain's oldest university (founded in 1218). Student legend says that if you spot the tiny carved stone frog (<code>la rana</code>) hidden on the ornate façade of the historic building in <code>Patio de Escuelas</code> without help, you are guaranteed to pass all your exams that <code>curso</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hacer la matrícula",
+      "matricularse en",
+      "la carrera / el grado",
+      "la facultad",
+      "asignatura obligatoria",
+      "la optativa",
+      "los créditos",
+      "el horario",
+      "el cuatrimestre",
+      "el plan de estudios",
+      "el turno de mañana",
+      "elegir / coincidir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mañana por la mañana ___ en cinco asignaturas del primer cuatrimestre. (yo, ir a + matricularse)",
+        "solution": "voy a matricularme",
+        "accepted": [
+          "voy a matricularme",
+          "me voy a matricular"
+        ],
+        "hint": "<code>ir a</code> + reflexive verb <code>matricularse</code> for <code>yo</code>.",
+        "explanation": "Both pronoun positions are correct: <code>voy a matricularme</code> or <code>me voy a matricular</code>."
+      },
+      {
+        "prompt": "¿Qué asignatura ___ elegir vosotros para completar los treinta créditos? (vosotros, pensar)",
+        "solution": "pensáis",
+        "accepted": [
+          "pensáis"
+        ],
+        "hint": "In <code>vosotros</code>, <code>pensar</code> does NOT stem-change, and it takes a tilde!",
+        "explanation": "The <code>vosotros</code> present form of <code>pensar</code> is <code>pensáis</code>."
+      },
+      {
+        "prompt": "Este curso nosotros ___ estudiar el grado en la Facultad de Letras. (nosotros, tener pensado)",
+        "solution": "tenemos pensado",
+        "accepted": [
+          "tenemos pensado"
+        ],
+        "hint": "<code>nosotros → tenemos</code> + invariable <code>pensado</code>.",
+        "explanation": "In <code>tener pensado + inf.</code>, <code>pensado</code> never changes: <code>tenemos pensado</code>."
+      },
+      {
+        "prompt": "No puedo coger esa optativa porque sus clases ___ con mi asignatura obligatoria. (ellas, coincidir)",
+        "solution": "coinciden",
+        "accepted": [
+          "coinciden"
+        ],
+        "hint": "Regular <code>-ir</code> verb in 3rd-person plural (<code>las clases</code>).",
+        "explanation": "<code>las clases</code> takes 3rd-person plural: <code>coinciden</code>."
+      },
+      {
+        "prompt": "Yo siempre ___ el turno de mañana porque por la tarde trabajo. (yo, elegir)",
+        "solution": "elijo",
+        "accepted": [
+          "elijo"
+        ],
+        "hint": "In 1st-person singular, <code>elegir</code> changes <code>e → i</code> and <code>g → j</code>.",
+        "explanation": "The <code>yo</code> form is <code>elijo</code> (<code>yo elijo el turno de mañana</code>)."
+      },
+      {
+        "prompt": "Antes de hacer la matrícula, ___ revisar el plan de estudios y el horario. (nosotros, querer)",
+        "solution": "queremos",
+        "accepted": [
+          "queremos"
+        ],
+        "hint": "<code>querer</code> has no stem change in <code>nosotros</code>.",
+        "explanation": "For <code>nosotros</code>, <code>querer</code> conjugates as <code>queremos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Today I am going to enroll in the bachelor's degree in Salamanca.",
+        "solution": "Hoy voy a hacer la matrícula en el grado en Salamanca.",
+        "accepted": [
+          "Hoy voy a hacer la matrícula en el grado en Salamanca.",
+          "Hoy me voy a matricular en el grado en Salamanca.",
+          "Hoy voy a matricularme en el grado en Salamanca."
+        ],
+        "hint": "<code>Hoy voy a hacer la matrícula</code> + <code>en el grado en Salamanca</code>.",
+        "explanation": "Use <code>voy a hacer la matrícula</code> (or <code>voy a matricularme</code>) for a concrete plan today."
+      },
+      {
+        "prompt": "I plan to choose two elective courses this semester.",
+        "solution": "Pienso elegir dos asignaturas optativas este cuatrimestre.",
+        "accepted": [
+          "Pienso elegir dos asignaturas optativas este cuatrimestre.",
+          "Pienso elegir dos optativas este cuatrimestre.",
+          "Tengo pensado elegir dos asignaturas optativas este cuatrimestre.",
+          "Tengo pensado elegir dos optativas este cuatrimestre."
+        ],
+        "hint": "<code>Pienso elegir</code> + <code>dos (asignaturas) optativas</code> + <code>este cuatrimestre</code>.",
+        "explanation": "<code>Pensar + infinitive</code> (<code>pienso elegir</code>) cleanly translates 'I plan to choose'."
+      },
+      {
+        "prompt": "Which degree/major do you (tú) want to enroll in?",
+        "solution": "¿En qué carrera quieres matricularse?",
+        "accepted": [
+          "¿En qué carrera te quieres matricular?",
+          "¿En qué carrera quieres matricularte?"
+        ],
+        "hint": "<code>¿En qué carrera</code> + <code>quieres matricularte / te quieres matricular?</code>",
+        "explanation": "<code>Matricularse</code> requires the preposition <code>en</code>, which fronts the question."
+      },
+      {
+        "prompt": "Each subject has six credits in the curriculum.",
+        "solution": "Cada asignatura tiene seis créditos en el plan de estudios.",
+        "accepted": [
+          "Cada asignatura tiene seis créditos en el plan de estudios.",
+          "Cada asignatura vale seis créditos en el plan de estudios."
+        ],
+        "hint": "<code>Cada asignatura tiene / vale seis créditos</code> + <code>en el plan de estudios</code>.",
+        "explanation": "Spanish universities use <code>tiene seis créditos</code> or <code>vale seis créditos</code>."
+      },
+      {
+        "prompt": "Our schedule in the morning shift is great because the subjects don't clash.",
+        "solution": "Nuestro horario en el turno de mañana es genial porque las asignaturas no coinciden.",
+        "accepted": [
+          "Nuestro horario en el turno de mañana es genial porque las asignaturas no coinciden.",
+          "Nuestro horario del turno de mañana es genial porque las asignaturas no coinciden."
+        ],
+        "hint": "<code>Nuestro horario en el turno de mañana</code> + <code>no coinciden</code>.",
+        "explanation": "<code>No coinciden</code> is the exact idiom for classes not clashing on a timetable."
+      },
+      {
+        "prompt": "Are you all (vosotros) planning to study at the Faculty of Philology?",
+        "solution": "¿Tenéis pensado estudiar en la Facultad de Filología?",
+        "accepted": [
+          "¿Tenéis pensado estudiar en la Facultad de Filología?",
+          "¿Pensáis estudiar en la Facultad de Filología?",
+          "¿Vosotros tenéis pensado estudiar en la Facultad de Filología?"
+        ],
+        "hint": "<code>¿Tenéis pensado estudiar</code> (or <code>¿Pensáis estudiar</code>) + <code>en la Facultad de Filología?</code>",
+        "explanation": "Use <code>tenéis pensado</code> or <code>pensáis</code> for <code>vosotros</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "University & Enrollment (Matrícula)",
+      "items": [
+        {
+          "term": "hacer la matrícula / matricularse en",
+          "meaning": "to enroll / register for a degree or course"
+        },
+        {
+          "term": "el grado / la carrera",
+          "meaning": "bachelor's degree (4 yrs) / university major"
+        },
+        {
+          "term": "la facultad",
+          "meaning": "faculty / university school"
+        },
+        {
+          "term": "el plan de estudios",
+          "meaning": "curriculum / study plan"
+        },
+        {
+          "term": "el cuatrimestre",
+          "meaning": "semester (one of two academic terms in Spain)"
+        },
+        {
+          "term": "los créditos (ECTS)",
+          "meaning": "academic credits (usually 60 per year)"
+        }
+      ]
+    },
+    {
+      "title": "Subjects, Timetable & Study Plans",
+      "items": [
+        {
+          "term": "asignatura obligatoria / optativa",
+          "meaning": "compulsory / elective course"
+        },
+        {
+          "term": "el horario · el turno de mañana / tarde",
+          "meaning": "timetable · morning / afternoon shift"
+        },
+        {
+          "term": "elegir (elijo, eliges…)",
+          "meaning": "to choose a course or shift"
+        },
+        {
+          "term": "coincidir (en el horario)",
+          "meaning": "to clash / overlap on a timetable"
+        },
+        {
+          "term": "ir a + inf. / pensar + inf.",
+          "meaning": "to be going to / to plan to"
+        },
+        {
+          "term": "tener pensado + inf.",
+          "meaning": "to intend to (pensado is always invariable!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How does a Spanish student naturally ask 'What are you majoring in?'",
+      "options": [
+        "¿Qué carrera estudias?",
+        "¿Qué horario estudias?",
+        "¿Qué cuatrimestre estudias?",
+        "¿Qué matrícula estudias?"
+      ],
+      "answer": 0,
+      "why": "In Spain, <code>la carrera</code> refers to your university degree/major: <code>¿Qué carrera estudias?</code>"
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence with 'tener pensado' for 'nosotras':",
+      "options": [
+        "Nosotras tenemos pensadas elegir dos optativas.",
+        "Nosotras tenemos pensado elegir dos optativas.",
+        "Nosotras tenemos pensando elegir dos optativas.",
+        "Nosotras estamos pensado elegir dos optativas."
+      ],
+      "answer": 1,
+      "why": "In <code>tener pensado + infinitive</code>, <code>pensado</code> never changes for gender or number."
+    },
+    {
+      "prompt": "Which preposition always follows 'matricularse'?",
+      "options": [
+        "matricularse con",
+        "matricularse para",
+        "matricularse en",
+        "matricularse por"
+      ],
+      "answer": 2,
+      "why": "Always pair <code>matricularse</code> with <code>en</code>: <code>Me matriculo en cinco asignaturas</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «Yo siempre ___ el turno de mañana.» (elegir)",
+      "options": [
+        "elego",
+        "eligo",
+        "elijo",
+        "elejo"
+      ],
+      "answer": 2,
+      "why": "<code>elegir</code> stem-changes <code>e → i</code> and swaps <code>g → j</code> before <code>o</code>: <code>yo elijo</code>."
+    },
+    {
+      "prompt": "What does «Esta optativa coincide con mi clase obligatoria» mean?",
+      "options": [
+        "This elective gives as many credits as the compulsory course.",
+        "This elective clashes in time with my compulsory class.",
+        "This elective is taught by the same professor.",
+        "This elective is mandatory for every student."
+      ],
+      "answer": 1,
+      "why": "In timetable talk, <code>coincidir</code> means 'to clash / overlap in time'."
+    },
+    {
+      "prompt": "Choose the correct 'vosotros' form of 'pensar':",
+      "options": [
+        "¿Qué créditos piensáis cursar?",
+        "¿Qué créditos pensáis cursar?",
+        "¿Qué créditos penséis cursar?",
+        "¿Qué créditos piensan cursar?"
+      ],
+      "answer": 1,
+      "why": "There is no <code>e → ie</code> stem change in <code>nosotros</code> or <code>vosotros</code>: <code>pensamos, pensáis</code>."
+    }
+  ],
+  "mission": {
+    "title": "My Study Plan & Timetable in Salamanca",
+    "prompt": "<p>Imagine you have just arrived to study at the University of Salamanca. Write a short message (6–8 sentences) to a new classmate explaining your semester plans:</p><ol><li><strong>Degree & faculty (2 sentences):</strong> state your <code>grado / carrera</code>, <code>facultad</code>, and how many <code>créditos</code> you plan to take in the first <code>cuatrimestre</code>.</li><li><strong>Subjects & electives (2–3 sentences):</strong> use <code>pensar + inf.</code> or <code>tener pensado + inf.</code> to explain which <code>asignaturas obligatorias</code> and <code>optativas</code> you plan to pick.</li><li><strong>Schedule & enrollment (2–3 sentences):</strong> mention whether you prefer <code>turno de mañana</code> or <code>turno de tarde</code>, when you <code>vais a hacer la matrícula</code>, and ask your classmate one question.</li></ol>",
+    "criteria": [
+      "Uses at least 6 lesson academic terms (matrícula, grado/carrera, facultad, asignatura, optativa, créditos, horario, cuatrimestre).",
+      "Correctly applies at least two study-plan structures (ir a + inf., pensar + inf., tener pensado + inf., querer + inf.).",
+      "Uses 'matricularse en' and/or 'elegir' accurately (including 'elijo' for 'yo').",
+      "Reads naturally for an A2 student in Spain and ends with a friendly question."
+    ]
+  }
+}

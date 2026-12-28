@@ -1,0 +1,655 @@
+{
+  "place": "Pamplona, España",
+  "heroImage": "/images/cities/pamplona.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Упевнено розрізняти <mark><code>aunque + Indicativo</code></mark> (реальний, відомий факт: <code>Aunque hubo un malentendido, ya lo hemos aclarado</code>) та <mark><code>aunque + Presente de Subjuntivo</code></mark> (гіпотетична або майбутня перешкода: <code>Aunque surja algún incidente, lo solucionaremos juntos</code>).",
+    "Опанувати 15 ключових слів і виразів для врегулювання робочих непорозумінь та кадрових питань в Іспанії (<code>el malentendido, pedir disculpas, solucionar un incidente, solicitar vacaciones, la baja médica / laboral, recursos humanos, el convenio colectivo, la nómina</code>).",
+    "Спокійно й конструктивно влагоджувати конфлікти з колегами: <code>mantener la calma, aclarar la situación, asumir la responsabilidad</code>.",
+    "Грамотно оформлювати відпустку, лікарняний (<code>el parte de baja</code>) та оплачувані відгули (<code>permiso retribuido</code>) через відділ кадрів в Іспанії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Вступ до «aunque + Indicativo / Subjuntivo» у конфліктах і кадрових питаннях",
+      "notes": [
+        "Завершальний граматичний ключ курсу <code>Work B1</code> — це сполучник <mark><code>aunque</code></mark> («хоча / навіть якщо»), який змінює нахил дієслова залежно від того, чи є перешкода <mark>реальним фактом</mark>, чи <mark>припущенням / майбутньою можливістю</mark>!",
+        "1) <mark><code>aunque + Indicativo</code> («хоча…»)</mark>: ми говоримо про <strong>відомий, реальний факт</strong>, який уже стався або точно існує зараз: <code>Aunque <strong>hubo</strong> un malentendido ayer, ya hemos aclarado la situación</code> («Хоча вчора сталося непорозуміння, ми вже прояснили ситуацію»); <code>Aunque el convenio <strong>exige</strong> preaviso, recursos humanos me ayudó enseguida</code>.",
+        "2) <mark><code>aunque + Presente de Subjuntivo</code> («навіть якщо…»)</mark>: ми говоримо про <strong>гіпотетичну або можливу майбутню перешкоду</strong>, у настанні якої не впевнені (або яка нам не важлива): <code>Aunque <strong>surja</strong> algún incidente esta semana, mantendremos la calma</code> («Навіть якщо цього тижня виникне якийсь інцидент, ми збережемо спокій»); <code>Aunque <strong>esté</strong> de baja médica, el equipo tiene todos mis archivos</code>.",
+        "Порівняйте наочно: <code>Aunque <strong>tengo</strong> pocos días libres, voy a solicitar vacaciones en agosto</code> (факт: я справді маю мало днів) vs. <code>Aunque <strong>tenga</strong> mucho trabajo mañana, responderé a recursos humanos</code> (припущення про майбутнє: «навіть якщо завтра матиму багато роботи»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Значення «aunque»",
+            "Спосіб дієслова",
+            "Ситуація",
+            "Робочий приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Хоча (реальний факт у минулому)",
+              "Indicativo (Indefinido / Perf.)",
+              "Уже сталося",
+              "Aunque hubo un malentendido, pedimos disculpas rápido."
+            ],
+            [
+              "Хоча (реальний факт тепер)",
+              "Indicativo (Presente)",
+              "Точно відомо зараз",
+              "Aunque estoy de baja laboral, ya envié el parte de baja."
+            ],
+            [
+              "Навіть якщо (майбутній ризик)",
+              "Presente de Subjuntivo",
+              "Може статися",
+              "Aunque surja un incidente, lo solucionaremos con calma."
+            ],
+            [
+              "Навіть якщо (гіпотеза)",
+              "Presente de Subjuntivo",
+              "Припущення / невідомо",
+              "Aunque el convenio cambie, respetarán nuestros días libres."
+            ],
+            [
+              "Попри те, що (офіційно)",
+              "a pesar de que + Ind./Subj.",
+              "Письмовий стиль HR",
+              "A pesar de que hubo retraso en la nómina, ya está resuelto."
+            ],
+            [
+              "Попри + іменник",
+              "a pesar de + іменник",
+              "Стисло й точно",
+              "A pesar del incidente, el ambiente en la oficina es excelente."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aunque hubo un malentendido en el correo, mantuvimos la calma y logramos aclarar la situación.",
+          "Хоча в листі виникло непорозуміння, ми зберегли спокій і змогли прояснити ситуацію.",
+          "",
+          "/ˈawnke ˈuβo um malentenˈdiðo en el koˈreo | mantuˈβimos la ˈkalma i loˈɣɾamos aklaˈɾaɾ la sitwaˈθjon/"
+        ],
+        [
+          "Aunque surja algún incidente durante mis vacaciones, he dejado el relevo preparado con el equipo.",
+          "Навіть якщо під час моєї відпустки виникне якийсь інцидент, я залишив усе підготовленим для підміни команді.",
+          "",
+          "/ˈawnke ˈsuɾxa alˈɣun inθiˈðente ðuˈɾante mis bakaˈθjones | ˈe ðeˈxaðo el reˈleβo pɾepaˈɾaðo kon el eˈkipo/"
+        ],
+        [
+          "Debes solicitar las vacaciones a recursos humanos con preaviso, según el convenio colectivo.",
+          "Тобі потрібно подати запит на відпустку до відділу кадрів заздалегідь (із попередженням), згідно з колективним договором.",
+          "",
+          "/ˈdeβes soliθiˈtaɾ las bakaˈθjones a reˈkuɾsos uˈmanos kom pɾeaˈβiso | seˈɣun el komˈbenjo kolekˈtiβo/"
+        ],
+        [
+          "Aunque tengo dudas sobre la nómina y el permiso retribuido, recursos humanos me lo aclarará hoy.",
+          "Хоча в мене є сумніви щодо розрахункового листка й оплачуваної відпустки за сімейними обставинами, відділ кадрів сьогодні все мені пояснить.",
+          "",
+          "/ˈawnke ˈteŋɡo ˈduðas ˈsoβɾe la ˈnomina i el peɾˈmiso retɾiˈβwiðo | reˈkuɾsos uˈmanos me lo aklaɾaˈɾa ˈoj/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірочне питання для «aunque»: «хоча» чи «навіть якщо»?",
+        "body": "Простий тест: якщо українською речення перекладається як <mark>«хоча»</mark> (факт реальний) → ставте <code>Indicativo</code>. Якщо як <mark>«навіть якщо»</mark> (майбутній або гіпотетичний сценарій) → ставте <code>Presente de Subjuntivo</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "Врегулювання робочих непорозумінь і кадрових формальностей у відділі HR у Памплоні.",
+        "altText": "Ілюстрація до уроку про вирішення конфліктів і кадрові питання в Памплоні"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Вирішення конфліктів на роботі та кадрові правила (RR. HH.) в Іспанії",
+      "notes": [
+        "Коли на роботі виникає тертя або <code>un malentendido</code> (непорозуміння), найкраща стратегія на рівні B1 — діяти спокійно й без звинувачень: <code>mantener la calma</code> (зберігати спокій), <code>pedir disculpas</code> (попросити вибачення), <code>asumir la responsabilidad</code> (взяти на себе відповідальність), <code>aclarar la situación</code> (прояснити ситуацію) та <code>solucionar un incidente</code> (владнати інцидент).",
+        "В Іспанії трудові права кожного працівника регулює <code>el convenio colectivo</code> (галузевий або корпоративний колективний договір). Саме там вказано кількість днів відпустки (зазвичай мінімум 22 робочі дні або 30 календарних днів на рік), порядок <code>solicitar vacaciones</code> (подати запит на відпустку) та умови <code>permiso retribuido</code> (оплачуваного вихідного, наприклад, через переїзд, шлюб чи госпіталізацію родича).",
+        "Що робити під час хвороби в Іспанії? Лікар оформлює <code>la baja médica / laboral</code> (лікарняний). Сьогодні система <code>Seguridad Social</code> передає <code>el parte de baja</code> (листок непрацездатності) роботодавцю електронно, однак за робочим етикетом усе одно важливо одразу повідомити керівника й <code>recursos humanos (RR. HH.)</code>.",
+        "Наприкінці місяця кожен працівник отримує <code>la nómina</code> (розрахунковий листок із зарплати). Якщо ви помітили неточність у нарахуваннях чи відпускних, зверніться в <code>RR. HH.</code> ввічливо: <code>Quisiera consultar un detalle en mi nómina de este mes</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Кадрова / конфліктна ситуація",
+            "Що сказати іспанською (ES)",
+            "Українською (UK)"
+          ],
+          "rows": [
+            [
+              "Непорозуміння з колегою",
+              "Pido disculpas por el malentendido; vamos a aclarar la situación.",
+              "Перепрошую за непорозуміння; прояснімо ситуацію."
+            ],
+            [
+              "Запит на відпустку",
+              "Quisiera solicitar vacaciones del 10 al 24 de agosto con preaviso.",
+              "Я хотів би оформити відпустку з 10 по 24 серпня завчасно."
+            ],
+            [
+              "Лікарняний",
+              "Hoy estoy de baja médica; el médico ya ha tramitado el parte de baja.",
+              "Сьогодні я на лікарняному; лікар уже оформив листок непрацездатності."
+            ],
+            [
+              "Питання в HR",
+              "Según nuestro convenio colectivo, ¿cuántos días de permiso retribuido corresponden?",
+              "Згідно з нашим колективним договором, скільки днів оплачуваного відгулу передбачено?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Asumo mi responsabilidad en este incidente y pido disculpas a todo el departamento.",
+          "Я беру на себе відповідальність за цей інцидент і перепрошую у всього відділу.",
+          "",
+          "/aˈsumo mi responsaβiliˈðað en ˈeste inθiˈðente i ˈpiðo ðisˈkulpas a ˈtoðo el depaɾtaˈmento/"
+        ],
+        [
+          "Aunque hoy tengo fiebre y he cogido la baja médica, avisaré a recursos humanos ahora mismo.",
+          "Хоча сьогодні в мене температура і я взяв лікарняний, я повідомлю відділ кадрів просто зараз.",
+          "",
+          "/ˈawnke ˈoj ˈteŋɡo ˈfjeβɾe i ˈe koˈxiðo la ˈβaxa ˈmeðika | aβisaˈɾe a reˈkuɾsos uˈmanos aˈoɾa ˈmismo/"
+        ],
+        [
+          "En nuestro convenio colectivo tenemos derecho a un día de permiso retribuido por mudanza.",
+          "У нашому колективному договорі ми маємо право на один оплачуваний вихідний у зв’язку з переїздом.",
+          "",
+          "/en ˈnwestɾo komˈbenjo kolekˈtiβo teˈnemos deˈɾetʃo a un ˈdia ðe peɾˈmiso retɾiˈβwiðo poɾ muˈðanθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанські скорочення в HR: «RR. HH.» та «estar de baja»",
+        "body": "В Іспанії «відділ кадрів» скорочують подвійними літерами — <code>RR. HH.</code> (бо множина: <code>Recursos Humanos</code>!). А «бути на лікарняному» — це <code>estar de baja (médica / laboral)</code>; повернутися після одужання — <code>recibir el alta médica</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів для конфліктів, відпусток і HR",
+      "notes": [
+        "Вивчіть 15 практичних термінів для влагодження робочих ситуацій і спілкування з відділом кадрів в Іспанії.",
+        "Звертайте увагу на вимову <code>/x/</code> у <code>baja</code> (/ˈbaxa/) та <code>/θ/</code> у <code>incidente, solicitar, vacaciones</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el malentendido",
+              "непорозуміння",
+              "ім. чол.",
+              "/el malentenˈdiðo/",
+              "Afortunadamente, todo se debió a un pequeño malentendido."
+            ],
+            [
+              "pedir disculpas",
+              "попросити вибачення, перепросити",
+              "дієсл. фр.",
+              "/peˈðiɾ ðisˈkulpas/",
+              "Quiero pedir disculpas por el retraso en la respuesta."
+            ],
+            [
+              "solucionar un incidente",
+              "владнати / вирішити інцидент",
+              "дієсл. фр.",
+              "/soluθjoˈnaɾ un inθiˈðente/",
+              "Trabajamos juntos para solucionar un incidente técnico."
+            ],
+            [
+              "solicitar vacaciones",
+              "подати запит на відпустку",
+              "дієсл. фр.",
+              "/soliθiˈtaɾ bakaˈθjones/",
+              "Puedes solicitar vacaciones desde el portal del empleado."
+            ],
+            [
+              "la baja médica / laboral",
+              "лікарняний (тимчасова непрацездатність)",
+              "ім. фр. жін.",
+              "/la ˈβaxa ˈmeðika/",
+              "El médico le dio una baja médica de cinco días."
+            ],
+            [
+              "recursos humanos (RR. HH.)",
+              "відділ кадрів / HR",
+              "ім. фр. чол. мн.",
+              "/reˈkuɾsos uˈmanos/",
+              "Envía tu consulta sobre el contrato a recursos humanos."
+            ],
+            [
+              "el convenio colectivo",
+              "колективний трудовий договір",
+              "ім. фр. чол.",
+              "/el komˈbenjo kolekˈtiβo/",
+              "El convenio colectivo establece los días de vacaciones."
+            ],
+            [
+              "aclarar la situación",
+              "прояснити ситуацію",
+              "дієсл. фр.",
+              "/aklaˈɾaɾ la sitwaˈθjon/",
+              "Conviene hablar cara a cara para aclarar la situación."
+            ],
+            [
+              "el parte de baja",
+              "листок непрацездатності (довідка)",
+              "ім. фр. чол.",
+              "/el ˈpaɾte ðe ˈβaxa/",
+              "El centro de salud tramitó el parte de baja automáticamente."
+            ],
+            [
+              "el permiso retribuido",
+              "оплачуваний відгул / спецвідпустка",
+              "ім. фр. чол.",
+              "/el peɾˈmiso retɾiˈβwiðo/",
+              "Solicitó un permiso retribuido por traslado de domicilio."
+            ],
+            [
+              "la nómina",
+              "розрахунковий листок / зарплата",
+              "ім. жін.",
+              "/la ˈnomina/",
+              "Cada mes descargamos la nómina desde el ordenador de empresa."
+            ],
+            [
+              "el preaviso",
+              "завчасне попередження (строк повідомлення)",
+              "ім. чол.",
+              "/el pɾeaˈβiso/",
+              "Se requiere un preaviso de quince días para cambiar el turno."
+            ],
+            [
+              "asumir la responsabilidad",
+              "взяти на себе відповідальність",
+              "дієсл. фр.",
+              "/asuˈmiɾ la responsaβiliˈðað/",
+              "Es importante asumir la responsabilidad cuando cometemos un error."
+            ],
+            [
+              "mantener la calma",
+              "зберігати спокій",
+              "дієсл. фр.",
+              "/manteˈneɾ la ˈkalma/",
+              "Incluso bajo presión, el equipo supo mantener la calma."
+            ],
+            [
+              "los días libres",
+              "вихідні / вільні дні",
+              "ім. фр. чол. мн.",
+              "/los ˈdias ˈliβɾes/",
+              "Todavía me quedan seis días libres antes de diciembre."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно з родом «el parte» vs. «la parte»!",
+        "body": "<code>La parte</code> (жін. рід) — «частина» або «сторона договору». А <code>el parte</code> (чол. рід) — «офіційне повідомлення / медичний листок»: <code>el parte de baja</code> (листок непрацездатності), <code>el parte de alta</code> (виписка)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Врегулювання непорозуміння й кадрових питань в індустріальному парку Памплони",
+      "notes": [
+        "В інженерній компанії в Памплоні (Наварра) Богдан розмовляє з Лайєю з відділу кадрів (RR. HH.), щоб залагодити робоче непорозуміння щодо графіка й оформити відпустку."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Bohdan",
+          "target": "Buenos días, Laia. Vengo a recursos humanos porque ayer hubo un malentendido con los turnos y quiero aclarar la situación.",
+          "translation": "Доброго ранку, Лайє. Я прийшов до відділу кадрів, бо вчора виникло непорозуміння зі змінами, і я хочу прояснити ситуацію.",
+          "note": "<code>recursos humanos, malentendido, aclarar la situación</code>."
+        },
+        {
+          "speaker": "Laia",
+          "target": "Pasa, Bohdan, siéntate. Lo importante es mantener la calma; cuéntame qué ocurrió para poder solucionar el incidente.",
+          "translation": "Заходь, Богдане, сідай. Головне — зберігати спокій; розкажи мені, що сталося, щоб ми могли владнати інцидент.",
+          "note": "<code>mantener la calma</code> + <code>solucionar un incidente</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Primero quiero pedir disculpas y asumir mi responsabilidad: olvidé avisar con preaviso de que necesitaba un permiso retribuido por mudanza.",
+          "translation": "Спершу хочу перепросити й взяти на себе відповідальність: я забув завчасно попередити, що мені потрібен оплачуваний вихідний через переїзд.",
+          "note": "<code>pedir disculpas, asumir la responsabilidad, preaviso, permiso retribuido</code>."
+        },
+        {
+          "speaker": "Laia",
+          "target": "Gracias por tu sinceridad. Aunque no enviaste el preaviso a tiempo, nuestro convenio colectivo recoge ese día y lo arreglaremos sin afectar a tu nómina.",
+          "translation": "Дякую за твою щирість. Хоча ти не надіслав попередження вчасно, наш колективний договір передбачає цей день, і ми все владнаємо без впливу на твою зарплату.",
+          "note": "<code>Aunque no enviaste</code> (Indicativo — реальний факт!) + <code>convenio colectivo, nómina</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Qué alivio, muchas gracias! También quería preguntarte: si algún día cojo una baja médica, ¿debo entregar en papel el parte de baja?",
+          "translation": "Яке полегшення, щиро дякую! Я також хотів тебе запитати: якщо колись я візьму лікарняний, чи маю я приносити паперовий листок непрацездатності?",
+          "note": "<code>baja médica</code> + <code>el parte de baja</code>."
+        },
+        {
+          "speaker": "Laia",
+          "target": "Ya no hace falta, llega telemáticamente. Sin embargo, avísanos por correo aunque estés de baja laboral solo dos días, para organizar al equipo.",
+          "translation": "Уже не потрібно, він надходить електронно. Проте повідом нам листом, навіть якщо ти будеш на лікарняному лише два дні, щоб організувати команду.",
+          "note": "<code>aunque estés de baja laboral</code> (Subjuntivo — гіпотеза на майбутнє!)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Perfecto, tomado nota. Por último, me gustaría solicitar vacaciones para julio usando mis días libres pendientes.",
+          "translation": "Чудово, записав. І наостанок я хотів би подати запит на відпустку на липень, використавши мої невикористані вихідні дні.",
+          "note": "<code>solicitar vacaciones</code> + <code>días libres</code>."
+        },
+        {
+          "speaker": "Laia",
+          "target": "Estupendo. Envíalo hoy desde el portal; aunque surja algún cambio de proyecto, coordinaremos las fechas contigo sin problema.",
+          "translation": "Прекрасно. Надішли заявку сьогодні через портал; навіть якщо виникне якась зміна в проєкті, ми без проблем узгодимо дати з тобою.",
+          "note": "<code>aunque surja</code> (Subjuntivo — можлива майбутня перешкода!)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Памплона й Наварра: промисловий лідер та високий стандарт трудових прав",
+        "body": "Наварра зі столицею в <code>Pamplona</code> — один із найіндустріальніших регіонів Іспанії (автомобілебудування, відновлювана енергетика, біомедицина). Місцеві компанії відомі сильними <code>convenios colectivos</code>, прозорою роботою <code>RR. HH.</code> та високою культурою балансу роботи й життя."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el malentendido",
+      "pedir disculpas",
+      "solucionar un incidente",
+      "solicitar vacaciones",
+      "la baja médica / laboral",
+      "recursos humanos",
+      "el convenio colectivo",
+      "aclarar la situación",
+      "el parte de baja",
+      "el permiso retribuido",
+      "la nómina",
+      "aunque + Indicativo / Subjuntivo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Aunque ayer ___ un malentendido, ya hemos aclarado la situación con el equipo. (було — haber, Indefinido)",
+        "solution": "hubo",
+        "accepted": [
+          "hubo"
+        ],
+        "hint": "Реальний факт у минулому («хоча сталося…») → <code>Indicativo</code> від <code>haber</code> (<code>___</code>).",
+        "explanation": "Для реального минулого факту після <code>aunque</code> вживаємо <code>Indicativo</code>: <code>Aunque hubo…</code>."
+      },
+      {
+        "prompt": "Aunque ___ algún incidente durante mis vacaciones, el equipo sabrá mantener la calma. (виникне — surgir, Subjuntivo)",
+        "solution": "surja",
+        "accepted": [
+          "surja"
+        ],
+        "hint": "Гіпотетична майбутня подія («навіть якщо виникне…») → <code>Subjuntivo</code> (<code>g → j</code>).",
+        "explanation": "<code>Aunque surja</code> передає можливу, але ще невідому перешкоду в майбутньому."
+      },
+      {
+        "prompt": "Quiero pedir ___ por el error y asumir mi responsabilidad ante recursos humanos. (вибачення)",
+        "solution": "disculpas",
+        "accepted": [
+          "disculpas"
+        ],
+        "hint": "Стала дієслівна фраза «попросити вибачення»: <code>pedir ___</code>.",
+        "explanation": "<code>Pedir disculpas</code> — ввічливий професійний вираз для вибачення."
+      },
+      {
+        "prompt": "Aunque ___ de baja médica solo tres días, debes avisar a tu responsable. (ти будеш — estar, Subjuntivo)",
+        "solution": "estés",
+        "accepted": [
+          "estés"
+        ],
+        "hint": "Гіпотеза («навіть якщо будеш на лікарняному…») → <code>Presente de Subjuntivo</code> (<code>tú</code>).",
+        "explanation": "Не забудьте наголос у <code>estés</code> — 2-га особа однини <code>Subjuntivo</code> від <code>estar</code>."
+      },
+      {
+        "prompt": "Según el ___ colectivo, debemos solicitar vacaciones con quince días de preaviso. (договір)",
+        "solution": "convenio",
+        "accepted": [
+          "convenio"
+        ],
+        "hint": "Іспанський термін «колективний трудовий договір»: <code>el ___ colectivo</code>.",
+        "explanation": "<code>El convenio colectivo</code> регламентує відпустки, графік і оплачувані відгули в Іспанії."
+      },
+      {
+        "prompt": "Aunque hoy ___ muchas dudas sobre la nómina, recursos humanos me atenderá a las doce. (маю — yo, tener, Indicativo)",
+        "solution": "tengo",
+        "accepted": [
+          "tengo"
+        ],
+        "hint": "Реальний факт, який існує прямо зараз («хоча я маю…») → <code>Indicativo</code>!",
+        "explanation": "Реальний відомий факт після <code>aunque</code> вимагає <code>Indicativo</code> (<code>tengo</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Хоча виникло непорозуміння, ми зберегли спокій і владнали інцидент.",
+        "solution": "Aunque hubo un malentendido, mantuvimos la calma y solucionamos el incidente.",
+        "accepted": [
+          "Aunque hubo un malentendido, mantuvimos la calma y solucionamos el incidente.",
+          "Aunque ha habido un malentendido, mantuvimos la calma y solucionamos el incidente.",
+          "Aunque hubo un malentendido, mantuvimos la calma y solucionamos un incidente."
+        ],
+        "hint": "Реальний факт → <code>Aunque hubo un malentendido</code> + <code>mantuvimos la calma</code> + <code>solucionamos el incidente</code>.",
+        "explanation": "Поєднує <code>aunque + Indicativo</code> з ключовою лексикою вирішення конфліктів."
+      },
+      {
+        "prompt": "Навіть якщо завтра виникне інцидент, ми прояснимо ситуацію разом.",
+        "solution": "Aunque surja un incidente mañana, aclararemos la situación juntos.",
+        "accepted": [
+          "Aunque surja un incidente mañana, aclararemos la situación juntos.",
+          "Aunque mañana surja un incidente, aclararemos la situación juntos.",
+          "Aunque surja algún incidente mañana, aclararemos la situación juntos."
+        ],
+        "hint": "Майбутня гіпотеза → <code>Aunque surja</code> (Subjuntivo!) + <code>aclarar la situación</code>.",
+        "explanation": "«Навіть якщо» про майбутнє завжди вимагає <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Я хочу попросити вибачення та взяти на себе відповідальність за помилку.",
+        "solution": "Quiero pedir disculpas y asumir la responsabilidad por el error.",
+        "accepted": [
+          "Quiero pedir disculpas y asumir la responsabilidad por el error.",
+          "Quiero pedir disculpas y asumir mi responsabilidad por el error."
+        ],
+        "hint": "<code>pedir disculpas</code> + <code>asumir la responsabilidad</code>.",
+        "explanation": "Зріла професійна позиція під час врегулювання робочих помилок."
+      },
+      {
+        "prompt": "Мені потрібно подати запит на відпустку до відділу кадрів із завчасним попередженням.",
+        "solution": "Necesito solicitar vacaciones a recursos humanos con preaviso.",
+        "accepted": [
+          "Necesito solicitar vacaciones a recursos humanos con preaviso.",
+          "Tengo que solicitar vacaciones a recursos humanos con preaviso.",
+          "Necesito solicitar las vacaciones a recursos humanos con preaviso."
+        ],
+        "hint": "<code>solicitar vacaciones</code> + <code>recursos humanos</code> + <code>preaviso</code>.",
+        "explanation": "Стандартна кадрова процедура в іспанських компаніях."
+      },
+      {
+        "prompt": "Лікар оформив лікарняний і надіслав листок непрацездатності електронно.",
+        "solution": "El médico tramitó la baja médica y envió el parte de baja telemáticamente.",
+        "accepted": [
+          "El médico tramitó la baja médica y envió el parte de baja telemáticamente.",
+          "El médico tramitó la baja laboral y envió el parte de baja telemáticamente.",
+          "El médico dio la baja médica y envió el parte de baja electrónicamente."
+        ],
+        "hint": "<code>la baja médica</code> + <code>el parte de baja</code>.",
+        "explanation": "Корисна реалія сучасної системи охорони здоров’я й HR в Іспанії."
+      },
+      {
+        "prompt": "Згідно з колективним договором, у мене є оплачуваний відгул і ще три вільні дні в розрахунковому листку.",
+        "solution": "Según el convenio colectivo, tengo un permiso retribuido y todavía tres días libres en la nómina.",
+        "accepted": [
+          "Según el convenio colectivo, tengo un permiso retribuido y todavía tres días libres en la nómina.",
+          "Según el convenio colectivo, tengo permiso retribuido y aún tres días libres en la nómina."
+        ],
+        "hint": "<code>convenio colectivo</code> + <code>permiso retribuido</code> + <code>días libres</code> + <code>nómina</code>.",
+        "explanation": "Об’єднує чотири найважливіші HR-терміни Іспанії."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Правило «aunque»: факт vs. гіпотеза",
+      "items": [
+        {
+          "term": "aunque + Indicativo («хоча…»)",
+          "meaning": "Реальний, відомий факт (Aunque hubo un malentendido…)"
+        },
+        {
+          "term": "aunque + Subjuntivo («навіть якщо…»)",
+          "meaning": "Майбутня або гіпотетична перешкода (Aunque surja un incidente…)"
+        },
+        {
+          "term": "a pesar de que + Ind. / Subj.",
+          "meaning": "Офіційний синонім «попри те, що…»"
+        },
+        {
+          "term": "a pesar de + іменник",
+          "meaning": "«Попри…» (a pesar del malentendido)"
+        },
+        {
+          "term": "estar de baja / recibir el alta",
+          "meaning": "бути на лікарняному / закрити лікарняний"
+        },
+        {
+          "term": "el parte de baja (чол. рід!)",
+          "meaning": "листок непрацездатності (на відміну від la parte)"
+        }
+      ]
+    },
+    {
+      "title": "Лексика конфліктів і відділу кадрів (RR. HH.)",
+      "items": [
+        {
+          "term": "el malentendido · aclarar la situación",
+          "meaning": "непорозуміння · прояснити ситуацію"
+        },
+        {
+          "term": "pedir disculpas · asumir la responsabilidad",
+          "meaning": "попросити вибачення · взяти відповідальність"
+        },
+        {
+          "term": "mantener la calma · solucionar un incidente",
+          "meaning": "зберігати спокій · владнати інцидент"
+        },
+        {
+          "term": "solicitar vacaciones · los días libres",
+          "meaning": "подати запит на відпустку · вільні / вихідні дні"
+        },
+        {
+          "term": "la baja médica / laboral · el permiso retribuido",
+          "meaning": "лікарняний · оплачуваний відгул"
+        },
+        {
+          "term": "recursos humanos · el convenio colectivo · la nómina",
+          "meaning": "відділ кадрів · колективний договір · зарплата / розрахунковий листок"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "У якому реченні «aunque» ПРАВИЛЬНО вжито із Subjuntivo (майбутня гіпотетична перешкода)?",
+      "options": [
+        "Aunque surja algún incidente mañana, lo solucionaremos.",
+        "Aunque ayer surja un malentendido, lo aclaramos.",
+        "Aunque hoy tengo fiebre, voy a llamar a RR. HH.",
+        "Aunque el convenio dice eso, nadie lo lee."
+      ],
+      "answer": 0,
+      "why": "Йдеться про можливий майбутній інцидент («навіть якщо завтра виникне…»), тому <code>aunque + Presente de Subjuntivo</code>: <code>surja</code>."
+    },
+    {
+      "prompt": "Оберіть правильне дієслово для реального минулого факту: «Aunque ___ un malentendido el lunes, ahora trabajamos genial».",
+      "options": [
+        "haya",
+        "hubo",
+        "habrá",
+        "haber"
+      ],
+      "answer": 1,
+      "why": "Подія вже відбулася в понеділок (реальний факт — «хоча було…»), тому після <code>aunque</code> вживаємо <code>Indicativo</code>: <code>hubo</code>."
+    },
+    {
+      "prompt": "Що в Іспанії означає термін «el convenio colectivo»?",
+      "options": [
+        "Корпоративна вечірка в кінці року.",
+        "Колективний трудовий договір, що регулює умови праці, відпустки й зарплати.",
+        "Листок непрацездатності від лікаря.",
+        "Заява на звільнення за власним бажанням."
+      ],
+      "answer": 1,
+      "why": "<code>El convenio colectivo</code> — ключовий правовий документ в Іспанії, який визначає трудові гарантії працівників."
+    },
+    {
+      "prompt": "Який артикль правильний для терміна «листок непрацездатності»?",
+      "options": [
+        "la parte de baja",
+        "el parte de baja",
+        "las partes de baja",
+        "un nómina de baja"
+      ],
+      "answer": 1,
+      "why": "У значенні «офіційний медичний документ / довідка» слово <code>parte</code> має чоловічий рід: <code>el parte de baja</code>."
+    },
+    {
+      "prompt": "Що таке «un permiso retribuido» в іспанському трудовому праві?",
+      "options": [
+        "Неоплачувана відпустка за свій рахунок.",
+        "Оплачуваний відгул із поважної причини (напр. переїзд, шлюб, сімейні обставини).",
+        "Штраф за запізнення на роботу.",
+        "Премія за перевиконання плану."
+      ],
+      "answer": 1,
+      "why": "<code>Permiso retribuido</code> — гарантована законом або <code>convenio</code> оплачувана відсутність на роботі без вирахування з <code>nómina</code>."
+    },
+    {
+      "prompt": "Як найбільш конструктивно почати розмову після робочого непорозуміння?",
+      "options": [
+        "La culpa es totalmente tuya.",
+        "Pido disculpas por el malentendido; me gustaría aclarar la situación con calma.",
+        "No quiero hablar de este incidente nunca más.",
+        "Voy a ignorar el problema hasta mis vacaciones."
+      ],
+      "answer": 1,
+      "why": "Поєднання <code>pedir disculpas</code>, <code>aclarar la situación</code> та <code>mantener la calma</code> швидко знімає робоче напруження."
+    }
+  ],
+  "mission": {
+    "title": "Фінальний кейс B1: лист у RR. HH. та врегулювання ситуації в Памплоні",
+    "prompt": "<p>Напишіть структурований лист (9–11 речень) у відділ кадрів (<code>recursos humanos</code>) вашої компанії в Памплоні, поєднавши дві ситуації:</p><ol><li><strong>Врегулювання непорозуміння (3 речення):</strong> опишіть невеликий <code>malentendido</code> щодо графіка, використайте <code>pedir disculpas</code>, <code>asumir la responsabilidad</code>, <code>aclarar la situación</code> та <strong>одне речення з <code>aunque + Indicativo</code></strong> про реальний факт.</li><li><strong>Кадровий запит (3–4 речення):</strong> подайте запит <code>solicitar vacaciones</code> (згадайте <code>preaviso</code>, <code>días libres</code> та <code>convenio colectivo</code>) і запитайте одне уточнення щодо <code>permiso retribuido</code>, <code>baja médica</code> / <code>parte de baja</code> або <code>nómina</code>.</li><li><strong>Гарантія підстраховки (2 речення):</strong> напишіть <strong>одне речення з <code>aunque + Presente de Subjuntivo</code></strong> про можливий майбутній <code>incidente</code> (напр. <code>Aunque surja algún incidente…</code>) і як команда зможе <code>mantener la calma</code> та <code>solucionar el incidente</code>.</li><li><strong>Фінал (1 речення):</strong> завершіть офіційним діловим прощанням (<code>Quedo a su disposición…</code>).</li></ol>",
+    "criteria": [
+      "Чітко й правильно протиставлено aunque + Indicativo (реальний факт) та aunque + Presente de Subjuntivo (гіпотетична / майбутня подія).",
+      "Використано щонайменше 8 ключових термінів уроку (malentendido, pedir disculpas, solucionar un incidente, solicitar vacaciones, baja médica, recursos humanos, convenio colectivo, nómina, permiso retribuido тощо).",
+      "Лист витримано в спокійному, зрілому й конструктивному діловому тоні без звинувачень.",
+      "Демонструє впевнене володіння граматикою, конекторами та діловим етикетом Іспанії рівня CEFR B1."
+    ]
+  }
+}

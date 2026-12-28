@@ -1,0 +1,603 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Navigate Spanish university internships: <code>prácticas curriculares / extracurriculares, convenio de prácticas, tutor académico, solicitar una plaza</code>.",
+    "Express career and academic interests accurately with <code>Me interesa mucho + infinitive / singular noun</code> vs. <code>Me interesan mucho + plural noun</code>.",
+    "Present your <code>currículum</code>, <code>experiencia previa</code>, and schedule availability (<code>disponibilidad</code>) cleanly.",
+    "Write a concise, convincing internship application message in Madrid."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Expressing Interest & Availability: Me interesa(n) mucho + inf. / noun",
+      "notes": [
+        "When applying for university <code>prácticas</code> (internships) at a Spanish company or speaking with your <code>tutor académico</code>, the workhorse verb for motivation is <code>interesar</code>—which works just like <code>gustar</code>!",
+        "<strong>Infinitive or singular noun → <code>me interesa</code>:</strong> <code>Me interesa mucho colaborar en proyectos internacionales</code> ('I am very interested in collaborating on international projects'), <code>Me interesa mucho esta plaza de prácticas</code> ('I am very interested in this internship spot').",
+        "<strong>Plural noun → <code>me interesan</code>:</strong> whenever the thing(s) you are interested in are plural, switch to <code>interesan</code>: <code>Me interesan mucho las prácticas curriculares</code> / <code>Me interesan mucho los proyectos culturales</code>.",
+        "<strong>Adding experience & schedule:</strong> pair your motivation with clear A2 formulas: <code>Tengo experiencia previa en…</code> ('I have prior experience in…'), <code>Tengo disponibilidad por las mañanas / tardes</code> ('I am available in the mornings / afternoons'), and polite <code>Me gustaría solicitar una plaza en…</code> ('I would like to apply for a spot in…')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Agreement Rule",
+            "Meaning (EN)",
+            "Internship Example (ES)"
+          ],
+          "rows": [
+            [
+              "Me interesa mucho + inf.",
+              "always singular (interesa)",
+              "I'm very interested in + -ing",
+              "Me interesa mucho aprender cómo funciona una editorial."
+            ],
+            [
+              "Me interesa mucho + sing.",
+              "singular noun (interesa)",
+              "I'm very interested in…",
+              "Me interesa mucho esta oferta de prácticas en Madrid."
+            ],
+            [
+              "Me interesan mucho + plural",
+              "plural noun (interesan)",
+              "I'm very interested in… (pl.)",
+              "Me interesan mucho los proyectos de comunicación."
+            ],
+            [
+              "Me gustaría solicitar…",
+              "polite application opener",
+              "I would like to apply for…",
+              "Me gustaría solicitar una plaza en el departamento cultural."
+            ],
+            [
+              "Tengo disponibilidad…",
+              "schedule availability",
+              "I am available…",
+              "Tengo disponibilidad de lunes a viernes por la tarde."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me interesa mucho solicitar una plaza de prácticas en vuestra empresa.",
+          "I am very interested in applying for an internship spot at your company.",
+          "",
+          "/me inteˈɾesa ˈmutʃo soliθiˈtaɾ ˈuna ˈplaθa ðe ˈpɾaktikas em ˈbwestɾa emˈpɾesa/"
+        ],
+        [
+          "Me interesan mucho los departamentos de traducción y gestión cultural.",
+          "I am very interested in the translation and cultural management departments.",
+          "",
+          "/me inteˈɾesan ˈmutʃo los depaɾtaˈmentos de tɾaðukˈθjon i xesˈtjon kultuˈɾal/"
+        ],
+        [
+          "No tengo mucha experiencia previa, pero hablo tres idiomas y aprendo rápido.",
+          "I don't have much prior experience, but I speak three languages and learn quickly.",
+          "",
+          "/ˈno ˈteŋɡo ˈmutʃa ekspeˈɾjenθja ˈpɾeβja ˈpeɾo ˈaβlo ˈtɾes iˈðjomas j aˈpɾendo ˈrapiðo/"
+        ],
+        [
+          "Tengo disponibilidad inmediata por las tardes porque mis clases son de mañana.",
+          "I have immediate afternoon availability because my classes are in the morning.",
+          "",
+          "/ˈteŋɡo ðisponiβiliˈðað immeˈðjata poɾ las ˈtaɾðes ˈpoɾke mis ˈklases ˈson de maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'Me interesa' vs. 'Me interesan'",
+        "body": "Never say <code>Yo intereso</code>! The verb agrees with whatever interests you: <code>Me <strong>interesa</strong> trabajar</code> (infinitive) and <code>Me <strong>interesa</strong> el puesto</code> (singular), but <code>Me <strong>interesan</strong> las prácticas</code> (plural!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Madrid: landing your first university prácticas, signing the convenio de prácticas, and polishing a Spanish CV.",
+        "altText": "Illustration for university internships and CVs in Madrid"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How University Internships ('Prácticas') Work in Spain",
+      "notes": [
+        "Almost every Spanish <code>grado</code> includes hands-on work placements (<code>las prácticas externas</code>) at companies, museums, schools, or startups—especially in Madrid, Spain's largest hub for student internships.",
+        "<strong>Two internship tracks:</strong> <code>prácticas curriculares</code> are built into your degree and earn <code>créditos ECTS</code>; <code>prácticas extracurriculares</code> are voluntary placements students take for extra experience and often a monthly stipend (<code>prácticas remuneradas</code>).",
+        "<strong>Key paperwork & supervision:</strong> before starting, your university and host company sign <code>el convenio de prácticas</code> (internship agreement). Your faculty assigns you <code>el tutor académico</code> (academic supervisor) who approves your placement and grades your final report.",
+        "<strong>What to prepare:</strong> a clean one-page <code>currículum</code>, a brief cover letter (<code>carta de motivación</code>), and clear <code>disponibilidad</code> (e.g., <code>20 horas semanales por la tarde</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Application Step",
+            "Key Spanish Term (ES)",
+            "What It Means (EN)"
+          ],
+          "rows": [
+            [
+              "1. Choose a track",
+              "prácticas curriculares / extracurriculares",
+              "Credit-bearing degree placement vs. voluntary internship."
+            ],
+            [
+              "2. Apply",
+              "solicitar una plaza + currículum",
+              "Submit your CV and short motivation note via the university portal."
+            ],
+            [
+              "3. Sign paperwork",
+              "firmar el convenio de prácticas",
+              "Official agreement between university, student, and company."
+            ],
+            [
+              "4. Supervision",
+              "tutor académico",
+              "Faculty advisor who guides and evaluates your internship."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Las prácticas curriculares valen doce créditos en mi plan de estudios.",
+          "The curricular internship is worth twelve credits in my study plan.",
+          "",
+          "/las ˈpɾaktikas kurikuˈlaɾes ˈbalen ˈdoθe ˈkɾeðitos em mi ˈplan de esˈtuðjos/"
+        ],
+        [
+          "Antes de empezar en la empresa, debemos firmar el convenio de prácticas.",
+          "Before starting at the company, we have to sign the internship agreement.",
+          "",
+          "/ˈantes de empeˈθaɾ en la emˈpɾesa deˈβemos fiɾˈmaɾ el komˈbenjo ðe ˈpɾaktikas/"
+        ],
+        [
+          "Mi tutor académico revisó mi currículum antes de la entrevista.",
+          "My academic tutor reviewed my CV before the interview.",
+          "",
+          "/mi tuˈtoɾ akaˈðemiko reβiˈso mi kuˈrikulum ˈantes de la entɾeˈβista/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Las prácticas' Is Always Plural!",
+        "body": "When referring to an internship in Spain, always use the <strong>feminine plural</strong>: <code>hacer prácticas</code>, <code>las prácticas remuneradas</code>. Singular <code>la práctica</code> means a single exercise or practical class."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essential Words for Internships & CVs",
+      "notes": [
+        "Learn these 12 high-value words for navigating Spanish university career portals and your first internship interview.",
+        "Notice European Spanish <code>/θ/</code> in <code>solicitar</code>, <code>plaza</code>, <code>experiencia</code>, and <code>motivación</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "las prácticas",
+              "internship, work placement",
+              "noun (f. pl.)",
+              "/las ˈpɾaktikas/",
+              "Quiero hacer prácticas en una agencia de Madrid."
+            ],
+            [
+              "prácticas curriculares",
+              "curricular (credit-bearing) internship",
+              "noun phrase",
+              "/ˈpɾaktikas kurikuˈlaɾes/",
+              "Hago mis prácticas curriculares en el último curso."
+            ],
+            [
+              "prácticas extracurriculares",
+              "extracurricular (voluntary) internship",
+              "noun phrase",
+              "/ˈpɾaktikas ekstɾakurikuˈlaɾes/",
+              "Las prácticas extracurriculares ayudan a ganar experiencia."
+            ],
+            [
+              "el convenio de prácticas",
+              "internship agreement",
+              "noun phrase",
+              "/el komˈbenjo ðe ˈpɾaktikas/",
+              "La facultad gestiona el convenio de prácticas."
+            ],
+            [
+              "el tutor académico",
+              "academic tutor / supervisor",
+              "noun phrase",
+              "/el tuˈtoɾ akaˈðemiko/",
+              "Tengo una reunión con mi tutor académico mañana."
+            ],
+            [
+              "solicitar una plaza",
+              "to apply for a spot / placement",
+              "verb phrase",
+              "/soliθiˈtaɾ ˈuna ˈplaθa/",
+              "Voy a solicitar una plaza antes del viernes."
+            ],
+            [
+              "la experiencia previa",
+              "prior experience",
+              "noun phrase",
+              "/la ekspeˈɾjenθja ˈpɾeβja/",
+              "No piden experiencia previa para estas prácticas."
+            ],
+            [
+              "la disponibilidad",
+              "availability (schedule)",
+              "noun (f.)",
+              "/la ðisponiβiliˈðað/",
+              "Tengo disponibilidad completa durante el verano."
+            ],
+            [
+              "el currículum (CV)",
+              "CV, résumé",
+              "noun (m.)",
+              "/el kuˈrikulum/",
+              "He actualizado mi currículum en español."
+            ],
+            [
+              "la carta de motivación",
+              "cover letter, motivation letter",
+              "noun phrase",
+              "/la ˈkaɾta ðe motiβaˈθjon/",
+              "En la carta de motivación explico por qué me interesa el puesto."
+            ],
+            [
+              "la entrevista",
+              "interview",
+              "noun (f.)",
+              "/la entɾeˈβista/",
+              "El jueves tengo una entrevista online con la empresa."
+            ],
+            [
+              "remunerado / remunerada",
+              "paid (compensated)",
+              "adjective",
+              "/remuneˈɾaðo/",
+              "Son prácticas remuneradas de cuatro horas al día."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cómo puedo solicitar una plaza de prácticas extracurriculares en la Complutense?",
+          "How can I apply for an extracurricular internship spot at Complutense University?",
+          "",
+          "/ˈkomo ˈpweðo soliθiˈtaɾ ˈuna ˈplaθa ðe ˈpɾaktikas ekstɾakurikuˈlaɾes en la kompluˈtense/"
+        ],
+        [
+          "Adjunto mi currículum actualizado y una breve carta de motivación.",
+          "I am attaching my updated CV and a brief cover letter.",
+          "",
+          "/aðˈxunto mi kuˈrikulum aktwaliˈθaðo j ˈuna ˈbɾeβe ˈkaɾta ðe motiβaˈθjon/"
+        ],
+        [
+          "En la entrevista me preguntaron por mi disponibilidad y mis idiomas.",
+          "In the interview they asked me about my availability and my languages.",
+          "",
+          "/en la entɾeˈβista me pɾeɣunˈtaɾom poɾ mi ðisponiβiliˈðað i mis iˈðjomas/"
+        ],
+        [
+          "Estas prácticas remuneradas tienen un horario flexible compatible con mis clases.",
+          "This paid internship has a flexible schedule compatible with my classes.",
+          "",
+          "/ˈestas ˈpɾaktikas remuneˈɾaðas ˈtjenen un oˈɾaɾjo flekˈsiβle kompaˈtiβle kom mis ˈklases/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Meeting an Academic Tutor About an Internship in Madrid",
+      "notes": [
+        "Olena studies at Universidad Complutense de Madrid and meets her <code>tutor académico</code>, Javier, to discuss applying for her first <code>prácticas</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javier",
+          "target": "Hola, Olena, pasa. ¿Ya has visto las ofertas de prácticas en el portal de la universidad?",
+          "translation": "Hi Olena, come in. Have you looked at the internship listings on the university portal yet?",
+          "note": "In Madrid, professors often use friendly <code>tú</code> during one-on-one mentoring chats."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, profesor. Me interesa mucho solicitar una plaza en una editorial cultural aquí en Madrid.",
+          "translation": "Yes, professor. I'm really interested in applying for a spot at a cultural publishing house here in Madrid.",
+          "note": "<code>Me interesa mucho + infinitive</code> (<code>solicitar una plaza</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Excelente elección! ¿Son prácticas curriculares para tus créditos o extracurriculares?",
+          "translation": "Great choice! Is it a curricular internship for your credits or an extracurricular one?",
+          "note": "Contrasts <code>prácticas curriculares</code> vs. <code>extracurriculares</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Son curriculares. No tengo mucha experiencia previa, pero me interesan mucho la edición y la traducción.",
+          "translation": "It's curricular. I don't have much prior experience, but I'm very interested in editing and translation.",
+          "note": "<code>me interesan mucho</code> is plural because two nouns follow (<code>la edición y la traducción</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "No te preocupes por la experiencia previa, valoran mucho los idiomas. ¿Cuál es tu disponibilidad?",
+          "translation": "Don't worry about prior experience—they really value languages. What is your availability?",
+          "note": "<code>¿Cuál es tu disponibilidad?</code> — a standard question in every Spanish internship interview."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Como tengo clases por la mañana, tengo disponibilidad todas las tardes de tres a siete.",
+          "translation": "Since I have morning classes, I'm available every afternoon from three to seven.",
+          "note": "<code>Como + reason</code> at the start of a sentence is a sleek A2 connector."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Perfecto. Envíales tu currículum hoy y, si pasas la entrevista, firmamos enseguida el convenio de prácticas.",
+          "translation": "Perfect. Send them your CV today, and if you pass the interview, we'll sign the internship agreement right away.",
+          "note": "<code>firmar el convenio de prácticas</code> — the official final onboarding step."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "University Career Offices (OPE) in Madrid",
+        "body": "Major Madrid universities (<code>Complutense</code>, <code>Autónoma</code>, <code>Carlos III</code>) run dedicated career centers (<code>Oficina de Prácticas y Empleo</code>) that post hundreds of student roles every week, review your <code>currículum</code> for free, and process your <code>convenio de prácticas</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "las prácticas",
+      "prácticas curriculares",
+      "prácticas extracurriculares",
+      "el convenio de prácticas",
+      "el tutor académico",
+      "solicitar una plaza",
+      "la experiencia previa",
+      "la disponibilidad",
+      "el currículum",
+      "la carta de motivación",
+      "la entrevista",
+      "me interesa mucho"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ trabajar en un museo de Madrid este cuatrimestre. (I am very interested in)",
+        "solution": "Me interesa mucho",
+        "accepted": [
+          "Me interesa mucho",
+          "me interesa mucho"
+        ],
+        "hint": "Before an infinitive (<code>trabajar</code>), <code>interesar</code> is always singular.",
+        "explanation": "Use singular <code>Me interesa mucho</code> before an infinitive: <code>Me interesa mucho trabajar…</code>"
+      },
+      {
+        "prompt": "A mí ___ mucho las prácticas en empresas tecnológicas. (interest me, interesar)",
+        "solution": "me interesan",
+        "accepted": [
+          "me interesan"
+        ],
+        "hint": "The subject <code>las prácticas</code> is plural!",
+        "explanation": "Because <code>las prácticas</code> is plural, conjugate <code>interesar</code> in the plural: <code>me interesan</code>."
+      },
+      {
+        "prompt": "Quiero ___ en el programa de prácticas del Ayuntamiento de Madrid. (to apply for a spot)",
+        "solution": "solicitar una plaza",
+        "accepted": [
+          "solicitar una plaza"
+        ],
+        "hint": "Three-word infinitive phrase: <code>___ una ___</code>.",
+        "explanation": "<code>solicitar una plaza</code> is the standard phrase for applying for an internship spot."
+      },
+      {
+        "prompt": "Antes de empezar en la empresa, la facultad y el estudiante firman el ___. (internship agreement)",
+        "solution": "convenio de prácticas",
+        "accepted": [
+          "convenio de prácticas"
+        ],
+        "hint": "Official three-word phrase for the university internship agreement.",
+        "explanation": "<code>el convenio de prácticas</code> formalizes the terms between university, student, and employer."
+      },
+      {
+        "prompt": "En el correo debes indicar tu ___ horaria: mañanas o tardes. (availability)",
+        "solution": "disponibilidad",
+        "accepted": [
+          "disponibilidad"
+        ],
+        "hint": "Feminine noun ending in <code>-dad</code> meaning schedule availability.",
+        "explanation": "<code>la disponibilidad</code> states the days and hours you can attend your internship."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am very interested in doing an internship at an international company in Madrid.",
+        "solution": "Me interesa mucho hacer prácticas en una empresa internacional en Madrid.",
+        "accepted": [
+          "Me interesa mucho hacer prácticas en una empresa internacional en Madrid.",
+          "Me interesa mucho realizar prácticas en una empresa internacional en Madrid."
+        ],
+        "hint": "<code>Me interesa mucho hacer prácticas</code> + <code>en una empresa internacional en Madrid</code>.",
+        "explanation": "Use singular <code>Me interesa mucho</code> before the infinitive <code>hacer prácticas</code>."
+      },
+      {
+        "prompt": "I am very interested in cultural projects and digital communication.",
+        "solution": "Me interesan mucho los proyectos culturales y la comunicación digital.",
+        "accepted": [
+          "Me interesan mucho los proyectos culturales y la comunicación digital."
+        ],
+        "hint": "<code>Me interesan mucho</code> + <code>los proyectos culturales y la comunicación digital</code>.",
+        "explanation": "A compound/plural subject (<code>los proyectos… y la comunicación…</code>) requires plural <code>me interesan</code>."
+      },
+      {
+        "prompt": "I want to apply for a spot before signing the internship agreement.",
+        "solution": "Quiero solicitar una plaza antes de firmar el convenio de prácticas.",
+        "accepted": [
+          "Quiero solicitar una plaza antes de firmar el convenio de prácticas."
+        ],
+        "hint": "<code>Quiero solicitar una plaza</code> + <code>antes de firmar el convenio de prácticas</code>.",
+        "explanation": "Combine <code>antes de + infinitive</code> (<code>antes de firmar</code>) with <code>el convenio de prácticas</code>."
+      },
+      {
+        "prompt": "I don't have much prior experience, but I learn fast.",
+        "solution": "No tengo mucha experiencia previa, pero aprendo rápido.",
+        "accepted": [
+          "No tengo mucha experiencia previa, pero aprendo rápido.",
+          "No tengo mucha experiencia previa, pero aprendo muy rápido."
+        ],
+        "hint": "<code>No tengo mucha experiencia previa,</code> + <code>pero aprendo rápido</code>.",
+        "explanation": "<code>experiencia</code> is feminine singular, so pair it with <code>mucha experiencia previa</code>."
+      },
+      {
+        "prompt": "My academic tutor confirms my availability in the afternoons.",
+        "solution": "Mi tutor académico confirma mi disponibilidad por las tardes.",
+        "accepted": [
+          "Mi tutor académico confirma mi disponibilidad por las tardes.",
+          "Mi tutor académico confirma mi disponibilidad por la tarde."
+        ],
+        "hint": "<code>Mi tutor académico confirma</code> + <code>mi disponibilidad por las tardes</code>.",
+        "explanation": "<code>por las tardes</code> (regular afternoons) naturally states ongoing internship availability."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Internships in Spain (Prácticas)",
+      "items": [
+        {
+          "term": "prácticas curriculares / extracurriculares",
+          "meaning": "credit-bearing / voluntary internship"
+        },
+        {
+          "term": "el convenio de prácticas",
+          "meaning": "internship agreement"
+        },
+        {
+          "term": "el tutor académico",
+          "meaning": "academic tutor / faculty advisor"
+        },
+        {
+          "term": "solicitar una plaza",
+          "meaning": "to apply for a spot / placement"
+        },
+        {
+          "term": "remunerado / remunerada",
+          "meaning": "paid / compensated"
+        }
+      ]
+    },
+    {
+      "title": "CV & Motivation",
+      "items": [
+        {
+          "term": "Me interesa mucho + inf. / sing.",
+          "meaning": "I am very interested in…"
+        },
+        {
+          "term": "Me interesan mucho + plural",
+          "meaning": "I am very interested in… (plural)"
+        },
+        {
+          "term": "el currículum / la carta de motivación",
+          "meaning": "CV / cover letter"
+        },
+        {
+          "term": "la experiencia previa",
+          "meaning": "prior experience"
+        },
+        {
+          "term": "la disponibilidad",
+          "meaning": "schedule availability"
+        },
+        {
+          "term": "la entrevista",
+          "meaning": "interview"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically CORRECT sentence with 'interesar':",
+      "options": [
+        "Yo intereso mucho las prácticas.",
+        "Me interesa mucho los proyectos culturales.",
+        "Me interesan mucho las prácticas en Madrid.",
+        "Me interesan mucho trabajar en una editorial."
+      ],
+      "answer": 2,
+      "why": "Use plural <code>me interesan</code> with a plural subject (<code>las prácticas</code>), and singular <code>me interesa</code> before an infinitive."
+    },
+    {
+      "prompt": "How do 'prácticas curriculares' differ from 'prácticas extracurriculares'?",
+      "options": [
+        "Curriculares only take place abroad during summer.",
+        "Curriculares are part of your study plan and earn ECTS credits.",
+        "Curriculares never require a university agreement.",
+        "Curriculares are only open after you graduate."
+      ],
+      "answer": 1,
+      "why": "<code>Prácticas curriculares</code> are built into your <code>plan de estudios</code> and carry ECTS credits."
+    },
+    {
+      "prompt": "What is 'el convenio de prácticas'?",
+      "options": [
+        "The official agreement signed by the university, company, and student for an internship.",
+        "A reading list to prepare for an interview.",
+        "The class schedule for the first semester.",
+        "A bachelor's degree diploma."
+      ],
+      "answer": 0,
+      "why": "Spanish university internships always require a signed <code>convenio de prácticas</code> before day one."
+    },
+    {
+      "prompt": "How do you naturally say 'I am available Monday through Friday in the afternoon'?",
+      "options": [
+        "Tengo convenio de lunes a viernes por la tarde.",
+        "Tengo plagio de lunes a viernes por la tarde.",
+        "Tengo entrevista de lunes a viernes por la tarde.",
+        "Tengo disponibilidad de lunes a viernes por la tarde."
+      ],
+      "answer": 3,
+      "why": "<code>Tengo disponibilidad…</code> is the exact idiom for stating your working-hours availability."
+    },
+    {
+      "prompt": "Who is 'el tutor académico' during an internship?",
+      "options": [
+        "A classmate who helps you find an apartment.",
+        "The manager of a travel agency.",
+        "The university professor who supervises and evaluates your internship.",
+        "An interpreter during your first interview."
+      ],
+      "answer": 2,
+      "why": "<code>El tutor académico</code> represents your faculty and oversees the academic side of your placement."
+    }
+  ],
+  "mission": {
+    "title": "Internship Application Message in Madrid",
+    "prompt": "<p>Imagine you spotted an exciting <code>prácticas curriculares</code> opening at a company or cultural center in Madrid. Write a short application email (6–7 sentences):</p><ol><li><strong>Purpose (2 sentences):</strong> mention your degree and state that you want to <code>solicitar una plaza</code> using <code>Me interesa mucho + inf. / noun</code>.</li><li><strong>Profile & experience (2–3 sentences):</strong> briefly note your <code>experiencia previa</code> (or languages and strengths) and mention your attached <code>currículum</code>.</li><li><strong>Schedule & next steps (2 sentences):</strong> state your <code>disponibilidad</code>, mention your university can sign the <code>convenio de prácticas</code>, and include a contact email (<code>test@example.com</code>).</li></ol>",
+    "criteria": [
+      "Uses 'Me interesa(n) mucho' accurately with correct singular or plural agreement.",
+      "Incorporates at least 5 key lesson terms (prácticas curriculares/extracurriculares, convenio de prácticas, tutor académico, solicitar una plaza, experiencia previa, disponibilidad, currículum).",
+      "Reads cleanly, politely, and naturally for an A2 student applying for internships in Madrid."
+    ]
+  }
+}

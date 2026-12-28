@@ -68,6 +68,7 @@ internal static class VocabularyQueries
         await dbContext.UserWords
             .AsNoTracking()
             .Include(w => w.ReviewState)
+            .Include(w => w.DeckLinks)
             .Where(w => w.UserId == userId && w.TargetLanguage == targetLanguage && w.InstructionLocale == locale)
             .OrderByDescending(w => w.CreatedAtUtc)
             .ToListAsync(cancellationToken);
@@ -75,5 +76,6 @@ internal static class VocabularyQueries
     internal static Task<UserWord?> FindUserWordByIdAsync(ContentDbContext dbContext, Guid userWordId, CancellationToken cancellationToken = default) =>
         dbContext.UserWords
             .Include(w => w.ReviewState)
+            .Include(w => w.DeckLinks)
             .SingleOrDefaultAsync(w => w.Id == userWordId, cancellationToken);
 }

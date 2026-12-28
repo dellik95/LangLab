@@ -1,8 +1,10 @@
 using LangLab.Billing.Contracts;
 using Microsoft.Extensions.Options;
-using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Features.Webhooks.HandlePaymentWebhook;
+using LangLab.Billing.Application.Features.Webhooks.ReconcileStripeEvent;
 using LangLab.Billing.Application;
-using LangLab.Billing.Application.Payments;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
 using LangLab.Billing.Infrastructure.Outbox;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Infrastructure.Gateways;
@@ -44,7 +46,7 @@ public static class DependencyInjection
                 sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name))
             .AddLangLabInterceptors(sp));
 
-        services.AddScoped<IBillingRepository, EfBillingRepository>();
+        services.AddScoped<IBillingRepository, BillingRepository>();
         services.AddScoped<IBillingAccountReader>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IBillingReports>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IInvoiceReader>(sp => sp.GetRequiredService<IBillingRepository>());
@@ -57,19 +59,23 @@ public static class DependencyInjection
         services.AddHostedService<BillingPlanWorker>();
         services.AddScoped<IDataRetentionHandler, BillingDataRetentionHandler>();
 
-        var useStripe = string.Equals(configuration[$"{BillingOptions.SectionName}:{nameof(BillingOptions.Provider)}"],
-            BillingProviders.Stripe, StringComparison.OrdinalIgnoreCase);
-        if (useStripe)
+        IPaymentProviderStrategy[] paymentStrategies =
+        [
+            new DisabledPaymentProviderStrategy(),
+            new StripePaymentProviderStrategy()
+        ];
+        foreach (var strategy in paymentStrategies)
         {
-            services.AddScoped<IPaymentGateway, StripePaymentGateway>();
-            services.AddScoped<IStripeEventSource, StripePaymentGateway>();
-            services.AddScoped<ReconcileStripeEventCommandHandler>();
-            services.AddHostedService<WebhookReconciliationWorker>();
+            services.AddSingleton(strategy);
         }
-        else
-        {
-            services.AddSingleton<IPaymentGateway, DisabledPaymentGateway>();
-        }
+
+        var paymentResolver = new PaymentProviderStrategyResolver(paymentStrategies);
+        services.AddSingleton<IPaymentProviderStrategyResolver>(paymentResolver);
+
+        var configuredProvider = configuration[$"{BillingOptions.SectionName}:{nameof(BillingOptions.Provider)}"];
+        var activeStrategy = paymentResolver.TryResolve(configuredProvider)
+            ?? paymentResolver.TryResolve(BillingOptions.Disabled)!;
+        activeStrategy.RegisterServices(services);
 
         return services;
     }

@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Vocabulary.Lexemes;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Lexemes;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;

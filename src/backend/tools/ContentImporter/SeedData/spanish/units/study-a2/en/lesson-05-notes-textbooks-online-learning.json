@@ -1,0 +1,649 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Describe note-taking and study workflows in Spanish: <code>tomar apuntes, subrayar, resumir, descargar los materiales, subir un archivo</code>.",
+    "Use direct object pronouns (<code>lo, la, los, las</code>) naturally instead of repeating nouns (<code>los apuntes → los paso</code>, <code>el archivo → lo subo</code>).",
+    "Master pronoun placement before conjugated verbs and attached to infinitives or gerunds (<code>voy a subirlo / lo voy a subir</code>).",
+    "Navigate digital university study in Spain: <code>campus virtual, ordenador portátil, carpeta, enlace, contraseña</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Direct Object Pronouns (Pronombres de Objeto Directo): lo, la, los, las",
+      "notes": [
+        "When university students talk about notes, textbooks, and files on the <code>campus virtual</code>, Spanish avoids repeating the same noun—replacing it with a direct object pronoun (<code>Objeto Directo</code>): <code>lo</code> (m. sg.), <code>la</code> (f. sg.), <code>los</code> (m. pl.), <code>las</code> (f. pl.).",
+        "<strong>Placement Rule #1:</strong> With a conjugated verb, the pronoun goes <strong>BEFORE</strong> the verb as a separate word: <code>¿Tienes los apuntes? — Sí, <strong>los</strong> paso ahora por el grupo</code>; <code>¿Subes el archivo? — Sí, <strong>lo</strong> subo al campus virtual</code>.",
+        "<strong>Placement Rule #2:</strong> With <code>verb + infinitive</code> (<code>voy a…, tengo que…, puedo…</code>) or <code>estar + gerund</code>, you have two equally correct choices—<strong>BEFORE</strong> the first verb or <strong>ATTACHED TO THE END</strong> of the infinitive/gerund as one word: <code><strong>Los</strong> voy a resumir</code> = <code>Voy a resumir<strong>los</strong></code>; <code><strong>Lo</strong> estoy descargando</code> = <code>Estoy descargándo<strong>lo</strong></code> (note the written accent on the gerund!).",
+        "In negative sentences, <code>no</code> always comes BEFORE the pronoun: <code>No <strong>la</strong> encuentro</code> (never <code>la no encuentro</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Noun (Direct Object)",
+            "Pronoun",
+            "Before Conjugated Verb",
+            "With Infinitive (Both Options)"
+          ],
+          "rows": [
+            [
+              "el archivo / el manual (m. sg.)",
+              "lo",
+              "Lo subo al campus virtual.",
+              "Voy a subirlo. / Lo voy a subir."
+            ],
+            [
+              "la carpeta / la contraseña (f. sg.)",
+              "la",
+              "La guardo en el ordenador.",
+              "Tengo que guardarla. / La tengo que guardar."
+            ],
+            [
+              "los apuntes / los materiales (m. pl.)",
+              "los",
+              "Los paso hoy por correo.",
+              "Puedo pasarlos. / Los puedo pasar."
+            ],
+            [
+              "las notas / las páginas (f. pl.)",
+              "las",
+              "Las subrayo con rotulador.",
+              "Quiero subrayarlas. / Las quiero subrayar."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has tomado los apuntes de hoy? — Sí, te los paso esta tarde.",
+          "Did you take today's notes? — Yes, I'll send them to you this afternoon.",
+          "",
+          "/ˈas toˈmaðo los aˈpuntes de ˈoj ˈsi te los ˈpaso ˈesta ˈtaɾðe/"
+        ],
+        [
+          "El profesor sube los materiales al campus virtual y nosotros los descargamos.",
+          "The professor uploads the materials to the virtual campus and we download them.",
+          "",
+          "/el pɾofeˈsoɾ ˈsuβe los mateˈɾjales al ˈkampus βiɾˈtwal i noˈsotɾos los deskaɾˈɣamos/"
+        ],
+        [
+          "Primero leo el capítulo del manual, luego lo subrayo y al final lo resumo.",
+          "First I read the textbook chapter, then I highlight it, and finally I summarize it.",
+          "",
+          "/pɾiˈmeɾo ˈleo el kaˈpitulo ðel maˈnwal ˈlweɣo lo suβˈraʝo j al fiˈnal lo reˈsumo/"
+        ],
+        [
+          "¿Dónde está el enlace de la carpeta? No lo encuentro en mi ordenador portátil.",
+          "Where is the link to the folder? I can't find it on my laptop.",
+          "",
+          "/ˈdonde esˈta el enˈlaθe ðe la kaɾˈpeta ˈno lo enˈkwentɾo en mi oɾðenaˈðoɾ poɾˈtatil/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out: 'los apuntes' Is ALWAYS Plural!",
+        "body": "In Spanish, class notes are <code>los apuntes</code> (masculine plural!), so always replace them with <code>los</code>: <code>¿Tienes <strong>los apuntes</strong>? — Sí, <strong>los</strong> tengo en mi carpeta</code>. Never say 'lo tengo' for <code>los apuntes</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Complutense University of Madrid: taking lecture notes, working on a laptop, and uploading files to the campus virtual.",
+        "altText": "Illustration for notes, textbooks, and online learning in Madrid"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Studying in Spain: Lecture Notes & the Campus Virtual",
+      "notes": [
+        "Almost every Spanish university (including <code>Universidad Complutense de Madrid</code> — UCM) runs on a <code>Campus Virtual</code> (usually powered by Moodle). That is where professors post course materials (<code>los materiales</code>), slides, and links (<code>el enlace</code>), and where students submit assignments via <code>subir un archivo</code>.",
+        "Watch Spain-specific tech vocabulary: a laptop in Spain is <code>el ordenador portátil</code> (or simply <code>el portátil</code>), NOT 'computadora' (Latin America). Uploading a file TO a server is <code>subir un archivo</code> (literally 'to raise/go up'), while downloading FROM the platform is <code>descargar</code> (or colloquial <code>bajar</code>).",
+        "Sharing notes is a huge part of Spanish student culture: <code>tomar apuntes</code> (take notes in class), <code>pasar los apuntes a limpio</code> (write up clean notes), and <code>compartir los apuntes</code> (share notes). Before exams, students follow three steps: <code>leer el manual → subrayar lo importante → hacer un resumen</code>.",
+        "Don't forget <code>la contraseña</code> (password) for university <code>eduroam</code> Wi-Fi and your personal <code>campus virtual</code> account."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Study Stage",
+            "Key Verbs (ES)",
+            "Typical Student Sentence (ES)"
+          ],
+          "rows": [
+            [
+              "In class",
+              "tomar apuntes · anotar",
+              "Tomo apuntes en mi ordenador portátil durante la clase."
+            ],
+            [
+              "Reading texts",
+              "subrayar · resumir",
+              "Subrayo las ideas clave del manual y hago un resumen."
+            ],
+            [
+              "On Campus Virtual",
+              "descargar · subir un archivo",
+              "Descargo los materiales y subo el archivo en PDF."
+            ],
+            [
+              "Sharing files",
+              "compartir · enviar el enlace",
+              "Comparto la carpeta de apuntes por enlace con la clase."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has podido entrar al campus virtual con tu nueva contraseña?",
+          "Were you able to log into the virtual campus with your new password?",
+          "",
+          "/ˈas poˈðiðo enˈtɾaɾ al ˈkampus βiɾˈtwal kon tu ˈnweβa kontɾaˈseɲa/"
+        ],
+        [
+          "Prefiero subrayar el manual en papel y luego hacer un resumen digital.",
+          "I prefer to highlight the paper textbook and then make a digital summary.",
+          "",
+          "/pɾeˈfjeɾo suβraˈʝaɾ el maˈnwal en paˈpel i ˈlweɣo aˈθeɾ un reˈsumen dixiˈtal/"
+        ],
+        [
+          "Os comparto el enlace de la carpeta con todos los apuntes del tema.",
+          "I'm sharing the folder link with all of you with all the notes for the unit.",
+          "",
+          "/os komˈpaɾto el enˈlaθe ðe la kaɾˈpeta kon ˈtoðos los aˈpuntes del ˈtema/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Subir vs. Descargar: Remember the Direction!",
+        "body": "<code>Subir</code> literally means 'to go up' → <strong>upload a file to the cloud/platform</strong>. <code>Descargar</code> (or <code>bajar</code>) means 'to unload / bring down' → <strong>download a file to your laptop</strong>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Notes, Textbooks & Campus Virtual",
+      "notes": [
+        "Learn these 15 core terms for taking notes, studying from textbooks, and managing files on a Spanish university platform.",
+        "Note Spain's <code>/θ/</code> in <code>el enlace</code> and stress placement in <code>el ordenador portátil</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "tomar apuntes",
+              "to take notes",
+              "verb phrase",
+              "/toˈmaɾ aˈpuntes/",
+              "Siempre tomo apuntes en clase de historia."
+            ],
+            [
+              "los apuntes",
+              "class notes, lecture notes",
+              "noun (m. pl.)",
+              "/los aˈpuntes/",
+              "¿Me pasas los apuntes de ayer?"
+            ],
+            [
+              "subrayar",
+              "to underline, highlight",
+              "verb (-ar)",
+              "/suβraˈʝaɾ/",
+              "Subrayo las definiciones más importantes."
+            ],
+            [
+              "resumir",
+              "to summarize",
+              "verb (-ir)",
+              "/resuˈmiɾ/",
+              "Voy a resumir el tema cuatro esta noche."
+            ],
+            [
+              "el resumen",
+              "summary, condensed notes",
+              "noun (m.)",
+              "/el reˈsumen/",
+              "He preparado un resumen de dos páginas."
+            ],
+            [
+              "el manual",
+              "textbook, course manual",
+              "noun (m.)",
+              "/el maˈnwal/",
+              "El manual de economía está en la biblioteca."
+            ],
+            [
+              "el campus virtual",
+              "virtual campus (online LMS)",
+              "noun (m.)",
+              "/el ˈkampus βiɾˈtwal/",
+              "Todas las tareas están en el campus virtual."
+            ],
+            [
+              "subir un archivo",
+              "to upload a file",
+              "verb phrase",
+              "/suˈβiɾ un aɾˈtʃiβo/",
+              "Tienes que subir un archivo en formato PDF."
+            ],
+            [
+              "descargar",
+              "to download",
+              "verb (-ar)",
+              "/deskaɾˈɣaɾ/",
+              "Ya he descargado las diapositivas del tema."
+            ],
+            [
+              "los materiales",
+              "course materials",
+              "noun (m. pl.)",
+              "/los mateˈɾjales/",
+              "El profesor sube los materiales los lunes."
+            ],
+            [
+              "el ordenador portátil",
+              "laptop (Spain)",
+              "noun (m.)",
+              "/el oɾðenaˈðoɾ poɾˈtatil/",
+              "Traigo mi ordenador portátil a todas las clases."
+            ],
+            [
+              "la carpeta",
+              "folder (physical or digital)",
+              "noun (f.)",
+              "/la kaɾˈpeta/",
+              "Guardo cada asignatura en una carpeta distinta."
+            ],
+            [
+              "el enlace",
+              "link (URL)",
+              "noun (m.)",
+              "/el enˈlaθe/",
+              "Te envío el enlace del documento compartido."
+            ],
+            [
+              "la contraseña",
+              "password",
+              "noun (f.)",
+              "/la kontɾaˈseɲa/",
+              "He olvidado la contraseña del campus virtual."
+            ],
+            [
+              "compartir",
+              "to share",
+              "verb (-ir)",
+              "/kompaɾˈtiɾ/",
+              "¿Puedes compartir la carpeta con el grupo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spelling Watch: el resumen → los resúmenes",
+        "body": "Singular <code>el resumen</code> carries NO accent mark, while plural <code>los resúmenes</code> adds an accent on the <code>ú</code> because the stress shifts to the third-to-last syllable!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Sharing Notes & Uploading an Assignment in Madrid",
+      "notes": [
+        "After a lecture at <code>Universidad Complutense de Madrid</code> (UCM), Olena asks her Spanish classmate Javier for help with lecture notes and the <code>campus virtual</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Oye, Javier, ayer no pude venir a clase. ¿Has tomado apuntes del tema cinco?",
+          "translation": "Hey Javier, I couldn't come to class yesterday. Did you take notes on unit five?",
+          "note": "<code>tomar apuntes</code> in the <code>Pretérito Perfecto</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Sí, claro! Los tomé en mi ordenador portátil. Si quieres, te los paso ahora mismo.",
+          "translation": "Yes, of course! I took them on my laptop. If you want, I'll send them to you right now.",
+          "note": "<code>los apuntes → los tomé / te los paso</code> + Spain's <code>ordenador portátil</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien, gracias! ¿El profesor ya ha colgado los materiales en el campus virtual?",
+          "translation": "Awesome, thanks! Has the professor already posted the materials on the virtual campus?",
+          "note": "<code>los materiales</code> + <code>el campus virtual</code> (<code>colgar</code> is a common informal synonym for <code>subir</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, los subió anoche. Yo ya los he descargado todos y los guardo en una carpeta por asignatura.",
+          "translation": "Yes, he uploaded them last night. I've already downloaded them all and I keep them in one folder per course.",
+          "note": "<code>los subió</code>, <code>los he descargado</code>, <code>los guardo</code> + <code>la carpeta</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Qué ordenado eres. Yo voy a descargar el capítulo del manual, lo voy a subrayar y luego voy a resumirlo.",
+          "translation": "You're so organized. I'm going to download the textbook chapter, highlight it, and then summarize it.",
+          "note": "Both positions of <code>lo</code>: <code>lo voy a subrayar</code> and <code>voy a resumirlo</code> + <code>el manual</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Perfecto. Si haces un buen resumen, ¿puedes compartirlo con nosotros antes del seminario?",
+          "translation": "Perfect. If you make a good summary, can you share it with us before the seminar?",
+          "note": "<code>el resumen</code> + <code>compartirlo</code> (<code>lo</code> attached to the infinitive)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Por supuesto! Os mando el enlace por la tarde. Por cierto, ¿sabes si tenemos que subir un archivo hoy?",
+          "translation": "Of course! I'll send you all the link this afternoon. By the way, do you know if we have to upload a file today?",
+          "note": "<code>el enlace</code> + <code>subir un archivo</code> + <code>os</code> (<code>vosotros</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, la práctica tres. Pero entra pronto: a veces el campus virtual falla o pide otra vez la contraseña.",
+          "translation": "Yes, lab exercise three. Log in early though: sometimes the virtual campus glitches or asks for your password again.",
+          "note": "<code>la contraseña</code> — an everyday university reality."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Gracias por avisar. La práctica ya la tengo lista, así que la subo ahora desde la biblioteca.",
+          "translation": "Thanks for the heads-up. I already have the exercise ready, so I'll upload it now from the library.",
+          "note": "<code>la práctica → la tengo / la subo</code> (feminine singular)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Madrid's Ciudad Universitaria & 'Apuntes' Culture",
+        "body": "Madrid's <code>Ciudad Universitaria</code> is Spain's largest university district, home to <code>Universidad Complutense</code> (UCM). Outside every faculty you'll still find lively copy shops (<code>copisterías</code>) where students print and spiral-bind <code>los apuntes</code> ahead of exam season!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "tomar apuntes",
+      "subrayar",
+      "resumir",
+      "el resumen",
+      "el manual",
+      "el campus virtual",
+      "subir un archivo",
+      "descargar los materiales",
+      "el ordenador portátil",
+      "la carpeta",
+      "el enlace",
+      "la contraseña"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Tienes los apuntes de historia? — Sí, ___ paso ahora por correo. (los apuntes)",
+        "solution": "los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "<code>los apuntes</code> is masculine plural: choose the matching direct object pronoun.",
+        "explanation": "<code>los apuntes</code> is always replaced by <code>los</code>."
+      },
+      {
+        "prompt": "Ya he terminado el archivo PDF y ahora ___ subo al campus virtual. (el archivo)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "<code>el archivo</code> is masculine singular.",
+        "explanation": "For a masculine singular noun (<code>el archivo</code>), place <code>lo</code> before the verb."
+      },
+      {
+        "prompt": "He creado una carpeta nueva para la asignatura y ___ comparto con el grupo. (la carpeta)",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>la carpeta</code> is feminine singular.",
+        "explanation": "<code>la carpeta</code> is replaced by <code>la</code> before <code>comparto</code>."
+      },
+      {
+        "prompt": "El profesor publicó los materiales ayer; tengo que ___ hoy en mi ordenador portátil. (download them)",
+        "solution": "descargarlos",
+        "accepted": [
+          "descargarlos",
+          "descargar"
+        ],
+        "hint": "Infinitive 'to download' + pronoun <code>los</code> (for <code>los materiales</code>), attached as one word.",
+        "explanation": "<code>tengo que descargarlos</code> (or <code>los tengo que descargar</code>) means 'I have to download them'."
+      },
+      {
+        "prompt": "Antes del examen siempre prefiero ___ las ideas clave del manual con rotulador. (highlight)",
+        "solution": "subrayar",
+        "accepted": [
+          "subrayar"
+        ],
+        "hint": "Infinitive verb meaning 'to underline / highlight'.",
+        "explanation": "<code>subrayar</code> is the go-to Spanish verb for highlighting key points in a text."
+      },
+      {
+        "prompt": "No puedo entrar al campus virtual porque he olvidado mi ___. (password)",
+        "solution": "contraseña",
+        "accepted": [
+          "contraseña"
+        ],
+        "hint": "Feminine noun meaning 'password'.",
+        "explanation": "<code>la contraseña</code> is your password for an account or Wi-Fi."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I always take notes on my laptop.",
+        "solution": "Siempre tomo apuntes en mi ordenador portátil.",
+        "accepted": [
+          "Siempre tomo apuntes en mi ordenador portátil.",
+          "Yo siempre tomo apuntes en mi ordenador portátil."
+        ],
+        "hint": "<code>Siempre tomo apuntes</code> + <code>en mi ordenador portátil</code>.",
+        "explanation": "<code>tomar apuntes</code> + Spain's standard term <code>ordenador portátil</code>."
+      },
+      {
+        "prompt": "Where are the notes? I'll send them this afternoon.",
+        "solution": "¿Dónde están los apuntes? Los paso esta tarde.",
+        "accepted": [
+          "¿Dónde están los apuntes? Los paso esta tarde.",
+          "¿Dónde están los apuntes? Los voy a pasar esta tarde."
+        ],
+        "hint": "<code>los apuntes</code> (plural) → <code>están</code> and pronoun <code>los</code>.",
+        "explanation": "<code>los apuntes</code> takes plural agreement and the pronoun <code>los</code>."
+      },
+      {
+        "prompt": "I have to upload a file to the virtual campus.",
+        "solution": "Tengo que subir un archivo al campus virtual.",
+        "accepted": [
+          "Tengo que subir un archivo al campus virtual.",
+          "Tengo que subir el archivo al campus virtual."
+        ],
+        "hint": "<code>Tengo que subir un archivo</code> + <code>al campus virtual</code>.",
+        "explanation": "<code>a + el = al</code> before <code>campus virtual</code>."
+      },
+      {
+        "prompt": "I have already downloaded the materials into a new folder.",
+        "solution": "Ya he descargado los materiales en una carpeta nueva.",
+        "accepted": [
+          "Ya he descargado los materiales en una carpeta nueva.",
+          "Ya he descargado los materiales en una nueva carpeta."
+        ],
+        "hint": "<code>Ya he descargado los materiales</code> + <code>en una carpeta nueva</code>.",
+        "explanation": "<code>descargar</code> means to download from the internet onto your device."
+      },
+      {
+        "prompt": "I am going to read the textbook and summarize it.",
+        "solution": "Voy a leer el manual y voy a resumirlo.",
+        "accepted": [
+          "Voy a leer el manual y voy a resumirlo.",
+          "Voy a leer el manual y lo voy a resumir.",
+          "Voy a leer el manual y resumirlo."
+        ],
+        "hint": "<code>Voy a leer el manual</code> + <code>y voy a resumirlo / lo voy a resumir</code>.",
+        "explanation": "<code>el manual → lo</code>; the pronoun attaches to the infinitive <code>resumirlo</code> or precedes <code>voy</code>."
+      },
+      {
+        "prompt": "Can you share the link to the summary?",
+        "solution": "¿Puedes compartir el enlace del resumen?",
+        "accepted": [
+          "¿Puedes compartir el enlace del resumen?",
+          "¿Me puedes compartir el enlace del resumen?"
+        ],
+        "hint": "<code>¿Puedes compartir</code> + <code>el enlace del resumen?</code>",
+        "explanation": "<code>el enlace</code> = link, <code>el resumen</code> = summary."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Direct Object Pronouns (lo, la, los, las) in Action",
+      "items": [
+        {
+          "term": "el archivo → lo subo / voy a subirlo",
+          "meaning": "the file → I upload it / I'm going to upload it"
+        },
+        {
+          "term": "la carpeta → la comparto / puedo compartirla",
+          "meaning": "the folder → I share it / I can share it"
+        },
+        {
+          "term": "los apuntes → los paso / te los paso",
+          "meaning": "the notes → I send them / I send them to you"
+        },
+        {
+          "term": "las páginas → las subrayo / las resumo",
+          "meaning": "the pages → I highlight them / I summarize them"
+        },
+        {
+          "term": "No lo encuentro / No la tengo",
+          "meaning": "I can't find it / I don't have it (no goes before the pronoun!)"
+        },
+        {
+          "term": "Lo estoy descargando / Estoy descargándolo",
+          "meaning": "I am downloading it (written accent when attached to a gerund!)"
+        }
+      ]
+    },
+    {
+      "title": "Study, Notes & Campus Virtual",
+      "items": [
+        {
+          "term": "tomar apuntes · los apuntes",
+          "meaning": "to take notes · class notes"
+        },
+        {
+          "term": "subrayar · resumir · el resumen",
+          "meaning": "to highlight · to summarize · summary"
+        },
+        {
+          "term": "el manual · los materiales",
+          "meaning": "textbook · course materials"
+        },
+        {
+          "term": "el campus virtual · subir un archivo",
+          "meaning": "virtual campus · to upload a file"
+        },
+        {
+          "term": "descargar · compartir · el enlace",
+          "meaning": "to download · to share · link"
+        },
+        {
+          "term": "el ordenador portátil · la carpeta · la contraseña",
+          "meaning": "laptop · folder · password"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you correctly answer «¿Tienes los apuntes de hoy?» using a direct object pronoun?",
+      "options": [
+        "Sí, lo tengo en la mochila.",
+        "Sí, los tengo en la mochila.",
+        "Sí, las tengo en la mochila.",
+        "Sí, tengo los en la mochila."
+      ],
+      "answer": 1,
+      "why": "<code>los apuntes</code> is masculine plural (<code>los</code>), and the pronoun goes BEFORE the conjugated verb: <code>Sí, los tengo</code>."
+    },
+    {
+      "prompt": "Which pronoun placement is grammatically INCORRECT?",
+      "options": [
+        "Lo voy a subir esta noche.",
+        "Voy a subirlo esta noche.",
+        "No lo puedo descargar ahora.",
+        "Voy lo a subir esta noche."
+      ],
+      "answer": 3,
+      "why": "The pronoun goes either before the first verb (<code>Lo voy a subir</code>) or attached to the infinitive (<code>Voy a subirlo</code>)—never in the middle."
+    },
+    {
+      "prompt": "Which phrase means 'to upload a file from your laptop to the Campus Virtual'?",
+      "options": [
+        "descargar un archivo",
+        "subrayar un archivo",
+        "subir un archivo",
+        "resumir un archivo"
+      ],
+      "answer": 2,
+      "why": "<code>subir un archivo</code> means to upload a file, while <code>descargar</code> means to download."
+    },
+    {
+      "prompt": "What is the standard word for a laptop in Spain?",
+      "options": [
+        "el manual portátil",
+        "el ordenador portátil",
+        "la carpeta portátil",
+        "el enlace portátil"
+      ],
+      "answer": 1,
+      "why": "In Peninsular Spanish (Castellano), a computer is <code>el ordenador</code> and a laptop is <code>el ordenador portátil</code> (or <code>el portátil</code>)."
+    },
+    {
+      "prompt": "Which sentence correctly replaces «la contraseña» in a negative statement?",
+      "options": [
+        "La no recuerdo ahora.",
+        "No lo recuerdo ahora.",
+        "No la recuerdo ahora.",
+        "No recuerdo la ahora."
+      ],
+      "answer": 2,
+      "why": "<code>la contraseña</code> is feminine singular (<code>la</code>), and <code>no</code> always precedes the pronoun: <code>No la recuerdo</code>."
+    },
+    {
+      "prompt": "What does «Voy a subrayar el manual y hacer un resumen» mean?",
+      "options": [
+        "I am going to delete the textbook and change the password.",
+        "I am going to highlight the textbook and make a summary.",
+        "I am going to download the link and share the folder.",
+        "I am going to upload the presentation to the virtual campus."
+      ],
+      "answer": 1,
+      "why": "<code>subrayar</code> = highlight/underline, <code>el manual</code> = textbook, <code>hacer un resumen</code> = make a summary."
+    }
+  ],
+  "mission": {
+    "title": "My Digital Study Routine in Madrid",
+    "prompt": "<p>Write 6–7 sentences describing how you organize your class notes and work on the <code>campus virtual</code> during a semester in Madrid:</p><ol><li><strong>In class (2 sentences):</strong> explain how you take notes (<code>tomar apuntes</code>, <code>ordenador portátil</code> or a <code>carpeta</code>) and what you do with them afterward using <code>los</code>.</li><li><strong>Working with materials (2–3 sentences):</strong> describe how you download <code>los materiales</code>, highlight <code>el manual</code> (<code>subrayar</code>), and make <code>un resumen</code>, using at least two direct object pronouns (<code>lo / la / los / las</code>).</li><li><strong>Sharing & submitting (2 sentences):</strong> explain how you share a link (<code>compartir el enlace</code>) with classmates and upload an assignment (<code>subir un archivo</code>) to the <code>campus virtual</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses at least three direct object pronouns (lo / la / los / las), including at least one attached to an infinitive (e.g., subirlo, resumirlo).",
+      "Includes at least 6 lesson terms (tomar apuntes, subrayar, resumir, manual, campus virtual, subir un archivo, descargar, ordenador portátil, carpeta, enlace).",
+      "Follows Peninsular Spanish conventions (ordenador portátil, plural los apuntes).",
+      "Reads naturally and clearly at CEFR A2 level."
+    ]
+  }
+}

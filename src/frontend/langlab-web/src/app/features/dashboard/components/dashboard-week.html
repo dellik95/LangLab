@@ -21,7 +21,7 @@
         @for (bar of weeklyBars(); track bar.date) {
           <div
             class="group/bar flex flex-col items-center gap-1.5 h-full justify-end"
-            [title]="bar.date + ': ' + bar.xpEarned + ' XP · ' + bar.studyMinutes + ' ' + ('progress.minShort' | t)"
+            [title]="bar.date + ': ' + bar.xpEarned + ' XP'"
           >
             <span class="text-[10px] font-bold tabular-nums text-[var(--color-primary-on-soft)] opacity-0 group-hover/bar:opacity-100 transition-opacity leading-none">
               {{ bar.xpEarned > 0 ? bar.xpEarned : '' }}
@@ -55,7 +55,6 @@
         <thead>
           <tr>
             <th>{{ 'progress.colDate' | t }}</th>
-            <th>{{ 'progress.colMinutes' | t }}</th>
             <th>{{ 'progress.colLessons' | t }}</th>
             <th>XP</th>
           </tr>
@@ -64,7 +63,6 @@
           @for (bar of weeklyBars(); track bar.date) {
             <tr>
               <td>{{ bar.date }}</td>
-              <td>{{ bar.studyMinutes }}</td>
               <td>{{ bar.lessonsCompleted }}</td>
               <td>{{ bar.xpEarned }}</td>
             </tr>

@@ -1,18 +1,19 @@
 import { Component, computed, DestroyRef, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { SpeechService } from '../../../core/speech/speech.service';
-import { HandbookDocument, LessonProgressChangeEvent, parseProgressState } from './handbook.models';
+import {
+  HandbookDocument,
+  LessonProgressChangeEvent,
+  parseProgressState,
+} from './handbook.models';
 import { HandbookAction, prepareHandbook, score, transition } from './handbook-progress';
-import type { HandbookMode, HandbookView } from './handbook-part';
+import { HandbookMode, HandbookView } from './handbook-part';
 import { HandbookHeader } from './handbook-header';
-import { HandbookTheory } from './handbook-theory';
-import { HandbookGames } from './handbook-games';
-import { HandbookPractice } from './handbook-practice';
-import { HandbookAssessment } from './handbook-assessment';
 import { HandbookSummary } from './handbook-summary';
+import { HandbookTheory } from './handbook-theory';
 
 @Component({
   selector: 'll-lesson-handbook',
-  imports: [HandbookHeader, HandbookTheory, HandbookGames, HandbookPractice, HandbookAssessment, HandbookSummary],
+  imports: [HandbookHeader, HandbookTheory, HandbookSummary],
   templateUrl: './ui-lesson-handbook.html',
 })
 export class UiLessonHandbook {
@@ -38,9 +39,17 @@ export class UiLessonHandbook {
     return { state: parseProgressState(this.initialStateJson()), completed: this.initialCompleted() };
   });
   private readonly score = computed(() => score(this.model(), this.session()));
+  protected readonly showSummaryBanner = computed(
+    () => this.model().hb.heroLayout?.showSummaryBanner !== false,
+  );
   protected readonly view = computed<HandbookView>(() => ({
-    mode: this.mode(), lessonId: this.lessonId(), language: this.targetLanguage(), model: this.model(),
-    session: this.session(), score: this.score(), phonetics: this.phonetics(),
+    mode: this.mode(),
+    lessonId: this.lessonId(),
+    language: this.targetLanguage(),
+    model: this.model(),
+    session: this.session(),
+    score: this.score(),
+    phonetics: this.phonetics(),
   }));
 
   constructor() {

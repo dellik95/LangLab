@@ -137,10 +137,10 @@
           "
         >
           <span
-            class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-2xl font-extrabold shadow-xs"
+            class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] shadow-xs"
             aria-hidden="true"
           >
-            {{ item.icon }}
+            <ll-icon [name]="badgeIcon(item.category)" [size]="26" />
           </span>
 
           <div class="space-y-1">

@@ -1,0 +1,666 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Describe your career timeline accurately using <code>llevar + time + gerundio</code>, <code>llevar + time + sin + infinitive</code>, and <code>Presente + desde hace + time</code>.",
+    "Answer classic Spanish job-interview questions about strengths (<code>puntos fuertes</code>), areas for improvement (<code>áreas de mejora</code>), motivation, and working under pressure (<code>trabajar bajo presión</code>).",
+    "Use 15 essential interview expressions: <code>entrevista de trabajo, aportar valor, resolver problemas, proceso de selección, trayectoria profesional, encajar en el equipo</code>.",
+    "Frame weaknesses constructively using B1 discourse strategies (<code>aunque, sin embargo, actualmente estoy mejorando…</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Career Timelines: llevar + Time + gerundio & desde hace",
+      "notes": [
+        "In any Spanish interview, you will be asked how long you have been working in your field or current role. Instead of an English-style 'have been working', Spanish uses the sleek formula <mark><code>llevar + time period + gerundio</code></mark>: <code>Llevo cinco años trabajando en producto digital</code> ('I've been working in digital product for five years').",
+        "When referring to a position or location without an action verb, you can omit the <code>gerundio</code>: <code>Llevo tres años en esta empresa</code>, <code>Llevo seis meses en Barcelona</code>. To say you have NOT done something for a stretch of time, use <code>llevar + time + sin + infinitive</code>: <code>Llevo un año sin usar ese programa</code>.",
+        "An equally natural way to express an action that started in the past and continues today is <mark><code>Presente de Indicativo + desde hace + time period</code></mark>: <code>Trabajo en tecnología desde hace cinco años</code> or <code>Coordino equipos remotos desde hace dos años</code>. Notice the verb is in the present tense, not the past!",
+        "When naming a specific starting point (a year, month, or date), drop <code>hace</code> and use plain <code>desde</code>: <code>Trabajo en Barcelona desde 2022</code> / <code>desde marzo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Duration Formula",
+            "Use Case (EN)",
+            "Sample IPA (es-ES)",
+            "Interview Example (ES)"
+          ],
+          "rows": [
+            [
+              "llevar + time + gerundio",
+              "ongoing action up to now",
+              "/ˈʎeβo ˈθinko ˈaɲos tɾaβaˈxando/",
+              "Llevo cinco años trabajando en desarrollo web."
+            ],
+            [
+              "llevar + time + en / como",
+              "tenure in a company / role",
+              "/ˈʎeβo ˈtɾes ˈaɲos ˈkomo ˈxefe/",
+              "Llevo tres años como responsable de operaciones."
+            ],
+            [
+              "llevar + time + sin + inf.",
+              "ongoing time without doing X",
+              "/ˈʎeβo ˈðos ˈmeses sim bjaˈxaɾ/",
+              "Llevo dos meses sin cambiar de proyecto."
+            ],
+            [
+              "Presente + desde hace + time",
+              "synonym focusing on the verb",
+              "/tɾaˈβaxo ˈðesðe ˈaθe ˈtɾes ˈaɲos/",
+              "Resuelvo incidencias técnicas desde hace tres años."
+            ],
+            [
+              "Presente + desde + date",
+              "specific starting point",
+              "/biˈβimos en baɾθeˈlona ˈðesðe ˈðos ˈmil βejntiˈðos/",
+              "Colaboro con clientes europeos desde 2022."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Llevo cuatro años gestionando proyectos tecnológicos en el distrito 22@ de Barcelona.",
+          "I've been managing tech projects in Barcelona's 22@ district for four years.",
+          "",
+          "/ˈʎeβo ˈkwatɾo ˈaɲos xestjoˈnando pɾoˈʝektos teknoˈloxikos en el disˈtɾito βejntiˈðos aˈroβa ðe βaɾθeˈlona/"
+        ],
+        [
+          "Trabajo bajo presión desde hace varios años y sé mantener la calma.",
+          "I have worked under pressure for several years and know how to stay calm.",
+          "",
+          "/tɾaˈβaxo ˈβaxo pɾeˈsjon ˈdesðe ˈaθe ˈβaɾjos ˈaɲos i ˈse manteˈneɾ la ˈkalma/"
+        ],
+        [
+          "Llevo varios meses buscando un reto profesional en el que pueda aportar valor.",
+          "I've been looking for several months for a career challenge where I can add value.",
+          "",
+          "/ˈʎeβo ˈβaɾjos ˈmeses βusˈkando un ˈreto pɾofesjoˈnal en el ke ˈpweða apoɾˈtaɾ βaˈloɾ/"
+        ],
+        [
+          "¿Cuánto tiempo llevas trabajando con equipos multidisciplinares?",
+          "How long have you been working with cross-functional teams?",
+          "",
+          "/ˈkwanto ˈtjempo ˈʎeβas tɾaβaˈxando kon eˈkipos multisθipliˈnaɾes/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Mix «llevar» and «desde hace» in One Sentence!",
+        "body": "A classic B1 slip is combining both formulas: <mark>NEVER</mark> say <code>Llevo trabajando desde hace tres años</code>! Pick one or the other: <code>Llevo tres años trabajando</code> OR <code>Trabajo desde hace tres años</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Job interview in Barcelona's 22@ innovation district: presenting your career timeline and strengths.",
+        "altText": "Illustration for job interview lesson in Barcelona"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Handling Tough Interview Questions at CEFR B1",
+      "notes": [
+        "Spanish interviewers value candor, structure, and concrete proof. When asked about your <code>puntos fuertes</code> (strengths), skip empty clichés like 'I'm a perfectionist.' Instead, pair the strength with evidence: <code>Uno de mis puntos fuertes es resolver problemas complejos; por ejemplo, el año pasado…</code>",
+        "The trickiest question is about <code>áreas de mejora</code> (areas for improvement). The winning B1 formula has two parts: (1) honestly name a real, coachable habit (<code>A veces me cuesta delegar tareas…</code>); (2) explain the concrete action you are already taking (<code>sin embargo, últimamente estoy aplicando herramientas de seguimiento…</code>).",
+        "Always connect your skills to how you will <code>aportar valor</code> (add value) and <code>encajar en el equipo</code> (fit into the team). In Spain, team chemistry (<code>buen ambiente laboral</code> and <code>trabajo en equipo</code>) carries major weight in the final <code>proceso de selección</code> decision.",
+        "Watch register cues: in Barcelona startups and tech firms, interviewers usually switch to informal <code>tú</code> right away (<code>¿Te importa si nos tuteamos?</code>), whereas traditional corporations or public institutions may start with formal <code>usted</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Interviewer Question (ES)",
+            "Answer Strategy (EN)",
+            "Ready B1 Model (ES)"
+          ],
+          "rows": [
+            [
+              "Háblame de tu trayectoria profesional.",
+              "timeline + llevar / desde hace",
+              "Llevo seis años trabajando en producto y he liderado dos lanzamientos."
+            ],
+            [
+              "¿Cuáles son tus puntos fuertes?",
+              "strength + concrete proof",
+              "Destaco por mi capacidad para resolver problemas y trabajar bajo presión."
+            ],
+            [
+              "¿Qué áreas de mejora tienes?",
+              "honesty + action plan (sin embargo)",
+              "Antes me costaba hablar en público; sin embargo, ahora doy presentaciones cada mes."
+            ],
+            [
+              "¿Qué puedes aportar a la empresa?",
+              "value + adaptability",
+              "Puedo aportar valor gracias a mi experiencia internacional y mi facilidad para adaptarme al cambio."
+            ],
+            [
+              "¿Por qué te interesa este reto?",
+              "motivation + team fit",
+              "Mi principal motivación es encajar en un equipo innovador y seguir creciendo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aunque trabajar bajo presión nunca es fácil, he aprendido a priorizar las tareas críticas.",
+          "Although working under pressure is never easy, I have learned to prioritize critical tasks.",
+          "",
+          "/ˈawnke tɾaβaˈxaɾ ˈβaxo pɾeˈsjon ˈnunka ˈes ˈfaθil | ˈe apɾenˈdiðo a pɾjoɾiˈθaɾ las taˈɾeas ˈkɾitikas/"
+        ],
+        [
+          "Lo que más destaca de mi trayectoria profesional es mi capacidad de adaptación al cambio.",
+          "What stands out most in my career path is my ability to adapt to change.",
+          "",
+          "/lo ke ˈmas desˈtaka ðe mi tɾaʝekˈtoɾja pɾofesjoˈnal ˈes mi kapaθiˈðað ðe aðaptaˈθjon al ˈkambjo/"
+        ],
+        [
+          "Me ilusiona este proceso de selección porque valoro muchísimo el trabajo en equipo.",
+          "I'm excited about this hiring process because I deeply value teamwork.",
+          "",
+          "/me iluˈsjona ˈeste pɾoˈθeso ðe selekˈθjon ˈpoɾke βaˈloɾo muˈtʃisimo el tɾaˈβaxo en eˈkipo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's Go-To Phrase for Switching to 'tú': «tutearse»",
+        "body": "At the start of an interview in Spain, you will often hear the warm icebreaker: <code>¿Nos tuteamos?</code> or <code>¿Te importa si te tuteo?</code> ('Shall we use tú with each other?'). The most natural reply is: <code>¡Por supuesto, sin problema!</code> ('Of course, no problem!')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Expressions for Job Interviews in Spain",
+      "notes": [
+        "These 15 terms and verb collocations equip you to speak naturally and persuasively in a B1-level job interview.",
+        "Note the stem change <code>o → ue</code> in <code>resolver</code> (<code>resuelvo</code>) and the fixed prepositions in <code>adaptarse al cambio</code> and <code>encajar en el equipo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la entrevista de trabajo",
+              "job interview",
+              "noun phrase (f.)",
+              "/la entɾeˈβista ðe tɾaˈβaxo/",
+              "Mañana tengo una entrevista de trabajo en Barcelona."
+            ],
+            [
+              "los puntos fuertes",
+              "strengths",
+              "noun phrase (m. pl.)",
+              "/los ˈpuntos ˈfweɾtes/",
+              "Mis puntos fuertes son la organización y la empatía."
+            ],
+            [
+              "las áreas de mejora",
+              "areas for improvement",
+              "noun phrase (f. pl.)",
+              "/las ˈaɾeas ðe meˈxoɾa/",
+              "Conviene preparar dos áreas de mejora con ejemplos."
+            ],
+            [
+              "aportar valor",
+              "to add value",
+              "verb phrase",
+              "/apoɾˈtaɾ βaˈloɾ/",
+              "Creo que puedo aportar valor desde el primer trimestre."
+            ],
+            [
+              "trabajar bajo presión",
+              "to work under pressure",
+              "verb phrase",
+              "/tɾaβaˈxaɾ ˈβaxo pɾeˈsjon/",
+              "En logística aprendí a trabajar bajo presión."
+            ],
+            [
+              "resolver problemas",
+              "to solve problems",
+              "verb phrase",
+              "/resolˈβeɾ pɾoˈβlemas/",
+              "Me motiva resolver problemas técnicos complejos."
+            ],
+            [
+              "el proceso de selección",
+              "hiring / selection process",
+              "noun phrase (m.)",
+              "/el pɾoˈθeso ðe selekˈθjon/",
+              "El proceso de selección consta de tres entrevistas."
+            ],
+            [
+              "el candidato / la candidata",
+              "candidate",
+              "noun (m./f.)",
+              "/el kandiˈðato/ · /la kandiˈðata/",
+              "Buscamos una candidata con perfil analítico."
+            ],
+            [
+              "la trayectoria profesional",
+              "career path / background",
+              "noun phrase (f.)",
+              "/la tɾaʝekˈtoɾja pɾofesjoˈnal/",
+              "¿Puedes resumir brevemente tu trayectoria profesional?"
+            ],
+            [
+              "el reto profesional",
+              "professional challenge",
+              "noun phrase (m.)",
+              "/el ˈreto pɾofesjoˈnal/",
+              "Este puesto supone un gran reto profesional para mí."
+            ],
+            [
+              "adaptarse al cambio",
+              "to adapt to change",
+              "verb phrase",
+              "/aðapˈtaɾse al ˈkambjo/",
+              "En una startup es esencial adaptarse al cambio."
+            ],
+            [
+              "la motivación",
+              "motivation",
+              "noun (f.)",
+              "/la motiβaˈθjon/",
+              "Su motivación convenció al director de producto."
+            ],
+            [
+              "destacar",
+              "to highlight / stand out",
+              "verb (-ar)",
+              "/destaˈkaɾ/",
+              "Me gustaría destacar mi experiencia con clientes B2B."
+            ],
+            [
+              "el trabajo en equipo",
+              "teamwork",
+              "noun phrase (m.)",
+              "/el tɾaˈβaxo en eˈkipo/",
+              "Aquí el trabajo en equipo es la base de cada proyecto."
+            ],
+            [
+              "encajar en el equipo",
+              "to fit into the team",
+              "verb phrase",
+              "/enkaˈxaɾ en el eˈkipo/",
+              "Tu perfil encaja perfectamente en el equipo de datos."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The Power of «encajar» in Spanish Interviews",
+        "body": "The verb <code>encajar</code> literally means 'to fit together like puzzle pieces.' You will hear it constantly in Spanish recruiting: <code>encajar en el equipo</code> (to fit into the team), <code>encajar con el puesto</code> (to fit the role), and <code>encajar con la cultura de empresa</code> (to match the company culture)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Final-Round Interview at a Tech Office in 22@ (Barcelona)",
+      "notes": [
+        "Maksym is attending a second-round interview with department lead Laura at a tech company in Barcelona's 22@ district. Notice how he weaves <code>llevar + gerundio</code>, <code>desde hace</code>, and structured B1 answers together."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura",
+          "target": "Buenos días, Maksym. Gracias por venir a nuestra oficina de Barcelona. ¿Te importa si nos tuteamos durante la entrevista de trabajo?",
+          "translation": "Good morning, Maksym. Thanks for coming to our Barcelona office. Do you mind if we use tú during the job interview?",
+          "note": "Typical Barcelona switch to <code>tú</code> (<code>tutearse</code>) + <code>entrevista de trabajo</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Por supuesto, sin problema! Encantado de conocerte, Laura. Me alegra mucho avanzar en el proceso de selección.",
+          "translation": "Of course, no problem at all! Nice to meet you, Laura. I'm really glad to move forward in the hiring process.",
+          "note": "<code>proceso de selección</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Para empezar, cuéntame un poco tu trayectoria profesional. ¿Cuánto tiempo llevas trabajando en gestión de operaciones?",
+          "translation": "To start, tell me a bit about your career path. How long have you been working in operations management?",
+          "note": "Question <code>¿Cuánto tiempo llevas trabajando…?</code> + <code>trayectoria profesional</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Llevo cinco años trabajando en operaciones digitales, y coordino equipos internacionales desde hace tres años. Ahora busco un nuevo reto profesional.",
+          "translation": "I've been working in digital operations for five years, and I've been coordinating international teams for three years. Now I'm looking for a new career challenge.",
+          "note": "Both duration patterns side by side: <code>llevo cinco años trabajando</code> and <code>desde hace tres años</code> + <code>reto profesional</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Muy interesante. Como candidato, ¿cuáles dirías que son tus principales puntos fuertes?",
+          "translation": "Very interesting. As a candidate, what would you say are your main strengths?",
+          "note": "<code>candidato</code> + <code>puntos fuertes</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Me gustaría destacar mi capacidad para resolver problemas con rapidez y trabajar bajo presión. Además, me adapto al cambio con mucha facilidad.",
+          "translation": "I'd like to highlight my ability to solve problems quickly and work under pressure. In addition, I adapt to change very easily.",
+          "note": "<code>destacar, resolver problemas, trabajar bajo presión, adaptarse al cambio</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Genial. Y si hablamos de áreas de mejora, ¿qué aspecto estás trabajando actualmente?",
+          "translation": "Great. And speaking of areas for improvement, what aspect are you actively working on right now?",
+          "note": "<code>áreas de mejora</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Antes tendía a revisar cada detalle por mi cuenta; sin embargo, llevo un año delegando más y confiando plenamente en el trabajo en equipo.",
+          "translation": "In the past I tended to check every detail myself; however, for a year now I've been delegating more and fully trusting teamwork.",
+          "note": "Contrast <code>sin embargo</code> + <code>llevo un año delegando</code> + <code>trabajo en equipo</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Eso muestra mucha madurez. Por último, ¿qué motivación te impulsa a unirte a nosotros y cómo crees que puedes aportar valor?",
+          "translation": "That shows real maturity. Finally, what motivates you to join us, and how do you think you can add value?",
+          "note": "<code>motivación</code> + <code>aportar valor</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Admiro vuestro producto y creo que puedo encajar en el equipo desde la primera semana aportando procesos claros y experiencia en Europa.",
+          "translation": "I admire your product and believe I can fit into the team from week one by bringing clear processes and European experience.",
+          "note": "Peninsular <code>vuestro</code> (your team/company) + <code>encajar en el equipo</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Barcelona & the 22@ Innovation District (Poblenou)",
+        "body": "The <code>22@</code> district in Poblenou is Barcelona's tech heartbeat, where historic textile factories were transformed into offices for international startups, design studios, and R&D hubs. Workplace culture here is collaborative and flat: interviews almost always switch to <code>tú</code>, initiative and cultural agility are prized, and Spanish and English thrive alongside Catalan."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la entrevista de trabajo",
+      "los puntos fuertes",
+      "las áreas de mejora",
+      "aportar valor",
+      "trabajar bajo presión",
+      "resolver problemas",
+      "el proceso de selección",
+      "la trayectoria profesional",
+      "adaptarse al cambio",
+      "encajar en el equipo",
+      "llevar + tiempo + gerundio",
+      "desde hace + tiempo"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ cuatro años trabajando en el sector tecnológico en Barcelona. (yo, llevar)",
+        "solution": "Llevo",
+        "accepted": [
+          "Llevo",
+          "llevo"
+        ],
+        "hint": "Duration formula: <code>llevar</code> (<code>yo</code>) + time + <code>gerundio</code>.",
+        "explanation": "First-person singular: <code>Llevo cuatro años trabajando…</code>"
+      },
+      {
+        "prompt": "Llevo dos años ___ equipos internacionales de diseño y producto. (coordinar — gerundio)",
+        "solution": "coordinando",
+        "accepted": [
+          "coordinando"
+        ],
+        "hint": "After <code>llevar + time</code>, use the <code>gerundio</code> (<code>-ar → -ando</code>).",
+        "explanation": "The gerund of <code>coordinar</code> is <code>coordinando</code>."
+      },
+      {
+        "prompt": "Colaboro con clientes españoles ___ hace tres años. (preposition for duration)",
+        "solution": "desde",
+        "accepted": [
+          "desde"
+        ],
+        "hint": "Fixed pattern: <code>Presente + ___ hace + time period</code>.",
+        "explanation": "Full expression: <code>desde hace tres años</code> ('for three years')."
+      },
+      {
+        "prompt": "Uno de mis principales ___ fuertes es la capacidad para resolver problemas. (plural noun)",
+        "solution": "puntos",
+        "accepted": [
+          "puntos"
+        ],
+        "hint": "Spanish phrase for 'strengths': <code>los ___ fuertes</code>.",
+        "explanation": "<code>Los puntos fuertes</code> = strengths; the opposite is <code>las áreas de mejora</code>."
+      },
+      {
+        "prompt": "Creo que puedo ___ valor al proyecto gracias a mi trayectoria profesional. (infinitive)",
+        "solution": "aportar",
+        "accepted": [
+          "aportar"
+        ],
+        "hint": "Key interview collocation for 'to add value': <code>___ valor</code>.",
+        "explanation": "<code>Aportar valor</code> is a staple B1 interview phrase."
+      },
+      {
+        "prompt": "Llevo seis meses ___ hacer una entrevista de trabajo en español. (negative preposition: 'without')",
+        "solution": "sin",
+        "accepted": [
+          "sin"
+        ],
+        "hint": "Negative duration pattern: <code>llevar + time + ___ + infinitive</code>.",
+        "explanation": "<code>Llevo seis meses sin hacer…</code> means 'I haven't done… for six months.'"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I have been working on international projects for five years.",
+        "solution": "Llevo cinco años trabajando en proyectos internacionales.",
+        "accepted": [
+          "Llevo cinco años trabajando en proyectos internacionales.",
+          "Trabajo en proyectos internacionales desde hace cinco años."
+        ],
+        "hint": "<code>Llevo cinco años trabajando…</code> or <code>Trabajo … desde hace cinco años</code>.",
+        "explanation": "Both patterns express an ongoing career span naturally in Spanish."
+      },
+      {
+        "prompt": "I have lived in Barcelona for two years.",
+        "solution": "Vivo en Barcelona desde hace dos años.",
+        "accepted": [
+          "Vivo en Barcelona desde hace dos años.",
+          "Llevo dos años viviendo en Barcelona.",
+          "Llevo dos años en Barcelona."
+        ],
+        "hint": "<code>Vivo … desde hace dos años</code> or <code>Llevo dos años viviendo…</code>",
+        "explanation": "Remember never to blend both structures into one clause!"
+      },
+      {
+        "prompt": "My strengths are working under pressure and solving problems.",
+        "solution": "Mis puntos fuertes son trabajar bajo presión y resolver problemas.",
+        "accepted": [
+          "Mis puntos fuertes son trabajar bajo presión y resolver problemas.",
+          "Mis puntos fuertes son saber trabajar bajo presión y resolver problemas."
+        ],
+        "hint": "<code>puntos fuertes</code> + <code>trabajar bajo presión</code> + <code>resolver problemas</code>.",
+        "explanation": "A crisp, confident answer to the most common interview question."
+      },
+      {
+        "prompt": "I want to highlight my motivation and my ability to adapt to change.",
+        "solution": "Quiero destacar mi motivación y mi capacidad para adaptarse al cambio.",
+        "accepted": [
+          "Quiero destacar mi motivación y mi capacidad para adaptarse al cambio.",
+          "Quiero destacar mi motivación y mi capacidad de adaptarme al cambio.",
+          "Quiero destacar mi motivación y mi capacidad para adaptarme al cambio."
+        ],
+        "hint": "<code>destacar</code> + <code>motivación</code> + <code>adaptarse al cambio</code>.",
+        "explanation": "<code>Destacar</code> and <code>adaptarse al cambio</code> are high-value interview collocations."
+      },
+      {
+        "prompt": "Before I used to be afraid to delegate; however, now I value teamwork.",
+        "solution": "Antes temía delegar; sin embargo, ahora valoro el trabajo en equipo.",
+        "accepted": [
+          "Antes temía delegar; sin embargo, ahora valoro el trabajo en equipo.",
+          "Antes tenía miedo de delegar; sin embargo, ahora valoro el trabajo en equipo."
+        ],
+        "hint": "Use <code>sin embargo</code> and <code>el trabajo en equipo</code>.",
+        "explanation": "Model B1 strategy for <code>áreas de mejora</code>: past habit + current growth."
+      },
+      {
+        "prompt": "This candidate will fit perfectly into the team and add value.",
+        "solution": "Esta candidata encajará perfectamente en el equipo y aportará valor.",
+        "accepted": [
+          "Esta candidata encajará perfectamente en el equipo y aportará valor.",
+          "Esta candidata va a encajar perfectamente en el equipo y va a aportar valor."
+        ],
+        "hint": "<code>encajar en el equipo</code> + <code>aportar valor</code>.",
+        "explanation": "Natural pairing of <code>encajar en el equipo</code> and <code>aportar valor</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Career Timeline Formulas",
+      "items": [
+        {
+          "term": "llevar + tiempo + gerundio",
+          "meaning": "to have been doing X for [time] (Llevo tres años trabajando…)"
+        },
+        {
+          "term": "llevar + tiempo + sin + infinitivo",
+          "meaning": "to not have done X for [time] (Llevo un año sin programar)"
+        },
+        {
+          "term": "Presente + desde hace + tiempo",
+          "meaning": "to have been doing X for [time] (Trabajo aquí desde hace dos años)"
+        },
+        {
+          "term": "Presente + desde + fecha",
+          "meaning": "since a specific date (Vivo en España desde 2023)"
+        },
+        {
+          "term": "¿Cuánto tiempo llevas + gerundio?",
+          "meaning": "How long have you been doing…?"
+        },
+        {
+          "term": "¿Nos tuteamos?",
+          "meaning": "Shall we use informal 'tú' with each other?"
+        }
+      ]
+    },
+    {
+      "title": "Key Interview Expressions (B1)",
+      "items": [
+        {
+          "term": "la entrevista de trabajo / el proceso de selección",
+          "meaning": "job interview / hiring process"
+        },
+        {
+          "term": "los puntos fuertes / las áreas de mejora",
+          "meaning": "strengths / areas for improvement"
+        },
+        {
+          "term": "aportar valor / resolver problemas",
+          "meaning": "to add value / to solve problems"
+        },
+        {
+          "term": "trabajar bajo presión / adaptarse al cambio",
+          "meaning": "to work under pressure / to adapt to change"
+        },
+        {
+          "term": "la trayectoria profesional / el reto profesional",
+          "meaning": "career path / professional challenge"
+        },
+        {
+          "term": "el trabajo en equipo / encajar en el equipo",
+          "meaning": "teamwork / to fit into the team"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the ONLY grammatically correct sentence about work tenure:",
+      "options": [
+        "Llevo trabajando desde hace cuatro años en marketing.",
+        "Llevo cuatro años trabajando en marketing.",
+        "Llevo cuatro años trabajar en marketing.",
+        "He trabajado desde hace cuatro años en marketing."
+      ],
+      "answer": 1,
+      "why": "The structure <code>llevar + time + gerundio</code> never mixes with <code>desde hace</code> and requires a gerund (<code>trabajando</code>): <code>Llevo cuatro años trabajando</code>."
+    },
+    {
+      "prompt": "How do you correctly say 'I have worked at this company since 2021'?",
+      "options": [
+        "Trabajo en esta empresa desde hace 2021.",
+        "Llevo 2021 trabajando en esta empresa.",
+        "Trabajo en esta empresa desde 2021.",
+        "Trabajé en esta empresa desde hace 2021."
+      ],
+      "answer": 2,
+      "why": "Before a specific year or date, use plain <code>desde</code> (without <code>hace</code>) paired with the present tense: <code>Trabajo … desde 2021</code>."
+    },
+    {
+      "prompt": "What does «Llevo dos meses sin usar Excel» mean?",
+      "options": [
+        "I have been using Excel for two months.",
+        "I haven't used Excel for two months.",
+        "I learned Excel two months ago.",
+        "I will use Excel in two months."
+      ],
+      "answer": 1,
+      "why": "The formula <code>llevar + time + sin + infinitive</code> expresses how long an action has NOT happened up to now."
+    },
+    {
+      "prompt": "Which response sounds most professional when asked about your «áreas de mejora»?",
+      "options": [
+        "No tengo ninguna área de mejora.",
+        "No me gusta el trabajo en equipo.",
+        "A veces me cuesta delegar; sin embargo, llevo meses mejorando con herramientas compartidas.",
+        "Nunca puedo trabajar bajo presión."
+      ],
+      "answer": 2,
+      "why": "Spanish recruiters appreciate self-awareness: naming a real coachable area paired with concrete steps you are already taking."
+    },
+    {
+      "prompt": "Select the right preposition: «Creo que tu experiencia encaja perfectamente ___ nuestro equipo».",
+      "options": [
+        "en",
+        "por",
+        "desde",
+        "bajo"
+      ],
+      "answer": 0,
+      "why": "The fixed Spanish collocation is <code>encajar en el equipo</code> ('to fit into the team')."
+    },
+    {
+      "prompt": "What is a Barcelona recruiter asking when they say «¿Te importa si nos tuteamos?»?",
+      "options": [
+        "Can we move the interview to tomorrow?",
+        "Do you mind if we use informal 'tú' with each other?",
+        "Do you have teamwork experience?",
+        "Can you share your salary expectations?"
+      ],
+      "answer": 1,
+      "why": "<code>Tutearse</code> means addressing each other as <code>tú</code>—a very common friendly opening in Spain's interviews."
+    }
+  ],
+  "mission": {
+    "title": "Mock Interview: My Elevator Pitch for a Barcelona Company",
+    "prompt": "<p>Prepare a structured interview answer (8–10 sentences) as if speaking with a hiring manager in Barcelona:</p><ol><li><strong>Career timeline (2–3 sentences):</strong> use BOTH <code>llevar + time + gerundio</code> and <code>Presente + desde hace</code> to summarize your <code>trayectoria profesional</code>.</li><li><strong>Strengths (2 sentences):</strong> highlight 2 <code>puntos fuertes</code> using expressions like <code>resolver problemas</code>, <code>trabajar bajo presión</code>, or <code>adaptarse al cambio</code>.</li><li><strong>Area for improvement (2 sentences):</strong> frame one <code>área de mejora</code> tactfully using <code>sin embargo</code> to describe how you are improving it.</li><li><strong>Motivation & value (2 sentences):</strong> explain your <code>motivación</code>, how you can <code>aportar valor</code>, and why you will <code>encajar en el equipo</code>.</li></ol>",
+    "criteria": [
+      "Accurately uses both duration structures ('llevar + tiempo + gerundio' and 'desde hace') without mixing them.",
+      "Presents strengths clearly and frames an area for improvement diplomatically using 'sin embargo' or 'aunque'.",
+      "Includes at least 6 lesson expressions (trayectoria profesional, puntos fuertes, áreas de mejora, aportar valor, encajar en el equipo, etc.).",
+      "Maintains a natural, confident B1 Spanish interview tone."
+    ]
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Participate actively in Spanish university classes: ask for repetition (<code>¿Puede repetir eso, por favor?</code>) and clarify doubts (<code>No me queda claro</code>).",
+    "Use the polite <code>Condicional Simple</code> (<code>¿Podría explicar…?</code>, <code>¿Podría dar un ejemplo?</code>, <code>Me gustaría preguntar…</code>) when addressing professors.",
+    "Ask accurately about meaning, spelling, and pronunciation: <code>¿Qué significa…?</code>, <code>¿Cómo se escribe…?</code>, <code>¿Cómo se pronuncia…?</code>.",
+    "Use essential classroom vocabulary: <code>duda, ejemplo, significado, pizarra, explicar, aclarar, repetir, despacio</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite Condicional Simple in Class: ¿Podría…? & Me gustaría…",
+      "notes": [
+        "Professors at Spanish universities appreciate engaged students who raise their hand (<code>levantar la mano</code>) and ask questions during lectures or seminars. To sound both polite and academic, reach for the <code>Condicional Simple</code>!",
+        "The <code>Condicional Simple</code> adds the same endings (<code>-ía, -ías, -ía, -íamos, -íais, -ían</code>) directly to the full infinitive: <code>hablar → hablaría</code>, <code>explicar → explicaría</code>, <code>gustar → gustaría</code>. Every single form carries a written accent on the <code>í</code>!",
+        "Your #1 irregular verb in class is <code>poder</code> (shortened stem <code>podr-</code>): <code>yo podría, tú podrías, usted podría, nosotros podríamos, vosotros podríais, ustedes podrían</code>. Asking <code>¿Podría + infinitive?</code> is the gold standard for polite requests to a professor: <code>¿Podría repetir eso, por favor?</code>, <code>¿Podría dar un ejemplo?</code>.",
+        "To introduce your own question smoothly, pair <code>Me gustaría + infinitive</code> ('I would like to…'): <code>Me gustaría aclarar una duda sobre el ejercicio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "Conditional Stem",
+            "tú / usted",
+            "Classroom Example (ES)"
+          ],
+          "rows": [
+            [
+              "poder (irreg.)",
+              "podr-",
+              "podrías / podría",
+              "¿Podría dar un ejemplo más concreto, por favor?"
+            ],
+            [
+              "gustar (me)",
+              "gustar-",
+              "me gustaría",
+              "Me gustaría hacer una pregunta sobre este tema."
+            ],
+            [
+              "repetir",
+              "repetir-",
+              "repetirías / repetiría",
+              "¿Repetiría la última frase más despacio, por favor?"
+            ],
+            [
+              "explicar",
+              "explicar-",
+              "explicarías / explicaría",
+              "¿Me explicaría otra vez la diferencia entre por y para?"
+            ],
+            [
+              "escribir",
+              "escribir-",
+              "escribirías / escribiría",
+              "¿Podría escribir esa palabra en la pizarra?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, profesor, ¿podría repetir eso más despacio, por favor?",
+          "Excuse me, professor, could you repeat that more slowly, please?",
+          "",
+          "/peɾˈðone pɾofeˈsoɾ poˈðɾia repeˈtiɾ ˈeso ˈmas desˈpaθjo poɾ faˈβoɾ/"
+        ],
+        [
+          "Disculpe, no me queda claro este concepto. ¿Podría dar un ejemplo?",
+          "Excuse me, this concept isn't clear to me. Could you give an example?",
+          "",
+          "/disˈkulpe ˈno me ˈkeða ˈklaɾo ˈeste konˈθepto poˈðɾia ˈðaɾ un eˈxemplo/"
+        ],
+        [
+          "Me gustaría preguntar qué significa esta palabra en el texto.",
+          "I would like to ask what this word means in the text.",
+          "",
+          "/me ɣustaˈɾia pɾeɣunˈtaɾ ˈke siɣniˈfika ˈesta paˈlaβɾa en el ˈteksto/"
+        ],
+        [
+          "¿Podría escribir el término en la pizarra para copiarlo bien?",
+          "Could you write the term on the board so I can copy it accurately?",
+          "",
+          "/poˈðɾia eskɾiˈβiɾ el ˈteɾmino en la piˈθara ˈpaɾa koˈpjaɾlo ˈβjen/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Skip Blunt 'No entiendo nada'!",
+        "body": "Saying <code>No entiendo nada</code> ('I don't understand anything') sounds overly abrupt and discouraged. Instead, sound confident and academic with <code>No me queda claro este punto</code> ('This point isn't clear to me') or <code>Tengo una duda sobre…</code> ('I have a question about…')."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "University of Granada: asking questions in a seminar, requesting examples, and clarifying terms.",
+        "altText": "Illustration for classroom questions and clarifying in Granada"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Classroom Survival Kit: Repeating, Clarifying & Checking Understanding",
+      "notes": [
+        "To keep up when a Spanish lecturer speaks fast, keep four phrase groups at your fingertips: 1) asking to repeat or slow down; 2) asking about meaning and spelling; 3) flagging a doubt; 4) checking your understanding.",
+        "Notice impersonal <code>se</code> in language questions: <code>¿Cómo se escribe…?</code> ('How is … spelled?'), <code>¿Cómo se pronuncia…?</code> ('How is … pronounced?'), <code>¿Cómo se dice … en español?</code> ('How do you say … in Spanish?'). By contrast, ask about meaning WITHOUT <code>se</code>: <code>¿Qué significa esta expresión?</code>!",
+        "A high-value A2 expression is <code>quedar claro</code> ('to be/become clear'). It works like <code>gustar</code>: singular <code>No me queda claro este punto</code> vs. plural <code>No me quedan claros los ejemplos</code>. Once it clicks, reply: <code>¡Ahora sí, me queda clarísimo!</code>",
+        "Notice how Spanish distinguishes <code>una pregunta</code> (a question) from <code>una duda</code> (a doubt / something unclear): professors routinely wrap up a topic by asking <code>¿Tenéis alguna duda?</code> ('Do you all have any questions/doubts?')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Classroom Situation",
+            "Natural Spanish Phrase (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "Professor speaks fast",
+              "¿Puede hablar un poco más despacio, por favor?",
+              "Can you speak a little more slowly, please?"
+            ],
+            [
+              "Missed a sentence",
+              "¿Puede repetir eso, por favor?",
+              "Can you repeat that, please?"
+            ],
+            [
+              "Unknown word",
+              "¿Qué significa «convocatoria»? ¿Cómo se escribe?",
+              "What does 'convocatoria' mean? How is it spelled?"
+            ],
+            [
+              "Unclear rule",
+              "No me queda claro este punto. ¿Podría dar un ejemplo?",
+              "This point isn't clear to me. Could you give an example?"
+            ],
+            [
+              "Checking comprehension",
+              "Entonces, ¿quiere decir que esto entra en el examen?",
+              "So, do you mean this will be on the exam?"
+            ],
+            [
+              "Now it makes sense",
+              "¡Perfecto, ahora sí me queda claro! Muchas gracias.",
+              "Perfect, now it's really clear to me! Thank you."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis alguna duda antes de pasar al siguiente tema?",
+          "Do you all have any questions before we move on to the next topic?",
+          "",
+          "/teˈnejs alˈɣuna ˈðuða ˈantes de paˈsaɾ al siˈɣjente ˈtema/"
+        ],
+        [
+          "Disculpe, ¿cómo se pronuncia el nombre de este autor?",
+          "Excuse me, how is this author's name pronounced?",
+          "",
+          "/disˈkulpe ˈkomo se pɾoˈnunθja el ˈnombɾe ðe ˈeste awˈtoɾ/"
+        ],
+        [
+          "Ahora me queda mucho más claro gracias a su ejemplo.",
+          "Now it's much clearer to me thanks to your example.",
+          "",
+          "/aˈoɾa me ˈkeða ˈmutʃo ˈmas ˈklaɾo ˈɣɾaθjas a su eˈxemplo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Querer decir' — Confirming What Someone Means",
+        "body": "<code>Querer decir</code> means 'to mean': <code>¿Qué quiere decir esta frase?</code> or <code>¿Quiere decir que lo entregamos el lunes?</code>—an indispensable way to double-check assignment instructions!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Classroom Questions & Clarifying",
+      "notes": [
+        "Master these 15 core classroom words and expressions so you can jump into any Spanish lecture or seminar with confidence.",
+        "Pay attention to Spain's <code>/θ/</code> in <code>pizarra</code>, <code>despacio</code>, and <code>pronunciar</code>, plus the stem change <code>e → i</code> in <code>repetir</code> (<code>repito, repites, repite</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "repetir",
+              "to repeat (e → i)",
+              "verb (-ir)",
+              "/repeˈtiɾ/",
+              "¿Puede repetir eso, por favor?"
+            ],
+            [
+              "significar",
+              "to mean",
+              "verb (-ar)",
+              "/siɣnifiˈkaɾ/",
+              "¿Qué significa esta palabra en español?"
+            ],
+            [
+              "quedar claro",
+              "to be / become clear",
+              "verb phrase",
+              "/keˈðaɾ ˈklaɾo/",
+              "No me queda claro el segundo apartado."
+            ],
+            [
+              "dar un ejemplo",
+              "to give an example",
+              "verb phrase",
+              "/ˈdaɾ un eˈxemplo/",
+              "¿Podría dar un ejemplo más sencillo?"
+            ],
+            [
+              "la duda",
+              "doubt, question (about something unclear)",
+              "noun (f.)",
+              "/la ˈðuða/",
+              "Profesor, tengo una duda sobre el ejercicio."
+            ],
+            [
+              "aclarar",
+              "to clarify, clear up",
+              "verb (-ar)",
+              "/aklaˈɾaɾ/",
+              "¿Podría aclarar esta regla, por favor?"
+            ],
+            [
+              "explicar",
+              "to explain",
+              "verb (-ar)",
+              "/ekspliˈkaɾ/",
+              "La profesora explica los temas con mucha claridad."
+            ],
+            [
+              "despacio",
+              "slowly",
+              "adverb",
+              "/desˈpaθjo/",
+              "¿Puede hablar un poco más despacio?"
+            ],
+            [
+              "la pizarra",
+              "board (whiteboard/chalkboard)",
+              "noun (f.)",
+              "/la piˈθara/",
+              "El profesor escribe el esquema en la pizarra."
+            ],
+            [
+              "levantar la mano",
+              "to raise one's hand",
+              "verb phrase",
+              "/leβanˈtaɾ la ˈmano/",
+              "Si tenéis una pregunta, levantad la mano."
+            ],
+            [
+              "pronunciar",
+              "to pronounce",
+              "verb (-ar)",
+              "/pɾonunˈθjaɾ/",
+              "¿Cómo se pronuncia esta palabra?"
+            ],
+            [
+              "deletrear",
+              "to spell out (letter by letter)",
+              "verb (-ar)",
+              "/deleteˈaɾ/",
+              "¿Podría deletrear el apellido del autor?"
+            ],
+            [
+              "el significado",
+              "meaning",
+              "noun (m.)",
+              "/el siɣnifiˈkaðo/",
+              "No conozco el significado de este término."
+            ],
+            [
+              "querer decir",
+              "to mean (intend to say)",
+              "verb phrase",
+              "/keˈɾeɾ deˈθiɾ/",
+              "¿Quiere decir que el trabajo es individual?"
+            ],
+            [
+              "el concepto",
+              "concept",
+              "noun (m.)",
+              "/el konˈθepto/",
+              "Este concepto es clave para el examen."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Never Be Shy About Asking in Spain!",
+        "body": "Spanish university classrooms are lively and interactive. Even local students frequently raise a hand and say <code>Perdone, profe, no me ha quedado claro eso…</code> (<code>profe</code> is the friendly everyday shorthand for <code>profesor/a</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Asking for Clarification in a Granada Literature Seminar",
+      "notes": [
+        "Maksym is attending a Spanish literature seminar at the <code>Universidad de Granada</code> (UGR). The professor speaks at a brisk pace, so Maksym politely asks her to slow down, clarify a key term, and give an example."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Profesora",
+          "target": "Bueno, chicos, hoy analizamos el concepto de «generación literaria» en la poesía de Lorca. ¿Tenéis alguna duda hasta aquí?",
+          "translation": "Alright everyone, today we're analyzing the concept of a 'literary generation' in Lorca's poetry. Do you all have any questions so far?",
+          "note": "<code>el concepto</code> + classic teacher check-in <code>¿Tenéis alguna duda?</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perdone, profesora, levanto la mano porque no me queda claro el último concepto. ¿Podría repetir eso más despacio, por favor?",
+          "translation": "Excuse me, professor, I'm raising my hand because the last concept isn't clear to me. Could you repeat that more slowly, please?",
+          "note": "<code>levantar la mano</code> + <code>no me queda claro</code> + <code>¿Podría repetir eso más despacio?</code>"
+        },
+        {
+          "speaker": "Profesora",
+          "target": "¡Claro, Maksym! Sin problema. Decía que los poetas de la Generación del 27 compartían una misma estética y amistad.",
+          "translation": "Of course, Maksym! No problem. I was saying that the Generation of '27 poets shared a common aesthetic and friendship.",
+          "note": "Warm, encouraging professor response typical of Spanish seminars."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Gracias. Me gustaría preguntar qué significa la palabra «vanguardia» en este texto. No conozco su significado exacto.",
+          "translation": "Thank you. I'd like to ask what the word 'vanguardia' means in this text. I don't know its exact meaning.",
+          "note": "<code>Me gustaría preguntar</code> + <code>qué significa</code> + <code>el significado</code>."
+        },
+        {
+          "speaker": "Profesora",
+          "target": "Buena pregunta. «Vanguardia» significa un movimiento artístico nuevo e innovador. Lo escribo ahora mismo en la pizarra.",
+          "translation": "Good question. 'Avant-garde' means a new, innovative artistic movement. I'll write it on the board right now.",
+          "note": "<code>significa</code> + <code>en la pizarra</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Disculpe, ¿podría dar un ejemplo de una obra de Lorca con ese estilo y explicar por qué es importante?",
+          "translation": "Excuse me, could you give an example of a work by Lorca in that style and explain why it's important?",
+          "note": "<code>¿podría dar un ejemplo … y explicar…?</code>"
+        },
+        {
+          "speaker": "Profesora",
+          "target": "Por supuesto: «Poeta en Nueva York» es el mejor ejemplo, porque usa metáforas surrealistas muy originales.",
+          "translation": "Of course: 'Poet in New York' is the best example, because it uses very original surrealist metaphors.",
+          "note": "Clarifying via a concrete example."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Entonces, ¿quiere decir que tenemos que leer ese poemario para el comentario? ¿Cómo se pronuncia «surrealista»?",
+          "translation": "So do you mean we have to read that poetry collection for the commentary? And how do you pronounce 'surrealista'?",
+          "note": "<code>¿quiere decir que…?</code> + <code>¿Cómo se pronuncia…?</code>"
+        },
+        {
+          "speaker": "Profesora",
+          "target": "Se pronuncia /sureaˈlista/, con erre fuerte. Y sí, leed dos poemas para el jueves. ¿Os ha quedado todo aclarado?",
+          "translation": "It's pronounced /sureaˈlista/, with a rolled R. And yes, read two poems for Thursday. Has everything been cleared up for you all?",
+          "note": "<code>aclarar</code> + <code>vosotros</code> forms (<code>leed</code>, <code>¿Os ha quedado…?</code>)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Sí, ahora me queda clarísimo! Muchas gracias por aclararlo.",
+          "translation": "Yes, now it's crystal clear to me! Thank you so much for clarifying it.",
+          "note": "<code>me queda clarísimo</code> — natural way to confirm understanding."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Granada: Andalusia's Student Hub & Lorca's City",
+        "body": "The <code>Universidad de Granada</code> (1531) hosts more Erasmus students than any other university in Europe! Its faculties are woven right into the historic center beneath the Alhambra, and local poet Federico García Lorca is a beloved figure in Granada's humanities seminars."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Puede repetir eso?",
+      "¿Qué significa…?",
+      "No me queda claro",
+      "¿Podría dar un ejemplo?",
+      "tengo una duda",
+      "aclarar / explicar",
+      "más despacio",
+      "la pizarra",
+      "levantar la mano",
+      "¿Cómo se pronuncia?",
+      "deletrear",
+      "querer decir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, profesor, ¿___ dar un ejemplo de esta regla, por favor? (usted, poder — Condicional)",
+        "solution": "podría",
+        "accepted": [
+          "podría"
+        ],
+        "hint": "Polite <code>Condicional</code> of <code>poder</code> for <code>usted</code>.",
+        "explanation": "<code>¿Podría dar un ejemplo…?</code> is a polite <code>usted</code> request."
+      },
+      {
+        "prompt": "Me ___ hacer una pregunta sobre el concepto del tema tres. (gustar — Condicional)",
+        "solution": "gustaría",
+        "accepted": [
+          "gustaría"
+        ],
+        "hint": "<code>Condicional</code> of <code>gustar</code> (3rd sg.): don't forget the tilde on <code>í</code>!",
+        "explanation": "<code>Me gustaría + infinitive</code> means 'I would like to…'."
+      },
+      {
+        "prompt": "Disculpe, no me ___ claro este apartado; ¿puede explicarlo otra vez? (quedar — Presente)",
+        "solution": "queda",
+        "accepted": [
+          "queda"
+        ],
+        "hint": "<code>este apartado</code> is singular, so use 3rd-person singular of <code>quedar</code>.",
+        "explanation": "<code>No me queda claro</code> (sg.) / <code>No me quedan claros</code> (pl.)."
+      },
+      {
+        "prompt": "¿Qué ___ esta palabra en el texto de literatura? (significar — Presente)",
+        "solution": "significa",
+        "accepted": [
+          "significa"
+        ],
+        "hint": "When asking about meaning, <code>significar</code> is used WITHOUT <code>se</code>.",
+        "explanation": "Always ask <code>¿Qué significa…?</code> (3rd-person singular)."
+      },
+      {
+        "prompt": "Profesor, ¿cómo se ___ el nombre de este escritor? (pronunciar — Presente)",
+        "solution": "pronuncia",
+        "accepted": [
+          "pronuncia"
+        ],
+        "hint": "Impersonal <code>se</code> + 3rd-person singular of <code>pronunciar</code>.",
+        "explanation": "<code>¿Cómo se pronuncia…?</code> = 'How is … pronounced?'."
+      },
+      {
+        "prompt": "Disculpe, ¿puede ___ la última frase un poco más despacio? (repeat)",
+        "solution": "repetir",
+        "accepted": [
+          "repetir"
+        ],
+        "hint": "After <code>puede</code>, use the infinitive verb for 'to repeat'.",
+        "explanation": "<code>¿Puede repetir…?</code> is a core classroom question."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Excuse me, can you (usted) repeat that more slowly, please?",
+        "solution": "Perdone, ¿puede repetir eso más despacio, por favor?",
+        "accepted": [
+          "Perdone, ¿puede repetir eso más despacio, por favor?",
+          "Disculpe, ¿puede repetir eso más despacio, por favor?",
+          "Perdone, ¿podría repetir eso más despacio, por favor?",
+          "Disculpe, ¿podría repetir eso más despacio, por favor?"
+        ],
+        "hint": "<code>Perdone/Disculpe</code> + <code>¿puede/podría repetir eso más despacio, por favor?</code>",
+        "explanation": "<code>más despacio</code> means 'more slowly'."
+      },
+      {
+        "prompt": "This concept isn't clear to me; could you (usted) give an example?",
+        "solution": "No me queda claro este concepto; ¿podría dar un ejemplo?",
+        "accepted": [
+          "No me queda claro este concepto; ¿podría dar un ejemplo?",
+          "No me queda claro este concepto, ¿podría dar un ejemplo?"
+        ],
+        "hint": "<code>No me queda claro este concepto</code> + <code>¿podría dar un ejemplo?</code>",
+        "explanation": "A textbook polite classroom clarification pair."
+      },
+      {
+        "prompt": "What does this word mean and how is it pronounced?",
+        "solution": "¿Qué significa esta palabra y cómo se pronuncia?",
+        "accepted": [
+          "¿Qué significa esta palabra y cómo se pronuncia?"
+        ],
+        "hint": "<code>¿Qué significa esta palabra</code> + <code>y cómo se pronuncia?</code>",
+        "explanation": "<code>significa</code> takes no <code>se</code>, whereas <code>se pronuncia</code> takes impersonal <code>se</code>!"
+      },
+      {
+        "prompt": "I have a question: could you (usted) write this on the board?",
+        "solution": "Tengo una duda: ¿podría escribir esto en la pizarra?",
+        "accepted": [
+          "Tengo una duda: ¿podría escribir esto en la pizarra?",
+          "Tengo una duda: ¿podría escribirlo en la pizarra?"
+        ],
+        "hint": "<code>Tengo una duda</code> + <code>¿podría escribir esto en la pizarra?</code>",
+        "explanation": "<code>tener una duda</code> is the natural Spanish way to raise a question in class."
+      },
+      {
+        "prompt": "I would like to clarify the meaning of this expression.",
+        "solution": "Me gustaría aclarar el significado de esta expresión.",
+        "accepted": [
+          "Me gustaría aclarar el significado de esta expresión."
+        ],
+        "hint": "<code>Me gustaría aclarar</code> + <code>el significado de esta expresión</code>.",
+        "explanation": "<code>Me gustaría + infinitive</code> + <code>aclarar el significado</code>."
+      },
+      {
+        "prompt": "So, do you (usted) mean that we have to read this text?",
+        "solution": "Entonces, ¿quiere decir que tenemos que leer este texto?",
+        "accepted": [
+          "Entonces, ¿quiere decir que tenemos que leer este texto?"
+        ],
+        "hint": "<code>Entonces, ¿quiere decir que</code> + <code>tenemos que leer este texto?</code>",
+        "explanation": "<code>querer decir</code> (<code>usted quiere decir</code>) checks what someone meant."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Polite Condicional & Clarification Formulas",
+      "items": [
+        {
+          "term": "¿Podría repetir eso, por favor?",
+          "meaning": "Could you repeat that, please?"
+        },
+        {
+          "term": "¿Podría dar un ejemplo?",
+          "meaning": "Could you give an example?"
+        },
+        {
+          "term": "Me gustaría preguntar / aclarar…",
+          "meaning": "I would like to ask / clarify…"
+        },
+        {
+          "term": "No me queda claro / Ahora sí me queda claro",
+          "meaning": "It isn't clear to me / Now it is clear to me"
+        },
+        {
+          "term": "¿Quiere decir que…?",
+          "meaning": "Do you mean that…?"
+        },
+        {
+          "term": "Tengo una duda sobre…",
+          "meaning": "I have a question / doubt about…"
+        }
+      ]
+    },
+    {
+      "title": "Classroom Language & Actions",
+      "items": [
+        {
+          "term": "¿Qué significa…? · el significado",
+          "meaning": "What does … mean? · meaning"
+        },
+        {
+          "term": "¿Cómo se escribe / pronuncia…?",
+          "meaning": "How is … spelled / pronounced?"
+        },
+        {
+          "term": "deletrear · hablar más despacio",
+          "meaning": "to spell out · to speak more slowly"
+        },
+        {
+          "term": "la pizarra · levantar la mano",
+          "meaning": "board · to raise one's hand"
+        },
+        {
+          "term": "explicar · aclarar · repetir",
+          "meaning": "to explain · to clarify · to repeat"
+        },
+        {
+          "term": "el concepto · el ejemplo",
+          "meaning": "concept · example"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you grammatically ask what the word 'beca' means?",
+      "options": [
+        "¿Qué se significa «beca»?",
+        "¿Qué significa «beca»?",
+        "¿Cómo significa «beca»?",
+        "¿Cuál significa «beca»?"
+      ],
+      "answer": 1,
+      "why": "Use <code>qué</code> and <code>significar</code> WITHOUT <code>se</code>: <code>¿Qué significa…?</code>"
+    },
+    {
+      "prompt": "Choose the right plural agreement with 'quedar claro':",
+      "options": [
+        "No me queda claros estos dos ejemplos.",
+        "No me quedan claros estos dos ejemplos.",
+        "No me quedo claros estos dos ejemplos.",
+        "No me quedan claro estos dos ejemplos."
+      ],
+      "answer": 1,
+      "why": "Both verb and adjective agree with the plural subject (<code>estos dos ejemplos</code>): <code>No me quedan claros</code>."
+    },
+    {
+      "prompt": "Which Conditional form of 'poder' is correct for formal 'usted'?",
+      "options": [
+        "¿Podería explicar esto otra vez?",
+        "¿Podría explicar esto otra vez?",
+        "¿Podrías explicar esto otra vez?",
+        "¿Pudría explicar esto otra vez?"
+      ],
+      "answer": 1,
+      "why": "<code>poder</code> uses the irregular stem <code>podr-</code> + <code>-ía</code> for <code>usted</code>: <code>podría</code>."
+    },
+    {
+      "prompt": "What are you asking when you say «¿Podría deletrear ese apellido?»",
+      "options": [
+        "To translate that surname",
+        "To spell that surname letter by letter",
+        "To erase that surname from the board",
+        "To give an example for that surname"
+      ],
+      "answer": 1,
+      "why": "<code>Deletrear</code> means 'to spell out letter by letter'."
+    },
+    {
+      "prompt": "Which phrase best double-checks that you understood a professor's instruction?",
+      "options": [
+        "¿Quiere decir que el trabajo es para el lunes?",
+        "¿Qué deletrea el trabajo para el lunes?",
+        "¿Cómo se pronuncia el lunes?",
+        "No entiendo nada del lunes."
+      ],
+      "answer": 0,
+      "why": "<code>¿Quiere decir que…?</code> ('Do you mean that…?') confirms comprehension politely."
+    },
+    {
+      "prompt": "How do you politely say 'I would like to clarify a doubt'?",
+      "options": [
+        "Me gusta aclarar una duda.",
+        "Me gustaría aclarar una duda.",
+        "Quiero gustar aclarar una duda.",
+        "Me gustarías aclarar una duda."
+      ],
+      "answer": 1,
+      "why": "<code>Me gustaría + infinitive</code> is the polite conditional ('I would like to…')."
+    }
+  ],
+  "mission": {
+    "title": "Asking for Clarification in a Granada Seminar",
+    "prompt": "<p>Imagine you are in a seminar at the University of Granada and missed part of the professor's explanation. Write 6–7 sentences addressing your professor politely in <code>usted</code>:</p><ol><li><strong>Asking to repeat (2 sentences):</strong> apologize politely and use <code>¿Podría…?</code> to ask the professor to repeat the last concept <code>más despacio</code> or write a word on <code>la pizarra</code>.</li><li><strong>Meaning & example (2–3 sentences):</strong> ask <code>¿Qué significa…?</code> or <code>¿Cómo se pronuncia…?</code>, state <code>No me queda claro…</code>, and ask to <code>dar un ejemplo</code>.</li><li><strong>Confirming understanding (2 sentences):</strong> check the assignment with <code>¿Quiere decir que…?</code> and thank the professor once it's clear.</li></ol>",
+    "criteria": [
+      "Uses at least two polite Conditional questions/statements (¿Podría…? / Me gustaría…).",
+      "Accurately uses 'No me queda claro' and '¿Qué significa…?' or '¿Cómo se pronuncia…?'.",
+      "Includes at least 5 lesson classroom words (repetir, despacio, ejemplo, duda, aclarar, pizarra, concepto).",
+      "Maintains a polite academic 'usted' tone throughout."
+    ]
+  }
+}

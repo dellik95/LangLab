@@ -2,8 +2,10 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using LangLab.Billing.Application;
-using LangLab.Billing.Application.Payments;
-using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
+using LangLab.Billing.Application.Features.Webhooks.HandlePaymentWebhook;
+using LangLab.Billing.Application.Features.Webhooks.ReconcileStripeEvent;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Gateways;
@@ -299,7 +301,7 @@ public sealed partial class BillingWebhookSqlTests
             .AddSingleton<IClock>(clock)
             .AddSingleton<IUserBillingPlanSync>(sync)
             .AddScoped(_ => database.Open(catalog: catalog))
-            .AddScoped<IPaymentStore, EfBillingRepository>()
+            .AddScoped<IPaymentStore, BillingRepository>()
             .AddScoped<IBillingPlanDispatcher, BillingPlanDispatcher>()
             .AddScoped<PaymentSettlement>()
             .AddScoped<PaymentWebhookHandler>()

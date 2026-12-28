@@ -1,6 +1,6 @@
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.Content.Application.Offline;
+using LangLab.Content.Application.Features.Learning.Offline;
 using LangLab.Content.Domain.Offline;
 using Xunit;
 

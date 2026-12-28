@@ -1,0 +1,615 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Купувати проїзні на метро й автобус в Іспанії: <code>billete sencillo</code>, <code>abono de 10 viajes</code> (<code>T-casual</code> у Барселоні, картка <code>Multi</code> у Мадриді).",
+    "Орієнтуватися під час поїздки: робити пересадку (<code>hacer transbordo</code>) і виходити на потрібній зупинці (<code>bajar en la próxima parada</code>).",
+    "Ввічливо звертатися до касирів, водіїв і перехожих за допомогою простих імперативів на <code>usted</code>: <code>Perdone</code>, <code>Dígame</code>, <code>Baje aquí</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливі звертання (PERDONE, DÍGAME) та ключові дії в метро й автобусі",
+      "notes": [
+        "У міському транспорті Іспанії до касирів, водіїв та незнайомців звертаються ввічливо на <code>usted</code>. Найчастіше ви почуєте або скажете дві чарівні формули: <code>Perdone</code> («Перепрошую» — коли починаєте запитання) та <code>Dígame</code> («Слухаю вас / Кажіть» — так відповідає касир або працівник станції).",
+        "Щоб зрозуміти підказки в транспорті, запам’ятайте чотири ввічливі імперативи на <code>usted</code>: <code>Coja</code> (візьміть / сідайте на лінію), <code>Haga transbordo</code> (зробіть пересадку), <code>Baje</code> (виходьте) та <code>Valide</code> (прокомпостуйте / прикладіть картку).",
+        "Говорячи про себе в теперішньому часі, використовуйте прості інфінітиви з <code>tener que</code> або <code>necesitar</code>: <code>Tengo que hacer transbordo en Diagonal</code> («Мені потрібно зробити пересадку на Diagonal»), <code>Bajo en la próxima parada</code> («Я виходжу на наступній зупинці»).",
+        "Зверніть увагу на іспанське дієслово <code>coger</code>: <code>coger el metro / el autobús</code> — стандартний вираз «сісти на метро / автобус» по всій Іспанії."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ввічливий імператив (usted)",
+            "Значення",
+            "Приклад у Барселоні (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "Perdone…",
+              "Перепрошую… (почати розмову)",
+              "Perdone, ¿esta línea va a la Sagrada Familia?",
+              "/peɾˈðone | ˈesta ˈlinea ˈba a la saˈɣɾaða faˈmilja/"
+            ],
+            [
+              "Dígame.",
+              "Слухаю вас / Чим можу допомогти?",
+              "Buenos días, dígame, ¿qué billete necesita?",
+              "/ˈbwenos ˈðias | ˈdiɣame | ˈke βiˈʎete neθeˈsita/"
+            ],
+            [
+              "Coja la línea…",
+              "Сідайте на лінію…",
+              "Coja la línea tres, dirección Zona Universitària.",
+              "/ˈkoxa la ˈlinea ˈtɾes diɾekˈθjon ˈθona uniβeɾsiˈtaɾja/"
+            ],
+            [
+              "Haga transbordo en…",
+              "Зробіть пересадку на…",
+              "Haga transbordo en Passeig de Gràcia.",
+              "/ˈaɣa tɾanzˈβoɾðo em paˈseɡ de ˈɣɾaθja/"
+            ],
+            [
+              "Baje en la próxima parada.",
+              "Виходьте на наступній зупинці.",
+              "Baje en la próxima parada, está muy cerca.",
+              "/ˈbaxe en la ˈpɾoksima paˈɾaða | esˈta ˈmuj ˈθeɾka/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, quiero recargar una tarjeta T-casual de diez viajes.",
+          "Перепрошую, я хочу поповнити картку T-casual на десять поїздок.",
+          "",
+          "/peɾˈðone | ˈkjeɾo rekaɾˈɣaɾ ˈuna taɾˈxeta te kaˈswal de ˈdjeθ ˈbjaxes/"
+        ],
+        [
+          "¿Tengo que hacer transbordo para llegar a la playa?",
+          "Чи потрібно мені робити пересадку, щоб доїхати до пляжу?",
+          "",
+          "/ˈteŋɡo ke aˈθeɾ tɾanzˈβoɾðo ˈpaɾa ʎeˈɣaɾ a la ˈplaʝa/"
+        ],
+        [
+          "Disculpe, bajo en la próxima parada.",
+          "Перепрошую, я виходжу на наступній зупинці.",
+          "",
+          "/disˈkulpe | ˈbaxo en la ˈpɾoksima paˈɾaða/"
+        ],
+        [
+          "¿Dónde puedo comprar un billete sencillo de autobús?",
+          "Де я можу купити разовий квиток на автобус?",
+          "",
+          "/ˈdonde ˈpweðo komˈpɾaɾ um biˈʎete senˈθiʎo ðe awtoˈβus/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Dígame» — найпопулярніша відповідь у касах і телефоном",
+        "body": "В Іспанії касир у метро, офіціант або продавець часто відповідає на ваше привітання словом <code>Dígame</code> («Слухаю вас»). Це максимально ввічливий імператив від <code>decir</code> + <code>me</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Міський транспорт Барселони: схема ліній метро, зупинки та зручні пересадки.",
+        "altText": "Ілюстрація до уроку про метро, автобуси та проїзні в Барселоні"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Проїзні в Барселоні (T-casual) та Мадриді (Multi): як не переплачувати",
+      "notes": [
+        "Разовий квиток (<code>el billete sencillo</code>) у великих містах Іспанії зручний лише для однієї поїздки, але якщо ви плануєте активно пересуватися містом, набагато вигідніше взяти абонемент на 10 поїздок — <code>el abono de diez viajes</code>.",
+        "У Барселоні популярний проїзний на 10 поїздок називається <code>T-casual</code> (для однієї особи, діє на метро, автобус і трамвай із безкоштовною пересадкою протягом 75 хвилин). У Мадриді туристи купують багаторазову пластикову картку <code>tarjeta Multi</code> і поповнюють її на 10 поїздок (<code>recargar diez viajes</code>).",
+        "На вході до метро або в передніх дверях міського автобуса картку потрібно провалідувати (<code>validar el billete / la tarjeta</code>). У міських автобусах Барселони також можна оплатити <code>billete sencillo</code> безконтактною банківською карткою прямо біля водія.",
+        "У метро завжди перевіряйте назву кінцевої станції — <code>dirección / sentido</code> («напрямок»), щоб вийти на правильну платформу (<code>el andén</code>) і не поїхати в протилежний бік."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип проїзного / дія",
+            "Де діє в Іспанії",
+            "Корисна фраза A1 (ES)"
+          ],
+          "rows": [
+            [
+              "Billete sencillo",
+              "Одна поїздка (метро або автобус)",
+              "Un billete sencillo, por favor."
+            ],
+            [
+              "Abono de 10 viajes (T-casual)",
+              "10 поїздок у Барселоні (TMB)",
+              "Quiero una tarjeta T-casual para zona uno."
+            ],
+            [
+              "Tarjeta Multi (10 viajes)",
+              "10 поїздок у метро/автобусі Мадрида",
+              "Necesito recargar la tarjeta Multi."
+            ],
+            [
+              "Hacer transbordo",
+              "Пересадка між лініями метро",
+              "¿En qué estación hago transbordo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Este autobús para cerca de la Plaza de Cataluña?",
+          "Чи зупиняється цей автобус біля площі Каталонії?",
+          "",
+          "/ˈeste awtoˈβus ˈpaɾa ˈθeɾka ðe la ˈplaθa ðe kataˈluɲa/"
+        ],
+        [
+          "Con la T-casual puedes hacer transbordo entre el metro y el autobús.",
+          "З карткою T-casual ти можеш робити пересадку між метро й автобусом.",
+          "",
+          "/kon la te kaˈswal ˈpweðes aˈθeɾ tɾanzˈβoɾðo ˈentɾe el ˈmetɾo i el awtoˈβus/"
+        ],
+        [
+          "Faltan tres paradas para bajar en Barceloneta.",
+          "Залишилося три зупинки, щоб вийти на Барселонеті.",
+          "",
+          "/ˈfaltan ˈtɾes paˈɾaðas ˈpaɾa βaˈxaɾ em baɾθeloˈneta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не викидайте квиток до виходу зі станції!",
+        "body": "У багатьох іспанських системах метро та приміських поїздів (<code>Rodalies / Cercanías</code>) картку або квиток потрібно прикладати не лише на вході, а й на турнікеті при виході (<code>la salida</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 головних слів для метро, автобуса і проїзних",
+      "notes": [
+        "Вивчіть ці 13 слів — із ними ви легко зорієнтуєтеся в метро Барселони, Мадрида, Валенсії чи Більбао.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>sencillo</code> (/senˈθiʎo/) та <code>/x/</code> у <code>bajar</code> (/baˈxaɾ/) і <code>viajes</code> (/ˈbjaxes/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el billete sencillo",
+              "разовий квиток",
+              "ім. (ч. р.)",
+              "/el biˈʎete senˈθiʎo/",
+              "Quiero un billete sencillo."
+            ],
+            [
+              "el abono de diez viajes",
+              "абонемент на 10 поїздок",
+              "ім. (ч. р.)",
+              "/el aˈβono ðe ˈdjeθ ˈbjaxes/",
+              "El abono de diez viajes es más barato."
+            ],
+            [
+              "la tarjeta de transporte",
+              "транспортна картка",
+              "ім. (ж. р.)",
+              "/la taɾˈxeta ðe tɾansˈpoɾte/",
+              "Tengo mi tarjeta de transporte lista."
+            ],
+            [
+              "recargar",
+              "поповнювати (картку)",
+              "дієсл. (-ar)",
+              "/rekaɾˈɣaɾ/",
+              "¿Dónde puedo recargar la tarjeta?"
+            ],
+            [
+              "validar",
+              "прокомпостувати / прикласти квиток",
+              "дієсл. (-ar)",
+              "/baliˈðaɾ/",
+              "Hay que validar el billete al subir."
+            ],
+            [
+              "la línea",
+              "лінія (метро / автобуса)",
+              "ім. (ж. р.)",
+              "/la ˈlinea/",
+              "Cogemos la línea verde, la L3."
+            ],
+            [
+              "la parada",
+              "зупинка",
+              "ім. (ж. р.)",
+              "/la paˈɾaða/",
+              "¿Cuál es la próxima parada?"
+            ],
+            [
+              "la estación",
+              "станція (метро / поїзда)",
+              "ім. (ж. р.)",
+              "/la estaˈθjon/",
+              "La estación está al final de la calle."
+            ],
+            [
+              "hacer transbordo",
+              "робити пересадку",
+              "дієсл. вираз",
+              "/aˈθeɾ tɾanzˈβoɾðo/",
+              "Tenemos que hacer transbordo en Urquinaona."
+            ],
+            [
+              "bajar (en)",
+              "виходити (з транспорту на)",
+              "дієсл. (-ar)",
+              "/baˈxaɾ/",
+              "Bajo en la próxima parada."
+            ],
+            [
+              "subir (a)",
+              "сідати / заходити (у транспорт)",
+              "дієсл. (-ir)",
+              "/suˈβiɾ/",
+              "Subimos al autobús por la puerta delantera."
+            ],
+            [
+              "el andén",
+              "платформа / перон",
+              "ім. (ч. р.)",
+              "/el anˈden/",
+              "El metro llega al andén dos."
+            ],
+            [
+              "la salida",
+              "вихід (зі станції)",
+              "ім. (ж. р.)",
+              "/la saˈliða/",
+              "¿Cuál es la salida hacia la Rambla?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿qué línea de metro va desde aquí hasta la Sagrada Familia?",
+          "Перепрошую, яка лінія метро йде звідси до Саграда Фамілія?",
+          "",
+          "/peɾˈðone | ˈke ˈlinea ðe ˈmetɾo ˈba ˈðezðe aˈki ˈasta la saˈɣɾaða faˈmilja/"
+        ],
+        [
+          "Necesito comprar un abono de diez viajes en la máquina.",
+          "Мені потрібно купити абонемент на десять поїздок в автоматі.",
+          "",
+          "/neθeˈsito komˈpɾaɾ un aˈβono ðe ˈdjeθ ˈbjaxes en la ˈmakina/"
+        ],
+        [
+          "En la próxima parada bajamos y hacemos transbordo a la línea cuatro.",
+          "На наступній зупинці ми виходимо й робимо пересадку на четверту лінію.",
+          "",
+          "/en la ˈpɾoksima paˈɾaða βaˈxamos i aˈθemos tɾanzˈβoɾðo a la ˈlinea ˈkwatɾo/"
+        ],
+        [
+          "Por favor, valide su tarjeta antes de entrar al andén.",
+          "Будь ласка, провалідуйте свою картку перед входом на платформу.",
+          "",
+          "/poɾ faˈβoɾ | baˈliðe su taɾˈxeta ˈantes ðe enˈtɾaɾ al anˈden/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Subir» і «bajar» — головна пара в транспорті",
+        "body": "Запам’ятайте просту пару: <code>subir al autobús / al metro</code> (сідати в автобус / метро) і <code>bajar en la próxima parada</code> (виходити на наступній зупинці)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У метро Барселони — купівля T-casual і пересадка до Саграда Фамілія",
+      "notes": [
+        "Андрій підходить до інформаційної стійки на станції <code>Catalunya</code> в Барселоні, щоб купити проїзний і дізнатися маршрут."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "Buenos días. Perdone, ¿me puede ayudar con los billetes de metro?",
+          "translation": "Доброго ранку. Перепрошую, чи можете ви допомогти мені з квитками на метро?",
+          "note": "Ввічливе <code>Perdone</code> + <code>¿me puede ayudar…?</code>"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "¡Buenos días! Sí, dígame. ¿Quiere un billete sencillo o un abono de diez viajes?",
+          "translation": "Доброго ранку! Так, слухаю вас. Ви хочете разовий квиток чи абонемент на десять поїздок?",
+          "note": "Типова ввічлива відповідь касира: <code>dígame</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Un abono de diez viajes, la T-casual para zona uno, por favor. ¿Sirve también para el autobús?",
+          "translation": "Абонемент на десять поїздок, T-casual для першої зони, будь ласка. Він діє також на автобус?",
+          "note": "<code>¿Sirve para…?</code> — «Чи підходить / діє для…?»."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Sí, claro, sirve para el metro, el autobús y el tranvía. Puede pagarla con tarjeta en aquella máquina o aquí.",
+          "translation": "Так, звісно, діє на метро, автобус і трамвай. Ви можете оплатити її карткою в тому автоматі або тут.",
+          "note": "<code>máquina</code> — квитковий автомат."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Perfecto, aquí pago con tarjeta. Perdone, ¿cómo llego a la Sagrada Familia desde aquí?",
+          "translation": "Чудово, оплачу тут карткою. Перепрошую, як мені дістатися до Саграда Фамілія звідси?",
+          "note": "<code>¿Cómo llego a…?</code> — «Як дістатися до…?»."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Coja la línea tres, dirección Trinitat Nova, y haga transbordo en Diagonal a la línea cinco.",
+          "translation": "Сідайте на третю лінію в напрямку Trinitat Nova і зробіть пересадку на Diagonal на п’яту лінію.",
+          "note": "Ввічливі імперативи: <code>Coja</code> і <code>haga transbordo</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Entendido: línea tres, transbordo en Diagonal y luego bajo en Sagrada Familia. ¡Muchas gracias!",
+          "translation": "Зрозуміло: третя лінія, пересадка на Diagonal, а потім я виходжу на Sagrada Familia. Дуже дякую!",
+          "note": "<code>Entendido</code> — «Зрозуміло»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Метро Барселони: кольори та підказки каталанською й іспанською",
+        "body": "У метро Барселони (<code>TMB</code>) кожна лінія має номер і колір (<code>L3</code> — зелена, <code>L5</code> — синя), а оголошення звучать каталанською (<code>Propera estació</code>) та іспанською (<code>Próxima estación</code>). Знак <code>Sortida / Salida</code> завжди веде до виходу!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el billete sencillo",
+      "el abono de diez viajes",
+      "la tarjeta de transporte",
+      "recargar",
+      "validar",
+      "la línea",
+      "la parada",
+      "la estación",
+      "hacer transbordo",
+      "bajar",
+      "el andén",
+      "la salida"
+    ],
+    "gaps": [
+      {
+        "prompt": "___, ¿esta línea de metro va a la playa de la Barceloneta? (Перепрошую — usted)",
+        "solution": "Perdone",
+        "accepted": [
+          "Perdone",
+          "perdone"
+        ],
+        "hint": "Ввічливий імператив на <code>usted</code> від <code>perdonar</code>.",
+        "explanation": "<code>Perdone</code> — стандартний ввічливий спосіб звернутися до незнайомця в Іспанії."
+      },
+      {
+        "prompt": "Buenos días, ___, ¿qué tarjeta de transporte necesita? (слухаю вас — usted)",
+        "solution": "dígame",
+        "accepted": [
+          "dígame",
+          "Dígame"
+        ],
+        "hint": "Ввічливий імператив від <code>decir</code> + <code>me</code> з наголосом на <code>í</code>.",
+        "explanation": "<code>Dígame</code> («Слухаю вас») — часта відповідь працівників кас і довідкових бюро."
+      },
+      {
+        "prompt": "Para llegar a la Sagrada Familia tenemos que hacer ___ en Diagonal. (пересадку)",
+        "solution": "transbordo",
+        "accepted": [
+          "transbordo"
+        ],
+        "hint": "Вираз «робити пересадку» іспанською — <code>hacer transbordo</code>.",
+        "explanation": "<code>hacer transbordo</code> означає пересісти з однієї лінії транспорту на іншу."
+      },
+      {
+        "prompt": "Disculpe, yo ___ en la próxima parada. (виходжу — bajar)",
+        "solution": "bajo",
+        "accepted": [
+          "bajo"
+        ],
+        "hint": "Форма <code>yo</code> правильного дієслова <code>bajar</code>.",
+        "explanation": "<code>Bajo en la próxima parada</code> — «Я виходжу на наступній зупинці»."
+      },
+      {
+        "prompt": "Un billete ___ cuesta dos euros, pero el abono de diez viajes es más económico. (разовий)",
+        "solution": "sencillo",
+        "accepted": [
+          "sencillo"
+        ],
+        "hint": "Разовий квиток іспанською — <code>el billete sencillo</code>.",
+        "explanation": "<code>billete sencillo</code> — квиток на одну поїздку."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Перепрошую, я хочу абонемент на десять поїздок.",
+        "solution": "Perdone, quiero un abono de diez viajes.",
+        "accepted": [
+          "Perdone, quiero un abono de diez viajes.",
+          "Perdone, quiero un abono de 10 viajes."
+        ],
+        "hint": "<code>Perdone, quiero</code> + <code>un abono de diez viajes</code>.",
+        "explanation": "<code>abono de diez viajes</code> — вигідний проїзний на 10 поїздок."
+      },
+      {
+        "prompt": "Я виходжу на наступній зупинці.",
+        "solution": "Bajo en la próxima parada.",
+        "accepted": [
+          "Bajo en la próxima parada.",
+          "Yo bajo en la próxima parada."
+        ],
+        "hint": "<code>Bajo</code> + <code>en la próxima parada</code>.",
+        "explanation": "Ця фраза незамінна в переповненому автобусі чи вагоні метро!"
+      },
+      {
+        "prompt": "Де я маю зробити пересадку?",
+        "solution": "¿Dónde tengo que hacer transbordo?",
+        "accepted": [
+          "¿Dónde tengo que hacer transbordo?",
+          "¿En qué estación tengo que hacer transbordo?"
+        ],
+        "hint": "<code>¿Dónde tengo que</code> + <code>hacer transbordo</code>?",
+        "explanation": "<code>tener que + infinitivo</code> виражає необхідність: <code>tengo que hacer transbordo</code>."
+      },
+      {
+        "prompt": "Мені потрібно поповнити транспортну картку.",
+        "solution": "Necesito recargar la tarjeta de transporte.",
+        "accepted": [
+          "Necesito recargar la tarjeta de transporte.",
+          "Necesito recargar mi tarjeta de transporte."
+        ],
+        "hint": "<code>Necesito recargar</code> + <code>la tarjeta de transporte</code>.",
+        "explanation": "<code>recargar</code> — поповнювати проїзну картку в автоматі чи касі."
+      },
+      {
+        "prompt": "Сідайте на третю лінію і виходьте на станції Diagonal.",
+        "solution": "Coja la línea tres y baje en la estación de Diagonal.",
+        "accepted": [
+          "Coja la línea tres y baje en la estación de Diagonal.",
+          "Coja la línea tres y baje en Diagonal.",
+          "Coja la línea 3 y baje en Diagonal."
+        ],
+        "hint": "<code>Coja la línea tres</code> + <code>y baje en</code> + <code>(la estación de) Diagonal</code>.",
+        "explanation": "Ввічливі імперативи на <code>usted</code>: <code>coja</code> (від <code>coger</code>) і <code>baje</code> (від <code>bajar</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ввічливі фрази та навігація",
+      "items": [
+        {
+          "term": "Perdone… · Dígame.",
+          "meaning": "Перепрошую… · Слухаю вас."
+        },
+        {
+          "term": "Coja la línea…",
+          "meaning": "Сідайте на лінію… (usted)"
+        },
+        {
+          "term": "Haga transbordo en…",
+          "meaning": "Зробіть пересадку на… (usted)"
+        },
+        {
+          "term": "Bajo en la próxima parada.",
+          "meaning": "Я виходжу на наступній зупинці."
+        },
+        {
+          "term": "¿Sirve para el metro y el autobús?",
+          "meaning": "Чи діє на метро й автобус?"
+        }
+      ]
+    },
+    {
+      "title": "Квитки та станція",
+      "items": [
+        {
+          "term": "el billete sencillo",
+          "meaning": "разовий квиток"
+        },
+        {
+          "term": "el abono de diez viajes (T-casual / Multi)",
+          "meaning": "абонемент на 10 поїздок"
+        },
+        {
+          "term": "recargar · validar",
+          "meaning": "поповнити · провалідувати"
+        },
+        {
+          "term": "la parada · la estación · el andén",
+          "meaning": "зупинка · станція · платформа"
+        },
+        {
+          "term": "la salida · dirección",
+          "meaning": "вихід · напрямок"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Касир у метро Барселони каже вам «Dígame». Що це означає?",
+      "options": [
+        "Каса зачинена",
+        "Слухаю вас / Чим можу допомогти?",
+        "Покажіть ваш паспорт",
+        "Ця лінія не працює"
+      ],
+      "answer": 1,
+      "why": "<code>Dígame</code> — ввічливий імператив на <code>usted</code> («Кажіть / Слухаю вас»), яким працівники відповідають клієнтам."
+    },
+    {
+      "prompt": "Як іспанською сказати «зробити пересадку» з однієї лінії метро на іншу?",
+      "options": [
+        "hacer salida",
+        "hacer parada",
+        "hacer transbordo",
+        "hacer billete"
+      ],
+      "answer": 2,
+      "why": "Сталий транспортний вираз в Іспанії — <code>hacer transbordo</code>."
+    },
+    {
+      "prompt": "Який проїзний на 10 поїздок найзручніше купити в Барселоні для метро й автобуса?",
+      "options": [
+        "La tarjeta T-casual",
+        "Un billete sencillo",
+        "Una entrada de concierto",
+        "Una hoja de reclamaciones"
+      ],
+      "answer": 0,
+      "why": "У Барселоні проїзний на 10 поїздок (<code>abono de diez viajes</code>) називається <code>T-casual</code> (у Мадриді використовують картку <code>Multi</code>)."
+    },
+    {
+      "prompt": "Автобус переповнений, а ваша зупинка наступна. Що сказати пасажирам біля дверей?",
+      "options": [
+        "Perdone, subo en la próxima parada.",
+        "Perdone, bajo en la próxima parada.",
+        "Perdone, recargo en la próxima parada.",
+        "Perdone, valido en la próxima parada."
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>bajar</code> означає «виходити з транспорту»: <code>bajo en la próxima parada</code>."
+    },
+    {
+      "prompt": "Що означає дієслово <code>recargar</code> біля квиткового автомата?",
+      "options": [
+        "Зробити пересадку",
+        "Знайти вихід зі станції",
+        "Поповнити транспортну картку новими поїздками",
+        "Повернути квиток у касу"
+      ],
+      "answer": 2,
+      "why": "<code>Recargar la tarjeta</code> — поповнити проїзну картку (наприклад, додати 10 поїздок)."
+    }
+  ],
+  "mission": {
+    "title": "Поїздка метро й автобусом у Барселоні",
+    "prompt": "<p>Уявіть, що ви купуєте проїзний у метро Барселони і запитуєте дорогу до пляжу Барселонета або Саграда Фамілія. Напишіть короткий діалог (6–8 реплік) із працівником станції:</p><ol><li><strong>Проїзний:</strong> зверніться через <code>Perdone</code>, попросіть <code>abono de diez viajes</code> (<code>T-casual</code>) або запитайте, як <code>recargar</code> картку.</li><li><strong>Маршрут і пересадка:</strong> запитайте, на яку лінію сісти і де <code>hacer transbordo</code>.</li><li><strong>Зупинка:</strong> уточніть, на якій <code>parada</code> потрібно виходити (<code>bajar</code>).</li></ol>",
+    "criteria": [
+      "Використано ввічливі форми на «usted» (Perdone, Dígame, Coja / Baje / Haga transbordo).",
+      "Коректно вжито вирази «hacer transbordo» та «bajar en la próxima parada / en…».",
+      "Включено мінімум 5 ключових слів уроку (billete sencillo, abono de diez viajes, T-casual/Multi, recargar, línea, parada, andén)."
+    ]
+  }
+}

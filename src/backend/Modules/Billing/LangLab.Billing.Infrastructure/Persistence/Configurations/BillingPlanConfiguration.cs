@@ -18,25 +18,25 @@ internal sealed class BillingPlanConfiguration : IEntityTypeConfiguration<Billin
     private const int FreeMonthlyCents = 0;
     private const int FreeAnnualCents = 0;
     private const int FreeDisplayOrder = 1;
-    private const string FreeFeatures = """["courses.a1_a2","practice.basic","vocab.basic","streak.1_freeze"]""";
+    private const string FreeFeatures = """["courses.all_levels","practice.unlimited","vocab.tap_translate","srs.fsrs5","streak.1_freeze"]""";
 
     private static readonly Guid ProId = Guid.Parse("20000000-0000-0000-0000-000000000002");
     private const int ProMonthlyCents = 999;
     private const int ProAnnualCents = 9588;
     private const int ProDisplayOrder = 2;
-    private const string ProFeatures = """["courses.all_levels","practice.unlimited","srs.fsrs5","ai.all_tools","streak.2_freezes"]""";
+    private const string ProFeatures = """["courses.all_levels","practice.unlimited","vocab.tap_translate","srs.fsrs5","speech.neural_tts","ai.all_tools","analytics.advanced","mobile.offline","streak.2_freezes"]""";
 
     private static readonly Guid UltraId = Guid.Parse("20000000-0000-0000-0000-000000000004");
     private const int UltraMonthlyCents = 1999;
     private const int UltraAnnualCents = 19188;
     private const int UltraDisplayOrder = 3;
-    private const string UltraFeatures = """["courses.all_levels","practice.unlimited","srs.fsrs5","ai.all_tools","ai.extended_quota","streak.2_freezes"]""";
+    private const string UltraFeatures = """["courses.all_levels","practice.unlimited","vocab.tap_translate","srs.fsrs5","speech.neural_tts","ai.all_tools","ai.extended_quota","analytics.advanced","mobile.offline","streak.2_freezes"]""";
 
     private static readonly Guid TeamId = Guid.Parse("20000000-0000-0000-0000-000000000003");
     private const int TeamMonthlyCents = 0;
     private const int TeamAnnualCents = 0;
     private const int TeamDisplayOrder = 4;
-    private const string TeamFeatures = """["courses.all_levels","practice.unlimited","srs.fsrs5","ai.all_tools","ai.extended_quota","streak.2_freezes","team.reports"]""";
+    private const string TeamFeatures = """["courses.all_levels","practice.unlimited","vocab.tap_translate","srs.fsrs5","speech.neural_tts","ai.all_tools","ai.extended_quota","analytics.advanced","mobile.offline","streak.2_freezes","team.reports"]""";
 
     public void Configure(EntityTypeBuilder<BillingPlan> entity)
     {

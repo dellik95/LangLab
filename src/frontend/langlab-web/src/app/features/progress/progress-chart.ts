@@ -45,11 +45,12 @@ export class ProgressChart {
 
     const usableWidth = CHART_WIDTH - CHART_PAD_X * 2;
     const usableHeight = CHART_HEIGHT - CHART_PAD_TOP - CHART_PAD_BOTTOM;
-    const maxVal = Math.max(10, ...series.map((d) => Math.max(d.xpEarned, d.studyMinutes * 2)));
+    const goalPoints = Math.max(10, this.overview().rewards?.dailyGoalPoints ?? 50);
+    const maxVal = Math.max(goalPoints, ...series.map((d) => d.xpEarned));
     const labelStep = series.length <= 7 ? 1 : Math.ceil(series.length / 6);
 
     return series.map((day, idx) => {
-      const value = Math.max(day.xpEarned, day.studyMinutes * 2);
+      const value = day.xpEarned;
       const ratio = series.length === 1 ? 0.5 : idx / (series.length - 1);
       const x = Math.round(CHART_PAD_X + ratio * usableWidth);
       const y = Math.round(CHART_PAD_TOP + usableHeight * (1 - value / maxVal));

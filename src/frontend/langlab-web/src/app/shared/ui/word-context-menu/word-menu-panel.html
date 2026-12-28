@@ -47,23 +47,34 @@
             {{ 'ux.enterTranslationPlaceholder' | t }}
           </p>
         }
-        <div class="flex flex-wrap items-center gap-1 pt-0.5">
-          <span class="text-[11px] text-[var(--color-text-secondary)]">
-            {{ 'ux.translationSource' | t }} {{ res.source }}
-          </span>
-          @if (res.pronunciationIpa) {
-            <span class="text-[11px] font-mono text-[var(--color-text-secondary)] mr-1">
-              {{ res.pronunciationIpa }}
-            </span>
-          }
-          @if (res.partOfSpeech) {
-            <ll-badge tone="neutral">{{ res.partOfSpeech }}</ll-badge>
-          }
-        </div>
+        @if (res.pronunciationIpa || res.partOfSpeech) {
+          <div class="flex flex-wrap items-center gap-1 pt-0.5">
+            @if (res.pronunciationIpa) {
+              <span class="text-[11px] font-mono text-[var(--color-text-secondary)] mr-1">
+                {{ res.pronunciationIpa }}
+              </span>
+            }
+            @if (res.partOfSpeech) {
+              <ll-badge tone="neutral">{{ res.partOfSpeech }}</ll-badge>
+            }
+          </div>
+        }
       } @else if (vm.lookupFailed) {
         <p role="status" class="text-xs text-[var(--color-text-secondary)]">{{ 'ux.lookupFailed' | t }}</p>
       }
     </div>
+
+    @if (vm.canTranslate) {
+      <button
+        type="button"
+        [attr.role]="vm.manualMode ? null : 'menuitem'"
+        (click)="translate.emit()"
+        class="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-3 py-2 text-xs font-bold text-white hover:opacity-90 transition-opacity cursor-pointer"
+      >
+        <ll-icon name="globe" [size]="14" />
+        <span>{{ 'ux.translatePhraseBtn' | t }}</span>
+      </button>
+    }
 
     @if (vm.canUseContext) {
       <button type="button" role="menuitem" (click)="toggleContext.emit()"

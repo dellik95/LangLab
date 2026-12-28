@@ -58,11 +58,6 @@
     </div>
   } @else if (pricing.isLoading()) {
     <p role="status" class="text-center">{{ 'common.loading' | t }}</p>
-  } @else if (paymentsEnabled() && currentPlan() === planCodes.free) {
-    <div class="max-w-3xl mx-auto">
-      <ll-checkbox inputId="checkout-waiver" [checked]="consent()" [disabled]="!!checkingOutPlan()"
-        (checkedChange)="consent.set($event)">{{ 'billing.withdrawalWaiverText' | t }}</ll-checkbox>
-    </div>
   } @else if (!paymentsEnabled()) {
     <div class="max-w-3xl mx-auto">
       <ll-alert tone="info" [message]="'billing.paymentsDisabledNotice' | t" />
@@ -117,11 +112,15 @@
           }
         </div>
         @if (plan.monthlyTranslationCharacters > 0) {
-          <p>{{ (plan.requiresQuote ? 'pricing.ownerTranslationQuota' : 'pricing.translationQuota') | t: { count: quotaFormat().format(plan.monthlyTranslationCharacters) } }}</p>
+          @let trDisplay = translationDisplay(plan);
+          <p class="text-xs font-semibold text-[var(--color-text-secondary)]">
+            {{ trDisplay.key | t: trDisplay.params }}
+          </p>
         }
         @if (plan.monthlyTokensPerAgent > 0) {
+          @let aiDisplay = aiUsageDisplay(plan);
           <p class="rounded-xl bg-[var(--color-primary-soft)] p-3 text-sm font-bold text-[var(--color-primary-on-soft)]">
-            {{ (plan.requiresQuote ? 'pricing.ownerQuota' : 'pricing.agentQuota') | t: { count: quotaFormat().format(plan.monthlyTokensPerAgent) } }}
+            {{ aiDisplay.key | t: aiDisplay.params }}
           </p>
         }
         <ul class="space-y-2.5 text-sm text-[var(--color-text-primary)]">
@@ -152,7 +151,7 @@
               {{ 'billing.manageSubscription' | t }}
             </a>
           } @else {
-            <button type="button" [disabled]="blocked()" (click)="onRequestPaidPlan(plan.code)"
+            <button type="button" [disabled]="blocked()" (click)="openCheckoutConfirmation(plan.code)"
               class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-primary-solid)] px-4 py-2.5 text-sm font-bold text-[var(--color-on-primary-solid)] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed">
               @if (checkingOutPlan() === plan.code) { <ll-icon name="refresh" [size]="15" class="animate-spin" /> }
               {{ (paymentsEnabled() ? 'pricing.choosePlan' : 'pricing.paymentsSoonCta') | t: { plan: plan.name } }}
@@ -191,10 +190,18 @@
           <tr>
             <th scope="row" class="px-5 py-4 font-semibold">{{ 'pricing.cmpAiTools' | t }}</th>
             @for (plan of plans(); track plan.code) {
+              @let aiDisplay = aiUsageDisplay(plan);
               <td class="px-5 py-4">
-                @if (plan.monthlyTokensPerAgent) {
-                  {{ (plan.requiresQuote ? 'pricing.ownerQuota' : 'pricing.agentQuota') | t: { count: quotaFormat().format(plan.monthlyTokensPerAgent) } }}
-                } @else { {{ 'pricing.cmpNotIncluded' | t }} }
+                {{ aiDisplay.key | t: aiDisplay.params }}
+              </td>
+            }
+          </tr>
+          <tr>
+            <th scope="row" class="px-5 py-4 font-semibold">{{ 'pricing.cmpCloudTranslation' | t }}</th>
+            @for (plan of plans(); track plan.code) {
+              @let trDisplay = translationDisplay(plan);
+              <td class="px-5 py-4">
+                {{ trDisplay.key | t: trDisplay.params }}
               </td>
             }
           </tr>
@@ -212,4 +219,63 @@
   </section>
   }
 </section>
+
+@if (pendingCheckoutPlan(); as selectedPlan) {
+  <ll-modal labelledBy="checkout-confirm-title" [busy]="!!checkingOutPlan()" (dismissed)="closeCheckoutConfirmation()">
+    <div class="space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <h2 id="checkout-confirm-title" class="text-lg font-extrabold text-[var(--color-text-primary)]">
+            {{ 'pricing.checkoutTitle' | t }} — {{ selectedPlan.name }}
+          </h2>
+          <p class="text-sm text-[var(--color-text-secondary)]">
+            {{ price(selectedPlan) }} / {{ 'pricing.perMonth' | t }}
+            @if (billingCycle() === 'annual') {
+              · {{ 'pricing.billedAnnually' | t: { amount: price(selectedPlan, true) } }}
+            }
+          </p>
+        </div>
+        <button
+          type="button"
+          [disabled]="!!checkingOutPlan()"
+          (click)="closeCheckoutConfirmation()"
+          [attr.aria-label]="'common.close' | t"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+        >
+          <ll-icon name="x" [size]="15" />
+        </button>
+      </div>
+
+      @if (checkoutError(); as err) {
+        <ll-alert tone="error" [message]="err" />
+      }
+
+      <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3.5">
+        <ll-checkbox
+          inputId="checkout-waiver"
+          [checked]="consent()"
+          [disabled]="!!checkingOutPlan()"
+          (checkedChange)="consent.set($event)"
+        >
+          {{ 'billing.withdrawalWaiverText' | t }}
+        </ll-checkbox>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+        <ll-button variant="secondary" [disabled]="!!checkingOutPlan()" (clicked)="closeCheckoutConfirmation()">
+          {{ 'common.cancel' | t }}
+        </ll-button>
+        <ll-button
+          variant="primary"
+          [disabled]="confirmCheckoutBlocked()"
+          [loading]="checkingOutPlan() === selectedPlan.code"
+          (clicked)="onRequestPaidPlan(selectedPlan.code)"
+        >
+          <ll-icon name="credit-card" [size]="15" />
+          <span>{{ 'pricing.proceedToCheckoutCta' | t }}</span>
+        </ll-button>
+      </div>
+    </div>
+  </ll-modal>
+}
 }

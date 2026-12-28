@@ -1,0 +1,727 @@
+{
+  "place": "Mérida, España",
+  "heroImage": "/images/cities/merida.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Conjugate the identical twins <code>ser / ir</code> (<code>fui, fuiste, fue, fuimos, fuisteis, fueron</code>) and one-syllable <code>dar</code> (<code>di, dio</code>) and <code>ver</code> (<code>vi, vio</code>) with ZERO accent marks.",
+    "Master the UV-stem family (<code>estar → estuve, tener → tuve, andar → anduve</code>) and U-stem family (<code>poder → pude, poner → puse, saber → supe</code>) using one unaccented ending set: <code>-e, -iste, -o, -imos, -isteis, -ieron</code>.",
+    "Instantly tell <code>fui / fue</code> as <code>ir</code> ('went' + <code>a</code>) apart from <code>ser</code> ('was' + adjective/noun) in real sentences.",
+    "Use high-frequency storytelling formulas—<code>tuve que + infinitive</code>, <code>dar un paseo</code>, <code>dar las gracias</code>, and <code>ponerse + adjective</code>—naturally."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "SER / IR, DAR / VER & the UV and U Stem Families (ZERO Tildes!)",
+      "notes": [
+        "The most essential irregular verbs in the <code>Pretérito Indefinido</code> follow a surprisingly tidy blueprint. Start with the 'Special Four': <code>ser</code> and <code>ir</code> share 100% <mark>IDENTICAL</mark> forms (<code>fui, fuiste, fue, fuimos, fuisteis, fueron</code>—context always makes 'was' vs. 'went' obvious!), while <code>dar</code> (<code>di, diste, dio, dimos, disteis, dieron</code>) and <code>ver</code> (<code>vi, viste, vio, vimos, visteis, vieron</code>) are crisp one-syllable forms with NO tildes.",
+        "Next, 6 powerhouse verbs sort cleanly into two vowel-stem families: the <mark>UV-group</mark> (<code>estuv-, tuv-, anduv-</code>) and the <mark>U-group</mark> (<code>pud-, pus-, sup-</code>). All six share ONE universal set of endings: <code>-e, -iste, -o, -imos, -isteis, -ieron</code>.",
+        "The single best rule to remember across both tables: <mark>ZERO TILDES</mark> anywhere! In 1st- and 3rd-person singular, stress lands on the STEM, not the ending: <code>esTUve / esTUvo</code>, <code>TUve / TUvo</code>, <code>anDUve / anDUvo</code>, <code>PUde / PUdo</code>, <code>PUse / PUso</code>, <code>SUpe / SUpo</code> (never <code>*estuvé</code>, <code>*fuí</code>, <code>*dió</code>, or <code>*vió</code>!).",
+        "Note <code>vosotros</code> (Spain): the <code>-isteis</code> ending has no tilde either—<code>fuisteis, disteis, visteis, estuvisteis, tuvisteis, pudisteis</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "SER / IR (identical!)",
+            "DAR",
+            "VER",
+            "Universal Endings for UV & U Stems"
+          ],
+          "rows": [
+            [
+              "yo",
+              "fui",
+              "di",
+              "vi",
+              "-e (NO tilde!)"
+            ],
+            [
+              "tú",
+              "fuiste",
+              "diste",
+              "viste",
+              "-iste"
+            ],
+            [
+              "él / ella / usted",
+              "fue",
+              "dio",
+              "vio",
+              "-o (NO tilde!)"
+            ],
+            [
+              "nosotros / nosotras",
+              "fuimos",
+              "dimos",
+              "vimos",
+              "-imos"
+            ],
+            [
+              "vosotros / vosotras",
+              "fuisteis",
+              "disteis",
+              "visteis",
+              "-isteis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "fueron",
+              "dieron",
+              "vieron",
+              "-ieron"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Family",
+            "Verb",
+            "Irregular Stem",
+            "yo / él-ella / ellos",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "UV",
+              "estar",
+              "estuv-",
+              "estuve / estuvo / estuvieron",
+              "Estuvimos dos días en Mérida."
+            ],
+            [
+              "UV",
+              "tener",
+              "tuv-",
+              "tuve / tuvo / tuvieron",
+              "Ayer tuve mucho trabajo."
+            ],
+            [
+              "UV",
+              "andar",
+              "anduv-",
+              "anduve / anduvo / anduvieron",
+              "Anduvimos por el Puente Romano."
+            ],
+            [
+              "U",
+              "poder",
+              "pud-",
+              "pude / pudo / pudieron",
+              "No pude comprar las entradas."
+            ],
+            [
+              "U",
+              "poner",
+              "pus-",
+              "puse / puso / pusieron",
+              "Puse las llaves en la mochila."
+            ],
+            [
+              "U",
+              "saber",
+              "sup-",
+              "supe / supo / supieron",
+              "Ayer supe la noticia."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El verano pasado fui a Mérida, vi el Teatro Romano y fue una experiencia inolvidable.",
+          "Last summer I went to Mérida, saw the Roman Theatre, and it was an unforgettable experience.",
+          "",
+          "/el βeˈɾano paˈsaðo ˈfwi a ˈmeɾiða ˈβi el teˈatɾo roˈmano i ˈfwe ˈuna ekspeˈɾjenθja inoliˈðaβle/"
+        ],
+        [
+          "Estuvimos todo el fin de semana allí, anduvimos por el Puente Romano y dimos un paseo al atardecer.",
+          "We stayed there all weekend, walked along the Roman Bridge, and took a stroll at sunset.",
+          "",
+          "/esˈtuβimos ˈtoðo el ˈfin de seˈmana aˈʎi anˈduβimos poɾ el ˈpwente roˈmano i ˈðimos um paˈseo al ataɾðeˈθeɾ/"
+        ],
+        [
+          "¿Pudisteis entrar al museo o tuvisteis que esperar en la cola?",
+          "Did you all manage to get into the museum, or did you have to wait in line?",
+          "",
+          "/puˈðistejs enˈtɾaɾ al muˈseo o tuˈβistejs ke espeˈɾaɾ en la ˈkola/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "ZERO Tildes on Every Form in This Lesson!",
+        "body": "None of these Indefinido forms ever take a written accent mark: <code>fui, fue, di, dio, vi, vio, estuve, estuvo, tuve, tuvo, anduve, anduvo, pude, pudo, puse, puso, supe, supo</code>. Under RAE spelling rules, one-syllable <code>fui, fue, di, dio, vi, vio</code> never carry a tilde either!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Historic plaza of Mérida: ser/ir, dar/ver, and the UV and U stem families with zero tildes.",
+        "altText": "Spanish plaza illustrating unaccented irregular Indefinido verbs (ser/ir, UV, U)"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Telling 'fui' (ser vs. ir) Apart & Everyday Formulas with dar, tener & poner",
+      "notes": [
+        "How do Spanish speakers tell whether <code>fui / fue</code> means 'was' (<code>ser</code>) or 'went' (<code>ir</code>)? The very next word gives it away! Followed by a movement or transport preposition (<code>a, al, hasta, en tren, en coche</code>), it is 100% <code>ir</code>: <code>Fui a Mérida en tren</code> ('I went to Mérida by train'). Followed by an adjective or descriptive noun, it is 100% <code>ser</code>: <code>La obra fue espectacular</code> ('The play was spectacular').",
+        "Also keep <code>fui</code> (<code>ser</code> — evaluating an event) distinct from <code>estuve</code> (<code>estar</code> — staying in a location or temporary state): <code>El festival fue increíble</code> ('The festival was incredible'), vs. <code>Estuvimos tres días en Mérida</code> ('We spent three days in Mérida').",
+        "This lesson's verbs power four everyday storytelling formulas: <code>tuve que + infinitive</code> ('had to'), <code>dar un paseo</code> ('to take a walk': <code>dimos un paseo</code>), <code>dar las gracias</code> ('to thank': <code>le di las gracias</code>), and reflexive <code>ponerse + adjective</code> ('to suddenly become [an emotion]': <code>Marta se puso muy contenta</code> = 'Marta became thrilled').",
+        "Already note the sharp point-in-time feel of <code>saber → supe</code> ('found out') and <code>poder → pude / no pude</code> ('managed to / couldn't')—we will explore all Indefinido meaning shifts in depth in the next lesson alongside the I- and J-groups!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Indefinido Formula",
+            "Meaning in Context (EN)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "ir → fui / fue (+ a + place)",
+              "went (destination / movement)",
+              "El domingo fuimos a Mérida en coche."
+            ],
+            [
+              "ser → fui / fue (+ adj. / noun)",
+              "was (event rating, impression)",
+              "La obra en el Teatro Romano fue genial."
+            ],
+            [
+              "estar → estuve / estuvo (+ place / state)",
+              "was, stayed (location / duration)",
+              "Estuvimos tres días en un hotel céntrico."
+            ],
+            [
+              "tener que → tuve que + inf.",
+              "had to do something",
+              "Tuve que levantarme a las seis."
+            ],
+            [
+              "dar → di / dimos un paseo · las gracias",
+              "took a walk · thanked someone",
+              "Dimos un paseo y le dimos las gracias al guía."
+            ],
+            [
+              "ponerse → me puse / se puso + adj.",
+              "suddenly became (happy, sad, nervous)",
+              "Cuando supo la noticia, se puso contentísimo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El personal del hotel nos dio un mapa de la ciudad y les dimos las gracias.",
+          "The hotel staff gave us a city map, and we thanked them.",
+          "",
+          "/el peɾsoˈnal del oˈtel nos ˈðjo um ˈmapa ðe la θjuˈðað i les ˈðimos las ˈɣɾaθjas/"
+        ],
+        [
+          "Puse las entradas en la mochila para no perderlas antes del espectáculo.",
+          "I put the tickets in my backpack so I wouldn't lose them before the show.",
+          "",
+          "/ˈpuse las enˈtɾaðas en la moˈtʃila ˈpaɾa ˈno peɾˈðeɾlas ˈantes ðel espekˈtakulo/"
+        ],
+        [
+          "Anduve casi dos horas por el casco antiguo y al final pude ver el Puente Romano iluminado.",
+          "I walked for almost two hours around the old town and finally managed to see the Roman Bridge lit up.",
+          "",
+          "/anˈduβe ˈkasi ˈðos ˈoɾas poɾ el ˈkasko anˈtiɣwo i al fiˈnal ˈpuðe ˈβeɾ el ˈpwente roˈmano ilumiˈnaðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Why Is There No Tilde on 'estuve' or 'pudo'?",
+        "body": "In Spanish, words ending in a vowel (<code>-e, -o</code>) naturally stress the second-to-last syllable: <code>es-TU-ve</code>, <code>TU-vo</code>, <code>an-DU-ve</code>, <code>PU-de</code>, <code>PU-so</code>, <code>SU-pe</code>. That is why they need zero accent marks—unlike regular <code>hablé / habló</code>, where stress falls on the final syllable!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Core Items — ser/ir, dar/ver, UV & U Groups",
+      "notes": [
+        "Lock in these 9 core irregular verbs together with 6 everyday idioms and Mérida landmarks.",
+        "Drill each verb aloud with crisp stem stress: <code>esTUve, TUve, anDUve, PUde, PUse, SUpe</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ser / ir → fui, fue, fueron",
+              "to be / to go",
+              "verb (irreg.)",
+              "/ˈfwi/ · /ˈfwe/ · /ˈfweɾon/",
+              "Fui a Mérida y el viaje fue genial."
+            ],
+            [
+              "dar → di, dio, dieron",
+              "to give",
+              "verb (irreg.)",
+              "/ˈdi/ · /ˈdjo/ · /ˈdjeɾon/",
+              "El guía nos dio un plano de las ruinas."
+            ],
+            [
+              "ver → vi, vio, vieron",
+              "to see, to watch",
+              "verb (irreg.)",
+              "/ˈbi/ · /ˈbjo/ · /ˈbjeɾon/",
+              "Vimos una tragedia griega bajo las estrellas."
+            ],
+            [
+              "estar → estuve, estuvo, estuvieron",
+              "to be (location / state)",
+              "verb (UV)",
+              "/esˈtuβe/ · /esˈtuβo/",
+              "Estuvimos dos días en Mérida."
+            ],
+            [
+              "tener → tuve, tuvo, tuvieron",
+              "to have",
+              "verb (UV)",
+              "/ˈtuβe/ · /ˈtuβo/",
+              "Tuvimos muchísima suerte con el tiempo."
+            ],
+            [
+              "andar → anduve, anduvo, anduvieron",
+              "to walk, stroll",
+              "verb (UV)",
+              "/anˈduβe/ · /anˈduβo/",
+              "Anduvimos mucho por el centro histórico."
+            ],
+            [
+              "poder → pude, pudo, pudieron",
+              "to be able to (manage to)",
+              "verb (U)",
+              "/ˈpuðe/ · /ˈpuðo/",
+              "Al final pude conseguir dos entradas."
+            ],
+            [
+              "poner → puse, puso, pusieron",
+              "to put, to place",
+              "verb (U)",
+              "/ˈpuse/ · /ˈpuso/",
+              "Puse las entradas dentro de la mochila."
+            ],
+            [
+              "saber → supe, supo, supieron",
+              "to find out (at a specific point)",
+              "verb (U)",
+              "/ˈsupe/ · /ˈsupo/",
+              "Cuando supe las fechas, reservé el hotel."
+            ],
+            [
+              "tuve que + infinitivo",
+              "had to",
+              "expression",
+              "/ˈtuβe ke/",
+              "Ayer tuve que trabajar hasta tarde."
+            ],
+            [
+              "dar un paseo",
+              "to take a walk",
+              "idiom",
+              "/ˈdaɾ um paˈseo/",
+              "Por la tarde dimos un paseo junto al río."
+            ],
+            [
+              "dar las gracias",
+              "to thank, say thank you",
+              "idiom",
+              "/ˈdaɾ las ˈɣɾaθjas/",
+              "Le di las gracias por toda su ayuda."
+            ],
+            [
+              "ponerse (+ adjective)",
+              "to become (sudden emotion)",
+              "refl. verb",
+              "/poˈneɾse/",
+              "Marta se puso muy contenta con la noticia."
+            ],
+            [
+              "el teatro romano",
+              "Roman theatre",
+              "m. noun",
+              "/el teˈatɾo roˈmano/",
+              "Vi el Teatro Romano por primera vez en julio."
+            ],
+            [
+              "el puente romano",
+              "Roman bridge",
+              "m. noun",
+              "/el ˈpwente roˈmano/",
+              "Anduvo media hora por el Puente Romano."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Don't Mix Up 'andar' and 'caminar'!",
+        "body": "Both mean 'to walk', but <code>caminar</code> is completely regular (<code>caminé, caminó</code>), while <code>andar</code> belongs to the UV-group (<code>anduve, anduvo, anduvieron</code>). In Spain, <code>anduvimos por toda la ciudad</code> sounds wonderfully idiomatic!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: A Summer Weekend at the Roman Theatre of Mérida",
+      "notes": [
+        "Andrii tells his Spanish colleague Lucía about his trip to Mérida for the Classical Theatre Festival. Watch how smoothly <code>ser/ir</code>, <code>dar/ver</code>, and the UV and U groups work together—with zero tildes!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "Andrii, ¿al final fuiste a Mérida el verano pasado con tus amigos?",
+          "translation": "Andrii, did you end up going to Mérida last summer with your friends?",
+          "note": "<code>ir → fuiste</code> (with directional preposition <code>a</code>)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Sí! Fuimos en julio para el Festival de Teatro Clásico y estuvimos allí todo el fin de semana.",
+          "translation": "Yes! We went in July for the Classical Theatre Festival and stayed there all weekend.",
+          "note": "<code>ir → fuimos</code> + <code>estar → estuvimos</code> (UV-group)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Y qué tal? ¿Pudisteis conseguir entradas para el Teatro Romano?",
+          "translation": "How was it? Did you all manage to get tickets for the Roman Theatre?",
+          "note": "<code>poder → pudisteis</code> (U-group, <code>vosotros</code> with no tilde)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Tuvimos muchísima suerte: cuando supimos las fechas en mayo, reservamos esa misma noche. ¡La obra fue impresionante!",
+          "translation": "We were super lucky: when we found out the dates in May, we booked that very night. The play was breathtaking!",
+          "note": "<code>tener → tuvimos</code>, <code>saber → supimos</code> (found out), <code>ser → fue</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Qué maravilla ver teatro bajo las estrellas. ¿Y qué más visteis durante el día?",
+          "translation": "How magical to watch theatre under the stars. What else did you all see during the day?",
+          "note": "<code>ver → visteis</code> (one-syllable pattern, no tilde)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Por la mañana vimos el Museo Nacional de Arte Romano. Luego anduvimos por el Puente Romano y dimos un paseo largo junto al río Guadiana.",
+          "translation": "In the morning we saw the National Museum of Roman Art. Then we walked along the Roman Bridge and took a long stroll by the Guadiana River.",
+          "note": "<code>ver → vimos</code>, <code>andar → anduvimos</code> (UV), <code>dar → dimos un paseo</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Y tu hermano también fue con vosotros? Recuerdo que tenía muchas ganas.",
+          "translation": "Did your brother go with you all too? I remember he was really eager.",
+          "note": "<code>ir → fue</code> (movement context)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Al final no pudo viajar porque tuvo que entregar un proyecto el viernes. Pero puse un libro del festival en su mochila y, cuando lo vio, se puso contentísimo y me dio las gracias.",
+          "translation": "In the end he couldn't travel because he had to hand in a project on Friday. But I put a festival book in his backpack, and when he saw it, he was thrilled and thanked me.",
+          "note": "<code>no pudo</code>, <code>tuvo que</code>, <code>puse</code>, <code>vio</code>, <code>se puso</code>, <code>dio las gracias</code>!"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué detalle tan bonito! El próximo verano quiero ir a Mérida sin falta.",
+          "translation": "What a thoughtful gesture! Next summer I'm definitely going to Mérida.",
+          "note": "Warm everyday reaction."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Mérida (Emerita Augusta): Spain's Roman Jewel",
+        "body": "Founded by Emperor Augustus in 25 BC, Mérida preserves one of the grandest Roman ensembles in the world (UNESCO World Heritage): the Roman Theatre (<code>el Teatro Romano</code>), Amphitheatre, and the nearly 800-meter Roman Bridge (<code>el Puente Romano</code>) spanning the Guadiana River."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "fui / fue / fueron",
+      "di / dio / dieron",
+      "vi / vio / vieron",
+      "estuve / estuvo / estuvieron",
+      "tuve / tuvo / tuvieron",
+      "anduve / anduvo / anduvieron",
+      "pude / pudo / pudieron",
+      "puse / puso / pusieron",
+      "supe / supo / supieron",
+      "tuve que + inf.",
+      "dar un paseo",
+      "dar las gracias"
+    ],
+    "gaps": [
+      {
+        "prompt": "El verano pasado ___ a Mérida con dos amigos de Madrid. (yo, ir)",
+        "solution": "fui",
+        "accepted": [
+          "fui"
+        ],
+        "hint": "1st-person singular of <code>ser / ir</code>—with NO tilde!",
+        "explanation": "<code>ir</code> in <code>yo</code> is <code>fui</code> (one syllable, zero accent marks)."
+      },
+      {
+        "prompt": "Nosotros ___ dos días en Mérida y visitamos el Teatro Romano. (nosotros, estar)",
+        "solution": "estuvimos",
+        "accepted": [
+          "estuvimos"
+        ],
+        "hint": "UV-group: stem <code>estuv-</code> + ending <code>-imos</code>.",
+        "explanation": "<code>estar</code> uses stem <code>estuv-</code>, giving <code>estuvimos</code> for <code>nosotros</code>."
+      },
+      {
+        "prompt": "Ayer ___ que trabajar hasta las ocho de la tarde. (yo, tener)",
+        "solution": "tuve",
+        "accepted": [
+          "tuve"
+        ],
+        "hint": "UV-group: stem <code>tuv-</code> + unaccented ending <code>-e</code>.",
+        "explanation": "<code>tener → tuve</code>; <code>tuve que + inf.</code> means 'I had to'."
+      },
+      {
+        "prompt": "El sábado Carlos ___ casi una hora por el Puente Romano. (él, andar)",
+        "solution": "anduvo",
+        "accepted": [
+          "anduvo"
+        ],
+        "hint": "UV-group: stem <code>anduv-</code> + ending <code>-o</code> (no tilde!).",
+        "explanation": "<code>andar</code> in 3rd-person singular is <code>anduvo</code> (stress on <code>u</code>: <code>anDUvo</code>)."
+      },
+      {
+        "prompt": "¿___ vosotros conseguir entradas para el espectáculo? (vosotros, poder)",
+        "solution": "Pudisteis",
+        "accepted": [
+          "Pudisteis",
+          "pudisteis"
+        ],
+        "hint": "U-group: stem <code>pud-</code> + ending <code>-isteis</code> (no tilde!).",
+        "explanation": "<code>poder</code> for <code>vosotros</code> is <code>pudisteis</code>."
+      },
+      {
+        "prompt": "Cuando mis padres ___ las fechas del festival, compraron los billetes. (ellos, saber)",
+        "solution": "supieron",
+        "accepted": [
+          "supieron"
+        ],
+        "hint": "U-group: stem <code>sup-</code> + ending <code>-ieron</code>.",
+        "explanation": "<code>saber</code> in 3rd-person plural is <code>supieron</code> ('they found out')."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Last summer I went to Mérida and saw the Roman Theatre.",
+        "solution": "El verano pasado fui a Mérida y vi el Teatro Romano.",
+        "accepted": [
+          "El verano pasado fui a Mérida y vi el Teatro Romano.",
+          "El verano pasado yo fui a Mérida y vi el Teatro Romano."
+        ],
+        "hint": "<code>ir → fui</code> and <code>ver → vi</code>—neither carries a tilde!",
+        "explanation": "<code>El verano pasado fui a Mérida y vi el Teatro Romano.</code>"
+      },
+      {
+        "prompt": "We stayed there for two days, and the trip was incredible.",
+        "solution": "Estuvimos dos días allí y el viaje fue increíble.",
+        "accepted": [
+          "Estuvimos dos días allí y el viaje fue increíble.",
+          "Estuvimos allí dos días y el viaje fue increíble."
+        ],
+        "hint": "Location/duration = <code>estar → estuvimos</code>; rating an event = <code>ser → fue</code>.",
+        "explanation": "Contrast <code>estar</code> (stay) and <code>ser</code> (evaluation): <code>Estuvimos dos días allí y el viaje fue increíble.</code>"
+      },
+      {
+        "prompt": "Yesterday I had to work late and couldn't go to dinner.",
+        "solution": "Ayer tuve que trabajar tarde y no pude ir a la cena.",
+        "accepted": [
+          "Ayer tuve que trabajar tarde y no pude ir a la cena.",
+          "Ayer tuve que trabajar hasta tarde y no pude ir a la cena."
+        ],
+        "hint": "<code>tuve que + inf.</code> ('had to') and <code>no pude + inf.</code> ('couldn't')—zero tildes!",
+        "explanation": "<code>tener → tuve</code> (UV) and <code>poder → pude</code> (U) both take zero accent marks."
+      },
+      {
+        "prompt": "We walked along the Roman Bridge and took a walk by the river.",
+        "solution": "Anduvimos por el Puente Romano y dimos un paseo junto al río.",
+        "accepted": [
+          "Anduvimos por el Puente Romano y dimos un paseo junto al río."
+        ],
+        "hint": "<code>andar → anduvimos</code> (UV) + idiom <code>dar un paseo → dimos un paseo</code>.",
+        "explanation": "<code>Anduvimos por el Puente Romano y dimos un paseo junto al río.</code>"
+      },
+      {
+        "prompt": "I put the tickets in the backpack and thanked her/him.",
+        "solution": "Puse las entradas en la mochila y le di las gracias.",
+        "accepted": [
+          "Puse las entradas en la mochila y le di las gracias."
+        ],
+        "hint": "<code>poner → puse</code> (U) + <code>dar las gracias → le di las gracias</code>.",
+        "explanation": "Both forms have zero tildes: <code>puse</code> and <code>di</code>."
+      },
+      {
+        "prompt": "When Marta found out the news, she became very happy.",
+        "solution": "Cuando Marta supo la noticia, se puso muy contenta.",
+        "accepted": [
+          "Cuando Marta supo la noticia, se puso muy contenta.",
+          "Cuando supo la noticia, Marta se puso muy contenta."
+        ],
+        "hint": "<code>saber → supo</code> ('found out') + <code>ponerse → se puso muy contenta</code>.",
+        "explanation": "Both U-group forms take zero tildes: <code>supo</code> and <code>se puso</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The Special Four + UV & U Stem Families",
+      "items": [
+        {
+          "term": "ser / ir: fui, fuiste, fue, fuimos, fuisteis, fueron",
+          "meaning": "100% identical forms, zero tildes (a = ir, adj./noun = ser)"
+        },
+        {
+          "term": "dar: di, diste, dio, dimos, disteis, dieron",
+          "meaning": "one-syllable pattern, zero tildes"
+        },
+        {
+          "term": "ver: vi, viste, vio, vimos, visteis, vieron",
+          "meaning": "one-syllable pattern, zero tildes"
+        },
+        {
+          "term": "UV: estar (estuv-), tener (tuv-), andar (anduv-)",
+          "meaning": "estuve, tuve, anduve (+ -e, -iste, -o, -imos, -isteis, -ieron)"
+        },
+        {
+          "term": "U: poder (pud-), poner (pus-), saber (sup-)",
+          "meaning": "pude, puse, supe (+ the exact same unaccented endings)"
+        },
+        {
+          "term": "ZERO TILDES rule",
+          "meaning": "stem stress: esTUve, TUvo, anDUvo, PUde, PUse, SUpo"
+        }
+      ]
+    },
+    {
+      "title": "Everyday Expressions & Contrasts",
+      "items": [
+        {
+          "term": "fui a Mérida (ir) vs. fue increíble (ser)",
+          "meaning": "went to Mérida vs. was incredible"
+        },
+        {
+          "term": "estuve en Mérida (estar)",
+          "meaning": "stayed in Mérida (location / duration)"
+        },
+        {
+          "term": "tuve que + infinitivo",
+          "meaning": "had to"
+        },
+        {
+          "term": "dar un paseo · dar las gracias",
+          "meaning": "to take a walk · to thank"
+        },
+        {
+          "term": "ponerse + adjective (se puso contenta)",
+          "meaning": "to suddenly become (became happy)"
+        },
+        {
+          "term": "el Teatro Romano · el Puente Romano",
+          "meaning": "Roman Theatre · Roman Bridge (Mérida)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which line is spelled with ZERO accent-mark errors?",
+      "options": [
+        "fuí, dió, vió, estúve",
+        "fui, dio, vio, estuve",
+        "fui, dio, vió, estuve",
+        "fuí, dio, vio, estuve"
+      ],
+      "answer": 1,
+      "why": "<code>fui, dio, vio</code> and every UV- and U-group verb NEVER carry written accent marks."
+    },
+    {
+      "prompt": "In which sentence is «fue» a form of IR (not SER)?",
+      "options": [
+        "La obra de teatro fue espectacular.",
+        "El festival fue un éxito total.",
+        "Marta fue al Teatro Romano con sus amigos.",
+        "Aquel fin de semana fue inolvidable."
+      ],
+      "answer": 2,
+      "why": "The directional preposition <code>al</code> (<code>a + el</code>) clearly signals movement verb <code>ir</code>: 'Marta went to the Roman Theatre.'"
+    },
+    {
+      "prompt": "Fill in the blank: «El domingo nosotros ___ diez kilómetros por el Puente Romano.» (andar)",
+      "options": [
+        "anduvimos",
+        "andamos",
+        "andimos",
+        "anduvemos"
+      ],
+      "answer": 0,
+      "why": "<code>andar</code> belongs to the UV-group (stem <code>anduv-</code>) and takes <code>-imos</code> in <code>nosotros</code>: <code>anduvimos</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «¿Dónde ___ tú las entradas del teatro? No las encuentro.» (poner)",
+      "options": [
+        "poniste",
+        "puseste",
+        "poníste",
+        "pusiste"
+      ],
+      "answer": 3,
+      "why": "<code>poner</code> belongs to the U-group (stem <code>pus-</code>), giving <code>pusiste</code> for <code>tú</code>."
+    },
+    {
+      "prompt": "Fill in the blanks: «Nosotros ___ que coger un taxi porque no ___ llegar a tiempo.» (tener / poder)",
+      "options": [
+        "tenimos / podimos",
+        "tuvimos / pudemos",
+        "tuve / pude",
+        "tuvimos / pudimos"
+      ],
+      "answer": 3,
+      "why": "<code>tener</code> (<code>tuv-</code>) and <code>poder</code> (<code>pud-</code>) take <code>-imos</code> in <code>nosotros</code>: <code>tuvimos / pudimos</code>."
+    },
+    {
+      "prompt": "Choose the correctly spelled 3rd-person singular (él/ella) pair for «dar» and «ver»:",
+      "options": [
+        "dió / vió",
+        "dio / vio",
+        "daó / veó",
+        "di / vi"
+      ],
+      "answer": 1,
+      "why": "One-syllable <code>dio</code> and <code>vio</code> never take a tilde."
+    }
+  ],
+  "mission": {
+    "title": "My Weekend in Mérida: ser/ir, dar/ver & the UV and U Groups",
+    "prompt": "<p>Write a lively story about a weekend trip or cultural outing (6–8 sentences) in the <code>Pretérito Indefinido</code> using all patterns from this lesson:</p><ol><li><strong>The trip & impression (2–3 sentences):</strong> use <code>fui / fuimos</code> both as <code>ir</code> (<code>fui a…</code>) and as <code>ser</code> (<code>fue…</code>), plus <code>estuve / estuvimos</code> and <code>vi / vimos</code>.</li><li><strong>Walking & highlights (2–3 sentences):</strong> include UV-group verbs (<code>anduve / anduvimos</code>, <code>tuve que…</code>) and a <code>dar</code> idiom (<code>dimos un paseo</code> or <code>di las gracias</code>).</li><li><strong>The outcome (2 sentences):</strong> weave in at least two U-group verbs (<code>pude / no pude</code>, <code>puse / se puso</code>, <code>supe / supimos</code>).</li></ol>",
+    "criteria": [
+      "Uses zero stray accent marks on irregular Indefinido forms (fui, fue, dio, vio, estuve, tuve, anduve, pude, puse, supe).",
+      "Uses 'fui/fue' accurately both as 'ir' (with destination) and 'ser' (rating), contrasting them with 'estar' (estuve).",
+      "Includes at least two verbs each from the UV-group (estar/tener/andar) and U-group (poder/poner/saber), plus dar or ver.",
+      "Maintains natural closed-past storytelling flow with clear time markers."
+    ]
+  }
+}

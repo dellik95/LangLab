@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { form, FormField, validate } from '@angular/forms/signals';
 import { I18nStore } from '../../../core/i18n/i18n.store';
@@ -33,7 +33,7 @@ function toDraft(provider: TranslationSettings): Draft {
   imports: [DatePipe, FormField, TranslatePipe, UiField, UiInput, UiCheckbox, UiButton, TranslationFeedback],
   templateUrl: './translation-provider-form.html',
 })
-export class TranslationProviderForm implements OnInit {
+export class TranslationProviderForm {
   readonly provider = input.required<TranslationSettings>();
   readonly rules = input.required<TranslationRules>();
   readonly saved = output<TranslationSettings>();
@@ -101,8 +101,37 @@ export class TranslationProviderForm implements OnInit {
       ? null : { kind: 'region', message: this.i18n.translate('translations.invalidRegion') });
   });
 
-  ngOnInit(): void {
-    this.fields().reset(toDraft(this.provider()));
+  private lastSyncedSignature = '';
+
+  constructor() {
+    effect(() => {
+      const current = this.provider();
+      const signature = this.signatureOf(current);
+      if (signature !== this.lastSyncedSignature) {
+        this.lastSyncedSignature = signature;
+        this.fields().reset(toDraft(current));
+      }
+    });
+  }
+
+  private signatureOf(current: TranslationSettings): string {
+    return JSON.stringify([
+      current.policyRevision ?? '',
+      current.updatedAtUtc ?? '',
+      current.enabled,
+      current.priority,
+      current.allowFallback,
+      current.endpoint,
+      current.region,
+      current.languages,
+      current.timeoutSeconds,
+      current.retryCount,
+      current.requestsPerMinute,
+      current.monthlyCharacterLimit,
+      current.circuitFailures,
+      current.circuitSeconds,
+      current.pricePerMillion,
+    ]);
   }
 
   protected reconcile(current: TranslationSettings): void {
@@ -110,6 +139,7 @@ export class TranslationProviderForm implements OnInit {
     const edited = this.draft();
     const changes = Object.fromEntries(draftKeys(edited)
       .filter(key => edited[key] !== original[key]).map(key => [key, edited[key]]));
+    this.lastSyncedSignature = this.signatureOf(current);
     this.fields().reset({ ...toDraft(current), ...changes });
     this.saveAction.problem.set(null);
     this.saved.emit(current);

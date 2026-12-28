@@ -6,7 +6,7 @@
   "objectives": [
     "Apply the personal <code>a</code> (<em>a personal</em>) accurately before a specific person as a direct object (<code>Visito a mi abuela</code>, <code>Conozco a Carlos</code>, <code>Espero al profesor</code>) and in questions with <code>¿A quién…?</code>.",
     "Omit personal <code>a</code> before cities, buildings, and things, before non-specific people, and after the key exceptions <code>tener</code> and <code>hay</code> (<code>Tengo dos hermanos</code>, <code>Hay mucha gente</code>).",
-    "Agree ordinal numbers 1st–5th (<code>primero/a</code> – <code>quinto/a</code>) in gender and number and apply mandatory <code>primer / tercer</code> apocope before masculine singular nouns.",
+    "Agree ordinal numbers 1st–5th (<code>primero/a</code> – <code>quinto/a</code>) in gender and number and apply mandatory <code>primer / tercer</code> dropping the final -o before masculine singular nouns.",
     "Name floors, streets, stops, and landmarks confidently in Spain (including contrasting <code>la planta baja</code> with <code>el primer piso</code>)."
   ],
   "blocks": [
@@ -112,11 +112,11 @@
     },
     {
       "kind": "grammar-table",
-      "title": "Ordinal Numbers 1st–5th & primer / tercer Apocope",
+      "title": "Ordinal Numbers 1st–5th & primer / tercer Dropping the final -o",
       "notes": [
         "Ordinal numbers (<em>números ordinales</em>) indicate order or position in streets, stops, and buildings: first street (<code>la primera calle</code>), third traffic light (<code>el tercer semáforo</code>), second stop (<code>la segunda parada</code>), fourth floor (<code>el cuarto piso</code>). In Spanish they behave like adjectives—agreeing in gender and number (<code>-o / -a / -os / -as</code>)—and normally stand <strong>BEFORE</strong> the noun.",
-        "The key rule is mandatory apocope (dropping final <code>-o</code>) for <code>primero</code> and <code>tercero</code> before a masculine singular noun: <code>primero → primer</code> (<code>el primer puente</code>, <code>el primer semáforo</code>, <code>el primer piso</code>) and <code>tercero → tercer</code> (<code>el tercer puente</code>, <code>el tercer semáforo</code>, <code>el tercer piso</code>). This mirrors the pattern you already know from <code>uno → un</code> and <code>bueno → buen</code>.",
-        "<p>When apocope does <mark>NOT</mark> happen:</p><ol><li>with feminine nouns, always use the full form—<code>la primera calle</code>, <code>la tercera parada</code> (never <code>la primer calle</code> or <code>la tercer parada</code>!)</li><li>in the plural—<code>los primeros días</code>, <code>los terceros pisos</code></li><li>standalone without a following noun—<code>Vivo en el primero / en el tercero</code> ('I live on the first / third floor').</li></ol><p>Remember also that <code>segundo</code>, <code>cuarto</code>, and <code>quinto</code> never shorten!</p>",
+        "The key rule is mandatory dropping the final -o (dropping final <code>-o</code>) for <code>primero</code> and <code>tercero</code> before a masculine singular noun: <code>primero → primer</code> (<code>el primer puente</code>, <code>el primer semáforo</code>, <code>el primer piso</code>) and <code>tercero → tercer</code> (<code>el tercer puente</code>, <code>el tercer semáforo</code>, <code>el tercer piso</code>). This mirrors the pattern you already know from <code>uno → un</code> and <code>bueno → buen</code>.",
+        "<p>When dropping the final -o does <mark>NOT</mark> happen:</p><ol><li>with feminine nouns, always use the full form—<code>la primera calle</code>, <code>la tercera parada</code> (never <code>la primer calle</code> or <code>la tercer parada</code>!)</li><li>in the plural—<code>los primeros días</code>, <code>los terceros pisos</code></li><li>standalone without a following noun—<code>Vivo en el primero / en el tercero</code> ('I live on the first / third floor').</li></ol><p>Remember also that <code>segundo</code>, <code>cuarto</code>, and <code>quinto</code> never shorten!</p>",
         "On Spanish street signs and elevator panels, ordinals are abbreviated with raised superscripts: <code>1.º / 1º</code> (masc. <code>primero</code>), <code>1.ª / 1ª</code> (fem. <code>primera</code>), <code>3.º / 3º</code> (<code>tercero</code>), <code>3.ª / 3ª</code> (<code>tercera</code>)."
       ],
       "tables": [
@@ -209,7 +209,7 @@
       "kind": "dialogue",
       "title": "Dialogue: Meeting Friends & Navigating Valencia",
       "notes": [
-        "Olena and Pablo chat about meeting their friend Marcos and visiting his grandmother. Watch the personal <code>a</code> in action before specific people (<code>espero a mi amigo Marcos</code>, <code>¿Conoces a Marcos?</code>, <code>conozco a su hermana Lucía</code>, <code>visitamos a la abuela de Marcos</code>) contrasted with zero <code>a</code> before places and after <code>tener</code> (<code>¿conoces el centro?</code>, <code>visitamos el museo</code>, <code>Ellos tienen dos perros</code>), plus apocope in <code>el tercer piso</code> and <code>el primer puente</code>."
+        "Olena and Pablo chat about meeting their friend Marcos and visiting his grandmother. Watch the personal <code>a</code> in action before specific people (<code>espero a mi amigo Marcos</code>, <code>¿Conoces a Marcos?</code>, <code>conozco a su hermana Lucía</code>, <code>visitamos a la abuela de Marcos</code>) contrasted with zero <code>a</code> before places and after <code>tener</code> (<code>¿conoces el centro?</code>, <code>visitamos el museo</code>, <code>Ellos tienen dos perros</code>), plus dropping the final -o in <code>el tercer piso</code> and <code>el primer puente</code>."
       ],
       "dialogue": [
         {
@@ -234,7 +234,7 @@
           "speaker": "Olena",
           "target": "¡Exacto! Primero visitamos el museo del barrio y luego visitamos a la abuela de Marcos. Ella vive en el tercer piso, enfrente de la farmacia.",
           "translation": "Exactly! First we visit the neighborhood museum and then we visit Marcos's grandmother. She lives on the third floor, opposite the pharmacy.",
-          "note": "Contrast <code>visitamos el museo</code> vs. <code>visitamos a la abuela</code> + apocope <code>el tercer piso</code>."
+          "note": "Contrast <code>visitamos el museo</code> vs. <code>visitamos a la abuela</code> + dropping the final -o <code>el tercer piso</code>."
         },
         {
           "speaker": "Pablo",
@@ -246,13 +246,13 @@
           "speaker": "Olena",
           "target": "Vivo en el primero, justo encima de la planta baja. Mi edificio está al lado del primer semáforo de la avenida.",
           "translation": "I live on the first floor, right above the ground floor. My building is next to the first traffic light on the avenue.",
-          "note": "Standalone <code>en el primero</code> (no apocope) vs. <code>del primer semáforo</code> (apocope!)."
+          "note": "Standalone <code>en el primero</code> (no dropping the final -o) vs. <code>del primer semáforo</code> (dropping the final -o!)."
         },
         {
           "speaker": "Pablo",
           "target": "¡Qué buena zona! Si quieres, mañana por la mañana podemos pasear por el parque desde el primer puente hasta el cuarto y luego llamamos a Lucía.",
           "translation": "What a great area! If you want, tomorrow morning we can walk through the park from the first bridge to the fourth and then call Lucía.",
-          "note": "Apocope <code>el primer puente</code>, standalone <code>el cuarto</code> + personal <code>llamamos a Lucía</code>."
+          "note": "Dropping the final -o <code>el primer puente</code>, standalone <code>el cuarto</code> + personal <code>llamamos a Lucía</code>."
         },
         {
           "speaker": "Olena",
@@ -271,7 +271,7 @@
       "kind": "culture",
       "title": "City Guide: Exploring the El Carmen Neighborhood in Valencia",
       "notes": [
-        "Read this short neighborhood guide to El Carmen—the historic heart of Valencia. Spot ordinals with and without apocope (<code>en la primera calle</code>, <code>al lado del tercer semáforo</code>, <code>en la quinta calle</code>, <code>viven en el segundo o en el tercero</code>) alongside the personal <code>a</code> contrast (<code>hay una farmacia</code> and <code>hay mucha gente</code> without <code>a</code> vs. <code>conocen a sus vecinos</code> and <code>visitan a su familia</code> with personal <code>a</code>)."
+        "Read this short neighborhood guide to El Carmen—the historic heart of Valencia. Spot ordinals with and without dropping the final -o (<code>en la primera calle</code>, <code>al lado del tercer semáforo</code>, <code>en la quinta calle</code>, <code>viven en el segundo o en el tercero</code>) alongside the personal <code>a</code> contrast (<code>hay una farmacia</code> and <code>hay mucha gente</code> without <code>a</code> vs. <code>conocen a sus vecinos</code> and <code>visitan a su familia</code> with personal <code>a</code>)."
       ],
       "examples": [
         [
@@ -359,8 +359,8 @@
         "accepted": [
           "tercera"
         ],
-        "hint": "<code>la calle</code> is feminine! Does apocope apply?",
-        "explanation": "Feminine nouns NEVER take apocope: always <code>tercera</code> (<code>la tercera calle</code>), never <code>tercer calle</code>."
+        "hint": "<code>la calle</code> is feminine! Does dropping the final -o apply?",
+        "explanation": "Feminine nouns NEVER take dropping the final -o: always <code>tercera</code> (<code>la tercera calle</code>), never <code>tercer calle</code>."
       },
       {
         "prompt": "¿En qué piso vives? — Vivo en el ___. (3rd, standalone)",
@@ -369,7 +369,7 @@
           "tercero"
         ],
         "hint": "There is no noun <code>piso</code> after the ordinal—does it shorten?",
-        "explanation": "When an ordinal stands alone without a following noun, apocope does not apply: <code>Vivo en el tercero</code>."
+        "explanation": "When an ordinal stands alone without a following noun, dropping the final -o does not apply: <code>Vivo en el tercero</code>."
       }
     ],
     "translations": [
@@ -400,8 +400,8 @@
           "El aparcamiento está cerca del tercer puente.",
           "El parking está cerca del tercer puente."
         ],
-        "hint": "<code>cerca de + el = del</code>, and <code>el puente</code> is masculine singular (apocope!).",
-        "explanation": "Contract <code>de + el</code> to <code>del</code> and apply mandatory <code>tercer</code> apocope before masculine singular <code>puente</code>."
+        "hint": "<code>cerca de + el = del</code>, and <code>el puente</code> is masculine singular (dropping the final -o!).",
+        "explanation": "Contract <code>de + el</code> to <code>del</code> and apply mandatory <code>tercer</code> dropping the final -o before masculine singular <code>puente</code>."
       },
       {
         "prompt": "I live on the third floor. (short form without the word piso)",
@@ -411,7 +411,7 @@
           "Yo vivo en el tercero."
         ],
         "hint": "When the ordinal stands alone without a following noun, keep the full form!",
-        "explanation": "Without a following noun, apocope does not apply: <code>Vivo en el tercero.</code>"
+        "explanation": "Without a following noun, dropping the final -o does not apply: <code>Vivo en el tercero.</code>"
       },
       {
         "prompt": "I'm waiting for my friends in front of the cinema.",
@@ -429,7 +429,7 @@
         "accepted": [
           "La farmacia está en la primera calle."
         ],
-        "hint": "<code>la calle</code> is feminine, so apocope does not apply!",
+        "hint": "<code>la calle</code> is feminine, so dropping the final -o does not apply!",
         "explanation": "Before a feminine noun, always use the full form <code>primera</code>: <code>en la primera calle</code>."
       }
     ]
@@ -465,7 +465,7 @@
       "items": [
         {
           "term": "primer / primero / primera",
-          "meaning": "1st (primer apocope only before masc. sg. noun: el primer puente)"
+          "meaning": "1st (primer dropping the final -o only before masc. sg. noun: el primer puente)"
         },
         {
           "term": "segundo / segunda",
@@ -473,7 +473,7 @@
         },
         {
           "term": "tercer / tercero / tercera",
-          "meaning": "3rd (tercer apocope only before masc. sg. noun: el tercer semáforo)"
+          "meaning": "3rd (tercer dropping the final -o only before masc. sg. noun: el tercer semáforo)"
         },
         {
           "term": "cuarto / cuarta · quinto / quinta",
@@ -481,7 +481,7 @@
         },
         {
           "term": "la planta baja (0 / PB) · en el primero / tercero",
-          "meaning": "ground floor · on the 1st / 3rd floor (standalone without apocope!)"
+          "meaning": "ground floor · on the 1st / 3rd floor (standalone without dropping the final -o!)"
         }
       ]
     }
@@ -529,7 +529,7 @@
         "tercer / primera"
       ],
       "answer": 3,
-      "why": "Before masculine singular <code>puente</code>, apocope gives <code>tercer</code>; before feminine <code>calle</code>, apocope does not apply, giving <code>primera</code>."
+      "why": "Before masculine singular <code>puente</code>, dropping the final -o gives <code>tercer</code>; before feminine <code>calle</code>, dropping the final -o does not apply, giving <code>primera</code>."
     },
     {
       "prompt": "How do you answer '¿En qué piso vives?' briefly (without repeating 'piso') for the 1st floor?",
@@ -540,7 +540,7 @@
         "Vivo en primero."
       ],
       "answer": 1,
-      "why": "When an ordinal stands alone without a following noun, apocope does not occur: <code>Vivo en el primero</code>."
+      "why": "When an ordinal stands alone without a following noun, dropping the final -o does not occur: <code>Vivo en el primero</code>."
     },
     {
       "prompt": "Choose the accurate Spanish question for 'Who are you waiting for in the square?'",
@@ -567,11 +567,11 @@
   ],
   "mission": {
     "title": "People & Street Landmarks in My City",
-    "prompt": "<p>Write a short paragraph (6–8 sentences) about people you know or visit in your city and where key places and apartments are located, then read it aloud. Be sure to include:</p><ol><li>2 sentences with personal <code>a</code> / <code>al</code> before a specific person (<code>visitar a</code>, <code>conocer a</code>, <code>esperar a / al</code>, <code>llamar a</code>)</li><li>2 contrasting sentences WITHOUT personal <code>a</code>: one with <code>tener</code> or <code>hay</code>, and one with a city or building (e.g. <code>visito el museo</code>)</li><li>at least 1 apocope with <code>primer</code> or <code>tercer</code> before a masculine singular noun (e.g. <code>el primer semáforo</code>, <code>el tercer puente</code>)</li><li>1 feminine ordinal (<code>la primera / segunda / tercera calle</code>) and 1 standalone floor ordinal (<code>Vivo en el primero / segundo / tercero</code>).</li></ol><p>Stay strictly in the Present Tense.</p>",
+    "prompt": "<p>Write a short paragraph (6–8 sentences) about people you know or visit in your city and where key places and apartments are located, then read it aloud. Be sure to include:</p><ol><li>2 sentences with personal <code>a</code> / <code>al</code> before a specific person (<code>visitar a</code>, <code>conocer a</code>, <code>esperar a / al</code>, <code>llamar a</code>)</li><li>2 contrasting sentences WITHOUT personal <code>a</code>: one with <code>tener</code> or <code>hay</code>, and one with a city or building (e.g. <code>visito el museo</code>)</li><li>at least 1 dropping the final -o with <code>primer</code> or <code>tercer</code> before a masculine singular noun (e.g. <code>el primer semáforo</code>, <code>el tercer puente</code>)</li><li>1 feminine ordinal (<code>la primera / segunda / tercera calle</code>) and 1 standalone floor ordinal (<code>Vivo en el primero / segundo / tercero</code>).</li></ol><p>Stay strictly in the Present Tense.</p>",
     "criteria": [
       "Used personal 'a' / 'al' accurately in at least 2 sentences before specific people.",
       "Omitted personal 'a' after 'tener' / 'hay' and before cities, buildings, or things.",
-      "Applied 'primer' or 'tercer' apocope before a masculine singular noun while keeping full forms for feminine nouns and standalone floors (en el primero / tercero).",
+      "Applied 'primer' or 'tercer' dropping the final -o before a masculine singular noun while keeping full forms for feminine nouns and standalone floors (en el primero / tercero).",
       "Wrote natural Spanish strictly in the Present Tense."
     ]
   }

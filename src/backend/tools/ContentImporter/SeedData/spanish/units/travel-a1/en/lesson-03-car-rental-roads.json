@@ -1,0 +1,668 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Rent a car smoothly in Spain using <code>alquilar un coche</code>, <code>carné de conducir</code>, <code>seguro</code>, and fuel rules (<code>depósito lleno</code>).",
+    "Conjugate <code>poder</code> in the present tense (<code>o → ue</code>, staying <code>o</code> in <code>nosotros/vosotros</code>) to make polite requests (<code>¿Puedo…? / ¿Puede…?</code>).",
+    "Use impersonal <code>hay / ¿hay…?</code> to ask about petrol stations, parking, and tolls (<code>gasolinera, aparcamiento, peaje</code>).",
+    "Understand everyday Spanish road signs along the Costa del Sol (<code>autopista, carretera, aparcamiento</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Verb PODER (o → ue) & Universal HAY / ¿HAY…?",
+      "notes": [
+        "For renting a car and navigating Spanish roads at A1, the powerhouse verb is <code>poder</code> ('can / to be able to'). In the present tense, stem <code>o</code> changes to <code>ue</code> in four forms (<code>puedo, puedes, puede, pueden</code>), while <code>nosotros</code> and <code>vosotros</code> keep <code>o</code> (<code>podemos, podéis</code>).",
+        "Follow <code>poder</code> directly with an infinitive—no preposition in between: <code>¿Puedo alquilar un coche automático?</code> ('Can I rent an automatic car?'), <code>¿Dónde podemos aparcar?</code> ('Where can we park?').",
+        "To ask whether something exists nearby, use invariable <code>hay</code> ('there is / there are'—same form for singular and plural!): <code>¿Hay una gasolinera cerca?</code>, <code>¿Hay aparcamiento gratis en el hotel?</code>, <code>En esta autopista hay peaje</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "PODER (can / be able)",
+            "IPA (es-ES)",
+            "On-the-Road Pattern (ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "puedo",
+              "/ˈpweðo/",
+              "¿Puedo alquilar un coche pequeño?"
+            ],
+            [
+              "tú",
+              "puedes",
+              "/ˈpweðes/",
+              "¿Puedes mirar el mapa, por favor?"
+            ],
+            [
+              "él / ella / usted",
+              "puede",
+              "/ˈpweðe/",
+              "¿Puede explicar el seguro, por favor?"
+            ],
+            [
+              "nosotros / nosotras",
+              "podemos",
+              "/poˈðemos/",
+              "¿Dónde podemos aparcar aquí?"
+            ],
+            [
+              "vosotros / vosotras",
+              "podéis",
+              "/poˈðejs/",
+              "¿Podéis llenar el depósito antes?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "pueden",
+              "/ˈpweðen/",
+              "Pueden pagar el peaje con tarjeta."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Puedo alquilar un coche para tres días en Málaga?",
+          "Can I rent a car for three days in Málaga?",
+          "",
+          "/ˈpweðo alkiˈlaɾ uŋ ˈkotʃe ˈpaɾa ˈtɾes ˈðias em ˈmalaɣa/"
+        ],
+        [
+          "¿Hay una gasolinera abierta cerca de la autopista?",
+          "Is there an open petrol station near the motorway?",
+          "",
+          "/ˈaj ˈuna ɣasoliˈneɾa aˈβjeɾta ˈθeɾka ðe la awtoˈpista/"
+        ],
+        [
+          "En esta carretera no hay peaje, es gratis.",
+          "There is no toll on this road, it's free.",
+          "",
+          "/en ˈesta kareˈteɾa ˈno ˈaj peˈaxe | ˈes ˈɣɾatis/"
+        ],
+        [
+          "Aquí no podemos aparcar porque es zona reservada.",
+          "We can't park here because it is a reserved zone.",
+          "",
+          "/aˈki ˈno poˈðemos apaɾˈkaɾ ˈpoɾke ˈes ˈθona reseɾˈβaða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "In Spain, Always Say «el coche»!",
+        "body": "In Spain, a car is always <code>el coche</code> (not <code>el carro</code> or <code>el auto</code>). A driving license is <code>el carné de conducir</code> (sometimes spelled <code>carnet</code>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Road-tripping across Spain in a rental car: Málaga and the Andalusian coast.",
+        "altText": "Illustration for car rental and roads in Málaga"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Car Rental, Petrol Stations & Spanish Roads: Practical A1 Guide",
+      "notes": [
+        "At a Málaga rental counter you need three items: passport (<code>pasaporte</code>), driving license (<code>carné de conducir</code>), and credit card (<code>tarjeta de crédito</code>). Always clarify insurance: <code>seguro básico</code> (basic cover) vs. <code>seguro a todo riesgo</code> (full comprehensive cover).",
+        "Check the fuel policy right away: <code>depósito lleno</code> ('full tank'). Ask the agent: <code>¿El coche usa gasolina o diésel?</code> ('Does the car take petrol or diesel?'). At Spanish pumps, unleaded petrol is usually <code>Gasolina 95 (E5)</code> (green nozzle) and diesel is <code>Diésel / Gasóleo A</code> (black nozzle).",
+        "On Spanish highways, know the difference between an <code>autovía</code> (free dual carriageway, marked <code>A-7</code>) and an <code>autopista de peaje</code> (toll motorway, marked <code>AP-7</code>, word <code>peaje</code>). You can pay <code>peaje</code> easily by card in the card-icon lane.",
+        "For parking, look for the <code>P</code> sign—<code>aparcamiento</code> (or <code>parking</code>). White street lines are free, blue lines (<code>zona azul</code>) require a meter ticket, and yellow lines mean no parking."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Sign / Term (ES)",
+            "Meaning (EN)",
+            "Useful A1 Phrase (ES)"
+          ],
+          "rows": [
+            [
+              "Alquiler de coches",
+              "Car rental",
+              "Quiero alquilar un coche económico."
+            ],
+            [
+              "Seguro a todo riesgo",
+              "Full insurance",
+              "Necesito el seguro completo, por favor."
+            ],
+            [
+              "Depósito lleno",
+              "Full tank",
+              "Devuelvo el coche con el depósito lleno."
+            ],
+            [
+              "Autopista / Peaje",
+              "Motorway / Toll",
+              "¿Hay peaje en la autopista a Marbella?"
+            ],
+            [
+              "Aparcamiento / Parking",
+              "Car park / Parking",
+              "¿Dónde hay un aparcamiento público?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aquí tiene mi carné de conducir y mi tarjeta.",
+          "Here is my driving license and my card.",
+          "",
+          "/aˈki ˈtjene mi kaɾˈne ðe konduˈθiɾ i mi taɾˈxeta/"
+        ],
+        [
+          "¿Este coche es de gasolina o de diésel?",
+          "Does this car take petrol or diesel?",
+          "",
+          "/ˈeste ˈkotʃe ˈes ðe ɣasoˈlina o ðe ˈðjesel/"
+        ],
+        [
+          "En el mapa hay una carretera sin peaje junto al mar.",
+          "On the map there is a toll-free road by the sea.",
+          "",
+          "/en el ˈmapa ˈaj ˈuna kareˈteɾa sim peˈaxe ˈxunto al ˈmaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for «el mapa»!",
+        "body": "Even though <code>mapa</code> ends in <code>-a</code>, it is masculine: always say <code>el mapa</code>, <code>un mapa</code> (never <code>la mapa</code>)!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Car Rental & Roads",
+      "notes": [
+        "These 15 words take you all the way from the Málaga airport rental desk to petrol stations and city car parks.",
+        "Notice the interdental <code>/θ/</code> in <code>conducir</code> (/konduˈθiɾ/) and the rolled double <code>rr</code> in <code>carretera</code> (/kareˈteɾa/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el coche",
+              "car (Spain)",
+              "noun (m.)",
+              "/el ˈkotʃe/",
+              "El coche es pequeño y cómodo."
+            ],
+            [
+              "alquilar",
+              "to rent / hire",
+              "verb (-ar)",
+              "/alkiˈlaɾ/",
+              "Queremos alquilar un coche en Málaga."
+            ],
+            [
+              "el carné de conducir",
+              "driving license",
+              "noun (m.)",
+              "/el kaɾˈne ðe konduˈθiɾ/",
+              "Tengo mi carné de conducir aquí."
+            ],
+            [
+              "el seguro",
+              "insurance",
+              "noun (m.)",
+              "/el seˈɣuɾo/",
+              "¿El precio incluye el seguro?"
+            ],
+            [
+              "la gasolinera",
+              "petrol / gas station",
+              "noun (f.)",
+              "/la ɣasoliˈneɾa/",
+              "Hay una gasolinera a dos kilómetros."
+            ],
+            [
+              "la gasolina",
+              "petrol / gasoline",
+              "noun (f.)",
+              "/la ɣasoˈlina/",
+              "Este coche necesita gasolina 95."
+            ],
+            [
+              "el depósito",
+              "fuel tank",
+              "noun (m.)",
+              "/el deˈposito/",
+              "El depósito está casi vacío."
+            ],
+            [
+              "lleno",
+              "full",
+              "adj.",
+              "/ˈʎeno/",
+              "El depósito está lleno."
+            ],
+            [
+              "la autopista",
+              "motorway / highway",
+              "noun (f.)",
+              "/la awtoˈpista/",
+              "La autopista es muy rápida."
+            ],
+            [
+              "el peaje",
+              "toll / toll booth",
+              "noun (m.)",
+              "/el peˈaxe/",
+              "En la AP-7 hay peaje."
+            ],
+            [
+              "el aparcamiento",
+              "car park / parking lot",
+              "noun (m.)",
+              "/el apaɾkaˈmjento/",
+              "¿Hay un aparcamiento cerca?"
+            ],
+            [
+              "aparcar",
+              "to park",
+              "verb (-ar)",
+              "/apaɾˈkaɾ/",
+              "¿Podemos aparcar en esta calle?"
+            ],
+            [
+              "la carretera",
+              "road / highway",
+              "noun (f.)",
+              "/la kareˈteɾa/",
+              "La carretera de la costa es preciosa."
+            ],
+            [
+              "el mapa",
+              "map",
+              "noun (m.)",
+              "/el ˈmapa/",
+              "Necesito un mapa de Andalucía."
+            ],
+            [
+              "poder",
+              "can / to be able to",
+              "verb (-er)",
+              "/poˈðeɾ/",
+              "¿Puedo pagar el peaje con tarjeta?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Opposite of «lleno» — «vacío»",
+        "body": "At the petrol station, pair <code>el depósito lleno</code> (full tank) with <code>el depósito vacío</code> (empty tank). Useful phrase at an attended pump: <code>Lleno de gasolina 95, por favor</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Car Rental Desk in Málaga",
+      "notes": [
+        "Andrii and Iryna have landed in Málaga and want to rent a compact car to drive along the coast toward Ronda and Marbella."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "¡Hola, buenos días! Queremos alquilar un coche pequeño para cuatro días.",
+          "translation": "Hello, good morning! We want to rent a small car for four days.",
+          "note": "<code>Queremos alquilar un coche…</code> — clear A1 request."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Buenos días. Claro, tenemos un coche disponible. ¿Tienen su carné de conducir y pasaporte?",
+          "translation": "Good morning. Of course, we have a car available. Do you have your driving license and passport?",
+          "note": "<code>¿Tienen…?</code> — polite plural <code>ustedes</code> to the couple."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Sí, aquí tiene mi carné de conducir. Perdone, ¿el precio incluye el seguro completo?",
+          "translation": "Yes, here is my driving license. Excuse me, does the price include full insurance?",
+          "note": "<code>el seguro completo</code> — full insurance."
+        },
+        {
+          "speaker": "Agente",
+          "target": "El precio base incluye seguro básico, pero pueden añadir el seguro a todo riesgo por doce euros al día.",
+          "translation": "The base price includes basic insurance, but you can add full coverage for twelve euros a day.",
+          "note": "<code>pueden añadir</code> — <code>poder + infinitive</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Perfecto, queremos el seguro completo. ¿Este coche usa gasolina o diésel?",
+          "translation": "Great, we want full insurance. Does this car use petrol or diesel?",
+          "note": "Essential check before driving off."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Usa gasolina 95. Ahora el depósito está lleno y tienen que devolver el coche también lleno.",
+          "translation": "It takes 95 petrol. Right now the tank is full and you have to return the car full as well.",
+          "note": "Full-to-full fuel policy: <code>el depósito está lleno</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "De acuerdo. ¿Hay una gasolinera cerca de aquí y un mapa de la zona?",
+          "translation": "Okay. Is there a petrol station near here and a map of the area?",
+          "note": "<code>¿Hay una gasolinera…?</code> + <code>un mapa</code> (masculine!)."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Sí, aquí tiene un mapa. Hay una gasolinera a dos minutos. En la autopista AP-7 hay peaje, pero la carretera A-7 es gratis.",
+          "translation": "Yes, here is a map. There is a petrol station two minutes away. The AP-7 motorway has a toll, but the A-7 road is free.",
+          "note": "Helpful tip distinguishing <code>autopista</code>, <code>peaje</code>, and <code>carretera</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Muchas gracias. ¿Y dónde podemos aparcar el coche en el centro de Málaga?",
+          "translation": "Thank you very much. And where can we park the car in the center of Málaga?",
+          "note": "<code>¿Dónde podemos aparcar…?</code>"
+        },
+        {
+          "speaker": "Agente",
+          "target": "Hay un aparcamiento público grande junto al puerto. ¡Disfruten de Andalucía!",
+          "translation": "There is a large public car park next to the port. Enjoy Andalusia!",
+          "note": "<code>un aparcamiento público</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Driving in Andalusia: «Autovía» vs. «Autopista»",
+        "body": "In Spain, expressways labeled <code>A-</code> (<code>autovía</code>, such as the coastal <code>A-7</code> along the Costa del Sol) are toll-free, whereas <code>AP-</code> roads (<code>autopista de peaje</code>, like parts of the <code>AP-7</code> near Marbella) charge a toll (<code>peaje</code>) in exchange for lighter summer traffic."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el coche",
+      "alquilar",
+      "el carné de conducir",
+      "el seguro",
+      "la gasolinera",
+      "la gasolina",
+      "el depósito",
+      "lleno",
+      "la autopista",
+      "el peaje",
+      "el aparcamiento",
+      "aparcar"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ alquilar un coche pequeño para el fin de semana? (yo, poder)",
+        "solution": "Puedo",
+        "accepted": [
+          "Puedo",
+          "puedo"
+        ],
+        "hint": "In the <code>yo</code> form of <code>poder</code>, stem vowel <code>o</code> changes to <code>ue</code>.",
+        "explanation": "The first-person singular form is <code>Puedo alquilar…</code>"
+      },
+      {
+        "prompt": "Perdone, ¿dónde ___ aparcar cerca de la playa? (nosotros, poder)",
+        "solution": "podemos",
+        "accepted": [
+          "podemos"
+        ],
+        "hint": "There is NO <code>o → ue</code> stem change in <code>nosotros</code>.",
+        "explanation": "For <code>nosotros</code>, always use <code>podemos</code> (no <code>ue</code> diphthong)."
+      },
+      {
+        "prompt": "¿___ una gasolinera abierta en esta carretera? (is there)",
+        "solution": "Hay",
+        "accepted": [
+          "Hay",
+          "hay"
+        ],
+        "hint": "Use invariable <code>hay</code> to ask whether something exists.",
+        "explanation": "<code>¿Hay una gasolinera…?</code> means 'Is there a petrol station…?'"
+      },
+      {
+        "prompt": "Antes de devolver el coche, necesitamos llenar el ___ de gasolina. (tank)",
+        "solution": "depósito",
+        "accepted": [
+          "depósito"
+        ],
+        "hint": "A fuel tank in Spanish is <code>el depósito</code> (with an accent on <code>ó</code>).",
+        "explanation": "Fixed expression: <code>llenar el depósito</code> — to fill up the tank."
+      },
+      {
+        "prompt": "En esta autopista no hay ___, es completamente gratis. (toll)",
+        "solution": "peaje",
+        "accepted": [
+          "peaje"
+        ],
+        "hint": "A highway toll is <code>el peaje</code>.",
+        "explanation": "<code>sin peaje / no hay peaje</code> means the highway is toll-free."
+      },
+      {
+        "prompt": "¿Vosotros ___ conducir por la autopista hoy? (vosotros, poder)",
+        "solution": "podéis",
+        "accepted": [
+          "podéis"
+        ],
+        "hint": "The <code>vosotros</code> form of <code>poder</code> keeps <code>o</code> and takes an accent on <code>é</code>.",
+        "explanation": "In Spain, the <code>vosotros</code> form of <code>poder</code> is <code>podéis</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I want to rent a small car in Málaga.",
+        "solution": "Quiero alquilar un coche pequeño en Málaga.",
+        "accepted": [
+          "Quiero alquilar un coche pequeño en Málaga.",
+          "Yo quiero alquilar un coche pequeño en Málaga."
+        ],
+        "hint": "<code>Quiero alquilar</code> + <code>un coche pequeño</code> + <code>en Málaga</code>.",
+        "explanation": "In Spain, always use <code>un coche</code> for a car and <code>alquilar</code> for 'to rent'."
+      },
+      {
+        "prompt": "Here is my driving license.",
+        "solution": "Aquí tiene mi carné de conducir.",
+        "accepted": [
+          "Aquí tiene mi carné de conducir.",
+          "Aquí tiene mi carnet de conducir."
+        ],
+        "hint": "<code>Aquí tiene</code> + <code>mi carné de conducir</code>.",
+        "explanation": "<code>el carné de conducir</code> is the standard term for a driving license in Spain."
+      },
+      {
+        "prompt": "Is there a petrol station near here?",
+        "solution": "¿Hay una gasolinera cerca de aquí?",
+        "accepted": [
+          "¿Hay una gasolinera cerca de aquí?",
+          "¿Hay una gasolinera cerca?"
+        ],
+        "hint": "<code>¿Hay una gasolinera</code> + <code>cerca de aquí?</code>",
+        "explanation": "Use <code>¿Hay…?</code> to ask whether a place exists nearby."
+      },
+      {
+        "prompt": "Where can we park?",
+        "solution": "¿Dónde podemos aparcar?",
+        "accepted": [
+          "¿Dónde podemos aparcar?"
+        ],
+        "hint": "<code>¿Dónde</code> + <code>podemos</code> + <code>aparcar?</code>",
+        "explanation": "<code>poder + infinitive</code>: <code>¿Dónde podemos aparcar?</code>"
+      },
+      {
+        "prompt": "Does the price include insurance?",
+        "solution": "¿El precio incluye el seguro?",
+        "accepted": [
+          "¿El precio incluye el seguro?",
+          "¿Incluye el seguro el precio?"
+        ],
+        "hint": "<code>¿El precio incluye</code> + <code>el seguro?</code>",
+        "explanation": "<code>el seguro</code> means insurance—always good to check at the rental counter."
+      },
+      {
+        "prompt": "The fuel tank is full.",
+        "solution": "El depósito está lleno.",
+        "accepted": [
+          "El depósito está lleno."
+        ],
+        "hint": "<code>El depósito</code> + <code>está lleno</code>.",
+        "explanation": "Describe the tank's current state with <code>estar</code>: <code>está lleno</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Road Grammar: PODER & HAY",
+      "items": [
+        {
+          "term": "puedo, puedes, puede, podemos, podéis, pueden",
+          "meaning": "can / be able to (poder, o → ue except nosotros/vosotros)"
+        },
+        {
+          "term": "¿Puedo alquilar un coche?",
+          "meaning": "Can I rent a car?"
+        },
+        {
+          "term": "¿Dónde podemos aparcar?",
+          "meaning": "Where can we park?"
+        },
+        {
+          "term": "¿Hay una gasolinera cerca?",
+          "meaning": "Is there a petrol station nearby?"
+        },
+        {
+          "term": "No hay peaje",
+          "meaning": "There is no toll"
+        },
+        {
+          "term": "el mapa (masculine!)",
+          "meaning": "map (always el/un mapa)"
+        }
+      ]
+    },
+    {
+      "title": "Car Rental, Fuel & Highways",
+      "items": [
+        {
+          "term": "alquilar un coche",
+          "meaning": "to rent a car (Spain)"
+        },
+        {
+          "term": "el carné de conducir · el seguro",
+          "meaning": "driving license · insurance"
+        },
+        {
+          "term": "la gasolinera · la gasolina",
+          "meaning": "petrol station · petrol"
+        },
+        {
+          "term": "el depósito lleno",
+          "meaning": "full tank"
+        },
+        {
+          "term": "la autopista · la carretera · el peaje",
+          "meaning": "motorway · road · toll"
+        },
+        {
+          "term": "el aparcamiento · aparcar",
+          "meaning": "car park · to park"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the most natural way to say 'to rent a car' in Spain?",
+      "options": [
+        "facturar un coche",
+        "alquilar un coche",
+        "aparcar un coche",
+        "tardar un coche"
+      ],
+      "answer": 1,
+      "why": "<code>alquilar un coche</code> is the everyday Spain Spanish expression for renting a car."
+    },
+    {
+      "prompt": "Choose the correct «nosotros» form of «poder»:",
+      "options": [
+        "puedemos",
+        "podemos",
+        "pueden",
+        "podéis"
+      ],
+      "answer": 1,
+      "why": "<code>nosotros</code> and <code>vosotros</code> do not take the <code>o → ue</code> stem change: <code>podemos</code>, <code>podéis</code>."
+    },
+    {
+      "prompt": "Choose the correct article for «mapa»:",
+      "options": [
+        "la mapa",
+        "una mapa",
+        "el mapa",
+        "las mapa"
+      ],
+      "answer": 2,
+      "why": "<code>mapa</code> is a masculine noun (just like <code>el día</code> and <code>el problema</code>): always <code>el mapa</code>."
+    },
+    {
+      "prompt": "What does «el depósito está lleno» mean?",
+      "options": [
+        "The car park is full",
+        "The motorway has a toll",
+        "The fuel tank is full",
+        "Insurance is included"
+      ],
+      "answer": 2,
+      "why": "<code>el depósito</code> is the fuel tank, and <code>lleno</code> means full."
+    },
+    {
+      "prompt": "Which word on a Spanish highway sign warns of a toll section?",
+      "options": [
+        "Aparcamiento",
+        "Gasolinera",
+        "Peaje",
+        "Seguro"
+      ],
+      "answer": 2,
+      "why": "<code>peaje</code> means a road toll or toll booth on a motorway (<code>autopista</code>)."
+    },
+    {
+      "prompt": "Fill in the blank: «Perdone, ¿___ un aparcamiento público cerca del centro?»",
+      "options": [
+        "está",
+        "hay",
+        "son",
+        "tiene"
+      ],
+      "answer": 1,
+      "why": "To ask whether an unspecified place exists (<code>un aparcamiento</code>), always use <code>¿hay…?</code>."
+    }
+  ],
+  "mission": {
+    "title": "Renting a Car in Málaga for the Weekend",
+    "prompt": "<p>Write a short dialogue or monologue (6–8 sentences) at a car rental desk in Málaga:</p><ol><li><strong>Request & documents:</strong> state that you want to <code>alquilar un coche</code> for a few days and hand over your <code>carné de conducir</code>.</li><li><strong>Insurance & fuel:</strong> ask about <code>el seguro</code>, fuel type (<code>gasolina / diésel</code>), and the full-tank policy (<code>depósito lleno</code>).</li><li><strong>Roads & parking:</strong> use <code>¿Hay…?</code> and <code>¿Dónde podemos…?</code> to ask about a nearby <code>gasolinera</code>, whether there is a <code>peaje</code> on the <code>autopista</code>, and where to <code>aparcar</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses forms of 'poder' (puedo / podemos / puede) + infinitive.",
+      "Correctly uses 'hay / ¿hay…?' to ask about facilities along the route.",
+      "Includes at least 6 lesson terms (coche, alquilar, carné de conducir, seguro, gasolinera, depósito lleno, peaje, aparcamiento).",
+      "Respects noun gender, including masculine 'el mapa' and 'el coche'."
+    ]
+  }
+}

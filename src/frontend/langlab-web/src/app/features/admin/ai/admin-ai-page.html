@@ -1,28 +1,29 @@
 <section class="space-y-6">
   <ll-page-header [title]="'admin.aiOpsTitle' | t" [subtitle]="'admin.aiOpsSubtitle' | t">
     <ll-icon headerIcon name="bot" [size]="22" />
-    <ll-button
-      [hidden]="selection.activeTab() === 'translations'"
-      headerActions
-      variant="secondary"
-      size="sm"
-      (clicked)="reloadAll()"
-    >
+    <ll-button headerActions variant="secondary" size="sm" (clicked)="reloadAll()">
       <ll-icon name="refresh" [size]="15" />
       {{ 'common.refresh' | t }}
     </ll-button>
   </ll-page-header>
 
+  @if (feedback(); as fb) {
+    <ll-alert [tone]="feedbackTone()" [message]="fb" />
+  }
+
   <ll-tabs
     [ariaLabel]="'nav.adminAi' | t"
     [items]="selection.tabs()"
     [activeId]="selection.activeTab()"
-    (activeIdChange)="selection.open($event)"
+    (activeIdChange)="selectTab($event)"
   >
     @if (selection.agentsResource.error() || selection.agentDetailResource.error()) {
       <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
     }
     @switch (selection.activeTab()) {
+      @case ('models') {
+        <ll-settings-ai-tab (feedback)="onFeedback($event)" />
+      }
       @case ('agents') {
         <ll-agent-versions />
       }
@@ -37,15 +38,6 @@
       }
       @case ('knowledge') {
         <ll-ai-knowledge />
-      }
-      @case ('translations') {
-        @defer (on immediate) {
-          <ll-translation-management />
-        } @loading {
-          <p role="status">{{ 'common.loading' | t }}</p>
-        } @error {
-          <p role="alert">{{ 'common.errorGeneric' | t }}</p>
-        }
       }
     }
   </ll-tabs>

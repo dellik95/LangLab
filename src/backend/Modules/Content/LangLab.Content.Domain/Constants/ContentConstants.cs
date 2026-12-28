@@ -114,12 +114,12 @@ public static class ContentErrorCodes
     public const string LexemeDuplicate = "content.lexeme.duplicate";
     public const string UserWordNotFound = "content.vocabulary.word_not_found";
     public const string UserWordForbidden = "content.vocabulary.word_forbidden";
+    public const string VocabularyDeckNotFound = "content.vocabulary.deck_not_found";
+    public const string VocabularyDeckForbidden = "content.vocabulary.deck_forbidden";
+    public const string VocabularyDeckLimitReached = "content.vocabulary.deck_limit_reached";
     public const string MistakesNoActiveItems = "content.mistakes.no_active_items";
     public const string GrammarTopicNotFound = "content.grammar.topic_not_found";
     public const string GrammarTopicDuplicateSlug = "content.grammar.duplicate_slug";
-    public const string PlacementAttemptNotFound = "content.placement.not_found";
-    public const string PlacementAttemptForbidden = "content.placement.forbidden";
-    public const string PlacementAlreadyCompleted = "content.placement.already_completed";
     public const string AchievementNotFound = "content.gamification.achievement_not_found";
     public const string AudioAssetNotFound = "content.speech.audio_not_found";
     public const string LessonCrossLanguageMoveForbidden = "content.lesson.cross_language_move_forbidden";
@@ -157,6 +157,11 @@ public static class VocabularyLimits
     public const int AlgorithmVersionMaxLength = 32;
     public const int DefaultDueQueueLimit = 20;
     public const int MaxDueQueueLimit = 50;
+    public const int DeckTitleMaxLength = 120;
+    public const int DeckDescriptionMaxLength = 400;
+    public const int DeckIconMaxLength = 32;
+    public const int DeckColorMaxLength = 24;
+    public const int MaxDecksPerLanguage = 50;
     public const string Fsrs5AlgorithmVersion = "FSRS-5";
 }
 

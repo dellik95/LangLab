@@ -1,10 +1,13 @@
 using System.Net;
 using System.Net.Sockets;
+using LangLab.Ai.Infrastructure.Health;
 using LangLab.Ai.Infrastructure.Options;
-using LangLab.Api.Constants;
-using LangLab.Api.Health;
-using LangLab.Content.Application.Speech;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Presentation.Constants;
+using LangLab.Speech.Application.Features.Synthesis;
+using LangLab.Speech.Infrastructure.Health;
 using LangLab.Identity.Infrastructure.Email;
+using LangLab.Identity.Infrastructure.Health;
 using LangLab.Identity.Infrastructure.Security;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -24,14 +27,14 @@ public sealed class OptionalDependencyChecksTests
         await using var redis = new RedisIdentityCache(
             Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
             NullLogger<RedisIdentityCache>.Instance);
-        var checks = Create(config, redis, new SpeechOptions(), Mock);
-        var result = await checks.ReadAsync(default);
+        var probes = CreateProbes(config, redis, new SpeechOptions(), Mock);
+        var result = await RunAllAsync(probes, default);
         Assert.False(redis.IsConfigured);
         Assert.All(result, item => Assert.Equal(HealthStatusValues.Disabled, item.Status));
 
         using var cancelled = new CancellationTokenSource();
         cancelled.Cancel();
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => checks.ReadAsync(cancelled.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => RunAllAsync(probes, cancelled.Token));
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => redis.PingAsync(cancelled.Token));
     }
 
@@ -49,20 +52,20 @@ public sealed class OptionalDependencyChecksTests
         await using var redis = new RedisIdentityCache(
             Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
             NullLogger<RedisIdentityCache>.Instance);
-        var checks = Create(config, redis, new SpeechOptions
+        var probes = CreateProbes(config, redis, new SpeechOptions
         {
             Provider = SpeechProviderKind.OpenAiCompatible,
             Endpoint = $"http://{address}/speech?token=sensitive"
         }, new(true, false));
-        var active = await checks.ReadAsync(default);
-        Assert.Equal(HealthStatusValues.Healthy, Find(active, OptionalDependencyChecks.Mail).Status);
-        Assert.Equal(HealthStatusValues.Healthy, Find(active, OptionalDependencyChecks.Speech).Status);
-        Assert.Equal(HealthStatusValues.Configured, Find(active, OptionalDependencyChecks.Chat).Status);
+        var active = await RunAllAsync(probes, default);
+        Assert.Equal(HealthStatusValues.Healthy, Find(active, IdentityDependencyHealthProbe.MailName).Status);
+        Assert.Equal(HealthStatusValues.Healthy, Find(active, SpeechDependencyHealthProbe.SpeechName).Status);
+        Assert.Equal(HealthStatusValues.Configured, Find(active, AiDependencyHealthProbe.ChatName).Status);
         listener.Stop();
 
-        var stopped = await checks.ReadAsync(default);
-        Assert.Equal(HealthStatusValues.Unavailable, Find(stopped, OptionalDependencyChecks.Mail).Status);
-        Assert.Equal(HealthStatusValues.Unavailable, Find(stopped, OptionalDependencyChecks.Speech).Status);
+        var stopped = await RunAllAsync(probes, default);
+        Assert.Equal(HealthStatusValues.Unavailable, Find(stopped, IdentityDependencyHealthProbe.MailName).Status);
+        Assert.Equal(HealthStatusValues.Unavailable, Find(stopped, SpeechDependencyHealthProbe.SpeechName).Status);
         Assert.All(active.Concat(stopped), x => Assert.DoesNotContain("sensitive", x.Detail));
     }
 
@@ -78,15 +81,15 @@ public sealed class OptionalDependencyChecksTests
         await using var redis = new RedisIdentityCache(
             Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
             NullLogger<RedisIdentityCache>.Instance);
-        var checks = Create(config, redis, new SpeechOptions(), Mock);
+        var probes = CreateProbes(config, redis, new SpeechOptions(), Mock);
         using var cancelled = new CancellationTokenSource();
-        var probing = checks.ReadAsync(cancelled.Token);
+        var probing = RunAllAsync(probes, cancelled.Token);
         cancelled.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => probing);
 
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-        var result = await checks.ReadAsync(deadline.Token);
-        Assert.Equal(HealthStatusValues.Unavailable, Find(result, OptionalDependencyChecks.Redis).Status);
+        var result = await RunAllAsync(probes, deadline.Token);
+        Assert.Equal(HealthStatusValues.Unavailable, Find(result, IdentityDependencyHealthProbe.RedisName).Status);
     }
 
     [Theory]
@@ -102,20 +105,28 @@ public sealed class OptionalDependencyChecksTests
             Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
             NullLogger<RedisIdentityCache>.Instance);
         var voice = new SpeechOptions { Provider = provider, Endpoint = url, AzureKey = key, AzureRegion = "region" };
-        var result = await Create(config, redis, voice, new(false, false)).ReadAsync(default);
-        Assert.Equal(expected, Find(result, OptionalDependencyChecks.Speech).Status);
+        var result = await RunAllAsync(CreateProbes(config, redis, voice, new(false, false)), default);
+        Assert.Equal(expected, Find(result, SpeechDependencyHealthProbe.SpeechName).Status);
         Assert.Equal(expected == HealthStatusValues.Configured, voice.IsConfigured);
-        Assert.Equal(HealthStatusValues.Unconfigured, Find(result, OptionalDependencyChecks.Chat).Status);
+        Assert.Equal(HealthStatusValues.Unconfigured, Find(result, AiDependencyHealthProbe.ChatName).Status);
     }
 
-    private static DependencyHealthDto Find(DependencyHealthDto[] items, string name) =>
+    private static ModuleDependencyHealth Find(ModuleDependencyHealth[] items, string name) =>
         Assert.Single(items, x => x.Name == name);
 
-    private static OptionalDependencyChecks Create(IConfiguration config, RedisIdentityCache redis,
+    private static IModuleDependencyHealthProbe[] CreateProbes(IConfiguration config, RedisIdentityCache redis,
         SpeechOptions speech, AiProviderRegistration ai)
     {
         var smtp = config.GetSection(SmtpOptions.SectionName).Get<SmtpOptions>();
         if (smtp is not null) smtp.Configured = true;
-        return new(redis, Options.Create(smtp ?? new SmtpOptions()), Options.Create(speech), ai);
+        return
+        [
+            new IdentityDependencyHealthProbe(redis, Options.Create(smtp ?? new SmtpOptions())),
+            new SpeechDependencyHealthProbe(Options.Create(speech)),
+            new AiDependencyHealthProbe(ai)
+        ];
     }
+
+    private static async Task<ModuleDependencyHealth[]> RunAllAsync(IModuleDependencyHealthProbe[] probes, CancellationToken ct) =>
+        (await Task.WhenAll(probes.Select(p => p.ProbeAsync(ct)))).SelectMany(x => x).ToArray();
 }

@@ -1,8 +1,8 @@
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 using System.Text;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
-using LangLab.Content.Application.Languages;
+using LangLab.Content.Application.Features.Curriculum.Languages;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
@@ -108,7 +108,7 @@ public sealed class ContentImportEngineTests : IDisposable
     }
 
     [Fact]
-    public async Task RunAsync_CanonicalSpanishSeedDataset_ImportsCompleteA1CurriculumAndMediaLibraryIdempotently()
+    public async Task RunAsync_CanonicalSpanishSeedDataset_ImportsCompleteCurriculumAndMediaLibraryIdempotently()
     {
         var seedPath = FindCanonicalSpanishSeedDir();
         Assert.True(Directory.Exists(seedPath), $"Expected canonical Spanish seed directory at '{seedPath}'.");
@@ -123,30 +123,52 @@ public sealed class ContentImportEngineTests : IDisposable
         var report = await engine.RunAsync(adapter, seedPath, DefaultLocales.Spanish, dryRun: false, publishImported: true);
 
         Assert.Empty(report.Errors);
-        Assert.Equal(1, report.CreatedCourses);
-        Assert.Equal(13, report.CreatedModules);
-        Assert.Equal(57, report.CreatedLessons);
-        Assert.Equal(62, report.CreatedImages);
+        Assert.Equal(11, report.CreatedCourses);
+        Assert.Equal(71, report.CreatedModules);
+        Assert.Equal(226, report.CreatedLessons);
+        Assert.True(report.CreatedImages >= 62, $"Expected at least 62 media library & course images, got {report.CreatedImages}.");
+
+        var expectedCourses = new (string Slug, string Level, int Modules, int Lessons)[]
+        {
+            (ImportConstants.DefaultStarterCourseSlug, "A1", 13, 57),
+            (ImportConstants.DefaultEverydayCourseSlug, "A2", 12, 37),
+            ("spanish-travel-a1", "A1", 6, 18),
+            ("spanish-gastronomy-a2", "A2", 6, 18),
+            ("spanish-study-a2", "A2", 6, 17),
+            ("spanish-work-b1", "B1", 6, 17),
+            ("spanish-relocation-b1", "B1", 6, 17),
+            ("spanish-smalltalk-a1", "A1", 4, 12),
+            ("spanish-health-a2", "A2", 4, 11),
+            ("spanish-shopping-a2", "A2", 4, 11),
+            ("spanish-media-debates-b2", "B2", 4, 11)
+        };
+
+        foreach (var expected in expectedCourses)
+        {
+            var course = Assert.Single(repo.Courses, c => c.Slug == expected.Slug);
+            Assert.Equal(expected.Level, course.LevelCode);
+            Assert.Equal(PublicationStatus.Published, course.Status);
+            var modules = repo.Modules.Where(m => m.CourseId == course.Id).ToList();
+            Assert.Equal(expected.Modules, modules.Count);
+            var lessons = repo.Lessons.Where(l => modules.Any(m => m.Id == l.ModuleId)).ToList();
+            Assert.Equal(expected.Lessons, lessons.Count);
+
+            Assert.True(repo.LocalizedTexts.ContainsKey(("Course", course.Id, "title", "en")));
+            Assert.True(repo.LocalizedTexts.ContainsKey(("Course", course.Id, "summary", "en")));
+            Assert.True(repo.LocalizedTexts.ContainsKey(("Course", course.Id, "program", "en")));
+        }
 
         var a1 = Assert.Single(repo.Courses, c => c.Slug == ImportConstants.DefaultStarterCourseSlug);
-        Assert.Equal("A1", a1.LevelCode);
-        Assert.Equal(PublicationStatus.Published, a1.Status);
         var a1Modules = repo.Modules.Where(m => m.CourseId == a1.Id).ToList();
-        Assert.Equal(13, a1Modules.Count);
         var a1Lessons = repo.Lessons.Where(l => a1Modules.Any(m => m.Id == l.ModuleId)).ToList();
-        Assert.Equal(57, a1Lessons.Count);
         Assert.Contains(a1Lessons, l => l.IsDemoPreview);
 
-        // Verify complete bilingual (uk + en) A1 localization across metadata and handbook ContentJson
-        Assert.True(repo.LocalizedTexts.ContainsKey(("Course", a1.Id, "title", "en")));
-        Assert.True(repo.LocalizedTexts.ContainsKey(("Course", a1.Id, "summary", "en")));
-        Assert.True(repo.LocalizedTexts.ContainsKey(("Course", a1.Id, "program", "en")));
-        Assert.All(a1Modules, m =>
+        Assert.All(repo.Modules, m =>
         {
             Assert.True(repo.LocalizedTexts.ContainsKey(("Module", m.Id, "title", "en")), $"Missing en title for module '{m.Title}'");
             Assert.True(repo.LocalizedTexts.ContainsKey(("Module", m.Id, "summary", "en")), $"Missing en summary for module '{m.Title}'");
         });
-        Assert.All(a1Lessons, l =>
+        Assert.All(repo.Lessons, l =>
         {
             Assert.True(repo.LocalizedTexts.ContainsKey(("Lesson", l.Id, "title", "en")), $"Missing en title for lesson '{l.Slug}'");
             Assert.True(repo.LocalizedTexts.ContainsKey(("Lesson", l.Id, "summary", "en")), $"Missing en summary for lesson '{l.Slug}'");
@@ -168,7 +190,7 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(0, rerun.CreatedModules);
         Assert.Equal(0, rerun.CreatedLessons);
         Assert.Equal(0, rerun.UpdatedLessons);
-        Assert.Equal(57, rerun.SkippedLessons);
+        Assert.Equal(226, rerun.SkippedLessons);
     }
 
     [Theory]

@@ -1,0 +1,609 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено користуватися цифровою академічною лексикою: <code>bibliografía, fuente fiable, citar, diapositiva, subir el archivo, plazo de entrega, formato PDF, plagio</code>.",
+    "Ввічливо повідомляти про технічні збої на платформі за допомогою конструкцій <code>No me deja + інфінітив</code> та <code>Se ha cerrado / No se abre…</code>.",
+    "Правильно оформлювати джерела, презентації (<code>diapositivas</code>) та файли у <code>formato PDF</code>, уникаючи плагіату (<code>el plagio</code>).",
+    "Швидко й коректно домовлятися з викладачем або одногрупниками перед дедлайном (<code>plazo de entrega</code>) у <code>campus virtual</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливі формули для технічних проблем: No me deja + inf. / Se ha cerrado…",
+      "notes": [
+        "У день здачі роботи в іспанському <code>campus virtual</code> (Moodle, Prado в Гранаді тощо) технічні збої трапляються часто. Щоб швидко пояснити проблему викладачеві без паніки, достатньо кількох точних іспанських конструкцій.",
+        "<strong><code>No me deja + інфінітив</code></strong> буквально означає «(система) не дає мені щось зробити»: <code>No me deja subir el archivo</code> («Мені не вдається / система не дає завантажити файл»). Це найприродніша фраза в Іспанії для будь-якої помилки інтерфейсу!",
+        "<strong>Випадкові збої з <code>se</code>:</strong> щоб описати раптову технічну подію без звинувачень, вживайте зворотну форму в <code>Pretérito Perfecto</code> або <code>Presente</code>: <code>Se ha cerrado la plataforma</code> («Платформа закрилася / вилетіла»), <code>No se abre el enlace</code> («Посилання не відкривається»), <code>Se ha borrado la diapositiva</code> («Слайд зник»).",
+        "<strong>Ввічливе прохання до викладача:</strong> поєднуйте опис збою з <code>¿Podría…?</code> («Чи не могли б Ви…?») або <code>¿Se puede…?</code> («Чи можна…?»): <code>¿Se puede enviar el trabajo por correo en formato PDF?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Іспанська формула (ES)",
+            "Значення (UK)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Блокування дії",
+              "No me deja + inf.",
+              "Система не дає мені…",
+              "No me deja subir el archivo en formato PDF."
+            ],
+            [
+              "Збій платформи",
+              "Se ha cerrado + іменник",
+              "Закрилася / вилетіла…",
+              "Se ha cerrado la plataforma cinco minutos antes del plazo."
+            ],
+            [
+              "Помилка файлу / лінка",
+              "No se abre / No funciona…",
+              "Не відкривається / Не працює…",
+              "No se abre el enlace de la bibliografía."
+            ],
+            [
+              "Запитання про формат",
+              "¿Se puede + inf.?",
+              "Чи можна…?",
+              "¿Se puede entregar la presentación en formato PDF?"
+            ],
+            [
+              "Ввічливе прохання",
+              "¿Podría + inf.?",
+              "Чи не могли б Ви…?",
+              "¿Podría confirmar si ha recibido mi archivo?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, profesor, pero el campus virtual no me deja subir el archivo.",
+          "Перепрошую, професоре, але віртуальний кампус не дає мені завантажити файл.",
+          "",
+          "/peɾˈðone pɾofeˈsoɾ ˈpeɾo el ˈkampus βiɾˈtwal ˈno me ˈðexa suˈβiɾ el aɾˈtʃiβo/"
+        ],
+        [
+          "Se ha cerrado la plataforma justo antes del plazo de entrega.",
+          "Платформа закрилася просто перед дедлайном здачі.",
+          "",
+          "/se ˈa θeˈraðo la plataˈfoɾma ˈxusto ˈantes del ˈplaθo ðe enˈtɾeɣa/"
+        ],
+        [
+          "¿Se puede descargar la plantilla de diapositivas desde el campus virtual?",
+          "Чи можна завантажити шаблон слайдів із віртуального кампусу?",
+          "",
+          "/se ˈpweðe deskaɾˈɣaɾ la planˈtiʎa ðe ðjaposiˈtiβas ˈdezðe el ˈkampus βiɾˈtwal/"
+        ],
+        [
+          "He guardado el trabajo en formato PDF para que no cambie el diseño.",
+          "Я зберіг роботу у форматі PDF, щоб не з’їхало оформлення.",
+          "",
+          "/ˈe ɣwaɾˈðaðo el tɾaˈβaxo en foɾˈmato pe ðe ˈefe ˈpaɾa ke ˈno ˈkambje el diˈseɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Різниця між «subir» і «descargar / bajar»",
+        "body": "В іспанській комп’ютерній мові <code>subir un archivo</code> означає <mark>завантажити файл НА сервер / платформу</mark> (upload), а <code>descargar</code> (або розмовне <code>bajar</code>) — <mark>скачати файл собі</mark> (download)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університет Гранади: перевіряємо джерела, бібліографію та завантаження PDF у campus virtual.",
+        "altText": "Ілюстрація до уроку про цифрові інструменти, цитування та віртуальний кампус у Гранаді"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Надійні джерела, цитування та чекліст здачі в Campus Virtual",
+      "notes": [
+        "В іспанських університетах дуже суворо ставляться до академічної доброчесності: навіть випадкове копіювання абзацу без посилання вважається <code>plagio</code> (плагіатом). Щоб цього уникнути, дотримуйтеся трьох простих правил.",
+        "<strong>1. Обирайте надійні джерела (<code>fuentes fiables</code>):</strong> замість випадкових блогів використовуйте книжки з бібліотеки, наукові статті та офіційні сайти. Перевіряйте автора й рік публікації.",
+        "<strong>2. Завжди цитуйте (<code>citar</code>) і додавайте <code>la bibliografía</code>:</strong> якщо берете точну фразу, беріть її в лапки й пишіть прізвище автора та рік; на останній сторінці або на останній <code>diapositiva</code> перелічіть усі джерела в <code>la bibliografía</code>.",
+        "<strong>3. Готуйте файл завчасно:</strong> зберігайте фінальну версію у <code>formato PDF</code> (щоб шрифти не змістилися) і завантажуйте її за годину до <code>el plazo de entrega</code> — так у вас залишиться час, якщо <code>se cierra la plataforma</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Елемент роботи",
+            "Що перевірити (ES)",
+            "Пояснення (UK)"
+          ],
+          "rows": [
+            [
+              "Fuentes fiables",
+              "¿Tiene autor, fecha y respaldo académico?",
+              "Чи є автор, дата й академічна надійність?"
+            ],
+            [
+              "Citar / Bibliografía",
+              "¿He citado todas las ideas que no son mías?",
+              "Чи процитовано всі ідеї, що не належать мені?"
+            ],
+            [
+              "Diapositivas",
+              "Poco texto, fuentes claras y una bibliografía final.",
+              "Мало тексту, чіткі шрифти й бібліографія наприкінці."
+            ],
+            [
+              "Formato PDF y plazo",
+              "Guardar en PDF y subir el archivo antes del cierre.",
+              "Зберегти в PDF і завантажити файл до закриття дедлайну."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Debemos citar siempre al autor para evitar cualquier problema de plagio.",
+          "Ми завжди маємо цитувати автора, щоб уникнути будь-якої проблеми з плагіатом.",
+          "",
+          "/deˈβemos θiˈtaɾ ˈsjempɾe al awˈtoɾ ˈpaɾa eβiˈtaɾ kwalˈkjeɾ pɾoˈβlema ðe ˈplaxjo/"
+        ],
+        [
+          "La profesora solo acepta fuentes fiables como libros y revistas científicas.",
+          "Викладачка приймає лише надійні джерела, як-от книжки й наукові журнали.",
+          "",
+          "/la pɾofeˈsoɾa ˈsolo aˈθepta ˈfwentes ˈfjaβles ˈkomo ˈliβɾos i reˈβistas θjenˈtifikas/"
+        ],
+        [
+          "En la última diapositiva incluimos la bibliografía ordenada alfabéticamente.",
+          "На останньому слайді ми додаємо бібліографію в алфавітному порядку.",
+          "",
+          "/en la ˈultima ðjaposiˈtiβa inkluˈimos la βiβljoɣɾaˈfia oɾðeˈnaða alfaβetikaˈmente/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанська назва PDF і дедлайну",
+        "body": "В Іспанії абревіатуру <code>PDF</code> читають по буквах як <code>pe-de-efe</code> (<code>en formato PDF</code>). А для дедлайну завжди використовуйте <code>el plazo de entrega</code> («термін здачі»): <code>El plazo de entrega cierra a las 23:59</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів про цитування, слайди й Campus Virtual",
+      "notes": [
+        "Вивчіть 12 практичних слів, які щотижня трапляються під час здачі робіт в іспанських університетах.",
+        "Звертайте увагу на звук <code>/θ/</code> у <code>citar</code>, <code>plazo</code> і <code>enlace</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la bibliografía",
+              "бібліографія, список літератури",
+              "ім. (ж.)",
+              "/la βiβljoɣɾaˈfia/",
+              "La bibliografía tiene seis artículos recientes."
+            ],
+            [
+              "la fuente fiable",
+              "надійне джерело",
+              "ім. вираз",
+              "/la ˈfwente ˈfjaβle/",
+              "Es importante buscar fuentes fiables para el trabajo."
+            ],
+            [
+              "citar",
+              "цитувати, посилатися на джерело",
+              "дієсл. (-ar)",
+              "/θiˈtaɾ/",
+              "Tienes que citar el libro con el año de publicación."
+            ],
+            [
+              "el plagio",
+              "плагіат",
+              "ім. (ч.)",
+              "/el ˈplaxjo/",
+              "La universidad revisa todos los textos contra el plagio."
+            ],
+            [
+              "la diapositiva",
+              "слайд презентації",
+              "ім. (ж.)",
+              "/la ðjaposiˈtiβa/",
+              "Esta diapositiva tiene demasiado texto."
+            ],
+            [
+              "subir el archivo",
+              "завантажити файл (на платформу)",
+              "дієсл. вираз",
+              "/suˈβiɾ el aɾˈtʃiβo/",
+              "Voy a subir el archivo ahora mismo."
+            ],
+            [
+              "descargar",
+              "скачати (файл на пристрій)",
+              "дієсл. (-ar)",
+              "/deskaɾˈɣaɾ/",
+              "Puedes descargar los apuntes en el campus virtual."
+            ],
+            [
+              "el plazo de entrega",
+              "термін здачі, дедлайн",
+              "ім. вираз",
+              "/el ˈplaθo ðe enˈtɾeɣa/",
+              "El plazo de entrega termina este domingo."
+            ],
+            [
+              "el formato PDF",
+              "формат PDF",
+              "ім. вираз",
+              "/el foɾˈmato pe ðe ˈefe/",
+              "El profesor pide el ensayo en formato PDF."
+            ],
+            [
+              "la plataforma",
+              "навчальна платформа",
+              "ім. (ж.)",
+              "/la plataˈfoɾma/",
+              "La plataforma está muy lenta hoy."
+            ],
+            [
+              "el campus virtual",
+              "віртуальний кампус (Moodle тощо)",
+              "ім. вираз",
+              "/el ˈkampus βiɾˈtwal/",
+              "Todas las tareas están en el campus virtual."
+            ],
+            [
+              "el enlace",
+              "посилання (лінк)",
+              "ім. (ч.)",
+              "/el enˈlaθe/",
+              "Te envío el enlace de la biblioteca digital."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has comprobado si funciona el enlace de la biblioteca digital?",
+          "Ти перевірив, чи працює посилання на цифрову бібліотеку?",
+          "",
+          "/ˈas kompɾoˈβaðo si funˈθjona el enˈlaθe ðe la βiβljoˈteka ðixiˈtal/"
+        ],
+        [
+          "Mi presentación tiene ocho diapositivas claras y una bibliografía completa.",
+          "Моя презентація має вісім чітких слайдів і повну бібліографію.",
+          "",
+          "/mi pɾesentaˈθjon ˈtjene ˈotʃo ðjaposiˈtiβas ˈklaɾas j ˈuna βiβljoɣɾaˈfia komˈpleta/"
+        ],
+        [
+          "Antes de subir el archivo, cambia el nombre del documento PDF.",
+          "Перед тим як завантажити файл, зміни назву PDF-документа.",
+          "",
+          "/ˈantes de suˈβiɾ el aɾˈtʃiβo ˈkambja el ˈnombɾe ðel dokuˈmento pe ðe ˈefe/"
+        ],
+        [
+          "No olvides revisar el plazo de entrega en el campus virtual de Granada.",
+          "Не забудь перевірити термін здачі у віртуальному кампусі Гранади.",
+          "",
+          "/ˈno olˈβiðes reβiˈsaɾ el ˈplaθo ðe enˈtɾeɣa en el ˈkampus βiɾˈtwal de ɣɾaˈnaða/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Проблема із завантаженням файлу в Campus Virtual у Гранаді",
+      "notes": [
+        "Максим і Клара завершують спільну презентацію в комп’ютерному класі Університету Гранади за пів години до дедлайну й стикаються з помилкою на платформі."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "Clara, ya he terminado la última diapositiva con la bibliografía. ¿Has comprobado si todas son fuentes fiables?",
+          "translation": "Кларо, я вже завершив останній слайд із бібліографією. Ти перевірила, чи всі джерела надійні?",
+          "note": "<code>diapositiva</code>, <code>bibliografía</code>, <code>fuentes fiables</code> — база командної перевірки."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Sí, están todas bien citadas, así que no hay ningún riesgo de plagio. ¿Lo guardas en formato PDF?",
+          "translation": "Так, усі добре процитовані, тож жодного ризику плагіату немає. Ти збережеш це у форматі PDF?",
+          "note": "<code>bien citadas</code> + <code>riesgo de plagio</code> + <code>en formato PDF</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Hecho. Pero espera… ¡qué raro! El campus virtual no me deja subir el archivo.",
+          "translation": "Готово. Але зачекай… як дивно! Віртуальний кампус не дає мені завантажити файл.",
+          "note": "<code>No me deja subir el archivo</code> — природна формула технічної проблеми."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¿Por qué? ¿Pesa demasiado el documento o se ha cerrado la plataforma?",
+          "translation": "Чому? Документ занадто «важкий» чи платформа закрилася?",
+          "note": "В Іспанії про великий розмір файлу часто кажуть <code>pesa demasiado</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Mira el mensaje: «Error de conexión». Se ha cerrado la plataforma y el plazo de entrega acaba a las seis.",
+          "translation": "Подивися на повідомлення: «Помилка з’єднання». Платформа вилетіла, а термін здачі завершується о шостій.",
+          "note": "<code>Se ha cerrado la plataforma</code> + <code>el plazo de entrega</code>."
+        },
+        {
+          "speaker": "Clara",
+          "target": "No te preocupes, haz una captura de pantalla y probamos otra vez en dos minutos.",
+          "translation": "Не хвилюйся, зроби скріншот і спробуємо ще раз за дві хвилини.",
+          "note": "<code>captura de pantalla</code> — скріншот (корисно як доказ для викладача)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Ahora sí! Ya se ha subido el PDF. Si vuelve a fallar otra vez, escribiré al profesor enseguida.",
+          "translation": "Ось тепер так! PDF уже завантажився. Якщо знову дасть збій, одразу напишу викладачеві.",
+          "note": "<code>¡Ahora sí!</code> — радісне «Нарешті / Ось тепер вийшло!»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "PRADO в Університеті Гранади (UGR)",
+        "body": "Університет Гранади — лідер Європи за кількістю студентів Erasmus. Його віртуальний кампус називається <code>PRADO</code> (на базі Moodle): саме там студенти скачують слайди (<code>descargar diapositivas</code>), перевіряють <code>plazos de entrega</code> і здають роботи в <code>formato PDF</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la bibliografía",
+      "la fuente fiable",
+      "citar",
+      "el plagio",
+      "la diapositiva",
+      "subir el archivo",
+      "descargar",
+      "el plazo de entrega",
+      "el formato PDF",
+      "la plataforma",
+      "el campus virtual",
+      "el enlace"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, profesora, el campus virtual ___ subir el archivo de mi presentación. (не дає мені)",
+        "solution": "no me deja",
+        "accepted": [
+          "no me deja",
+          "No me deja"
+        ],
+        "hint": "Типова іспанська формула для помилки на сайті: <code>no me ___</code> + інфінітив.",
+        "explanation": "<code>no me deja + інфінітив</code> означає «система не дозволяє / не дає мені…»."
+      },
+      {
+        "prompt": "___ la plataforma hace cinco minutos y no puedo entrar ahora. (закрилася, Pretérito Perfecto)",
+        "solution": "Se ha cerrado",
+        "accepted": [
+          "Se ha cerrado",
+          "se ha cerrado"
+        ],
+        "hint": "Зворотна форма <code>cerrarse</code> у <code>Pretérito Perfecto</code> для 3-ї особи однини.",
+        "explanation": "Для раптової технічної події щойно вживаємо <code>Se ha cerrado la plataforma</code>."
+      },
+      {
+        "prompt": "Para evitar el plagio, siempre tienes que ___ al autor del artículo. (цитувати)",
+        "solution": "citar",
+        "accepted": [
+          "citar"
+        ],
+        "hint": "Інфінітив після конструкції <code>tener que</code>.",
+        "explanation": "Після <code>tienes que</code> ставимо інфінітив <code>citar</code> («цитувати»)."
+      },
+      {
+        "prompt": "Debemos enviar el ensayo antes del viernes porque ese día termina el ___. (термін здачі)",
+        "solution": "plazo de entrega",
+        "accepted": [
+          "plazo de entrega"
+        ],
+        "hint": "Стійкий вираз із трьох слів для дедлайну (<code>el ___</code>).",
+        "explanation": "<code>el plazo de entrega</code> — точний іспанський термін для дедлайну здачі роботи."
+      },
+      {
+        "prompt": "Antes de enviar tus diapositivas, guárdalas siempre en ___. (формат PDF)",
+        "solution": "formato PDF",
+        "accepted": [
+          "formato PDF",
+          "formato pdf"
+        ],
+        "hint": "Прийменник <code>en</code> + слово <code>formato</code> + назва формату.",
+        "explanation": "Стандартний вираз в іспанських університетах — <code>en formato PDF</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені не дає завантажити файл у віртуальний кампус.",
+        "solution": "No me deja subir el archivo al campus virtual.",
+        "accepted": [
+          "No me deja subir el archivo al campus virtual.",
+          "No me deja subir el archivo en el campus virtual."
+        ],
+        "hint": "<code>No me deja subir el archivo</code> + <code>al campus virtual</code>.",
+        "explanation": "<code>subir el archivo al campus virtual</code> (<code>a + el → al</code>) — точна формула завантаження."
+      },
+      {
+        "prompt": "Платформа закрилася до дванадцятої години.",
+        "solution": "Se ha cerrado la plataforma antes de las doce.",
+        "accepted": [
+          "Se ha cerrado la plataforma antes de las doce.",
+          "La plataforma se ha cerrado antes de las doce."
+        ],
+        "hint": "<code>Se ha cerrado la plataforma</code> + <code>antes de las doce</code>.",
+        "explanation": "В іспанській природно виносити <code>Se ha cerrado</code> на початок речення."
+      },
+      {
+        "prompt": "Ми завжди повинні цитувати кожне надійне джерело в бібліографії.",
+        "solution": "Siempre debemos citar cada fuente fiable en la bibliografía.",
+        "accepted": [
+          "Siempre debemos citar cada fuente fiable en la bibliografía.",
+          "Debemos citar siempre cada fuente fiable en la bibliografía.",
+          "Siempre tenemos que citar cada fuente fiable en la bibliografía."
+        ],
+        "hint": "<code>Siempre debemos citar</code> + <code>cada fuente fiable en la bibliografía</code>.",
+        "explanation": "<code>deber + інфінітив</code> + <code>citar cada fuente fiable</code>."
+      },
+      {
+        "prompt": "Останній слайд містить усі посилання роботи.",
+        "solution": "La última diapositiva incluye todos los enlaces del trabajo.",
+        "accepted": [
+          "La última diapositiva incluye todos los enlaces del trabajo.",
+          "La última diapositiva tiene todos los enlaces del trabajo."
+        ],
+        "hint": "<code>La última diapositiva incluye</code> + <code>todos los enlaces del trabajo</code>.",
+        "explanation": "<code>la diapositiva</code> (ж. рід) + <code>los enlaces</code> (ч. рід множини)."
+      },
+      {
+        "prompt": "Термін здачі закінчується завтра, і ми повинні надіслати його у форматі PDF.",
+        "solution": "El plazo de entrega termina mañana y debemos enviarlo en formato PDF.",
+        "accepted": [
+          "El plazo de entrega termina mañana y debemos enviarlo en formato PDF.",
+          "El plazo de entrega acaba mañana y debemos enviarlo en formato PDF.",
+          "El plazo de entrega termina mañana y tenemos que enviarlo en formato PDF."
+        ],
+        "hint": "<code>El plazo de entrega termina mañana</code> + <code>y debemos enviarlo en formato PDF</code>.",
+        "explanation": "Займенник <code>lo</code> приєднується до інфінітива: <code>enviarlo en formato PDF</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Цитування й академічна доброчесність",
+      "items": [
+        {
+          "term": "la bibliografía",
+          "meaning": "список літератури / бібліографія"
+        },
+        {
+          "term": "la fuente fiable",
+          "meaning": "надійне джерело"
+        },
+        {
+          "term": "citar",
+          "meaning": "цитувати / посилатися на автора"
+        },
+        {
+          "term": "el plagio",
+          "meaning": "плагіат"
+        },
+        {
+          "term": "la diapositiva",
+          "meaning": "слайд презентації"
+        },
+        {
+          "term": "el enlace",
+          "meaning": "вебпосилання (лінк)"
+        }
+      ]
+    },
+    {
+      "title": "Campus Virtual і технічні ситуації",
+      "items": [
+        {
+          "term": "subir el archivo / descargar",
+          "meaning": "завантажити на платформу / скачати собі"
+        },
+        {
+          "term": "el formato PDF",
+          "meaning": "формат PDF"
+        },
+        {
+          "term": "el plazo de entrega",
+          "meaning": "термін здачі (дедлайн)"
+        },
+        {
+          "term": "No me deja subir el archivo.",
+          "meaning": "Система не дає мені завантажити файл."
+        },
+        {
+          "term": "Se ha cerrado la plataforma.",
+          "meaning": "Платформа закрилася / вилетіла."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як іспанський студент найприродніше скаже «Система не дає мені завантажити файл»?",
+      "options": [
+        "No me gusta descargar el archivo.",
+        "No me deja subir el archivo.",
+        "No me hace subir el archivo.",
+        "No me abre el archivo subir."
+      ],
+      "answer": 1,
+      "why": "Стандартна іспанська конструкція для блокування дії на сайті — <code>No me deja + інфінітив</code>."
+    },
+    {
+      "prompt": "Яке дієслово означає «завантажити файл НА сервер / у віртуальний кампус»?",
+      "options": [
+        "subir",
+        "descargar",
+        "citar",
+        "subrayar"
+      ],
+      "answer": 0,
+      "why": "<code>Subir un archivo</code> = upload (на платформу), тоді як <code>descargar</code> = download (собі)."
+    },
+    {
+      "prompt": "Навіщо додавати «la bibliografía» наприкінці роботи або на останньому слайді?",
+      "options": [
+        "Щоб зробити файл важчим перед завантаженням.",
+        "Щоб збільшити кількість сторінок без джерел.",
+        "Щоб змінити термін здачі у віртуальному кампусі.",
+        "Щоб коректно процитувати надійні джерела й уникнути плагіату."
+      ],
+      "answer": 3,
+      "why": "Бібліографія підтверджує, що ви працювали з <code>fuentes fiables</code> і поважаєте авторство (без <code>plagio</code>)."
+    },
+    {
+      "prompt": "Що означає фраза «El plazo de entrega cierra hoy a las 23:59»?",
+      "options": [
+        "Бібліотека відчиняється опівночі.",
+        "Презентація має двадцять слайдів.",
+        "Термін здачі роботи закінчується сьогодні о 23:59.",
+        "Посилання на статтю не працює."
+      ],
+      "answer": 2,
+      "why": "<code>El plazo de entrega</code> — це дедлайн здачі навчального завдання."
+    },
+    {
+      "prompt": "Яка фраза найкраще описує ситуацію, коли сайт університету раптово вилетів?",
+      "options": [
+        "He citado la plataforma.",
+        "Se ha cerrado la plataforma.",
+        "La plataforma es fiable.",
+        "Voy a subrayar la plataforma."
+      ],
+      "answer": 1,
+      "why": "Зворотна форма <code>Se ha cerrado la plataforma</code> точно й ввічливо описує збій платформи."
+    }
+  ],
+  "mission": {
+    "title": "Короткий лист викладачеві в Гранаді про збій у Campus Virtual",
+    "prompt": "<p>Уявіть, що ви підготували презентацію для курсу в Університеті Гранади, але за 20 хвилин до <code>el plazo de entrega</code> виникла помилка на платформі. Напишіть короткий ввічливий лист викладачеві (5–6 речень, на <code>usted</code>):</p><ol><li><strong>Привітання й проблема (2 речення):</strong> ввічливо поясніть збій за допомогою <code>No me deja subir el archivo</code> або <code>Se ha cerrado la plataforma</code>.</li><li><strong>Підтвердження готовності (2 речення):</strong> згадайте, що файл збережено у <code>formato PDF</code>, а на останній <code>diapositiva</code> є <code>la bibliografía</code> з <code>fuentes fiables</code>.</li><li><strong>Прохання й підпис (1–2 речення):</strong> ввічливо запитайте через <code>¿Se puede…?</code> або <code>¿Podría…?</code> і підпишіться (наприклад, <code>test@example.com</code>).</li></ol>",
+    "criteria": [
+      "Ввічливо описано технічну проблему через «No me deja subir el archivo» та/або «Se ha cerrado la plataforma».",
+      "Правильно використано щонайменше 4 терміни уроку (bibliografía, fuente fiable, citar, diapositiva, plazo de entrega, formato PDF).",
+      "Витримано коректний офіційний стиль спілкування з викладачем (usted, двокрапка після привітання, ввічливе прохання)."
+    ]
+  }
+}

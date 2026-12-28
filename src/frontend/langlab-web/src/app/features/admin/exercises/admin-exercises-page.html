@@ -1,15 +1,17 @@
 <section class="space-y-6">
   <ll-page-header [title]="'admin.exercisesTitle' | t" [subtitle]="'admin.exercisesSubtitle' | t">
-    <svg headerIcon width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="6" />
-      <circle cx="12" cy="12" r="2" />
-    </svg>
+    <ll-icon headerIcon name="target" [size]="22" />
 
-    <ll-button headerActions variant="primary" (clicked)="openCreator()">
-      <ll-icon name="plus" [size]="16" />
-      {{ 'admin.newExercise' | t }}
-    </ll-button>
+    <div headerActions class="flex flex-wrap items-center gap-2">
+      <ll-button variant="secondary" size="sm" (clicked)="refreshTick.set(refreshTick() + 1)">
+        <ll-icon name="refresh" [size]="14" />
+        {{ 'common.refresh' | t }}
+      </ll-button>
+      <ll-button variant="primary" (clicked)="openCreator()">
+        <ll-icon name="plus" [size]="16" />
+        {{ 'admin.newExercise' | t }}
+      </ll-button>
+    </div>
   </ll-page-header>
 
   @if (createSuccess()) {
@@ -43,7 +45,7 @@
           </ll-field>
 
           <ll-field fieldId="ex-accent" [label]="'admin.accentPolicy' | t">
-            <ll-select inputId="ex-accent" [options]="accentOptions" [value]="newAccentPolicy()" (valueChange)="setAccent($event)" />
+            <ll-select inputId="ex-accent" [options]="accentOptions()" [value]="newAccentPolicy()" (valueChange)="setAccent($event)" />
           </ll-field>
 
           <ll-field fieldId="ex-topic" [label]="'admin.exerciseTopic' | t">
@@ -76,13 +78,13 @@
                   name="correctOption"
                   [checked]="newCorrectIndex() === idx"
                   (change)="newCorrectIndex.set(idx)"
-                  [attr.aria-label]="'Option ' + (idx + 1)"
+                  [attr.aria-label]="'admin.exerciseOptionPlaceholder' | t: { index: idx + 1 }"
                 />
                 <input
                   type="text"
                   [value]="opt"
                   (input)="onOptionChange(idx, $any($event.target).value)"
-                  [placeholder]="'Option ' + (idx + 1)"
+                  [placeholder]="'admin.exerciseOptionPlaceholder' | t: { index: idx + 1 }"
                   class="flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
                 />
               </div>
@@ -160,23 +162,37 @@
   }
 
   <!-- Filters -->
-  <div class="flex flex-wrap items-center gap-3">
-    <input
-      type="search"
-      [value]="search()"
-      (input)="search.set($any($event.target).value)"
-      [placeholder]="'catalog.searchPlaceholder' | t"
-      [attr.aria-label]="'common.search' | t"
-      class="w-full sm:w-72 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2 text-sm"
-    />
+  <div class="grid gap-3 md:grid-cols-12 items-center">
+    <div class="md:col-span-6">
+      <ll-input
+        type="search"
+        icon="search"
+        [clearable]="true"
+        [value]="search()"
+        (valueChange)="search.set($event)"
+        [placeholder]="'catalog.searchPlaceholder' | t"
+        [ariaLabel]="'common.search' | t"
+      />
+    </div>
 
-    <ll-select [ariaLabel]="'admin.exerciseType' | t" [options]="filterTypes()" [value]="filterType() ?? ''" (valueChange)="setType($event, true)" />
+    <div class="md:col-span-3">
+      <ll-select [ariaLabel]="'admin.exerciseType' | t" [options]="filterTypes()" [value]="filterType() ?? ''" (valueChange)="setType($event, true)" />
+    </div>
 
-    <ll-select [ariaLabel]="'admin.courseLevel' | t" [options]="filterLevels()" [value]="filterLevel() ?? ''" (valueChange)="filterLevel.set($event || null)" />
+    <div class="md:col-span-3">
+      <ll-select [ariaLabel]="'admin.courseLevel' | t" [options]="filterLevels()" [value]="filterLevel() ?? ''" (valueChange)="filterLevel.set($event || null)" />
+    </div>
   </div>
 
   @if (exercisesResource.isLoading() && exercises().length === 0) {
     <ll-state-box kind="loading" [title]="'common.loading' | t" />
+  } @else if (exercisesResource.error()) {
+    <ll-state-box
+      kind="error"
+      [title]="'common.errorGeneric' | t"
+      [actionLabel]="'common.retry' | t"
+      (action)="refreshTick.set(refreshTick() + 1)"
+    />
   } @else if (exercises().length === 0) {
     <ll-state-box kind="empty" [title]="'catalog.emptyTitle' | t" />
   } @else {
@@ -188,7 +204,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <ll-badge tone="primary">{{ ('practice.mode_' + ex.type.toLowerCase()) | t }}</ll-badge>
                 <ll-badge tone="neutral">{{ ex.levelCode }}</ll-badge>
-                <ll-badge tone="warm">{{ ex.accentPolicy }}</ll-badge>
+                <ll-badge tone="warm">{{ (ex.accentPolicy === 'Strict' ? 'admin.accentPolicyStrict' : 'admin.accentPolicyLenient') | t }}</ll-badge>
                 @if (ex.topic) {
                   <span class="text-xs font-semibold text-[var(--color-text-secondary)]">{{ ex.topic }}</span>
                 }

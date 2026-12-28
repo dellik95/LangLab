@@ -1,0 +1,630 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/lessons/a1-clothes-shopping.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено спілкуватися в магазині одягу в Іспанії: запитувати про розмір, примірочну та інший колір (<code>¿Tiene una talla más? ¿Dónde están los probadores? ¿Lo tienen en otro color?</code>).",
+    "Правильно вживати дієслово <strong>quedar</strong> для опису посадки одягу (<code>me queda grande / pequeño / ajustado / ancho / bien</code>) в однині та множині (<code>me queda</code> vs <code>me quedan</code>).",
+    "Порівнювати речі, тканини й ціни за допомогою ступенів порівняння (<code>más cómodo que, menos caro que, tan ligero como, mejor que</code>).",
+    "Називати основні тканини, фасони та деталі гардероба (<code>algodón, lino, lana, manga corta, talla, probador</code>) на рівні A2."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Посадка одягу («quedar») та порівняння («más… que», «tan… como»)",
+      "notes": [
+        "В іспанській мові, коли ми говоримо, як на нас сидить одяг або взуття, ми НЕ кажемо «es grande para mí», а вживаємо конструкцію як із <code>gustar</code>: <strong>займенник (me / te / le / nos / os / les) + queda / quedan + прикметник</strong>.",
+        "<strong>1. Однина vs множина:</strong> якщо річ одна (<code>la chaqueta, el vestido, la camisa</code>), кажемо <code>me queda</code> (<code>Esta chaqueta me queda genial</code>). Якщо річ у множині (<code>los pantalones, los zapatos, las zapatillas</code>), кажемо <code>me quedan</code> (<code>Estos zapatos me quedan un poco apretados</code>).",
+        "<strong>2. Порівняння речей у примірочній:</strong> щоб вибрати між двома моделями, використовуйте три золоті моделі A2: <code>más + прикм. + que</code> («більш… ніж»), <code>menos + прикм. + que</code> («менш… ніж») і <code>tan + прикм. + como</code> («такий самий…, як»). Неправильні форми: <code>bueno → mejor</code>, <code>malo → peor</code>.",
+        "<strong>3. Запитання до продавця в Іспанії:</strong> ввічливі формули <code>¿Tiene una talla más / menos?</code> («У вас є на розмір більше / менше?») або для звертання до команди магазину <code>¿Tenéis esta camisa en talla M?</code> (<code>vosotros</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Як вживати",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "me queda + прикм. (одн.)",
+              "Для однієї речі: vestido, camisa, abrigo",
+              "Esta camisa me queda un poco grande.",
+              "Ця сорочка на мене трохи завелика."
+            ],
+            [
+              "me quedan + прикм. (мн.)",
+              "Для парних речей: pantalones, vaqueros, zapatos",
+              "Estos vaqueros me quedan demasiado ajustados.",
+              "Ці джинси на мене надто вузькі (в обтяжку)."
+            ],
+            [
+              "más + прикм. + que",
+              "Порівняння: більш … ніж",
+              "El lino es más fresco que el algodón en verano.",
+              "Льон прохолодніший за бавовну влітку."
+            ],
+            [
+              "menos + прикм. + que",
+              "Порівняння: менш … ніж",
+              "Este abrigo es menos pesado que el negro.",
+              "Це пальто менш важке, ніж чорне."
+            ],
+            [
+              "tan + прикм. + como",
+              "Рівність: такий самий …, як",
+              "Esta sudadera es tan cómoda como la azul.",
+              "Це худі таке саме зручне, як і синє."
+            ],
+            [
+              "mejor / peor que",
+              "Неправильні форми: краще / гірше за",
+              "La talla M me sienta mejor que la S.",
+              "Розмір M сидить на мені краще, ніж S."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, esta chaqueta me queda un poco ajustada de hombros: ¿tiene una talla más?",
+          "Перепрошую, ця куртка мені трохи тісна в плечах: у вас є на розмір більше?",
+          "",
+          "/peɾˈðone ˈesta tʃaˈketa me ˈkeða um ˈpoko axusˈtaða ðe ˈombɾos ˈtjene ˈuna ˈtaʎa ˈmas/"
+        ],
+        [
+          "Los pantalones de lino son más cómodos y frescos que los vaqueros.",
+          "Лляні штани зручніші й прохолодніші за джинси.",
+          "",
+          "/los pantaˈlones ðe ˈlino ˈsom ˈmas ˈkomoðos i ˈfɾeskos ke los βaˈkeɾos/"
+        ],
+        [
+          "¿Dónde están los probadores? Quiero probarme estos dos vestidos.",
+          "Де знаходяться примірочні? Я хочу приміряти ці дві сукні.",
+          "",
+          "/ˈdonde esˈtan los pɾoβaˈðoɾes ˈkjeɾo pɾoˈβaɾme ˈestos ˈðos βesˈtiðos/"
+        ],
+        [
+          "Ese jersey de lana es tan suave como el de algodón, pero abriga mucho más.",
+          "Той вовняний светр такий самий м’який, як бавовняний, але гріє набагато краще.",
+          "",
+          "/ˈese xeɾˈsej ðe ˈlana ˈes tan ˈswaβe ˈkomo el de alɣoˈðom ˈpeɾo aˈβɾiɣa ˈmutʃo ˈmas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «la talla» (одяг) vs «el número» (взуття)!",
+        "body": "В Іспанії для одягу запитують <code>la talla</code> (<code>Uso la talla M / 38</code>), а для взуття — <code>el número</code> (<code>¿Qué número usas? — Un 39</code>). Крім того, дієслово <code>probarse</code> («приміряти на себе») — зворотне: <code>Me lo voy a probar</code> («Я це приміряю»)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Шопінг у Барселоні: розміри, примірочна та вибір ідеальної тканини.",
+        "altText": "Ілюстрація до уроку про вибір одягу, розміри та примірочну в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "У примірочній Барселони: тканини, крій і ввічливі прохання",
+      "notes": [
+        "Барселона (від <code>Passeig de Gràcia</code> до маленьких бутиків у районі <code>El Born</code>) — ідеальне місце для практики мови шопінгу. Продавці в Іспанії зазвичай привітні й одразу кажуть: <code>¡Hola! Si necesitas ayuda, me dices</code> або <code>¿Buscáis algo en especial?</code> (коли вас двоє чи більше — форма <code>vosotros</code>!).",
+        "Якщо ви просто роздивляєтеся вітрини й полиці, найприродніша відповідь: <mark><code>Solo estoy mirando, gracias</code></mark> («Я просто дивлюся, дякую»). Коли річ сподобалася, сміливо питайте: <code>¿Me puedo probar esto?</code> («Можна це приміряти?»).",
+        "Щоб описати матеріал одягу, використовуємо прийменник <strong>de</strong> без артикля: <code>una camisa de algodón</code> (з бавовни), <code>un pantalón de lino</code> (з льону), <code>un abrigo de lana</code> (з вовни), <code>unos zapatos de piel</code> (зі шкіри — в Іспанії частіше кажуть <code>de piel</code>, ніж <code>de cuero</code>).",
+        "Оцінюючи посадку в дзеркалі, комбінуйте <code>quedar</code> із точними словами: <code>grande</code> (завеликий), <code>pequeño</code> (замалий), <code>ancho / holgado</code> (вільний/широкий), <code>ajustado / estrecho</code> (вузький/приталений), <code>largo</code> (довгий), <code>corto</code> (короткий)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза в магазині (ES)",
+            "Коли сказати",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Solo estoy mirando, gracias.",
+              "Коли продавець пропонує допомогу",
+              "Я просто дивлюся, дякую."
+            ],
+            [
+              "¿Dónde están los probadores?",
+              "Щоб знайти примірочні",
+              "Де знаходяться примірочні?"
+            ],
+            [
+              "¿Tenéis una talla más / una talla menos?",
+              "Звертаючись до персоналу магазину (vosotros)",
+              "У вас є на розмір більше / менше?"
+            ],
+            [
+              "¿Lo tienen en otro color o en otro tejido?",
+              "Ввічливо запитуючи про інший колір/тканину",
+              "У вас є це в іншому кольорі чи з іншої тканини?"
+            ],
+            [
+              "Me lo llevo, gracias.",
+              "Коли вирішили купити річ",
+              "Я це беру, дякую."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Prefiero esta camiseta de algodón porque es más ligera que la sintética.",
+          "Я надаю перевагу цій бавовняній футболці, бо вона легша за синтетичну.",
+          "",
+          "/pɾeˈfjeɾo ˈesta kamiˈseta ðe alɣoˈðom ˈpoɾke ˈes ˈmas liˈxeɾa ke la sinˈtetika/"
+        ],
+        [
+          "Estos zapatos de piel son un poco caros, pero me quedan como un guante.",
+          "Ці шкіряні туфлі трохи дорогі, але сидять на мені ідеально (як влиті).",
+          "",
+          "/ˈestos θaˈpatos ðe ˈpjel ˈson um ˈpoko ˈkaɾos ˈpeɾo me ˈkeðan ˈkomo uŋ ˈɡwante/"
+        ],
+        [
+          "¿Tenéis este abrigo en talla L? La M me queda un poco estrecha.",
+          "У вас є це пальто розміру L? M на мене трохи вузьке.",
+          "",
+          "/teˈnejs ˈeste aˈβɾiɣo en ˈtaʎa ˈele la ˈeme me ˈkeða um ˈpoko esˈtɾetʃa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Ідіома примірочної: «me queda como un guante»",
+        "body": "Якщо одяг чи взуття підійшли ідеально, іспанці часто кажуть <code>Me queda clavado</code> або <code>Me queda como un guante</code> (буквально «сидить як рукавичка» — тобто ідеально, наче на вас зшито!)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для примірочної, розмірів і тканин",
+      "notes": [
+        "14 найкорисніших слів для впевненого шопінгу в магазинах Іспанії.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>zapatos</code> та <code>/x/</code> у <code>ajustado, tejido</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la talla",
+              "розмір (одягу)",
+              "ім. ж. р.",
+              "/la ˈtaʎa/",
+              "¿Qué talla usas normalmente en camisas?"
+            ],
+            [
+              "el probador",
+              "примірочна кабіна",
+              "ім. ч. р.",
+              "/el pɾoβaˈðoɾ/",
+              "Los probadores están al fondo a la derecha."
+            ],
+            [
+              "probarse",
+              "приміряти (на себе)",
+              "дієсл. звор.",
+              "/pɾoˈβaɾse/",
+              "Voy a probarme estos pantalones en la talla 40."
+            ],
+            [
+              "quedar (bien / grande / pequeño)",
+              "сидіти / пасувати (про одяг)",
+              "дієсл. (-ar)",
+              "/keˈðaɾ/",
+              "Este vestido verde te queda estupendamente."
+            ],
+            [
+              "ajustado / ajustada",
+              "приталений, вузький, в обтяжку",
+              "прикм.",
+              "/axusˈtaðo/",
+              "La chaqueta me queda demasiado ajustada."
+            ],
+            [
+              "ancho / ancha",
+              "широкий, вільний (про крій)",
+              "прикм.",
+              "/ˈantʃo/",
+              "Ahora se llevan mucho los pantalones anchos."
+            ],
+            [
+              "cómodo / cómoda",
+              "зручний, комфортний",
+              "прикм.",
+              "/ˈkomoðo/",
+              "Estas zapatillas son más cómodas que los zapatos."
+            ],
+            [
+              "el algodón",
+              "бавовна",
+              "ім. ч. р.",
+              "/el alɣoˈðon/",
+              "Busco una camiseta cien por cien de algodón."
+            ],
+            [
+              "el lino",
+              "льон",
+              "ім. ч. р.",
+              "/el ˈlino/",
+              "El lino es ideal para el calor de Barcelona."
+            ],
+            [
+              "la lana",
+              "вовна",
+              "ім. ж. р.",
+              "/la ˈlana/",
+              "Necesito un jersey de lana para el invierno."
+            ],
+            [
+              "la piel",
+              "шкіра (матеріал виробів)",
+              "ім. ж. р.",
+              "/la ˈpjel/",
+              "Son unos botines de piel hechos en España."
+            ],
+            [
+              "el tejido",
+              "тканина, матеріал",
+              "ім. ч. р.",
+              "/el teˈxiðo/",
+              "Me encanta este tejido, es muy suave y ligero."
+            ],
+            [
+              "la manga (corta / larga)",
+              "рукав (короткий / довгий)",
+              "ім. ж. р.",
+              "/la ˈmaŋɡa/",
+              "Prefiero una camisa de manga larga."
+            ],
+            [
+              "llevarse (algo)",
+              "брати, купувати (із собою)",
+              "дієсл. звор.",
+              "/ʎeˈβaɾse/",
+              "Perfecto, me llevo la chaqueta azul."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисне слово: «las zapatillas» (Іспанія)",
+        "body": "В Іспанії кросівки зазвичай називають <code>las zapatillas</code> (або <code>las deportivas</code>), а слово <code>los tenis</code> майже не вживається. Для розміру кросівок питайте: <code>¿Tiene el número 41?</code>"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У бутику в районі El Born у Барселоні",
+      "notes": [
+        "Олена й її друг Тарас зайшли до невеликого магазину одягу в центрі Барселони. Зверніть увагу на <code>quedar</code>, ступені порівняння та живу форму <code>vosotros</code> від продавчині!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependienta",
+          "target": "¡Buenas tardes! Pasad, pasad. ¿Buscáis algo en concreto o solo estáis mirando?",
+          "translation": "Добрий день! Заходьте, заходьте. Ви шукаєте щось конкретне чи просто дивитеся?",
+          "note": "Тепле іспанське звертання на <code>vosotros</code>: <code>pasad, buscáis, estáis</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Hola, buenas tardes. Busco una camisa de lino para el verano y unos pantalones cómodos.",
+          "translation": "Привіт, добрий день. Я шукаю лляну сорочку на літо й зручні штани.",
+          "note": "<code>de lino</code> — матеріал завжди без артикля після <code>de</code>."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Mira, tenemos estas camisas de lino aquí y también estas de algodón. Los probadores están justo al fondo.",
+          "translation": "Дивись, у нас є ось ці лляні сорочки тут, а також бавовняні. Примірочні прямо в глибині залу.",
+          "note": "<code>los probadores</code> — примірочні кабіни."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Gracias, voy a probarme la blanca en talla S y los pantalones beige.",
+          "translation": "Дякую, я приміряю білу розміру S і бежеві штани.",
+          "note": "<code>voy a probarme</code> — зворотне дієслово <code>probarse</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perdona, la camisa blanca me queda un poco ajustada de hombros. ¿Tenéis una talla más?",
+          "translation": "Перепрошую, біла сорочка мені трохи тісна в плечах. У вас є на розмір більше?",
+          "note": "<code>me queda ajustada</code> (однина) + <code>¿Tenéis una talla más?</code>"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "¡Claro! Toma la talla M. ¿Y qué tal te quedan los pantalones?",
+          "translation": "Звісно! Тримай розмір M. А як на тобі сидять штани?",
+          "note": "<code>te quedan</code> — множина, бо <code>los pantalones</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Los pantalones son más cómodos que mis vaqueros y el tejido es súper ligero. ¡La talla M me queda perfecta!",
+          "translation": "Штани зручніші за мої джинси, і тканина надзвичайно легка. Розмір M сидить ідеально!",
+          "note": "Порівняння <code>más cómodos que</code> + <code>me queda perfecta</code>."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "¡Te sienta genial ese color! ¿Te llevas las dos cosas entonces?",
+          "translation": "Тобі чудово пасує цей колір! То береш обидві речі?",
+          "note": "<code>Te sienta genial</code> («чудово сидить/пасує») + <code>llevarse</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культура шопінгу в Іспанії: «tú» у магазинах та години сієсти",
+        "body": "У сучасних магазинах одягу Барселони й Мадрида продавці часто переходять на дружнє <code>tú</code> (і <code>vosotros</code> для компанії). У великих мережах магазини відкриті без перерви з 10:00 до 21:00, а ось маленькі сімейні бутики в <code>El Born</code> чи <code>Gràcia</code> нерідко зачиняються на обід приблизно з 14:00 до 17:00!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la talla",
+      "el probador",
+      "probarse",
+      "quedar",
+      "ajustado",
+      "ancho",
+      "cómodo",
+      "el algodón",
+      "el lino",
+      "la lana",
+      "la piel",
+      "llevarse"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta chaqueta de lino me ___ un poco grande de mangas. (quedar)",
+        "solution": "queda",
+        "accepted": [
+          "queda"
+        ],
+        "hint": "Підмет в однині (<code>esta chaqueta</code>) → 3-тя особа однини від <code>quedar</code>.",
+        "explanation": "Для однієї речі завжди вживаємо <code>me queda</code>."
+      },
+      {
+        "prompt": "Estos pantalones vaqueros me ___ demasiado ajustados. (quedar)",
+        "solution": "quedan",
+        "accepted": [
+          "quedan"
+        ],
+        "hint": "Підмет у множині (<code>estos pantalones</code>) → 3-тя особа множини.",
+        "explanation": "<code>Los pantalones</code> — множина, тому <code>me quedan</code>."
+      },
+      {
+        "prompt": "La camisa de lino es más fresca ___ la de algodón en agosto.",
+        "solution": "que",
+        "accepted": [
+          "que"
+        ],
+        "hint": "Формула порівняння: <code>más + прикметник + …</code>",
+        "explanation": "У вищому ступені порівняння після <code>más / menos</code> завжди ставимо <code>que</code>."
+      },
+      {
+        "prompt": "Este jersey es tan cómodo ___ el azul que me probé ayer.",
+        "solution": "como",
+        "accepted": [
+          "como"
+        ],
+        "hint": "Формула рівності: <code>tan + прикметник + …</code>",
+        "explanation": "Для порівняння рівності використовується пара <code>tan … como</code>."
+      },
+      {
+        "prompt": "Perdone, ¿dónde están los ___? Quiero probarme este vestido.",
+        "solution": "probadores",
+        "accepted": [
+          "probadores"
+        ],
+        "hint": "Примірочні кабіни у множині (<code>los …</code>).",
+        "explanation": "<code>El probador → los probadores</code> — стандартна назва примірочних у магазинах Іспанії."
+      },
+      {
+        "prompt": "La talla M me queda ___ que la talla S. (bueno — неправильна форма)",
+        "solution": "mejor",
+        "accepted": [
+          "mejor"
+        ],
+        "hint": "Вищий ступінь від <code>bueno / bien</code> — не «más bueno»!",
+        "explanation": "Неправильна форма порівняння: <code>bueno / bien → mejor que</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ця куртка мені трохи замала: у вас є на розмір більше?",
+        "solution": "Esta chaqueta me queda un poco pequeña: ¿tiene una talla más?",
+        "accepted": [
+          "Esta chaqueta me queda un poco pequeña: ¿tiene una talla más?",
+          "Esta chaqueta me queda un poco pequeña, ¿tiene una talla más?",
+          "Esta chaqueta me queda un poco pequeña: ¿tenéis una talla más?"
+        ],
+        "hint": "<code>me queda un poco pequeña</code> + <code>¿tiene una talla más?</code>",
+        "explanation": "Класична фраза в примірочній: <code>quedar</code> в однині + запит більшого розміру."
+      },
+      {
+        "prompt": "Де знаходяться примірочні? Я хочу приміряти ці штани.",
+        "solution": "¿Dónde están los probadores? Quiero probarme estos pantalones.",
+        "accepted": [
+          "¿Dónde están los probadores? Quiero probarme estos pantalones.",
+          "¿Dónde están los probadores? Me quiero probar estos pantalones."
+        ],
+        "hint": "<code>¿Dónde están los probadores?</code> + <code>probarse</code>.",
+        "explanation": "<code>Probarse</code> означає приміряти одяг на себе."
+      },
+      {
+        "prompt": "Лляні штани зручніші за джинси.",
+        "solution": "Los pantalones de lino son más cómodos que los vaqueros.",
+        "accepted": [
+          "Los pantalones de lino son más cómodos que los vaqueros.",
+          "Los pantalones de lino son más cómodos que unos vaqueros."
+        ],
+        "hint": "<code>de lino</code> + <code>más cómodos que</code> + <code>los vaqueros</code>.",
+        "explanation": "Матеріал передаємо через <code>de + іменник</code> без артикля, а порівняння — через <code>más … que</code>."
+      },
+      {
+        "prompt": "Ці шкіряні туфлі сидять на мені ідеально, я їх беру.",
+        "solution": "Estos zapatos de piel me quedan perfectos, me los llevo.",
+        "accepted": [
+          "Estos zapatos de piel me quedan perfectos, me los llevo.",
+          "Estos zapatos de piel me quedan muy bien, me los llevo.",
+          "Estos zapatos de piel me quedan genial, me los llevo."
+        ],
+        "hint": "<code>de piel</code> + <code>me quedan</code> (мн.) + <code>me los llevo</code>.",
+        "explanation": "Узгоджуємо дієслово в множині (<code>me quedan</code>) і займенник (<code>me los llevo</code>)."
+      },
+      {
+        "prompt": "Цей бавовняний светр такий самий м’який, як вовняний.",
+        "solution": "Este jersey de algodón es tan suave como el de lana.",
+        "accepted": [
+          "Este jersey de algodón es tan suave como el de lana.",
+          "Este jersey de algodón es tan suave como el jersey de lana."
+        ],
+        "hint": "<code>de algodón</code> + <code>tan suave como</code> + <code>el de lana</code>.",
+        "explanation": "Конструкція рівності <code>tan + прикм. + como</code> із матеріалами <code>de algodón / de lana</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Посадка одягу та порівняння",
+      "items": [
+        {
+          "term": "me queda + прикм. (одн.)",
+          "meaning": "на мене сидить (camisa, chaqueta, vestido)"
+        },
+        {
+          "term": "me quedan + прикм. (мн.)",
+          "meaning": "на мене сидять (pantalones, zapatos, vaqueros)"
+        },
+        {
+          "term": "grande · pequeño · ajustado · ancho",
+          "meaning": "завеликий · замалий · вузький/в обтяжку · широкий"
+        },
+        {
+          "term": "más / menos + прикм. + que",
+          "meaning": "більш / менш … ніж (más cómodo que)"
+        },
+        {
+          "term": "tan + прикм. + como",
+          "meaning": "такий самий …, як (tan ligero como)"
+        },
+        {
+          "term": "bueno → mejor · malo → peor",
+          "meaning": "неправильні форми вищого ступеня"
+        }
+      ]
+    },
+    {
+      "title": "Примірочна, розміри та тканини",
+      "items": [
+        {
+          "term": "la talla (одяг) · el número (взуття)",
+          "meaning": "розмір одягу · розмір взуття"
+        },
+        {
+          "term": "los probadores · probarse",
+          "meaning": "примірочні · приміряти"
+        },
+        {
+          "term": "¿Tiene / Tenéis una talla más?",
+          "meaning": "У вас є на розмір більше?"
+        },
+        {
+          "term": "de algodón · de lino · de lana · de piel",
+          "meaning": "з бавовни · з льону · з вовни · зі шкіри"
+        },
+        {
+          "term": "Solo estoy mirando, gracias.",
+          "meaning": "Я просто дивлюся, дякую."
+        },
+        {
+          "term": "Me lo llevo / Me los llevo.",
+          "meaning": "Я це беру (одн. / мн.)."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне речення для опису посадки штанів (множина):",
+      "options": [
+        "Estos pantalones me queda un poco largos.",
+        "Estos pantalones me quedan un poco largos.",
+        "Estos pantalones soy un poco largos.",
+        "Estos pantalones me quedo un poco largos."
+      ],
+      "answer": 1,
+      "why": "Із множиною (<code>estos pantalones</code>) дієслово <code>quedar</code> ставиться в 3-й особі множини: <code>me quedan</code>."
+    },
+    {
+      "prompt": "Як ввічливо попросити в продавця в Іспанії на розмір більше одягу?",
+      "options": [
+        "¿Tiene una talla más?",
+        "¿Tiene un número más de camisa?",
+        "¿Puedo comprar más alto?",
+        "¿Tiene un probador más?"
+      ],
+      "answer": 0,
+      "why": "Для одягу в Іспанії використовують слово <code>la talla</code>: <code>¿Tiene una talla más?</code> (а <code>el número</code> — для взуття)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Esta camiseta de algodón es tan cómoda ___ la de lino.»",
+      "options": [
+        "que",
+        "de",
+        "como",
+        "más"
+      ],
+      "answer": 2,
+      "why": "Для порівняння рівності завжди використовується зв’язка <code>tan + прикметник + como</code>."
+    },
+    {
+      "prompt": "Що означає фраза «Solo estoy mirando, gracias» у магазині?",
+      "options": [
+        "Я шукаю примірочну.",
+        "Я просто дивлюся, дякую.",
+        "Я купую цю річ.",
+        "Цей одяг мені замалий."
+      ],
+      "answer": 1,
+      "why": "Це найприродніша ввічлива відповідь продавцю, якщо вам поки не потрібна допомога."
+    },
+    {
+      "prompt": "Яка форма вищого ступеня від «bueno / bien» є правильною в реченні «La talla M me queda ___ que la S»?",
+      "options": [
+        "más buena",
+        "más bien",
+        "mejor",
+        "mayor"
+      ],
+      "answer": 2,
+      "why": "<code>Bueno / bien</code> мають неправильну форму порівняння <code>mejor</code>: <code>me queda mejor que la S</code>."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Барселоні: підбір ідеального образу в бутику",
+    "prompt": "<p>Уявіть, що ви зайшли до магазину одягу в районі <strong>El Born</strong> у Барселоні, щоб купити дві речі (наприклад, сорочку чи сукню і штани або взуття). Напишіть короткий діалог із продавцем (7–9 реплік):</p><ol><li>Попросіть показати речі з конкретної тканини (<code>de algodón, de lino, de lana, de piel</code>) і спитайте, де примірочні (<code>probadores</code>).</li><li>Опишіть, як сидить перша річ за допомогою <code>me queda / me quedan</code> (наприклад, <code>grande / ajustado</code>), і попросіть інший розмір (<code>una talla más / menos</code> або <code>otro número</code>).</li><li>Порівняйте дві моделі (використайте щонайменше два порівняння: <code>más… que</code>, <code>tan… como</code> або <code>mejor que</code>) і скажіть, що берете обрану річ (<code>Me lo/la/los llevo</code>).</li></ol>",
+    "criteria": [
+      "Правильно узгоджено quedar в однині (me queda) та/або множині (me quedan).",
+      "Використано щонайменше дві конструкції порівняння (más/menos… que, tan… como або mejor que).",
+      "Природно вжито щонайменше п’ять слів уроку (talla, probador, probarse, ajustado/ancho, cómodo, algodón/lino/lana/piel, llevarse).",
+      "Діалог звучить ввічливо й природно для іспанського магазину рівня A2."
+    ]
+  }
+}

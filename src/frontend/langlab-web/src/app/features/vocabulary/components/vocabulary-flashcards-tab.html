@@ -1,7 +1,95 @@
-@if (srsSessionDone(); as summary) {
+<!-- Quizlet-style Module Scope & Study Modes Bar -->
+@if (decks().length > 0 || gameCards().length > 0) {
+  <div class="mb-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2.5">
+      @if (decks().length > 0) {
+        <div class="w-56">
+          <ll-select
+            size="sm"
+            [options]="deckFilterOptions()"
+            [value]="selectedDeckId() ?? ''"
+            (valueChange)="onDeckSelectChange($event)"
+            [ariaLabel]="'vocab.studyModulesStripLabel' | t"
+          />
+        </div>
+      }
+
+      @if (studyMode() === 'srs') {
+        <button
+          type="button"
+          (click)="practiceAll.set(!practiceAll())"
+          [attr.aria-pressed]="practiceAll()"
+          class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+          [class.border-[var(--color-primary)]]="practiceAll()"
+          [class.bg-[var(--color-primary-soft)]]="practiceAll()"
+          [class.text-[var(--color-primary-on-soft)]]="practiceAll()"
+          [class.border-[var(--color-border)]]="!practiceAll()"
+          [class.text-[var(--color-text-secondary)]]="!practiceAll()"
+        >
+          <span>{{ 'vocab.practiceAllCardsToggle' | t }}</span>
+        </button>
+      }
+    </div>
+
+    <ll-card-mode-switcher
+      [(mode)]="studyMode"
+      [includeSrs]="true"
+      [cardCount]="gameCards().length"
+    />
+  </div>
+}
+
+@if (studyMode() === 'flashcards') {
+  @if (gameCards().length === 0) {
+    <ll-state-box kind="empty" [title]="'vocab.emptyTitle' | t" [description]="'vocab.emptyDesc' | t" />
+  } @else {
+    <ll-card padding="lg">
+      <ll-flashcard-deck
+        [cards]="gameCards()"
+        [targetLanguage]="activeLanguage()"
+        [studiedWords]="studiedGameWords()"
+        [speakingText]="activeSpeakingText()"
+        (wordStudied)="markGameWordStudied($event)"
+        (speakRequested)="speakText($event)"
+      />
+    </ll-card>
+  }
+} @else if (studyMode() === 'learn') {
+  <ll-card padding="lg">
+    <ll-quizlet-learn
+      [cards]="gameCards()"
+      [targetLanguage]="activeLanguage()"
+      [speakingText]="activeSpeakingText()"
+      (wordStudied)="markGameWordStudied($event)"
+      (speakRequested)="speakText($event)"
+    />
+  </ll-card>
+} @else if (studyMode() === 'match-grid') {
+  <ll-card padding="lg">
+    <ll-memory-match-grid
+      [cards]="gameCards()"
+      [deckKey]="gameDeckKey()"
+      [targetLanguage]="activeLanguage()"
+      (wordStudied)="markGameWordStudied($event)"
+      (speakRequested)="speakText($event)"
+    />
+  </ll-card>
+} @else if (studyMode() === 'blitz') {
+  <ll-card padding="lg">
+    <ll-card-speed-blitz
+      [cards]="gameCards()"
+      [targetLanguage]="activeLanguage()"
+      [speakingText]="activeSpeakingText()"
+      (wordStudied)="markGameWordStudied($event)"
+      (speakRequested)="speakText($event)"
+    />
+  </ll-card>
+} @else if (srsSessionDone(); as summary) {
   <ll-card padding="lg">
     <div class="max-w-lg mx-auto text-center space-y-5 py-4">
-      <div class="text-4xl" aria-hidden="true">🎉</div>
+      <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-success-soft)] text-[var(--color-success)]" aria-hidden="true">
+        <ll-icon name="trophy" [size]="28" />
+      </div>
       <h2 class="text-2xl font-extrabold text-[var(--color-text-primary)]">
         {{ 'vocab.srsCompleteTitle' | t }}
       </h2>
@@ -9,15 +97,17 @@
         {{ 'vocab.srsCompleteSub' | t : { count: summary.reviewedCount } }}
       </p>
       <div class="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-soft)] px-5 py-2 text-base font-extrabold text-[var(--color-primary-on-soft)]">
-        <span aria-hidden="true">⚡</span>
+        <ll-icon name="bolt" [size]="16" />
         <span>+{{ summary.xpAwarded }} XP</span>
       </div>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <ll-button (clicked)="restartQueue()">
-          🔄 {{ 'vocab.checkMoreDueBtn' | t }}
+          <ll-icon name="refresh" [size]="15" />
+          <span>{{ 'vocab.checkMoreDueBtn' | t }}</span>
         </ll-button>
         <ll-button variant="secondary" (clicked)="switchToDictionary.emit()">
-          📖 {{ 'vocab.tabDictionary' | t }}
+          <ll-icon name="book-open" [size]="15" />
+          <span>{{ 'vocab.tabDictionary' | t }}</span>
         </ll-button>
       </div>
     </div>
@@ -272,8 +362,9 @@
             <span class="text-[var(--color-text-secondary)]">{{ 'vocab.algorithmLabel' | t }}</span>
             <ll-badge tone="primary">{{ dueQueue()!.algorithmVersion }}</ll-badge>
           </div>
-          <p class="text-[11px] text-[var(--color-text-secondary)] pt-2 border-t border-[var(--color-border)] leading-relaxed">
-            ⌨️ {{ 'vocab.srsKeyboardHint' | t }}
+          <p class="flex items-start gap-1.5 text-[11px] text-[var(--color-text-secondary)] pt-2 border-t border-[var(--color-border)] leading-relaxed">
+            <ll-icon name="info" [size]="13" class="mt-0.5 shrink-0" />
+            <span>{{ 'vocab.srsKeyboardHint' | t }}</span>
           </p>
         </div>
       </ll-card>

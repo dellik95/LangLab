@@ -1,0 +1,604 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 65,
+  "objectives": [
+    "Орієнтуватися в електронній державі Іспанії: <code>Certificado Digital (FNMT)</code>, <code>Cl@ve PIN / Permanente</code>, <code>Sede Electrónica</code>, підтвердження особи (<code>acreditar la identidad</code>) та подача онлайн-заяв (<code>solicitud telemática</code>).",
+    "Правильно вживати сполучники мети та часу з <strong>Presente de Subjuntivo</strong>: <code>para que + Subjuntivo</code> (різні підмети) і <code>antes de que + Subjuntivo</code> (завжди Subjuntivo!).",
+    "Спокійно проходити покрокові цифрові інструкції та просити допомоги у держслужбовця чи служби підтримки у Валенсії."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Електронна Іспанія: Certificado Digital (FNMT), Cl@ve та Sede Electrónica",
+      "notes": [
+        "В Іспанії більшість державних послуг — від довідки про прописку й витягу з <code>Seguridad Social</code> до податкової декларації та штрафів <code>DGT</code> — можна оформити за 5 хвилин із дому через <code>Sede Electrónica</code> (офіційний електронний портал установи), без черг і віконця.",
+        "<strong>1. Certificado Digital (FNMT):</strong> електронний файл, який ви встановлюєте у браузер комп’ютера або смартфона. Отримання складається з трьох кроків: подати запит коду на сайті <code>FNMT</code> (<code>Fábrica Nacional de Moneda y Timbre</code>), особисто <code>acreditar la identidad</code> (підтвердити особу з NIE/TIE у мерії, податковій чи офісі <code>PROP</code> у Валенсії) і <code>descargar e instalar</code> сертифікат на тому самому пристрої.",
+        "<strong>2. Sistema Cl@ve:</strong> державна система входу для мобільних застосунків і порталів. Має два режими: <code>Cl@ve PIN / Cl@ve Móvil</code> (одноразовий код у додатку <code>Cl@ve</code> для швидкого входу) та <code>Cl@ve Permanente</code> (ваш постійний пароль + SMS-код, ідеальний для частих процедур).",
+        "Після кожної подачі через <code>Sede Electrónica</code> обов’язково зберігайте <code>justificante de registro</code> (PDF із цифровим штампом і кодом перевірки <code>CSV</code>) — це ваш юридичний доказ, що ви вчасно подали <code>solicitud telemática</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інструмент (ES)",
+            "Як працює",
+            "Для чого найкраще підходить"
+          ],
+          "rows": [
+            [
+              "Certificado Digital (FNMT)",
+              "Файл у браузері + особисте підтвердження особи (1 раз)",
+              "Повний доступ до всіх Sede Electrónica, підпис PDF (AutoFirma), Hacienda, Extranjería."
+            ],
+            [
+              "Cl@ve Móvil / Cl@ve PIN",
+              "Одноразовий код через застосунок Cl@ve на телефоні",
+              "Швидкий вхід у miDGT, Carpeta Ciudadana, Seguridad Social."
+            ],
+            [
+              "Cl@ve Permanente",
+              "Особистий пароль + підтвердження через SMS",
+              "Регулярна робота з порталами з різних пристроїв без файлу сертифіката."
+            ],
+            [
+              "Sede Electrónica + CSV",
+              "Офіційний онлайн-портал установи + код автентичності документа",
+              "Подача заяв (solicitud telemática) і завантаження justificante 24/7."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con el Certificado Digital puedes descargar tu volante de empadronamiento en la Sede Electrónica.",
+          "Із цифровим сертифікатом ти можеш завантажити довідку про прописку на порталі Sede Electrónica.",
+          "",
+          "/kon el θeɾtifiˈkaðo ðixiˈtal ˈpweðes deskaɾˈɣaɾ tu βoˈlante ðe empaðɾonaˈmjento en la ˈseðe eleɣˈtɾonika/"
+        ],
+        [
+          "He pedido cita en la oficina PROP de Valencia para acreditar mi identidad con el NIE.",
+          "Я записався(лася) в офіс PROP у Валенсії, щоб підтвердити свою особу за NIE.",
+          "",
+          "/ˈe peˈðiðo ˈθita en la ofiˈθina ˈpɾop de βaˈlenθja ˈpaɾa akɾeðiˈtaɾ mi iðentiˈðað kon el ˈnje/"
+        ],
+        [
+          "Después de presentar la solicitud telemática, guarda siempre el justificante en PDF.",
+          "Після подачі електронної заяви завжди зберігай підтвердження у форматі PDF.",
+          "",
+          "/desˈpwes ðe pɾesenˈtaɾ la soliθiˈtuð teleˈmatika ˈɣwaɾða ˈsjempɾe el xustifiˈkante em pe ðe ˈefe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Валенсійська порада: офіси PROP і «Mi Carpeta Ciudadana»",
+        "body": "У Валенсійській спільноті підтвердити особу для <code>FNMT</code> або <code>Cl@ve</code> дуже зручно в регіональних офісах <code>PROP</code> або в міській мерії. А після активації встановіть додаток <code>Mi Carpeta Ciudadana</code> — там зібрані всі ваші дані від держорганів Іспанії!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Цифрова адміністрація Іспанії: від першого підтвердження особи до подачі документів онлайн.",
+        "altText": "Ілюстрація до уроку про Cl@ve та Certificado Digital у Валенсії"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Мета й послідовність кроків: Para que + Subjuntivo · Antes de que + Subjuntivo",
+      "notes": [
+        "У покрокових інструкціях для електронних сервісів незамінні дві зв’язки рівня B1 — <strong>мета</strong> (<code>para / para que</code>) та <strong>випередження в часі</strong> (<code>antes de / antes de que</code>).",
+        "<strong>1. Мета:</strong> якщо підмет <em>один</em>, ставимо <code>para + infinitivo</code> (<code>Entro en la web <strong>para descargar</strong> el justificante</code>). Якщо підмети <em>різні</em> (один робить дію, щоб інший або система зробили щось), ставимо <mark><code>para que + Presente de Subjuntivo</code></mark>: <code>Te envío el código <strong>para que actives</strong> Cl@ve</code>.",
+        "<strong>2. Час до дії:</strong> якщо підмет <em>один</em>, зазвичай ставимо <code>antes de + infinitivo</code> (<code>Haz una copia de seguridad <strong>antes de cambiar</strong> de ordenador</code>). А коли є сполучник <mark><code>antes de que</code></mark> (найчастіше зі зміною підмета), після нього <strong>ЗАВЖДИ вживається Subjuntivo</strong>: <code>Guarda el archivo <strong>antes de que caduque</strong> el enlace</code> («Збережи файл, перш ніж закінчиться строк дії посилання»).",
+        "Зверніть увагу на орфографічну зміну дієслів на <code>-car</code> у <code>Subjuntivo</code>: <code>caducar → caduque</code> («прострочитися»), <code>verificar → verifique</code> («перевірити»), <code>autenticar → autentique</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сполучник",
+            "Форма дієслова",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "para + infinitivo",
+              "Інфінітив (один підмет)",
+              "Necesito el código para descargar el certificado.",
+              "Мені потрібен код, щоб завантажити сертифікат."
+            ],
+            [
+              "para que + Subjuntivo",
+              "Subjuntivo (різні підмети)",
+              "Muestro mi TIE para que acrediten mi identidad.",
+              "Я показую свій TIE, щоб вони підтвердили мою особу."
+            ],
+            [
+              "antes de + infinitivo",
+              "Інфінітив (один підмет)",
+              "Revisa los datos antes de enviar la solicitud.",
+              "Перевір дані перед відправленням заяви."
+            ],
+            [
+              "antes de que + Subjuntivo",
+              "ЗАВЖДИ Subjuntivo!",
+              "Descarga el certificado antes de que caduque el código.",
+              "Завантаж сертифікат, перш ніж код втратить чинність."
+            ],
+            [
+              "en cuanto / cuando + Subjuntivo",
+              "Subjuntivo для майбутньої дії",
+              "En cuanto recibas el SMS, confirma el acceso.",
+              "Щойно отримаєш SMS, підтвердь вхід."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tienes que usar el mismo navegador para que el sistema reconozca tu código de solicitud.",
+          "Тобі потрібно використати той самий браузер, щоб система розпізнала твій код запиту.",
+          "",
+          "/ˈtjenes ke uˈsaɾ el ˈmizmo naβeɣaˈðoɾ ˈpaɾa ke el sisˈtema rekoˈnoθka tu ˈkoðiɣo ðe soliθiˈtuð/"
+        ],
+        [
+          "Renueva tu Certificado Digital antes de que caduque para no perder el acceso telemático.",
+          "Онови свій цифровий сертифікат, перш ніж він прострочиться, щоб не втратити онлайн-доступ.",
+          "",
+          "/reˈnweβa tu θeɾtifiˈkaðo ðixiˈtal ˈantes ðe ke kaˈðuke ˈpaɾa ˈno peɾˈðeɾ el aɣˈθeso teleˈmatiko/"
+        ],
+        [
+          "Presenta la solicitud hoy antes de que se cierre el plazo en la Sede Electrónica.",
+          "Подай заяву сьогодні, перш ніж закриється термін на порталі Sede Electrónica.",
+          "",
+          "/pɾeˈsenta la soliθiˈtuð ˈoj ˈantes ðe ke se ˈθjere el ˈplaθo en la ˈseðe eleɣˈtɾonika/"
+        ],
+        [
+          "Te paso la guía paso a paso para que puedas instalar AutoFirma sin problemas.",
+          "Я скину тобі покрокову інструкцію, щоб ти зміг(змогла) встановити AutoFirma без проблем.",
+          "",
+          "/te ˈpaso la ˈɣia ˈpaso a ˈpaso ˈpaɾa ke ˈpweðas instaˈlaɾ awtoˈfiɾma sim pɾoˈβlemas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Золоте правило: «para que» та «antes de que» = 100% Subjuntivo!",
+        "body": "В іспанській мові <strong>НІКОЛИ</strong> не буває <code>Indicativo</code> після <code>para que</code> або <code>antes de que</code>! Запам’ятайте просту перевірку: бачите <code>que</code> після <code>para</code> або <code>antes de</code> — сміливо ставте <code>Subjuntivo</code> (<code>caduque, funcione, recibas, acrediten</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових термінів цифрової адміністрації Іспанії",
+      "notes": [
+        "Цими словами рясніє кожен офіційний сайт в Іспанії — від <code>Agencia Tributaria</code> до міської мерії Валенсії.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>certificado, solicitud, plazo</code> та чіткий наголос у <code>telemática, electrónica, código</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el certificado digital",
+              "цифровий сертифікат (електронний підпис)",
+              "ім. ч. р.",
+              "/el θeɾtifiˈkaðo ðixiˈtal/",
+              "Con el certificado digital firmo trámites desde casa."
+            ],
+            [
+              "Cl@ve PIN / Permanente",
+              "державна система електронної авторизації",
+              "власн. назва",
+              "/ˈklaβe ˈpim peɾmaˈnente/",
+              "Prefiero entrar con Cl@ve Permanente desde el móvil."
+            ],
+            [
+              "la Sede Electrónica",
+              "офіційний онлайн-портал держустанови",
+              "ім. ж. р.",
+              "/la ˈseðe eleɣˈtɾonika/",
+              "El trámite se realiza en la Sede Electrónica municipal."
+            ],
+            [
+              "acreditar la identidad",
+              "підтвердити особу (з документом)",
+              "дієсл. вираз",
+              "/akɾeðiˈtaɾ la iðentiˈðað/",
+              "Hay que ir a una oficina para acreditar la identidad."
+            ],
+            [
+              "la solicitud telemática",
+              "електронна заява (подана онлайн)",
+              "ім. ж. р.",
+              "/la soliθiˈtuð teleˈmatika/",
+              "Ya he enviado mi solicitud telemática de beca."
+            ],
+            [
+              "descargar el justificante",
+              "завантажити квитанцію / підтвердження",
+              "дієсл. вираз",
+              "/deskaɾˈɣaɾ el xustifiˈkante/",
+              "No cierres la ventana antes de descargar el justificante."
+            ],
+            [
+              "el código de solicitud",
+              "код запиту (для отримання FNMT)",
+              "ім. ч. р.",
+              "/el ˈkoðiɣo ðe soliθiˈtuð/",
+              "La funcionaria me pidió el código de solicitud de FNMT."
+            ],
+            [
+              "la firma electrónica",
+              "електронний підпис",
+              "ім. ж. р.",
+              "/la ˈfiɾma eleɣˈtɾonika/",
+              "El documento requiere firma electrónica con AutoFirma."
+            ],
+            [
+              "caducar",
+              "втратити чинність, прострочитися",
+              "дієсл. (-ar)",
+              "/kaðuˈkaɾ/",
+              "Renuévalo antes de que caduque el certificado."
+            ],
+            [
+              "el plazo",
+              "термін подачі, дедлайн",
+              "ім. ч. р.",
+              "/el ˈplaθo/",
+              "El plazo de presentación termina el viernes."
+            ],
+            [
+              "adjuntar un archivo",
+              "прикріпити файл (до форми)",
+              "дієсл. вираз",
+              "/aðxunˈtaɾ un aɾˈtʃiβo/",
+              "Tienes que adjuntar un archivo en formato PDF."
+            ],
+            [
+              "la copia de seguridad",
+              "резервна копія (бекап)",
+              "ім. ж. р.",
+              "/la ˈkopja ðe seɣuɾiˈðað/",
+              "Haz una copia de seguridad del certificado con contraseña."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Exporta una copia de seguridad con contraseña para que puedas instalar el certificado en otro portátil.",
+          "Експортуй резервну копію з паролем, щоб ти міг(могла) встановити сертифікат на інший ноутбук.",
+          "",
+          "/eɣsˈpoɾta ˈuna ˈkopja ðe seɣuɾiˈðað koŋ kontɾaˈseɲa ˈpaɾa ke ˈpweðas instaˈlaɾ el θeɾtifiˈkaðo en ˈotɾo poɾˈtatil/"
+        ],
+        [
+          "Antes de que se cierre la sesión, descarga el justificante con su código de verificación.",
+          "Перш ніж закриється сесія, завантаж підтвердження з кодом перевірки.",
+          "",
+          "/ˈantes ðe ke se ˈθjere la seˈsjon desˈkaɾɣa el xustifiˈkante kon su ˈkoðiɣo ðe βeɾifikaˈθjon/"
+        ],
+        [
+          "Tienes que adjuntar el PDF firmado con firma electrónica antes de finalizar el envío.",
+          "Потрібно прикріпити PDF, підписаний електронним підписом, перед завершенням відправлення.",
+          "",
+          "/ˈtjenes ke aðxunˈtaɾ el pe ðe ˈefe fiɾˈmaðo koɱ ˈfiɾma eleɣˈtɾonika ˈantes ðe finaliˈθaɾ el emˈbio/"
+        ],
+        [
+          "En cuanto acredites tu identidad en el ayuntamiento, recibirás un correo de la FNMT.",
+          "Щойно ти підтвердиш свою особу в мерії, отримаєш листа від FNMT.",
+          "",
+          "/eŋ ˈkwanto akɾeˈðites tu iðentiˈðað en el ajuntaˈmjento reθiβiˈɾas uŋ koˈreo ðe la ˈefe ˈene ˈeme ˈte/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно з назвою браузера при запиті FNMT!",
+        "body": "Якщо ви запросили <code>código de solicitud</code> у Chrome на домашньому ноутбуці, то <strong>завантажувати готовий сертифікат</strong> після візиту в офіс потрібно <em>в тому самому браузері й на тому самому комп’ютері</em> (не чистячи кеш і не оновлюючи систему між кроками)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Активація Certificado Digital і Cl@ve в офісі PROP у Валенсії",
+      "notes": [
+        "Софія прийшла до офісу <code>PROP</code> у Валенсії, щоб підтвердити особу для <code>Certificado Digital (FNMT)</code> та одразу підключити <code>Cl@ve Permanente</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Buenos días. Vengo con cita previa para acreditar mi identidad y activar tanto el Certificado Digital de la FNMT como Cl@ve.",
+          "translation": "Доброго дня. Я за попереднім записом, щоб підтвердити особу й активувати як цифровий сертифікат FNMT, так і систему Cl@ve.",
+          "note": "Усталений вираз: <code>acreditar la identidad</code> + <code>tanto… como…</code> («як…, так і…»)."
+        },
+        {
+          "speaker": "Funcionario",
+          "target": "Buenos días. Muy bien, déjeme su TIE y el código de solicitud que recibió por correo para que verifique sus datos.",
+          "translation": "Доброго дня. Дуже добре, дайте мені Ваш TIE та код запиту, який Ви отримали поштою, щоб я перевірив Ваші дані.",
+          "note": "<code>Para que verifique</code> (Subjuntivo від <code>verificar</code>, <code>c → qu</code>!)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Aquí tiene ambos. ¿Puedo descargar el certificado hoy mismo desde casa en la Sede Electrónica?",
+          "translation": "Ось обидва. Чи можу я завантажити сертифікат уже сьогодні з дому на порталі Sede Electrónica?",
+          "note": "<code>Descargar el certificado</code> + <code>Sede Electrónica</code>."
+        },
+        {
+          "speaker": "Funcionario",
+          "target": "Sí, en una hora le llegará el enlace. Recuerde descargarlo desde el mismo ordenador antes de que caduque el código.",
+          "translation": "Так, за годину Вам прийде посилання. Пам’ятайте: завантажте його з того самого комп’ютера, перш ніж код втратить чинність.",
+          "note": "<code>Antes de que caduque</code> — завжди <code>Subjuntivo</code> (<code>caducar → caduque</code>)!"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Estupendo. ¿Y también me podría dar de alta en Cl@ve Permanente para que pueda usar la aplicación en el móvil?",
+          "translation": "Чудово. А Ви могли б також зареєструвати мене в Cl@ve Permanente, щоб я могла користуватися додатком на телефоні?",
+          "note": "<code>Dar de alta</code> («зареєструвати в системі») + <code>para que pueda</code>."
+        },
+        {
+          "speaker": "Funcionario",
+          "target": "Claro que sí. Ahora le llega un SMS con un código de activación; fírmeme este documento para que quede registrado en el sistema.",
+          "translation": "Звісно. Зараз Вам надійде SMS із кодом активації; підпишіть мені цей документ, щоб це зафіксувалося в системі.",
+          "note": "<code>Para que quede registrado</code> (<code>Subjuntivo</code> від <code>quedar</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Muchísimas gracias! Así podré presentar cualquier solicitud telemática y descargar mis justificantes sin perder toda la mañana.",
+          "translation": "Щиро дякую! Так я зможу подавати будь-яку електронну заяву й завантажувати свої квитанції, не витрачаючи цілий ранок.",
+          "note": "Природне B1-підсумування з <code>solicitud telemática</code> та <code>justificantes</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Життя до і після «Certificado Digital» в Іспанії",
+        "body": "Експати в Іспанії жартують, що життя ділиться на «до» і «після» <code>Certificado Digital</code>: щойно він стоїть у браузері, ви самі завантажуєте <code>vida laboral</code>, довідки з мерії, подаєте документи в <code>Extranjería</code> й бачите повідомлення від податкової за один клік!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el certificado digital",
+      "Cl@ve PIN",
+      "Cl@ve Permanente",
+      "la Sede Electrónica",
+      "acreditar la identidad",
+      "la solicitud telemática",
+      "descargar el justificante",
+      "el código de solicitud",
+      "la firma electrónica",
+      "caducar",
+      "adjuntar un archivo",
+      "la copia de seguridad"
+    ],
+    "gaps": [
+      {
+        "prompt": "Descarga el certificado hoy mismo antes de que ___ el enlace de la FNMT. (caducar)",
+        "solution": "caduque",
+        "accepted": [
+          "caduque"
+        ],
+        "hint": "<code>Antes de que</code> завжди вимагає <code>Subjuntivo</code>! Орфографічна зміна <code>c → qu</code> перед <code>e</code>.",
+        "explanation": "<code>Caducar</code> у <code>Presente de Subjuntivo</code> (3-тя ос. одн.) пишеться <code>caduque</code>."
+      },
+      {
+        "prompt": "Te envío el código de verificación para que ___ activar Cl@ve Permanente en tu móvil. (poder, tú)",
+        "solution": "puedas",
+        "accepted": [
+          "puedas"
+        ],
+        "hint": "Різні підмети (<code>yo → tú</code>) після <code>para que</code> → <code>Subjuntivo</code> від <code>poder</code> (o→ue).",
+        "explanation": "Після <code>para que</code> завжди вживається <code>Subjuntivo</code>: <code>poder → puedas</code>."
+      },
+      {
+        "prompt": "Revisa bien todos los datos del formulario antes de ___ la solicitud telemática. (enviar — один підмет!)",
+        "solution": "enviar",
+        "accepted": [
+          "enviar"
+        ],
+        "hint": "Один підмет (<code>tú</code>) і немає сполучника <code>que</code> → <code>antes de + infinitivo</code>!",
+        "explanation": "Без <code>que</code> після <code>antes de</code> вживається інфінітив: <code>antes de enviar</code>."
+      },
+      {
+        "prompt": "Hay que ir a una oficina con el TIE para ___ la identidad y completar el alta. (підтвердити особу)",
+        "solution": "acreditar",
+        "accepted": [
+          "acreditar"
+        ],
+        "hint": "Офіційне іспанське дієслово у словосполученні «підтвердити особу» (<code>… la identidad</code>).",
+        "explanation": "<code>Acreditar la identidad</code> — стандартна формула для очної перевірки документів."
+      },
+      {
+        "prompt": "Adjunta el archivo PDF antes de que se ___ el plazo en la Sede Electrónica. (cerrar)",
+        "solution": "cierre",
+        "accepted": [
+          "cierre"
+        ],
+        "hint": "<code>Antes de que + Subjuntivo</code> від дієслова <code>cerrar</code> (зміна кореня e→ie).",
+        "explanation": "<code>Cerrar</code> має зміну кореня <code>e → ie</code>: <code>antes de que se cierre el plazo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Завантаж сертифікат, перш ніж код втратить чинність.",
+        "solution": "Descarga el certificado antes de que caduque el código.",
+        "accepted": [
+          "Descarga el certificado antes de que caduque el código.",
+          "Descargue el certificado antes de que caduque el código."
+        ],
+        "hint": "<code>Descarga el certificado</code> + <code>antes de que caduque el código</code>.",
+        "explanation": "<code>Antes de que</code> завжди керує <code>Subjuntivo</code> (<code>caducar → caduque</code>)."
+      },
+      {
+        "prompt": "Я показую свій TIE, щоб вони підтвердили мою особу.",
+        "solution": "Muestro mi TIE para que acrediten mi identidad.",
+        "accepted": [
+          "Muestro mi TIE para que acrediten mi identidad.",
+          "Enseño mi TIE para que acrediten mi identidad."
+        ],
+        "hint": "<code>Muestro mi TIE</code> + <code>para que acrediten mi identidad</code>.",
+        "explanation": "Різні підмети (<code>yo → ellos</code>) вимагають <code>para que + Subjuntivo</code> (<code>acrediten</code>)."
+      },
+      {
+        "prompt": "Не забудь завантажити квитанцію після подачі електронної заяви.",
+        "solution": "No olvides descargar el justificante después de presentar la solicitud telemática.",
+        "accepted": [
+          "No olvides descargar el justificante después de presentar la solicitud telemática.",
+          "No te olvides de descargar el justificante después de presentar la solicitud telemática."
+        ],
+        "hint": "<code>No olvides descargar el justificante</code> + <code>después de presentar la solicitud telemática</code>.",
+        "explanation": "Після <code>después de</code> з одним підметом вживається інфінітив <code>presentar</code>."
+      },
+      {
+        "prompt": "Зроби резервну копію перед зміною комп’ютера.",
+        "solution": "Haz una copia de seguridad antes de cambiar de ordenador.",
+        "accepted": [
+          "Haz una copia de seguridad antes de cambiar de ordenador.",
+          "Haga una copia de seguridad antes de cambiar de ordenador."
+        ],
+        "hint": "Імператив від <code>hacer</code> = <code>haz</code> + <code>una copia de seguridad</code> + <code>antes de cambiar de ordenador</code>.",
+        "explanation": "Один підмет → <code>antes de + infinitivo</code> (<code>antes de cambiar</code>)."
+      },
+      {
+        "prompt": "Я встановлюю AutoFirma, щоб система прийняла мій електронний підпис.",
+        "solution": "Instalo AutoFirma para que el sistema acepte mi firma electrónica.",
+        "accepted": [
+          "Instalo AutoFirma para que el sistema acepte mi firma electrónica.",
+          "Estoy instalando AutoFirma para que el sistema acepte mi firma electrónica."
+        ],
+        "hint": "<code>Instalo AutoFirma</code> + <code>para que el sistema acepte</code> + <code>mi firma electrónica</code>.",
+        "explanation": "Зміна підмета (<code>yo → el sistema</code>) запускає <code>para que + Subjuntivo</code> (<code>acepte</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматика: Para que та Antes de que",
+      "items": [
+        {
+          "term": "para + infinitivo",
+          "meaning": "один підмет: Entro para descargar el justificante"
+        },
+        {
+          "term": "para que + Subjuntivo",
+          "meaning": "різні підмети (завжди Subj.): para que acrediten mi identidad"
+        },
+        {
+          "term": "antes de + infinitivo",
+          "meaning": "один підмет: antes de enviar la solicitud"
+        },
+        {
+          "term": "antes de que + Subjuntivo",
+          "meaning": "ЗАВЖДИ Subjuntivo: antes de que caduque / se cierre"
+        },
+        {
+          "term": "caducar → caduque · verificar → verifique",
+          "meaning": "орфографія -car → -que у Subjuntivo"
+        }
+      ]
+    },
+    {
+      "title": "Електронна адміністрація Іспанії",
+      "items": [
+        {
+          "term": "Certificado Digital (FNMT) · firma electrónica",
+          "meaning": "цифровий сертифікат · електронний підпис"
+        },
+        {
+          "term": "Cl@ve PIN / Móvil · Cl@ve Permanente",
+          "meaning": "одноразовий код · постійний пароль + SMS"
+        },
+        {
+          "term": "la Sede Electrónica · solicitud telemática",
+          "meaning": "онлайн-портал установи · електронна заява"
+        },
+        {
+          "term": "acreditar la identidad · código de solicitud",
+          "meaning": "підтвердити особу · код запиту FNMT"
+        },
+        {
+          "term": "descargar el justificante · copia de seguridad",
+          "meaning": "завантажити підтвердження · резервна копія"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну форму дієслова: «Guarda una copia del certificado antes de que ___ el ordenador.»",
+      "options": [
+        "cambias",
+        "cambies",
+        "cambiar",
+        "cambiado"
+      ],
+      "answer": 1,
+      "why": "Після сполучника <code>antes de que</code> в іспанській мові завжди вживається <code>Subjuntivo</code>: <code>cambiar → cambies</code>."
+    },
+    {
+      "prompt": "У якому реченні правильно розмежовано «para + infinitivo» та «para que + Subjuntivo»?",
+      "options": [
+        "Voy a la oficina para que acreditar mi identidad.",
+        "Le doy mi NIE para acreditar ella mis datos.",
+        "Le doy mi NIE para que verifique mis datos.",
+        "Voy a la oficina para que yo acredite mi identidad."
+      ],
+      "answer": 2,
+      "why": "Різні підмети (<code>yo le doy → ella verifique</code>) потребують <code>para que + Subjuntivo</code>: <code>verifique</code> (<code>c → qu</code>)."
+    },
+    {
+      "prompt": "Яку головну помилку часто роблять при отриманні Certificado Digital (FNMT)?",
+      "options": [
+        "Завантажують сертифікат з іншого комп’ютера або браузера, ніж той, з якого робили запит.",
+        "Підтверджують особу з паспортом або TIE.",
+        "Зберігають резервну копію сертифіката з паролем.",
+        "Використовують сертифікат на порталі Sede Electrónica."
+      ],
+      "answer": 0,
+      "why": "Запит і завантаження сертифіката <code>FNMT</code> мають відбуватися в тому самому браузері й на тому самому комп’ютері."
+    },
+    {
+      "prompt": "Оберіть правильне написання дієслова «caducar» у Subjuntivo: «Renuévalo antes de que ___.»",
+      "options": [
+        "caduce",
+        "caduca",
+        "caduque",
+        "caducar"
+      ],
+      "answer": 2,
+      "why": "Дієслова на <code>-car</code> змінюють <code>c → qu</code> перед <code>e</code>: <code>caducar → caduque</code>."
+    },
+    {
+      "prompt": "Що таке «justificante de registro» на порталі Sede Electrónica?",
+      "options": [
+        "Пароль від Wi-Fi у мерії",
+        "PDF-підтвердження з кодом перевірки, що ваша електронна заява офіційно зареєстрована",
+        "Пластикова картка резидента TIE",
+        "Додаток для оплати паркування"
+      ],
+      "answer": 1,
+      "why": "<code>El justificante</code> — ваш юридичний доказ подачі <code>solicitud telemática</code> із датою, часом та кодом <code>CSV</code>."
+    }
+  ],
+  "mission": {
+    "title": "Покрокова інструкція другові: як оформити Certificado Digital у Валенсії",
+    "prompt": "<p>Ваш друг щойно переїхав до Валенсії й просить пояснити, як отримати <code>Certificado Digital (FNMT)</code> або <code>Cl@ve</code>. Напишіть короткий, дружній і чіткий гайд (7–9 речень іспанською):</p><ol><li>Опишіть 3 основні кроки (запит коду, <code>acreditar la identidad</code>, завантаження й <code>copia de seguridad</code>).</li><li>Використайте щонайменше <strong>дві конструкції з <code>para que + Subjuntivo</code></strong> та <strong>одну з <code>antes de que + Subjuntivo</code></strong>.</li><li>Поясніть, як подати <code>solicitud telemática</code> на <code>Sede Electrónica</code> і навіщо зберігати <code>justificante</code>.</li></ol>",
+    "criteria": [
+      "Грамотно вжито щонайменше дві фрази «para que + Subjuntivo» та одну «antes de que + Subjuntivo».",
+      "Правильно розмежовано один підмет («para / antes de + infinitivo») і зміну підмета («para que / antes de que + Subjuntivo»).",
+      "Природно використано щонайменше 6 ключових термінів цифрової адміністрації (Certificado Digital, Cl@ve, Sede Electrónica, acreditar la identidad, solicitud telemática, justificante, caducar)."
+    ]
+  }
+}

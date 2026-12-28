@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Features.Curriculum.Catalog;
 using LangLab.Content.Domain.Constants;
 using Xunit;
 

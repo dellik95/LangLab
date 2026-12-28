@@ -39,5 +39,3 @@ public sealed class RewardRuleVersion : Entity<Guid>
 
     public void Deactivate() => IsActive = false;
 }
-
-// --- Persistent Adaptive Placement Test (#37 [V04]) ---

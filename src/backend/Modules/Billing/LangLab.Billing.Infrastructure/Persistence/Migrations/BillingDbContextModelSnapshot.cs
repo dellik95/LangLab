@@ -16,7 +16,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217131902_IntroduceProUltraAndQuotedTeam";
+    public override string LastMigrationId => "20261227115939_UpdatePlanFeaturesForAllCoursesAndNeuralTts";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -145,7 +145,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                         Code = "free",
                         Currency = "EUR",
                         DisplayOrder = 1,
-                        FeaturesJson = "[\"courses.a1_a2\",\"practice.basic\",\"vocab.basic\",\"streak.1_freeze\"]",
+                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"vocab.tap_translate\",\"srs.fsrs5\",\"streak.1_freeze\"]",
                         IsActive = true,
                         MonthlyPriceCents = 0,
                         Name = "Free"
@@ -157,7 +157,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                         Code = "pro",
                         Currency = "EUR",
                         DisplayOrder = 2,
-                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"srs.fsrs5\",\"ai.all_tools\",\"streak.2_freezes\"]",
+                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"vocab.tap_translate\",\"srs.fsrs5\",\"speech.neural_tts\",\"ai.all_tools\",\"analytics.advanced\",\"mobile.offline\",\"streak.2_freezes\"]",
                         IsActive = true,
                         MonthlyPriceCents = 999,
                         Name = "Pro"
@@ -169,7 +169,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                         Code = "ultra",
                         Currency = "EUR",
                         DisplayOrder = 3,
-                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"srs.fsrs5\",\"ai.all_tools\",\"ai.extended_quota\",\"streak.2_freezes\"]",
+                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"vocab.tap_translate\",\"srs.fsrs5\",\"speech.neural_tts\",\"ai.all_tools\",\"ai.extended_quota\",\"analytics.advanced\",\"mobile.offline\",\"streak.2_freezes\"]",
                         IsActive = true,
                         MonthlyPriceCents = 1999,
                         Name = "Ultra"
@@ -181,7 +181,7 @@ partial class BillingDbContextModelSnapshot : ModelSnapshot
                         Code = "team",
                         Currency = "EUR",
                         DisplayOrder = 4,
-                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"srs.fsrs5\",\"ai.all_tools\",\"ai.extended_quota\",\"streak.2_freezes\",\"team.reports\"]",
+                        FeaturesJson = "[\"courses.all_levels\",\"practice.unlimited\",\"vocab.tap_translate\",\"srs.fsrs5\",\"speech.neural_tts\",\"ai.all_tools\",\"ai.extended_quota\",\"analytics.advanced\",\"mobile.offline\",\"streak.2_freezes\",\"team.reports\"]",
                         IsActive = true,
                         MonthlyPriceCents = 0,
                         Name = "Team"

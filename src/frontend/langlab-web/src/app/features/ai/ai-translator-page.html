@@ -3,7 +3,10 @@
     <ll-ai-tools-nav />
 
     <div class="space-y-6 min-w-0">
-      <ll-page-header [title]="'ai.translatorTitle' | t" [subtitle]="'ai.translatorSubtitle' | t">
+      <ll-page-header
+        [title]="(canExplain() ? 'ai.translatorTitle' : 'ai.plainTranslatorTitle') | t"
+        [subtitle]="(canExplain() ? 'ai.translatorSubtitle' : 'ai.plainTranslatorSubtitle') | t"
+      >
         <ll-icon headerIcon name="sparkles" [size]="22" />
 
         <div headerActions class="flex items-center gap-3">
@@ -40,6 +43,10 @@
     />
   }
 
+  @if (translationQuotaExhausted()) {
+    <ll-alert tone="warning" [message]="'ai.translationQuotaExhaustedBanner' | t" />
+  }
+
   @if (infoBanner(); as notice) {
     <ll-alert tone="success" [message]="notice" />
   }
@@ -69,6 +76,8 @@
       [savingWord]="savingWord()"
       [savedMainPhrase]="savedMainPhrase()"
       [canExplain]="canExplain()"
+      [translationQuotaExhausted]="translationQuotaExhausted()"
+      [tokenQuotaExhausted]="tokenQuotaExhausted()"
       (explanationRequested)="onTranslate('explain')"
       (translateRequested)="onTranslate()"
       (swapRequested)="onSwapLanguages()"

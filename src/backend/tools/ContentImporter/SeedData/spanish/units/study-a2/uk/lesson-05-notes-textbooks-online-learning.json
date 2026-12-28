@@ -1,0 +1,649 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Описувати процес конспектування та роботи з навчальними матеріалами: <code>tomar apuntes, subrayar, resumir, descargar los materiales, subir un archivo</code>.",
+    "Правильно вживати займенники прямого додатка (<code>lo, la, los, las</code>) замість повторення іменників (<code>los apuntes → los paso</code>, <code>el archivo → lo subo</code>).",
+    "Знати правила позиції <code>lo / la / los / las</code> перед відмінюваним дієсловом та після інфінітива й герундія (<code>voy a subirlo / lo voy a subir</code>).",
+    "Вільно орієнтуватися в цифровому навчанні в Іспанії: <code>campus virtual, ordenador portátil, carpeta, enlace, contraseña</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Займенники прямого додатка (Pronombres de Objeto Directo): lo, la, los, las",
+      "notes": [
+        "Коли студенти обговорюють конспекти, підручники й файли на <code>campus virtual</code>, в іспанській мові не повторюють один і той самий іменник щоразу — його замінюють займенником прямого додатка (<code>Objeto Directo</code>): <code>lo</code> (ч. одн.), <code>la</code> (ж. одн.), <code>los</code> (ч. мн.), <code>las</code> (ж. мн.).",
+        "<strong>Золоте правило позиції №1:</strong> із відмінюваним дієсловом займенник стоїть <strong>ПЕРЕД</strong> дієсловом (окремим словом): <code>¿Tienes los apuntes? — Sí, <strong>los</strong> paso ahora por el grupo</code>; <code>¿Subes el archivo? — Sí, <strong>lo</strong> subo al campus virtual</code>.",
+        "<strong>Золоте правило позиції №2:</strong> із конструкціями <code>дієслово + інфінітив</code> (<code>voy a…, tengo que…, puedo…</code>) або <code>estar + герундій</code> є два правильні варіанти — <strong>ПЕРЕД</strong> першим дієсловом або <strong>ПРИЄДНАНО В КІНЕЦЬ</strong> інфінітива/герундія (одним словом!): <code><strong>Los</strong> voy a resumir</code> = <code>Voy a resumir<strong>los</strong></code>; <code><strong>Lo</strong> estoy descargando</code> = <code>Estoy descargándo<strong>lo</strong></code> (зверніть увагу на тильду в герундії!).",
+        "У заперечних реченнях <code>no</code> завжди стоїть ПЕРЕД займенником: <code>No <strong>la</strong> encuentro</code> (ніколи <code>la no encuentro</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іменник (прямий додаток)",
+            "Займенник",
+            "Перед дієсловом",
+            "З інфінітивом (обидва варіанти)"
+          ],
+          "rows": [
+            [
+              "el archivo / el manual (ч. одн.)",
+              "lo",
+              "Lo subo al campus virtual.",
+              "Voy a subirlo. / Lo voy a subir."
+            ],
+            [
+              "la carpeta / la contraseña (ж. одн.)",
+              "la",
+              "La guardo en el ordenador.",
+              "Tengo que guardarla. / La tengo que guardar."
+            ],
+            [
+              "los apuntes / los materiales (ч. мн.)",
+              "los",
+              "Los paso hoy por correo.",
+              "Puedo pasarlos. / Los puedo pasar."
+            ],
+            [
+              "las notas / las páginas (ж. мн.)",
+              "las",
+              "Las subrayo con rotulador.",
+              "Quiero subrayarlas. / Las quiero subrayar."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has tomado los apuntes de hoy? — Sí, te los paso esta tarde.",
+          "Ти записав(ла) сьогоднішній конспект? — Так, я перешлю тобі його сьогодні ввечері.",
+          "",
+          "/ˈas toˈmaðo los aˈpuntes de ˈoj ˈsi te los ˈpaso ˈesta ˈtaɾðe/"
+        ],
+        [
+          "El profesor sube los materiales al campus virtual y nosotros los descargamos.",
+          "Викладач завантажує матеріали на віртуальний кампус, а ми їх скачуємо.",
+          "",
+          "/el pɾofeˈsoɾ ˈsuβe los mateˈɾjales al ˈkampus βiɾˈtwal i noˈsotɾos los deskaɾˈɣamos/"
+        ],
+        [
+          "Primero leo el capítulo del manual, luego lo subrayo y al final lo resumo.",
+          "Спочатку я читаю розділ підручника, потім підкреслюю його, а наприкінці конспектую.",
+          "",
+          "/pɾiˈmeɾo ˈleo el kaˈpitulo ðel maˈnwal ˈlweɣo lo suβˈraʝo j al fiˈnal lo reˈsumo/"
+        ],
+        [
+          "¿Dónde está el enlace de la carpeta? No lo encuentro en mi ordenador portátil.",
+          "Де посилання на папку? Я не знаходжу його на своєму ноутбуці.",
+          "",
+          "/ˈdonde esˈta el enˈlaθe ðe la kaɾˈpeta ˈno lo enˈkwentɾo en mi oɾðenaˈðoɾ poɾˈtatil/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно: «los apuntes» — ЗАВЖДИ у множині!",
+        "body": "В іспанській мові конспект — це <code>los apuntes</code> (чоловічий рід, множина!), тому ми завжди замінюємо його на <code>los</code>: <code>¿Tienes <strong>los apuntes</strong>? — Sí, <strong>los</strong> tengo en mi carpeta</code>. Ніколи не кажіть «lo tengo» про <code>los apuntes</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університет Комплутенсе в Мадриді: ведемо конспекти, працюємо на ноутбуці й завантажуємо файли на campus virtual.",
+        "altText": "Ілюстрація до уроку про конспекти, підручники та онлайн-навчання в Мадриді"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Навчання в Іспанії: паперові конспекти й цифрова платформа Campus Virtual",
+      "notes": [
+        "Майже кожен іспанський університет (зокрема <code>Universidad Complutense de Madrid</code> — UCM) користується платформою <code>Campus Virtual</code> (зазвичай на базі Moodle). Саме там викладачі публікують навчальні матеріали (<code>los materiales</code>), презентації й посилання (<code>el enlace</code>), а студенти здають завдання кнопкою <code>subir un archivo</code>.",
+        "Зверніть увагу на іспанську (піренейську) лексику для техніки: ноутбук в Іспанії — це <code>el ordenador portátil</code> (або просто <code>el portátil</code>), а НЕ «computadora» (Латинська Америка). Завантажити файл НА сервер — <code>subir un archivo</code> («підняти»), а скачати З платформи на свій комп’ютер — <code>descargar</code> (або розмовне <code>bajar</code>).",
+        "У студентській культурі Іспанії поширений взаємообмін конспектами: <code>tomar apuntes</code> (вести конспект на лекції), <code>pasar los apuntes a limpio</code> (переписати начисто), <code>compartir los apuntes</code> (поділитися конспектом). А при підготовці до сесії студенти проходять три кроки: <code>leer el manual → subrayar lo importante → hacer un resumen</code>.",
+        "Не забувайте про <code>la contraseña</code> (пароль) для входу в університетський Wi-Fi <code>eduroam</code> та особистий кабінет на <code>campus virtual</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап навчання",
+            "Ключові дієслова (ES)",
+            "Типова студентська фраза (ES)"
+          ],
+          "rows": [
+            [
+              "На лекції",
+              "tomar apuntes · anotar",
+              "Tomo apuntes en mi ordenador portátil durante la clase."
+            ],
+            [
+              "Робота з текстом",
+              "subrayar · resumir",
+              "Subrayo las ideas clave del manual y hago un resumen."
+            ],
+            [
+              "На Campus Virtual",
+              "descargar · subir un archivo",
+              "Descargo los materiales y subo el archivo en PDF."
+            ],
+            [
+              "Обмін файлами",
+              "compartir · enviar el enlace",
+              "Comparto la carpeta de apuntes por enlace con la clase."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has podido entrar al campus virtual con tu nueva contraseña?",
+          "Ти зміг(ла) зайти на віртуальний кампус зі своїм новим паролем?",
+          "",
+          "/ˈas poˈðiðo enˈtɾaɾ al ˈkampus βiɾˈtwal kon tu ˈnweβa kontɾaˈseɲa/"
+        ],
+        [
+          "Prefiero subrayar el manual en papel y luego hacer un resumen digital.",
+          "Я волію підкреслювати паперовий підручник, а потім робити цифровий конспект.",
+          "",
+          "/pɾeˈfjeɾo suβraˈʝaɾ el maˈnwal en paˈpel i ˈlweɣo aˈθeɾ un reˈsumen dixiˈtal/"
+        ],
+        [
+          "Os comparto el enlace de la carpeta con todos los apuntes del tema.",
+          "Ділюся з вами посиланням на папку з усіма конспектами теми.",
+          "",
+          "/os komˈpaɾto el enˈlaθe ðe la kaɾˈpeta kon ˈtoðos los aˈpuntes del ˈtema/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Subir vs Descargar: запам’ятайте за напрямком!",
+        "body": "<code>Subir</code> буквально означає «підніматися вгору» → <strong>завантажувати файл у хмару / на сайт</strong> (upload). <code>Descargar</code> (або <code>bajar</code>) — «розвантажувати / спускати вниз» → <strong>скачувати файл собі на ноутбук</strong> (download)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для конспектів, підручників і Campus Virtual",
+      "notes": [
+        "Вивчіть 15 обов’язкових слів і виразів для щоденної роботи з конспектами, підручниками й онлайн-платформою університету.",
+        "Зверніть увагу на звук <code>/θ/</code> в <code>el enlace</code> та наголос у <code>el ordenador portátil</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "tomar apuntes",
+              "вести конспект",
+              "дієсл. вираз",
+              "/toˈmaɾ aˈpuntes/",
+              "Siempre tomo apuntes en clase de historia."
+            ],
+            [
+              "los apuntes",
+              "конспект, нотатки з лекцій",
+              "ім. (ч. мн.)",
+              "/los aˈpuntes/",
+              "¿Me pasas los apuntes de ayer?"
+            ],
+            [
+              "subrayar",
+              "підкреслювати, виділяти маркером",
+              "дієсл. (-ar)",
+              "/suβraˈʝaɾ/",
+              "Subrayo las definiciones más importantes."
+            ],
+            [
+              "resumir",
+              "резюмувати, коротко переказувати",
+              "дієсл. (-ir)",
+              "/resuˈmiɾ/",
+              "Voy a resumir el tema cuatro esta noche."
+            ],
+            [
+              "el resumen",
+              "конспект-резюме, стислий виклад",
+              "ім. (ч.)",
+              "/el reˈsumen/",
+              "He preparado un resumen de dos páginas."
+            ],
+            [
+              "el manual",
+              "підручник, навчальний посібник",
+              "ім. (ч.)",
+              "/el maˈnwal/",
+              "El manual de economía está en la biblioteca."
+            ],
+            [
+              "el campus virtual",
+              "віртуальний кампус (онлайн-платформа)",
+              "ім. (ч.)",
+              "/el ˈkampus βiɾˈtwal/",
+              "Todas las tareas están en el campus virtual."
+            ],
+            [
+              "subir un archivo",
+              "завантажити файл (на платформу)",
+              "дієсл. вираз",
+              "/suˈβiɾ un aɾˈtʃiβo/",
+              "Tienes que subir un archivo en formato PDF."
+            ],
+            [
+              "descargar",
+              "скачати, завантажити собі",
+              "дієсл. (-ar)",
+              "/deskaɾˈɣaɾ/",
+              "Ya he descargado las diapositivas del tema."
+            ],
+            [
+              "los materiales",
+              "навчальні матеріали",
+              "ім. (ч. мн.)",
+              "/los mateˈɾjales/",
+              "El profesor sube los materiales los lunes."
+            ],
+            [
+              "el ordenador portátil",
+              "ноутбук (Іспанія)",
+              "ім. (ч.)",
+              "/el oɾðenaˈðoɾ poɾˈtatil/",
+              "Traigo mi ordenador portátil a todas las clases."
+            ],
+            [
+              "la carpeta",
+              "папка (паперова або цифрова)",
+              "ім. (ж.)",
+              "/la kaɾˈpeta/",
+              "Guardo cada asignatura en una carpeta distinta."
+            ],
+            [
+              "el enlace",
+              "посилання (лінк)",
+              "ім. (ч.)",
+              "/el enˈlaθe/",
+              "Te envío el enlace del documento compartido."
+            ],
+            [
+              "la contraseña",
+              "пароль",
+              "ім. (ж.)",
+              "/la kontɾaˈseɲa/",
+              "He olvidado la contraseña del campus virtual."
+            ],
+            [
+              "compartir",
+              "ділитися, відкривати доступ",
+              "дієсл. (-ir)",
+              "/kompaɾˈtiɾ/",
+              "¿Puedes compartir la carpeta con el grupo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисна пара: el resumen → los resúmenes",
+        "body": "В однині слово <code>el resumen</code> пишеться БЕЗ тильди, а у множині з’являється наголос на третьому складі з кінця — <code>los resúmenes</code> (з тильдою на <code>ú</code>)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Обмін конспектами й завантаження завдання в Мадриді",
+      "notes": [
+        "Після лекції на факультеті в <code>Universidad Complutense de Madrid</code> (UCM) Олена просить свого іспанського одногрупника Хав’єра допомогти з конспектами та <code>campus virtual</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Oye, Javier, ayer no pude venir a clase. ¿Has tomado apuntes del tema cinco?",
+          "translation": "Слухай, Хав’єре, я вчора не змогла прийти на пару. Ти вів конспект із п’ятої теми?",
+          "note": "<code>tomar apuntes</code> у <code>Pretérito Perfecto</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Sí, claro! Los tomé en mi ordenador portátil. Si quieres, te los paso ahora mismo.",
+          "translation": "Так, звісно! Я записав їх на своєму ноутбуці. Якщо хочеш, я перешлю тобі їх просто зараз.",
+          "note": "<code>los apuntes → los tomé / te los paso</code> + іспанське <code>ordenador portátil</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien, gracias! ¿El profesor ya ha colgado los materiales en el campus virtual?",
+          "translation": "Як чудово, дякую! Викладач уже виклав матеріали на віртуальний кампус?",
+          "note": "<code>los materiales</code> + <code>el campus virtual</code> (<code>colgar</code> — розмовний синонім до <code>subir</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, los subió anoche. Yo ya los he descargado todos y los guardo en una carpeta por asignatura.",
+          "translation": "Так, він завантажив їх учора ввечері. Я вже всі скачав і зберігаю їх у папці для кожного предмета.",
+          "note": "<code>los subió</code>, <code>los he descargado</code>, <code>los guardo</code> + <code>la carpeta</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Qué ordenado eres. Yo voy a descargar el capítulo del manual, lo voy a subrayar y luego voy a resumirlo.",
+          "translation": "Який ти організований. Я скачаю розділ підручника, підкреслю його, а потім законспектую.",
+          "note": "Обидві позиції <code>lo</code>: <code>lo voy a subrayar</code> та <code>voy a resumirlo</code> + <code>el manual</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Perfecto. Si haces un buen resumen, ¿puedes compartirlo con nosotros antes del seminario?",
+          "translation": "Чудово. Якщо ти зробиш гарний стислий конспект, зможеш поділитися ним із нами перед семінаром?",
+          "note": "<code>el resumen</code> + <code>compartirlo</code> (<code>lo</code> приєднано до інфінітива)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Por supuesto! Os mando el enlace por la tarde. Por cierto, ¿sabes si tenemos que subir un archivo hoy?",
+          "translation": "Звісно! Я надішлю вам посилання ввечері. До речі, ти знаєш, чи нам треба завантажити файл сьогодні?",
+          "note": "<code>el enlace</code> + <code>subir un archivo</code> + <code>os</code> (<code>vosotros</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, la práctica tres. Pero entra pronto: a veces el campus virtual falla o pide otra vez la contraseña.",
+          "translation": "Так, третю практичну. Але заходь раніше: іноді віртуальний кампус підвисає або знову просить пароль.",
+          "note": "<code>la contraseña</code> — життєва реалія кожного студента."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Gracias por avisar. La práctica ya la tengo lista, así que la subo ahora desde la biblioteca.",
+          "translation": "Дякую, що попередив. Практична в мене вже готова, тож я завантажу її зараз із бібліотеки.",
+          "note": "<code>la práctica → la tengo / la subo</code> (жіночий рід, однина)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ciudad Universitaria у Мадриді та культура «apuntes»",
+        "body": "Кампус <code>Ciudad Universitaria</code> у Мадриді — найбільше студентське містечко Іспанії, де розташована <code>Universidad Complutense</code> (UCM). Біля кожного факультету досі працюють легендарні копі-центри (<code>copisterías</code>), куди студенти приносять файли, щоб роздрукувати й підшити <code>los apuntes</code> перед іспитами!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "tomar apuntes",
+      "subrayar",
+      "resumir",
+      "el resumen",
+      "el manual",
+      "el campus virtual",
+      "subir un archivo",
+      "descargar los materiales",
+      "el ordenador portátil",
+      "la carpeta",
+      "el enlace",
+      "la contraseña"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Tienes los apuntes de historia? — Sí, ___ paso ahora por correo. (los apuntes)",
+        "solution": "los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "<code>los apuntes</code> — чоловічий рід, множина: оберіть відповідний займенник прямого додатка.",
+        "explanation": "<code>los apuntes</code> завжди замінюється займенником <code>los</code>."
+      },
+      {
+        "prompt": "Ya he terminado el archivo PDF y ahora ___ subo al campus virtual. (el archivo)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "<code>el archivo</code> — чоловічий рід, однина.",
+        "explanation": "Для чоловічого роду однини (<code>el archivo</code>) використовуємо <code>lo</code> перед дієсловом."
+      },
+      {
+        "prompt": "He creado una carpeta nueva para la asignatura y ___ comparto con el grupo. (la carpeta)",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>la carpeta</code> — жіночий рід, однина.",
+        "explanation": "<code>la carpeta</code> замінюється на <code>la</code> перед <code>comparto</code>."
+      },
+      {
+        "prompt": "El profesor publicó los materiales ayer; tengo que ___ hoy en mi ordenador portátil. (скачати)",
+        "solution": "descargarlos",
+        "accepted": [
+          "descargarlos",
+          "descargar"
+        ],
+        "hint": "Інфінітив «скачати» + займенник <code>los</code> (за <code>los materiales</code>), написані разом.",
+        "explanation": "<code>tengo que descargarlos</code> (або <code>los tengo que descargar</code>) — скачати їх."
+      },
+      {
+        "prompt": "Antes del examen siempre prefiero ___ las ideas clave del manual con rotulador. (підкреслювати)",
+        "solution": "subrayar",
+        "accepted": [
+          "subrayar"
+        ],
+        "hint": "Інфінітив дієслова «підкреслювати / виділяти маркером».",
+        "explanation": "<code>subrayar</code> — стандартне дієслово для виділення головного в тексті."
+      },
+      {
+        "prompt": "No puedo entrar al campus virtual porque he olvidado mi ___. (пароль)",
+        "solution": "contraseña",
+        "accepted": [
+          "contraseña"
+        ],
+        "hint": "Іменник жіночого роду: «пароль».",
+        "explanation": "<code>la contraseña</code> — пароль від облікового запису чи Wi-Fi."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я завжди веду конспект на своєму ноутбуці.",
+        "solution": "Siempre tomo apuntes en mi ordenador portátil.",
+        "accepted": [
+          "Siempre tomo apuntes en mi ordenador portátil.",
+          "Yo siempre tomo apuntes en mi ordenador portátil."
+        ],
+        "hint": "<code>Siempre tomo apuntes</code> + <code>en mi ordenador portátil</code>.",
+        "explanation": "<code>tomar apuntes</code> + іспанський термін <code>ordenador portátil</code>."
+      },
+      {
+        "prompt": "Де конспекти? Я передам їх сьогодні ввечері.",
+        "solution": "¿Dónde están los apuntes? Los paso esta tarde.",
+        "accepted": [
+          "¿Dónde están los apuntes? Los paso esta tarde.",
+          "¿Dónde están los apuntes? Los voy a pasar esta tarde."
+        ],
+        "hint": "<code>los apuntes</code> (мн.) → <code>están</code> і займенник <code>los</code>.",
+        "explanation": "<code>los apuntes</code> узгоджується у множині і замінюється на <code>los</code>."
+      },
+      {
+        "prompt": "Я маю завантажити файл на віртуальний кампус.",
+        "solution": "Tengo que subir un archivo al campus virtual.",
+        "accepted": [
+          "Tengo que subir un archivo al campus virtual.",
+          "Tengo que subir el archivo al campus virtual."
+        ],
+        "hint": "<code>Tengo que subir un archivo</code> + <code>al campus virtual</code>.",
+        "explanation": "<code>a + el = al</code> перед <code>campus virtual</code>."
+      },
+      {
+        "prompt": "Я вже скачав(ла) навчальні матеріали в нову папку.",
+        "solution": "Ya he descargado los materiales en una carpeta nueva.",
+        "accepted": [
+          "Ya he descargado los materiales en una carpeta nueva.",
+          "Ya he descargado los materiales en una nueva carpeta."
+        ],
+        "hint": "<code>Ya he descargado los materiales</code> + <code>en una carpeta nueva</code>.",
+        "explanation": "<code>descargar</code> — скачувати з інтернету на свій пристрій."
+      },
+      {
+        "prompt": "Я збираюся прочитати підручник і стисло переказати його.",
+        "solution": "Voy a leer el manual y voy a resumirlo.",
+        "accepted": [
+          "Voy a leer el manual y voy a resumirlo.",
+          "Voy a leer el manual y lo voy a resumir.",
+          "Voy a leer el manual y resumirlo."
+        ],
+        "hint": "<code>Voy a leer el manual</code> + <code>y voy a resumirlo / lo voy a resumir</code>.",
+        "explanation": "<code>el manual → lo</code>; займенник приєднується до інфінітива <code>resumirlo</code> або ставиться перед <code>voy</code>."
+      },
+      {
+        "prompt": "Чи можеш ти поділитися посиланням на стислий конспект?",
+        "solution": "¿Puedes compartir el enlace del resumen?",
+        "accepted": [
+          "¿Puedes compartir el enlace del resumen?",
+          "¿Me puedes compartir el enlace del resumen?"
+        ],
+        "hint": "<code>¿Puedes compartir</code> + <code>el enlace del resumen?</code>",
+        "explanation": "<code>el enlace</code> — посилання, <code>el resumen</code> — стислий конспект."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Прямий додаток (lo, la, los, las) у дії",
+      "items": [
+        {
+          "term": "el archivo → lo subo / voy a subirlo",
+          "meaning": "файл → завантажую його / збираюся завантажити його"
+        },
+        {
+          "term": "la carpeta → la comparto / puedo compartirla",
+          "meaning": "папка → ділюся нею / можу поділитися нею"
+        },
+        {
+          "term": "los apuntes → los paso / te los paso",
+          "meaning": "конспекти → передаю їх / передаю тобі їх"
+        },
+        {
+          "term": "las páginas → las subrayo / las resumo",
+          "meaning": "сторінки → підкреслюю їх / конспектую їх"
+        },
+        {
+          "term": "No lo encuentro / No la tengo",
+          "meaning": "Я його не знаходжу / У мене її немає (no перед займенником!)"
+        },
+        {
+          "term": "Lo estoy descargando / Estoy descargándolo",
+          "meaning": "Я його зараз скачую (тильда при приєднанні до герундія!)"
+        }
+      ]
+    },
+    {
+      "title": "Навчання, конспекти й Campus Virtual",
+      "items": [
+        {
+          "term": "tomar apuntes · los apuntes",
+          "meaning": "вести конспект · конспект, нотатки"
+        },
+        {
+          "term": "subrayar · resumir · el resumen",
+          "meaning": "підкреслювати · резюмувати · стислий конспект"
+        },
+        {
+          "term": "el manual · los materiales",
+          "meaning": "підручник · навчальні матеріали"
+        },
+        {
+          "term": "el campus virtual · subir un archivo",
+          "meaning": "віртуальний кампус · завантажити файл"
+        },
+        {
+          "term": "descargar · compartir · el enlace",
+          "meaning": "скачати · поділитися · посилання"
+        },
+        {
+          "term": "el ordenador portátil · la carpeta · la contraseña",
+          "meaning": "ноутбук · папка · пароль"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно відповісти на запитання «¿Tienes los apuntes de hoy?» із займенником прямого додатка?",
+      "options": [
+        "Sí, lo tengo en la mochila.",
+        "Sí, los tengo en la mochila.",
+        "Sí, las tengo en la mochila.",
+        "Sí, tengo los en la mochila."
+      ],
+      "answer": 1,
+      "why": "<code>los apuntes</code> — чоловічий рід, множина (<code>los</code>), і займенник стоїть ПЕРЕД відмінюваним дієсловом: <code>Sí, los tengo</code>."
+    },
+    {
+      "prompt": "Оберіть граматично НЕПРАВИЛЬНИЙ варіант позиції займенника:",
+      "options": [
+        "Lo voy a subir esta noche.",
+        "Voy a subirlo esta noche.",
+        "No lo puedo descargar ahora.",
+        "Voy lo a subir esta noche."
+      ],
+      "answer": 3,
+      "why": "Займенник може стояти або перед першим дієсловом (<code>Lo voy a subir</code>), або в кінці інфінітива (<code>Voy a subirlo</code>), але ніколи посередині конструкції."
+    },
+    {
+      "prompt": "Яке дієслово означає «завантажити файл зі свого ноутбука на Campus Virtual» (upload)?",
+      "options": [
+        "descargar un archivo",
+        "subrayar un archivo",
+        "subir un archivo",
+        "resumir un archivo"
+      ],
+      "answer": 2,
+      "why": "<code>subir un archivo</code> — завантажити файл на платформу (upload), а <code>descargar</code> — скачати собі (download)."
+    },
+    {
+      "prompt": "Як в Іспанії найприродніше назвати ноутбук?",
+      "options": [
+        "el manual portátil",
+        "el ordenador portátil",
+        "la carpeta portátil",
+        "el enlace portátil"
+      ],
+      "answer": 1,
+      "why": "В іспанському варіанті (Castellano) комп’ютер — <code>el ordenador</code>, а ноутбук — <code>el ordenador portátil</code> (скорочено <code>el portátil</code>)."
+    },
+    {
+      "prompt": "Який варіант правильно замінює «la contraseña» у заперечному реченні?",
+      "options": [
+        "La no recuerdo ahora.",
+        "No lo recuerdo ahora.",
+        "No la recuerdo ahora.",
+        "No recuerdo la ahora."
+      ],
+      "answer": 2,
+      "why": "<code>la contraseña</code> — жіночий рід, однина (<code>la</code>), а заперечення <code>no</code> завжди стоїть ПЕРЕД займенником: <code>No la recuerdo</code>."
+    },
+    {
+      "prompt": "Що означає фраза «Voy a subrayar el manual y hacer un resumen»?",
+      "options": [
+        "Я збираюся видалити підручник і змінити пароль.",
+        "Я збираюся підкреслити підручник і зробити стислий конспект.",
+        "Я збираюся скачати посилання і поділитися папкою.",
+        "Я збираюся завантажити презентацію на віртуальний кампус."
+      ],
+      "answer": 1,
+      "why": "<code>subrayar</code> — підкреслювати, <code>el manual</code> — підручник, <code>hacer un resumen</code> — зробити стислий конспект."
+    }
+  ],
+  "mission": {
+    "title": "Мій цифровий процес навчання в Мадриді",
+    "prompt": "<p>Опишіть у 6–7 реченнях, як ви організовуєте свої конспекти й роботу на <code>campus virtual</code> під час семестру в Мадриді:</p><ol><li><strong>На лекції (2 речення):</strong> розкажіть, як ви ведете конспекти (<code>tomar apuntes</code>, <code>ordenador portátil</code> або паперова <code>carpeta</code>) і що робите з ними після пари, використавши <code>los</code>.</li><li><strong>Робота з матеріалами (2–3 речення):</strong> опишіть, як ви скачуєте <code>los materiales</code>, підкреслюєте <code>el manual</code> (<code>subrayar</code>) і робите <code>un resumen</code>, додавши щонайменше два займенники (<code>lo / la / los / las</code>).</li><li><strong>Обмін і здача завдань (2 речення):</strong> напишіть, як ви ділитеся посиланням (<code>compartir el enlace</code>) з одногрупниками та завантажуєте завдання (<code>subir un archivo</code>) на <code>campus virtual</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше три займенники прямого додатка (lo / la / los / las), включно з формою після інфінітива (напр. subirlo, resumirlo).",
+      "Використано щонайменше 6 слів уроку (tomar apuntes, subrayar, resumir, manual, campus virtual, subir un archivo, descargar, ordenador portátil, carpeta, enlace).",
+      "Дотримано іспанського стандарту лексики (ordenador portátil, los apuntes у множині).",
+      "Текст логічно зв’язаний і відповідає рівню CEFR A2."
+    ]
+  }
+}

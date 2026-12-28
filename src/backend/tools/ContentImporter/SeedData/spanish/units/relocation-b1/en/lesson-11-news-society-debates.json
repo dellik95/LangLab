@@ -1,0 +1,658 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Discuss Spanish current affairs, sustainability, and social issues fluently: <code>medio ambiente, reciclaje, vivienda, transporte sostenible, actualidad, debatir, punto de vista</code>.",
+    "Master the landmark CEFR B1 opinion contrast: <code>creo que / pienso que / me parece que + Indicativo</code> vs. <code>no creo que / no pienso que / no me parece que + Presente de Subjuntivo</code>.",
+    "Agree, disagree politely, and balance arguments in debates (<code>estar de acuerdo, desde mi punto de vista, por un lado… por otro lado</code>).",
+    "Engage with Spain's everyday public conversation: housing (<code>vivienda / alquiler</code>), climate, <code>energía renovable</code>, and green urban transit."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Expressing Opinions at B1: creo que + Indicativo vs. no creo que + Subjuntivo",
+      "notes": [
+        "One of the defining grammar milestones of CEFR B1 is the contrast between an <mark>affirmative opinion (<code>Indicativo</code>)</mark> and a <mark>negated opinion (<code>Subjuntivo</code>)</mark>!",
+        "<strong>1. Affirmative opinion (<code>creo que, pienso que, opino que, me parece que, está claro que</code>) → <code>Indicativo</code>:</strong> you present your belief as reality: <code>Creo que el transporte sostenible es fundamental para el medio ambiente.</code>",
+        "<strong>2. Negated opinion (<code>no creo que, no pienso que, no opino que, no me parece que, no está claro que</code>) → <code>Presente de Subjuntivo</code>:</strong> putting <code>no</code> in front of the opinion verb casts doubt on the statement and triggers the <code>Subjuntivo</code>! Compare: <code>Creo que el alquiler <strong>es</strong> caro</code> → <code>No creo que el alquiler <strong>baje</strong> pronto</code>; <code>Pienso que el reciclaje <strong>ayuda</strong></code> → <code>No pienso que el reciclaje <strong>sea</strong> suficiente por sí solo</code>.",
+        "Watch where <code>no</code> sits: if <code>no</code> is in the <em>second</em> clause (<code>Creo que el reciclaje <strong>no es</strong> suficiente</code>), the main verb <code>creo</code> is still affirmative, so it stays in <code>Indicativo</code>! The <code>Subjuntivo</code> activates specifically when the opinion verb itself is negated (<code>No creo que sea…</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Affirmative Opinion (Indicativo)",
+            "Negated Opinion (Presente de Subjuntivo)",
+            "Verb Pair",
+            "Explanation (EN)"
+          ],
+          "rows": [
+            [
+              "Creo que la vivienda es muy cara.",
+              "No creo que la vivienda sea asequible ahora.",
+              "ser: es → sea",
+              "Negated creo que triggers Subjuntivo."
+            ],
+            [
+              "Pienso que el reciclaje funciona bien.",
+              "No pienso que el reciclaje funcione sin educación.",
+              "funcionar: funciona → funcione",
+              "-ar verb switches vowel -a → -e."
+            ],
+            [
+              "Me parece que hay buenas medidas.",
+              "No me parece que haya suficientes medidas.",
+              "haber: hay → haya",
+              "Irregular Subjuntivo of hay → haya!"
+            ],
+            [
+              "Opino que el alquiler sube demasiado.",
+              "No opino que el alquiler baje este verano.",
+              "bajar: baja → baje",
+              "3rd-person singular -ar Subjuntivo."
+            ],
+            [
+              "Está claro que tenemos que actuar.",
+              "No está claro que tengamos tiempo de sobra.",
+              "tener: tenemos → tengamos",
+              "Stem from tengo → teng- + -amos."
+            ],
+            [
+              "Estoy seguro de que podemos cambiar.",
+              "No estoy seguro de que podamos lograrlo solos.",
+              "poder: podemos → podamos",
+              "o→ue stem change does not apply to nosotros."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Desde mi punto de vista, creo que el transporte sostenible mejora muchísimo la calidad del aire en la ciudad.",
+          "From my point of view, I think sustainable transport greatly improves air quality in the city.",
+          "",
+          "/ˈdesðe mi ˈpunto ðe ˈβista ˈkɾeo ke el tɾansˈpoɾte sosteˈniβle meˈxoɾa muˈtʃisimo la kaliˈðað del ˈajɾe en la θjuˈðað/"
+        ],
+        [
+          "No creo que el problema de la vivienda se resuelva sin medidas claras sobre el alquiler.",
+          "I don't think the housing issue will be solved without clear measures on rent.",
+          "",
+          "/ˈno ˈkɾeo ke el pɾoˈβlema ðe la βiˈβjenda se reˈswelβa sim meˈðiðas ˈklaɾas ˈsoβɾe el alkiˈleɾ/"
+        ],
+        [
+          "Pienso que la energía renovable es el futuro, aunque no me parece que toda la opinión pública esté bien informada.",
+          "I think renewable energy is the future, although it doesn't seem to me that the whole public is well informed.",
+          "",
+          "/ˈpjenso ke la eneɾˈxia renoˈβaβle ˈes el fuˈtuɾo ˈaŋke ˈno me paˈɾeθe ke ˈtoða la opiˈnjom ˈpuβlika esˈte ˈβjen infoɾˈmaða/"
+        ],
+        [
+          "¿Creéis vosotros que el coste de la vida ha subido igual en Salamanca que en Madrid?",
+          "Do you all think the cost of living has risen as much in Salamanca as in Madrid?",
+          "",
+          "/kɾeˈejs βoˈsotɾos ke el ˈkoste ðe la ˈβiða ˈa suˈβiðo iˈɣwal en salaˈmaŋka ke em maˈðɾið/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "The Minimal Pair DELE B1 Examiners Love!",
+        "body": "Remember: <code>Creo que <strong>no es</strong> fácil</code> (affirmative <code>creo</code> → <strong>Indicativo</strong>) vs. <code><strong>No creo</strong> que <strong>sea</strong> fácil</code> (negated <code>no creo</code> → <strong>Subjuntivo</strong>)! The position of <code>no</code> decides the mood."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Salamanca: lively debates over coffee on the Plaza Mayor.",
+        "altText": "Illustration for news, sustainability, and public debates in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spain's Public Conversation: Housing, Sustainability, Recycling & Debate Culture",
+      "notes": [
+        "In cafés, universities, and evening get-togethers across Spain—especially in the historic university city of Salamanca—people genuinely love to <code>debatir</code> about <code>la actualidad</code> (current events and social change). Spirited debate in Spain rarely means personal conflict: it's a favorite social pastime!",
+        "Three of the biggest topics in Spain today: 1) <code>la vivienda</code>, rising <code>alquiler</code>, and <code>el coste de la vida</code> in major cities; 2) <code>el medio ambiente</code> and <code>el cambio climático</code> (hotter summers, droughts, and Spain's rapid expansion of <code>la energía renovable</code>—solar and wind power); 3) <code>el transporte sostenible</code> (bike lanes, pedestrian centers, and subsidized regional train passes).",
+        "An everyday detail of <code>el reciclaje</code> in Spain: every neighborhood has color-coded street bins—<strong>yellow</strong> (plastic, cans, cartons), <strong>blue</strong> (paper & cardboard), <strong>green</strong> (glass jars & bottles), and <strong>brown</strong> (organic waste). Talking about recycling and how to <code>concienciar</code> ('raise public awareness') comes up constantly.",
+        "To sound articulate and diplomatic in Spanish debates, frame your turns with B1 signposts: <code>Desde mi punto de vista…</code>, <code>Estoy de acuerdo contigo en parte, pero…</code>, <code>Por un lado… por otro lado…</code>, <code>Entiendo tu postura, aunque no creo que…</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Debate Function",
+            "Natural B1 Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Introduce your opinion",
+              "Desde mi punto de vista, creo que…",
+              "From my point of view, I believe that…"
+            ],
+            [
+              "Agree with a point",
+              "Estoy totalmente de acuerdo contigo en que…",
+              "I completely agree with you that…"
+            ],
+            [
+              "Disagree politely (+ Subj.)",
+              "Entiendo tu punto de vista, pero no creo que sea así.",
+              "I see your point, but I don't think it's like that."
+            ],
+            [
+              "Weigh both sides",
+              "Por un lado ayuda, pero por otro lado sube el coste.",
+              "On one hand it helps, on the other it raises costs."
+            ],
+            [
+              "Propose action",
+              "Hace falta concienciar y tomar medidas reales.",
+              "We need to raise awareness and take real action."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España la opinión pública debate cada día sobre el acceso a la vivienda y el coste de la vida.",
+          "In Spain public opinion debates housing access and the cost of living every single day.",
+          "",
+          "/en esˈpaɲa la opiˈnjom ˈpuβlika ðeˈβate ˈkaða ˈðia ˈsoβɾe el akˈθeso a la βiˈβjenda i el ˈkoste ðe la ˈβiða/"
+        ],
+        [
+          "Es necesario concienciar a los jóvenes sobre el reciclaje y el cuidado del medio ambiente.",
+          "It's necessary to raise awareness among young people about recycling and protecting the environment.",
+          "",
+          "/ˈes neθeˈsaɾjo konθjenˈθjaɾ a los ˈxoβenes ˈsoβɾe el reθiˈklaxe i el kwiˈðaðo ðel ˈmeðjo amˈbjente/"
+        ],
+        [
+          "Estoy de acuerdo con impulsar el transporte sostenible, pero no pienso que haya suficientes trenes regionales.",
+          "I agree with promoting sustainable transport, but I don't think there are enough regional trains.",
+          "",
+          "/esˈtoj ðe aˈkweɾðo kon impulˈsaɾ el tɾansˈpoɾte sosteˈniβle ˈpeɾo ˈno ˈpjenso ke ˈaʝa sufiˈθjentes ˈtɾenes rexjoˈnales/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Accuracy Check: 'estar de acuerdo'",
+        "body": "Never say <code>Estoy acuerdo</code>! Always include <code>de</code>: <code>Estoy <strong>de</strong> acuerdo contigo</code> ('I agree with you') or <code>No estoy <strong>de</strong> acuerdo con esa medida</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for News, Sustainability & Debates",
+      "notes": [
+        "Master 15 high-utility B1 terms to discuss current affairs, sustainability, housing, and social debates fluently.",
+        "Watch Peninsular <code>/θ/</code> in <code>reciclaje, concienciar</code> and <code>/x/</code> in <code>reciclaje</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el medio ambiente",
+              "the environment",
+              "noun (m.)",
+              "/el ˈmeðjo amˈbjente/",
+              "Proteger el medio ambiente es responsabilidad de todos."
+            ],
+            [
+              "el reciclaje",
+              "recycling",
+              "noun (m.)",
+              "/el reθiˈklaxe/",
+              "El reciclaje en los barrios ha mejorado mucho."
+            ],
+            [
+              "la vivienda",
+              "housing / dwelling",
+              "noun (f.)",
+              "/la βiˈβjenda/",
+              "El acceso a la vivienda preocupa a muchos jóvenes."
+            ],
+            [
+              "el transporte sostenible",
+              "sustainable transport",
+              "noun (m.)",
+              "/el tɾansˈpoɾte sosteˈniβle/",
+              "La ciudad invierte cada año en transporte sostenible."
+            ],
+            [
+              "la actualidad",
+              "current affairs / recent news",
+              "noun (f.)",
+              "/la aktwaliˈðað/",
+              "Me gusta seguir la actualidad en la radio española."
+            ],
+            [
+              "debatir",
+              "to debate / discuss thoughtfully",
+              "verb (-ir)",
+              "/deβaˈtiɾ/",
+              "En Salamanca siempre nos encanta debatir con respeto."
+            ],
+            [
+              "el punto de vista",
+              "point of view / perspective",
+              "noun (m.)",
+              "/el ˈpunto ðe ˈβista/",
+              "Respeto tu punto de vista, aunque pienso distinto."
+            ],
+            [
+              "el cambio climático",
+              "climate change",
+              "noun (m.)",
+              "/el ˈkambjo kliˈmatiko/",
+              "El cambio climático provoca veranos más calurosos."
+            ],
+            [
+              "el coste de la vida",
+              "cost of living",
+              "noun (m.)",
+              "/el ˈkoste ðe la ˈβiða/",
+              "El coste de la vida es menor en ciudades medianas."
+            ],
+            [
+              "la energía renovable",
+              "renewable energy",
+              "noun (f.)",
+              "/la eneɾˈxia renoˈβaβle/",
+              "España produce cada vez más energía renovable."
+            ],
+            [
+              "el alquiler",
+              "rent / rental market",
+              "noun (m.)",
+              "/el alkiˈleɾ/",
+              "No creo que el alquiler baje este próximo curso."
+            ],
+            [
+              "la opinión pública",
+              "public opinion",
+              "noun (f.)",
+              "/la opiˈnjom ˈpuβlika/",
+              "Esta noticia ha generado debate en la opinión pública."
+            ],
+            [
+              "concienciar",
+              "to raise awareness",
+              "verb (-ar)",
+              "/konθjenˈθjaɾ/",
+              "Las campañas buscan concienciar sobre el consumo."
+            ],
+            [
+              "la medida",
+              "policy / measure",
+              "noun (f.)",
+              "/la meˈðiða/",
+              "El ayuntamiento aprobó nuevas medidas ecológicas."
+            ],
+            [
+              "estar de acuerdo",
+              "to agree",
+              "verb phrase",
+              "/esˈtaɾ ðe aˈkweɾðo/",
+              "Estoy de acuerdo contigo en este tema."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Spanish Detail: 'el coste' vs. 'el costo'",
+        "body": "In Peninsular Spanish (Castellano), you'll almost always hear <code>el coste de la vida</code> (whereas Latin America prefers <code>el costo de la vida</code>). Using <code>el coste</code> sounds effortlessly local in Spain!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Coffee & Current-Affairs Debate on Salamanca's Plaza Mayor",
+      "notes": [
+        "Dmytro is doing a master's degree in Salamanca and debates Spanish <code>actualidad</code> with classmates Pablo and Inés. Notice the clean alternation between <code>creo que + Indicativo</code> and <code>no creo que + Subjuntivo</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Inés",
+          "target": "¿Habéis leído las noticias de actualidad hoy? El ayuntamiento quiere ampliar las zonas de transporte sostenible y peatonalizar más calles del centro.",
+          "translation": "Have you guys read today's news? The city council wants to expand sustainable transport zones and pedestrianize more downtown streets.",
+          "note": "<code>actualidad, transporte sostenible</code> + <code>vosotros</code> (<code>¿Habéis leído…?</code>)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Sí, lo he visto esta mañana. Desde mi punto de vista, creo que es una medida excelente para proteger el medio ambiente y frenar el cambio climático.",
+          "translation": "Yes, I saw it this morning. From my point of view, I think it's an excellent measure to protect the environment and slow climate change.",
+          "note": "Affirmative <code>creo que es</code> (Indicativo) + <code>punto de vista, medida, medio ambiente, cambio climático</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Estoy de acuerdo contigo en la parte ecológica, pero no creo que el transporte público tenga todavía suficientes frecuencias para quienes viven en los pueblos cercanos.",
+          "translation": "I agree with you on the ecological side, but I don't think public transit has enough frequency yet for people living in nearby towns.",
+          "note": "Negated <code>no creo que… tenga</code> (Subjuntivo!) + <code>estar de acuerdo</code>."
+        },
+        {
+          "speaker": "Inés",
+          "target": "Es un buen argumento para debatir. Por un lado, España avanza mucho en energía renovable y reciclaje; por otro lado, falta mejorar las conexiones rurales.",
+          "translation": "That's a solid point to debate. On one hand, Spain is making real progress in renewable energy and recycling; on the other, rural transit links still need improvement.",
+          "note": "<code>debatir, energía renovable, reciclaje</code> + <code>Por un lado… por otro lado…</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Exacto. Y en cuanto al reciclaje, no pienso que baste con poner contenedores: también hay que concienciar a la opinión pública desde el colegio.",
+          "translation": "Exactly. And regarding recycling, I don't think placing bins is enough: we also need to raise public awareness starting in school.",
+          "note": "<code>no pienso que baste</code> (Subjuntivo!) + <code>concienciar, opinión pública</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Totalmente. Aunque, si me preguntáis, lo que más preocupa ahora a nuestra generación es la vivienda y el coste de la vida.",
+          "translation": "Totally. Though if you ask me, what worries our generation most right now is housing and the cost of living.",
+          "note": "<code>vivienda, coste de la vida</code>."
+        },
+        {
+          "speaker": "Inés",
+          "target": "Ya te digo. Aquí en Salamanca todavía se puede vivir bien, pero no me parece que el alquiler vaya a bajar en las grandes ciudades a corto plazo.",
+          "translation": "Tell me about it. Here in Salamanca you can still live well, but it doesn't seem to me that rent is going to drop in big cities anytime soon.",
+          "note": "<code>no me parece que… vaya</code> (Subjuntivo of <code>ir</code>!) + <code>alquiler</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Creo que precisamente por eso cada vez más gente valora ciudades universitarias como Salamanca: buena calidad de vida y debates como este en la Plaza Mayor.",
+          "translation": "I think that's precisely why more and more people appreciate university cities like Salamanca: great quality of life and debates like this on the Plaza Mayor.",
+          "note": "Affirmative <code>Creo que… valora</code> (Indicativo)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Salamanca: 800 Years of University Debates & Crisp Castellano",
+        "body": "Founded in 1218, the University of Salamanca is Spain's oldest university. The city is renowned for its lively café <code>tertulias</code> (friendly intellectual debates on the golden Baroque <code>Plaza Mayor</code>) and is widely regarded as a benchmark for clear Peninsular <code>castellano</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el medio ambiente",
+      "el reciclaje",
+      "la vivienda",
+      "el transporte sostenible",
+      "la actualidad",
+      "debatir",
+      "el punto de vista",
+      "el cambio climático",
+      "el coste de la vida",
+      "la energía renovable",
+      "el alquiler",
+      "concienciar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Creo que el transporte sostenible ___ la mejor solución para reducir la contaminación. (ser)",
+        "solution": "es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "Affirmative opinion <code>Creo que</code> → <code>Indicativo</code>!",
+        "explanation": "Affirmative <code>creo que</code> always takes <code>Indicativo</code>: <code>es</code>."
+      },
+      {
+        "prompt": "No creo que el precio de la vivienda y del alquiler ___ mucho este año. (bajar)",
+        "solution": "baje",
+        "accepted": [
+          "baje"
+        ],
+        "hint": "Negated opinion <code>No creo que</code> → <code>Presente de Subjuntivo</code> (3rd sg., subject: el precio).",
+        "explanation": "A negated opinion verb (<code>no creo que</code>) triggers <code>Subjuntivo</code>: <code>bajar → baje</code>."
+      },
+      {
+        "prompt": "No me parece que ___ suficientes campañas para concienciar sobre el reciclaje. (haber)",
+        "solution": "haya",
+        "accepted": [
+          "haya"
+        ],
+        "hint": "Negated <code>No me parece que</code> + impersonal <code>haber</code> (Subjuntivo of <code>hay</code>!).",
+        "explanation": "Impersonal <code>hay</code> always becomes <code>haya</code> in <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "No pienso que el reciclaje por sí solo ___ suficiente frente al cambio climático. (ser)",
+        "solution": "sea",
+        "accepted": [
+          "sea"
+        ],
+        "hint": "Negated <code>No pienso que</code> + <code>Presente de Subjuntivo</code> of <code>ser</code>.",
+        "explanation": "Irregular <code>ser</code> becomes <code>sea</code> in <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Desde mi ___ de vista, España es un ejemplo europeo en energía renovable. (point)",
+        "solution": "punto",
+        "accepted": [
+          "punto"
+        ],
+        "hint": "Fixed phrase to introduce your perspective: <code>desde mi ___ de vista</code>.",
+        "explanation": "<code>Desde mi punto de vista</code> ('from my point of view') is a polished B1 opinion marker."
+      },
+      {
+        "prompt": "Estoy totalmente de ___ contigo: necesitamos medidas urgentes para el medio ambiente. (agreement)",
+        "solution": "acuerdo",
+        "accepted": [
+          "acuerdo"
+        ],
+        "hint": "Standard Spanish expression for agreeing: <code>estar de ___</code>.",
+        "explanation": "<code>Estar de acuerdo (con alguien / con algo)</code> is essential for discussions."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I think sustainable transport protects the environment.",
+        "solution": "Creo que el transporte sostenible protege el medio ambiente.",
+        "accepted": [
+          "Creo que el transporte sostenible protege el medio ambiente.",
+          "Pienso que el transporte sostenible protege el medio ambiente.",
+          "Creo que el transporte sostenible protege al medio ambiente."
+        ],
+        "hint": "Affirmative <code>Creo que</code> + <code>Indicativo</code> (<code>protege</code>).",
+        "explanation": "After affirmative <code>creo que</code>, the verb stays in the <code>Indicativo</code>."
+      },
+      {
+        "prompt": "I don't think rent and the cost of living will be cheaper soon.",
+        "solution": "No creo que el alquiler y el coste de la vida sean más baratos pronto.",
+        "accepted": [
+          "No creo que el alquiler y el coste de la vida sean más baratos pronto.",
+          "No pienso que el alquiler y el coste de la vida sean más baratos pronto."
+        ],
+        "hint": "Negated <code>No creo que</code> + plural <code>Subjuntivo</code> (<code>sean</code>).",
+        "explanation": "Two subjects (<code>el alquiler y el coste de la vida</code>) → <code>sean</code> (Presente de Subjuntivo)."
+      },
+      {
+        "prompt": "It doesn't seem to me that public opinion understands this new measure well.",
+        "solution": "No me parece que la opinión pública entienda bien esta nueva medida.",
+        "accepted": [
+          "No me parece que la opinión pública entienda bien esta nueva medida.",
+          "No me parece que la opinión pública comprenda bien esta nueva medida."
+        ],
+        "hint": "<code>No me parece que</code> + <code>Subjuntivo</code> of <code>entender</code> (<code>entienda</code>).",
+        "explanation": "<code>No me parece que</code> triggers <code>Subjuntivo</code>: <code>entender (e→ie) → entienda</code>."
+      },
+      {
+        "prompt": "From my point of view, we must raise awareness about recycling and climate change.",
+        "solution": "Desde mi punto de vista, hay que concienciar sobre el reciclaje y el cambio climático.",
+        "accepted": [
+          "Desde mi punto de vista, hay que concienciar sobre el reciclaje y el cambio climático.",
+          "Desde mi punto de vista, hace falta concienciar sobre el reciclaje y el cambio climático."
+        ],
+        "hint": "<code>Desde mi punto de vista</code> + <code>hay que concienciar sobre…</code>.",
+        "explanation": "A crisp, natural B1 statement for environmental debates."
+      },
+      {
+        "prompt": "I agree with you: we like debating current affairs and renewable energy.",
+        "solution": "Estoy de acuerdo contigo: nos gusta debatir sobre la actualidad y la energía renovable.",
+        "accepted": [
+          "Estoy de acuerdo contigo: nos gusta debatir sobre la actualidad y la energía renovable.",
+          "Estoy de acuerdo contigo, nos gusta debatir sobre la actualidad y la energía renovable."
+        ],
+        "hint": "<code>Estoy de acuerdo contigo</code> + <code>debatir sobre la actualidad y la energía renovable</code>.",
+        "explanation": "The verb <code>debatir</code> pairs naturally with <code>sobre</code>."
+      },
+      {
+        "prompt": "I don't think we have enough affordable housing in the city center.",
+        "solution": "No pienso que tengamos suficiente vivienda asequible en el centro de la ciudad.",
+        "accepted": [
+          "No pienso que tengamos suficiente vivienda asequible en el centro de la ciudad.",
+          "No creo que tengamos suficiente vivienda asequible en el centro de la ciudad.",
+          "No pienso que haya suficiente vivienda asequible en el centro de la ciudad."
+        ],
+        "hint": "<code>No pienso que tengamos</code> (Subjuntivo of <code>tener</code>) + <code>vivienda</code>.",
+        "explanation": "<code>Tener → tenga / tengamos</code> after the negated opinion trigger <code>no pienso que</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Opinion Mood Contrast: Indicativo vs. Subjuntivo",
+      "items": [
+        {
+          "term": "Creo / Pienso / Me parece que + Indicativo",
+          "meaning": "affirmative opinion: Creo que es importante"
+        },
+        {
+          "term": "No creo / No pienso / No me parece que + Subjuntivo",
+          "meaning": "negated opinion: No creo que sea fácil"
+        },
+        {
+          "term": "Creo que NO es… (Indicativo!)",
+          "meaning": "negation in the second clause does NOT trigger Subjuntivo"
+        },
+        {
+          "term": "ser → sea · haber → haya · ir → vaya",
+          "meaning": "top 3 irregular verbs after no creo que"
+        },
+        {
+          "term": "Desde mi punto de vista… / Por un lado… por otro…",
+          "meaning": "polished B1 argument structuring"
+        },
+        {
+          "term": "Estoy de acuerdo contigo / No estoy de acuerdo con…",
+          "meaning": "polite agreement and disagreement in debates"
+        }
+      ]
+    },
+    {
+      "title": "News, Sustainability & Spanish Society",
+      "items": [
+        {
+          "term": "el medio ambiente · el cambio climático",
+          "meaning": "environment · climate change"
+        },
+        {
+          "term": "el reciclaje · la energía renovable",
+          "meaning": "recycling · renewable energy"
+        },
+        {
+          "term": "el transporte sostenible · la medida",
+          "meaning": "sustainable transport · policy / measure"
+        },
+        {
+          "term": "la vivienda · el alquiler · el coste de la vida",
+          "meaning": "housing · rent · cost of living"
+        },
+        {
+          "term": "la actualidad · la opinión pública",
+          "meaning": "current affairs · public opinion"
+        },
+        {
+          "term": "debatir · concienciar · el punto de vista",
+          "meaning": "to debate · to raise awareness · point of view"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank: «No creo que esa nueva medida ___ suficiente para bajar el alquiler.» (ser)",
+      "options": [
+        "es",
+        "era",
+        "sea",
+        "será"
+      ],
+      "answer": 2,
+      "why": "Negated opinion <code>No creo que</code> always triggers <code>Subjuntivo</code> → <code>sea</code>."
+    },
+    {
+      "prompt": "Compare and choose the correct verb: «Creo que el reciclaje no ___ difícil si todos colaboramos.» (ser)",
+      "options": [
+        "sea",
+        "es",
+        "seas",
+        "fuera"
+      ],
+      "answer": 1,
+      "why": "The main opinion verb (<code>Creo que</code>) is affirmative! Having <code>no</code> inside the subordinate clause does NOT trigger Subjuntivo → <code>es</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «No me parece que ___ suficientes carriles bici para fomentar el transporte sostenible.» (haber)",
+      "options": [
+        "hay",
+        "haya",
+        "había",
+        "habrá"
+      ],
+      "answer": 1,
+      "why": "After negated <code>No me parece que</code>, impersonal <code>haber</code> shifts to <code>Subjuntivo</code>: <code>haya</code>."
+    },
+    {
+      "prompt": "Which street recycling bin in Spain is used for plastic bottles, cans, and cartons during «reciclaje»?",
+      "options": [
+        "Blue (azul)",
+        "Green (verde)",
+        "Yellow (amarillo)",
+        "Brown (marrón)"
+      ],
+      "answer": 2,
+      "why": "In Spain, the yellow bin (<code>amarillo</code>) is for packaging—plastic, metal cans, and cartons (blue is paper, green is glass)."
+    },
+    {
+      "prompt": "Choose the grammatically correct phrase to express agreement in a debate:",
+      "options": [
+        "Estoy acuerdo contigo en este punto.",
+        "Soy de acuerdo contigo en este punto.",
+        "Estoy de acuerdo contigo en este punto.",
+        "Tengo de acuerdo contigo en este punto."
+      ],
+      "answer": 2,
+      "why": "The only correct Spanish structure is <code>estar de acuerdo (con alguien / con algo)</code>."
+    },
+    {
+      "prompt": "What does the verb «concienciar» mean in news about «medio ambiente»?",
+      "options": [
+        "To fine people for violations.",
+        "To raise public awareness and build conscious habits.",
+        "To construct new highways.",
+        "To calculate the cost of living."
+      ],
+      "answer": 1,
+      "why": "<code>Concienciar (a la sociedad / sobre un problema)</code> means to educate and raise environmental or civic awareness."
+    }
+  ],
+  "mission": {
+    "title": "Opinion Column from Salamanca: My Vision for Greener Spanish Cities",
+    "prompt": "<p>Imagine you are joining a discussion club in Salamanca on the topic <em>'How can we make life in Spanish cities more livable and sustainable?'</em> Write a short opinion piece (8–10 sentences):</p><ol><li>Express <strong>two affirmative opinions</strong> using <code>Creo que / Pienso que / Desde mi punto de vista + Indicativo</code> (e.g., about <code>transporte sostenible, energía renovable</code>, or <code>reciclaje</code>).</li><li>Express <strong>three negated opinions</strong> using <code>No creo que / No pienso que / No me parece que + Presente de Subjuntivo</code> (e.g., about <code>vivienda, alquiler, coste de la vida</code>, or <code>cambio climático</code>).</li><li>Use <code>Por un lado… por otro lado…</code> and finish by proposing one concrete <code>medida</code> to <code>concienciar</code> the public.</li></ol>",
+    "criteria": [
+      "Accurately contrasts «creo/pienso que + Indicativo» vs. «no creo/pienso/me parece que + Presente de Subjuntivo».",
+      "Naturally uses at least seven lesson terms (medio ambiente, reciclaje, vivienda, transporte sostenible, actualidad, debatir, punto de vista, cambio climático, coste de la vida, energía renovable, alquiler, concienciar, medida).",
+      "Structures ideas clearly with debate markers (Desde mi punto de vista, Por un lado… por otro lado, Estoy de acuerdo).",
+      "Delivers a cohesive, articulate CEFR B1 opinion piece."
+    ]
+  }
+}

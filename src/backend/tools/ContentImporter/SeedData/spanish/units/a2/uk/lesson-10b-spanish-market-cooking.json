@@ -1,0 +1,658 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Вільно купувати свіжі продукти на традиційному іспанському <code>mercado municipal</code>: називати вагу (<code>un cuarto de kilo</code>, <code>medio kilo</code>, <code>cien gramos</code>) та якість (<code>maduro</code>, <code>de temporada</code>).",
+    "Дотримуватися етикету іспанської черги (<code>¿Quién da la vez?</code>, <code>ponerse en la cola</code>) і миттєво відповідати на класичні фрази продавця (<code>¿Qué le pongo?</code>, <code>Póngame…</code>, <code>¿Algo más?</code>).",
+    "Описувати кроки приготування культових іспанських страв (<code>tortilla de patatas</code>, <code>gazpacho</code>, <code>paella</code>) за допомогою безособового <code>se</code> (<code>Se pelan las patatas</code>, <code>Se añade aceite</code>).",
+    "Упевнено вживати базові кулінарні дієслова (<code>pelar</code>, <code>cortar</code>, <code>freír</code>, <code>mezclar</code>, <code>añadir</code>, <code>servir</code>) в інструкціях і рецептах."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "На іспанському ринку: вага, формули замовлення та безособове «se» у рецептах",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Традиційний іспанський mercado municipal: сезонні овочі, вага та жива розмова з продавцем.",
+        "altText": "Яскравий іспанський продуктовий ринок зі свіжими овочами й фруктами"
+      },
+      "notes": [
+        "На традиційному ринку в Іспанії (<code>mercado municipal</code>) майже ніхто не каже «Я хочу 250 грамів…» через <code>quiero</code> — натомість панує дієслово <code>poner</code>! Продавець запитує: <code>¿Qué le pongo?</code> (ввічливо <code>usted</code>) або <code>¿Qué te pongo?</code> (на <code>tú</code>), а покупець відповідає імперативом або ввічливим Presente: <code>Póngame medio kilo de tomates, por favor</code> або <code>¿Me pone un cuarto de kilo de jamón?</code>.",
+        "Запам’ятайте «золоті» іспанські міри ваги: <code>cien gramos</code> (100 г), <code>un cuarto de kilo</code> (250 г — буквально «чверть кіло»), <code>medio kilo</code> (500 г), <code>tres cuartos de kilo</code> (750 г), <code>un kilo</code> (1 кг). Для штук (фрукти, булочки) кажуть <code>dos piezas</code> або просто називають кількість: <code>ponme cuatro naranjas</code>.",
+        "Щоб розповісти, як готують іспанську страву, носії найчастіше використовують <strong>безособове <code>se</code> (<code>se impersonal / pasiva refleja</code>)</strong> у Presente: <code>se + дієслово в 3-й ос. однини</code> для незлічуваних іменників або однини (<code>Se añade sal</code>, <code>Se sirve frío</code>) та <code>se + дієслово в 3-й ос. множини</code> для множини (<code>Se pelan las patatas</code>, <code>Se fríen los pimientos</code>).",
+        "Зверніть увагу на чергування голосних у кулінарних дієсловах у Presente: <code>freír</code> (смажити) → <code>se fríe / se fríen</code> (з тильдою на <code>í</code>!), а <code>servir</code> (подавати) → <code>se sirve / se sirven</code> (<code>e → i</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Іспанська формула (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Зайняти чергу",
+              "Perdone, ¿quién da la vez?",
+              "Вибачте, хто останній у черзі?"
+            ],
+            [
+              "Запитання продавця",
+              "¿Qué le pongo? / ¿Algo más?",
+              "Що вам покласти? / Ще щось?"
+            ],
+            [
+              "Замовлення на вагу",
+              "Póngame un cuarto de kilo de queso.",
+              "Зважте мені 250 грамів сиру."
+            ],
+            [
+              "Замовлення (пів кіло)",
+              "¿Me pone medio kilo de tomates maduros?",
+              "Покладете мені пів кіло стиглих помідорів?"
+            ],
+            [
+              "Рецепт (однина / речовина)",
+              "Se añade aceite de oliva y se sirve frío.",
+              "Додається оливкова олія і подається холодним."
+            ],
+            [
+              "Рецепт (множина)",
+              "Se pelan las patatas y se fríen despacio.",
+              "Картоплю чистять і повільно смажать."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, ¿quién da la vez? — Yo misma, pero ya paso ahora.",
+          "Добрий день, хто останній? — Я, але я вже зараз підходжу.",
+          "",
+          "/ˈbwenos ˈðias ˈkjen ˈda la ˈβeθ ˈʝo ˈmizma ˈpeɾo ˈʝa ˈpaso aˈoɾa/"
+        ],
+        [
+          "Póngame medio kilo de fresas de temporada y cien gramos de aceitunas.",
+          "Покладіть мені пів кіло сезонної полуниці та сто грамів оливок.",
+          "",
+          "/ˈpoŋɡame ˈmeðjo ˈkilo ðe ˈfɾesas ðe tempoˈɾaða i ˈθjeŋ ˈɡɾamos ðe aθejˈtunas/"
+        ],
+        [
+          "Para el gazpacho se cortan los tomates maduros, se mezclan con pan y aceite y se sirve muy frío.",
+          "Для гаспачо нарізають стиглі помідори, змішують із хлібом та олією і подають дуже холодним.",
+          "",
+          "/ˈpaɾa el ɣaθˈpatʃo se ˈkoɾtan los toˈmates maˈðuɾos se ˈmeθklaŋ kom ˈpan i aˈθejte i se ˈsiɾβe ˈmuj ˈfɾio/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Священне правило ринку: «¿Quién da la vez?»",
+        "body": "На іспанському ринку люди часто не стоять у рівній шерензі, а розглядають вітрину навколо прилавка (<code>el puesto</code>). Тому, підійшовши, обов’язково голосно запитайте: <code>¿Quién da la vez?</code> («Хто останній?»). Коли хтось відповість <code>Yo</code>, запам’ятайте цю людину — ви йдете одразу після неї! А якщо запитають вас, відповідайте: <code>Yo doy la vez</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Готуємо іспанську класику: tortilla de patatas, gazpacho та paella",
+      "notes": [
+        "Три кулінарні символи Іспанії мають власну регіональну гордість і точні правила приготування. <code>La tortilla de patatas</code> (картопляна тортилья) завжди викликає «національні дебати»: <code>con cebolla</code> (з цибулею) чи <code>sin cebolla</code> (без цибулі), та <code>poco hecha</code> (соковита всередині) чи <code>muy hecha</code> (добре просмажена).",
+        "В Андалусії, зокрема в Кордові, літо неможливо уявити без холодних томатних супів: <code>el gazpacho</code> (помідори, огірок, перець, часник, оливкова олія, оцет) і місцевої гордості Кордови — <code>el salmorejo cordobés</code> (густіший крем зі стиглих помідорів, хліба, часнику й оливкової олії, який подають із вареним яйцем і хамоном).",
+        "А у Валенсії <code>la paella</code> готується в широкій пласкій сковороді (яка теж називається <code>paella</code>) з рисом <code>bomba</code>, шафраном (<code>azafrán</code>), овочами та м’ясом (традиційна <code>paella valenciana</code> — з куркою та кроликом) або морепродуктами (<code>paella de marisco</code>).",
+        "Щоб чітко передати послідовність дій у рецепті, комбінуйте конектори порядку (<code>Primero…</code>, <code>Luego / Después…</code>, <code>A continuación…</code>, <code>Por último…</code>) із безособовим <code>se</code> або імперативом <code>tú</code> (<code>Pela las patatas</code>, <code>Corta los tomates</code>, <code>Mézclalo todo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Кулінарне дієслово",
+            "Форма з «se» (одн. / мн.)",
+            "Імператив tú",
+            "Приклад страви (ES)"
+          ],
+          "rows": [
+            [
+              "pelar (чистити)",
+              "se pela / se pelan",
+              "pela",
+              "Primero se pelan cuatro patatas grandes."
+            ],
+            [
+              "cortar (різати)",
+              "se corta / se cortan",
+              "corta",
+              "Después se cortan en rodajas finas."
+            ],
+            [
+              "freír (смажити)",
+              "se fríe / se fríen",
+              "fríe",
+              "Se fríen en aceite de oliva a fuego lento."
+            ],
+            [
+              "mezclar (змішувати)",
+              "se mezcla / se mezclan",
+              "mezcla",
+              "Se mezcla todo con los huevos batidos."
+            ],
+            [
+              "añadir (додавати)",
+              "se añade / se añaden",
+              "añade",
+              "Se añade una pizca de sal al gusto."
+            ],
+            [
+              "servir (подавати)",
+              "se sirve / se sirven",
+              "sirve",
+              "El gazpacho se sirve muy frío en vaso o cuenco."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero pela las patatas, córtalas en láminas y fríelas despacio en aceite de oliva.",
+          "Спочатку почисть картоплю, наріж її пластинками й повільно підсмаж на оливковій олії.",
+          "",
+          "/pɾiˈmeɾo ˈpela las paˈtatas ˈkoɾtalas en ˈlaminas i ˈfɾielas desˈpaθjo en aˈθejte ðe oˈliβa/"
+        ],
+        [
+          "Por último, se añade un chorrito de aceite de oliva virgen extra y se sirve enseguida.",
+          "Насамкінець додається трохи оливкової олії першого віджиму і страва одразу подається.",
+          "",
+          "/poɾ ˈultimo se aˈɲaðe un tʃoˈrito ðe aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa i se ˈsiɾβe enseˈɣiða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Секрет «maduro» на ринку",
+        "body": "Продавець часто запитує: <code>¿Los quiere para hoy o para dentro de unos días?</code> («Вам на сьогодні чи на кілька днів уперед?»). Якщо берете помідори для гаспачо на сьогодні — просіть <code>bien maduros</code> («добре стиглі»), а якщо на вихідні — <code>un poco verdes</code> («трохи недостиглі»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів ринку та іспанської кухні",
+      "notes": [
+        "Вивчіть 15 практичних слів, які зроблять вас своїм на будь-якому іспанському ринку — від <code>mercado de la Corredera</code> в Кордові до <code>La Boqueria</code> в Барселоні.",
+        "Звертайте увагу на вираз <code>de temporada</code> (сезонний) і на тильду в інфінітиві <code>freír</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el mercado municipal",
+              "міський (критий) ринок",
+              "ім. ч. р.",
+              "/meɾˈkaðo muniθiˈpal/",
+              "Los sábados compramos en el mercado municipal."
+            ],
+            [
+              "el puesto",
+              "прилавок, ятка на ринку",
+              "ім. ч. р.",
+              "/ˈpwesto/",
+              "En este puesto tienen fruta ecológica."
+            ],
+            [
+              "un cuarto de kilo",
+              "чверть кілограма (250 г)",
+              "вираз ч. р.",
+              "/uŋ ˈkwaɾto ðe ˈkilo/",
+              "Póngame un cuarto de kilo de queso manchego."
+            ],
+            [
+              "medio kilo",
+              "пів кілограма (500 г)",
+              "вираз ч. р.",
+              "/ˈmeðjo ˈkilo/",
+              "Quiero medio kilo de cerezas."
+            ],
+            [
+              "cien gramos",
+              "сто грамів",
+              "вираз ч. р.",
+              "/ˈθjeŋ ˈɡɾamos/",
+              "¿Me pone cien gramos de jamón ibérico?"
+            ],
+            [
+              "maduro / -a",
+              "стиглий / -а",
+              "прикм.",
+              "/maˈðuɾo/",
+              "Estos tomates están muy maduros."
+            ],
+            [
+              "de temporada",
+              "сезонний",
+              "вираз",
+              "/de tempoˈɾaða/",
+              "Siempre elegimos verdura de temporada."
+            ],
+            [
+              "la cola / dar la vez",
+              "черга / бути останнім у черзі",
+              "ім. ж. р. / вираз",
+              "/ˈkola/ · /ˈdaɾ la ˈβeθ/",
+              "Me pongo en la cola y pregunto quién da la vez."
+            ],
+            [
+              "pelar",
+              "чистити (від шкірки)",
+              "дієсл.",
+              "/peˈlaɾ/",
+              "Hay que pelar las patatas y los ajos."
+            ],
+            [
+              "cortar",
+              "різати, нарізати",
+              "дієсл.",
+              "/koɾˈtaɾ/",
+              "Corta la cebolla en trozos pequeños."
+            ],
+            [
+              "freír",
+              "смажити",
+              "дієсл.",
+              "/fɾeˈiɾ/",
+              "Freímos las patatas en aceite de oliva."
+            ],
+            [
+              "mezclar",
+              "змішувати, перемішувати",
+              "дієсл.",
+              "/meθˈklaɾ/",
+              "Mezcla bien los huevos con las patatas."
+            ],
+            [
+              "añadir",
+              "додавати (інгредієнт)",
+              "дієсл.",
+              "/aɲaˈðiɾ/",
+              "Añadimos un poco de sal y vinagre."
+            ],
+            [
+              "servir (i)",
+              "подавати (страву)",
+              "дієсл.",
+              "/seɾˈβiɾ/",
+              "El salmorejo se sirve frío con jamón."
+            ],
+            [
+              "el aceite de oliva",
+              "оливкова олія",
+              "ім. ч. р.",
+              "/aˈθejte ðe oˈliβa/",
+              "En Córdoba el aceite de oliva es excelente."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Cien» проти «ciento» у вазі",
+        "body": "Перед іменником <code>gramos</code> рівно 100 — це завжди <code>cien gramos</code> (ніколи <code>ciento gramos</code>!), а 150 грамів — <code>ciento cincuenta gramos</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: На ринку в Кордові — купуємо овочі на гаспачо й тортилью",
+      "notes": [
+        "Антон приходить уранці до овочевої ятки на ринку Кордови, правильно займає чергу і радить із продавцем, які помідори краще взяти для холодного супу."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Antón",
+          "target": "Buenos días. Perdonen, ¿quién da la vez en este puesto?",
+          "translation": "Добрий день. Вибачте, хто останній біля цього прилавка?",
+          "note": "Класичне звернення <code>¿quién da la vez?</code> на іспанському ринку."
+        },
+        {
+          "speaker": "Señora",
+          "target": "Yo misma, hijo, ponte detrás de mí.",
+          "translation": "Я, синку, ставай за мною.",
+          "note": "Тепле андалузьке звертання старших людей <code>hijo / hija</code>."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "¡Siguiente! Buenos días, caballero, ¿qué le pongo hoy?",
+          "translation": "Наступний! Добрий день, пане, що вам сьогодні покласти?",
+          "note": "Стандартне вітання продавця <code>¿qué le pongo?</code>."
+        },
+        {
+          "speaker": "Antón",
+          "target": "Hola, buenos días. Quiero hacer gazpacho y tortilla de patatas. ¿Tiene tomates bien maduros?",
+          "translation": "Привіт, добрий день. Я хочу приготувати гаспачо і картопляну тортилью. У вас є добре стиглі помідори?",
+          "note": "<code>tomates bien maduros</code> — ідеальні помідори для гаспачо."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "¡Claro! Estos tomates pera son de temporada y tienen un sabor increíble. ¿Cuánto le pongo?",
+          "translation": "Звісно! Ці помідори «пера» сезонні й мають неймовірний смак. Скільки вам покласти?",
+          "note": "<code>tomate pera</code> (сливовидний помідор) — фаворит в Іспанії для гаспачо й сальморехо."
+        },
+        {
+          "speaker": "Antón",
+          "target": "Póngame un kilo de tomates, un pepino, un pimiento verde y medio kilo de patatas.",
+          "translation": "Зважте мені кілограм помідорів, один огірок, один зелений перець і пів кіло картоплі.",
+          "note": "Ввічливий імператив <code>Póngame</code> + <code>medio kilo</code>."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "Muy bien. ¿Para la tortilla la haces con cebolla o sin cebolla?",
+          "translation": "Дуже добре. А тортилью ти робиш із цибулею чи без цибулі?",
+          "note": "Одвічне іспанське питання <code>con cebolla o sin cebolla</code>!"
+        },
+        {
+          "speaker": "Antón",
+          "target": "¡Siempre con cebolla! Póngame también un cuarto de kilo de cebollas dulces.",
+          "translation": "Завжди з цибулею! Покладіть мені ще чверть кіло солодкої цибулі.",
+          "note": "<code>un cuarto de kilo</code> = 250 грамів."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "Así me gusta. Recuerda: primero se pelan y se fríen despacio las patatas con la cebolla, y el gazpacho se sirve bien fresquito. ¿Algo más?",
+          "translation": "Оце мені подобається. Пам’ятай: спочатку картоплю з цибулею чистять і повільно смажать, а гаспачо подають добряче охолодженим. Ще щось?",
+          "note": "Безособове <code>se pelan</code>, <code>se fríen</code>, <code>se sirve</code> + <code>¿Algo más?</code>."
+        },
+        {
+          "speaker": "Antón",
+          "target": "Nada más, gracias. ¿Cuánto es todo?",
+          "translation": "Більше нічого, дякую. Скільки за все?",
+          "note": "Природне завершення покупки: <code>Nada más, gracias. ¿Cuánto es todo?</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кордова: столиця salmorejo й оливкової олії",
+        "body": "Кордова розташована в серці Андалусії — регіону, який виробляє найбільше оливкової олії у світі. Обов’язково скуштуйте тут <code>salmorejo cordobés</code>: на відміну від <code>gazpacho</code>, до нього не додають огірок і перець, зате кладуть більше хліба та оливкової олії, а зверху посипають кубиками <code>jamón serrano</code> і вареного яйця."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "un cuarto de kilo",
+      "medio kilo",
+      "cien gramos",
+      "maduro",
+      "de temporada",
+      "¿qué le pongo?",
+      "¿algo más?",
+      "¿quién da la vez?",
+      "pelar",
+      "cortar",
+      "freír",
+      "añadir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Al llegar al puesto del mercado, siempre preguntamos: «Perdone, ¿quién da ___?»",
+        "solution": "la vez",
+        "accepted": [
+          "la vez"
+        ],
+        "hint": "Сталий іспанський вираз для черги на ринку («хто останній?»).",
+        "explanation": "Фраза <code>¿quién da la vez?</code> буквально означає «хто передає чергу?»."
+      },
+      {
+        "prompt": "___ medio kilo de naranjas y un pepino, por favor. (poner, імператив usted + me)",
+        "solution": "Póngame",
+        "accepted": [
+          "Póngame"
+        ],
+        "hint": "Ввічливий імператив від <code>poner</code> (<code>ponga</code>) + злитий займенник <code>me</code> з тильдою!",
+        "explanation": "<code>ponga + me = Póngame</code> (тильда зберігає наголос на першому складі)."
+      },
+      {
+        "prompt": "Para dos personas solo necesito ___ de kilo de queso (250 г).",
+        "solution": "un cuarto",
+        "accepted": [
+          "un cuarto"
+        ],
+        "hint": "Як іспанською «чверть кілограма»?",
+        "explanation": "250 грамів на іспанському ринку зазвичай називають <code>un cuarto de kilo</code>."
+      },
+      {
+        "prompt": "Primero se ___ las patatas y se cortan en rodajas finas. (pelar, безособове se)",
+        "solution": "pelan",
+        "accepted": [
+          "pelan"
+        ],
+        "hint": "<code>las patatas</code> у множині → 3-тя особа множини Presente.",
+        "explanation": "У безособовій конструкції з <code>se</code> дієслово узгоджується з множиною <code>las patatas</code>: <code>se pelan</code>."
+      },
+      {
+        "prompt": "En abril las fresas están riquísimas porque son ___. (сезонні)",
+        "solution": "de temporada",
+        "accepted": [
+          "de temporada"
+        ],
+        "hint": "Вираз із двох слів зі значенням «сезонні».",
+        "explanation": "Продукти свого сезону називаються <code>de temporada</code>."
+      },
+      {
+        "prompt": "El salmorejo cordobés se ___ muy frío con jamón y huevo duro. (servir, безособове se)",
+        "solution": "sirve",
+        "accepted": [
+          "sirve"
+        ],
+        "hint": "<code>servir</code> має чергування <code>e → i</code>; <code>el salmorejo</code> — однина.",
+        "explanation": "3-тя особа однини від <code>servir</code> — <code>sirve</code>: <code>se sirve muy frío</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Вибачте, хто останній біля цього прилавка?",
+        "solution": "Perdone, ¿quién da la vez en este puesto?",
+        "accepted": [
+          "Perdone, ¿quién da la vez en este puesto?",
+          "Perdona, ¿quién da la vez en este puesto?"
+        ],
+        "hint": "Використайте <code>¿quién da la vez?</code> та <code>en este puesto</code>.",
+        "explanation": "<code>Perdone, ¿quién da la vez en este puesto?</code>"
+      },
+      {
+        "prompt": "Покладіть мені пів кіло стиглих помідорів, будь ласка.",
+        "solution": "Póngame medio kilo de tomates maduros, por favor.",
+        "accepted": [
+          "Póngame medio kilo de tomates maduros, por favor."
+        ],
+        "hint": "<code>Póngame</code> + <code>medio kilo de tomates maduros</code>.",
+        "explanation": "<code>Póngame medio kilo de tomates maduros, por favor.</code>"
+      },
+      {
+        "prompt": "Що вам покласти сьогодні? У нас є сезонна полуниця.",
+        "solution": "¿Qué le pongo hoy? Tenemos fresas de temporada.",
+        "accepted": [
+          "¿Qué le pongo hoy? Tenemos fresas de temporada."
+        ],
+        "hint": "<code>¿Qué le pongo hoy?</code> + <code>fresas de temporada</code>.",
+        "explanation": "<code>¿Qué le pongo hoy? Tenemos fresas de temporada.</code>"
+      },
+      {
+        "prompt": "Спочатку картоплю для тортильї чистять і нарізають.",
+        "solution": "Primero se pelan y se cortan las patatas para la tortilla.",
+        "accepted": [
+          "Primero se pelan y se cortan las patatas para la tortilla."
+        ],
+        "hint": "Безособове <code>se</code> у множині: <code>se pelan y se cortan las patatas</code>.",
+        "explanation": "<code>Primero se pelan y se cortan las patatas para la tortilla.</code>"
+      },
+      {
+        "prompt": "Додай трохи оливкової олії і добре все перемішай.",
+        "solution": "Añade un poco de aceite de oliva y mézclalo todo bien.",
+        "accepted": [
+          "Añade un poco de aceite de oliva y mézclalo todo bien.",
+          "Añade un poco de aceite de oliva y mezcla todo bien."
+        ],
+        "hint": "Імператив <code>tú</code>: <code>añade</code> і <code>mézclalo</code>.",
+        "explanation": "<code>Añade un poco de aceite de oliva y mézclalo todo bien.</code>"
+      },
+      {
+        "prompt": "Гаспачо влітку подають дуже холодним.",
+        "solution": "El gazpacho se sirve muy frío en verano.",
+        "accepted": [
+          "El gazpacho se sirve muy frío en verano.",
+          "En verano el gazpacho se sirve muy frío."
+        ],
+        "hint": "<code>se sirve</code> + <code>muy frío en verano</code>.",
+        "explanation": "<code>El gazpacho se sirve muy frío en verano.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "На іспанському mercado municipal",
+      "items": [
+        {
+          "term": "¿Quién da la vez? / Ponerse en la cola",
+          "meaning": "Хто останній? / Ставати в чергу"
+        },
+        {
+          "term": "¿Qué le pongo? / ¿Algo más?",
+          "meaning": "Що вам покласти? / Ще щось?"
+        },
+        {
+          "term": "Póngame… / ¿Me pone…?",
+          "meaning": "Покладіть (зважте) мені… / Покладете мені…?"
+        },
+        {
+          "term": "cien gramos · un cuarto de kilo · medio kilo",
+          "meaning": "100 г · 250 г · 500 г"
+        },
+        {
+          "term": "maduro / un poco verde",
+          "meaning": "стиглий / трохи недостиглий"
+        },
+        {
+          "term": "de temporada · el puesto",
+          "meaning": "сезонний · прилавок, ятка"
+        }
+      ]
+    },
+    {
+      "title": "Кулінарія та безособове «se»",
+      "items": [
+        {
+          "term": "pelar · cortar · freír (fríe / fríen)",
+          "meaning": "чистити · різати · смажити"
+        },
+        {
+          "term": "mezclar · añadir · servir (sirve / sirven)",
+          "meaning": "змішувати · додавати · подавати"
+        },
+        {
+          "term": "Se pelan las patatas (мн.)",
+          "meaning": "Картоплю чистять (узгодження з множиною)"
+        },
+        {
+          "term": "Se añade sal y se sirve frío (одн.)",
+          "meaning": "Додається сіль і подається холодним"
+        },
+        {
+          "term": "tortilla de patatas (con / sin cebolla)",
+          "meaning": "картопляна тортилья (з цибулею / без цибулі)"
+        },
+        {
+          "term": "gazpacho · salmorejo · paella",
+          "meaning": "гаспачо · кордовський сальморехо · паелья"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ви підходите до ятки на ринку в Кордові, але черга стоїть півколом. Що потрібно запитати?",
+      "options": [
+        "¿Cuánto cuesta la cola?",
+        "¿Dónde está el ticket?",
+        "¿Quién da la vez?",
+        "¿Qué me pone?"
+      ],
+      "answer": 2,
+      "why": "Стандартна іспанська формула, щоб дізнатися, хто останній у черзі на ринку, — <code>¿Quién da la vez?</code>."
+    },
+    {
+      "prompt": "Скільки грамів сиру ви отримаєте, якщо попросите «un cuarto de kilo de queso»?",
+      "options": [
+        "250 грамів",
+        "400 грамів",
+        "500 грамів",
+        "100 грамів"
+      ],
+      "answer": 0,
+      "why": "<code>un cuarto de kilo</code> — це чверть кілограма, тобто 250 грамів."
+    },
+    {
+      "prompt": "Заповніть пропуск у рецепті тортильї: «Primero se pelan las patatas y después se ___ en aceite de oliva.»",
+      "options": [
+        "fríe",
+        "fríen",
+        "freímos",
+        "frío"
+      ],
+      "answer": 1,
+      "why": "Підмет <code>las patatas</code> у множині вимагає 3-ї особи множини від <code>freír</code>: <code>se fríen</code>."
+    },
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНУ формулу замовлення на ринку:",
+      "options": [
+        "Ponga me ciento gramos de jamón.",
+        "Ponme ciento gramos de jamón.",
+        "Póngame ciento de jamón.",
+        "Póngame cien gramos de jamón, por favor."
+      ],
+      "answer": 3,
+      "why": "Правильний імператив із займенником — <code>Póngame</code> (з тильдою!), а рівно 100 перед <code>gramos</code> — завжди <code>cien</code>."
+    },
+    {
+      "prompt": "Що означає фраза продавця «Estos melocotones son de temporada y están muy maduros»?",
+      "options": [
+        "Ці персики сезонні й дуже стиглі.",
+        "Ці персики імпортні й ще зелені.",
+        "Ці персики зі знижкою і вчорашні.",
+        "Ці персики заморожені й солодкі."
+      ],
+      "answer": 0,
+      "why": "<code>de temporada</code> = сезонні, <code>maduros</code> = стиглі."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Por último, se ___ un poco de vinagre y el gazpacho se ___ frío.»",
+      "options": [
+        "añaden / sirven",
+        "añada / sirva",
+        "añade / sirve",
+        "añado / sirvo"
+      ],
+      "answer": 2,
+      "why": "Обидва іменники в однині (<code>un poco de vinagre</code> та <code>el gazpacho</code>), тому безособове <code>se</code> вимагає 3-ї ос. одн.: <code>se añade</code> і <code>se sirve</code>."
+    }
+  ],
+  "mission": {
+    "title": "Список покупок на ринку в Кордові та мінірецепт",
+    "prompt": "<p>Складіть невеликий кулінарний план (8–10 речень) для приготування іспанської вечері й прочитайте його вголос:</p><ol><li><strong>На ринку (4–5 речень):</strong> запитайте, хто останній у черзі (<code>¿Quién da la vez?</code>), і замовте 4 продукти з точною вагою (використайте <code>un cuarto de kilo</code>, <code>medio kilo</code>, <code>cien gramos</code>) та характеристиками <code>maduro</code> й <code>de temporada</code> через <code>Póngame…</code>.</li><li><strong>Рецепт страви (4–5 речень):</strong> поясніть покроково, як готується <code>tortilla de patatas</code>, <code>gazpacho</code> або <code>paella</code>, використовуючи конектори (<code>Primero</code>, <code>Después</code>, <code>Por último</code>), безособове <code>se</code> та мінімум 4 кулінарні дієслова (<code>pelar, cortar, freír, mezclar, añadir, servir</code>).</li></ol>",
+    "criteria": [
+      "Включено ринковий етикет («¿Quién da la vez?», «Póngame…») та щонайменше три різні міри ваги.",
+      "Правильно узгоджено безособове «se» в однині (se añade / se sirve) і множині (se pelan / se fríen).",
+      "Використано мінімум 4 кулінарні дієслова й конектори послідовності (Primero, Luego, Por último).",
+      "Ужито природні прикметники свіжості («maduro», «de temporada») і правильну форму «cien gramos»."
+    ]
+  }
+}

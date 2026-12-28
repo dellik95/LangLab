@@ -15,7 +15,7 @@ describe('UiInteractiveText', () => {
     expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
   });
 
-  it('opens word context menu on right-click with exact token and sentence context', () => {
+  it('opens context menu on right-click with the full target-language phrase', () => {
     const menuService = TestBed.inject(WordContextMenuService);
     menuService.close();
 
@@ -41,13 +41,28 @@ describe('UiInteractiveText', () => {
 
     expect(ctxEvent.defaultPrevented).toBe(true);
     expect(menuService.state()).toEqual({
-      word: 'ciudad',
+      word: 'Madrid es una ciudad increíble.',
       targetLanguage: 'es',
       contextSentence: 'Madrid es una ciudad increíble.',
       lessonId: 'lesson-42',
       x: 140,
       y: 220,
     });
+  });
+
+  it('falls back to the clicked target word when text mixes target and UI languages', () => {
+    const menuService = TestBed.inject(WordContextMenuService);
+    menuService.close();
+
+    const fixture = TestBed.createComponent(UiInteractiveText);
+    fixture.componentRef.setInput('text', 'perro — собака');
+    fixture.componentRef.setInput('targetLanguage', 'es');
+    fixture.detectChanges();
+
+    const perroBtn = fixture.nativeElement.querySelector('[data-word="perro"]') as HTMLElement;
+    perroBtn.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 50, clientY: 60 }));
+
+    expect(menuService.state()?.word).toBe('perro');
   });
 
   it('recognizes Spanish phrases vs Ukrainian prose and preserves multi-word phrase punctuation', () => {

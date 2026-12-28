@@ -1,0 +1,611 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено вживати конструкцію <code>soler + інфінітив</code> (<code>suelo, sueles, suele, solemos, soléis, suelen</code>) для опису сезонних і святкових гастрономічних звичок в Іспанії.",
+    "Відкрити смак пляжних <code>chiringuitos</code>, вуличної їжі та сезонних солодощів: <code>espeto de sardinas</code>, <code>horchata con fartons</code>, <code>castañas asadas</code>, <code>turrón</code>, <code>roscón de Reyes</code> і <code>torrijas</code>.",
+    "Пов’язувати кожну пору року та іспанське свято з його культовими ласощами.",
+    "Завершити курс A2 природною розповіддю про власні улюблені сезонні традиції харчування."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Сезонні традиції з «Soler + infinitivo» («зазвичай робити щось»)",
+      "notes": [
+        "Щоб розповісти про звички, які повторюються щороку або щосезону («влітку ми зазвичай п’ємо орчату», «на Різдво в Іспанії зазвичай їдять туррон»), в іспанській існує суперзручне дієслово <strong>soler + інфінітив</strong>.",
+        "Зверніть увагу на чергування <strong>o → ue</strong> у теперішньому часі: <code>yo suelo</code>, <code>tú sueles</code>, <code>él/ella suele</code>, <code>ellos/ellas suelen</code> — а для <code>nosotros solemos</code> і <code>vosotros soléis</code> корінь залишається без змін!",
+        "Важливе правило рівня A2: після <code>soler</code> завжди ставимо <strong>інфінітив без прийменника</strong> (<code>Solemos tomar horchata</code>, а не <em>solemos a tomar</em>). І не додавайте зайве <em>normalmente</em> в те саме речення — значення «зазвичай» уже закладене в <code>soler</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Форма soler (o → ue)",
+            "Приклад сезонної звички (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "suelo + інф.",
+              "En verano suelo pedir horchata con fartons.",
+              "Улітку я зазвичай замовляю орчату з фартонс."
+            ],
+            [
+              "tú",
+              "sueles + інф.",
+              "¿Qué sueles comer en el chiringuito?",
+              "Що ти зазвичай їси в чірінгіто?"
+            ],
+            [
+              "él / ella / usted",
+              "suele + інф.",
+              "En otoño la gente suele comprar castañas asadas.",
+              "Восени люди зазвичай купують смажені каштани."
+            ],
+            [
+              "nosotros / nosotras",
+              "solemos + інф.",
+              "En Navidad solemos compartir turrón de Alicante.",
+              "На Різдво ми зазвичай ділимося турроном з Аліканте."
+            ],
+            [
+              "vosotros / vosotras",
+              "soléis + інф.",
+              "¿Soléis desayunar roscón el seis de enero?",
+              "Ви зазвичай снідаєте росконом 6 січня?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "suelen + інф.",
+              "En Semana Santa suelen hacer torrijas caseras.",
+              "На Великдень зазвичай готують домашні торріхас."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En agosto solemos cenar espeto de sardinas en un chiringuito frente al mar.",
+          "У серпні ми зазвичай вечеряємо сардинами на шпажці в пляжному чірінгіто біля моря.",
+          "",
+          "/en aˈɣosto soˈlemos θeˈnaɾ esˈpeto ðe saɾˈðinas en uŋ tʃiɾiŋˈɡito ˈfɾente al ˈmaɾ/"
+        ],
+        [
+          "Cuando hace calor en Alicante, siempre suelo merendar horchata bien fría con fartons.",
+          "Коли в Аліканте спекотно, я зазвичай полудную крижаною орчатою з фартонс.",
+          "",
+          "/ˈkwando ˈaθe kaˈloɾ en aliˈkante | ˈsjempɾe ˈswelo meɾenˈdaɾ oɾˈtʃata ˈbjeɱ ˈfɾia kom faɾˈtons/"
+        ],
+        [
+          "En noviembre se suelen vender castañas asadas en las plazas de toda España.",
+          "У листопаді на площах по всій Іспанії зазвичай продають смажені каштани.",
+          "",
+          "/en noˈβjembɾe se ˈswelen benˈdeɾ kasˈtaɲas aˈsaðas en las ˈplaθaz ðe ˈtoða esˈpaɲa/"
+        ],
+        [
+          "El Día de Reyes las familias suelen comer roscón de Reyes con chocolate caliente.",
+          "У День Трьох Королів родини зазвичай їдять роскон де Реєс із гарячим шоколадом.",
+          "",
+          "/el ˈdia ðe ˈreʝez las faˈmiljas ˈswelen koˈmeɾ rosˈkon de ˈreʝes kon tʃokoˈlate kaˈljente/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: після «soler» немає прийменника!",
+        "body": "Кажіть прямо <code>Suelo comer turrón</code> (ніколи <em>suelo a comer</em> або <em>suelo de comer</em>). Також пам’ятайте, що <code>soler</code> вживається лише для повторюваних звичок, а не для разової дії сьогодні."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Від літньої орчати й чірінгіто до різдвяного туррону з Аліканте.",
+        "altText": "Ілюстрація іспанського вуличного ярмарку з сезонними смаколиками"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Календар смаків Іспанії: від пляжного «chiringuito» до святкових солодощів",
+      "notes": [
+        "Іспанці буквально відчувають зміну пір року за ароматами на вулицях. Улітку все життя переноситься на пляж — у <strong>el chiringuito</strong> (відкритий пляжний бар на піску). Головний хіт узбережжя — <strong>espeto de sardinas</strong> (свіжі сардини, нанизані на очеретяну паличку й запечені на вугіллі в старому човні) та крижана <strong>horchata con fartons</strong> — солодкий горіховий напій із земляного мигдалю <code>chufa</code>, у який умочують м’які цукрові булочки <code>fartons</code>.",
+        "Восени (жовтень–листопад) повітря в центрі міст пахне димком: на кожному розі стоять ятки <code>puestos de castañas</code>, де в паперових кульках продають гарячі <strong>castañas asadas</strong> (смажені каштани), що зігрівають руки.",
+        "Узимку під час Різдва королем столу стає знаменитий <strong>turrón</strong> (мигдалева нуга родом саме з провінції Аліканте — твердий <code>turrón duro</code> з цілим мигдалем і м’який <code>turrón blando</code> з Хіхони). А 6 січня, на свято Трьох Королів, уся країна їсть <strong>roscón de Reyes</strong> — пишний круглий пиріг із цукатами, усередині якого заховані маленька фігурка (кому трапиться — той король дня!) і сухий біб <code>haba</code> (кому трапиться — той платить за пиріг наступного року!).",
+        "Навесні, під час Великодня (<code>Semana Santa</code>), вітрини кондитерських наповнюють <strong>las torrijas</strong> — ніжні грінки з хліба, вимоченого в молоці з корицею й лимонною цедрою, підсмажені й присипані цукром."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сезон / свято",
+            "Культовий смаколик (ES)",
+            "Що це таке"
+          ],
+          "rows": [
+            [
+              "Літо (Verano)",
+              "espeto de sardinas · horchata con fartons",
+              "Сардини на грилі в чірінгіто · холодний напій із чуфи з булочками"
+            ],
+            [
+              "Осінь (Otoño)",
+              "castañas asadas",
+              "Гарячі смажені каштани з вуличних жаровень"
+            ],
+            [
+              "Різдво та 6 січня (Navidad y Reyes)",
+              "turrón · roscón de Reyes",
+              "Мигдалева нуга з Аліканте · святковий пиріг із сюрпризом усередині"
+            ],
+            [
+              "Великдень (Semana Santa)",
+              "torrijas",
+              "Солодкі молочні грінки з корицею, медом або цукром"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El turrón tradicional de Alicante es crujiente y lleva almendra entera y miel.",
+          "Традиційний алікантійський туррон хрусткий і містить цілий мигдаль та мед.",
+          "",
+          "/el tuˈron tɾaðiθjoˈnal de aliˈkante es kɾuˈxjente i ˈʎeβa alˈmendɾa enˈteɾa i ˈmjel/"
+        ],
+        [
+          "Los fartons se mojan directamente en la horchata bien fría.",
+          "Фартонс умочують прямо в добре охолоджену орчату.",
+          "",
+          "/los faɾˈtons se ˈmoxan diɾektaˈmente en la oɾˈtʃata ˈbjeɱ ˈfɾia/"
+        ],
+        [
+          "En Semana Santa mi madre suele preparar una bandeja enorme de torrijas con canela.",
+          "На Великдень моя мама зазвичай готує величезну тацю торріхас із корицею.",
+          "",
+          "/en seˈmana ˈsanta mi ˈmaðɾe ˈswele pɾepaˈɾaɾ ˈuna βanˈdexa eˈnoɾme ðe toˈrixas koŋ kaˈnela/"
+        ],
+        [
+          "¡Me ha tocado la figurita en el roscón de Reyes, así que hoy llevo la corona!",
+          "Мені дісталася фігурка в росконі де Реєс, тож сьогодні я ношу корону!",
+          "",
+          "/me ˈa toˈkaðo la fiɣuˈɾita en el rosˈkon de ˈreʝes | aˈsi ke ˈoj ˈʎeβo la koˈɾona/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленький секрет «roscón de Reyes»",
+        "body": "Усередині <code>roscón de Reyes</code> завжди сховані два сюрпризи: фігурка короля (<code>la figurita</code> — на удачу!) і сухий біб (<code>el haba</code>). Тому їжте його обережно, щоб не вкусити фігурку!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 слів пляжної, вуличної та святкової кухні",
+      "notes": [
+        "Ця фінальна добірка курсу A2 поєднує улюблені сезонні смаколики Іспанії з дієсловом <code>soler</code>.",
+        "Звертайте увагу на подвійне <code>/r/</code> у <code>turrón</code> і <code>torrijas</code>, а також на німу <code>h</code> у <code>horchata</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el chiringuito",
+              "пляжний бар / кафе на піску",
+              "ім. ч.р.",
+              "/el tʃiɾiŋˈɡito/",
+              "En verano solemos comer en un chiringuito."
+            ],
+            [
+              "el espeto de sardinas",
+              "сардини на шпажці на вугіллі",
+              "ім. ч.р.",
+              "/el esˈpeto ðe saɾˈðinas/",
+              "Pedimos un espeto de sardinas recién hecho."
+            ],
+            [
+              "la horchata",
+              "орчата (холодний напій із чуфи)",
+              "ім. ж.р.",
+              "/la oɾˈtʃata/",
+              "En la costa levantina la horchata es refrescante."
+            ],
+            [
+              "los fartons",
+              "фартонс (м’які солодкі булочки до орчати)",
+              "ім. мн.",
+              "/los faɾˈtons/",
+              "La horchata se toma siempre con fartons."
+            ],
+            [
+              "las castañas asadas",
+              "смажені каштани",
+              "ім. ж.р. мн.",
+              "/las kasˈtaɲas aˈsaðas/",
+              "En otoño compramos castañas asadas por la calle."
+            ],
+            [
+              "el turrón",
+              "туррон (різдвяна мигдалева нуга)",
+              "ім. ч.р.",
+              "/el tuˈron/",
+              "¿Prefieres turrón duro de Alicante o blando?"
+            ],
+            [
+              "el roscón de Reyes",
+              "святковий пиріг Трьох Королів (6 січня)",
+              "ім. ч.р.",
+              "/el rosˈkon de ˈreʝes/",
+              "El roscón de Reyes puede llevar nata o crema."
+            ],
+            [
+              "las torrijas",
+              "торріхас (великодні солодкі грінки з корицею)",
+              "ім. ж.р. мн.",
+              "/las toˈrixas/",
+              "En primavera las torrijas están riquísimas."
+            ],
+            [
+              "soler (o → ue)",
+              "мати звичку, зазвичай робити",
+              "дієсл. (-er)",
+              "/soˈleɾ/",
+              "Los domingos solemos pasear por la playa."
+            ],
+            [
+              "el puesto callejero",
+              "вуличний лоток / ятка",
+              "ім. ч.р.",
+              "/el ˈpwesto kaʎeˈxeɾo/",
+              "Hay un puesto callejero de castañas en la plaza."
+            ],
+            [
+              "la canela",
+              "кориця",
+              "ім. ж.р.",
+              "/la kaˈnela/",
+              "Las torrijas llevan azúcar y canela por encima."
+            ],
+            [
+              "la temporada",
+              "сезон, пора",
+              "ім. ж.р.",
+              "/la tempoˈɾaða/",
+              "En España nos encanta la comida de temporada."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Sueles comprar castañas asadas en los puestos callejeros cuando llega el frío?",
+          "Ти зазвичай купуєш смажені каштани у вуличних ятках, коли приходить холод?",
+          "",
+          "/ˈsweles komˈpɾaɾ kasˈtaɲas aˈsaðas en los ˈpwestos kaʎeˈxeɾos ˈkwando ˈʎeɣa el ˈfɾio/"
+        ],
+        [
+          "El turrón blando de Jijona es más cremoso que el turrón duro de Alicante.",
+          "М’який туррон із Хіхони більш кремовий, ніж твердий туррон з Аліканте.",
+          "",
+          "/el tuˈron ˈblando ðe xiˈxona ez ˈmas kɾeˈmoso ke el tuˈron ˈduɾo ðe aliˈkante/"
+        ],
+        [
+          "En este chiringuito suelen poner música suave al atardecer.",
+          "У цьому чірінгіто на заході сонця зазвичай вмикають спокійну музику.",
+          "",
+          "/en ˈeste tʃiɾiŋˈɡito ˈswelen poˈneɾ ˈmusika ˈswaβe al ataɾðeˈθeɾ/"
+        ],
+        [
+          "Cada temporada tiene su dulce típico: horchata en verano y torrijas en primavera.",
+          "Кожен сезон має свій типовий смаколик: орчата влітку й торріхас навесні.",
+          "",
+          "/ˈkaða tempoˈɾaða ˈtjene su ˈðulθe ˈtipiko | oɾˈtʃata em beˈɾano i toˈrixas em pɾimaˈβeɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Con nata» чи «sin relleno»?",
+        "body": "Купуючи <code>roscón de Reyes</code> у січні, готуйтеся до питання кондитерів: <code>¿Sin relleno, con nata o con trufa?</code> («Без начинки, зі збитими вершками чи із шоколадним кремом?»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Захід сонця в пляжному чірінгіто в Аліканте",
+      "notes": [
+        "Фінальна зустріч курсу в Аліканте: Олена та її місцевий друг Пабло сидять у пляжному <code>chiringuito</code> й діляться улюбленими сезонними традиціями Іспанії."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué brisa tan buena hace hoy en el chiringuito! ¿Qué sueles pedir cuando vienes a la playa?",
+          "translation": "Який сьогодні приємний бриз у чірінгіто! Що ти зазвичай замовляєш, коли приходиш на пляж?",
+          "note": "<code>¿Qué sueles pedir…?</code> — <code>soler + infinitivo</code> про звички."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Para cenar suelo pedir un espeto de sardinas con limón, y por la tarde me encanta la horchata con fartons.",
+          "translation": "На вечерю я зазвичай замовляю сардини на шпажці з лимоном, а по обіді обожнюю орчату з фартонс.",
+          "note": "Дві літні легенди іспанського узбережжя в одному реченні!"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Ya hablas como una auténtica alicantina! Aquí en verano casi todos solemos merendar horchata bien fresquita.",
+          "translation": "Ти вже говориш як справжня жителька Аліканте! Тут улітку майже всі ми зазвичай полуднуємо крижаною орчатою.",
+          "note": "<code>solemos merendar</code> — <code>nosotros</code> без чергування голосної!"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Y me encanta cómo cambia la comida con cada estación: en otoño soléis comprar castañas asadas por la calle, ¿verdad?",
+          "translation": "І мені страшенно подобається, як змінюється їжа з кожною порою року: восени ви зазвичай купуєте смажені каштани на вулиці, правда?",
+          "note": "<code>soléis comprar</code> — форма <code>vosotros</code> для Іспанії."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Exacto! Y luego llega diciembre y en Alicante no falta el turrón en ninguna casa, ni el roscón de Reyes el seis de enero.",
+          "translation": "Точно! А потім приходить грудень, і в Аліканте в жодному домі не обходиться без туррону, як і без роскону де Реєс шостого січня.",
+          "note": "Аліканте й містечко Хіхона — світова столиця <code>turrón</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Este año también quiero volver en Semana Santa: me han dicho que las torrijas caseras con canela están buenísimas.",
+          "translation": "Цього року я також хочу повернутися на Великдень: мені казали, що домашні торріхас із корицею неймовірно смачні.",
+          "note": "<code>torrijas caseras con canela</code> — головний великодній десерт."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Trato hecho! Ahora brindemos con la horchata por este viaje gastronómico por toda España.",
+          "translation": "Домовилися! А зараз піднімемо склянки з орчатою за цю гастрономічну подорож усією Іспанією.",
+          "note": "<code>brindemos por…</code> — теплий тост на завершення курсу!"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аліканте та Хіхона — солодке серце Середземномор’я",
+        "body": "Усього за пів години від пляжів Аліканте розташоване містечко <strong>Jijona (Xixona)</strong>, де вже понад п’ять століть виготовляють найвідоміший у світі <code>turrón</code> із мигдалю й меду — а влітку ті самі родини часто відкривають <code>horchaterías</code> і кафе-морозиво по всій Іспанії!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el chiringuito",
+      "el espeto de sardinas",
+      "la horchata",
+      "los fartons",
+      "las castañas asadas",
+      "el turrón",
+      "el roscón de Reyes",
+      "las torrijas",
+      "soler",
+      "el puesto callejero",
+      "la canela",
+      "la temporada"
+    ],
+    "gaps": [
+      {
+        "prompt": "En verano yo siempre ___ tomar horchata fría con fartons en la playa. (soler, yo)",
+        "solution": "suelo",
+        "accepted": [
+          "suelo"
+        ],
+        "hint": "Дієслово <code>soler</code> має чергування <code>o → ue</code> у формі <code>yo</code>.",
+        "explanation": "Правильна форма <code>yo</code> від <code>soler</code> — <code>suelo</code> (+ інфінітив без прийменника)."
+      },
+      {
+        "prompt": "En Navidad nosotros ___ comer turrón de Alicante después de la cena. (soler, nosotros)",
+        "solution": "solemos",
+        "accepted": [
+          "solemos"
+        ],
+        "hint": "У формі <code>nosotros</code> чергування <code>o → ue</code> НЕ відбувається!",
+        "explanation": "Для <code>nosotros</code> правильно <code>solemos</code> (без <code>ue</code>)."
+      },
+      {
+        "prompt": "En Semana Santa las familias españolas ___ preparar torrijas con azúcar y canela. (soler, ellas)",
+        "solution": "suelen",
+        "accepted": [
+          "suelen"
+        ],
+        "hint": "3-тя особа множини від <code>soler</code> (o → ue).",
+        "explanation": "Для <code>las familias</code> (3-тя ос. мн.) форма від <code>soler</code> — <code>suelen</code>."
+      },
+      {
+        "prompt": "El bar abierto en la arena de la playa donde sirven espeto de sardinas se llama ___.",
+        "solution": "chiringuito",
+        "accepted": [
+          "chiringuito",
+          "el chiringuito"
+        ],
+        "hint": "Улюблене іспанське слово для пляжного бару.",
+        "explanation": "<code>El chiringuito</code> — пляжний бар на березі моря."
+      },
+      {
+        "prompt": "El seis de enero en toda España se desayuna ___ con una figurita escondida dentro.",
+        "solution": "roscón de Reyes",
+        "accepted": [
+          "roscón de Reyes",
+          "el roscón de Reyes",
+          "roscón de reyes"
+        ],
+        "hint": "Традиційний круглий пиріг на свято Трьох Королів 6 січня.",
+        "explanation": "<code>El roscón de Reyes</code> — головна солодка традиція 6 січня в Іспанії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Улітку ми зазвичай вечеряємо в пляжному чірінгіто.",
+        "solution": "En verano solemos cenar en un chiringuito.",
+        "accepted": [
+          "En verano solemos cenar en un chiringuito.",
+          "En verano solemos cenar en un chiringuito de la playa."
+        ],
+        "hint": "<code>En verano</code> + <code>solemos cenar</code> + <code>en un chiringuito</code>.",
+        "explanation": "<code>Soler + інфінітив</code> без прийменника: <code>solemos cenar</code>."
+      },
+      {
+        "prompt": "Восени я зазвичай купую смажені каштани на вулиці.",
+        "solution": "En otoño suelo comprar castañas asadas en la calle.",
+        "accepted": [
+          "En otoño suelo comprar castañas asadas en la calle.",
+          "En otoño suelo comprar castañas asadas por la calle."
+        ],
+        "hint": "<code>En otoño</code> + <code>suelo comprar castañas asadas</code> + <code>en la calle</code>.",
+        "explanation": "<code>Yo suelo comprar</code> описує регулярну осінню звичку."
+      },
+      {
+        "prompt": "На Різдво в Іспанії зазвичай їдять туррон з Аліканте.",
+        "solution": "En Navidad en España suelen comer turrón de Alicante.",
+        "accepted": [
+          "En Navidad en España suelen comer turrón de Alicante.",
+          "En Navidad en España se suele comer turrón de Alicante."
+        ],
+        "hint": "<code>En Navidad en España</code> + <code>suelen comer / se suele comer</code> + <code>turrón de Alicante</code>.",
+        "explanation": "Для загальної традиції підходить і <code>suelen comer</code>, і безособове <code>se suele comer</code>."
+      },
+      {
+        "prompt": "Що ти зазвичай замовляєш: орчату з фартонс чи сардини на шпажці?",
+        "solution": "¿Qué sueles pedir: horchata con fartons o espeto de sardinas?",
+        "accepted": [
+          "¿Qué sueles pedir: horchata con fartons o espeto de sardinas?",
+          "¿Qué sueles pedir, horchata con fartons o espeto de sardinas?"
+        ],
+        "hint": "<code>¿Qué sueles pedir</code> + <code>horchata con fartons o espeto de sardinas?</code>",
+        "explanation": "<code>Tú sueles + pedir</code> — природне питання про звичний вибір."
+      },
+      {
+        "prompt": "На Великдень вони зазвичай готують домашні торріхас із корицею.",
+        "solution": "En Semana Santa suelen hacer torrijas caseras con canela.",
+        "accepted": [
+          "En Semana Santa suelen hacer torrijas caseras con canela.",
+          "En Semana Santa suelen preparar torrijas caseras con canela."
+        ],
+        "hint": "<code>En Semana Santa</code> + <code>suelen hacer / preparar</code> + <code>torrijas caseras con canela</code>.",
+        "explanation": "<code>Suelen hacer / preparar</code> + сезонні великодні <code>torrijas</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Сезонні смаколики та свята Іспанії",
+      "items": [
+        {
+          "term": "el chiringuito / el espeto de sardinas",
+          "meaning": "пляжний бар / сардини на шпажці (літо)"
+        },
+        {
+          "term": "la horchata con fartons",
+          "meaning": "холодний напій із чуфи з м’якими булочками (літо)"
+        },
+        {
+          "term": "las castañas asadas",
+          "meaning": "смажені вуличні каштани (осінь)"
+        },
+        {
+          "term": "el turrón / el roscón de Reyes",
+          "meaning": "мигдалева нуга / пиріг 6 січня (зима)"
+        },
+        {
+          "term": "las torrijas",
+          "meaning": "солодкі молочні грінки з корицею (Великдень)"
+        }
+      ]
+    },
+    {
+      "title": "Конструкція «Soler + infinitivo»",
+      "items": [
+        {
+          "term": "suelo / sueles / suele + інф.",
+          "meaning": "зазвичай роблю / робиш / робить (o → ue)"
+        },
+        {
+          "term": "solemos / soléis / suelen + інф.",
+          "meaning": "зазвичай робимо / робите / роблять"
+        },
+        {
+          "term": "Без прийменника!",
+          "meaning": "Solemos comer turrón (НЕ solemos a comer)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення з дієсловом «soler» граматично ПРАВИЛЬНЕ?",
+      "options": [
+        "En verano solemos a beber horchata fría.",
+        "En verano suelimos beber horchata fría.",
+        "En verano solemos beber horchata fría.",
+        "En verano solemos de beber horchata fría."
+      ],
+      "answer": 2,
+      "why": "У формі <code>nosotros</code> дієслово <code>soler</code> не має чергування (<code>solemos</code>), і за ним іде інфінітив <strong>без прийменника</strong>: <code>solemos beber</code>."
+    },
+    {
+      "prompt": "Який традиційний десерт їдять в Іспанії 6 січня, шукаючи всередині фігурку та біб?",
+      "options": [
+        "Las torrijas",
+        "El roscón de Reyes",
+        "Los fartons",
+        "Las castañas asadas"
+      ],
+      "answer": 1,
+      "why": "<code>El roscón de Reyes</code> — головна традиція 6 січня (Día de Reyes) із захованою фігуркою та бобом."
+    },
+    {
+      "prompt": "Що зазвичай замовляють до крижаної «horchata» на узбережжі Валенсії та Аліканте?",
+      "options": [
+        "Unos fartons",
+        "Un espeto de sardinas",
+        "Una fabada asturiana",
+        "Un queso curado"
+      ],
+      "answer": 0,
+      "why": "<code>Los fartons</code> — м’які витягнуті цукрові булочки, створені спеціально, щоб умочувати їх у холодну <code>horchata</code>."
+    },
+    {
+      "prompt": "Яка страва є типовим великоднім десертом (Semana Santa) в Іспанії?",
+      "options": [
+        "El turrón duro",
+        "El espeto de sardinas",
+        "Las torrijas",
+        "Las castañas asadas"
+      ],
+      "answer": 2,
+      "why": "<code>Las torrijas</code> (солодкі грінки з молоком, цукром і корицею) — символ весняної <code>Semana Santa</code>."
+    },
+    {
+      "prompt": "Оберіть правильну форму «soler» для «tú»: «¿Qué ___ cenar en el chiringuito?»",
+      "options": [
+        "soles",
+        "sueles",
+        "suelas",
+        "suele"
+      ],
+      "answer": 1,
+      "why": "У 2-й особі однини відбувається чергування <code>o → ue</code>: <code>tú sueles</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій календар улюблених смаків Іспанії",
+    "prompt": "<p>Підсумуйте свою гастрономічну подорож Іспанією! Напишіть короткий текст іспанською (6–8 речень) про сезонні традиції їжі протягом року:</p><ol><li><strong>Використайте <code>soler + infinitivo</code> у різних особах:</strong> опишіть щонайменше три пори року (<code>yo suelo</code>, <code>en España suelen</code>, <code>nosotros solemos</code>).</li><li><strong>Згадайте знакові смаколики:</strong> включіть щонайменше чотири назви з уроку (<code>chiringuito</code>, <code>espeto de sardinas</code>, <code>horchata con fartons</code>, <code>castañas asadas</code>, <code>turrón</code>, <code>roscón de Reyes</code>, <code>torrijas</code>).</li><li><strong>Особистий вибір:</strong> завершіть фразою про те, який іспанський сезонний смаколик ви хочете скуштувати найпершим і чому.</li></ol>",
+    "criteria": [
+      "Правильно використано конструкцію «soler + infinitivo» щонайменше в трьох різних граматичних особах без зайвих прийменників.",
+      "Точно пов’язано щонайменше чотири страви чи солодощі з відповідною порою року або іспанським святом.",
+      "Текст звучить живо й завершується особистою гастрономічною рекомендацією або мрією."
+    ]
+  }
+}

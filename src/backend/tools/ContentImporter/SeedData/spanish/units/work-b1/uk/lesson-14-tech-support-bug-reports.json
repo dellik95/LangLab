@@ -1,0 +1,632 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 65,
+  "objectives": [
+    "Описувати баги, збої та інциденти іспанською за допомогою точних термінів: <code>fallo, incidencia, reproducir el error, captura de pantalla, caerse el servidor, solución temporal</code>.",
+    "Коректно використовувати конструкцію <code>Cuando + presente de subjuntivo</code> для майбутніх кроків реагування та пасивне <code>se</code> для нейтрального технічного звітування.",
+    "Чітко розрізняти ступінь терміновості й важливості (<code>urgente vs prioritario</code>) під час тріажу звернень у підтримці.",
+    "Впевнено вести технічний діалог між командою підтримки та розробниками в ІТ-компаніях Мадрида."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Кроки при інцидентах: Cuando + subjuntivo та пасивне se",
+      "notes": [
+        "Під час усунення збою ми постійно домовляємося про наступні дії: «коли перезапуститься сервер…», «коли ти відтвориш помилку…». Усі майбутні умови часу після <code>cuando</code> в іспанській ОБОВ’ЯЗКОВО вимагають <code>Presente de Subjuntivo</code>: <code>Cuando se reinicie el servidor, avísame</code>.",
+        "Натомість для регулярних технічних звичок або повторюваних симптомів після <code>cuando</code> ставиться звичайний <code>Indicativo</code>: <code>Cuando los usuarios guardan el formulario, aparece un fallo</code> («Щоразу, коли користувачі зберігають форму, з’являється помилка»).",
+        "Для об’єктивних баг-репортів і журналів інцидентів ідеально працює пасивне <code>se</code> (<code>se + дієслово у 3-й особі</code>): <code>Se reproduce el error en Chrome</code> («Помилка відтворюється в Chrome»), <code>Se han revisado los registros</code> («Логи перевірено»). Так фокус залишається на системі, а не на пошуку винних."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Граматична модель",
+            "Коли вживати",
+            "Ключова форма",
+            "Вимова (IPA es-ES)",
+            "Приклад із баг-репорту"
+          ],
+          "rows": [
+            [
+              "Cuando + Subjuntivo",
+              "майбутній крок після події",
+              "cuando reproduzcas / reinicie",
+              "/ˈkwando reproˈðuθkas/",
+              "Cuando reproduzcas el error, envíame la captura."
+            ],
+            [
+              "Cuando + Subjuntivo (ми)",
+              "дії після вирішення збою",
+              "cuando resolvamos / despleguemos",
+              "/ˈkwando resolˈβamos/",
+              "Cuando resolvamos la incidencia, avisaremos."
+            ],
+            [
+              "Cuando + Indicativo",
+              "повторюваний симптом бага",
+              "cuando pulso / abren",
+              "/ˈkwando ˈpulso/",
+              "Cuando pulso «Guardar», la pantalla se congela."
+            ],
+            [
+              "Пасивне se (однина)",
+              "один об’єкт / процес",
+              "se reproduce / se aplica",
+              "/se reproˈðuθe/",
+              "Se aplica una solución temporal hoy mismo."
+            ],
+            [
+              "Пасивне se (множина)",
+              "кілька об’єктів (логи, дані)",
+              "se revisan / se han perdido",
+              "/se reˈβisan/",
+              "Se revisan los registros de errores ahora."
+            ],
+            [
+              "caerse (випадковий se)",
+              "раптове «падіння» системи",
+              "se ha caído el servidor",
+              "/se ˈa kaˈiðo el seɾβiˈðoɾ/",
+              "Se ha caído el servidor hace diez minutos."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuando se reinicie el servidor, comprobaremos si persiste el fallo.",
+          "Коли сервер перезапуститься, ми перевіримо, чи залишається помилка.",
+          "",
+          "/ˈkwando se rejˈniθje el seɾβiˈðoɾ kompɾoβaˈɾemos si peɾˈsiste el ˈfaʎo/"
+        ],
+        [
+          "Cuando reproduzcas el error, adjunta una captura de pantalla al ticket.",
+          "Коли відтвориш помилку, прикріпи скриншот до тікета.",
+          "",
+          "/ˈkwando reproˈðuθkas el eˈroɾ aðˈxunta ˈuna kapˈtuɾa ðe panˈtaʎa al ˈtiket/"
+        ],
+        [
+          "El fallo solo se reproduce cuando se suben archivos de más de diez megas.",
+          "Помилка відтворюється лише тоді, коли завантажують файли понад десять мегабайтів.",
+          "",
+          "/el ˈfaʎo ˈsolo se reproˈðuθe ˈkwando se ˈsuβen aɾˈtʃiβos de ˈmas de ˈðjeθ ˈmeɣas/"
+        ],
+        [
+          "Se recomienda aplicar una solución temporal mientras se investiga la causa raíz.",
+          "Рекомендується застосувати тимчасове рішення, поки досліджується першопричина.",
+          "",
+          "/se rekoˈmjenda apliˈkaɾ ˈuna soluˈθjon tempoˈɾal ˈmjentɾas se imbesˈtiɣa la ˈkawsa raˈiθ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Узгоджуйте дієслово в пасивному se з числом іменника!",
+        "body": "В іспанському пасивному <code>se</code> дієслово узгоджується з підметом-об’єктом: <code>Se revisa el registro</code> (однина), але <code>Se revisan los registros</code> (множина). Так само: <code>Se ha cerrado la incidencia</code> vs <code>Se han cerrado tres incidencias</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Чіткий баг-репорт і спокійний тріаж інцидентів у технічній підтримці Мадрида.",
+        "altText": "Ілюстрація до уроку про баг-репорти та технічну підтримку іспанською мовою"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Ідеальний баг-репорт і тріаж: urgente vs prioritario",
+      "notes": [
+        "Щоб розробники швидко виправили <code>fallo</code> або <code>incidencia</code>, хороший звіт містить чотири елементи: 1) короткий опис (<code>resumen</code>); 2) кроки відтворення (<code>pasos para reproducir el error</code>); 3) очікуваний і фактичний результат (<code>resultado esperado vs real</code>); 4) докази — <code>captura de pantalla</code> та <code>registro de errores</code>.",
+        "В іспанській підтримці важливо розрізняти <code>urgente</code> (вимагає миттєвої реакції прямо зараз, наприклад <code>se ha caído el servidor</code>) і <code>prioritario</code> (має високий бізнес-вплив, але може плануватися в поточний спринт без нічного авралу).",
+        "Поки готується постійне виправлення (<code>solución definitiva</code>), підтримка пропонує клієнту <code>solución temporal</code> (обхідний шлях / workaround), щоб зменшити вплив на роботу."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Категорія тріажу",
+            "Іспанською (ES)",
+            "Коли застосовувати"
+          ],
+          "rows": [
+            [
+              "Критично / негайно",
+              "Es urgente: afecta a todos los clientes.",
+              "Система не працює, сервер упав або блокує оплати."
+            ],
+            [
+              "Високий пріоритет",
+              "Es prioritario, pero hay solución temporal.",
+              "Важлива функція, але клієнт може працювати через обхідний шлях."
+            ],
+            [
+              "Відтворення бага",
+              "Pasos para reproducir el error:",
+              "Послідовний список дій у тікеті або Slack/Teams."
+            ],
+            [
+              "Збір доказів",
+              "Adjunto captura de pantalla y registro de errores.",
+              "Додавання візуального підтвердження та технічних логів."
+            ],
+            [
+              "Закриття",
+              "Cuando confirmes que funciona, cerramos la incidencia.",
+              "Ввічливе підтвердження перед закриттям звернення."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta incidencia es urgente porque se ha caído el servidor de pagos.",
+          "Цей інцидент терміновий, оскільки впав сервер оплат.",
+          "",
+          "/ˈesta inθiˈðenθja ˈes uɾˈxente ˈpoɾke se ˈa kaˈiðo el seɾβiˈðoɾ de ˈpaɣos/"
+        ],
+        [
+          "El fallo visual es prioritario para el lanzamiento, pero no es urgente hoy.",
+          "Візуальна помилка є пріоритетною для релізу, але вона не термінова сьогодні.",
+          "",
+          "/el ˈfaʎo βiˈswal ˈes pɾjoɾiˈtaɾjo ˈpaɾa el lanθaˈmjento | ˈpeɾo ˈno ˈes uɾˈxente ˈoj/"
+        ],
+        [
+          "¿Podrías enviarnos una captura de pantalla y el navegador que utilizas?",
+          "Чи не міг(могла) б ти надіслати нам скриншот і назву браузера, яким користуєшся?",
+          "",
+          "/poˈðɾias emˈbjaɾnos ˈuna kapˈtuɾa ðe panˈtaʎa i el naβeɣaˈðoɾ ke utiˈliθas/"
+        ],
+        [
+          "Como solución temporal, se puede exportar el informe en formato CSV.",
+          "Як тимчасове рішення, звіт можна експортувати у форматі CSV.",
+          "",
+          "/ˈkomo soluˈθjon tempoˈɾal se ˈpweðe ekspoɾˈtaɾ el imˈfoɾme en foɾˈmato θe ˈese ˈuβe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Fallo vs incidencia — у чому різниця?",
+        "body": "<code>El fallo</code> — це конкретний технічний дефект або збій (баг), а <code>la incidencia</code> — це офіційно зареєстрований інцидент або тікет підтримки. Клієнтам у корпоративних листах зазвичай пишуть м’якше й професійніше: <code>Hemos detectado una incidencia</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів для техпідтримки та баг-репортів",
+      "notes": [
+        "Ця лексика покриває повний цикл обробки технічного збою — від першого повідомлення користувача до фінальної перевірки.",
+        "Звертайте увагу на неправильну форму <code>reproducir → reproduzcas</code> у <code>Subjuntivo</code> (як <code>conducir → conduzcas</code>) і вимову <code>/θ/</code> у <code>incidencia, solución, reiniciar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el fallo",
+              "помилка, збій, баг",
+              "ім. чол.",
+              "/el ˈfaʎo/",
+              "Hemos encontrado un fallo en el inicio de sesión."
+            ],
+            [
+              "la incidencia",
+              "інцидент, звернення (тікет)",
+              "ім. жін.",
+              "/la inθiˈðenθja/",
+              "La incidencia afecta a unos veinte usuarios."
+            ],
+            [
+              "reproducir el error",
+              "відтворити помилку",
+              "дієсл. фр.",
+              "/reproðuˈθiɾ el eˈroɾ/",
+              "No consigo reproducir el error en mi equipo."
+            ],
+            [
+              "la captura de pantalla",
+              "скриншот, знімок екрана",
+              "ім. фр. жін.",
+              "/la kapˈtuɾa ðe panˈtaʎa/",
+              "Adjunto la captura de pantalla del mensaje."
+            ],
+            [
+              "caerse el servidor",
+              "«впасти» (про сервер)",
+              "дієсл. фр.",
+              "/kaˈeɾse el seɾβiˈðoɾ/",
+              "Se ha caído el servidor de producción."
+            ],
+            [
+              "la solución temporal",
+              "тимчасове рішення (workaround)",
+              "ім. фр. жін.",
+              "/la soluˈθjon tempoˈɾal/",
+              "Ya tenemos una solución temporal para el cliente."
+            ],
+            [
+              "urgente",
+              "терміновий (негайно)",
+              "прикм.",
+              "/uɾˈxente/",
+              "Es un caso urgente que requiere acción ahora."
+            ],
+            [
+              "prioritario/a",
+              "пріоритетний (важливий)",
+              "прикм.",
+              "/pɾjoɾiˈtaɾjo/",
+              "Corregir este informe es prioritario esta semana."
+            ],
+            [
+              "el registro de errores",
+              "журнал помилок (лог)",
+              "ім. фр. чол.",
+              "/el reˈxistɾo ðe eˈroɾes/",
+              "En el registro de errores aparece un código 502."
+            ],
+            [
+              "reiniciar",
+              "перезапустити",
+              "дієсл. (-ar)",
+              "/rejniˈθjaɾ/",
+              "Vamos a reiniciar el servicio tras guardar los datos."
+            ],
+            [
+              "afectar a",
+              "впливати на, зачіпати",
+              "дієсл. (-ar)",
+              "/afekˈtaɾ a/",
+              "El fallo solo afecta a la versión móvil."
+            ],
+            [
+              "resolver la incidencia",
+              "вирішити інцидент",
+              "дієсл. фр.",
+              "/resolˈβeɾ la inθiˈðenθja/",
+              "Esperamos resolver la incidencia en una hora."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El fallo afecta a los usuarios que acceden desde el móvil.",
+          "Помилка зачіпає користувачів, які заходять із телефона.",
+          "",
+          "/el ˈfaʎo aˈfekta a los uswaˈɾjos ke akˈθeðen ˈdesde el ˈmoβil/"
+        ],
+        [
+          "En el registro de errores se ve claramente por qué se ha caído el servidor.",
+          "У журналі помилок чітко видно, чому впав сервер.",
+          "",
+          "/en el reˈxistɾo ðe eˈroɾes se ˈβe klaɾaˈmente poɾ ˈke se ˈa kaˈiðo el seɾβiˈðoɾ/"
+        ],
+        [
+          "Cuando resolvamos la incidencia, enviaremos un resumen técnico al cliente.",
+          "Коли ми вирішимо інцидент, надішлемо клієнту технічне резюме.",
+          "",
+          "/ˈkwando resolˈβamos la inθiˈðenθja embjaˈɾemos un reˈsumen ˈtekniko al kliˈente/"
+        ],
+        [
+          "Necesito reiniciar el servicio después de aplicar la solución temporal.",
+          "Мені потрібно перезапустити сервіс після застосування тимчасового рішення.",
+          "",
+          "/neθeˈsito rejniˈθjaɾ el seɾˈβiθjo ðesˈpwes de apliˈkaɾ la soluˈθjon tempoˈɾal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Випадкове «se» у фразі «se ha caído el servidor»",
+        "body": "В іспанській мові <code>caerse</code> (займенникова форма) передає несподівану поломку або відключення: <code>Se ha caído el servidor / la red / la página</code>. Так само кажуть про втрату з’єднання під час дзвінка: <code>Se ha cortado la llamada</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Терміновий розбір інциденту в SaaS-компанії (Мадрид)",
+      "notes": [
+        "Карлос (керівник техпідтримки) та Нурія (backend-розробниця) в мадридському офісі розбирають інцидент після звернення корпоративного клієнта. Зверніть увагу на <code>Cuando + subjuntivo</code> і пасивне <code>se</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carlos",
+          "target": "Nuria, perdona que te interrumpa: nos ha llegado una incidencia urgente de un cliente grande. Dicen que no pueden descargar facturas.",
+          "translation": "Нуріє, вибач, що перебиваю: нам надійшов терміновий інцидент від великого клієнта. Кажуть, що не можуть завантажити рахунки.",
+          "note": "<code>incidencia urgente</code> — швидка ескалація."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Tranquilo, lo miramos ahora mismo. ¿Se ha caído el servidor o el fallo solo afecta a las facturas?",
+          "translation": "Спокійно, зараз подивимося. Сервер упав чи помилка зачіпає лише рахунки?",
+          "note": "<code>se ha caído el servidor</code> + <code>afectar a</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "El servidor sigue activo, así que solo afecta a la descarga. Ya te he pasado la captura de pantalla y el registro de errores en el ticket.",
+          "translation": "Сервер працює, тож це зачіпає лише завантаження. Я вже надіслав тобі скриншот і журнал помилок у тікеті.",
+          "note": "Чіткий баг-репорт: <code>captura de pantalla</code> + <code>registro de errores</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Perfecto, voy a intentar reproducir el error en el entorno de pruebas. ¿Ocurre siempre que pulsan «Descargar»?",
+          "translation": "Чудово, зараз спробую відтворити помилку в тестовому середовищі. Це стається щоразу, коли вони натискають «Завантажити»?",
+          "note": "<code>reproducir el error</code> + <code>siempre que</code> з індикативом (повторюваний симптом)."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Sí, se reproduce cuando el archivo tiene más de cincuenta líneas. ¿Tenemos alguna solución temporal para desbloquearlos hoy?",
+          "translation": "Так, це відтворюється, коли у файлі понад п’ятдесят рядків. Чи маємо ми якесь тимчасове рішення, щоб розблокувати їх сьогодні?",
+          "note": "Пасивне <code>se reproduce</code> + <code>solución temporal</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Sí: como solución temporal se puede dividir la factura por meses. Ya veo el origen del fallo en el registro.",
+          "translation": "Так: як тимчасове рішення рахунок можна розбити по місяцях. Я вже бачу джерело помилки в логах.",
+          "note": "Пасивне <code>se puede dividir</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¡Qué alivio! Entonces lo marcamos como prioritario y les explico la alternativa ahora mismo.",
+          "translation": "Яке полегшення! Тоді позначаємо це як пріоритетне, і я зараз поясню їм альтернативу.",
+          "note": "Перехід від <code>urgente</code> до <code>prioritario</code> завдяки обхідному рішенню."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Genial. Cuando despliegue la corrección definitiva y se reinicie el servicio, te aviso para resolver la incidencia.",
+          "translation": "Чудово. Коли я розгорну остаточне виправлення і сервіс перезапуститься, я дам тобі знати, щоб закрити інцидент.",
+          "note": "Подвійний <code>Cuando + Subjuntivo</code> (<code>despliegue</code>, <code>se reinicie</code>) для майбутніх дій."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Спокійний тон у кризовій підтримці в Іспанії",
+        "body": "У великих технологічних і фінансових центрах Мадрида (<code>Las Tablas, Méndez Álvaro, AZCA</code>) цінують врівноважену комунікацію під час інцидентів. Фрази на кшталт <code>Tranquilo, lo miramos ahora mismo</code> («Спокійно, зараз подивимося») та безособове пасивне <code>se</code> допомагають зберегти довіру в команді й зосередитися на рішенні."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el fallo",
+      "la incidencia",
+      "reproducir el error",
+      "la captura de pantalla",
+      "caerse el servidor",
+      "la solución temporal",
+      "urgente",
+      "prioritario/a",
+      "el registro de errores",
+      "reiniciar",
+      "afectar a",
+      "resolver la incidencia"
+    ],
+    "gaps": [
+      {
+        "prompt": "Cuando ___ el error en tu equipo, avísame por el chat. (tú, reproducir — subjuntivo)",
+        "solution": "reproduzcas",
+        "accepted": [
+          "reproduzcas"
+        ],
+        "hint": "Майбутня дія після <code>cuando</code> → <code>Presente de Subjuntivo</code> від <code>reproducir</code> (як <code>conducir</code>).",
+        "explanation": "Дієслова на <code>-ducir</code> отримують <code>-zc-</code> у <code>Subjuntivo</code>: <code>cuando reproduzcas</code>."
+      },
+      {
+        "prompt": "Cuando se ___ el servidor, comprobaremos el estado de la página. (reiniciar — subjuntivo, 3-тя ос. одн.)",
+        "solution": "reinicie",
+        "accepted": [
+          "reinicie"
+        ],
+        "hint": "<code>Presente de Subjuntivo</code> від <code>reiniciar</code> після <code>cuando</code> (майбутня подія).",
+        "explanation": "Для майбутньої дії в підрядному часу ставимо <code>Subjuntivo</code>: <code>cuando se reinicie</code>."
+      },
+      {
+        "prompt": "Hace cinco minutos ___ el servidor y nadie puede acceder al portal. (caerse — pretérito perfecto)",
+        "solution": "se ha caído",
+        "accepted": [
+          "se ha caído"
+        ],
+        "hint": "В Іспанії для щойно сталої події (<code>hace cinco minutos</code>) вживають <code>Pretérito Perfecto</code> від <code>caerse</code>.",
+        "explanation": "<code>Se ha caído el servidor</code> — стандартна іспанська формула для «сервер упав»."
+      },
+      {
+        "prompt": "Mientras preparamos el parche, se ___ una solución temporal a todos los usuarios. (aplicar — пасивне se, теперішній час)",
+        "solution": "aplica",
+        "accepted": [
+          "aplica"
+        ],
+        "hint": "Підмет <code>una solución temporal</code> в однині → 3-тя особа однини теперішнього часу.",
+        "explanation": "Пасивне <code>se</code> узгоджується з одниною: <code>se aplica una solución temporal</code>."
+      },
+      {
+        "prompt": "Por favor, adjunta una ___ de pantalla para ver el mensaje exacto del fallo. (іменник: «знімок / скриншот»)",
+        "solution": "captura",
+        "accepted": [
+          "captura"
+        ],
+        "hint": "Іспанський відповідник слова screenshot: <code>___ de pantalla</code>.",
+        "explanation": "<code>Captura de pantalla</code> — стандартний термін у техпідтримці."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сервер упав, тому ця інцидентна заявка термінова.",
+        "solution": "Se ha caído el servidor, por eso esta incidencia es urgente.",
+        "accepted": [
+          "Se ha caído el servidor, por eso esta incidencia es urgente.",
+          "Se ha caído el servidor; por lo tanto, esta incidencia es urgente."
+        ],
+        "hint": "<code>se ha caído el servidor</code> + <code>esta incidencia es urgente</code>.",
+        "explanation": "Чітке поєднання причини (<code>se ha caído el servidor</code>) та рівня терміновості."
+      },
+      {
+        "prompt": "Коли ми вирішимо інцидент, ми повідомимо клієнта.",
+        "solution": "Cuando resolvamos la incidencia, avisaremos al cliente.",
+        "accepted": [
+          "Cuando resolvamos la incidencia, avisaremos al cliente.",
+          "Cuando resolvamos la incidencia, informaremos al cliente."
+        ],
+        "hint": "<code>cuando + Subjuntivo</code> (<code>resolvamos</code>) + майбутній час.",
+        "explanation": "<code>Resolver</code> у <code>Subjuntivo</code> для <code>nosotros</code> має форму <code>resolvamos</code>."
+      },
+      {
+        "prompt": "Нам не вдається відтворити помилку без журналу помилок.",
+        "solution": "No conseguimos reproducir el error sin el registro de errores.",
+        "accepted": [
+          "No conseguimos reproducir el error sin el registro de errores.",
+          "No podemos reproducir el error sin el registro de errores."
+        ],
+        "hint": "<code>reproducir el error</code> + <code>el registro de errores</code>.",
+        "explanation": "Природна фраза розробника під час аналізу баг-репорту."
+      },
+      {
+        "prompt": "Як тимчасове рішення, можна перезапустити застосунок.",
+        "solution": "Como solución temporal, se puede reiniciar la aplicación.",
+        "accepted": [
+          "Como solución temporal, se puede reiniciar la aplicación."
+        ],
+        "hint": "<code>como solución temporal</code> + безособове <code>se puede reiniciar</code>.",
+        "explanation": "Обхідне рішення (workaround) іспанською — <code>solución temporal</code>."
+      },
+      {
+        "prompt": "Ця помилка пріоритетна, але зачіпає лише мобільну версію.",
+        "solution": "Este fallo es prioritario, pero solo afecta a la versión móvil.",
+        "accepted": [
+          "Este fallo es prioritario, pero solo afecta a la versión móvil."
+        ],
+        "hint": "<code>prioritario</code> + <code>afectar a</code>.",
+        "explanation": "Пам’ятайте прийменник <code>a</code> після дієслова <code>afectar</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Терміни баг-репортів і техпідтримки",
+      "items": [
+        {
+          "term": "el fallo / la incidencia",
+          "meaning": "технічна помилка (баг) / інцидент (тікет)"
+        },
+        {
+          "term": "reproducir el error",
+          "meaning": "відтворити помилку"
+        },
+        {
+          "term": "la captura de pantalla / el registro de errores",
+          "meaning": "скриншот / журнал помилок (лог)"
+        },
+        {
+          "term": "caerse el servidor / reiniciar",
+          "meaning": "«впасти» (про сервер) / перезапустити"
+        },
+        {
+          "term": "la solución temporal",
+          "meaning": "тимчасове рішення (workaround)"
+        },
+        {
+          "term": "urgente vs prioritario",
+          "meaning": "терміновий (негайно) vs пріоритетний (важливий)"
+        }
+      ]
+    },
+    {
+      "title": "Граматика реагування на інциденти",
+      "items": [
+        {
+          "term": "Cuando + Subjuntivo",
+          "meaning": "майбутні кроки (Cuando se reinicie, avísame)"
+        },
+        {
+          "term": "Cuando + Indicativo",
+          "meaning": "повторювані симптоми (Cuando pulso, falla)"
+        },
+        {
+          "term": "Пасивне se + одн. / мн.",
+          "meaning": "Se revisa el registro / Se revisan los registros"
+        },
+        {
+          "term": "afectar a + об’єкт",
+          "meaning": "впливати на / зачіпати (afecta a los usuarios)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне речення для майбутнього кроку після виправлення бага:",
+      "options": [
+        "Cuando resolvemos la incidencia, avisaremos al cliente.",
+        "Cuando resolvamos la incidencia, avisaremos al cliente.",
+        "Cuando resolveremos la incidencia, avisaremos al cliente.",
+        "Cuando resolvimos la incidencia, avisaremos al cliente."
+      ],
+      "answer": 1,
+      "why": "Підрядне речення часу про майбутню подію після <code>cuando</code> завжди вимагає <code>Presente de Subjuntivo</code>: <code>resolvamos</code>."
+    },
+    {
+      "prompt": "Який варіант із пасивним «se» граматично ПРАВИЛЬНИЙ?",
+      "options": [
+        "Se revisa los registros de errores cada mañana.",
+        "Se revisan los registros de errores cada mañana.",
+        "Se revisamos los registros de errores cada mañana.",
+        "Se revisar los registros de errores cada mañana."
+      ],
+      "answer": 1,
+      "why": "<code>Los registros</code> стоїть у множині, тому дієслово в пасивному <code>se</code> теж у 3-й особі множини: <code>se revisan</code>."
+    },
+    {
+      "prompt": "Як іспанською природно перекласти «workaround» у технічній підтримці?",
+      "options": [
+        "la captura de pantalla",
+        "el registro de errores",
+        "la solución temporal",
+        "el fallo prioritario"
+      ],
+      "answer": 2,
+      "why": "<code>La solución temporal</code> — точний і природний іспанський відповідник слова <code>workaround</code>."
+    },
+    {
+      "prompt": "У чому головна різниця між «urgente» та «prioritario» під час тріажу?",
+      "options": [
+        "Urgente потребує негайної реакції зараз, а prioritario важливе, але може бути заплановане.",
+        "Це повні синоніми без жодної різниці.",
+        "Prioritario завжди означає падіння сервера.",
+        "Urgente стосується лише візуальних дрібниць."
+      ],
+      "answer": 0,
+      "why": "<code>Urgente</code> — критична дія негайно; <code>prioritario</code> — високий бізнес-пріоритет із можливістю планування."
+    },
+    {
+      "prompt": "Оберіть правильну форму для фрази «Коли ти відтвориш помилку, надішли скриншот»:",
+      "options": [
+        "Cuando reproduces el error, envía una captura.",
+        "Cuando reproduzcas el error, envía una captura.",
+        "Cuando reproducirás el error, envía una captura.",
+        "Cuando reproduciste el error, envía una captura."
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>reproducir</code> у 2-й особі однини <code>Subjuntivo</code> має неправильну основу <code>-zc-</code>: <code>reproduzcas</code>."
+    }
+  ],
+  "mission": {
+    "title": "Баг-репорт і план реагування для команди в Мадриді",
+    "prompt": "<p>Складіть короткий технічний звіт у тікеті (7–9 речень) про збій у вебзастосунку:</p><ol><li><strong>Опис і тріаж:</strong> назвіть <code>fallo / incidencia</code>, поясніть, кого це <code>afecta a</code>, і обґрунтуйте, чи це <code>urgente</code> чи <code>prioritario</code>.</li><li><strong>Кроки та докази:</strong> використайте пасивне <code>se</code> (наприклад, <code>Se reproduce cuando…</code>), згадайте <code>captura de pantalla</code> і <code>registro de errores</code>.</li><li><strong>Тимчасове рішення й наступний крок:</strong> запропонуйте <code>solución temporal</code> та сформулюйте подальшу дію через <code>Cuando + Subjuntivo</code> (наприклад, <code>Cuando se reinicie… / Cuando resolvamos…</code>).</li></ol>",
+    "criteria": [
+      "Граматично правильно вжито Cuando + Presente de Subjuntivo для майбутнього кроку та пасивне se з узгодженням числа.",
+      "Використано щонайменше 6 термінів уроку (fallo, incidencia, reproducir el error, captura de pantalla, solución temporal, urgente/prioritario, registro de errores).",
+      "Звіт структурований, нейтральний за тоном і готовий до передачі розробникам."
+    ]
+  }
+}

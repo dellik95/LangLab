@@ -1,0 +1,664 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Орієнтуватися після прильоту в аеропорту Іспанії: знаходити видачу багажу (<code>recogida de equipajes</code>), потрібну стрічку (<code>cinta</code>) та митний контроль (<code>aduana</code>).",
+    "Упевнено вживати дієслово <code>coger</code> («сідати на транспорт» в Іспанії!) та <code>ir</code> у теперішньому часі: <code>cojo un taxi</code>, <code>vamos al centro</code>.",
+    "Запитувати вартість і час поїздки за готовими формулами A1: <code>¿Cuánto cuesta hasta el centro?</code> і <code>¿Cuánto tarda?</code>.",
+    "Називати адресу готелю таксисту й оплачувати поїздку готівкою (<code>efectivo</code>) або карткою (<code>tarjeta</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Як дістатися в місто: дієслова COGER (в Іспанії!) та IR + питання ціни і часу",
+      "notes": [
+        "У континентальній Іспанії (<code>Castellano</code>) найприродніше дієслово для «сісти на таксі / автобус / поїзд» — це <code>coger</code>! Зверніть увагу на орфографічну зміну лише в 1-й особі однини: <code>yo cojo</code> (літера <code>g</code> змінюється на <code>j</code> перед <code>o</code>, щоб зберегти звук <code>/x/</code>). Усі інші форми — правильні на <code>-er</code>.",
+        "Дієслово <code>ir</code> («їхати, йти») — неправильне, але вкрай частотне: <code>voy, vas, va, vamos, vais, van</code>. Після <code>ir</code> завжди ставимо прийменник <code>a</code>; перед артиклем чоловічого роду <code>el</code> відбувається злиття <code>a + el = al</code> (<code>Voy al centro</code> — «Я їду в центр»).",
+        "Для запитань про ціну та тривалість поїздки запам’ятайте дві безвідмовні формули: <code>¿Cuánto cuesta hasta el centro?</code> («Скільки коштує до центру?») і <code>¿Cuánto tarda el autobús?</code> («Скільки часу їде автобус?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "COGER (сідати на транспорт)",
+            "IR (їхати / йти)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "cojo",
+              "voy",
+              "/ˈkoxo/ · /ˈboj/"
+            ],
+            [
+              "tú",
+              "coges",
+              "vas",
+              "/ˈkoxes/ · /ˈbas/"
+            ],
+            [
+              "él / ella / usted",
+              "coge",
+              "va",
+              "/ˈkoxe/ · /ˈba/"
+            ],
+            [
+              "nosotros / nosotras",
+              "cogemos",
+              "vamos",
+              "/koˈxemos/ · /ˈbamos/"
+            ],
+            [
+              "vosotros / vosotras",
+              "cogéis",
+              "vais",
+              "/koˈxejs/ · /ˈbajs/"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "cogen",
+              "van",
+              "/ˈkoxen/ · /ˈban/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Siempre cojo un taxi en la parada de taxis del aeropuerto.",
+          "Я завжди беру таксі на стоянці таксі біля аеропорту.",
+          "",
+          "/ˈsjempɾe ˈkoxo un ˈtaksi en la paˈɾaða ðe ˈtaksis ðel aeɾoˈpweɾto/"
+        ],
+        [
+          "¿Vosotros cogéis el autobús al centro de Barcelona?",
+          "Ви (друзі) сідаєте на автобус до центру Барселони?",
+          "",
+          "/boˈsotɾos koˈxejs el awtoˈβus al ˈθentɾo ðe βaɾθeˈlona/"
+        ],
+        [
+          "Perdone, ¿cuánto cuesta un taxi hasta el centro?",
+          "Перепрошую, скільки коштує таксі до центру?",
+          "",
+          "/peɾˈðone | ˈkwanto ˈkwesta un ˈtaksi ˈasta el ˈθentɾo/"
+        ],
+        [
+          "Vamos a esta dirección: calle de Mallorca, número 40.",
+          "Ми їдемо за цією адресою: вулиця Майорка, номер 40.",
+          "",
+          "/ˈbamos a ˈesta ðiɾekˈθjon | ˈkaʎe ðe maˈʎoɾka ˈnumeɾo kwaˈɾenta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Іспанська Іспанії vs Латинська Америка: дієслово «coger»",
+        "body": "В Іспанії <code>coger un taxi</code>, <code>coger el autobús</code>, <code>coger la maleta</code> — абсолютно нейтральні щоденні фрази! (У частині країн Латинської Америки це слово має вульгарний відтінок, тому там кажуть <code>tomar</code> — але в Іспанії сміливо вживайте <code>coger</code>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Вихід з аеропорту Ель-Прат у Барселоні: беремо таксі або автобус до центру міста.",
+        "altText": "Ілюстрація до уроку про трансфер і таксі з аеропорту Барселони"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Від видачі багажу до центру Барселони: митниця, таксі та оплата",
+      "notes": [
+        "Після виходу з літака шукайте вказівник <code>Recogida de equipajes</code> («Видача багажу»). На табло біля номера вашого рейсу зазначено номер багажної стрічки — <code>la cinta</code> (наприклад, <code>Cinta 6</code>).",
+        "Далі ви проходите митний контроль — <code>la aduana</code>. Зелений коридор має табличку <code>Nada que declarar</code> («Нічого декларувати»), червоний — <code>Bienes a declarar</code> («Товари для декларування»). Потім ідіть до виходу <code>Salida</code>.",
+        "Біля виходу розташована офіційна стоянка таксі — <code>la parada de taxis</code> — та зупинка шатла <code>Aerobús</code>. Сівши в таксі, достатньо сказати: <code>Buenos días, voy a esta dirección, por favor</code> і показати адресу готелю на телефоні.",
+        "Уточнюйте спосіб оплати заздалегідь за допомогою простої фрази рівня A1: <code>¿Puedo pagar con tarjeta o solo en efectivo?</code> («Можна оплатити карткою чи лише готівкою?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація після прильоту",
+            "Корисна фраза (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Пошук багажу",
+              "¿Cuál es la cinta del vuelo de Madrid?",
+              "Яка стрічка для рейсу з Мадрида?"
+            ],
+            [
+              "Митний контроль",
+              "No tengo nada que declarar.",
+              "У мене немає нічого для декларування."
+            ],
+            [
+              "Питання про ціну",
+              "¿Cuánto cuesta hasta el centro?",
+              "Скільки коштує до центру?"
+            ],
+            [
+              "Питання про час",
+              "¿Cuánto tarda el taxi hasta el hotel?",
+              "Скільки часу їде таксі до готелю?"
+            ],
+            [
+              "Оплата в таксі",
+              "¿Puedo pagar con tarjeta?",
+              "Чи можу я заплатити карткою?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La recogida de equipajes está después de la salida, en la planta baja.",
+          "Видача багажу знаходиться після виходу, на першому поверсі.",
+          "",
+          "/la rekoˈxiða ðe ekiˈpaxes esˈta ðesˈpwes ðe la saˈliða en la ˈplanta ˈβaxa/"
+        ],
+        [
+          "El taxi tarda unos treinta minutos hasta el centro.",
+          "Таксі їде приблизно тридцять хвилин до центру.",
+          "",
+          "/el ˈtaksi ˈtaɾða ˈunos ˈtɾejnta miˈnutos ˈasta el ˈθentɾo/"
+        ],
+        [
+          "¿El precio incluye el suplemento del aeropuerto?",
+          "Ціна включає доплату за аеропорт?",
+          "",
+          "/el ˈpɾeθjo iŋˈkluʝe el supleˈmento ðel aeɾoˈpweɾto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Прийменники оплати: «con tarjeta» vs «en efectivo»",
+        "body": "Запам’ятайте стійкі пари прийменників: карткою — <code>pagar con tarjeta</code> (з <code>con</code>), готівкою — <code>pagar en efectivo</code> (з <code>en</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів для багажу, митниці та таксі",
+      "notes": [
+        "Усі 15 слів ви одразу побачите на табличках в аеропорту Барселони та почуєте в розмові з таксистом.",
+        "Звертайте увагу на глухий міжзубний звук <code>/θ/</code> у словах <code>cinta</code>, <code>centro</code>, <code>dirección</code> і <code>precio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la recogida de equipajes",
+              "видача багажу",
+              "ім. (ж. р.)",
+              "/la rekoˈxiða ðe ekiˈpaxes/",
+              "Voy a la recogida de equipajes."
+            ],
+            [
+              "la cinta",
+              "багажна стрічка",
+              "ім. (ж. р.)",
+              "/la ˈθinta/",
+              "Nuestra maleta está en la cinta cuatro."
+            ],
+            [
+              "la aduana",
+              "митниця",
+              "ім. (ж. р.)",
+              "/la aˈðwana/",
+              "Después de las maletas está la aduana."
+            ],
+            [
+              "la salida",
+              "вихід",
+              "ім. (ж. р.)",
+              "/la saˈliða/",
+              "La parada de taxis está junto a la salida."
+            ],
+            [
+              "la parada de taxis",
+              "стоянка таксі",
+              "ім. (ж. р.)",
+              "/la paˈɾaða ðe ˈtaksis/",
+              "¿Dónde está la parada de taxis?"
+            ],
+            [
+              "el taxi",
+              "таксі",
+              "ім. (ч. р.)",
+              "/el ˈtaksi/",
+              "Quiero coger un taxi al hotel."
+            ],
+            [
+              "el taxista",
+              "водій таксі, таксист",
+              "ім. (ч./ж. р.)",
+              "/el takˈsista/",
+              "El taxista es muy amable."
+            ],
+            [
+              "el autobús",
+              "автобус",
+              "ім. (ч. р.)",
+              "/el awtoˈβus/",
+              "El autobús al centro sale cada cinco minutos."
+            ],
+            [
+              "coger",
+              "брати, сідати (на транспорт, ES)",
+              "дієсл. (-er)",
+              "/koˈxeɾ/",
+              "Cojo el autobús en la terminal uno."
+            ],
+            [
+              "el centro",
+              "центр (міста)",
+              "ім. (ч. р.)",
+              "/el ˈθentɾo/",
+              "¿Cuánto cuesta hasta el centro?"
+            ],
+            [
+              "la dirección",
+              "адреса",
+              "ім. (ж. р.)",
+              "/la ðiɾekˈθjon/",
+              "Aquí tiene la dirección del hotel."
+            ],
+            [
+              "el precio",
+              "ціна",
+              "ім. (ч. р.)",
+              "/el ˈpɾeθjo/",
+              "El precio aproximado es de treinta y cinco euros."
+            ],
+            [
+              "el efectivo",
+              "готівка",
+              "ім. (ч. р.)",
+              "/el efekˈtiβo/",
+              "No tengo mucho efectivo."
+            ],
+            [
+              "la tarjeta",
+              "банківська картка",
+              "ім. (ж. р.)",
+              "/la taɾˈxeta/",
+              "¿Puedo pagar con tarjeta?"
+            ],
+            [
+              "tardar",
+              "тривати, займати час",
+              "дієсл. (-ar)",
+              "/taɾˈðaɾ/",
+              "¿Cuánto tarda el viaje?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно з «el taxista / la taxista»",
+        "body": "Слова на <code>-ista</code> мають однакову форму для обох родів — змінюється лише артикль: <code>el taxista</code> (водій) і <code>la taxista</code> (водійка)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: В аеропорту Барселона-Ель-Прат — від багажу до таксі",
+      "notes": [
+        "Тарас щойно прилетів до Барселони. Забравши валізу, він проходить митницю й підходить до стоянки чорно-жовтих барселонських таксі."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "Perdone, ¿dónde está la recogida de equipajes del vuelo de Madrid?",
+          "translation": "Перепрошую, де знаходиться видача багажу з рейсу з Мадрида?",
+          "note": "Уточнення локації через <code>¿dónde está…?</code>"
+        },
+        {
+          "speaker": "Personal",
+          "target": "Todo recto, en la cinta número cinco. Después tiene la aduana y la salida.",
+          "translation": "Прямо вперед, на стрічці номер п’ять. Далі розташовані митниця і вихід.",
+          "note": "Три послідовні точки: <code>cinta → aduana → salida</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Muchas gracias. ¿Y dónde puedo coger un taxi o el autobús al centro?",
+          "translation": "Дуже дякую. А де я можу сісти на таксі або автобус до центру?",
+          "note": "<code>coger un taxi / el autobús</code> — типово для Іспанії."
+        },
+        {
+          "speaker": "Personal",
+          "target": "Justo fuera de la salida está la parada de taxis y también el Aerobús.",
+          "translation": "Одразу біля виходу є стоянка таксі, а також Аеробус.",
+          "note": "<code>la parada de taxis</code> — офіційна стоянка."
+        },
+        {
+          "speaker": "Taxista",
+          "target": "¡Hola, buenas tardes! ¿Va al centro de Barcelona?",
+          "translation": "Привіт, доброго дня! Ви їдете в центр Барселони?",
+          "note": "<code>¿Va al centro?</code> — форма <code>usted</code> від <code>ir</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Buenas tardes. Sí, voy al centro. Aquí tiene la dirección de mi hotel.",
+          "translation": "Доброго дня. Так, я їду в центр. Ось адреса мого готелю.",
+          "note": "<code>voy al centro</code> (<code>a + el = al</code>)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perdone, ¿cuánto cuesta hasta el centro y cuánto tarda el taxi?",
+          "translation": "Перепрошую, скільки коштує до центру і скільки часу їде таксі?",
+          "note": "Два головні питання пасажира: <code>¿cuánto cuesta?</code> + <code>¿cuánto tarda?</code>"
+        },
+        {
+          "speaker": "Taxista",
+          "target": "El precio es de unos treinta y cinco euros y tarda veinticinco minutos.",
+          "translation": "Ціна приблизно тридцять п’ять євро, і дорога займає двадцять п’ять хвилин.",
+          "note": "<code>unos treinta y cinco euros</code> — «близько 35 євро»."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perfecto. No tengo mucho efectivo, ¿puedo pagar con tarjeta?",
+          "translation": "Чудово. У мене небагато готівки, чи можу я заплатити карткою?",
+          "note": "Контраст <code>efectivo</code> і <code>pagar con tarjeta</code>."
+        },
+        {
+          "speaker": "Taxista",
+          "target": "Sí, claro, todos los taxis aceptan tarjeta. ¡Bienvenido a Barcelona!",
+          "translation": "Так, звісно, усі таксі приймають картки. Ласкаво просимо до Барселони!",
+          "note": "Офіційні таксі Барселони приймають безконтактну оплату."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чорно-жовті таксі Барселони та Aerobús",
+        "body": "Офіційні таксі Барселони легко впізнати за чорно-жовтим кольором. Зелений вогник на даху (<code>libre</code>) означає, що таксі вільне. Якщо хочете зекономити, прямо біля виходу з терміналів T1 і T2 аеропорту <code>El Prat</code> зупиняється синій <code>Aerobús</code>, який їде до <code>Plaça de Catalunya</code> приблизно за 35 хвилин."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la recogida de equipajes",
+      "la cinta",
+      "la aduana",
+      "la salida",
+      "la parada de taxis",
+      "el taxi",
+      "el taxista",
+      "el autobús",
+      "coger",
+      "el centro",
+      "la dirección",
+      "tardar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Siempre ___ un taxi en la parada de taxis del aeropuerto. (yo, coger)",
+        "solution": "cojo",
+        "accepted": [
+          "cojo"
+        ],
+        "hint": "У формі <code>yo</code> літера <code>g</code> змінюється на <code>j</code> перед <code>o</code>.",
+        "explanation": "Правильна форма <code>yo</code> від <code>coger</code> — <code>cojo</code> (щоб зберегти звук /x/)."
+      },
+      {
+        "prompt": "Perdone, ¿cuánto ___ un taxi hasta el centro? (коштувати)",
+        "solution": "cuesta",
+        "accepted": [
+          "cuesta"
+        ],
+        "hint": "Стала формула ціни в однині: <code>¿Cuánto cuesta…?</code>",
+        "explanation": "Для ціни одного об’єкта або поїздки використовуємо <code>cuesta</code>."
+      },
+      {
+        "prompt": "Nosotros ___ al centro de Barcelona en autobús. (nosotros, ir)",
+        "solution": "vamos",
+        "accepted": [
+          "vamos"
+        ],
+        "hint": "Форма <code>nosotros</code> дієслова <code>ir</code>.",
+        "explanation": "<code>ir</code> для <code>nosotros</code> має форму <code>vamos</code>."
+      },
+      {
+        "prompt": "¿Cuánto ___ el autobús hasta la plaza? (тривати, займати час)",
+        "solution": "tarda",
+        "accepted": [
+          "tarda"
+        ],
+        "hint": "Дієслово <code>tardar</code> у 3-й особі однини.",
+        "explanation": "Питання про тривалість поїздки: <code>¿Cuánto tarda el autobús?</code>"
+      },
+      {
+        "prompt": "No tengo efectivo, ¿puedo pagar con ___? (картка)",
+        "solution": "tarjeta",
+        "accepted": [
+          "tarjeta"
+        ],
+        "hint": "Оплата банківською карткою: <code>pagar con tarjeta</code>.",
+        "explanation": "<code>tarjeta</code> — картка; разом із прийменником <code>con</code> означає «карткою»."
+      },
+      {
+        "prompt": "Mi maleta está en la ___ número cuatro de la recogida de equipajes. (стрічка)",
+        "solution": "cinta",
+        "accepted": [
+          "cinta"
+        ],
+        "hint": "Багажна стрічка в аеропорту — <code>la cinta</code>.",
+        "explanation": "У залі видачі багажу (<code>recogida de equipajes</code>) валізи виїжджають на <code>la cinta</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Скільки коштує таксі до центру?",
+        "solution": "¿Cuánto cuesta un taxi hasta el centro?",
+        "accepted": [
+          "¿Cuánto cuesta un taxi hasta el centro?",
+          "¿Cuánto cuesta el taxi hasta el centro?"
+        ],
+        "hint": "<code>¿Cuánto cuesta</code> + <code>un taxi</code> + <code>hasta el centro?</code>",
+        "explanation": "Класична формула запитання ціни поїздки: <code>¿Cuánto cuesta… hasta…?</code>"
+      },
+      {
+        "prompt": "Я хочу взяти таксі до готелю.",
+        "solution": "Quiero coger un taxi al hotel.",
+        "accepted": [
+          "Quiero coger un taxi al hotel.",
+          "Quiero coger un taxi hasta el hotel."
+        ],
+        "hint": "<code>Quiero coger un taxi</code> + <code>al hotel</code> (<code>a + el = al</code>).",
+        "explanation": "В Іспанії для таксі природно вживати дієслово <code>coger</code>."
+      },
+      {
+        "prompt": "Де знаходиться стоянка таксі?",
+        "solution": "¿Dónde está la parada de taxis?",
+        "accepted": [
+          "¿Dónde está la parada de taxis?"
+        ],
+        "hint": "<code>¿Dónde está</code> + <code>la parada de taxis?</code>",
+        "explanation": "Офіційна стоянка таксі — <code>la parada de taxis</code>."
+      },
+      {
+        "prompt": "Ось адреса мого готелю.",
+        "solution": "Aquí tiene la dirección de mi hotel.",
+        "accepted": [
+          "Aquí tiene la dirección de mi hotel.",
+          "Aquí está la dirección de mi hotel."
+        ],
+        "hint": "<code>Aquí tiene</code> + <code>la dirección de mi hotel</code>.",
+        "explanation": "<code>la dirección</code> — адреса; <code>Aquí tiene</code> — ввічливе «Ось, будь ласка»."
+      },
+      {
+        "prompt": "Чи можу я заплатити карткою?",
+        "solution": "¿Puedo pagar con tarjeta?",
+        "accepted": [
+          "¿Puedo pagar con tarjeta?"
+        ],
+        "hint": "<code>¿Puedo pagar</code> + <code>con tarjeta?</code>",
+        "explanation": "Для оплати карткою завжди використовуємо прийменник <code>con</code>."
+      },
+      {
+        "prompt": "Скільки часу їде автобус?",
+        "solution": "¿Cuánto tarda el autobús?",
+        "accepted": [
+          "¿Cuánto tarda el autobús?"
+        ],
+        "hint": "<code>¿Cuánto tarda</code> + <code>el autobús?</code>",
+        "explanation": "Дієслово <code>tardar</code> виражає тривалість дороги: <code>¿Cuánto tarda…?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дієслова coger, ir та питання про дорогу",
+      "items": [
+        {
+          "term": "cojo, coges, coge, cogemos, cogéis, cogen",
+          "meaning": "сідати на транспорт / брати (coger в Іспанії)"
+        },
+        {
+          "term": "voy, vas, va, vamos, vais, van",
+          "meaning": "їхати, йти (ir)"
+        },
+        {
+          "term": "ir al centro (a + el = al)",
+          "meaning": "їхати в центр"
+        },
+        {
+          "term": "¿Cuánto cuesta hasta el centro?",
+          "meaning": "Скільки коштує до центру?"
+        },
+        {
+          "term": "¿Cuánto tarda?",
+          "meaning": "Скільки часу це займає?"
+        },
+        {
+          "term": "pagar con tarjeta / en efectivo",
+          "meaning": "платити карткою / готівкою"
+        }
+      ]
+    },
+    {
+      "title": "Приліт: багаж, митниця, трансфер",
+      "items": [
+        {
+          "term": "la recogida de equipajes · la cinta",
+          "meaning": "видача багажу · багажна стрічка"
+        },
+        {
+          "term": "la aduana · nada que declarar",
+          "meaning": "митниця · нічого декларувати"
+        },
+        {
+          "term": "la salida · la parada de taxis",
+          "meaning": "вихід · стоянка таксі"
+        },
+        {
+          "term": "el taxi · el taxista · el autobús",
+          "meaning": "таксі · таксист · автобус"
+        },
+        {
+          "term": "la dirección · el precio",
+          "meaning": "адреса · ціна"
+        },
+        {
+          "term": "el efectivo · la tarjeta",
+          "meaning": "готівка · картка"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка правильна форма «yo» дієслова «coger» у теперішньому часі?",
+      "options": [
+        "cogo",
+        "cojo",
+        "cogeo",
+        "coje"
+      ],
+      "answer": 1,
+      "why": "Перед літерою <code>o</code> у дієслові <code>coger</code> літера <code>g</code> змінюється на <code>j</code>, щоб зберегти звук /x/: <code>yo cojo</code>."
+    },
+    {
+      "prompt": "Де в аеропорту ви забираєте здану валізу?",
+      "options": [
+        "En la parada de taxis",
+        "En el mostrador de facturación",
+        "En la recogida de equipajes",
+        "En el control de seguridad"
+      ],
+      "answer": 2,
+      "why": "<code>la recogida de equipajes</code> — зал видачі багажу, де розташовані стрічки (<code>cintas</code>)."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення з правильними прийменниками оплати:",
+      "options": [
+        "Quiero pagar en tarjeta, no con efectivo.",
+        "Quiero pagar con tarjeta, no en efectivo.",
+        "Quiero pagar a tarjeta, no de efectivo.",
+        "Quiero pagar por tarjeta, no a efectivo."
+      ],
+      "answer": 1,
+      "why": "Усталені поєднання: <code>pagar con tarjeta</code> (карткою) та <code>pagar en efectivo</code> (готівкою)."
+    },
+    {
+      "prompt": "Що означає запитання «¿Cuánto tarda el autobús hasta el centro?»",
+      "options": [
+        "Скільки коштує автобус до центру?",
+        "Де зупиняється автобус до центру?",
+        "Скільки часу їде автобус до центру?",
+        "Який номер автобуса до центру?"
+      ],
+      "answer": 2,
+      "why": "Дієслово <code>tardar</code> означає «тривати / займати час»."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Buenos días, voy ___ centro de Barcelona.»",
+      "options": [
+        "a el",
+        "al",
+        "del",
+        "en el"
+      ],
+      "answer": 1,
+      "why": "Після <code>ir</code> ставимо <code>a</code>, а <code>a + el</code> в іспанській завжди зливається в <code>al</code>: <code>voy al centro</code>."
+    },
+    {
+      "prompt": "Який вказівник веде на митний контроль в іспанському аеропорту?",
+      "options": [
+        "La aduana",
+        "La dirección",
+        "La ventanilla",
+        "El precio"
+      ],
+      "answer": 0,
+      "why": "<code>la aduana</code> — митний контроль, який зазвичай розташований між видачею багажу та виходом (<code>la salida</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Дорога з аеропорту Барселони до готелю",
+    "prompt": "<p>Напишіть короткий сценарій вашого прибуття до Барселони (6–8 речень або реплік):</p><ol><li><strong>В аеропорту:</strong> уточніть, де <code>recogida de equipajes</code> або номер багажної стрічки (<code>cinta</code>), і пройдіть <code>la aduana</code> до <code>la salida</code>.</li><li><strong>У таксі:</strong> привітайтеся з <code>el taxista</code>, скажіть, що їдете в центр (<code>voy al centro</code>), і передайте <code>la dirección</code> готелю.</li><li><strong>Ціна, час та оплата:</strong> запитайте вартість (<code>¿Cuánto cuesta…?</code>), тривалість (<code>¿Cuánto tarda…?</code>) і уточніть оплату карткою чи готівкою (<code>con tarjeta / en efectivo</code>).</li></ol>",
+    "criteria": [
+      "Правильно вжито дієслова «coger» (включно з «cojo») та «ir» зі злиттям «al».",
+      "Використано запитання «¿Cuánto cuesta…?» та «¿Cuánto tarda…?».",
+      "Коректно вжито прийменники оплати «con tarjeta» та/або «en efectivo».",
+      "Задіяно щонайменше 6 ключових слів уроку (recogida de equipajes, cinta, aduana, salida, parada de taxis, dirección, precio)."
+    ]
+  }
+}

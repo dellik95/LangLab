@@ -1,4 +1,4 @@
-using LangLab.Identity.Application.Sessions;
+using LangLab.Identity.Application.Features.Sessions;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;

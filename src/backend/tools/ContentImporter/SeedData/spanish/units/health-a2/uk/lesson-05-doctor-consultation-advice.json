@@ -1,0 +1,615 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Точно пояснювати лікарю, як довго тривають симптоми, за допомогою <strong>desde hace + тривалість</strong> та <strong>llevar + тривалість + gerundio</strong> (<code>Me duele desde hace tres días, llevo una semana tosiendo</code>).",
+    "Розуміти й вживати наказовий спосіб (<strong>Imperativo</strong>) у порадах лікаря — стверджувальний (<code>toma, descansa, bebe, pon, descansad</code>) і базовий заперечний (<code>no cargues peso, no fumes, no tomes alcohol</code>).",
+    "Орієнтуватися на прийомі в лікаря в Іспанії: огляд (<code>respirar hondo, abrir la boca, tomar la tensión</code>), діагноз і лікарняний (<code>la baja médica</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Тривалість симптомів (desde hace / llevar + gerundio) і поради лікаря (Imperativo)",
+      "notes": [
+        "Перше запитання будь-якого лікаря в Іспанії: <code>¿Desde cuándo le pasa esto?</code> («Відколи це у Вас триває?»). Є два природні способи відповісти іспанською в теперішньому часі:",
+        "<strong>1. <code>Presente + desde hace + тривалість</code>:</strong> <code>Me duele la espalda <strong>desde hace cuatro días</strong></code> («У мене болить спина вже чотири дні»). Зверніть увагу: в іспанській тут <strong>теперішній час</strong>, а НЕ минулий, бо симптом усе ще триває! Якщо називаєте точний момент початку — просто <code><strong>desde</strong></code> (<code>desde ayer, desde el lunes</code>).",
+        "<strong>2. <code>Llevar + тривалість + gerundio (-ando / -iendo)</code>:</strong> супержива конструкція Іспанії! <code><strong>Llevo tres días tosiendo</strong></code> («Я вже три дні кашляю»), <code><strong>Llevo una semana sin dormir bien</strong></code> («Я вже тиждень погано сплю» — для заперечення використовуємо <code>sin + infinitivo</code>!).",
+        "<strong>3. Наказовий спосіб лікаря (<code>Imperativo</code>):</strong> у стверджувальній формі для <code>tú</code> беремо форму 3-ї особи однини Presente (<code>toma, descansa, bebe, abre, respira</code>; короткі винятки: <code>pon, haz, ten, ven</code>), а для <code>vosotros</code> міняємо <code>-r</code> на <code>-d</code> (<code>descansad, bebed</code>). У <strong>заперечному наказі</strong> (<code>No…</code>) голосна змінюється на протилежну (як у Subjuntivo): <code>-ar → -es</code> (<code>no fum<strong>es</strong>, no cargu<strong>es</strong> peso</code>), <code>-er/-ir → -as</code> (<code>no beb<strong>as</strong>, no com<strong>as</strong></code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Правило / форма",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "desde + момент початку",
+              "від конкретного дня/часу",
+              "Tengo fiebre desde el lunes.",
+              "У мене температура з понеділка."
+            ],
+            [
+              "desde hace + період",
+              "протягом якого часу (досі!)",
+              "Me duele el cuello desde hace tres días.",
+              "У мене болить шия вже три дні."
+            ],
+            [
+              "llevar + період + gerundio",
+              "тривалість дії, що триває",
+              "Llevo cinco días tosiendo mucho.",
+              "Я вже п’ять днів сильно кашляю."
+            ],
+            [
+              "llevar + період + sin + inf.",
+              "скільки часу чогось НЕ робите",
+              "Llevo dos noches sin pegar ojo.",
+              "Я вже дві ночі не стуляю очей."
+            ],
+            [
+              "Imperativo ствердж. (tú / Vd.)",
+              "toma / tome · descansa / descanse",
+              "Toma mucha agua y descansa dos días.",
+              "Пий багато води й відпочинь два дні."
+            ],
+            [
+              "Imperativo запереч. (tú / Vd.)",
+              "no cargues / no cargue · no fumes",
+              "No cargues peso ni hagas esfuerzos.",
+              "Не піднімай важкого й не перенапружуйся."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me duele mucho la espalda desde hace cinco días y llevo dos noches sin dormir bien.",
+          "У мене дуже болить спина вже п’ять днів, і я вже дві ночі погано сплю.",
+          "",
+          "/me ˈðwele ˈmutʃo la esˈpalda ˈdezðe ˈaθe ˈθiŋko ˈðias i ˈʎeβo ˈðos ˈnotʃes sin doɾˈmiɾ ˈβjen/"
+        ],
+        [
+          "Llevo una semana tomando jarabe, pero todavía sigo con tos seca.",
+          "Я вже тиждень приймаю сироп, але сухий кашель досі не минає.",
+          "",
+          "/ˈʎeβo ˈuna seˈmana toˈmando xaˈɾaβe ˈpeɾo toðaˈβia ˈsiɣo kon ˈtos ˈseka/"
+        ],
+        [
+          "Toma un antiinflamatorio cada ocho horas, descansa y no cargues peso esta semana.",
+          "Приймай протизапальне кожні вісім годин, відпочивай і не піднімай важкого цього тижня.",
+          "",
+          "/ˈtoma un antiinflamaˈtoɾjo ˈkaða ˈotʃo ˈoɾas desˈkansa i ˈno ˈkaɾɣes ˈpeso ˈesta seˈmana/"
+        ],
+        [
+          "Por favor, respirad hondo y no hagáis deporte intenso hasta que baje la inflamación.",
+          "Будь ласка, дихайте глибоко й не займайтеся інтенсивним спортом, поки не спаде запалення.",
+          "",
+          "/poɾ faˈβoɾ respiˈɾað ˈondo i ˈno aˈɣajs deˈpoɾte inˈtenso ˈasta ke ˈβaxe la inflamaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на орфографію в заперечному наказі: «no cargues»!",
+        "body": "У дієсловах на <code>-gar</code> перед <code>e</code> додається буква <code>u</code>, щоб зберегти твердий звук <code>/g/</code>: <code>cargar → no car<strong>gu</strong>es peso</code> («не піднімай важкого»). Так само <code>-car → qu</code>: <code>tocar → no to<strong>qu</strong>es la herida</code> («не торкайся рани»). І запам’ятайте: після <code>llevar + час</code> завжди <code>gerundio</code> (<code>llevo tres días tosiendo</code>), а при запереченні — <code>sin + infinitivo</code> (<code>llevo tres días sin comer</code>), НІКОЛИ <em>llevo tres días no comiendo</em>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Сантандер: діалог на прийомі в лікаря — тривалість симптомів і призначення.",
+        "altText": "Ілюстрація до уроку про прийом у лікаря та медичні рекомендації"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "На огляді в іспанського лікаря: команди, «tratamiento» та «baja médica»",
+      "notes": [
+        "В Іспанії сімейні лікарі спілкуються тепло й безпосередньо — із молодшими пацієнтами часто на <code>tú</code>, а зі старшими або більш офіційно — на <code>usted</code>. Під час огляду (<code>la exploración</code>) ви майже напевно почуєте короткі команди в Imperativo: <code>Respire / Respira hondo</code> («Вдихніть глибоко»), <code>Abra / Abre la boca</code> («Відкрийте рот»), <code>Súbase la manga</code> («Засукайте рукав» — щоб поміряти тиск, <code>tomar la tensión</code>).",
+        "Наприкінці візиту лікар пояснює <code><strong>el diagnóstico</strong></code> (діагноз) і призначає <code><strong>el tratamiento</strong></code> (лікування) та <code><strong>reposo</strong></code> (спокій / постільний режим). В Іспанії рецепт зазвичай електронний — <code><strong>la receta electrónica</strong></code>: його не друкують, а одразу «завантажують» на вашу <code>tarjeta sanitaria</code>!",
+        "Якщо через хворобу ви не можете працювати, попросіть лікарняний лист — <code><strong>la baja médica</strong></code> (або <code>el justificante médico</code>, якщо потрібно лише підтвердження для роботи/університету на один день)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Команда лікаря (tú / usted)",
+            "Коли її почуєте",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Respira / Respire hondo.",
+              "Коли лікар слухає легені стетоскопом",
+              "Дихай(те) глибоко."
+            ],
+            [
+              "Abre / Abra la boca y di «aaaa».",
+              "Під час огляду горла",
+              "Відкрий(те) рот і скажи(іть) «а-а-а»."
+            ],
+            [
+              "Túmbate / Túmbese en la camilla.",
+              "Перед оглядом спини чи живота",
+              "Лягай(те) на кушетку."
+            ],
+            [
+              "Ponte / Póngase frío / calor local.",
+              "При забої чи м’язовому болю",
+              "Прикладай(те) холод / тепло."
+            ],
+            [
+              "Haz / Haga reposo y vuelve si no mejoras.",
+              "Наприкінці прийому",
+              "Дотримуй(те)ся спокою й повертай(те)ся, якщо не стане краще."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Te voy a tomar la tensión y escuchar los pulmones: respira hondo, por favor.",
+          "Я зараз поміряю тобі тиск і послухаю легені: дихай глибоко, будь ласка.",
+          "",
+          "/te ˈβoj a toˈmaɾ la tenˈsjon i eskuˈtʃaɾ los pulˈmones resˈpiɾa ˈondo poɾ faˈβoɾ/"
+        ],
+        [
+          "Ya he cargado la receta electrónica en tu tarjeta sanitaria; puedes ir directo a la farmacia.",
+          "Я вже завантажив електронний рецепт на твою медичну картку; можеш іти прямо в аптеку.",
+          "",
+          "/ˈʝa ˈe kaɾˈɣaðo la reˈθeta elekˈtɾonika en tu taɾˈxeta saniˈtaɾja ˈpweðes ˈiɾ ðiˈɾekto a la faɾˈmaθja/"
+        ],
+        [
+          "Necesito un justificante médico para el trabajo o una baja médica de tres días.",
+          "Мені потрібна медична довідка для роботи або лікарняний на три дні.",
+          "",
+          "/neθeˈsito un xustifiˈkante ˈmeðiko ˈpaɾa el tɾaˈβaxo o ˈuna ˈβaxa ˈmeðika ðe ˈtɾes ˈðias/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Різниця: «baja médica» vs «justificante médico»",
+        "body": "<code>El justificante médico</code> — це проста довідка про те, що ви були на прийомі в лікаря (щоб виправдати відсутність на пару годин). <code>La baja médica</code> (офіційно <em>baja laboral</em>) — це повноцінний лікарняний на кілька днів, який в Іспанії автоматично передається роботодавцю в електронному вигляді!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для прийому та рекомендацій лікаря",
+      "notes": [
+        "14 ключових слів, щоб вільно розуміти лікаря під час огляду й точно виконувати лікування.",
+        "Звертайте увагу на <code>/θ/</code> у <code>receta electrónica</code> та <code>/x/</code> у <code>baja médica, justificante</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "desde hace",
+              "вже протягом (з минулого дотепер)",
+              "прийм. вираз",
+              "/ˈdezðe ˈaθe/",
+              "Tengo tos desde hace una semana."
+            ],
+            [
+              "llevar + tiempo + gerundio",
+              "робити щось вже певний час",
+              "дієсл. констр.",
+              "/ʎeˈβaɾ/",
+              "Llevo tres días sintiéndome muy cansado."
+            ],
+            [
+              "el tratamiento",
+              "лікування, курс лікування",
+              "ім. ч. р.",
+              "/el tɾataˈmjento/",
+              "El tratamiento dura siete días completos."
+            ],
+            [
+              "el diagnóstico",
+              "діагноз",
+              "ім. ч. р.",
+              "/el djaɣˈnostiko/",
+              "El diagnóstico es una contractura muscular."
+            ],
+            [
+              "el reposo",
+              "спокій, відпочинок (медичний)",
+              "ім. ч. р.",
+              "/el reˈposo/",
+              "Necesitas cuarenta y ocho horas de reposo."
+            ],
+            [
+              "cargar peso",
+              "піднімати важке",
+              "дієсл. вираз",
+              "/kaɾˈɣaɾ ˈpeso/",
+              "No cargues peso durante una semana."
+            ],
+            [
+              "respirar hondo",
+              "глибоко дихати",
+              "дієсл. вираз",
+              "/respiˈɾaɾ ˈondo/",
+              "Respire hondo y suelte el aire despacio."
+            ],
+            [
+              "tomar la tensión",
+              "виміряти артеріальний тиск",
+              "дієсл. вираз",
+              "/toˈmaɾ la tenˈsjon/",
+              "La enfermera me va a tomar la tensión."
+            ],
+            [
+              "la inflamación",
+              "запалення, набряк",
+              "ім. ж. р.",
+              "/la inflamaˈθjon/",
+              "Esta pomada reduce rápido la inflamación."
+            ],
+            [
+              "el antiinflamatorio",
+              "протизапальний препарат",
+              "ім. ч. р.",
+              "/el antiinflamaˈtoɾjo/",
+              "Toma un antiinflamatorio después de cenar."
+            ],
+            [
+              "la contractura",
+              "м’язовий спазм, затиск (спини/шиї)",
+              "ім. ж. р.",
+              "/la kontɾakˈtuɾa/",
+              "Tienes una contractura en la espalda."
+            ],
+            [
+              "la receta electrónica",
+              "електронний рецепт",
+              "ім. ж. р.",
+              "/la reˈθeta elekˈtɾonika/",
+              "La receta electrónica ya está en tu tarjeta."
+            ],
+            [
+              "la baja médica",
+              "лікарняний лист",
+              "ім. ж. р.",
+              "/la ˈβaxa ˈmeðika/",
+              "El médico me dio tres días de baja médica."
+            ],
+            [
+              "el justificante médico",
+              "медична довідка (про візит)",
+              "ім. ч. р.",
+              "/el xustifiˈkante ˈmeðiko/",
+              "¿Me puede hacer un justificante médico?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Слово «contractura» — суперчасте в Іспанії!",
+        "body": "Якщо ви пересиділи за ноутбуком або невдало підняли валізу й «прострілило» спину чи шию, іспанський лікар майже точно скаже <code>Tienes una contractura muscular</code> («У тебе м’язовий спазм») і порадить <code>calor local</code> (теплий компрес) та м’яку розтяжку."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: На прийомі в лікаря в Сантандері — біль у спині",
+      "notes": [
+        "Дмитро приходить на прийом до своєї сімейної лікарки в Сантандері через біль у спині. Зверніть увагу на <code>desde hace</code>, <code>llevar + gerundio / sin + inf.</code> та наказовий спосіб у рекомендаціях."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Doctora",
+          "target": "Hola, Dmytro, pasa y siéntate. Cuéntame, ¿qué te trae por aquí hoy?",
+          "translation": "Привіт, Дмитре, заходь і сідай. Розкажи, що привело тебе сюди сьогодні?",
+          "note": "Теплий іспанський стиль спілкування на <code>tú</code>: <code>pasa, siéntate, cuéntame</code> (Imperativo)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Hola, doctora. Pues me duele mucho la parte baja de la espalda desde hace cuatro días y llevo dos noches sin dormir bien.",
+          "translation": "Доброго дня, лікарко. У мене дуже болить поперек уже чотири дні, і я вже дві ночі погано сплю.",
+          "note": "Обидві формули тривалості разом: <code>desde hace cuatro días</code> + <code>llevo dos noches sin dormir bien</code>!"
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Has hecho algún esfuerzo físico o llevas muchas horas trabajando sentado?",
+          "translation": "Ти робив якесь фізичне навантаження чи багато годин працюєш сидячи?",
+          "note": "<code>Llevar + час + gerundio</code> (<code>trabajando</code>)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Las dos cosas: estuve mudando unas cajas pesadas el sábado y además llevo toda la semana trabajando delante del ordenador.",
+          "translation": "І те, й інше: у суботу я переносив важкі коробки, а ще весь тиждень працюю за комп’ютером.",
+          "note": "<code>Llevo toda la semana trabajando</code>."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Entiendo. Túmbate un momento en la camilla y respira hondo… Vale, no te preocupes: es una contractura muscular con un poco de inflamación.",
+          "translation": "Розумію. Лягай на хвилинку на кушетку й дихай глибоко… Добре, не хвилюйся: це м’язовий спазм із невеликим запаленням.",
+          "note": "Команди огляду: <code>túmbate, respira hondo, no te preocupes</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Qué alivio saber que no es grave. ¿Qué tratamiento tengo que seguir?",
+          "translation": "Яке полегшення знати, що це не серйозно. Якого лікування мені треба дотримуватися?",
+          "note": "<code>Qué alivio</code> («яке полегшення») + <code>seguir un tratamiento</code>."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Toma este antiinflamatorio cada ocho horas después de comer durante cinco días, ponte calor local quince minutos por la noche y descansa. Y muy importante: no cargues peso ni hagas deporte intenso esta semana.",
+          "translation": "Приймай це протизапальне кожні вісім годин після їди протягом п’яти днів, прикладай тепло на п’ятнадцять хвилин увечері й відпочивай. І дуже важливо: не піднімай важкого й не займайся інтенсивним спортом цього тижня.",
+          "note": "Стверджувальний (<code>toma, ponte, descansa</code>) і заперечний (<code>no cargues, no hagas</code>) Imperativo!"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perfecto, lo haré todo al pie de la letra. ¿Necesito llevarme la receta en papel o va en la tarjeta sanitaria?",
+          "translation": "Чудово, я виконаю все точно за інструкцією. Мені треба брати паперовий рецепт чи він уже на медичній картці?",
+          "note": "<code>Al pie de la letra</code> («точно, слово в слово») + електронний рецепт на <code>tarjeta sanitaria</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сантандер і сучасна електронна медицина Іспанії",
+        "body": "В Іспанії — від Сантандера в Кантабрії до Андалусії — система <code>receta electrónica</code> працює єдино по всій країні: лікар завантажує призначення на вашу <code>tarjeta sanitaria</code>, і в будь-якій аптеці фармацевт просто сканує картку й видає потрібні ліки за субсидованою ціною."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "desde hace",
+      "el tratamiento",
+      "el diagnóstico",
+      "el reposo",
+      "cargar peso",
+      "respirar hondo",
+      "tomar la tensión",
+      "la inflamación",
+      "el antiinflamatorio",
+      "la contractura",
+      "la receta electrónica",
+      "la baja médica"
+    ],
+    "gaps": [
+      {
+        "prompt": "Me duele mucho la garganta ___ hace tres días y no mejora. (прийменник)",
+        "solution": "desde",
+        "accepted": [
+          "desde"
+        ],
+        "hint": "Стійка конструкція тривалості до теперішнього моменту: <code>___ hace + період</code>.",
+        "explanation": "<code>Desde hace tres días</code> («уже три дні»)."
+      },
+      {
+        "prompt": "Llevo toda la semana ___ por la noche y estoy agotado. (toser — gerundio)",
+        "solution": "tosiendo",
+        "accepted": [
+          "tosiendo"
+        ],
+        "hint": "Утворіть <code>gerundio</code> від дієслова <code>toser</code> (-er → -iendo).",
+        "explanation": "<code>Llevar + час + gerundio</code>: <code>Llevo toda la semana tosiendo</code>."
+      },
+      {
+        "prompt": "Llevo tres días ___ dormir bien por culpa del dolor de espalda. (без)",
+        "solution": "sin",
+        "accepted": [
+          "sin"
+        ],
+        "hint": "У заперечній формі <code>llevar + час + ___ + infinitivo</code> вживається прийменник «без».",
+        "explanation": "<code>Llevo tres días sin dormir bien</code> — єдина правильна заперечна форма."
+      },
+      {
+        "prompt": "Tienes una contractura fuerte: ___ dos días en casa y bebe mucha agua. (descansar — Imperativo tú)",
+        "solution": "descansa",
+        "accepted": [
+          "descansa"
+        ],
+        "hint": "Стверджувальний наказовий спосіб для <code>tú</code> від <code>descansar</code> (збігається з 3-ю ос. одн.).",
+        "explanation": "<code>Descansar → descansa</code> (стверджувальний Imperativo для <code>tú</code>)."
+      },
+      {
+        "prompt": "Por favor, no ___ peso ni hagas esfuerzos hasta que baje la inflamación. (cargar — Imperativo negativo tú)",
+        "solution": "cargues",
+        "accepted": [
+          "cargues"
+        ],
+        "hint": "Заперечний наказ для <code>tú</code> від <code>cargar</code> (-gar → -gues!).",
+        "explanation": "<code>No cargues peso</code> зберігає звук <code>/g/</code> завдяки <code>gu</code>."
+      },
+      {
+        "prompt": "Para bajar la inflamación, ___ frío local diez minutos. (poner — короткий Imperativo tú)",
+        "solution": "pon",
+        "accepted": [
+          "pon",
+          "ponte"
+        ],
+        "hint": "Неправильна коротка форма стверджувального Imperativo (tú) від <code>poner</code>.",
+        "explanation": "<code>Poner → pon</code> (або зворотне <code>ponte</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене болить спина вже чотири дні.",
+        "solution": "Me duele la espalda desde hace cuatro días.",
+        "accepted": [
+          "Me duele la espalda desde hace cuatro días.",
+          "Tengo dolor de espalda desde hace cuatro días.",
+          "Llevo cuatro días con dolor de espalda."
+        ],
+        "hint": "<code>Me duele la espalda</code> + <code>desde hace cuatro días</code> (у теперішньому часі!).",
+        "explanation": "Теперішній час + <code>desde hace</code> передає симптом, який почався в минулому й триває зараз."
+      },
+      {
+        "prompt": "Я вже тиждень кашляю.",
+        "solution": "Llevo una semana tosiendo.",
+        "accepted": [
+          "Llevo una semana tosiendo.",
+          "Toso desde hace una semana.",
+          "Tengo tos desde hace una semana."
+        ],
+        "hint": "<code>Llevo una semana</code> + <code>gerundio</code> від <code>toser</code> (<code>tosiendo</code>).",
+        "explanation": "<code>Llevar + період + gerundio</code> — найприродніша конструкція в Іспанії."
+      },
+      {
+        "prompt": "Я вже дві ночі не сплю добре.",
+        "solution": "Llevo dos noches sin dormir bien.",
+        "accepted": [
+          "Llevo dos noches sin dormir bien.",
+          "Hace dos noches que no duermo bien."
+        ],
+        "hint": "Заперечення з <code>llevar</code>: <code>Llevo dos noches sin + infinitivo</code>.",
+        "explanation": "Запам’ятайте: для заперечення завжди <code>sin + infinitivo</code>!"
+      },
+      {
+        "prompt": "Приймай це протизапальне після їди і відпочивай.",
+        "solution": "Toma este antiinflamatorio después de comer y descansa.",
+        "accepted": [
+          "Toma este antiinflamatorio después de comer y descansa.",
+          "Toma este antiinflamatorio después de las comidas y descansa.",
+          "Tome este antiinflamatorio después de comer y descanse."
+        ],
+        "hint": "<code>Toma este antiinflamatorio</code> + <code>después de comer</code> + <code>y descansa</code>.",
+        "explanation": "Дві типові стверджувальні форми Imperativo від лікаря."
+      },
+      {
+        "prompt": "Не піднімай важкого й не кури цього тижня.",
+        "solution": "No cargues peso ni fumes esta semana.",
+        "accepted": [
+          "No cargues peso ni fumes esta semana.",
+          "No cargues peso y no fumes esta semana.",
+          "No cargue peso ni fume esta semana."
+        ],
+        "hint": "Заперечний Imperativo (tú): <code>no cargues peso</code> + <code>ni fumes</code>.",
+        "explanation": "Обидва дієслова на <code>-ar</code> у заперечному наказі беруть <code>-es</code> (<code>cargues, fumes</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Як пояснити тривалість симптомів",
+      "items": [
+        {
+          "term": "desde + момент (desde ayer / el lunes)",
+          "meaning": "починаючи з конкретного моменту"
+        },
+        {
+          "term": "desde hace + тривалість (desde hace tres días)",
+          "meaning": "уже протягом певного часу (із Presente!)"
+        },
+        {
+          "term": "llevar + час + gerundio (Llevo una semana tosiendo)",
+          "meaning": "вже тиждень щось роблю / відчуваю"
+        },
+        {
+          "term": "llevar + час + sin + infinitivo (Llevo dos noches sin dormir)",
+          "meaning": "вже дві ночі чогось не роблю"
+        }
+      ]
+    },
+    {
+      "title": "Поради лікаря (Imperativo) та лексика огляду",
+      "items": [
+        {
+          "term": "toma · descansa · bebe · respira hondo · pon / ponte",
+          "meaning": "стверджувальні поради лікаря (tú)"
+        },
+        {
+          "term": "no cargues peso · no fumes · no hagas esfuerzos",
+          "meaning": "заперечні заборони лікаря (tú)"
+        },
+        {
+          "term": "el diagnóstico · el tratamiento · el reposo · la inflamación",
+          "meaning": "діагноз · лікування · спокій · запалення"
+        },
+        {
+          "term": "la receta electrónica · la baja médica · el justificante médico",
+          "meaning": "електронний рецепт · лікарняний · довідка про візит"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильний варіант речення «Я вже три дні погано сплю»:",
+      "options": [
+        "Llevo tres días no durmiendo bien.",
+        "Llevo tres días sin dormir bien.",
+        "Llevo desde tres días sin dormir bien.",
+        "Estoy llevando tres días sin duermo bien."
+      ],
+      "answer": 1,
+      "why": "Заперечна форма з <code>llevar</code> завжди будується за формулою <code>llevar + період + sin + infinitivo</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Tengo dolor de cabeza ___ hace dos días.»",
+      "options": [
+        "para",
+        "por",
+        "desde",
+        "hasta"
+      ],
+      "answer": 2,
+      "why": "Для тривалості дії, що почалася в минулому й триває досі, використовуємо <code>desde hace</code>."
+    },
+    {
+      "prompt": "Яку форму заперечного Imperativo (tú) обере лікар для дієслова «cargar» («Не піднімай важкого»)?",
+      "options": [
+        "¡No cargas peso!",
+        "¡No carges peso!",
+        "¡No cargues peso!",
+        "¡No cargar peso!"
+      ],
+      "answer": 2,
+      "why": "Дієслова на <code>-gar</code> у заперечному Imperativo (tú) змінюють закінчення на <code>-gues</code>: <code>no cargues</code>."
+    },
+    {
+      "prompt": "Що означає команда лікаря під час огляду «Respira hondo»?",
+      "options": [
+        "Не дихай!",
+        "Дихай глибоко.",
+        "Виміряй тиск.",
+        "Лягай на спину."
+      ],
+      "answer": 1,
+      "why": "<code>Respirar hondo</code> означає «глибоко дихати / зробити глибокий вдих»."
+    },
+    {
+      "prompt": "У чому головна різниця між «la baja médica» та «el justificante médico» в Іспанії?",
+      "options": [
+        "Жодної різниці немає.",
+        "Baja médica — офіційний лікарняний на кілька днів, а justificante — коротка довідка про відвідування лікаря.",
+        "Justificante потрібен лише для аптеки.",
+        "Baja médica видає фармацевт без лікаря."
+      ],
+      "answer": 1,
+      "why": "<code>La baja médica</code> відкриває офіційний лікарняний, тоді як <code>el justificante médico</code> підтверджує сам факт візиту."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Сантандері: Консультація у лікаря та план лікування",
+    "prompt": "<p>Напишіть реалістичний міні-діалог на прийомі в іспанського лікаря (8 реплік) або розповідь про свій візит до лікаря (7–9 речень):</p><ol><li>Опишіть тривалість симптомів, використавши <strong>обидві конструкції</strong>: <code>desde hace…</code> і <code>llevar + час + gerundio</code> (або <code>sin + infinitivo</code>).</li><li>Додайте реакцію лікаря з <strong>двома стверджувальними</strong> порадами в Imperativo (наприклад, <code>toma, descansa, ponte calor, respira hondo</code>) та <strong>двома заперечними</strong> (<code>no cargues peso, no hagas esfuerzos, no fumes</code>).</li><li>Згадайте <code>receta electrónica</code> або <code>baja médica / justificante médico</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито desde hace + період (із Presente) та llevar + період + gerundio / sin + infinitivo.",
+      "Коректно утворено щонайменше дві стверджувальні та дві заперечні форми Imperativo.",
+      "Природно використано лексику прийому в лікаря (tratamiento, diagnóstico, reposo, inflamación, receta electrónica, baja médica).",
+      "Текст чіткий, реалістичний і відповідає рівню CEFR A2."
+    ]
+  }
+}

@@ -1,0 +1,627 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 65,
+  "objectives": [
+    "Чітко й лаконічно звітувати на щоденній нараді (<code>reunión diaria</code>) за допомогою конструкцій <code>llevar + час + gerundio</code> (тривалість роботи) та <code>acabar de + infinitivo</code> (щойно завершена задача).",
+    "Упевнено вживати 12 ключових термінів іспанських Agile-команд: <code>bloqueo, priorizar, desplegar, entregable, estar atascado en, ir con retraso</code>.",
+    "Формулювати плани спринту й конструктивні висновки на ретроспективі (<code>retrospectiva</code>) без перевантаження англіцизмами.",
+    "Орієнтуватися в культурі ІТ-команд технологічного району 22@ (Побленоу) у Барселоні."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Статус-апдейти за 30 секунд: llevar + gerundio та acabar de + infinitivo",
+      "notes": [
+        "На щоденній нараді (<code>reunión diaria</code> або <code>daily</code>) в іспанських ІТ-командах цінують конкретику. Щоб повідомити, скільки часу ви вже працюєте над задачею чи чекаєте на розблокування, використовуйте пери́фразу <code>llevar + період часу + gerundio</code>: <code>Llevo dos horas revisando el código</code> («Я вже дві години перевіряю код»).",
+        "Для дій, які ви щойно завершили перед самою нарадою, ідеально підходить <code>acabar de + infinitivo</code> у теперішньому часі: <code>Acabo de desplegar los cambios</code> («Я щойно задеплоїв/ла зміни»). Вона звучить набагато природніше, ніж довге пояснення через <code>hace un momento</code>.",
+        "Зверніть увагу на утворення дієприслівника (<code>gerundio</code>): <code>-ar → -ando</code> (<code>priorizando, desplegando</code>), <code>-er / -ir → -iendo</code> (<code>corrigiendo, añadiendo</code>). У дієслів на кшталт <code>pedir → pidiendo</code>, <code>seguir → siguiendo</code> відбувається чергування <code>e → i</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Функція на стендапі",
+            "Форма (yo / nosotros)",
+            "Вимова (IPA es-ES)",
+            "Приклад для reunión diaria"
+          ],
+          "rows": [
+            [
+              "llevar + час + gerundio",
+              "тривала дія дотепер",
+              "llevo / llevamos + -ando/-iendo",
+              "/ˈʎeβo/ · /ʎeˈβamos/",
+              "Llevo tres horas revisando el entregable."
+            ],
+            [
+              "llevar + час + sin + inf.",
+              "скільки часу чогось немає",
+              "llevo / llevamos sin + inf.",
+              "/ˈʎeβo sin/",
+              "Llevamos dos días sin recibir acceso."
+            ],
+            [
+              "acabar de + infinitivo",
+              "щойно завершена задача",
+              "acabo de / acabamos de + inf.",
+              "/aˈkaβo ðe/ · /akaˈβamos ðe/",
+              "Acabo de desplegar la versión en pruebas."
+            ],
+            [
+              "estar atascado/a en",
+              "застрягти на проблемі",
+              "estoy atascado/a en",
+              "/esˈtoj atasˈkaðo en/",
+              "Estoy atascado en la integración de pagos."
+            ],
+            [
+              "ir con retraso",
+              "відставати від графіка",
+              "voy / vamos con retraso",
+              "/ˈβoj kon reˈtɾaso/",
+              "Vamos con retraso en el módulo móvil."
+            ],
+            [
+              "tener un bloqueo",
+              "мати технічний блокер",
+              "tengo / tenemos un bloqueo",
+              "/ˈtenɡo um bloˈkeo/",
+              "Tengo un bloqueo con los permisos de API."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Acabo de desplegar la última actualización en el entorno de pruebas.",
+          "Я щойно розгорнув(ла) останнє оновлення в тестовому середовищі.",
+          "",
+          "/aˈkaβo ðe ðespleˈɣaɾ la ˈultima aktwaliθaˈθjon en el enˈtoɾno ðe ˈpɾweβas/"
+        ],
+        [
+          "Llevo toda la mañana analizando el bloqueo del servicio de correo.",
+          "Я весь ранок аналізую блокування поштового сервісу.",
+          "",
+          "/ˈʎeβo ˈtoða la maˈɲana analiˈθando el bloˈkeo ðel seɾˈβiθjo ðe koˈreo/"
+        ],
+        [
+          "Llevamos dos días esperando la aprobación del cliente para cerrar el entregable.",
+          "Ми вже два дні чекаємо на затвердження клієнта, щоб закрити етап поставки.",
+          "",
+          "/ʎeˈβamos ˈðos ˈðias espeˈɾando la apɾoβaˈθjon del kliˈente ˈpaɾa θeˈraɾ el entɾeˈɣaβle/"
+        ],
+        [
+          "Acabamos de priorizar las tareas críticas del sprint antes de la reunión diaria.",
+          "Ми щойно пріоритезували критичні завдання спринту перед щоденною нарадою.",
+          "",
+          "/akaˈβamos ðe pɾjoɾiˈθaɾ las taˈɾeas ˈkɾitikas ðel esˈpɾint ˈantes ðe la rewˈnjon ˈdjaɾja/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не поєднуйте llevar із прийменником desde!",
+        "body": "Іспанці кажуть <code>Llevo dos horas trabajando</code> (кількість часу), але НІКОЛИ <code>*Llevo desde las nueve trabajando</code>. Якщо вказуєте точку старту, використовуйте <code>Llevo trabajando desde las nueve</code>? Ні, краще <code>Trabajo / Estoy trabajando desde las nueve</code>. Після <code>llevar</code> завжди ставте саме тривалість: <code>dos horas, tres días, una semana</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Ритмічна щоденна синхронізація Agile-команди в Барселоні: фокус на прогресі та блокерах.",
+        "altText": "Ілюстрація до уроку про Agile-стендапи та ретроспективи іспанською мовою"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Стендап, планування спринту й ретроспектива: структура розмови",
+      "notes": [
+        "Типова <code>reunión diaria</code> триває 10–15 хвилин і будується навколо трьох блоків: 1) що зроблено (<code>Ayer terminé… / Acabo de…</code>); 2) фокус на сьогодні (<code>Hoy voy a centrarme en…</code>); 3) перешкоди (<code>Estoy atascado/a en… / Necesito ayuda para desbloquear…</code>).",
+        "Під час планування спринту (<code>planificación del sprint</code>) команда узгоджує обсяг робіт (<code>estimación</code>) і вирішує, що потрібно <code>priorizar</code>, а що перенести (<code>posponer para el próximo sprint</code>), якщо команда <code>va con retraso</code>.",
+        "На ретроспективі (<code>retrospectiva</code>) важливо говорити про процеси, а не звинувачувати колег. Використовуйте конструктивні формули: <code>Lo que ha funcionado bien es…</code> («Добре спрацювало те, що…») та <code>De cara al próximo sprint, podríamos mejorar…</code> («На наступний спринт ми могли б покращити…»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап Agile",
+            "Ключова фраза (ES)",
+            "Український відповідник (UK)"
+          ],
+          "rows": [
+            [
+              "Стендап — прогрес",
+              "Acabo de cerrar la tarea y paso a revisar las pruebas.",
+              "Я щойно закрив(ла) задачу і переходжу до перевірки тестів."
+            ],
+            [
+              "Стендап — блокер",
+              "Estoy atascado en este punto; ¿lo vemos luego cinco minutos?",
+              "Я застряг(ла) на цьому моменті; подивимося разом потім за п’ять хвилин?"
+            ],
+            [
+              "Планування",
+              "Si vamos con retraso, conviene priorizar el entregable clave.",
+              "Якщо ми відстаємо від графіка, варто пріоритезувати ключовий результат."
+            ],
+            [
+              "Ретроспектива (+)",
+              "Lo que mejor ha funcionado ha sido la comunicación diaria.",
+              "Найкраще спрацювала щоденна комунікація."
+            ],
+            [
+              "Ретроспектива (Δ)",
+              "Para el próximo sprint debemos afinar mejor las estimaciones.",
+              "На наступний спринт нам слід точніше робити оцінки часу."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si vamos con retraso, propongo priorizar el entregable del viernes y posponer los ajustes menores.",
+          "Якщо ми відстаємо від графіка, пропоную пріоритезувати результат на п’ятницю і відкласти дрібні правки.",
+          "",
+          "/si ˈβamos kon reˈtɾaso pɾoˈponɡo pɾjoɾiˈθaɾ el entɾeˈɣaβle ðel ˈβjeɾnes i pospoˈneɾ los aˈxustes meˈnoɾes/"
+        ],
+        [
+          "¿Alguien puede echarme una mano después de la reunión diaria para desbloquear el despliegue?",
+          "Чи може хтось допомогти мені після щоденної наради розблокувати розгортання?",
+          "",
+          "/ˈalɣjem ˈpweðe eˈtʃaɾme ˈuna ˈmano ðesˈpwes de la rewˈnjon ˈdjaɾja ˈpaɾa ðesβlokeˈaɾ el desˈpljeɣe/"
+        ],
+        [
+          "En la retrospectiva acordamos limitar las reuniones para proteger el tiempo de foco.",
+          "На ретроспективі ми домовилися обмежити наради, щоб захистити час для зосередженої роботи.",
+          "",
+          "/en la retɾospekˈtiβa akoɾˈðamos limiˈtaɾ las rewˈnjones ˈpaɾa pɾoteˈxeɾ el ˈtjempo ðe ˈfoko/"
+        ],
+        [
+          "Nuestra estimación inicial era optimista; por eso el sprint ha sido más ajustado.",
+          "Наша початкова оцінка була оптимістичною; тому спринт виявився більш напруженим.",
+          "",
+          "/ˈnwestɾa estimaˈθjon iniˈθjal ˈeɾa optiˈmista | poɾ ˈeso el esˈpɾint ˈa ˈsiðo ˈmas axusˈtaðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Живий іспанський вираз для швидкої допомоги",
+        "body": "В Іспанії на стендапах дуже часто звучить дружнє <code>¿Lo vemos luego?</code> («Подивимося разом потім?») та <code>¿Me puedes echar una mano?</code> («Можеш мені підсобити?»). Це допомагає не затягувати <code>reunión diaria</code> технічними деталями."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів для Agile-команд",
+      "notes": [
+        "В іспанських технологічних компаніях поруч із міжнародними термінами (<code>sprint, backlog</code>) активно використовують природні іспанські слова: <code>desplegar, bloqueo, entregable, reunión diaria</code>.",
+        "Звертайте увагу на кастильську вимову <code>/θ/</code> у <code>priorizar</code>, <code>estimación</code> та дзвінке міжголосне <code>/ð/</code> у <code>atascado</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la reunión diaria",
+              "щоденна нарада, стендап",
+              "ім. фр. жін.",
+              "/la rewˈnjon ˈdjaɾja/",
+              "La reunión diaria empieza a las nueve y media."
+            ],
+            [
+              "el bloqueo",
+              "блокер, перешкода",
+              "ім. чол.",
+              "/el bloˈkeo/",
+              "Hoy no tengo ningún bloqueo en mis tareas."
+            ],
+            [
+              "priorizar",
+              "пріоритезувати",
+              "дієсл. (-ar)",
+              "/pɾjoɾiˈθaɾ/",
+              "Debemos priorizar la seguridad antes del lanzamiento."
+            ],
+            [
+              "desplegar",
+              "розгортати (деплоїти)",
+              "дієсл. (-ar)",
+              "/despleˈɣaɾ/",
+              "Vamos a desplegar la nueva función esta tarde."
+            ],
+            [
+              "el entregable",
+              "результат етапу, артефакт здачі",
+              "ім. чол.",
+              "/el entɾeˈɣaβle/",
+              "El entregable estará listo antes del jueves."
+            ],
+            [
+              "estar atascado/a en",
+              "застрягти на чомусь",
+              "дієсл. фр.",
+              "/esˈtaɾ atasˈkaðo en/",
+              "Estoy atascada en una consulta de base de datos."
+            ],
+            [
+              "ir con retraso",
+              "відставати від графіка",
+              "дієсл. фр.",
+              "/ˈiɾ kon reˈtɾaso/",
+              "Vamos con retraso porque cambió el alcance."
+            ],
+            [
+              "la retrospectiva",
+              "ретроспектива спринту",
+              "ім. жін.",
+              "/la retɾospekˈtiβa/",
+              "En la retrospectiva proponemos mejoras concretas."
+            ],
+            [
+              "desbloquear",
+              "розблокувати",
+              "дієсл. (-ar)",
+              "/desβlokeˈaɾ/",
+              "Necesitamos desbloquear este ticket hoy mismo."
+            ],
+            [
+              "la estimación",
+              "оцінка (часу / складності)",
+              "ім. жін.",
+              "/la estimaˈθjon/",
+              "La estimación de esta historia es de tres puntos."
+            ],
+            [
+              "el entorno de pruebas",
+              "тестове середовище (staging)",
+              "ім. фр. чол.",
+              "/el enˈtoɾno ðe ˈpɾweβas/",
+              "Todo funciona bien en el entorno de pruebas."
+            ],
+            [
+              "echar una mano",
+              "допомогти, підсобити",
+              "дієсл. фр.",
+              "/eˈtʃaɾ ˈuna ˈmano/",
+              "¿Puedes echarme una mano con la migración?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El entregable ya está validado en el entorno de pruebas y listo para producción.",
+          "Результати етапу вже перевірені в тестовому середовищі й готові до продакшну.",
+          "",
+          "/el entɾeˈɣaβle ˈʝa esˈta βaliˈðaðo en el enˈtoɾno ðe ˈpɾweβas i ˈlisto ˈpaɾa pɾoðukˈθjon/"
+        ],
+        [
+          "Estoy atascada en los permisos de red; ¿puedes echarme una mano diez minutos?",
+          "Я застрягла на мережевих дозволах; можеш допомогти мені десять хвилин?",
+          "",
+          "/esˈtoj atasˈkaða en los peɾˈmisos de ˈreð | ˈpweðes eˈtʃaɾme ˈuna ˈmano ˈðjeθ miˈnutos/"
+        ],
+        [
+          "Tras desbloquear la incidencia, podremos desplegar sin retraso mañana por la mañana.",
+          "Після розблокування проблеми ми зможемо розгорнути реліз без затримки завтра вранці.",
+          "",
+          "/ˈtɾas desβlokeˈaɾ la inθiˈðenθja poˈðɾemos despleˈɣaɾ sin reˈtɾaso maˈɲana poɾ la maˈɲana/"
+        ],
+        [
+          "En la planificación del sprint ajustamos la estimación para evitar ir con retraso.",
+          "На плануванні спринту ми скоригували оцінку, щоб уникнути відставання від графіка.",
+          "",
+          "/en la planifikaˈθjon del esˈpɾint axusˈtamos la estimaˈθjon ˈpaɾa eβiˈtaɾ ˈiɾ kon reˈtɾaso/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "desplegar замість англіцизму «deployar»",
+        "body": "У розмовній мові програмістів трапляється сленг <code>deployar</code>, але в офіційній комунікації, документації та на презентаціях для менеджменту завжди краще вживати чисте іспанське дієслово <code>desplegar</code> (іменник: <code>el despliegue</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Щоденна нарада в продуктовій команді району 22@ (Барселона)",
+      "notes": [
+        "Марта (Scrum Master), Хаві (розробник) та Олена (QA-інженерка) проводять коротку ранкову <code>reunión diaria</code> у барселонському офісі. Зверніть увагу на <code>acabar de</code>, <code>llevar + gerundio</code> та опис блокерів."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Buenos días! Empezamos la reunión diaria. Javi, ¿cómo va el entregable del panel de facturación?",
+          "translation": "Доброго ранку! Починаємо щоденну нараду. Хаві, як просувається результат етапу з панеллю виставлення рахунків?",
+          "note": "Природний початок стендапа: <code>reunión diaria</code> + <code>entregable</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Hola a todos. Acabo de desplegar los últimos cambios en el entorno de pruebas y los tests automáticos han pasado.",
+          "translation": "Привіт усім. Я щойно розгорнув останні зміни в тестовому середовищі, і автотести пройшли успішно.",
+          "note": "<code>Acabo de desplegar</code> — щойно виконана дія."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Genial! ¿Tienes algún bloqueo para hoy?",
+          "translation": "Чудово! Чи є в тебе якісь блокери на сьогодні?",
+          "note": "Пряме запитання про <code>bloqueo</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Sí, llevo casi dos horas atascado en la exportación a PDF porque falta una clave del proveedor. Me preocupa ir con retraso.",
+          "translation": "Так, я вже майже дві години застряг на експорті в PDF, бо бракує ключа від провайдера. Хвилююся, що відставатимемо від графіка.",
+          "note": "<code>llevar + тривалість</code> + <code>atascado en</code> + <code>ir con retraso</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Yo te puedo echar una mano justo después de la llamada. Llevo toda la semana probando esa integración y tengo las credenciales de pruebas.",
+          "translation": "Я можу допомогти тобі одразу після дзвінка. Я весь тиждень тестую цю інтеграцію і маю тестові доступи.",
+          "note": "<code>echar una mano</code> + <code>llevo toda la semana probando</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfecto, así lo desbloqueamos hoy mismo. Olena, ¿qué vamos a priorizar en tus pruebas antes de la retrospectiva del viernes?",
+          "translation": "Ідеально, так ми розблокуємо це вже сьогодні. Олено, що ми пріоритезуємо у твоєму тестуванні перед п’ятничною ретроспективою?",
+          "note": "<code>desbloquear</code> + <code>priorizar</code> + <code>retrospectiva</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Hoy voy a validar el flujo de pago completo; además, en la retrospectiva quiero comentar cómo mejorar nuestras estimaciones.",
+          "translation": "Сьогодні я перевірю повний сценарій оплати; крім того, на ретроспективі хочу обговорити, як покращити наші оцінки часу.",
+          "note": "Фокус на сьогодні + конструктивна тема для <code>retrospectiva</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Технологічний район 22@ у Барселоні",
+        "body": "Барселонський квартал <code>22@</code> у Побленоу (колишня промислова зона) — один із найдинамічніших стартап- і R&D-хабів Європи. Робоча культура тут відкрита й неформальна: у командах зазвичай спілкуються на «ти» (<code>tuteo</code>), навіть із керівниками, а ранкові стендапи часто починаються о 9:30–10:00 після короткого <code>café con leche</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la reunión diaria",
+      "el bloqueo",
+      "priorizar",
+      "desplegar",
+      "el entregable",
+      "estar atascado/a en",
+      "ir con retraso",
+      "la retrospectiva",
+      "desbloquear",
+      "la estimación",
+      "llevar + gerundio",
+      "acabar de + infinitivo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Ahora mismo ___ la nueva versión en el entorno de pruebas. (yo, acabar de + desplegar)",
+        "solution": "acabo de desplegar",
+        "accepted": [
+          "acabo de desplegar"
+        ],
+        "hint": "Використайте <code>acabar de + infinitivo</code> у 1-й особі однини теперішнього часу.",
+        "explanation": "<code>Acabo de desplegar</code> точно передає дію, щойно виконану перед стендапом."
+      },
+      {
+        "prompt": "Llevo toda la mañana ___ el bloqueo del servicio de pagos. (investigar — gerundio)",
+        "solution": "investigando",
+        "accepted": [
+          "investigando"
+        ],
+        "hint": "Дієслова на <code>-ar</code> утворюють <code>gerundio</code> із закінченням <code>-ando</code>.",
+        "explanation": "Конструкція <code>llevar + час + gerundio</code> вимагає форми <code>investigando</code>."
+      },
+      {
+        "prompt": "Hoy ___ en la configuración del calendario y necesito ayuda. (yo, estar atascado)",
+        "solution": "estoy atascado",
+        "accepted": [
+          "estoy atascado",
+          "estoy atascada"
+        ],
+        "hint": "Фраза для опису блокера: <code>estar atascado/a en</code>.",
+        "explanation": "<code>Estoy atascado/a en</code> — природний спосіб повідомити про затримку на задачі."
+      },
+      {
+        "prompt": "Por un cambio de última hora, el equipo ___ en este sprint. (ir con retraso — presente)",
+        "solution": "va con retraso",
+        "accepted": [
+          "va con retraso"
+        ],
+        "hint": "<code>el equipo</code> узгоджується з 3-ю особою однини дієслова <code>ir</code>.",
+        "explanation": "<code>El equipo va con retraso</code> («команда відстає від графіка»)."
+      },
+      {
+        "prompt": "Antes de cerrar la planificación, debemos ___ los entregables más críticos. (дієслово: «пріоритезувати»)",
+        "solution": "priorizar",
+        "accepted": [
+          "priorizar"
+        ],
+        "hint": "Інфінітив після <code>debemos</code> (закінчується на <code>-zar</code>).",
+        "explanation": "<code>Priorizar</code> — базове дієслово для планування спринту."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я щойно розгорнув(ла) зміни в тестовому середовищі.",
+        "solution": "Acabo de desplegar los cambios en el entorno de pruebas.",
+        "accepted": [
+          "Acabo de desplegar los cambios en el entorno de pruebas."
+        ],
+        "hint": "<code>acabar de desplegar</code> + <code>en el entorno de pruebas</code>.",
+        "explanation": "<code>Acabo de + infinitivo</code> природно передає щойно виконану дію."
+      },
+      {
+        "prompt": "Ми вже два дні працюємо над цим результатом етапу.",
+        "solution": "Llevamos dos días trabajando en este entregable.",
+        "accepted": [
+          "Llevamos dos días trabajando en este entregable."
+        ],
+        "hint": "<code>llevar + тривалість + gerundio</code> + <code>en este entregable</code>.",
+        "explanation": "Конструкція <code>llevamos dos días trabajando</code> показує тривалість роботи до теперішнього моменту."
+      },
+      {
+        "prompt": "У мене є блокер, і я застряг(ла) на інтеграції.",
+        "solution": "Tengo un bloqueo y estoy atascado en la integración.",
+        "accepted": [
+          "Tengo un bloqueo y estoy atascado en la integración.",
+          "Tengo un bloqueo y estoy atascada en la integración."
+        ],
+        "hint": "<code>tener un bloqueo</code> + <code>estar atascado/a en</code>.",
+        "explanation": "Чітке формулювання перешкоди під час <code>reunión diaria</code>."
+      },
+      {
+        "prompt": "Якщо ми відстаємо від графіка, потрібно пріоритезувати головні завдання.",
+        "solution": "Si vamos con retraso, hay que priorizar las tareas principales.",
+        "accepted": [
+          "Si vamos con retraso, hay que priorizar las tareas principales.",
+          "Si vamos con retraso, debemos priorizar las tareas principales.",
+          "Si vamos con retraso, necesitamos priorizar las tareas principales."
+        ],
+        "hint": "<code>ir con retraso</code> + <code>priorizar</code>.",
+        "explanation": "Типова фраза під час планування спринту для збереження термінів."
+      },
+      {
+        "prompt": "На ретроспективі ми хочемо покращити наші оцінки часу.",
+        "solution": "En la retrospectiva queremos mejorar nuestras estimaciones.",
+        "accepted": [
+          "En la retrospectiva queremos mejorar nuestras estimaciones."
+        ],
+        "hint": "<code>en la retrospectiva</code> + <code>mejorar nuestras estimaciones</code>.",
+        "explanation": "Конструктивний підсумок спринту з акцентом на процесі."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули для щоденної наради (reunión diaria)",
+      "items": [
+        {
+          "term": "acabar de + infinitivo",
+          "meaning": "щойно щось зробити (Acabo de desplegar)"
+        },
+        {
+          "term": "llevar + час + gerundio",
+          "meaning": "працювати над чимось уже певний час (Llevo dos horas revisando)"
+        },
+        {
+          "term": "estar atascado/a en",
+          "meaning": "застрягти на задачі або помилці"
+        },
+        {
+          "term": "ir con retraso",
+          "meaning": "відставати від графіка"
+        },
+        {
+          "term": "echar una mano / desbloquear",
+          "meaning": "допомогти / розблокувати задачу"
+        }
+      ]
+    },
+    {
+      "title": "Ключові терміни спринту та ретроспективи",
+      "items": [
+        {
+          "term": "la reunión diaria / la retrospectiva",
+          "meaning": "щоденний стендап / ретроспектива"
+        },
+        {
+          "term": "el bloqueo",
+          "meaning": "перешкода, блокер"
+        },
+        {
+          "term": "priorizar",
+          "meaning": "визначати пріоритети"
+        },
+        {
+          "term": "desplegar / el entorno de pruebas",
+          "meaning": "розгортати реліз / тестове середовище"
+        },
+        {
+          "term": "el entregable / la estimación",
+          "meaning": "результат етапу / оцінка трудомісткості"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення граматично ПРАВИЛЬНО описує, що ви вже три години працюєте над задачею?",
+      "options": [
+        "Llevo desde tres horas trabajando en la tarea.",
+        "Llevo tres horas trabajando en la tarea.",
+        "Acabo tres horas trabajando en la tarea.",
+        "Llevo tres horas trabajar en la tarea."
+      ],
+      "answer": 1,
+      "why": "Конструкція <code>llevar + період часу + gerundio</code> вживається без <code>desde</code> і завжди з <code>gerundio</code>: <code>Llevo tres horas trabajando</code>."
+    },
+    {
+      "prompt": "Як найприродніше сказати на стендапі «Я щойно розгорнув(ла) оновлення»?",
+      "options": [
+        "Acabo de desplegar la actualización.",
+        "Acabo desplegando la actualización.",
+        "Llevo de desplegar la actualización.",
+        "Voy a desplegar la actualización ayer."
+      ],
+      "answer": 0,
+      "why": "Для щойно завершеної дії використовуємо <code>acabar de + infinitivo</code>: <code>Acabo de desplegar</code>."
+    },
+    {
+      "prompt": "Що означає вираз «ir con retraso» у контексті спринту?",
+      "options": [
+        "Завершити роботу раніше терміну",
+        "Відставати від графіка",
+        "Повністю скасувати проєкт",
+        "Почати нову ретроспективу"
+      ],
+      "answer": 1,
+      "why": "<code>Ir con retraso</code> означає «відставати від запланованого графіка / термінів»."
+    },
+    {
+      "prompt": "Оберіть найкращий варіант, щоб лаконічно повідомити про блокер на нараді:",
+      "options": [
+        "Estoy atascado en la integración de pagos; ¿lo vemos luego?",
+        "Estoy desplegado en la integración de pagos.",
+        "Tengo un entregable con retraso ayer.",
+        "Acabo de bloquear toda la reunión."
+      ],
+      "answer": 0,
+      "why": "<code>Estar atascado/a en</code> + пропозиція обговорити деталі після стендапа (<code>¿lo vemos luego?</code>) — золотий стандарт Agile-комунікації."
+    },
+    {
+      "prompt": "Яке іспанське слово позначає конкретний готовий результат етапу або спринту?",
+      "options": [
+        "el bloqueo",
+        "el entregable",
+        "la retrospectiva",
+        "el retraso"
+      ],
+      "answer": 1,
+      "why": "<code>El entregable</code> — це погоджений результат (функція, документ, збірка), який команда здає наприкінці етапу."
+    }
+  ],
+  "mission": {
+    "title": "Мій апдейт на reunión diaria в Барселоні",
+    "prompt": "<p>Підготуйте стислий усний або письмовий апдейт (6–8 речень) для ранкової <code>reunión diaria</code> у продуктовій команді Барселони:</p><ol><li><strong>Щойно завершене:</strong> повідомте 1–2 результати через <code>acabar de + infinitivo</code> (наприклад, <code>desplegar</code> або закрити <code>entregable</code>).</li><li><strong>У роботі зараз і блокер:</strong> вкажіть тривалість поточної задачі через <code>llevar + час + gerundio</code>, назвіть один <code>bloqueo</code> через <code>estar atascado/a en</code> і попросіть <code>echar una mano</code>.</li><li><strong>Пріоритет і ретроспектива:</strong> запропонуйте, що <code>priorizar</code>, щоб не <code>ir con retraso</code>, і додайте 1 коротку ідею для <code>retrospectiva</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито обидві конструкції: acabar de + infinitivo та llevar + період часу + gerundio (без desde).",
+      "Використано щонайменше 5 термінів уроку (reunión diaria, bloqueo, priorizar, desplegar, entregable, estar atascado en, ir con retraso).",
+      "Апдейт лаконічний, структурований і містить конструктивну пропозицію для команди."
+    ]
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 65,
+  "objectives": [
+    "Understand the essentials of driving in Spain: exchanging a driver's license at the <code>DGT</code> (<code>canje de carné</code>), buying a used car (<code>transferencia</code>), car insurance (<code>seguro a terceros / a todo riesgo</code>), and the <code>ITV</code> inspection.",
+    "Distinguish impersonal general rules with an infinitive (<code>hay que + infinitivo</code>, <code>es obligatorio + infinitivo</code>) from subject-specific obligations in the <code>Presente de Subjuntivo</code> (<code>es obligatorio que / es necesario que + Subjuntivo</code>).",
+    "Ask clear, practical questions at a <code>Tráfico (DGT)</code> office, car dealership, or <code>ITV</code> inspection station in Spain."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Road Rules & Obligations: Hay que + Infinitivo vs Es obligatorio que + Subjuntivo",
+      "notes": [
+        "When stating a <mark>general rule for everyone</mark> without naming a specific subject, Spanish uses an impersonal expression + <strong>infinitive</strong>: <code>Hay que llevar el seguro en vigor</code> ('You have to have valid insurance'), <code>Es obligatorio pasar la ITV</code> ('It is mandatory to pass the ITV').",
+        "As soon as a <mark>specific subject</mark> appears after <code>que</code> (the driver, buyer, seller, or vehicle), expressions of obligation and necessity (<code>es obligatorio que, es necesario que, es imprescindible que, hace falta que</code>) trigger the <strong>Presente de Subjuntivo</strong>!",
+        "Compare: <code>Es obligatorio <strong>tener</strong> el permiso en regla</code> (general rule for everyone) vs <code>Es obligatorio que el coche <strong>tenga</strong> la pegatina medioambiental</code> (specific subject: the car → <code>Subjuntivo</code>).",
+        "Keep key irregular subjunctive stems ready for driving topics: <code>tener → tenga</code>, <code>hacer → haga</code>, <code>traer → traiga</code>, <code>estar → esté</code>, <code>ir → vaya</code>, <code>pagar → pague</code> (<code>g → gu</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "When to Use It",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "hay que + infinitivo",
+              "General practical rule (no specific subject)",
+              "Hay que pedir cita previa en la DGT.",
+              "You have to book an appointment at the DGT."
+            ],
+            [
+              "es obligatorio + infinitivo",
+              "Legal requirement in general",
+              "Es obligatorio contratar un seguro a terceros.",
+              "It is mandatory to take out third-party insurance."
+            ],
+            [
+              "es obligatorio que + Subjuntivo",
+              "Legal rule for a specific person or vehicle",
+              "Es obligatorio que el vehículo pase la ITV a tiempo.",
+              "It is mandatory for the vehicle to pass the ITV on time."
+            ],
+            [
+              "es necesario que + Subjuntivo",
+              "Required step in a transaction",
+              "Es necesario que el vendedor firme el contrato de compraventa.",
+              "The seller needs to sign the sales contract."
+            ],
+            [
+              "hace falta que + Subjuntivo",
+              "Natural everyday requirement in Spain",
+              "Hace falta que traigas el informe psicotécnico.",
+              "You need to bring the driver medical certificate."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Para conducir en Madrid, hay que comprobar si tu coche puede entrar en la Zona de Bajas Emisiones.",
+          "To drive in Madrid, you have to check whether your car is allowed into the Low Emission Zone.",
+          "",
+          "/ˈpaɾa konduˈθiɾ em maˈðɾið ˈaj ke komˈpɾoβaɾ si tu ˈkotʃe ˈpweðe enˈtɾaɾ en la ˈθona ðe ˈβaxas emiˈsjones/"
+        ],
+        [
+          "Es obligatorio que el coche tenga la ITV en vigor y un seguro mínimo a terceros.",
+          "The car is required to have a valid ITV inspection and at least third-party insurance.",
+          "",
+          "/ˈes oβliɣaˈtoɾjo ke el ˈkotʃe ˈteŋɡa la i te ˈuβe em biˈɣoɾ i un seˈɣuɾo ˈminimo a teɾˈθeɾos/"
+        ],
+        [
+          "Es imprescindible que hagas la transferencia en la DGT dentro de treinta días tras la compra.",
+          "It is essential that you complete the ownership transfer at the DGT within thirty days of purchase.",
+          "",
+          "/ˈes impɾesθinˈdiβle ke ˈaɣas la tɾansfeˈɾenθja en la ðe xe ˈte ˈdentɾo ðe ˈtɾejnta ˈðias tɾas la ˈkompɾa/"
+        ],
+        [
+          "Hace falta que el comprador pague el impuesto de transmisiones antes del cambio de titularidad.",
+          "The buyer needs to pay the vehicle transfer tax before changing ownership.",
+          "",
+          "/ˈaθe ˈfalta ke el kompɾaˈðoɾ ˈpaɣe el imˈpwesto ðe tɾansmiˈsjones ˈantes ðel ˈkambjo ðe titulaɾiˈðað/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'Hay que' NEVER Takes 'que + Subjuntivo'!",
+        "body": "After <code>hay que</code>, always use an <strong>infinitive only</strong> (<code>Hay que renovar el carné</code>). Whenever you name a specific person or thing, switch to <code>Es necesario que…</code>, <code>Es obligatorio que…</code>, or <code>Hace falta que… + Subjuntivo</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Mobility and driving rules in Spain: DGT procedures, insurance, and low-emission zones.",
+        "altText": "Illustration for driving in Spain, DGT license exchange, and buying a car"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "DGT License Exchange, Buying a Used Car & the ITV Inspection",
+      "notes": [
+        "<strong>Canje de carné de conducir (DGT license exchange):</strong> once you become a resident in Spain, licenses from countries with a bilateral agreement can be exchanged at the <code>Dirección General de Tráfico (DGT)</code> without retaking driving school—book a <code>cita previa</code>, pass a quick <code>informe de aptitud psicofísica</code> (driver medical check), and pay the official fee (<code>tasa</code>).",
+        "<strong>Buying a used car (coche de segunda mano):</strong> before paying, request an official <code>informe del vehículo</code> from the DGT to check for unpaid fines or liens (<code>cargas</code>). After signing the <code>contrato de compraventa</code>, complete the <code>transferencia</code> (ownership transfer at the DGT) online or via a <code>gestoría</code>.",
+        "<strong>Car insurance (el seguro):</strong> every vehicle in Spain must be insured even while parked. The legal minimum is <code>seguro a terceros</code> (third-party liability); <code>a terceros ampliado</code> adds glass, theft, and fire; and <code>seguro a todo riesgo</code> is comprehensive coverage (<code>con franquicia</code> with excess, or without).",
+        "<strong>ITV (Inspección Técnica de Vehículos):</strong> Spain's mandatory roadworthiness test. New passenger cars take their first <code>ITV</code> at 4 years, then every 2 years until age 10, and annually after 10 years. Passing earns you a dated windscreen sticker (<code>pegatina</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Procedure",
+            "Key Agency / Terms (ES)",
+            "What Matters in Spain"
+          ],
+          "rows": [
+            [
+              "License exchange",
+              "DGT · canje de carné · psicotécnico",
+              "Usually completed within 6 months of residency if your country has an exchange agreement."
+            ],
+            [
+              "Buying a used car",
+              "contrato de compraventa · transferencia",
+              "Pull a DGT history report first, then register the ownership transfer within 30 days."
+            ],
+            [
+              "Mandatory insurance",
+              "seguro a terceros / a todo riesgo",
+              "Minimum third-party coverage is required from day one; check whether roadside towing (grúa) is included."
+            ],
+            [
+              "Inspection & eco-label",
+              "ITV · etiqueta medioambiental",
+              "Place the ITV sticker in the top-right corner of the windshield; eco-labels (0, ECO, C, B) regulate city centers."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes de comprar un coche de segunda mano, hay que pedir el informe oficial en la DGT.",
+          "Before buying a used car, you should request the official vehicle report from the DGT.",
+          "",
+          "/ˈantes ðe komˈpɾaɾ uŋ ˈkotʃe ðe seˈɣunda ˈmano ˈaj ke peˈðiɾ el imˈfoɾme ofiˈθjal en la ðe xe ˈte/"
+        ],
+        [
+          "He pedido cita para el canje del carné y ya tengo el certificado psicotécnico.",
+          "I booked an appointment for my license exchange and already have the driver medical certificate.",
+          "",
+          "/ˈe peˈðiðo ˈθita ˈpaɾa el ˈkaŋxe ðel kaɾˈne i ˈʝa ˈteŋɡo el θeɾtifiˈkaðo sikoˈteɣniko/"
+        ],
+        [
+          "Ayer pasé la ITV sin ningún fallo y me dieron la pegatina para los próximos dos años.",
+          "Yesterday I passed the ITV without a single issue and got the sticker for the next two years.",
+          "",
+          "/aˈʝeɾ paˈse la i te ˈuβe siŋ niŋˈɡuɱ ˈfaʎo i me ˈðjeɾon la peɣaˈtina ˈpaɾa los ˈpɾoɣsimos ˈðos ˈaɲos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The 'miDGT' App: Your Digital License & Car Papers",
+        "body": "Spain's official <code>miDGT</code> app (accessed via <code>Cl@ve</code>) stores your digital driver's license, vehicle registration (<code>permiso de circulación</code>), next <code>ITV</code> date, and license points (<code>puntos del carné</code>) on your phone—and carries full legal validity anywhere inside Spain!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Key Terms for Driving, DGT, Insurance & ITV",
+      "notes": [
+        "Learn Spain's everyday automotive vocabulary so you can handle license exchanges, used-car purchases, and inspections smoothly.",
+        "Notice Peninsular <code>/θ/</code> in <code>circulación, transferencia, terceros</code> and <code>/x/</code> in <code>canje, gestoría</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el carné de conducir",
+              "driver's license",
+              "noun (m.)",
+              "/el kaɾˈne ðe konduˈθiɾ/",
+              "Es obligatorio llevar el carné de conducir encima."
+            ],
+            [
+              "el canje de carné",
+              "driver's license exchange",
+              "noun (m.)",
+              "/el ˈkaŋxe ðe kaɾˈne/",
+              "El canje de carné se tramita en la DGT."
+            ],
+            [
+              "la DGT (Tráfico)",
+              "Spanish Traffic Authority",
+              "abbr. (f.)",
+              "/la ðe xe ˈte/",
+              "Tengo cita en la DGT el jueves por la mañana."
+            ],
+            [
+              "el psicotécnico",
+              "driver medical & vision check",
+              "noun (m.)",
+              "/el sikoˈteɣniko/",
+              "Me hice el psicotécnico en un centro médico del barrio."
+            ],
+            [
+              "el coche de segunda mano",
+              "used / second-hand car",
+              "noun (m.)",
+              "/el ˈkotʃe ðe seˈɣunda ˈmano/",
+              "Compramos un coche de segunda mano en Madrid."
+            ],
+            [
+              "la transferencia",
+              "vehicle ownership transfer",
+              "noun (f.)",
+              "/la tɾansfeˈɾenθja/",
+              "La gestoría se encargó de toda la transferencia."
+            ],
+            [
+              "el permiso de circulación",
+              "vehicle registration document",
+              "noun (m.)",
+              "/el peɾˈmiso ðe θiɾkulaˈθjon/",
+              "El nuevo permiso de circulación llegó por correo."
+            ],
+            [
+              "el seguro a terceros",
+              "third-party liability insurance",
+              "noun (m.)",
+              "/el seˈɣuɾo a teɾˈθeɾos/",
+              "Como mínimo hay que contratar un seguro a terceros."
+            ],
+            [
+              "el seguro a todo riesgo",
+              "comprehensive car insurance",
+              "noun (m.)",
+              "/el seˈɣuɾo a ˈtoðo ˈrjesɣo/",
+              "Para un coche nuevo conviene un seguro a todo riesgo."
+            ],
+            [
+              "la ITV",
+              "mandatory vehicle inspection",
+              "abbr. (f.)",
+              "/la i te ˈuβe/",
+              "Mi coche tiene que pasar la ITV en octubre."
+            ],
+            [
+              "la multa",
+              "fine / traffic ticket",
+              "noun (f.)",
+              "/la ˈmulta/",
+              "Si pagas la multa en veinte días tienes un descuento."
+            ],
+            [
+              "la pegatina medioambiental",
+              "environmental emissions sticker",
+              "noun (f.)",
+              "/la peɣaˈtina meðjoambjenˈtal/",
+              "En el centro de Madrid piden pegatina medioambiental."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Prefieres contratar un seguro a terceros ampliado o a todo riesgo con franquicia?",
+          "Do you prefer extended third-party insurance or comprehensive coverage with a deductible?",
+          "",
+          "/pɾeˈfjeɾes kontɾaˈtaɾ un seˈɣuɾo a teɾˈθeɾos ampliˈaðo o a ˈtoðo ˈrjesɣo koɱ fɾaŋˈkiθja/"
+        ],
+        [
+          "Es necesario que el vendedor entregue el permiso de circulación y la ficha técnica del coche.",
+          "The seller needs to hand over the registration document and technical inspection card.",
+          "",
+          "/ˈes neθeˈsaɾjo ke el bendeˈðoɾ enˈtɾeɣe el peɾˈmiso ðe θiɾkulaˈθjon i la ˈfitʃa ˈteɣnika ðel ˈkotʃe/"
+        ],
+        [
+          "Con el sistema de carné por puntos, una multa grave puede quitarte hasta seis puntos.",
+          "Under Spain's points-based license system, a serious fine can deduct up to six points.",
+          "",
+          "/kon el sisˈtema ðe kaɾˈne poɾ ˈpuntos ˈuna ˈmulta ˈɣɾaβe ˈpweðe kiˈtaɾte ˈasta ˈsejs ˈpuntos/"
+        ],
+        [
+          "En Correos puedes comprar la pegatina medioambiental por cinco euros presentando la documentación.",
+          "At Correos post offices you can buy the emissions sticker for five euros with your car papers.",
+          "",
+          "/eŋ koˈreos ˈpweðes komˈpɾaɾ la peɣaˈtina meðjoambjenˈtal poɾ ˈθiŋko ˈewɾos pɾesenˈtando la ðokumentaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spanish Fine Rule: 'Pronto pago' (-50%)",
+        "body": "If you receive a <code>DGT</code> traffic fine (<code>una multa de tráfico</code>) and do not contest it, paying within 20 calendar days (<code>pronto pago</code>) automatically gives you a <strong>50% discount</strong>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Buying a Used Car & Asking About DGT Rules in Madrid",
+      "notes": [
+        "Dmytro is buying his first used car in Madrid and checks everything with dealership advisor Marta—from the <code>transferencia</code> and insurance to the <code>ITV</code> and his license exchange."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dmytro",
+          "target": "Hola, Marta. Me gusta mucho este coche híbrido de segunda mano. ¿Tiene la etiqueta ECO y la ITV al día?",
+          "translation": "Hi Marta. I really like this used hybrid car. Does it have the ECO sticker and an up-to-date ITV?",
+          "note": "In Madrid, an <code>ECO</code> label gives city-center access and parking discounts."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, tiene etiqueta ECO y pasó la ITV el mes pasado, así que no tendrás que volver hasta dentro de dos años.",
+          "translation": "Yes, it has the ECO label and passed its ITV last month, so you won't need to go back for two years.",
+          "note": "<code>Pasar la ITV</code> is the idiomatic phrase for taking/passing the vehicle inspection."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Genial. ¿Cómo funciona la transferencia? ¿Hay que ir personalmente a la DGT?",
+          "translation": "Great. How does the ownership transfer work? Do I have to go to the DGT in person?",
+          "note": "Impersonal rule with infinitive: <code>¿Hay que ir…?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "No hace falta, nuestra gestoría tramita el cambio de titularidad. Solo es necesario que firmes el contrato y nos traigas tu TIE o NIE.",
+          "translation": "No need—our gestoría handles the ownership transfer. You just need to sign the contract and bring us your TIE or NIE.",
+          "note": "<code>Es necesario que + Subjuntivo</code>: <code>firmes</code>, <code>traigas</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perfecto. Y respecto al seguro, ¿es obligatorio que ya esté activo el día que recoja el coche?",
+          "translation": "Great. And regarding insurance, does it have to be active on the day I pick up the car?",
+          "note": "<code>Es obligatorio que esté activo</code> (subjunctive of <code>estar</code>)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es obligatorio que el vehículo salga asegurado, al menos con un seguro a terceros, aunque para un híbrido te recomiendo a terceros ampliado.",
+          "translation": "Yes, the car must leave insured, at least with third-party coverage, though for a hybrid I'd recommend extended third-party.",
+          "note": "<code>Es obligatorio que salga</code> (irregular <code>salir → salga</code>)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Me parece muy sensato. Por cierto, ya pedí cita en la DGT para el canje de mi carné con el psicotécnico listo, así que lo tendré todo en regla.",
+          "translation": "That makes total sense. By the way, I already booked a DGT appointment for my license exchange with the medical check ready, so everything will be in order.",
+          "note": "Useful expression: <code>tenerlo todo en regla</code> ('to have all paperwork in order')."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Madrid's ZBE (Low Emission Zones)",
+        "body": "Madrid, Barcelona, and many Spanish cities enforce Low Emission Zones (<code>Zonas de Bajas Emisiones</code>). Vehicles without an eligible emissions sticker are automatically fined by cameras—always check the <code>pegatina medioambiental</code> before buying!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el carné de conducir",
+      "el canje de carné",
+      "la DGT",
+      "el psicotécnico",
+      "el coche de segunda mano",
+      "la transferencia",
+      "el permiso de circulación",
+      "el seguro a terceros",
+      "el seguro a todo riesgo",
+      "la ITV",
+      "la multa",
+      "la pegatina medioambiental"
+    ],
+    "gaps": [
+      {
+        "prompt": "Es obligatorio que todos los vehículos ___ un seguro en vigor antes de circular. (tener)",
+        "solution": "tengan",
+        "accepted": [
+          "tengan"
+        ],
+        "hint": "<code>Es obligatorio que</code> + specific subject (<code>todos los vehículos</code>) → <code>Subjuntivo</code> of <code>tener</code>.",
+        "explanation": "Irregular stem <code>teng-</code> in 3rd-person plural <code>Presente de Subjuntivo</code>: <code>tengan</code>."
+      },
+      {
+        "prompt": "Para tramitar el canje de carné en la DGT, hay que ___ cita previa por internet. (to request / book)",
+        "solution": "pedir",
+        "accepted": [
+          "pedir"
+        ],
+        "hint": "After impersonal <code>hay que</code>, always use the infinitive!",
+        "explanation": "<code>Hay que + infinitivo</code> expresses a general rule: <code>hay que pedir cita previa</code>."
+      },
+      {
+        "prompt": "Es necesario que el comprador ___ el contrato de compraventa y pague las tasas. (firmar)",
+        "solution": "firme",
+        "accepted": [
+          "firme"
+        ],
+        "hint": "<code>Es necesario que + Subjuntivo</code> of <code>firmar</code> (-ar → -e).",
+        "explanation": "After <code>es necesario que</code> with a named subject, use the subjunctive: <code>firmar → firme</code>."
+      },
+      {
+        "prompt": "Mi coche cumple cuatro años este mes, así que tengo que pasar la primera ___. (mandatory inspection)",
+        "solution": "ITV",
+        "accepted": [
+          "ITV",
+          "itv"
+        ],
+        "hint": "Three-letter Spanish abbreviation for the mandatory vehicle inspection.",
+        "explanation": "<code>La ITV</code> (Inspección Técnica de Vehículos) is first required when a new car turns four."
+      },
+      {
+        "prompt": "Hace falta que ___ el certificado psicotécnico original el día de la cita en Tráfico. (traer, tú)",
+        "solution": "traigas",
+        "accepted": [
+          "traigas"
+        ],
+        "hint": "<code>Hace falta que + Subjuntivo</code> (tú) of irregular <code>traer</code> (<code>traigo → traigas</code>).",
+        "explanation": "The <code>yo</code> stem <code>traig-</code> gives <code>traigas</code> in the <code>Presente de Subjuntivo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "It is mandatory for the car to have a valid ITV inspection.",
+        "solution": "Es obligatorio que el coche tenga la ITV en vigor.",
+        "accepted": [
+          "Es obligatorio que el coche tenga la ITV en vigor.",
+          "Es obligatorio que el vehículo tenga la ITV en vigor."
+        ],
+        "hint": "<code>Es obligatorio que el coche tenga</code> + <code>la ITV en vigor</code>.",
+        "explanation": "A specific subject (<code>el coche</code>) after <code>es obligatorio que</code> requires <code>tenga</code> (<code>Subjuntivo</code>)."
+      },
+      {
+        "prompt": "You have to take out at least third-party insurance.",
+        "solution": "Hay que contratar al menos un seguro a terceros.",
+        "accepted": [
+          "Hay que contratar al menos un seguro a terceros.",
+          "Hay que contratar como mínimo un seguro a terceros."
+        ],
+        "hint": "<code>Hay que contratar</code> + <code>al menos un seguro a terceros</code>.",
+        "explanation": "General rules with no named subject use <code>Hay que + infinitivo</code>."
+      },
+      {
+        "prompt": "The seller needs to hand over the vehicle registration document.",
+        "solution": "Es necesario que el vendedor entregue el permiso de circulación.",
+        "accepted": [
+          "Es necesario que el vendedor entregue el permiso de circulación.",
+          "Es necesario que el vendedor entregue el permiso de circulación del coche."
+        ],
+        "hint": "<code>Es necesario que el vendedor entregue</code> (<code>g → gu</code>!) + <code>el permiso de circulación</code>.",
+        "explanation": "Watch the spelling change <code>entregar → entregue</code> in the subjunctive."
+      },
+      {
+        "prompt": "I booked an appointment at the DGT for my driver's license exchange.",
+        "solution": "He pedido cita en la DGT para el canje del carné.",
+        "accepted": [
+          "He pedido cita en la DGT para el canje del carné.",
+          "He pedido cita previa en la DGT para el canje de carné.",
+          "He pedido cita en la DGT para el canje de carné."
+        ],
+        "hint": "<code>He pedido cita en la DGT</code> + <code>para el canje del carné</code>.",
+        "explanation": "The standard Spanish expression for exchanging a foreign license is <code>el canje de(l) carné</code>."
+      },
+      {
+        "prompt": "You need to complete the ownership transfer of the used car this month.",
+        "solution": "Hace falta que hagas la transferencia del coche de segunda mano este mes.",
+        "accepted": [
+          "Hace falta que hagas la transferencia del coche de segunda mano este mes.",
+          "Es necesario que hagas la transferencia del coche de segunda mano este mes."
+        ],
+        "hint": "<code>Hace falta que hagas</code> (<code>hacer → hagas</code>) + <code>la transferencia del coche de segunda mano</code>.",
+        "explanation": "<code>Hacer</code> in the <code>tú</code> present subjunctive is <code>hagas</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Grammar: Rules & Obligations (Infinitivo vs Subjuntivo)",
+      "items": [
+        {
+          "term": "hay que + infinitivo",
+          "meaning": "general rule (never takes que + Subjuntivo)"
+        },
+        {
+          "term": "es obligatorio / necesario + infinitivo",
+          "meaning": "general obligation without a specific subject"
+        },
+        {
+          "term": "es obligatorio / necesario que + Subjuntivo",
+          "meaning": "requirement for a specific subject (driver, car, seller)"
+        },
+        {
+          "term": "hace falta que + Subjuntivo",
+          "meaning": "everyday Spanish synonym for es necesario que"
+        },
+        {
+          "term": "tenga · haga · traiga · salga · pague",
+          "meaning": "high-frequency subjunctive forms for car paperwork"
+        }
+      ]
+    },
+    {
+      "title": "Cars & DGT in Spain: Core Terms",
+      "items": [
+        {
+          "term": "la DGT · el canje de carné · el psicotécnico",
+          "meaning": "Traffic Authority · license exchange · driver medical check"
+        },
+        {
+          "term": "la transferencia · el permiso de circulación",
+          "meaning": "ownership transfer · vehicle registration document"
+        },
+        {
+          "term": "seguro a terceros vs a todo riesgo",
+          "meaning": "third-party liability vs comprehensive coverage"
+        },
+        {
+          "term": "pasar la ITV · la pegatina medioambiental",
+          "meaning": "pass the inspection · emissions sticker (0, ECO, C, B)"
+        },
+        {
+          "term": "la multa · pronto pago",
+          "meaning": "traffic fine · 50% early-payment discount within 20 days"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct sentence about driving rules in Spain:",
+      "options": [
+        "Hay que el coche tenga la ITV en vigor.",
+        "Es obligatorio que el coche tiene la ITV en vigor.",
+        "Es obligatorio que el coche tenga la ITV en vigor.",
+        "Es obligatorio que tener la ITV en vigor."
+      ],
+      "answer": 2,
+      "why": "With a specific subject (<code>el coche</code>), <code>es obligatorio que</code> requires the <code>Presente de Subjuntivo</code>: <code>tenga</code>."
+    },
+    {
+      "prompt": "Which DGT procedure registers a used car under the new buyer's name?",
+      "options": [
+        "El psicotécnico",
+        "La transferencia (cambio de titularidad)",
+        "La multa de tráfico",
+        "La pegatina medioambiental"
+      ],
+      "answer": 1,
+      "why": "<code>La transferencia</code> (formally <code>cambio de titularidad</code>) transfers vehicle ownership in the DGT registry."
+    },
+    {
+      "prompt": "What is the difference between «seguro a terceros» and «seguro a todo riesgo»?",
+      "options": [
+        "A terceros is mandatory third-party liability insurance, whereas todo riesgo is comprehensive coverage.",
+        "A terceros is only valid in Madrid, while todo riesgo covers all of Europe.",
+        "A terceros is only for motorcycles, while todo riesgo is for cars.",
+        "They mean the same thing, except todo riesgo is cheaper."
+      ],
+      "answer": 0,
+      "why": "<code>Seguro a terceros</code> covers damage caused to others (the legal minimum), while <code>a todo riesgo</code> also covers damage to your own vehicle."
+    },
+    {
+      "prompt": "Complete the sentence with the correct verb form: «Hace falta que el vendedor ___ el impuesto antes de firmar.»",
+      "options": [
+        "paga",
+        "pagar",
+        "pague",
+        "pagado"
+      ],
+      "answer": 2,
+      "why": "After <code>hace falta que</code>, use the subjunctive of <code>pagar</code> with the spelling shift <code>g → gu</code>: <code>pague</code>."
+    },
+    {
+      "prompt": "What does the Spanish acronym «ITV» stand for?",
+      "options": [
+        "A purchase tax on brand-new cars",
+        "Spain's mandatory periodic vehicle roadworthiness inspection",
+        "An international driving permit",
+        "An electronic toll highway pass"
+      ],
+      "answer": 1,
+      "why": "<code>ITV</code> (Inspección Técnica de Vehículos) is the mandatory technical inspection verifying vehicle safety and emissions."
+    }
+  ],
+  "mission": {
+    "title": "Car Purchase & DGT Inquiry in Madrid",
+    "prompt": "<p>Imagine you are messaging a <code>gestoría</code> or dealership in Madrid (7–9 sentences) about buying a used car while also preparing your <code>DGT</code> license exchange:</p><ol><li>Ask about the vehicle's paperwork (<code>ITV</code>, <code>pegatina medioambiental</code>, and checking for any <code>multas / cargas</code>).</li><li>Include at least <strong>two subjunctive obligation clauses</strong> (<code>es obligatorio que…, es necesario que…, hace falta que…</code>) and <strong>one impersonal infinitive rule</strong> (<code>hay que…</code>).</li><li>Ask how the <code>transferencia</code> works, compare <code>seguro a terceros / a todo riesgo</code>, and mention your upcoming <code>canje de carné</code>.</li></ol>",
+    "criteria": [
+      "Accurately contrasts impersonal 'hay que + infinitivo' with 'es obligatorio / necesario / hace falta que + Subjuntivo'.",
+      "Naturally incorporates at least 6 lesson terms (DGT, canje de carné, psicotécnico, transferencia, seguro a terceros / todo riesgo, ITV, pegatina).",
+      "Reads politely, clearly, and realistically for a Madrid car-buying scenario."
+    ]
+  }
+}

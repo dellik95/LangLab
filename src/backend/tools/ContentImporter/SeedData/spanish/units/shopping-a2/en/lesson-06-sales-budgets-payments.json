@@ -1,0 +1,621 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Navigate Spain's seasonal sales (<strong>las rebajas</strong>) with confidence, comparing old and new prices (<code>Antes costaba…, ahora está rebajado un 30%</code>) and judging value (<code>vale la pena, es una ganga, sale más barato</code>).",
+    "Use the exact prepositions for every Spanish payment method (<code>pagar con tarjeta, pagar en efectivo, hacer un Bizum, pedir factura</code>).",
+    "Negotiate politely at street markets or craft stalls without awkwardness (<code>¿Tiene algún descuento si llevo dos?, ¿Se puede redondear un poco?</code>).",
+    "Master 14 essential terms for sales, budgets, and payments (<code>las rebajas, el descuento, tarjeta, efectivo, Bizum, la factura, el IVA, el cambio, la ganga, valer la pena</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Payments ('con tarjeta / en efectivo / por Bizum'), Sales ('rebajado un… %') & 'vale la pena'",
+      "notes": [
+        "Welcome to the finale of Shopping, Services & City Errands! Whether browsing Málaga's marble-paved <code>Calle Larios</code> or a sunny coastal craft market (<code>mercadillo</code>), these payment and price patterns come up every single day.",
+        "<strong>1. Payment prepositions (lock in the trio!):</strong> <code>pagar <strong>con</strong> tarjeta / con el móvil</code> (by card / phone), <code>pagar <strong>en</strong> efectivo / en metálico</code> (in cash), and <code>pagar <strong>por</strong> Bizum</code> or <code>hacer un Bizum</code> (Spain's instant phone-number bank transfer!).",
+        "<strong>2. Percentages & sales during <code>rebajas</code>:</strong> <code>tiene un veinte por ciento de descuento</code> ('it's 20% off'), <code>está rebajado/a un treinta por ciento</code> ('it's marked down by 30%'). Contrast old and new prices cleanly with <code>Imperfecto + Presente</code>: <code>Antes <strong>costaba</strong> sesenta euros, ahora <strong>cuesta</strong> cuarenta</code>.",
+        "<strong>3. Judging value — <code>vale la pena</code> / <code>merece la pena</code>:</strong> to say something is worth the money or effort, use <code>Por este precio, <strong>vale la pena</strong></code> or <code>No merece la pena comprarlo tan caro</code>. And use <code>salir</code> for how a deal works out: <code>Si compras dos, te <strong>sale más barato</strong></code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Till / Market Situation",
+            "Pattern (ES)",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Paying by card",
+              "pagar con tarjeta / con el móvil",
+              "¿Puedo pagar con tarjeta o hay un mínimo?",
+              "Can I pay by card, or is there a minimum amount?"
+            ],
+            [
+              "Paying in cash",
+              "pagar en efectivo / tener cambio",
+              "Pago en efectivo, ¿tienes cambio de cincuenta?",
+              "I'm paying in cash—do you have change for a fifty?"
+            ],
+            [
+              "Instant Bizum transfer",
+              "pagar por Bizum / hacer un Bizum",
+              "¿Aceptáis Bizum o solo tarjeta y efectivo?",
+              "Do you accept Bizum, or only card and cash?"
+            ],
+            [
+              "Official VAT invoice",
+              "pedir una factura (con IVA)",
+              "¿Me puede hacer una factura a nombre de mi empresa?",
+              "Could you issue an invoice in my company's name?"
+            ],
+            [
+              "Seasonal discount",
+              "estar rebajado / tener un …% de descuento",
+              "Esta chaqueta tiene un cuarenta por ciento de descuento.",
+              "This jacket is forty percent off."
+            ],
+            [
+              "Assessing value",
+              "valer la pena / salir más barato",
+              "Con las rebajas vale mucho la pena, sale súper barato.",
+              "With the sales it's totally worth it—it works out super cheap."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Puedo pagar con tarjeta o preferís efectivo? — Aceptamos tarjeta, efectivo y también Bizum.",
+          "Can I pay by card or do you prefer cash? — We take card, cash, and Bizum too.",
+          "",
+          "/ˈpweðo paˈɣaɾ kon taɾˈxeta o pɾefeˈɾis efekˈtiβo aθepˈtamos taɾˈxeta efekˈtiβo i tamˈbjem ˈbiθum/"
+        ],
+        [
+          "Estas zapatillas antes costaban ochenta euros y ahora están rebajadas un treinta por ciento.",
+          "These sneakers used to cost eighty euros and now they're thirty percent off.",
+          "",
+          "/ˈestas θapaˈtiʎas ˈantes kosˈtaβan oˈtʃenta ˈewɾos i aˈoɾa esˈtan reβaˈxaðas un ˈtɾejnta poɾ ˈθjento/"
+        ],
+        [
+          "Si me llevo dos pares, ¿me puedes hacer un pequeño descuento?",
+          "If I take two pairs, could you give me a small discount?",
+          "",
+          "/si me ˈʎeβo ˈðos ˈpaɾes me ˈpweðes aˈθeɾ um peˈkeɲo ðesˈkwento/"
+        ],
+        [
+          "Es una auténtica ganga: por veinticinco euros y con buena calidad, vale la pena de sobra.",
+          "It's a real bargain: for twenty-five euros and good quality, it's more than worth it.",
+          "",
+          "/ˈes ˈuna awˈtentika ˈɣaŋɡa poɾ βejntiˈθiŋko ˈewɾos i kom ˈbwena kaliˈðað ˈbale la ˈpena ðe ˈsoβɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Know the Difference: 'tique' vs. 'factura' in Spain!",
+        "body": "A standard shop receipt for personal purchases is <code>el tique</code>. If you're buying for work or as a freelancer (<code>autónomo</code>) and need an official tax document showing VAT (<code>el IVA</code>) and your tax details, ask for <strong><code>¿Me puede hacer una factura, por favor?</code></strong>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Sales season and craft markets in Málaga: discounts, Bizum, and smart budgeting.",
+        "altText": "Illustration for the lesson on sales season, payments, and smart budgeting in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "'Rebajas' Season, the Bizum Phenomenon & When Bargaining Is Welcome in Spain",
+      "notes": [
+        "Twice a year, Spain celebrates major seasonal sales—<strong>las rebajas</strong>: winter sales kick off right after Three Kings' Day (<strong>January 7</strong>), and summer sales start in early <strong>July</strong>. Markdowns begin around 20–30% and climb to 50–70% during <code>segundas rebajas</code> and <code>remate final</code> (final clearance)!",
+        "Should you haggle in Spain? In regular stores, supermarkets, and cafés, prices are fixed—haggling is NOT expected. At open-air markets (<code>el mercadillo</code>), flea markets (<code>el rastro</code>), or craft stalls when buying multiple items, however, a warm, smiling <mark><code>Si llevo dos, ¿me haces algún descuento?</code></mark> or <code>¿Lo podemos dejar en veinte?</code> is completely normal!",
+        "Spain's favorite everyday payment tool is <strong>Bizum</strong>—an instant, zero-fee transfer built straight into almost every Spanish banking app. Friends use it to split tapas bills (<code>Te hago un Bizum ahora mismo</code>), and many independent shops, hairdressers, and market vendors accept <code>Bizum</code> alongside cards.",
+        "Keep two quick checkout phrases handy: <code>¿Tiene suelto / cambio?</code> ('Do you have change / small coins?') and <code>sin contacto</code> (contactless tap to pay)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Málaga Checkout Phrase (ES)",
+            "Where & When to Use It",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "¿Tiene algún descuento en rebajas?",
+              "In a shop during sales season",
+              "Is this discounted in the sales?"
+            ],
+            [
+              "Si me llevo dos, ¿me lo dejas un poco más barato?",
+              "At a mercadillo or craft stall",
+              "If I take two, could you make it a bit cheaper?"
+            ],
+            [
+              "¿Puedo pagar con tarjeta o por Bizum?",
+              "In a shop, salon, or market stall",
+              "Can I pay by card or Bizum?"
+            ],
+            [
+              "¿Necesitas copia del tique o factura?",
+              "Cashier's question after payment",
+              "Do you need a receipt copy or an invoice?"
+            ],
+            [
+              "No te preocupes, te hago un Bizum luego.",
+              "Splitting shared costs with friends",
+              "Don't worry, I'll send you a Bizum later."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En enero empiezan las rebajas en Calle Larios y siempre encuentro alguna ganga.",
+          "In January the sales begin on Calle Larios and I always find a bargain.",
+          "",
+          "/en eˈneɾo emˈpjeθan las reˈβaxas eŋ ˈkaʎe ˈlaɾjos i ˈsjempɾe eŋˈkwentɾo alˈɣuna ˈɣaŋɡa/"
+        ],
+        [
+          "¿El precio ya incluye el IVA? Sí, necesito factura con mis datos fiscales, por favor.",
+          "Does the price already include VAT? Yes, I need an invoice with my tax details, please.",
+          "",
+          "/el ˈpɾeθjo ˈʝa iŋˈkluʝe el ˈiβa ˈsi neθeˈsito fakˈtuɾa kom miz ˈðatos fisˈkales poɾ faˈβoɾ/"
+        ],
+        [
+          "Mejor comparamos precios en dos tiendas para no pasarnos del presupuesto.",
+          "Let's compare prices in two shops so we don't go over budget.",
+          "",
+          "/meˈxoɾ kompaˈɾamos ˈpɾeθjos en ˈdos ˈtjendas paɾa ˈno paˈsaɾnos ðel pɾesuˈpwesto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spanish Price Tags: 'IVA incluido'!",
+        "body": "Unlike in the US, retail, restaurant, and market prices in Spain <strong>almost always include VAT (<code>IVA incluido</code>)</strong>—what you see on the tag is what you pay at the till. Only occasional business-to-business quotes list <code>+ IVA</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Essential Words for Sales, Payments & Budgets",
+      "notes": [
+        "14 practical words for confident everyday spending in Spain—from <code>rebajas</code> to <code>Bizum</code> and <code>factura</code>.",
+        "Notice strong <code>/x/</code> in <code>rebajas, tarjeta</code> and Castilian <code>/θ/</code> in <code>por ciento, precio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "las rebajas",
+              "seasonal sales",
+              "noun (f. pl.)",
+              "/las reˈβaxas/",
+              "En julio empiezan las rebajas de verano en Málaga."
+            ],
+            [
+              "rebajado / rebajada",
+              "reduced / on sale",
+              "adjective",
+              "/reβaˈxaðo/",
+              "Este vestido está rebajado al cincuenta por ciento."
+            ],
+            [
+              "el descuento",
+              "discount",
+              "noun (m.)",
+              "/el desˈkwento/",
+              "Con la tarjeta de socio tienes un diez por ciento de descuento."
+            ],
+            [
+              "la tarjeta (de crédito / débito)",
+              "bank card (credit / debit)",
+              "noun (f.)",
+              "/la taɾˈxeta/",
+              "Prefiero pagar con tarjeta, sin contacto."
+            ],
+            [
+              "el efectivo",
+              "cash",
+              "noun (m.)",
+              "/el efekˈtiβo/",
+              "En este mercadillo es mejor llevar algo de efectivo."
+            ],
+            [
+              "Bizum",
+              "instant phone-number bank transfer (Spain)",
+              "noun (m.)",
+              "/ˈbiθum/",
+              "Te hago un Bizum con mi parte de la compra."
+            ],
+            [
+              "la factura",
+              "official invoice (with VAT)",
+              "noun (f.)",
+              "/la fakˈtuɾa/",
+              "¿Me puede enviar la factura por correo electrónico?"
+            ],
+            [
+              "el IVA",
+              "VAT (value-added tax)",
+              "noun (m.)",
+              "/el ˈiβa/",
+              "Todos los precios de la tienda llevan el IVA incluido."
+            ],
+            [
+              "el cambio / suelto",
+              "change / small coins",
+              "noun (m.)",
+              "/el ˈkambjo/",
+              "Perdona, ¿tienes suelto para un billete de veinte?"
+            ],
+            [
+              "la ganga",
+              "bargain / great deal",
+              "noun (f.)",
+              "/la ˈɣaŋɡa/",
+              "Un abrigo de lana por cuarenta euros es una ganga."
+            ],
+            [
+              "valer la pena",
+              "to be worth it",
+              "verb phrase",
+              "/baˈleɾ la ˈpena/",
+              "Vale la pena esperar a las rebajas para comprar botas."
+            ],
+            [
+              "salir (barato / caro)",
+              "to work out (cheap / expensive)",
+              "verb (-ir)",
+              "/saˈliɾ/",
+              "Comprando el lote de tres te sale mucho más barato."
+            ],
+            [
+              "ahorrar",
+              "to save (money)",
+              "verb (-ar)",
+              "/aoˈraɾ/",
+              "Así podemos ahorrar casi treinta euros."
+            ],
+            [
+              "el precio (fijo)",
+              "(fixed) price",
+              "noun (m.)",
+              "/el ˈpɾeθjo/",
+              "El precio es muy razonable para esta calidad."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Two Meanings of 'el presupuesto'!",
+        "body": "In Lesson 5 we used <code>presupuesto</code> for a 'repair quote', and in this lesson it also means <strong>'personal budget'</strong> (<code>Mi presupuesto es de cien euros</code>—'My budget is a hundred euros')! One word, two everyday essentials."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Summer Sales & Craft Market in Málaga",
+      "notes": [
+        "Andrii and his friend María stroll through central Málaga during July <code>rebajas</code> and stop by a handmade leather stall. Listen to how smoothly they ask for a bundle discount, judge value, and pay with card and <code>Bizum</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "¡Mira este bolso de piel y esta cartera, María! Qué bonitos. Buenas tardes, ¿estos artículos tienen descuento de rebajas?",
+          "translation": "Look at this leather bag and this wallet, María! So nice. Good afternoon—are these items discounted in the sales?",
+          "note": "Natural opener with <code>descuento de rebajas</code>."
+        },
+        {
+          "speaker": "Artesano",
+          "target": "¡Buenas tardes! Sí, estamos de rebajas: el bolso antes costaba setenta euros y ahora está rebajado a cincuenta. La cartera son veinticinco.",
+          "translation": "Good afternoon! Yes, we're on sale: the bag used to cost seventy euros and now it's marked down to fifty. The wallet is twenty-five.",
+          "note": "Contrast: <code>antes costaba… ahora está rebajado a…</code>"
+        },
+        {
+          "speaker": "María",
+          "target": "La piel es súper suave y está hecha a mano aquí en Andalucía. Por cincuenta euros, el bolso vale muchísimo la pena.",
+          "translation": "The leather is super soft and handmade right here in Andalusia. For fifty euros, the bag is totally worth it.",
+          "note": "<code>vale muchísimo la pena</code> expresses strong value for money."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Totalmente, es una ganga. Oye, si nos llevamos el bolso y la cartera juntos, ¿nos puedes hacer un pequeño descuento?",
+          "translation": "Totally, it's a bargain. Hey, if we take the bag and the wallet together, could you give us a small discount?",
+          "note": "Friendly, polite way to ask for a bundle deal at a craft stall."
+        },
+        {
+          "speaker": "Artesano",
+          "target": "Venga, por ser vosotros y llevar las dos cosas, os lo dejo todo en sesenta y ocho euros. Así os ahorráis siete euros más.",
+          "translation": "Go on then—since it's you two and you're taking both, I'll let you have everything for sixty-eight euros. That saves you another seven euros.",
+          "note": "Authentic bargaining phrase <code>os lo dejo en…</code> ('I'll give it to you for…') + <code>vosotros</code>!"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Trato hecho! Así nos sale genial. ¿Aceptáis tarjeta o Bizum, o preferís en efectivo?",
+          "translation": "Deal! That works out great for us. Do you take card or Bizum, or do you prefer cash?",
+          "note": "<code>¡Trato hecho!</code> ('Deal!') + all three payment options."
+        },
+        {
+          "speaker": "Artesano",
+          "target": "Con tarjeta o por Bizum perfecto, como os venga mejor. ¿Necesitáis tique o factura?",
+          "translation": "By card or Bizum is great, whichever is easiest for you. Do you need a receipt or an invoice?",
+          "note": "<code>como os venga mejor</code> ('whichever suits you best')."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Pago yo con tarjeta y luego tú me haces un Bizum por la cartera, María. Con el tique vale, gracias. ¡Hasta luego!",
+          "translation": "I'll pay by card and you can send me a Bizum for the wallet later, María. Just the receipt is fine, thanks. See you!",
+          "note": "A textbook real-life moment in modern Spain!"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Málaga: From 'Calle Larios' to Waterfront Craft Markets",
+        "body": "Pedestrian marble-paved <code>Calle Marqués de Larios</code> is Málaga's shopping heart, buzzing in January and July for <code>las rebajas</code>. Along the harbor at <code>Muelle Uno</code>, regular artisan markets let you chat directly with local makers and pay by card or <code>Bizum</code>. Congratulations on completing <strong>Shopping, Services & City Errands (A2)</strong>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "las rebajas",
+      "rebajado",
+      "el descuento",
+      "la tarjeta",
+      "el efectivo",
+      "Bizum",
+      "la factura",
+      "el IVA",
+      "el cambio",
+      "la ganga",
+      "valer la pena",
+      "ahorrar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿puedo pagar ___ tarjeta o solo aceptan efectivo?",
+        "solution": "con",
+        "accepted": [
+          "con"
+        ],
+        "hint": "Preposition for paying by bank card.",
+        "explanation": "Always pair cards with <code>con</code>: <code>pagar con tarjeta</code>."
+      },
+      {
+        "prompt": "Hoy prefiero pagar ___ efectivo porque llevo monedas y billetes.",
+        "solution": "en",
+        "accepted": [
+          "en"
+        ],
+        "hint": "Preposition for paying in cash.",
+        "explanation": "Always pair cash with <code>en</code>: <code>pagar en efectivo</code>."
+      },
+      {
+        "prompt": "Este abrigo antes costaba cien euros y ahora tiene un treinta por ciento de ___.",
+        "solution": "descuento",
+        "accepted": [
+          "descuento"
+        ],
+        "hint": "Spanish word for 'discount'.",
+        "explanation": "<code>Un treinta por ciento de descuento</code> = 30% off."
+      },
+      {
+        "prompt": "Por cuarenta euros y de buena piel, este bolso ___ mucho la pena. (valer)",
+        "solution": "vale",
+        "accepted": [
+          "vale"
+        ],
+        "hint": "3rd-person singular of <code>valer</code> in 'to be worth it'.",
+        "explanation": "<code>Valer la pena</code> agrees with the subject: <code>este bolso vale la pena</code>."
+      },
+      {
+        "prompt": "Como es una compra para mi empresa, ¿me puede hacer una ___ con el IVA?",
+        "solution": "factura",
+        "accepted": [
+          "factura"
+        ],
+        "hint": "Official tax/accounting invoice.",
+        "explanation": "For business expenses, ask for <code>una factura</code> instead of an ordinary <code>tique</code>."
+      },
+      {
+        "prompt": "Si compramos el paquete de tres, nos ___ mucho más barato. (salir)",
+        "solution": "sale",
+        "accepted": [
+          "sale"
+        ],
+        "hint": "3rd-person singular of <code>salir</code> ('works out cheaper').",
+        "explanation": "<code>Salir barato / caro</code> is a super natural everyday phrase for how a deal works out."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Can I pay by card or by Bizum?",
+        "solution": "¿Puedo pagar con tarjeta o por Bizum?",
+        "accepted": [
+          "¿Puedo pagar con tarjeta o por Bizum?",
+          "¿Se puede pagar con tarjeta o por Bizum?",
+          "¿Puedo pagar con tarjeta o con Bizum?"
+        ],
+        "hint": "<code>pagar con tarjeta</code> + <code>por Bizum</code>.",
+        "explanation": "One of the most practical checkout questions in Spain today."
+      },
+      {
+        "prompt": "This jacket has a twenty percent discount during the sales.",
+        "solution": "Esta chaqueta tiene un veinte por ciento de descuento en rebajas.",
+        "accepted": [
+          "Esta chaqueta tiene un veinte por ciento de descuento en rebajas.",
+          "Esta chaqueta tiene un 20% de descuento en rebajas.",
+          "Esta chaqueta tiene un veinte por ciento de descuento en las rebajas."
+        ],
+        "hint": "<code>un veinte por ciento de descuento</code> + <code>en rebajas</code>.",
+        "explanation": "Standard phrasing for percentage discounts."
+      },
+      {
+        "prompt": "If I take two items, can you give me a small discount?",
+        "solution": "Si me llevo dos cosas, ¿me puedes hacer un pequeño descuento?",
+        "accepted": [
+          "Si me llevo dos cosas, ¿me puedes hacer un pequeño descuento?",
+          "Si llevo dos cosas, ¿me puedes hacer un pequeño descuento?",
+          "Si me llevo dos cosas, ¿me puede hacer un pequeño descuento?"
+        ],
+        "hint": "<code>Si me llevo dos cosas</code> + <code>hacer un pequeño descuento</code>.",
+        "explanation": "Polite, natural way to ask for a bundle discount at a market stall."
+      },
+      {
+        "prompt": "It's a bargain: for this price it's really worth it.",
+        "solution": "Es una ganga: por este precio vale mucho la pena.",
+        "accepted": [
+          "Es una ganga: por este precio vale mucho la pena.",
+          "Es una ganga, por este precio vale mucho la pena.",
+          "Es una auténtica ganga: por este precio vale mucho la pena."
+        ],
+        "hint": "<code>Es una ganga</code> + <code>por este precio vale mucho la pena</code>.",
+        "explanation": "Combines two lively idioms for a great find."
+      },
+      {
+        "prompt": "I'm paying in cash; could you give me an invoice, please?",
+        "solution": "Pago en efectivo; ¿me puede hacer una factura, por favor?",
+        "accepted": [
+          "Pago en efectivo; ¿me puede hacer una factura, por favor?",
+          "Pago en efectivo, ¿me puede hacer una factura, por favor?",
+          "Voy a pagar en efectivo; ¿me puede hacer una factura, por favor?"
+        ],
+        "hint": "<code>Pago en efectivo</code> + <code>hacer una factura</code>.",
+        "explanation": "Combines paying in cash (<code>en efectivo</code>) with requesting a formal <code>factura</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Payment Methods & Documents",
+      "items": [
+        {
+          "term": "pagar con tarjeta / con el móvil",
+          "meaning": "to pay by card / by phone"
+        },
+        {
+          "term": "pagar en efectivo · tener cambio / suelto",
+          "meaning": "to pay in cash · to have change / small coins"
+        },
+        {
+          "term": "pagar por Bizum · hacer un Bizum",
+          "meaning": "to pay via Bizum · to send a Bizum transfer"
+        },
+        {
+          "term": "el tique vs. la factura (con IVA)",
+          "meaning": "regular receipt vs. official VAT invoice"
+        }
+      ]
+    },
+    {
+      "title": "Sales, Polite Negotiation & Budgets",
+      "items": [
+        {
+          "term": "las rebajas · estar rebajado/a",
+          "meaning": "seasonal sales · to be marked down"
+        },
+        {
+          "term": "un … por ciento de descuento",
+          "meaning": "… percent off / discount"
+        },
+        {
+          "term": "¿Me puedes hacer un pequeño descuento?",
+          "meaning": "Could you give me a small discount?"
+        },
+        {
+          "term": "valer la pena · ser una ganga",
+          "meaning": "to be worth it · to be a real bargain"
+        },
+        {
+          "term": "salir barato/caro · ahorrar",
+          "meaning": "to work out cheap/expensive · to save money"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right payment prepositions: «Prefiero pagar ___ tarjeta, no ___ efectivo.»",
+      "options": [
+        "en / con",
+        "con / en",
+        "por / con",
+        "de / en"
+      ],
+      "answer": 1,
+      "why": "Always use <code>pagar <strong>con</strong> tarjeta</code> and <code>pagar <strong>en</strong> efectivo</code>."
+    },
+    {
+      "prompt": "What is «Bizum» in everyday Spanish life?",
+      "options": [
+        "The winter sales season in January",
+        "An instant bank transfer using a phone number",
+        "Value-added tax on a receipt",
+        "A store-credit voucher for returns"
+      ],
+      "answer": 1,
+      "why": "<code>Bizum</code> is Spain's ubiquitous instant phone-number bank transfer system for friends and small businesses."
+    },
+    {
+      "prompt": "What should you ask for at the till if you need an official tax document with VAT (IVA) for accounting?",
+      "options": [
+        "un tique regalo",
+        "un vale de compra",
+        "una factura",
+        "una ganga"
+      ],
+      "answer": 2,
+      "why": "An official tax document showing business details and VAT is <code>una factura</code>."
+    },
+    {
+      "prompt": "What does «Por veinte euros, este abrigo es una ganga y vale la pena» mean?",
+      "options": [
+        "For twenty euros, this coat is overpriced and poor quality.",
+        "For twenty euros, this coat is a real bargain and totally worth it.",
+        "There are no discounts on this coat.",
+        "This coat cannot be returned."
+      ],
+      "answer": 1,
+      "why": "<code>Una ganga</code> means a great bargain, and <code>valer la pena</code> means 'to be worth it'."
+    },
+    {
+      "prompt": "When do Spain's two main «rebajas» (sales) seasons traditionally begin?",
+      "options": [
+        "March and September",
+        "January (January 7) and July",
+        "May and October",
+        "Only in December before Christmas"
+      ],
+      "answer": 1,
+      "why": "Winter <code>rebajas</code> kick off on January 7 (right after Three Kings' Day), and summer sales start in early July."
+    }
+  ],
+  "mission": {
+    "title": "Course Capstone Mission in Málaga: Sales Day & Smart Budget",
+    "prompt": "<p>Congratulations on reaching the finale of <strong>Shopping, Services & City Errands (A2)</strong>! Write a short dialogue or mini-story about shopping during <code>rebajas</code> in Málaga (8–10 sentences):</p><ol><li>Describe two items you find and compare their old and new prices (<code>antes costaba…, ahora tiene un …% de descuento / está rebajado</code>).</li><li>Judge the value using <code>vale la pena</code>, <code>es una ganga</code>, or <code>sale más barato</code>, and politely ask for a small bundle discount.</li><li>Wrap up at checkout using the right payment prepositions (<code>con tarjeta, en efectivo, por Bizum</code>) and mentioning either <code>tique</code> or <code>factura</code>.</li></ol>",
+    "criteria": [
+      "Correctly applies payment prepositions (con tarjeta, en efectivo, por Bizum).",
+      "Weaves in sales and budget vocabulary (rebajas, descuento, rebajado, ganga, valer la pena, ahorrar, factura/IVA).",
+      "Includes a polite discount inquiry or an old-vs.-new price comparison.",
+      "Reads smoothly, naturally, and demonstrates confident everyday CEFR A2 Spanish."
+    ]
+  }
+}

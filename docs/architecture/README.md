@@ -22,15 +22,21 @@ flowchart TB
         TTS["SpeechSynthesisService\nL1 HybridCache -> L2 SQL -> L3 TTS"]
         Cache["HybridCache (L1 RAM + опційно L2 Redis)"]
 
-        subgraph Modules["4 ізольовані доменні модулі (окремі DbContext та SQL-схеми)"]
+        subgraph Modules["10 ізольованих доменних модулів (окремі DbContext та SQL-схеми)"]
             Identity["Identity\nschema: identity"]
+            Notifications["Notifications\nschema: notifications"]
             Content["Content\nschema: content"]
+            Placement["Placement\nschema: placement"]
+            Speech["Speech\nschema: speech"]
+            Community["Community\nschema: community"]
             Ai["Ai\nschema: ai"]
+            Knowledge["Knowledge\nschema: knowledge"]
+            Translation["Translation\nschema: translation"]
             Billing["Billing\nschema: billing"]
         end
     end
 
-    SQL[("Azure SQL / SQL Server 2022\nEF Core 11 (4 схеми)")]
+    SQL[("Azure SQL / SQL Server 2025\nEF Core 11 (10 схем)")]
     Media[("Media Storage\nLocal App_Data / Azure Blob")]
     ExtAI["Azure OpenAI (swedencentral)\nабо MockLlmProvider у Dev"]
     ExtTTS["Piper Neural TTS (Dev)\nабо Azure AI Speech (Prod)"]
@@ -57,38 +63,43 @@ flowchart TB
 
 ---
 
-## 2. Структура шарів усередині кожного модуля (Clean Architecture)
+## 2. Структура шарів і Vertical Slices усередині кожного модуля
 
-Кожен із 4 модулів (`Identity`, `Content`, `Ai`, `Billing`) поділений на 4 незалежні проєкти:
+Кожен із 10 модулів (`Identity`, `Notifications`, `Content`, `Placement`, `Speech`, `Community`, `Ai`, `Knowledge`, `Translation`, `Billing`) має власну Solution Folder у `LangLab.slnx` і поділений на 4 виробничі проєкти + тестовий проєкт, а всередині `*.Application` функціональність організована за **Vertical Slice Architecture** (`Features/<SubArea>/<UseCase>/` із ко-локованими `Handler`, `Validator`, `Response` та Minimal API `IEndpoint`):
 
 ```mermaid
 flowchart BT
-    Domain["*.Domain\nСутності, Value Objects, Enums, Константні правила\n(0 залежностей від EF Core / ASP.NET)"]
+    Domain["*.Domain\nСутності, Value Objects, Enums, Інваріанти\n(0 залежностей від EF Core / ASP.NET)"]
     Contracts["*.Contracts\nПублічні інтерфейси та DTO\nдля міжмодульної взаємодії"]
-    App["*.Application\nHandlers, Use Cases, Порти репозиторіїв,\nOutcome / DomainFailure"]
-    Infra["*.Infrastructure\nDbContext, Репозиторії, Зовнішні провайдери,\nEF Migrations, Retention Handlers"]
-    Api["LangLab.Api\nComposition Root, Minimal API Endpoints,\nFilters, Middleware, SignalR Hubs"]
+    App["*.Application (Vertical Slices)\nFeatures/*/ — Commands, Queries, Handlers,\nValidators, Co-located Minimal API IEndpoint"]
+    Infra["*.Infrastructure\nDbContext, Сфокусовані стори, Зовнішні провайдери,\nEF Migrations, Background Workers, Health Probes"]
+    Host["Host (LangLab.Api)\nТонкий Composition Root: Add*Module / Map*Module,\nMiddleware, Cross-Module Read Aggregators (через Contracts)"]
 
     App --> Domain
     App --> Contracts
     Infra --> App
     Infra --> Domain
     Infra --> Contracts
-    Api --> Infra
-    Api --> App
-    Api --> Contracts
+    Host --> Infra
+    Host --> Contracts
 ```
 
 <a id="module-boundaries"></a>
 ### Межі модулів і відповідальність за дані
 
-[Архітектурні тести](../../tests/architecture/LangLab.ArchitectureTests) перевіряють посилання між збірками, залежності HTTP-обробників і власників схем EF. Domain не залежить від Application, Infrastructure чи API. Application отримує доступ до сховища через інтерфейси свого модуля. Інші модулі використовують публічні контракти власника.
+[Архітектурні тести](../../tests/architecture/LangLab.ArchitectureTests) перевіряють посилання між збірками, ко-локацію `IEndpoint` у `Features.*`, ізоляцію Host (`LangLab.Api` не звертається до внутрішніх шарів модулів поза `Program`/`ApiPipeline`) і власників схем EF. `Domain` і `Contracts` не залежать від `Application`, `Infrastructure` чи ASP.NET Core. `Application` не має залежності від EF Core та отримує доступ до сховища через інтерфейси свого модуля. Інші модулі використовують виключно публічні `*.Contracts` власника.
 
 | Модуль | Відповідальність | Межа взаємодії |
 |---|---|---|
-| Identity | Облікові записи, навчальні налаштування, права та запити на видалення | Надає контекст через `IUserLearningContextReader`. Під час видалення кожен модуль зберігає власну квитанцію. |
-| Content | Публікація, прогрес, навчальні сесії та озвучення | Передає опубліковані матеріали через Content.Contracts. Власник уроку перевіряє видимість усього шляху до нього. |
-| Ai | Діалоги, резерви, переклади та індекс знань | Аудит перекладу зберігається разом зі зміною. Identity розпізнає повтор за ідентифікатором події. |
+| Identity | Облікові записи, навчальні налаштування, права та запити на видалення | Надає контекст через `IUserLearningContextReader`, `ICommunityProfileReader` та `INotificationRecipientReader`. Під час видалення кожен модуль зберігає власну квитанцію. |
+| Notifications | Нагадування про навчання, налаштування тихих годин, push-підписки та Outbox доставки нагадувань | Читає активних отримувачів через `INotificationRecipientReader` (`Identity.Contracts`) і надсилає пошту через `IEmailSender` (`BuildingBlocks.Application`). |
+| Content | Каталог курсів, публікація, прогрес, навчальні сесії, словник (FSRS-5), граматика й гейміфікація | Передає опубліковані матеріали й метрики через `Content.Contracts` (`ISpeechSourceCatalogReader`, `ILearningMetricsReader`). Озвучення викликає через `ISpeechSynthesizer`, переклад лексеми — через `IContextualTranslator`. |
+| Placement | Адаптивне CEFR-тестування рівня (onboarding placement) та банк питань | Споживає `IPlacementAssessor` (`Placement.Contracts`), реалізований AI-модулем, та читає мови через `ILanguageRegistryReader`. |
+| Speech | Синтез мовлення (Piper / Azure Speech), контент-адресований кеш аудіо й прогрів озвучення | Читає джерела озвучення через `ISpeechSourceCatalogReader` (`Content.Contracts`), надає `ISpeechSynthesizer` у `Speech.Contracts`. |
+| Community | Команди, запрошення, призначення курсів, рейтинги та групові челенджі | Читає профілі через `ICommunityProfileReader` (`Identity.Contracts`) і навчальні метрики через `ILearningMetricsReader` (`Content.Contracts`). |
+| Ai | Шлюз LLM-агентів, квоти/резерви, діалоги, генератор вправ, рольові ігри, письмо, план навчання та вимова | Надає `IAiTranslatorAgent`, `IAiContentModerator`, `AiChatStatus` та `AiEmbeddingSettings` через `Ai.Contracts`; споживає `IKnowledgeRetriever` і `ITranslationUsageReader`. |
+| Knowledge | RAG-індексація контенту, векторний та повнотекстовий пошук по чанках уроків | Читає уроки через `ILessonIndexSource` (`Content.Contracts`), надає `IKnowledgeRetriever`, `IKnowledgeIndexSynchronizer`, `IKnowledgeStatsReader`. |
+| Translation | Контекстні та NMT-переклади (Azure / Google / AI), маршрутизація, кеш, політики та аудит перекладів | Надає `IContextualTranslator`, `ITranslationOperations`, `ITranslationUsageReader`; викликає LLM-перекладача через `IAiTranslatorAgent` (`Ai.Contracts`). Аудит перекладу зберігається разом зі зміною через Outbox. |
 | Billing | Угоди, фінансові документи і розрахунок тарифу | Billing фіксує зміну тарифу й Outbox разом. Identity застосовує редакцію через `IUserBillingPlanSync` і підтверджує її в Inbox. |
 
 При конфлікті версії повторно читайте стан у модулі-власнику. Для звірки між схемами використовуйте [діагностику й відновлення](../../src/backend/diagnostics/README.md).
@@ -98,7 +109,7 @@ flowchart BT
 ## 3. Ключові архітектурні рішення
 
 - **Один контейнер для API + SPA:** у продакшені Angular 22 збирається у `wwwroot/` контейнера `LangLab.Api`. Це прибирає CORS-складність, окремий Nginx-контейнер та подвійний деплой.
-- **Спільні `BuildingBlocks`:** базові примітиви `Entity<TId>`, `Outcome<T>` / `DomainFailure`, `IClock`, `ICurrentUser`, `IEntitlementChecker`, `LanguageNormalization`, `HashingHelpers`, та провайдер-агностичний `LangLabDbContextExtensions.AddLangLabInterceptors()` для єдиного підключення інтерсепторів в усіх 4 `DbContext`.
+- **Спільні `BuildingBlocks`:** базові примітиви `Entity<TId>`, `Outcome<T>` / `DomainFailure`, `IClock`, `ICurrentUser`, `IEntitlementChecker`, `IEmailSender`, `LanguageNormalization`, `HashingHelpers`, та провайдер-агностичний `LangLabDbContextExtensions.AddLangLabInterceptors()` для єдиного підключення інтерсепторів в усіх 7 `DbContext`.
 - **Безпека за замовчуванням:** короткоживучий Access JWT (15 хв) + `HttpOnly` Refresh Cookie з ротацією сімейств токенів і `CredentialsVersion`, `OriginCsrfEndpointFilter`, `RequireAuthenticatedUserEndpointFilter`, `RequireEntitlement`, rate limiting із довіреними приватними підмережами проксі.
 - **Offline-first PWA для Pro+:** автоматичне фонове кешування опублікованих курсів у `IndexedDB` з TTL-оновленням, очищенням видалених курсів і чергою синхронізації прогресу без ручних кнопок.
 

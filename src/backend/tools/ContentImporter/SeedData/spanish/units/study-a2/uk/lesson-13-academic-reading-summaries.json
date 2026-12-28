@@ -1,0 +1,608 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 60,
+  "objectives": [
+    "Орієнтуватися в базовій лексиці академічного читання й конспектування: <code>resumen, idea principal, subrayar, esquema, párrafo, artículo, destacar</code>.",
+    "Формулювати тему та головну думку тексту за допомогою конструкцій <code>El texto trata sobre…</code>, <code>Según el autor / la autora…</code> та <code>En resumen…</code>.",
+    "Послідовно опрацьовувати навчальну статтю за 3 кроки: швидке читання, підкреслення ключових тез у кожному <code>párrafo</code> та створення <code>esquema</code>.",
+    "Коротко й природно переказувати зміст прочитаного на семінарі в іспанському університеті."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Як передати головну думку тексту: tratar sobre / según / en resumen",
+      "notes": [
+        "Щоб зробити якісний <code>resumen</code> (стислий переказ) на рівні A2, не потрібно переписувати цілі речення зі статті. Достатньо чотирьох чітких академічних формул, які одразу показують структуру прочитаного.",
+        "Для теми тексту вживаємо дієслово <code>tratar sobre + іменник</code> (або <code>tratar de</code>): <code>El texto trata sobre la educación bilingüe</code> («У тексті йдеться про білінгвальну освіту»). Зверніть увагу: в іспанській мові підметом є сам текст (<code>el texto / el artículo trata…</code>), а не «у тексті».",
+        "Коли передаєте позицію автора, ставте на початок речення <code>Según el autor, …</code> або <code>Según la autora, …</code> (після <code>según</code> ставиться кома, а іменник іде з означеним артиклем). Дієслова <code>explicar que</code> («пояснювати, що») та <code>destacar que</code> («підкреслювати, що») допомагають виділити <code>la idea principal</code>.",
+        "Завершити короткий переказ найприродніше зв’язкою <code>En resumen, …</code> («Підсумовуючи / Коротко кажучи, …»), після якої завжди ставиться кома."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція у переказі",
+            "Іспанська формула (ES)",
+            "Пояснення (UK)",
+            "Академічний приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Назвати тему",
+              "El texto / artículo trata sobre…",
+              "У тексті / статті йдеться про…",
+              "El artículo trata sobre los hábitos de lectura en España."
+            ],
+            [
+              "Послатися на автора",
+              "Según el autor / la autora, …",
+              "За словами автора / авторки, …",
+              "Según la autora, leer diez minutos al día mejora la memoria."
+            ],
+            [
+              "Виділити головне",
+              "En este párrafo destaca que…",
+              "У цьому абзаці підкреслюється, що…",
+              "En el segundo párrafo destaca que los jóvenes leen en formato digital."
+            ],
+            [
+              "Пояснити зміст",
+              "El texto explica que…",
+              "Текст пояснює, що…",
+              "El texto explica que un buen esquema ahorra tiempo."
+            ],
+            [
+              "Підбити підсумок",
+              "En resumen, …",
+              "Коротко кажучи / Підсумовуючи, …",
+              "En resumen, la idea principal es muy clara y práctica."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El texto trata sobre el origen de la Universidad de Salamanca.",
+          "У тексті йдеться про походження Університету Саламанки.",
+          "",
+          "/el ˈteksto ˈtɾata ˈsoβɾe el oˈɾixen de la uniβeɾsiˈðað de salaˈmaŋka/"
+        ],
+        [
+          "Según el autor, la idea principal aparece en el primer párrafo.",
+          "За словами автора, головна ідея з’являється в першому абзаці.",
+          "",
+          "/seˈɣun el awˈtoɾ la iˈðea pɾinθiˈpal apaˈɾeθe en el pɾiˈmeɾ ˈparafo/"
+        ],
+        [
+          "La autora destaca que debemos subrayar solo las palabras clave.",
+          "Авторка підкреслює, що нам слід виділяти лише ключові слова.",
+          "",
+          "/la awˈtoɾa ðesˈtaka ke ðeˈβemos suβraˈʝaɾ ˈsolo las paˈlaβɾas ˈklaβe/"
+        ],
+        [
+          "En resumen, el artículo recomienda estudiar con esquemas cortos.",
+          "Коротко кажучи, стаття радить учитися за короткими схемами.",
+          "",
+          "/en reˈsumen el aɾˈtikulo rekoˈmjenda estuˈðjaɾ kon esˈkemas ˈkoɾtos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на прийменник: «El texto trata sobre…», а не «En el texto trata…»",
+        "body": "В українській ми кажемо «У тексті йдеться про…», але в іспанській підметом виступає сам <code>el texto</code> без <code>en</code>: <mark><code>El texto trata sobre la cultura</code></mark> (правильно), а НЕ <code>En el texto trata…</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "У бібліотеці Саламанки: виділяємо головну ідею кожного абзацу й готуємо стислий resumen.",
+        "altText": "Ілюстрація до уроку про академічне читання та створення конспектів у Саламанці"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Метод 3 кроків: від довгої статті до чіткого resumen",
+      "notes": [
+        "В іспанських університетах викладачі часто задають <code>leer un artículo y hacer un resumen de diez líneas</code> («прочитати статтю й написати резюме на десять рядків»). Щоб не розгубитися у великому тексті, працюйте у три прості кроки.",
+        "<strong>Крок 1 — Загальний огляд:</strong> прочитайте заголовок і перший <code>párrafo</code> (абзац), щоб зрозуміти, <code>de qué trata el texto</code>. Не перекладайте кожне незнайоме слово одразу — дивіться на контекст.",
+        "<strong>Крок 2 — Пошук опорних точок:</strong> у кожному <code>párrafo</code> знайдіть одну <code>idea principal</code> (головну думку) і підкресліть (<code>subrayar</code>) лише 3–4 ключові слова, відділяючи їх від <code>ideas secundarias</code> (деталей і прикладів).",
+        "<strong>Крок 3 — Схема і резюме:</strong> перенесіть підкреслене у короткий <code>esquema</code> (план-схему з пунктами), а потім власними простими реченнями напишіть <code>el resumen</code>. Золоте правило: резюме має бути у 3–4 рази коротшим за оригінал і без ваших особистих оцінок."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап читання",
+            "Що робить студент (ES)",
+            "Пояснення (UK)"
+          ],
+          "rows": [
+            [
+              "1. Lectura rápida",
+              "Leo el título y el primer párrafo para ver el tema.",
+              "Читаю заголовок і перший абзац, щоб зрозуміти тему."
+            ],
+            [
+              "2. Subrayar",
+              "Subrayo la idea principal de cada párrafo.",
+              "Підкреслюю головну ідею кожного абзацу."
+            ],
+            [
+              "3. Hacer un esquema",
+              "Organizo las ideas clave en un esquema breve.",
+              "Упорядковую ключові ідеї в короткій схемі."
+            ],
+            [
+              "4. Redactar el resumen",
+              "Escribo el resumen con mis propias palabras.",
+              "Пишу стислий переказ власними словами."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero leo todo el artículo sin diccionario para entender la idea general.",
+          "Спершу я читаю всю статтю без словника, щоб зрозуміти загальну ідею.",
+          "",
+          "/pɾiˈmeɾo ˈleo ˈtoðo el aɾˈtikulo sin dikθjoˈnaɾjo ˈpaɾa entenˈdeɾ la iˈðea xeneˈɾal/"
+        ],
+        [
+          "Después subrayo los conceptos importantes y hago un esquema en mi cuaderno.",
+          "Потім я підкреслюю важливі поняття й роблю схему в своєму зошиті.",
+          "",
+          "/desˈpwes suβˈraʝo los konˈθeptos impoɾˈtantes j ˈaɣo un esˈkema em mi kwaˈðeɾno/"
+        ],
+        [
+          "En un buen resumen no incluimos los detalles secundarios, solo lo esencial.",
+          "У хорошому резюме ми не додаємо другорядних деталей — лише головне.",
+          "",
+          "/en um ˈbwen reˈsumen ˈno inkluˈimos los deˈtaʎes sekunˈdaɾjos ˈsolo lo esenˈθjal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чоловічий рід слова «el esquema»!",
+        "body": "Хоча слово <code>esquema</code> закінчується на <code>-a</code>, воно грецького походження, тому завжди <strong>чоловічого роду</strong> (як <code>el tema</code> і <code>el problema</code>): <code>un esquema claro</code>, <code>los esquemas</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів для академічного читання",
+      "notes": [
+        "Ці 12 слів і виразів допоможуть упевнено обговорювати статті, конспекти та головні ідеї тексту на парах.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>principal</code> та наголос у <code>párrafo</code> і <code>artículo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el resumen",
+              "резюме, стислий переказ",
+              "ім. (ч.)",
+              "/el reˈsumen/",
+              "Tengo que entregar un resumen de diez líneas."
+            ],
+            [
+              "resumir",
+              "підсумовувати, стисло переказувати",
+              "дієсл. (-ir)",
+              "/resuˈmiɾ/",
+              "Es fácil resumir el texto cuando tienes un esquema."
+            ],
+            [
+              "la idea principal",
+              "головна ідея / думка",
+              "ім. вираз",
+              "/la iˈðea pɾinθiˈpal/",
+              "¿Cuál es la idea principal de este artículo?"
+            ],
+            [
+              "la idea secundaria",
+              "другорядна ідея / деталь",
+              "ім. вираз",
+              "/la iˈðea sekunˈdaɾja/",
+              "Ese ejemplo es solo una idea secundaria."
+            ],
+            [
+              "subrayar",
+              "підкреслювати (маркером / олівцем)",
+              "дієсл. (-ar)",
+              "/suβraˈʝaɾ/",
+              "Siempre subrayo las fechas y los conceptos clave."
+            ],
+            [
+              "el esquema",
+              "схема, стислий план",
+              "ім. (ч.)",
+              "/el esˈkema/",
+              "Hacemos un esquema antes de repasar para el examen."
+            ],
+            [
+              "el párrafo",
+              "абзац",
+              "ім. (ч.)",
+              "/el ˈparafo/",
+              "El tercer párrafo contiene la conclusión del autor."
+            ],
+            [
+              "tratar sobre",
+              "йтися про, бути присвяченим темі",
+              "дієсл. вираз",
+              "/tɾaˈtaɾ ˈsoβɾe/",
+              "¿Sobre qué trata el artículo de hoy?"
+            ],
+            [
+              "según",
+              "згідно з, за словами",
+              "прийм.",
+              "/seˈɣun/",
+              "Según el autor, el estudio diario funciona mejor."
+            ],
+            [
+              "el autor / la autora",
+              "автор / авторка",
+              "ім. (ч./ж.)",
+              "/el awˈtoɾ/",
+              "La autora explica el tema con ejemplos claros."
+            ],
+            [
+              "destacar",
+              "виділяти, підкреслювати (важливість)",
+              "дієсл. (-ar)",
+              "/destaˈkaɾ/",
+              "El artículo destaca la importancia de leer cada día."
+            ],
+            [
+              "en resumen",
+              "підсумовуючи, коротко кажучи",
+              "зв’язка",
+              "/en reˈsumen/",
+              "En resumen, el texto propone un método muy útil."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Puedes resumir este párrafo en una sola frase?",
+          "Чи можеш ти стисло переказати цей абзац одним реченням?",
+          "",
+          "/ˈpweðes resuˈmiɾ ˈeste ˈparafo en ˈuna ˈsola ˈfɾase/"
+        ],
+        [
+          "Uso dos colores para subrayar la idea principal y las ideas secundarias.",
+          "Я використовую два кольори, щоб підкреслювати головну ідею та другорядні деталі.",
+          "",
+          "/ˈuso ˈðos koˈloɾes ˈpaɾa suβraˈʝaɾ la iˈðea pɾinθiˈpal i las iˈðeas sekunˈdaɾjas/"
+        ],
+        [
+          "Este esquema resume perfectamente los cuatro capítulos del libro.",
+          "Ця схема ідеально підсумовує чотири розділи книжки.",
+          "",
+          "/ˈeste esˈkema reˈsume peɾfektaˈmente los ˈkwatɾo kaˈpitulos del ˈliβɾo/"
+        ],
+        [
+          "Según el artículo, estudiar en grupo mejora la comprensión lectora.",
+          "Згідно зі статтею, навчання в групі покращує розуміння прочитаного.",
+          "",
+          "/seˈɣun el aɾˈtikulo estuˈðjaɾ en ˈɡɾupo meˈxoɾa la kompɾenˈsjon lekˈtoɾa/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Готуємо стислий переказ статті в бібліотеці Саламанки",
+      "notes": [
+        "Назар і Марта готуються до семінару з лінгвістики на Факультеті перекладу в Саламанці та разом перевіряють свої конспекти до навчальної статті."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "Oye, Nazar, ¿ya has leído el artículo para el seminario de mañana?",
+          "translation": "Слухай, Назаре, ти вже прочитав статтю до завтрашнього семінару?",
+          "note": "<code>Oye</code> — природне звернення між студентами в Іспанії."
+        },
+        {
+          "speaker": "Nazar",
+          "target": "Sí, acabo de terminarlo. El texto trata sobre el aprendizaje de idiomas en la universidad.",
+          "translation": "Так, щойно закінчив її. У тексті йдеться про вивчення мов в університеті.",
+          "note": "<code>El texto trata sobre…</code> — базова формула для теми."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Es un poco largo, ¿verdad? ¿Cómo has sacado la idea principal sin perderte?",
+          "translation": "Вона трохи довга, правда? Як ти виділив головну ідею й не заплутався?",
+          "note": "<code>sacar la idea principal</code> — «витягти / виділити головну думку»."
+        },
+        {
+          "speaker": "Nazar",
+          "target": "Primero he subrayado una frase clave en cada párrafo y luego he hecho un esquema corto.",
+          "translation": "Спершу я підкреслив по одній ключовій фразі в кожному абзаці, а потім зробив коротку схему.",
+          "note": "<code>subrayar</code> + <code>párrafo</code> + <code>hacer un esquema</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Qué buena estrategia! Según la autora, la práctica oral es tan importante como la lectura, ¿no?",
+          "translation": "Чудова стратегія! За словами авторки, усна практика така ж важлива, як і читання, чи не так?",
+          "note": "<code>Según la autora, …</code> — точне посилання на позицію авторки."
+        },
+        {
+          "speaker": "Nazar",
+          "target": "Exacto. En el último párrafo destaca que los intercambios lingüísticos ayudan mucho a ganar confianza.",
+          "translation": "Саме так. В останньому абзаці вона підкреслює, що мовні обміни дуже допомагають набути впевненості.",
+          "note": "<code>destaca que…</code> — акцентує ключову думку абзацу."
+        },
+        {
+          "speaker": "Marta",
+          "target": "En resumen, tenemos todo listo. ¿Vosotros vais a entregar el resumen impreso o por el campus virtual?",
+          "translation": "Коротко кажучи, у нас усе готово. Ви (ваша група) здаватимете резюме роздрукованим чи через віртуальний кампус?",
+          "note": "<code>En resumen, …</code> + форма <code>vosotros</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Різнокольорові маркери (subrayadores) в іспанських бібліотеках",
+        "body": "В Іспанії студенти обожнюють систему кольорового кодування під час підготовки до іспитів: жовтий маркер (<code>subrayador amarillo</code>) зазвичай позначає <code>la idea principal</code>, зелений — приклади й дати, а рожевий — ключові терміни для <code>el esquema</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el resumen",
+      "resumir",
+      "la idea principal",
+      "la idea secundaria",
+      "subrayar",
+      "el esquema",
+      "el párrafo",
+      "tratar sobre",
+      "según el autor",
+      "la autora",
+      "destacar",
+      "en resumen"
+    ],
+    "gaps": [
+      {
+        "prompt": "Este artículo ___ la vida universitaria en Salamanca durante el siglo XVI. (tratar sobre)",
+        "solution": "trata sobre",
+        "accepted": [
+          "trata sobre",
+          "trata de"
+        ],
+        "hint": "Підмет — <code>este artículo</code> (3-тя особа однини від <code>tratar</code>) + <code>sobre</code>.",
+        "explanation": "Правильна форма для 3-ї особи однини: <code>trata sobre</code> («йдеться про»)."
+      },
+      {
+        "prompt": "___, leer en voz alta mejora la pronunciación. (за словами автора)",
+        "solution": "Según el autor",
+        "accepted": [
+          "Según el autor",
+          "según el autor"
+        ],
+        "hint": "Використайте прийменник <code>según</code> + означений артикль <code>el</code> + <code>autor</code>.",
+        "explanation": "Формула посилання на автора: <code>Según el autor, …</code> (не забудьте артикль <code>el</code>)."
+      },
+      {
+        "prompt": "Cuando leo un texto largo, siempre ___ la idea principal de cada párrafo. (yo, subrayar)",
+        "solution": "subrayo",
+        "accepted": [
+          "subrayo"
+        ],
+        "hint": "Правильне дієслово на <code>-ar</code> у 1-й особі однини (<code>yo</code>).",
+        "explanation": "У теперішньому часі для <code>yo</code>: <code>subrayar → subrayo</code>."
+      },
+      {
+        "prompt": "Antes de estudiar para el examen, prefiero hacer un ___ con las ideas clave. (схема)",
+        "solution": "esquema",
+        "accepted": [
+          "esquema"
+        ],
+        "hint": "Іменник чоловічого роду, що закінчується на <code>-a</code> (<code>un ___</code>).",
+        "explanation": "<code>el esquema</code> — чоловічого роду, тому після <code>un</code> ставимо <code>esquema</code>."
+      },
+      {
+        "prompt": "___, el texto explica que un buen resumen debe ser breve y claro. (коротко кажучи)",
+        "solution": "En resumen",
+        "accepted": [
+          "En resumen",
+          "en resumen"
+        ],
+        "hint": "Підсумкова зв’язка з прийменником <code>en</code> + <code>resumen</code>.",
+        "explanation": "Для фінального підсумку вживаємо <code>En resumen, …</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У статті йдеться про історію університету в Іспанії.",
+        "solution": "El artículo trata sobre la historia de la universidad en España.",
+        "accepted": [
+          "El artículo trata sobre la historia de la universidad en España.",
+          "El artículo trata de la historia de la universidad en España."
+        ],
+        "hint": "<code>El artículo trata sobre</code> + <code>la historia de la universidad en España</code>.",
+        "explanation": "В іспанській підметом є <code>el artículo</code> без прийменника <code>en</code> перед ним."
+      },
+      {
+        "prompt": "За словами авторки, головна ідея міститься в першому абзаці.",
+        "solution": "Según la autora, la idea principal está en el primer párrafo.",
+        "accepted": [
+          "Según la autora, la idea principal está en el primer párrafo.",
+          "Según la autora, la idea principal se encuentra en el primer párrafo."
+        ],
+        "hint": "<code>Según la autora,</code> + <code>la idea principal está en el primer párrafo</code>.",
+        "explanation": "Після <code>Según la autora,</code> ставимо кому, а місце в тексті передаємо через <code>está en el primer párrafo</code>."
+      },
+      {
+        "prompt": "Перед тим як писати резюме, я завжди підкреслюю ключові слова.",
+        "solution": "Antes de escribir el resumen, siempre subrayo las palabras clave.",
+        "accepted": [
+          "Antes de escribir el resumen, siempre subrayo las palabras clave.",
+          "Antes de hacer el resumen, siempre subrayo las palabras clave.",
+          "Antes de escribir el resumen, yo siempre subrayo las palabras clave."
+        ],
+        "hint": "<code>Antes de escribir el resumen,</code> + <code>siempre subrayo las palabras clave</code>.",
+        "explanation": "<code>Antes de + інфінітив</code> + правильне дієслово <code>subrayar → subrayo</code>."
+      },
+      {
+        "prompt": "Ми робимо коротку схему, щоб упорядкувати кожен абзац.",
+        "solution": "Hacemos un esquema corto para organizar cada párrafo.",
+        "accepted": [
+          "Hacemos un esquema corto para organizar cada párrafo.",
+          "Hacemos un esquema breve para organizar cada párrafo."
+        ],
+        "hint": "<code>Hacemos un esquema corto</code> + <code>para organizar cada párrafo</code>.",
+        "explanation": "Пам’ятайте: <code>esquema</code> — чоловічого роду, тому <code>un esquema corto</code>."
+      },
+      {
+        "prompt": "Коротко кажучи, текст підкреслює дві переваги щоденного навчання.",
+        "solution": "En resumen, el texto destaca dos ventajas del estudio diario.",
+        "accepted": [
+          "En resumen, el texto destaca dos ventajas del estudio diario.",
+          "En resumen, el texto destaca dos ventajas de estudiar cada día."
+        ],
+        "hint": "<code>En resumen,</code> + <code>el texto destaca dos ventajas</code> + <code>del estudio diario</code>.",
+        "explanation": "<code>En resumen,</code> відкриває підсумок, а <code>destacar</code> точно передає «підкреслювати / виділяти»."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Читання та конспектування",
+      "items": [
+        {
+          "term": "el resumen / resumir",
+          "meaning": "стислий переказ / підсумовувати"
+        },
+        {
+          "term": "la idea principal / secundaria",
+          "meaning": "головна / другорядна ідея"
+        },
+        {
+          "term": "subrayar",
+          "meaning": "підкреслювати (маркером чи олівцем)"
+        },
+        {
+          "term": "el esquema (ч. рід!)",
+          "meaning": "схема, стислий план"
+        },
+        {
+          "term": "el párrafo",
+          "meaning": "абзац"
+        },
+        {
+          "term": "el artículo",
+          "meaning": "стаття"
+        }
+      ]
+    },
+    {
+      "title": "Формули для переказу тексту",
+      "items": [
+        {
+          "term": "El texto trata sobre…",
+          "meaning": "У тексті йдеться про…"
+        },
+        {
+          "term": "Según el autor / la autora, …",
+          "meaning": "За словами автора / авторки, …"
+        },
+        {
+          "term": "El artículo destaca que…",
+          "meaning": "Стаття підкреслює, що…"
+        },
+        {
+          "term": "El texto explica que…",
+          "meaning": "Текст пояснює, що…"
+        },
+        {
+          "term": "En resumen, …",
+          "meaning": "Коротко кажучи / Підсумовуючи, …"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення ПРАВИЛЬНО передає думку «У тексті йдеться про іспанське кіно»?",
+      "options": [
+        "En el texto trata sobre el cine español.",
+        "El texto trata sobre el cine español.",
+        "El texto trata para el cine español.",
+        "El texto es tratar sobre el cine español."
+      ],
+      "answer": 1,
+      "why": "Підметом є сам <code>el texto</code> без <code>en</code>: <code>El texto trata sobre…</code>"
+    },
+    {
+      "prompt": "Оберіть правильний артикль і прикметник до слова «esquema»:",
+      "options": [
+        "una esquema clara",
+        "la esquema corta",
+        "un esquema claro",
+        "unas esquemas claros"
+      ],
+      "answer": 2,
+      "why": "<code>El esquema</code> — іменник чоловічого роду, тому правильно <code>un esquema claro</code>."
+    },
+    {
+      "prompt": "Що означає дієслово «subrayar» під час читання навчальної статті?",
+      "options": [
+        "підкреслювати / виділяти важливі слова в тексті",
+        "видаляти останній абзац тексту",
+        "перекладати статтю дослівно",
+        "читати текст без перерви"
+      ],
+      "answer": 0,
+      "why": "<code>Subrayar</code> буквально означає «проводити лінію під словом / виділяти маркером»."
+    },
+    {
+      "prompt": "Як природно послатися на позицію авторки статті іспанською?",
+      "options": [
+        "Para la autora, …",
+        "Desde la autora, …",
+        "Por autora, …",
+        "Según la autora, …"
+      ],
+      "answer": 3,
+      "why": "Посилання на автора в іспанській завжди будується через <code>Según el autor / la autora, …</code>"
+    },
+    {
+      "prompt": "Яка з цих дій НЕ підходить для хорошого академічного «resumen»?",
+      "options": [
+        "Виділити «la idea principal» кожного абзацу.",
+        "Скопіювати всі другорядні деталі й додати багато власних оцінок.",
+        "Скласти короткий «esquema» перед написанням.",
+        "Завершити стислим висновком із «En resumen, …»."
+      ],
+      "answer": 1,
+      "why": "Академічний <code>resumen</code> має бути коротким, об’єктивним і фокусуватися лише на <code>ideas principales</code>."
+    }
+  ],
+  "mission": {
+    "title": "Короткий конспект статті для семінару в Саламанці",
+    "prompt": "<p>Уявіть, що ви прочитали коротку університетську статтю про користь ранкового навчання або вивчення іноземних мов. Напишіть стислий <code>resumen</code> (5–6 речень) для завтрашнього семінару:</p><ol><li><strong>Тема (1–2 речення):</strong> назвіть тему статті через <code>El artículo trata sobre…</code></li><li><strong>Головні ідеї (2–3 речення):</strong> передайте позицію автора через <code>Según el autor / la autora, …</code> та <code>En el segundo párrafo destaca que…</code></li><li><strong>Підсумок (1 речення):</strong> завершіть короткою фразою з <code>En resumen, …</code></li></ol>",
+    "criteria": [
+      "Чітко використано формули «El texto/artículo trata sobre…», «Según el autor/la autora, …» та «En resumen, …».",
+      "Вжито щонайменше 4 слова зі словника уроку (resumen, idea principal, subrayar, esquema, párrafo, destacar).",
+      "Текст лаконічний (5–6 речень), об’єктивний і передає лише головні думки без зайвих деталей."
+    ]
+  }
+}

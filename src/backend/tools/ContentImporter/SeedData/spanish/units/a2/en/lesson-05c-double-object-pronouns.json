@@ -1,0 +1,675 @@
+{
+  "place": "Jerez de la Frontera, España",
+  "heroImage": "/images/cities/jerez.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 65,
+  "objectives": [
+    "Combine indirect and direct object pronouns in the strict <strong>IO + DO</strong> order ('people before things': <code>me lo, te la, nos los, os las</code>).",
+    "Apply Spanish's golden phonetic rule automatically: <code>le / les + lo / la / los / las → se lo / se la / se los / se las</code> (never <code>*le lo</code> or <code>*les la</code>!).",
+    "Clarify ambiguous <code>se</code> whenever needed (<code>a él, a ella, a usted, a ellos</code>) and place double pronouns accurately with conjugated verbs, <code>Pretérito Perfecto</code>, infinitives, and gerunds.",
+    "Add mandatory written accents when attaching two pronouns to an infinitive or gerund (<code>decírtelo</code>, <code>dárselo</code>, <code>escribiéndosela</code>) in natural Jerez conversations."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Double Object Pronouns (IO + DO) & the Golden Rule 'le / les → se'",
+      "notes": [
+        "When you replace <strong>both objects</strong> in the same sentence—both 'to whom' (IO) and 'what' (DO)—Spanish follows an unbreakable order: <mark>always IO + DO ('people before things')</mark>: <code>¿Me prestas el bolígrafo? — Sí, <strong>te lo</strong> presto</code> (to you + it).",
+        "Now meet the golden rule of A2 Spanish! Spanish refuses to put two <code>l-</code> pronouns side by side (<code>*le lo, *les la, *le los, *les las</code>). The instant <code>le</code> or <code>les</code> meets <code>lo, la, los, las</code>, the indirect pronoun transforms into <mark><code>se</code></mark>: <code>¿Le diste el libro a Juan? — Sí, <strong>se lo</strong> di ayer</code>!",
+        "Remember: this <code>se</code> is <strong>NOT</strong> reflexive! It is simply a smooth phonetic disguise for <code>le</code> or <code>les</code>. Meanwhile, the second pronoun (<code>lo, la, los, las</code>) still matches the exact gender and number of the item!",
+        "The two pronouns act as an <mark>inseparable unit</mark>: nothing can ever come between them, and <code>no</code> always precedes the entire pair (<code>No te lo dije</code>, <code>Todavía no se las he enviado</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Indirect (IO: to whom?)",
+            "Direct (DO: what?)",
+            "Combination (IO + DO)",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "me",
+              "lo / la / los / las",
+              "me lo, me la, me los, me las",
+              "¿Me lo repites, por favor?",
+              "Could you repeat it to me, please?"
+            ],
+            [
+              "te",
+              "lo / la / los / las",
+              "te lo, te la, te los, te las",
+              "Te la devuelvo mañana.",
+              "I'll give it (f.) back to you tomorrow."
+            ],
+            [
+              "le → se (!)",
+              "lo / la / los / las",
+              "se lo, se la, se los, se las",
+              "¿El libro a Juan? Se lo di ayer.",
+              "The book to Juan? I gave it to him yesterday."
+            ],
+            [
+              "nos",
+              "lo / la / los / las",
+              "nos lo, nos la, nos los, nos las",
+              "El guía nos los explicó muy bien.",
+              "The guide explained them to us very well."
+            ],
+            [
+              "os (vosotros)",
+              "lo / la / los / las",
+              "os lo, os la, os los, os las",
+              "Chicos, os lo prometo.",
+              "Guys, I promise it to you."
+            ],
+            [
+              "les → se (!)",
+              "lo / la / los / las",
+              "se lo, se la, se los, se las",
+              "¿Las fotos a tus padres? Se las envié.",
+              "The photos to your parents? I sent them to them."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Le diste el libro a Juan? — Sí, se lo di ayer por la tarde.",
+          "Did you give Juan the book? — Yes, I gave it to him yesterday afternoon.",
+          "",
+          "/le ˈðiste el ˈliβɾo a ˈxwan ˈsi se lo ˈði aˈʝeɾ poɾ la ˈtaɾðe/"
+        ],
+        [
+          "¿Me dejas tus gafas de sol? — Claro, te las dejo un rato.",
+          "Can you lend me your sunglasses? — Sure, I'll lend them to you for a bit.",
+          "",
+          "/me ˈðexas tus ˈɣafas ðe ˈsol ˈklaɾo te las ˈðexo un ˈrato/"
+        ],
+        [
+          "Les compré unas botellas de vino de Jerez y se las llevé a casa.",
+          "I bought them a few bottles of sherry and brought them over to their house.",
+          "",
+          "/les komˈpɾe ˈunas βoˈteʎas ðe ˈβino ðe xeˈɾeθ i se las ʎeˈβe a ˈkasa/"
+        ],
+        [
+          "Chicos, ¿la entrada al tablao? Os la reservé esta mañana.",
+          "Guys, the flamenco-venue ticket? I booked it for you this morning.",
+          "",
+          "/ˈtʃikos la enˈtɾaða al taˈβlao os la reseɾˈβe ˈesta maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Banish '*le lo' Forever!",
+        "body": "Spanish <mark>NEVER</mark> allows <code>*le lo</code>, <code>*le la</code>, <code>*les los</code>, or <code>*les las</code>. Whenever two <code>l-</code> pronouns collide, the first one automatically flips to <code>se</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Conversation in Jerez: double object pronouns me lo, te la, and the golden se lo rule.",
+        "altText": "Lively café dialogue practicing double object pronouns"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Clarifying 'se', Infinitive/Gerund Placement & the Accent Rule",
+      "notes": [
+        "Because <code>se</code> can stand for multiple recipients (<code>a él, a ella, a usted, a ellos, a ellas, a ustedes</code>), native speakers clear up any ambiguity simply by adding a short prepositional tag at the end: <code>Se lo di <strong>a ella</strong></code> (to her), <code>Se lo envié <strong>a ustedes</strong></code> (to you all), <code>Se las regalé <strong>a mis primos</strong></code> (to my cousins).",
+        "Just like single pronouns, before a <strong>single conjugated verb</strong> or in <code>Pretérito Perfecto</code>, the pair always stands together in front: <code>Te lo digo</code>, <code>Ya se lo hemos contado</code>.",
+        "With an <strong>infinitive</strong> or <strong>gerund</strong>, both positions are equally correct—and the two pronouns must move <mark>TOGETHER AS A PAIR</mark>: <code>Te lo voy a decir</code> = <code>Voy a decírtelo</code>; <code>Se lo estoy escribiendo</code> = <code>Estoy escribiéndoselo</code>. Never split them (never <code>*Te voy a decirlo</code>!).",
+        "<strong>Mandatory tilde when attaching TWO pronouns!</strong> Whenever you attach two pronouns to the end of an infinitive or gerund, the original stressed syllable falls three or four syllables from the end—so you <mark>ALWAYS</mark> add a written accent: <code>decir → decírtelo</code>, <code>dar → dárselo</code>, <code>prestar → prestármelo</code>, <code>escribiendo → escribiéndosela</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Before the Verb",
+            "Attached to the End (tilde!)",
+            "Common Error to Avoid"
+          ],
+          "rows": [
+            [
+              "Single verb",
+              "Se lo di a él.",
+              "— (not allowed)",
+              "*Le lo di."
+            ],
+            [
+              "Pretérito Perfecto",
+              "Ya te lo he dicho.",
+              "— (not allowed)",
+              "*Ya he te lo dicho."
+            ],
+            [
+              "Verb + Infinitive",
+              "Te lo voy a decir.",
+              "Voy a decírtelo.",
+              "*Te voy a decirlo. / *decirtelo"
+            ],
+            [
+              "Poder + Infinitive",
+              "¿Me lo puedes prestar?",
+              "¿Puedes prestármelo?",
+              "*¿Me puedes prestarlo?"
+            ],
+            [
+              "Estar + Gerund",
+              "Se la estoy enviando.",
+              "Estoy enviándosela.",
+              "*Estoy enviandosela."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A quién le regalaste las flores, a Ana o a su madre? — Se las regalé a ella, a Ana.",
+          "Who did you give the flowers to, Ana or her mother? — I gave them to her, to Ana.",
+          "",
+          "/a ˈkjen le reɣaˈlaste las ˈfloɾes a ˈana o a su ˈmaðɾe se las reɣaˈle a ˈeʎa a ˈana/"
+        ],
+        [
+          "No entiendo este mapa de Jerez; ¿puedes explicármelo un segundo?",
+          "I don't understand this map of Jerez; can you explain it to me for a second?",
+          "",
+          "/no enˈtjendo ˈeste ˈmapa ðe xeˈɾeθ ˈpweðes ekspliˈkaɾmelo un seˈɣundo/"
+        ],
+        [
+          "El correo ya casi está listo: estoy escribiéndoselo al director ahora mismo.",
+          "The email is almost ready: I'm writing it to the director right now.",
+          "",
+          "/el koˈreo ˈʝa ˈkasi esˈta ˈlisto esˈtoj eskɾiˈβjendoselo al diɾekˈtoɾ aˈoɾa ˈmizmo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Fluency Shortcut for Live Conversation",
+        "body": "Whenever you want to speak fast without juggling written accents on long attached forms (<code>explicándoselo</code>), simply park the pair <strong>before</strong> the conjugated verb: <code>Se lo estoy explicando</code>, <code>Te lo voy a decir</code>. It is 100% natural and effortless!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Double-Object Verbs & Jerez Essentials",
+      "notes": [
+        "Every verb below naturally takes both a recipient (IO) and an item (DO): <code>dárselo</code>, <code>explicármelo</code>, <code>recomendárnoslo</code>.",
+        "Listen for Spain's crisp <code>/x/</code> and final <code>/θ/</code> in the city name <code>Jerez</code> (<code>/xeˈɾeθ/</code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "dar",
+              "to give",
+              "verb",
+              "/ˈdaɾ/",
+              "¿La llave? Se la di a recepción."
+            ],
+            [
+              "enseñar",
+              "to show; to teach",
+              "verb",
+              "/enseˈɲaɾ/",
+              "Ven, voy a enseñártelo ahora."
+            ],
+            [
+              "explicar",
+              "to explain",
+              "verb",
+              "/ekspliˈkaɾ/",
+              "Nos lo explicó con mucha paciencia."
+            ],
+            [
+              "pedir (e → i)",
+              "to ask for; to order",
+              "verb",
+              "/peˈðiɾ/",
+              "¿La cuenta? Se la pido al camarero."
+            ],
+            [
+              "recomendar (e → ie)",
+              "to recommend",
+              "verb",
+              "/rekomenˈdaɾ/",
+              "Este vino os lo recomiendo mucho."
+            ],
+            [
+              "mandar",
+              "to send",
+              "verb",
+              "/manˈdaɾ/",
+              "Te lo mando por WhatsApp luego."
+            ],
+            [
+              "traer",
+              "to bring",
+              "verb",
+              "/tɾaˈeɾ/",
+              "El camarero nos las trajo frías."
+            ],
+            [
+              "prometer",
+              "to promise",
+              "verb",
+              "/pɾomeˈteɾ/",
+              "Te lo prometo, mañana te llamo."
+            ],
+            [
+              "dejar",
+              "to lend (everyday Spain); to leave",
+              "verb",
+              "/deˈxaɾ/",
+              "¿Me dejas tu boli? — Sí, te lo dejo."
+            ],
+            [
+              "guardar",
+              "to save, keep (for someone)",
+              "verb",
+              "/ɡwaɾˈðaɾ/",
+              "Guárdame un sitio → Te lo guardo."
+            ],
+            [
+              "la bodega",
+              "winery, wine cellar",
+              "f. noun",
+              "/boˈðeɣa/",
+              "Visitamos una bodega histórica en Jerez."
+            ],
+            [
+              "el vino de Jerez",
+              "sherry (famous wines of Jerez)",
+              "m. noun",
+              "/ˈβino ðe xeˈɾeθ/",
+              "El vino de Jerez se sirve bien frío."
+            ],
+            [
+              "el tablao flamenco",
+              "flamenco performance venue",
+              "m. noun",
+              "/taˈβlao flaˈmeŋko/",
+              "Las entradas del tablao se las di a Ana."
+            ],
+            [
+              "la reserva",
+              "reservation, booking",
+              "f. noun",
+              "/reˈseɾβa/",
+              "¿La reserva? Ya se la confirmé al hotel."
+            ],
+            [
+              "el folleto",
+              "brochure, leaflet",
+              "m. noun",
+              "/foˈʎeto/",
+              "El guía nos lo entregó en la entrada."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's Everyday '¿Me dejas…?' Instead of '¿Me prestas…?'",
+        "body": "In everyday Peninsular Spanish, <code>dejar</code> frequently replaces <code>prestar</code> for quick loans: <code>¿Me dejas el cargador? — Sí, ahora te lo dejo</code> ('Can I borrow your charger? — Sure, I'll lend it to you now')!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Winery Tour & Flamenco Night in Jerez de la Frontera",
+      "notes": [
+        "Carmen and Javier are organizing an evening in Jerez for friends visiting from Madrid. Follow every double-pronoun combo in action: <code>se las di</code>, <code>se lo envié</code>, <code>mandármelo</code>, <code>enviándotelo</code>, <code>a ella / a ellos</code>, and <code>te lo prometo</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen",
+          "target": "Javier, ¿ya le diste las entradas del tablao flamenco a Ana?",
+          "translation": "Javier, did you already give Ana the tickets for the flamenco show?",
+          "note": "Question containing both full objects."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, tranquila, se las di esta mañana en la plaza del Arenal. También me pidió el mapa de las bodegas y se lo envié por WhatsApp.",
+          "translation": "Yes, don't worry, I gave them to her this morning in Plaza del Arenal. She also asked me for the winery map and I sent it to her on WhatsApp.",
+          "note": "Golden rule twice in a row: <code>se las di</code> (<code>las entradas</code>) and <code>se lo envié</code> (<code>el mapa</code>)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Qué rápido eres! Oye, ¿y la reserva de la bodega? ¿Se la confirmaste a la guía?",
+          "translation": "You're so quick! Hey, what about the winery reservation? Did you confirm it with the guide?",
+          "note": "<code>la reserva</code> + <code>a la guía</code> → <code>Se la confirmaste</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, se la confirmé a ella ayer por teléfono. Además, nos guarda una mesa en el patio para probar el vino fino.",
+          "translation": "Yes, I confirmed it with her yesterday by phone. Plus she's saving us a table in the courtyard to taste dry fino sherry.",
+          "note": "Disambiguating <code>se</code> with <code>a ella</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Estupendo! Por cierto, todavía no tengo el código QR de la visita. ¿Puedes mandármelo ahora?",
+          "translation": "Wonderful! By the way, I still don't have the QR code for the tour. Can you send it to me now?",
+          "note": "Infinitive + two pronouns with mandatory tilde: <code>mandármelo</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Claro, mira el móvil: estoy enviándotelo ahora mismo.",
+          "translation": "Of course, check your phone: I'm sending it to you right now.",
+          "note": "Gerund + two pronouns with mandatory tilde: <code>estoy enviándotelo</code> (= <code>te lo estoy enviando</code>)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Recibido! Oye, ¿tus primos de Madrid ya saben cómo llegar desde la estación?",
+          "translation": "Got it! Hey, do your cousins from Madrid already know how to get here from the station?",
+          "note": "Moving to the next item on the checklist."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, se lo expliqué a ellos anoche y además voy a recogérselas yo las maletas si llegan cansados.",
+          "translation": "Yes, I explained it to them last night, and I'll even pick up their suitcases for them if they arrive tired.",
+          "note": "Clarifying with <code>a ellos</code> + attached <code>recogérselas</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Les va a encantar Jerez, te lo prometo. ¡Vamos a pasarlo genial!",
+          "translation": "They're going to love Jerez, I promise you. We're going to have an amazing time!",
+          "note": "Natural <code>te lo prometo</code> ('I promise you that')."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Jerez de la Frontera: Sherry, Flamenco & Andalusian Horses",
+        "body": "Andalusian Jerez is world-famous for three iconic traditions: aged <code>Jerez / Sherry</code> wines (<code>fino, oloroso, Pedro Ximénez</code>), soulful flamenco born in its Santiago and San Miguel neighbourhoods, and the Royal Andalusian School of Equestrian Art."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me lo / me la",
+      "te lo / te las",
+      "se lo / se la",
+      "se los / se las",
+      "nos lo / os la",
+      "a él / a ella / a ellos",
+      "voy a decírtelo",
+      "te lo voy a decir",
+      "estoy enviándotelo",
+      "puedes prestármelo",
+      "la bodega",
+      "te lo prometo"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Me prestas tu chaqueta esta noche? — Claro, ___ presto sin problema.",
+        "solution": "te la",
+        "accepted": [
+          "te la"
+        ],
+        "hint": "IO + DO order: 'to you' (<code>te</code>) + <code>la chaqueta</code> (<code>la</code>).",
+        "explanation": "Indirect <code>te</code> + feminine singular direct <code>la</code> = <code>te la</code>."
+      },
+      {
+        "prompt": "¿Le diste el libro a Juan? — Sí, ___ di ayer por la tarde.",
+        "solution": "se lo",
+        "accepted": [
+          "se lo"
+        ],
+        "hint": "Golden rule: <code>le + lo</code> transforms into…",
+        "explanation": "Before <code>lo</code>, indirect <code>le</code> always becomes <code>se</code>: <code>se lo di</code>."
+      },
+      {
+        "prompt": "¿Les has enviado las fotos a tus padres? — Sí, ya ___ he enviado.",
+        "solution": "se las",
+        "accepted": [
+          "se las"
+        ],
+        "hint": "<code>les + las</code> → apply the <code>les → se</code> rule right before <code>he enviado</code>!",
+        "explanation": "<code>les</code> + <code>las fotos</code> (<code>las</code>) becomes <code>se las</code> before <code>he enviado</code>."
+      },
+      {
+        "prompt": "Chicos, si queréis la receta del gazpacho, ___ puedo escribir ahora.",
+        "solution": "os la",
+        "accepted": [
+          "os la"
+        ],
+        "hint": "'To you all' (<code>vosotros</code> = <code>os</code>) + <code>la receta</code> (<code>la</code>).",
+        "explanation": "IO <code>os</code> + DO <code>la</code> = <code>os la puedo escribir</code>."
+      },
+      {
+        "prompt": "El camarero nos recomendó este vino de Jerez y ___ trajo enseguida.",
+        "solution": "nos lo",
+        "accepted": [
+          "nos lo"
+        ],
+        "hint": "'To us' (<code>nos</code>) + <code>este vino</code> (m. sg. = <code>lo</code>).",
+        "explanation": "IO <code>nos</code> + DO <code>lo</code> = <code>nos lo trajo</code>."
+      },
+      {
+        "prompt": "No sé la dirección de la bodega todavía; voy a ___ a Carmen. (preguntar + se + la)",
+        "solution": "preguntársela",
+        "accepted": [
+          "preguntársela"
+        ],
+        "hint": "Attach <code>se + la</code> to the infinitive <code>preguntar</code> and add the mandatory tilde on <code>á</code>!",
+        "explanation": "Attaching two pronouns to an infinitive always requires a written accent: <code>preguntar + se + la → preguntársela</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Did you give Juan the book? — Yes, I gave it to him yesterday.",
+        "solution": "¿Le diste el libro a Juan? — Sí, se lo di ayer.",
+        "accepted": [
+          "¿Le diste el libro a Juan? — Sí, se lo di ayer.",
+          "¿Le diste el libro a Juan? Sí, se lo di ayer."
+        ],
+        "hint": "<code>le + el libro (lo)</code> → golden rule <code>se lo di</code>!",
+        "explanation": "Shifting <code>le → se</code> before <code>lo</code> gives <code>Sí, se lo di ayer.</code>"
+      },
+      {
+        "prompt": "I'm going to tell it to you tomorrow.",
+        "solution": "Voy a decírtelo mañana.",
+        "accepted": [
+          "Voy a decírtelo mañana.",
+          "Te lo voy a decir mañana."
+        ],
+        "hint": "Both positions work: <code>Voy a decírtelo</code> (tilde!) or <code>Te lo voy a decir</code>.",
+        "explanation": "Attached <code>decírtelo</code> takes a mandatory tilde on <code>í</code>."
+      },
+      {
+        "prompt": "Can you lend it (masculine) to me for a moment?",
+        "solution": "¿Puedes prestármelo un momento?",
+        "accepted": [
+          "¿Puedes prestármelo un momento?",
+          "¿Me lo puedes prestar un momento?"
+        ],
+        "hint": "<code>prestármelo</code> (tilde on <code>á</code>!) or <code>¿Me lo puedes prestar?</code>",
+        "explanation": "Keep both pronouns together: <code>prestármelo</code> or <code>me lo puedes prestar</code>."
+      },
+      {
+        "prompt": "We have already sent them (feminine) to them (masculine/mixed).",
+        "solution": "Ya se las hemos enviado a ellos.",
+        "accepted": [
+          "Ya se las hemos enviado a ellos.",
+          "Se las hemos enviado a ellos ya."
+        ],
+        "hint": "<code>les + las → se las</code> before <code>hemos enviado</code> + clarifying <code>a ellos</code>.",
+        "explanation": "<code>se las</code> sits before <code>hemos enviado</code>, and <code>a ellos</code> clarifies the recipients."
+      },
+      {
+        "prompt": "The waiter brought it (feminine, e.g. the bottle) to us very cold.",
+        "solution": "El camarero nos la trajo muy fría.",
+        "accepted": [
+          "El camarero nos la trajo muy fría."
+        ],
+        "hint": "IO <code>nos</code> + DO <code>la</code> + <code>Indefinido</code> of <code>traer</code> (<code>trajo</code>).",
+        "explanation": "IO + DO order directly before the verb: <code>nos la trajo</code>."
+      },
+      {
+        "prompt": "I am writing it to him/her right now.",
+        "solution": "Estoy escribiéndoselo ahora mismo.",
+        "accepted": [
+          "Estoy escribiéndoselo ahora mismo.",
+          "Se lo estoy escribiendo ahora mismo."
+        ],
+        "hint": "<code>Estoy escribiéndoselo</code> (tilde on <code>é</code>!) or <code>Se lo estoy escribiendo</code>.",
+        "explanation": "Both positions are valid; attaching to the gerund requires the tilde in <code>escribiéndoselo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "IO + DO Order & the 'le/les → se' Rule",
+      "items": [
+        {
+          "term": "IO + DO (people before things!)",
+          "meaning": "me lo · te la · nos los · os las"
+        },
+        {
+          "term": "le / les + lo / la / los / las → se lo / se la / se los / se las",
+          "meaning": "golden rule: never '*le lo' or '*les las'!"
+        },
+        {
+          "term": "Clarifying 'se'",
+          "meaning": "Se lo di a él / a ella / a usted / a ellos"
+        },
+        {
+          "term": "Negation & Pretérito Perfecto",
+          "meaning": "No te lo dije · Ya se las he enviado (always together in front!)"
+        },
+        {
+          "term": "Inseparable pair",
+          "meaning": "Both pronouns always travel together and are never split"
+        },
+        {
+          "term": "¿Me dejas…? → Te lo dejo",
+          "meaning": "everyday Peninsular Spanish for 'Can I borrow…?'"
+        }
+      ]
+    },
+    {
+      "title": "Infinitives, Gerunds & Written Accents",
+      "items": [
+        {
+          "term": "Te lo voy a decir = Voy a decírtelo",
+          "meaning": "both positions with infinitive (add tilde when attached!)"
+        },
+        {
+          "term": "¿Me lo puedes prestar? = ¿Puedes prestármelo?",
+          "meaning": "written accent on the infinitive ending: á / é / í"
+        },
+        {
+          "term": "Se lo estoy escribiendo = Estoy escribiéndoselo",
+          "meaning": "both positions with gerund (tilde on -ándo / -iéndo!)"
+        },
+        {
+          "term": "dárselo · contármelo · explicárselas",
+          "meaning": "infinitives with two attached pronouns always carry a tilde"
+        },
+        {
+          "term": "la bodega · el vino de Jerez",
+          "meaning": "winery / cellar · sherry wine"
+        },
+        {
+          "term": "el tablao flamenco · la reserva",
+          "meaning": "flamenco venue · booking / reservation"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Replace both objects with pronouns: '¿Le diste el mapa a Carlos? — Sí, ___ di ayer.'",
+      "options": [
+        "le lo",
+        "se lo",
+        "lo se",
+        "se la"
+      ],
+      "answer": 1,
+      "why": "By the golden rule, <code>le + lo</code> becomes <code>se lo</code> (and <code>el mapa</code> is masculine!)."
+    },
+    {
+      "prompt": "Fill in the blank: '¿Me dejas tus gafas de sol? — Sí, ___ dejo sin problema.'",
+      "options": [
+        "te las",
+        "las te",
+        "se las",
+        "te los"
+      ],
+      "answer": 0,
+      "why": "IO + DO order: 'to you' (<code>te</code>) + <code>las gafas</code> (f. pl. = <code>las</code>) → <code>te las</code>."
+    },
+    {
+      "prompt": "Choose the grammatically and orthographically CORRECT infinitive option:",
+      "options": [
+        "Voy a explicartelo.",
+        "Te voy a explicarlo.",
+        "Voy a explicárlo te.",
+        "Voy a explicártelo."
+      ],
+      "answer": 3,
+      "why": "Keep both pronouns together, and add the mandatory tilde on <code>á</code> when attaching to the infinitive: <code>explicártelo</code>."
+    },
+    {
+      "prompt": "You sent the letter (<code>la carta</code>) specifically to her, not to him. Which sentence is exact and grammatical?",
+      "options": [
+        "Le la he mandado a ella.",
+        "He se la mandado a ella.",
+        "Se la he mandado a ella.",
+        "Se lo he mandado a ella."
+      ],
+      "answer": 2,
+      "why": "<code>le + la carta (la) → se la</code> sits before <code>he mandado</code>, and <code>a ella</code> disambiguates <code>se</code>."
+    },
+    {
+      "prompt": "Which sentence is INCORRECT because it splits the pronoun pair?",
+      "options": [
+        "¿Me lo puedes repetir, por favor?",
+        "¿Me puedes repetirlo, por favor?",
+        "¿Puedes repetírmelo, por favor?",
+        "Te lo voy a repetir despacio."
+      ],
+      "answer": 1,
+      "why": "Double pronouns can never be split: say either <code>¿Me lo puedes repetir?</code> or <code>¿Puedes repetírmelo?</code>"
+    },
+    {
+      "prompt": "Fill in the blank: '¿Quién os compró los billetes a vosotros? — Mi tío ___ compró ayer.'",
+      "options": [
+        "nos los",
+        "los nos",
+        "os los",
+        "se los"
+      ],
+      "answer": 0,
+      "why": "Answering in 1st-person plural ('to us') gives IO <code>nos</code> + DO <code>los</code> (<code>los billetes</code>) = <code>nos los</code>."
+    }
+  ],
+  "mission": {
+    "title": "Organizing a Night Out in Jerez with Double Object Pronouns",
+    "prompt": "<p>Write a short conversation or prep checklist for friends arriving in Jerez (6–8 sentences) putting double object pronouns to work:</p><ol><li><strong>Golden Rule <code>se lo / se la / se los / se las</code> (3 sentences):</strong> mention 3 items of different genders/numbers (e.g., <code>el mapa</code>, <code>la reserva</code>, <code>las entradas</code>) and state who you already gave or sent them to, clarifying ambiguous <code>se</code> at least once (<code>a ella / a ellos</code>).</li><li><strong>Infinitives, Gerunds &amp; <code>me/te/nos/os</code> (3–5 sentences):</strong> include at least 3 sentences using pairs like <code>te lo prometo</code>, <code>¿puedes enviármelo?</code>, or <code>estoy preparándoselo</code> (with exact accent marks whenever attached!).</li></ol>",
+    "criteria": [
+      "Maintained strict IO + DO order (people before things) in every sentence.",
+      "Applied le/les → se before lo/la/los/las consistently (zero '*le lo'!).",
+      "Included at least one disambiguating tag for se (a él / a ella / a ellos) and never split any pronoun pair.",
+      "Added mandatory written accents on any infinitive or gerund with two attached pronouns (decírtelo, enviándotelo)."
+    ]
+  }
+}

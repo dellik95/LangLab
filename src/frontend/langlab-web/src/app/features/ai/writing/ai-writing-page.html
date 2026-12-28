@@ -66,6 +66,12 @@
           <ll-ai-quota [quota]="quota()" />
         </header>
 
+        @if (aiUnavailable()) {
+          <div class="px-6 pt-4">
+            <ll-ai-unavailable-banner [quota]="quota()" />
+          </div>
+        }
+
         @if (errors.message(); as err) {
           <div class="px-6 pt-4">
             <ll-alert tone="error" [message]="err" [traceId]="errors.traceId()" />
@@ -160,7 +166,7 @@
                   type="submit"
                   variant="primary"
                   [loading]="reviewing()"
-                  [disabled]="sourceText().trim().length < 5 || reviewing()"
+                  [disabled]="sourceText().trim().length < 5 || reviewing() || aiUnavailable()"
                 >
                   <ll-icon name="sparkles" [size]="16" />
                   <span>{{ reviewing() ? ('ai.writingReviewing' | t) : ('ai.writingSubmitCta' | t) }}</span>

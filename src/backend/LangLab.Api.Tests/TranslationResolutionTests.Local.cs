@@ -1,9 +1,13 @@
 using System.Diagnostics;
 using System.Net.Http.Json;
 using LangLab.Ai.Contracts;
+using LangLab.Translation.Contracts;
 using LangLab.Ai.Domain.Constants;
+using LangLab.Translation.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
+using LangLab.Translation.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Translation.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -33,7 +37,7 @@ public sealed partial class TranslationResolutionTests
             .UseSetting("AI:Ollama:Endpoint", "http://127.0.0.1:11434/v1").UseSetting("AI:Ollama:Model", model)
             .UseSetting("AI:Agents:translator:Temperature", "0").UseSetting("AI:AllowRequestModelOverride", "false"));
         using var scope = app.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         foreach (var provider in await db.Set<TranslationProviderSettings>().ToListAsync())
             provider.Enabled = provider.Name == TranslationProviderNames.Ai;
         await db.SaveChangesAsync();
@@ -74,7 +78,8 @@ public sealed partial class TranslationResolutionTests
         }
         output.WriteLine($"{model} accepted={accepted}/{cases.Length} matched={matched}/{cases.Length}");
         Assert.Equal(cases.Length, accepted);
-        Assert.All(await db.AiExecutionLogs.ToListAsync(), x => Assert.Equal(0m, x.CostUsd));
+        var aiDb = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        Assert.All(await aiDb.AiExecutionLogs.ToListAsync(), x => Assert.Equal(0m, x.CostUsd));
     }
 
     [LocalProviderFact("LANGLAB_SYNTHETIC_SPEECH_FILE")]

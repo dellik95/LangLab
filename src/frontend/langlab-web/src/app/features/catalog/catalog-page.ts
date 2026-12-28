@@ -6,6 +6,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CatalogFilters, decodeCatalogQuery, loadCatalog } from './catalog-query';
 import { I18nStore } from '../../core/i18n/i18n.store';
+import { PluralPipe } from '../../core/i18n/plural.pipe';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { getGoalLabelKey } from '../../core/learning/goal-matching';
 import { OfflineStorageService } from '../../core/offline/offline-storage.service';
@@ -24,6 +25,7 @@ const SEARCH_DEBOUNCE_MS = 300;
   selector: 'll-catalog-page',
   imports: [
     NgOptimizedImage,
+    PluralPipe,
     TargetLanguageSelector,
     ThemeImagePipe,
     TranslatePipe,

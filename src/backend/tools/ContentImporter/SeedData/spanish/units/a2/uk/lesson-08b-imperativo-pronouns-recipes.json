@@ -1,0 +1,759 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Правильно приєднувати займенники (прямого додатка <code>lo/la/los/las</code>, непрямого <code>me/te/le/nos/os/les</code> та зворотні <code>te/os</code>) <strong>у кінець слова</strong> у стверджувальному імперативі, утворюючи одне ціле слово (<code>dime, hazlo, cómpralo, dámelo, siéntate</code>).",
+    "Застосовувати просте правило тильди: ставити письмовий наголос, щоб зберегти первинний наголос дієслова щоразу, коли приєднання займенників пересуває його на 3-й або 4-й склад із кінця (<code>compra → cómpralo</code>, <code>da → dámelo</code>, <code>sienta → siéntate</code>).",
+    "Безпомилково відкидати кінцеву <code>-d</code> перед <code>os</code> у зворотному імперативі <code>vosotros</code> (<code>sentad + os → sentaos</code>, <code>levantad + os → levantaos</code>, <code>poned + os → poneos</code>) і пам’ятати ЄДИНИЙ виняток — <code>irse → ¡idos!</code>",
+    "Коментувати покрокові іспанські рецепти (тортилья, картопля по-ріохськи) і давати теплі дружні поради на знаменитій вулиці Calle Laurel у Логроньо."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Займенники у стверджувальному імперативі, тильди та правило «-d + os»",
+      "notes": [
+        "У стверджувальному імперативі займенники-додатки (<code>me, te, lo, la, nos, os, los, las, se</code>) <mark>ЗАВЖДИ</mark> приклеюються <strong>після дієслова в одне суцільне слово</strong>! Ніколи не ставте їх перед стверджувальним імперативом: <code>¡Dime!</code> (не <code>*Me di</code>), <code>¡Hazlo!</code> (не <code>*Lo haz</code>), <code>¡Siéntate!</code> (не <code>*Te sienta</code>).",
+        "<strong>Правило збереження наголосу (тильда):</strong> коли ви приєднуєте 1 чи 2 займенники, вимова наголошеного складу дієслова НЕ змінюється — просто на письмі часто з’являється тильда, щоб захистити цей наголос! <strong>Односкладові форми + 1 займенник</strong> (<code>dime, hazlo, ponlo, dalo, venme</code>) мають 2 склади і пишуться <strong>БЕЗ тильди</strong> (наголос і так на передостанньому). Але <strong>будь-яка форма на 2+ склади + займенник</strong> (<code>cómpralo, córtalas, pruébalo, siéntate, levántate</code>) або <strong>односкладова + 2 займенники</strong> (<code>dámelo, dímelo, pónmelo, házselo</code>) отримують тильду!",
+        "Якщо в одній команді сходяться <strong>два займенники</strong>, порядок завжди незмінний: спочатку <strong>непрямий (кому)</strong>, потім <strong>прямий (що)</strong> — і пам’ятайте правило A1/A2: <code>le / les + lo / la / los / las → se lo / se la / se los / se las</code> (<code>¡Dáselo!</code> — «Дай це йому/їй!», <code>¡Explícaselo!</code> — «Поясни це їм!»).",
+        "<strong>Золоте правило для зворотних дієслів у <code>vosotros</code>:</strong> коли до форми на <code>-d</code> додається зворотний займенник <code>os</code>, літера <code>-d</code> <mark>ЗНИКАЄ</mark>: <code>sentad + os → sentaos</code> («сідайте!»), <code>levantad + os → levantaos</code> («вставайте!»), <code>poned + os → poneos</code> («одягніть / ставайте!»), <code>vestid + os → vestíos</code> (тут у <code>-ir</code> додається тильда на <code>í</code>, щоб розірвати дифтонг!). У всій мові є <strong>ЛИШЕ ОДИН виняток</strong>, де <code>-d</code> зберігається: <code>irse → ¡Idos!</code> («Ідіть геть / Вирушайте!»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Базова форма",
+            "+ 1 займенник",
+            "+ 2 займенники",
+            "Чому є/немає тильди?",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "di (1 склад)",
+              "dime (без тильди)",
+              "dímelo (тильда!)",
+              "2 склади на голосну vs 3 склади",
+              "скажи мені / скажи мені це"
+            ],
+            [
+              "haz (1 склад)",
+              "hazlo (без тильди)",
+              "házmelo (тильда!)",
+              "2 склади на голосну vs 3 склади",
+              "зроби це / зроби це мені"
+            ],
+            [
+              "da (1 склад)",
+              "dame (без тильди)",
+              "dámelo (тильда!)",
+              "2 склади на голосну vs 3 склади",
+              "дай мені / дай мені це"
+            ],
+            [
+              "compra (2 склади)",
+              "cómpralo (тильда!)",
+              "cómpramelo (тильда!)",
+              "наголос на 3-му / 4-му з кінця",
+              "купи це / купи це мені"
+            ],
+            [
+              "corta (2 склади)",
+              "córtalas (тильда!)",
+              "—",
+              "наголос на 3-му складі з кінця",
+              "наріж їх (напр. картоплини)"
+            ],
+            [
+              "sienta (2 склади)",
+              "siéntate (тильда!)",
+              "—",
+              "наголос на 3-му складі з кінця",
+              "сідай!"
+            ],
+            [
+              "levanta (3 склади)",
+              "levántate (тильда!)",
+              "—",
+              "наголос на 3-му складі з кінця",
+              "вставай!"
+            ],
+            [
+              "pon (1 склад)",
+              "ponte (без тильди)",
+              "póntelo (тильда!)",
+              "ponte = 2 склади; póntelo = 3 склади",
+              "одягни / одягни це (на себе)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Зворотне дієслово",
+            "tú (+ te)",
+            "vosotros (-d зникає + os!)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "sentarse",
+              "siéntate",
+              "sentaos",
+              "¡Sentaos aquí, junto a la barra!",
+              "Сідайте тут, біля стійки!"
+            ],
+            [
+              "levantarse",
+              "levántate",
+              "levantaos",
+              "¡Levantaos pronto mañana!",
+              "Вставайте завтра рано!"
+            ],
+            [
+              "ponerse",
+              "ponte",
+              "poneos",
+              "¡Poneos el delantal para cocinar!",
+              "Одягніть фартухи для готування!"
+            ],
+            [
+              "lavarse",
+              "lávate",
+              "lavaos",
+              "Lavaos las manos antes de comer.",
+              "Помийте руки перед їжею."
+            ],
+            [
+              "vestirse (-ir)",
+              "vístete",
+              "vestíos (тильда!)",
+              "¡Vestíos rápido, que llegamos tarde!",
+              "Одягайтеся швидко, бо ми запізнюємося!"
+            ],
+            [
+              "irse (ВИНЯТОК!)",
+              "vete",
+              "idos (зберігає -d!)",
+              "¡Idos ya o perderéis el autobús!",
+              "Ідіть уже, інакше запізнитеся на автобус!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Pela las patatas, córtalas en rodajas finas y fríelas lentamente en aceite de oliva.",
+          "Почисть картоплю, наріж її тонкими кружальцями й повільно обсмаж в оливковій олії.",
+          "",
+          "/ˈpela las paˈtatas ˈkoɾtalas en roˈðaxas ˈfinas i ˈfɾielas lentaˈmente en aˈθejte ðe oˈliβa/"
+        ],
+        [
+          "¿Has traído la receta de tu abuela? ¡Dámela ahora mismo, por favor!",
+          "Ти приніс рецепт своєї бабусі? Дай мені його просто зараз, будь ласка!",
+          "",
+          "/ˈas tɾaˈiðo la reˈθeta ðe tu aˈβwela ˈdamela aˈoɾa ˈmizmo poɾ faˈβoɾ/"
+        ],
+        [
+          "¡Chicos, lavaos las manos, sentaos en la mesa y servíos un poco de vino de Rioja!",
+          "Друзі, помийте руки, сідайте за стіл і налийте собі трохи вина Ріоха!",
+          "",
+          "/ˈtʃikos laˈβaos laz ˈmanos senˈtaos en la ˈmesa i seɾˈβios um ˈpoko ðe ˈβino ðe ˈrjoxa/"
+        ],
+        [
+          "Si hace frío en Logroño, ponte el abrigo y llévate una bufanda.",
+          "Якщо в Логроньо холодно, одягни пальто і візьми з собою шарф.",
+          "",
+          "/si ˈaθe ˈfɾio en loˈɣɾoɲo ˈponte el aˈβɾiɣo i ˈʎeβate ˈuna βuˈfanda/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Увага: «-d» зникає ТІЛЬКИ перед «os»!",
+        "body": "Перед прямими займенниками <code>lo / la / los / las</code> та <code>me / nos</code> літера <code>-d</code> у <code>vosotros</code> ЗАЛИШАЄТЬСЯ на місці: <code>¡Compradlo!</code> («Купіть це!»), <code>¡Probadla!</code> («Скуштуйте її!»), <code>¡Decidme!</code> («Скажіть мені!»). Відкидаємо <code>-d</code> ЛИШЕ перед <code>os</code> (<code>sentaos, levantaos, lavaos, poneos</code> — єдиний виняток <code>idos</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Кухня в Логроньйо: рецепти та поради з імперативом і приєднаними займенниками.",
+        "altText": "Приготування іспанської страви на кухні"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Мова іспанських рецептів і дружніх порад без повторень",
+      "notes": [
+        "Уявіть іспанський рецепт без займенників: <em>«Почисть картоплю, наріж картоплю, посоли картоплю, обсмаж картоплю…»</em> — звучить як робот! Саме тому іспанські кулінарні книги та відео-рецепти будуються на ланцюжках імперативів із приєднаними займенниками: <code>Pela las patatas, córtalas, sálalas y fríelas</code>.",
+        "Пильно стежте за родом і числом інгредієнтів: <code>la cebolla → pícala</code> (ж. р. одн.), <code>los huevos → bátelos</code> (ч. р. мн.), <code>el chorizo → añádelo</code> (ч. р. одн.), <code>las patatas → cuécelas</code> (ж. р. мн.).",
+        "Для дружньої турботи в Іспанії дуже популярні зворотні імперативи на кшталт <code>¡Cuídate! / ¡Cuidaos!</code> («Бережи себе! / Бережіть себе!»), <code>¡Diviértete! / ¡Divertíos!</code> («Гарно проведи час! / Повеселіться!»), <code>¡Relájate! / ¡Relajaos!</code> («Розслабся! / Розслабтеся!») та <code>¡Ponte cómodo / cómoda!</code> («Влаштовуйся зручніше!»).",
+        "Перевірте себе з тильдою ще раз на дієсловах на <code>-ir</code> у <code>vosotros + os</code>: <code>vestíos, divertíos, sentíos, dormíos</code> — тильда на <code>í</code> тут обов’язкова, бо наголошена слабка голосна <code>i</code> стоїть поруч із сильною <code>o</code> (хіатус)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Крок рецепта / Порада",
+            "З іменником",
+            "Із займенником (tú)",
+            "Із займенником (vosotros)"
+          ],
+          "rows": [
+            [
+              "Нарізати цибулю",
+              "Pica la cebolla.",
+              "Pícala fina.",
+              "Picadla fina."
+            ],
+            [
+              "Збити яйця",
+              "Bate los huevos.",
+              "Bátelos bien.",
+              "Batidlos bien."
+            ],
+            [
+              "Додати чорісо",
+              "Añade el chorizo.",
+              "Añádelo al final.",
+              "Añadidlo al final."
+            ],
+            [
+              "Перевернути тортилью",
+              "Da la vuelta a la tortilla.",
+              "Dale la vuelta.",
+              "Dadle la vuelta."
+            ],
+            [
+              "Подати гарячим",
+              "Sirve el plato caliente.",
+              "Sírvelo caliente.",
+              "Servidlo caliente."
+            ],
+            [
+              "Берегти себе / веселитися",
+              "— (зворотні)",
+              "¡Cuídate! / ¡Diviértete!",
+              "¡Cuidaos! / ¡Divertíos!"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Bate cuatro huevos en un bol, échales una pizca de sal y mézclalos con las patatas.",
+          "Збий чотири яйця в мисці, додай до них дрібку солі й змішай їх із картоплею.",
+          "",
+          "/ˈbate ˈkwatɾo ˈweβos en um ˈbol ˈetʃales ˈuna ˈpiθka ðe ˈsal i ˈmeθklalos kon las paˈtatas/"
+        ],
+        [
+          "¡Buen viaje a La Rioja, chicos! ¡Divertíos mucho, cuidaos y mandadnos fotos!",
+          "Гарної подорожі до Ла-Ріохи, друзі! Повеселіться як слід, бережіть себе й надішліть нам фото!",
+          "",
+          "/ˈbwem ˈbjaxe a la ˈrjoxa ˈtʃikos diβeɾˈtios ˈmutʃo kwiˈðaos i manˈdaznos ˈfotos/"
+        ],
+        [
+          "Si te gusta este pincho de champiñones, pídelo también con una copa de crianza.",
+          "Якщо тобі подобається цей пінчо з печерицями, замов його також із келихом витриманого вина кріанса.",
+          "",
+          "/si te ˈɣusta ˈeste ˈpintʃo ðe tʃampiˈɲones ˈpiðelo tamˈbjen kon ˈuna ˈkopa ðe kɾiˈanθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевір тильду: «dame» vs «dámelo»",
+        "body": "Часта помилка на письмі — писати <code>*dáme</code> або <code>*díme</code>. Стоп! Слова <code>dame, dime, hazlo, ponlo, vete</code> мають усього 2 склади й закінчуються на голосну — їм тильда НЕ потрібна! Тильда з’являється лише від 3 складів із наголосом на 3-му з кінця: <code>dámelo, dímelo, házmelo, póntelo, cómpralo</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 кулінарних і побутових слів для рецептів та Логроньо",
+      "notes": [
+        "Опануйте 15 смачних кулінарних дієслів і слів, які стануть у пригоді під час читання іспанських рецептів та гастро-туру в Логроньо.",
+        "Зверніть увагу на <code>la sartén</code> (сковорода) — в Іспанії це іменник <strong>жіночого роду</strong>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "pelar",
+              "чистити (овочі/фрукти)",
+              "дієсл. (-ar)",
+              "/peˈlaɾ/",
+              "Pela las patatas y lávalas bien."
+            ],
+            [
+              "picar",
+              "дрібно нарізати, шаткувати",
+              "дієсл. (-ar)",
+              "/piˈkaɾ/",
+              "Pica la cebolla muy fina."
+            ],
+            [
+              "batir",
+              "збивати (яйця, вершки)",
+              "дієсл. (-ir)",
+              "/baˈtiɾ/",
+              "Bate los huevos en un bol grande."
+            ],
+            [
+              "freír (e → i)",
+              "смажити",
+              "дієсл. (-ir)",
+              "/fɾeˈiɾ/",
+              "Fríelas a fuego medio cinco minutos."
+            ],
+            [
+              "cocer (o → ue)",
+              "варити, тушкувати",
+              "дієсл. (-er)",
+              "/koˈθeɾ/",
+              "Cuece las patatas con el chorizo."
+            ],
+            [
+              "dar la vuelta",
+              "перевернути (на сковороді)",
+              "вираз",
+              "/ˈdaɾ la ˈβwelta/",
+              "Dale la vuelta a la tortilla con un plato."
+            ],
+            [
+              "la sartén",
+              "сковорода",
+              "ім. ж. р.",
+              "/saɾˈten/",
+              "Calienta el aceite en la sartén."
+            ],
+            [
+              "el delantal",
+              "фартух",
+              "ім. ч. р.",
+              "/delanˈtal/",
+              "¡Poneos el delantal antes de empezar!"
+            ],
+            [
+              "la rodaja",
+              "кружальце, скибочка",
+              "ім. ж. р.",
+              "/roˈðaxa/",
+              "Córtalas en rodajas finas."
+            ],
+            [
+              "la pizca (de sal)",
+              "дрібка (солі)",
+              "ім. ж. р.",
+              "/ˈpiθka/",
+              "Añádele una pizca de pimentón."
+            ],
+            [
+              "el pimentón",
+              "паприка (мелена)",
+              "ім. ч. р.",
+              "/pimenˈton/",
+              "El pimentón da sabor a las patatas a la riojana."
+            ],
+            [
+              "el chorizo",
+              "чорісо (пряна іспанська ковбаса)",
+              "ім. ч. р.",
+              "/tʃoˈɾiθo/",
+              "Corta el chorizo y añádelo a la cazuela."
+            ],
+            [
+              "cuidarse",
+              "берегти себе",
+              "дієсл. звор.",
+              "/kwiˈðaɾse/",
+              "¡Cuídate mucho y escríbenos pronto!"
+            ],
+            [
+              "divertirse (e → ie)",
+              "розважатися, гарно проводити час",
+              "дієсл. звор.",
+              "/diβeɾˈtiɾse/",
+              "¡Divertíos en la Calle Laurel!"
+            ],
+            [
+              "ponerse cómodo / a",
+              "влаштовуватися зручніше",
+              "вираз",
+              "/poˈneɾse ˈkomoðo/",
+              "¡Poneos cómodos en el salón!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанські дебати століття: «¿Tortilla con cebolla o sin cebolla?»",
+        "body": "В Іспанії немає запеклішої кулінарної суперечки, ніж чи додавати цибулю в <code>tortilla de patatas</code>: <code>con cebolla</code> («concebollistas») проти <code>sin cebolla</code> («sincebollistas»). У Логроньо, як і всюди, найкращий спосіб вирішити суперечку — скуштувати обидві!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Готуємо «patatas a la riojana» та збираємося на Calle Laurel у Логроньо",
+      "notes": [
+        "Дарина та її друзі в гостях у кухаря-аматора Альваро в Логроньо (Ла-Ріоха). Він вчить їх готувати знамениту страву регіону — <em>patatas a la riojana</em> (тушковану картоплю з чорісо й паприкою). Зверніть увагу на приєднані займенники, тильди та зворотні форми <code>vosotros</code> (<code>lavaos, poneos, sentaos, servíos, divertíos</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Álvaro",
+          "target": "¡Bienvenidos a Logroño, chicos! Quitaos los abrigos, lavaos las manos y poneos estos delantales.",
+          "translation": "Ласкаво просимо до Логроньо, друзі! Знімайте пальта, мийте руки й одягайте ці фартухи.",
+          "note": "Три зворотні форми <code>vosotros</code> із випадінням <code>-d</code>: <code>quitaos, lavaos, poneos</code>!"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Qué ilusión aprender a cocinar patatas a la riojana! Dime, ¿qué hacemos con las patatas y el chorizo?",
+          "translation": "Яка радість навчитися готувати картоплю по-ріохськи! Скажи мені, що робимо з картоплею й чорісо?",
+          "note": "<code>dime</code> — 2 склади, без тильди."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Pela las patatas, córtalas en trozos medianos y pica bien la cebolla; pícala muy fina. Y el chorizo, córtalo en rodajas.",
+          "translation": "Почисть картоплю, наріж її середніми шматками й дрібно наріж цибулю; наріж її зовсім тонко. А чорісо наріж кружальцями.",
+          "note": "Тильда на 3-му складі з кінця: <code>córtalas, pícala, córtalo</code>."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Hecho! ¿Y ahora las frío en la sartén o las cuezo directamente en la cazuela con el pimentón?",
+          "translation": "Готово! А тепер мені обсмажити їх на сковороді чи варити прямо в каструлі з паприкою?",
+          "note": "Кулінарні дієслова <code>freír</code> і <code>cocer</code> + жіночий рід <code>la sartén</code>."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Primero fríelas dos minutos en la sartén con el chorizo, añade el pimentón rápido, remuévelo para que no se queme y cuécelas a fuego lento. Luego pásame la cucharita, ¡dámela!",
+          "translation": "Спочатку обсмаж їх дві хвилини на сковороді з чорісо, швидко додай паприку, перемішай її, щоб не підгоріла, і протушкуй їх на слабкому вогні. Потім передай мені ложечку, дай її мені!",
+          "note": "Приєднані займенники з тильдами: <code>fríelas, remuévelo, cuécelas, pásame, dámela</code>!"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "Tómala. Oye, ¡qué aroma! ¿Cuándo probamos el caldo?",
+          "translation": "Тримай її. Слухай, який аромат! Коли куштуємо бульйон?",
+          "note": "<code>Tómala</code> (від <code>toma + la</code>, тильда!)."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Pruébalo ahora mismo y dímelo con sinceridad: ¿le falta una pizca de sal?",
+          "translation": "Скуштуй його просто зараз і скажи мені чесно: чи не бракує дрібки солі?",
+          "note": "<code>Pruébalo</code> і подвійний займенник <code>dímelo</code> (обидва з тильдою)."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Está espectacular, no le falta nada! Mientras tanto preparo también una tortilla: bato los huevos y le doy la vuelta en la sartén grande.",
+          "translation": "Неймовірно смачно, нічого не бракує! Тим часом приготую також тортилью: зіб’ю яйця й переверну її на великій сковороді.",
+          "note": "<code>batir</code> + <code>dar la vuelta</code> + <code>la sartén</code>."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "¡Genial, bátelos bien y dale la vuelta con este plato! Chicos, sentaos todos, poneos cómodos y servíos un buen plato. Esta noche, idos de paseo por la Calle Laurel, divertíos muchísimo y ¡cuidaos mucho!",
+          "translation": "Чудово, збий їх як слід і переверни її за допомогою цієї тарілки! Друзі, сідайте всі, влаштовуйтеся зручніше й накладайте собі добру порцію. Сьогодні ввечері вирушайте на прогулянку вулицею Кальє-Лаурель, чудово розважтеся й бережіть себе!",
+          "note": "<code>bátelos, dale la vuelta</code> + <code>sentaos, poneos, servíos, cuidaos</code> (<code>-d</code> зникає), виняток <code>idos</code> і <code>divertíos</code>!"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Логроньо та легендарна «Calle Laurel»",
+        "body": "Логроньо — столиця виноробного регіону Ла-Ріоха. Її серце — пішохідна <code>Calle Laurel</code> («Вулиця Лавра»), де понад 60 барів змагаються в одному-двох фірмових <code>pinchos</code> (наприклад, соковиті печериці на грилі <code>champis</code>) разом із келихом червоного вина Rioja."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "dime / dímelo",
+      "hazlo / házmelo",
+      "cómpralo",
+      "dámelo / dáselo",
+      "córtalas",
+      "pruébalo",
+      "siéntate / sentaos",
+      "levántate / levantaos",
+      "ponte / poneos",
+      "lavaos",
+      "divertíos",
+      "idos"
+    ],
+    "gaps": [
+      {
+        "prompt": "Estas patatas están peladas; ahora ___ en rodajas finas antes de freírlas en la sartén. (cortar + las, tú)",
+        "solution": "córtalas",
+        "accepted": [
+          "córtalas"
+        ],
+        "hint": "Приєднайте <code>las</code> до <code>corta</code> й поставте тильду на наголошену <code>ó</code>.",
+        "explanation": "<code>corta + las → córtalas</code>: тильда зберігає початковий наголос на першому складі."
+      },
+      {
+        "prompt": "Necesito el delantal para picar la cebolla: ___, por favor. (dar + me + lo, tú)",
+        "solution": "dámelo",
+        "accepted": [
+          "dámelo"
+        ],
+        "hint": "Два займенники (кому + що): <code>da + me + lo</code> — три склади, потрібна тильда!",
+        "explanation": "Порядок займенників <code>me + lo</code>, а наголос на 3-му складі з кінця вимагає тильди: <code>dámelo</code>."
+      },
+      {
+        "prompt": "¡Chicos, ___ aquí cerca de la mesa mientras cuezo las patatas con chorizo! (sentarse, vosotros)",
+        "solution": "sentaos",
+        "accepted": [
+          "sentaos"
+        ],
+        "hint": "Зворотне дієслово в <code>vosotros</code>: <code>sentad + os</code> — літера <code>-d</code> зникає!",
+        "explanation": "Перед <code>os</code> кінцева <code>-d</code> відпадає: <code>sentad + os → sentaos</code>."
+      },
+      {
+        "prompt": "Hace mucho viento fuera: ___ el abrigo antes de salir. (ponerse, tú)",
+        "solution": "ponte",
+        "accepted": [
+          "ponte"
+        ],
+        "hint": "Коротка форма <code>pon</code> + <code>te</code> = 2 склади, що закінчуються на голосну (без тильди!).",
+        "explanation": "<code>pon + te → ponte</code> (двоскладове слово на голосну тильди не потребує)."
+      },
+      {
+        "prompt": "Amigos, ya es tardísimo: ¡___ ahora mismo o perderéis el último tren! (irse, vosotros)",
+        "solution": "idos",
+        "accepted": [
+          "idos"
+        ],
+        "hint": "Пам’ятаєте ЄДИНИЙ виняток у всій іспанській, де <code>-d</code> НЕ зникає перед <code>os</code>?",
+        "explanation": "Дієслово <code>irse</code> зберігає <code>-d</code> у <code>vosotros</code>: <code>id + os → idos</code>!"
+      },
+      {
+        "prompt": "¡Buen fin de semana en Logroño, chicos! ¡___ mucho y cuidaos! (divertirse, vosotros)",
+        "solution": "Divertíos",
+        "accepted": [
+          "Divertíos",
+          "divertíos"
+        ],
+        "hint": "Відкиньте <code>-d</code> у <code>divertid</code> перед <code>os</code> і поставте тильду на <code>í</code>!",
+        "explanation": "Для дієслів на <code>-ir</code> у <code>vosotros + os</code> зникає <code>-d</code> і ставиться тильда на <code>í</code>: <code>divertíos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Скажи мені це зараз, будь ласка! (tú: decir + me + lo)",
+        "solution": "¡Dímelo ahora, por favor!",
+        "accepted": [
+          "¡Dímelo ahora, por favor!",
+          "Dímelo ahora, por favor."
+        ],
+        "hint": "<code>di + me + lo</code> отримує тильду на <code>í</code>: <code>dímelo</code>.",
+        "explanation": "З двома займенниками <code>di</code> стає трискладовим і вимагає тильди: <code>Dímelo</code>."
+      },
+      {
+        "prompt": "Сідай, влаштовуйся зручніше й бережи себе! (tú)",
+        "solution": "¡Siéntate, ponte cómodo y cuídate!",
+        "accepted": [
+          "¡Siéntate, ponte cómodo y cuídate!",
+          "Siéntate, ponte cómodo y cuídate.",
+          "¡Siéntate, ponte cómoda y cuídate!",
+          "Siéntate, ponte cómoda y cuídate."
+        ],
+        "hint": "<code>siéntate</code> і <code>cuídate</code> (з тильдою!) та <code>ponte</code> (2 склади — без тильди!).",
+        "explanation": "Чудовий контраст тильди: трискладові <code>siéntate, cuídate</code> проти двоскладового <code>ponte</code>."
+      },
+      {
+        "prompt": "Друзі, помийте руки й сідайте за стіл! (vosotros)",
+        "solution": "¡Chicos, lavaos las manos y sentaos a la mesa!",
+        "accepted": [
+          "¡Chicos, lavaos las manos y sentaos a la mesa!",
+          "¡Chicos, lavaos las manos y sentaos en la mesa!",
+          "¡Amigos, lavaos las manos y sentaos a la mesa!",
+          "¡Amigos, lavaos las manos y sentaos en la mesa!"
+        ],
+        "hint": "Відкиньте <code>-d</code> перед <code>os</code> в обох дієсловах: <code>lavaos</code>, <code>sentaos</code>.",
+        "explanation": "Зворотний імператив <code>vosotros</code>: <code>lavad + os → lavaos</code>, <code>sentad + os → sentaos</code>."
+      },
+      {
+        "prompt": "Збий яйця й змішай їх із картоплею. (tú: batir, mezclar)",
+        "solution": "Bate los huevos y mézclalos con las patatas.",
+        "accepted": [
+          "Bate los huevos y mézclalos con las patatas.",
+          "Bate los huevos y mézclalos con patatas."
+        ],
+        "hint": "<code>los huevos</code> (ч. р. мн.) замінюємо на <code>los</code>: <code>mezcla + los → mézclalos</code>.",
+        "explanation": "До <code>mezcla</code> приєднуємо <code>los</code> і ставимо тильду на <code>é</code>: <code>mézclalos</code>."
+      },
+      {
+        "prompt": "Дрібно наріж цибулю й обсмаж її на сковороді! (tú: picar, freír + la)",
+        "solution": "¡Pica la cebolla y fríela en la sartén!",
+        "accepted": [
+          "¡Pica la cebolla y fríela en la sartén!",
+          "Pica la cebolla y fríela en la sartén."
+        ],
+        "hint": "<code>picar → pica</code>; <code>freír (e→i) + la → fríela</code>; <code>la sartén</code> — жіночого роду!",
+        "explanation": "<code>fríe + la → fríela</code> (тильда на <code>í</code> зберігає наголос і розриває дифтонг)."
+      },
+      {
+        "prompt": "Переверни тортилью й зроби це обережно! (tú: dar la vuelta, hacer + lo)",
+        "solution": "¡Dale la vuelta a la tortilla y hazlo con cuidado!",
+        "accepted": [
+          "¡Dale la vuelta a la tortilla y hazlo con cuidado!",
+          "Dale la vuelta a la tortilla y hazlo con cuidado."
+        ],
+        "hint": "<code>da + le → dale</code> і <code>haz + lo → hazlo</code> — обидва двоскладові, БЕЗ тильди!",
+        "explanation": "Односкладові <code>da</code> і <code>haz</code> з одним займенником пишуться без тильди: <code>dale</code>, <code>hazlo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Приєднання займенників і правило тильди",
+      "items": [
+        {
+          "term": "dime · hazlo · ponlo · ponte · vete",
+          "meaning": "1 склад + 1 займенник = 2 склади → БЕЗ тильди!"
+        },
+        {
+          "term": "dímelo · házmelo · dámelo · póntelo",
+          "meaning": "1 склад + 2 займенники = 3 склади → ЗАВЖДИ тильда!"
+        },
+        {
+          "term": "cómpralo · córtalas · pruébalo · siéntate",
+          "meaning": "2+ склади + займенник → ЗАВЖДИ тильда!"
+        },
+        {
+          "term": "непрямий + прямий (le/les → se)",
+          "meaning": "dáselo (дай це йому/їй), explícaselo (поясни це їм)"
+        },
+        {
+          "term": "compradlo · probadla · decidme",
+          "meaning": "перед НЕзворотними займенниками -d у vosotros ЗБЕРІГАЄТЬСЯ!"
+        },
+        {
+          "term": "¡Cuídate! · ¡Relájate! · ¡Diviértete!",
+          "meaning": "Бережи себе! · Розслабся! · Гарно повеселися!"
+        }
+      ]
+    },
+    {
+      "title": "Зворотний імператив «vosotros» і кулінарія",
+      "items": [
+        {
+          "term": "sentaos · levantaos · lavaos · poneos",
+          "meaning": "-d зникає перед os! (sentad + os → sentaos)"
+        },
+        {
+          "term": "vestíos · divertíos · sentíos",
+          "meaning": "у дієсловах на -ir ставимо тильду на í!"
+        },
+        {
+          "term": "idos (irse)",
+          "meaning": "ЄДИНИЙ виняток у мові: -d зберігається перед os!"
+        },
+        {
+          "term": "pelar · picar · batir · freír · cocer",
+          "meaning": "чистити · дрібно різати · збивати · смажити · варити"
+        },
+        {
+          "term": "dar la vuelta · la sartén · la pizca",
+          "meaning": "перевернути · сковорода (ж. р.) · дрібка"
+        },
+        {
+          "term": "el pimentón · el chorizo · el delantal",
+          "meaning": "паприка · чорісо · фартух"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який рядок містить БЕЗДОГАННО правильне розставлення тильд?",
+      "options": [
+        "díme / hazlo / compralo / damelo",
+        "dime / hazlo / cómpralo / dámelo",
+        "dime / házlo / cómpralo / damelo",
+        "díme / házlo / comprálo / dámelo"
+      ],
+      "answer": 1,
+      "why": "Двоскладові <code>dime</code> і <code>hazlo</code> пишуться без тильди; трискладові <code>cómpralo</code> і <code>dámelo</code> обов’язково мають тильду."
+    },
+    {
+      "prompt": "Як правильно сказати друзям (<code>vosotros</code>) «Бережіть себе і помийте руки»?",
+      "options": [
+        "¡Cuidados y lavados las manos!",
+        "¡Cuidaos y lavaos las manos!",
+        "¡Cuídados y lavaos las manos!",
+        "¡Cuidad os y lavad os las manos!"
+      ],
+      "answer": 1,
+      "why": "У зворотному імперативі <code>vosotros</code> літера <code>-d</code> зникає перед <code>os</code>: <code>cuidaos</code>, <code>lavaos</code>."
+    },
+    {
+      "prompt": "Яке дієслово є ЄДИНИМ винятком, що зберігає <code>-d</code> перед <code>os</code> у <code>vosotros</code>?",
+      "options": [
+        "ponerse → ponedos",
+        "sentarse → sentados",
+        "irse → idos",
+        "vestirse → vestidos"
+      ],
+      "answer": 2,
+      "why": "Лише <code>irse</code> зберігає <code>-d</code> перед <code>os</code>: <code>¡Idos!</code>"
+    },
+    {
+      "prompt": "Заповніть пропуск: «Si ves a Marta, dale este libro = ¡___ ahora mismo!» (dar + le + lo)",
+      "options": [
+        "Dálelo",
+        "Dáselo",
+        "Lódase",
+        "Daselo"
+      ],
+      "answer": 1,
+      "why": "<code>le + lo</code> змінюється на <code>se lo</code>; разом із <code>da</code> отримуємо трискладове <code>Dáselo</code> з тильдою!"
+    },
+    {
+      "prompt": "Оберіть ПРАВИЛЬНУ форму <code>vosotros</code> для «Скуштуйте її (паелью)» (<code>probar + la</code>):",
+      "options": [
+        "Probaosla",
+        "Probadla",
+        "Probala",
+        "Pruebadla"
+      ],
+      "answer": 1,
+      "why": "Перед <code>la</code> (не <code>os</code>!) літера <code>-d</code> НЕ зникає, а чергування в <code>vosotros</code> немає: <code>Probadla</code>."
+    },
+    {
+      "prompt": "Яка форма <code>vosotros</code> від <code>vestirse</code> («Одягайтеся!») написана ПРАВИЛЬНО?",
+      "options": [
+        "vestidos",
+        "vestios",
+        "vestíos",
+        "vistíos"
+      ],
+      "answer": 2,
+      "why": "Відкидаємо <code>-d</code> перед <code>os</code> і ставимо тильду на <code>í</code> для дієслів на <code>-ir</code> (без чергування кореня): <code>vestíos</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій відео-рецепт для друзів із Логроньо (імператив + займенники)",
+    "prompt": "<p>Уявіть, що ви записуєте 1-хвилинний відео-рецепт улюбленої іспанської страви (тортилья, гаспачо чи картопля по-ріохськи) і звертаєтеся до підписників (7–9 речень):</p><ol><li><strong>Привітання компанії (<code>vosotros</code>, 2–3 речення):</strong> використайте щонайменше 3 зворотні команди з випадінням <code>-d</code> (наприклад, <code>poneos el delantal, lavaos las manos, sentaos, divertíos</code>) і 1 команду з прямим займенником, де <code>-d</code> лишається (<code>probadlo / compradla</code>).</li><li><strong>Покроковий рецепт (<code>tú</code>, 4–5 речень):</strong> назвіть інгредієнти й замініть їх займенниками у наступних кроках (<code>pélalas, córtalas, fríelas, bátelos, añádelo, pruébalo</code>), додавши щонайменше 1 форму без тильди (<code>hazlo / ponlo / dime</code>) та 1 форму з двома займенниками (<code>dímelo / pásamelo / dámelo</code>).</li></ol>",
+    "criteria": [
+      "Ужито щонайменше 4 стверджувальні імперативи tú з приєднаними займенниками та точними тильдами (наприклад, córtalas, pruébalo, hazlo, dímelo).",
+      "Правильно узгоджено рід і число займенників (lo/la/los/las) із названими інгредієнтами.",
+      "Використано щонайменше 3 зворотні форми vosotros без -d (sentaos, lavaos, poneos, divertíos) і 1 форму vosotros зі збереженням -d перед lo/la (probadlo / servidla).",
+      "Жодного займенника не поставлено ПЕРЕД стверджувальним імперативом."
+    ]
+  }
+}

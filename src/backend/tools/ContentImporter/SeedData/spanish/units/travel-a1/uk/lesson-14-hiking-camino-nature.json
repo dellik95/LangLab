@@ -1,0 +1,612 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 55,
+  "objectives": [
+    "Орієнтуватися на природних маршрутах і Шляху святого Якова (<code>el Camino de Santiago</code>): розрізняти <code>sendero</code>, <code>refugio</code>, <code>albergue</code> та <code>fuente de agua</code>.",
+    "Описувати погоду в горах і на стежці через <code>hace calor / frío / viento</code> та <code>hay niebla / llueve</code>.",
+    "Запитувати тривалість і відстань походу через <code>¿Cuánto se tarda en llegar a…?</code> та говорити про спорядження (<code>botas</code>, <code>mochila</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Погода на маршруті (HACE / HAY / LLUEVE) та час у дорозі (¿CUÁNTO SE TARDA EN…?)",
+      "notes": [
+        "Щоб описати погоду на рівні A1, запам’ятайте три прості моделі: 1) <code>hace + іменник</code> (<code>hace calor</code> — спекотно, <code>hace frío</code> — холодно, <code>hace viento</code> — вітряно, <code>hace sol</code> — сонячно); 2) <code>hay + явище</code> (<code>hay niebla</code> — туман, <code>hay nubes</code> — хмари); 3) окремі дієслова <code>llueve</code> (йде дощ) і <code>nieva</code> (йде сніг).",
+        "Зверніть увагу: про температуру на вулиці в іспанській ніколи не кажуть «es calor» — правильно лише <code>hace calor</code>!",
+        "Щоб запитати, скільки часу займе дорога пішки, використовуйте суперкорисну безособову формулу: <code>¿Cuánto se tarda en llegar a + місце?</code> («Скільки часу йти до…?»).",
+        "Відповідаємо через <code>Se tarda + час</code> (однина) або <code>Se tardan + години/хвилини</code> (або просто розмовне <code>Se tarda unos veinte minutos</code> — «Близько двадцяти хвилин»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція A1",
+            "Значення",
+            "Приклад на Каміно (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "Hace calor / frío / viento",
+              "Спекотно / холодно / вітряно",
+              "Por la mañana hace viento en la montaña.",
+              "/poɾ la maˈɲana ˈaθe ˈβjento en la monˈtaɲa/"
+            ],
+            [
+              "Hay niebla / nubes",
+              "Є туман / хмари",
+              "Hoy hay niebla cerca del refugio.",
+              "/ˈoj ˈaj ˈnjeβla ˈθeɾka ðel reˈfuxjo/"
+            ],
+            [
+              "Llueve / No llueve",
+              "Йде дощ / Дощу немає",
+              "En Galicia llueve a menudo.",
+              "/en ɡaˈliθja ˈʎweβe a meˈnuðo/"
+            ],
+            [
+              "¿Cuánto se tarda en llegar a…?",
+              "Скільки часу йти до…?",
+              "¿Cuánto se tarda en llegar a Santiago?",
+              "/ˈkwanto se ˈtaɾða en ʎeˈɣaɾ a sanˈtjaɣo/"
+            ],
+            [
+              "Se tarda + час (a pie)",
+              "Потрібно стільки-то часу (пішки)",
+              "Se tarda media hora a pie.",
+              "/se ˈtaɾða ˈmeðja ˈoɾa a ˈpje/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cuánto se tarda en llegar al refugio desde aquí?",
+          "Перепрошую, скільки часу йти до прихистку звідси?",
+          "",
+          "/peɾˈðone | ˈkwanto se ˈtaɾða en ʎeˈɣaɾ al reˈfuxjo ˈðezðe aˈki/"
+        ],
+        [
+          "Hoy hace mucho viento y hay niebla en el sendero.",
+          "Сьогодні дуже вітряно і на стежці туман.",
+          "",
+          "/ˈoj ˈaθe ˈmutʃo ˈβjento i ˈaj ˈnjeβla en el senˈdeɾo/"
+        ],
+        [
+          "Necesito unas botas cómodas y una mochila ligera para caminar.",
+          "Мені потрібні зручні черевики та легкий рюкзак для ходьби.",
+          "",
+          "/neθeˈsito ˈunas ˈβotas ˈkomoðas i ˈuna moˈtʃila liˈxeɾa ˈpaɾa kamiˈnaɾ/"
+        ],
+        [
+          "¿Hay una fuente de agua potable cerca del camino?",
+          "Чи є джерело питної води поблизу стежки?",
+          "",
+          "/ˈaj ˈuna ˈfwente ðe ˈaɣwa poˈtaβle ˈθeɾka ðel kaˈmino/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «hace» для погоди, але «tengo» для себе?",
+        "body": "На вулиці: <code>Hace calor</code> («Надворі спекотно»). Про ваші відчуття: <code>Tengo calor / frío</code> («Мені спекотно / холодно»). Запам’ятайте цю пару — вона миттєво робить іспанську природною!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Погода та час на маршруті: перевіряємо прогноз перед виходом на стежку в Галісії.",
+        "altText": "Ілюстрація до уроку про походи, погоду та Каміно-де-Сантьяго"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Каміно-де-Сантьяго та гірські стежки: вказівники, вода та спорядження",
+      "notes": [
+        "Іспанія — рай для хайкінгу (<code>senderismo</code>): від зелених лісів Галісії до гір Піренеїв. На знаменитому <code>Camino de Santiago</code> дорогу показують жовті стрілки (<code>las flechas amarillas</code>) і кам’яні стовпчики з мушлею (<code>la concha</code>).",
+        "На маршруті мандрівники зупиняються в гірському прихистку (<code>el refugio</code>) або паломницькому хостелі (<code>el albergue</code>). Біля багатьох сіл є безкоштовні джерела води — <code>fuente de agua potable</code> (питна вода; якщо написано <code>no potable</code> — не пийте!).",
+        "У Галісії погода змінюється швидко: зранку часто буває туман (<code>hay niebla</code>) або мряка, а вдень — сонце (<code>hace sol</code>). Тому обов’язково беріть у рюкзак (<code>la mochila</code>) дощовик (<code>el chubasquero</code>) та пляшку води (<code>la botella de agua</code>).",
+        "Щоб уточнити складність стежки, запитайте місцевих або інших мандрівників: <code>¿El sendero es fácil o difícil?</code> («Стежка легка чи складна?») і <code>¿Cuántos kilómetros faltan?</code> («Скільки кілометрів залишилося?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Напис / знак на маршруті",
+            "Що означає",
+            "Корисна фраза A1 (ES)"
+          ],
+          "rows": [
+            [
+              "Flecha amarilla",
+              "Напрямок маршруту Каміно",
+              "Seguimos las flechas amarillas."
+            ],
+            [
+              "Agua potable / No potable",
+              "Питна / непитна вода у джерелі",
+              "¿El agua de esta fuente es potable?"
+            ],
+            [
+              "Refugio / Albergue",
+              "Прихисток для туристів / паломників",
+              "¿Cuánto se tarda en llegar al albergue?"
+            ],
+            [
+              "Sendero difícil / fácil",
+              "Рівень складності стежки",
+              "Este sendero es muy bonito y fácil."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuántos kilómetros faltan para llegar al próximo pueblo?",
+          "Скільки кілометрів залишилося до найближчого села?",
+          "",
+          "/ˈkwantos kiˈlometɾos ˈfaltan ˈpaɾa ʎeˈɣaɾ al ˈpɾoksimo ˈpweβlo/"
+        ],
+        [
+          "Llevo un chubasquero en la mochila por si llueve.",
+          "Я несу дощовик у рюкзаку про всяк випадок, якщо піде дощ.",
+          "",
+          "/ˈʎeβo un tʃuβasˈkeɾo en la moˈtʃila poɾ si ˈʎweβe/"
+        ],
+        [
+          "En este sendero hay una fuente de agua muy fresca.",
+          "На цій стежці є джерело дуже прохолодної води.",
+          "",
+          "/en ˈeste senˈdeɾo ˈaj ˈuna ˈfwente ðe ˈaɣwa ˈmuj ˈfɾeska/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Привітання на Каміно: «¡Buen Camino!»",
+        "body": "На Шляху святого Якова всі мандрівники та місцеві вітаються чарівною фразою <code>¡Buen Camino!</code> («Доброї дороги!»). Навіть якщо ви пройшли лише один день біля Сантьяго, сміливо відповідайте тим самим!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 головних слів для походів і Каміно",
+      "notes": [
+        "Цей словник охоплює маршрут, спорядження, воду та гірську погоду — усе необхідне для безпечної прогулянки природою Іспанії.",
+        "Зверніть увагу на звук <code>/x/</code> у слові <code>refugio</code> (/reˈfuxjo/) та <code>/tʃ/</code> у <code>mochila</code> (/moˈtʃila/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el sendero",
+              "стежка, туристичний маршрут",
+              "ім. (ч. р.)",
+              "/el senˈdeɾo/",
+              "El sendero pasa por un bosque verde."
+            ],
+            [
+              "el camino",
+              "шлях, дорога",
+              "ім. (ч. р.)",
+              "/el kaˈmino/",
+              "¡Buen Camino, amigos!"
+            ],
+            [
+              "el refugio",
+              "гірський прихисток",
+              "ім. (ч. р.)",
+              "/el reˈfuxjo/",
+              "Dormimos en un refugio de montaña."
+            ],
+            [
+              "la fuente de agua",
+              "джерело води / питний фонтанчик",
+              "ім. (ж. р.)",
+              "/la ˈfwente ðe ˈaɣwa/",
+              "Hay una fuente de agua en la plaza."
+            ],
+            [
+              "las botas",
+              "черевики (трекінгові)",
+              "ім. (ж. р. мн.)",
+              "/las ˈβotas/",
+              "Mis botas son muy cómodas."
+            ],
+            [
+              "la mochila",
+              "рюкзак",
+              "ім. (ж. р.)",
+              "/la moˈtʃila/",
+              "Mi mochila pesa poco."
+            ],
+            [
+              "el chubasquero",
+              "дощовик",
+              "ім. (ч. р.)",
+              "/el tʃuβasˈkeɾo/",
+              "Saca el chubasquero porque llueve."
+            ],
+            [
+              "el calor",
+              "спека",
+              "ім. (ч. р.)",
+              "/el kaˈloɾ/",
+              "En julio hace mucho calor."
+            ],
+            [
+              "el viento",
+              "вітер",
+              "ім. (ч. р.)",
+              "/el ˈβjento/",
+              "Hoy hace viento en la cima."
+            ],
+            [
+              "la niebla",
+              "туман",
+              "ім. (ж. р.)",
+              "/la ˈnjeβla/",
+              "Con tanta niebla no veo el valle."
+            ],
+            [
+              "llover",
+              "йти (про дощ)",
+              "дієсл. (o→ue)",
+              "/ʎoˈβeɾ/",
+              "Creo que hoy va a llover."
+            ],
+            [
+              "tardar",
+              "займати час / запізнюватися",
+              "дієсл. (-ar)",
+              "/taɾˈðaɾ/",
+              "¿Cuánto se tarda en llegar?"
+            ],
+            [
+              "caminar",
+              "йти пішки, крокувати",
+              "дієсл. (-ar)",
+              "/kamiˈnaɾ/",
+              "Me gusta caminar por la naturaleza."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encanta caminar por los senderos de Galicia.",
+          "Мені дуже подобається ходити стежками Галісії.",
+          "",
+          "/me eŋˈkanta kamiˈnaɾ poɾ los senˈdeɾos ðe ɣaˈliθja/"
+        ],
+        [
+          "¿Dónde podemos llenar la botella en una fuente de agua?",
+          "Де ми можемо наповнити пляшку біля джерела води?",
+          "",
+          "/ˈdonde poˈðemos ʎeˈnaɾ la βoˈteʎa en ˈuna ˈfwente ðe ˈaɣwa/"
+        ],
+        [
+          "Por la tarde hace calor, pero por la mañana hace fresco.",
+          "Вдень спекотно, але зранку прохолодно.",
+          "",
+          "/poɾ la ˈtaɾðe ˈaθe kaˈloɾ | ˈpeɾo poɾ la maˈɲana ˈaθe ˈfɾesko/"
+        ],
+        [
+          "¿Se tarda mucho en subir hasta el refugio?",
+          "Чи довго підніматися до прихистку?",
+          "",
+          "/se ˈtaɾða ˈmutʃo en suˈβiɾ ˈasta el reˈfuxjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське слово «chubasquero» — ваш друг у Галісії",
+        "body": "Північ Іспанії («Зелена Іспанія») славиться дощами. Легка куртка-дощовик в Іспанії називається <code>el chubasquero</code> — корисніше слово в поході годі й шукати!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Останній етап Каміно біля Сантьяго-де-Компостела",
+      "notes": [
+        "Тарас іде фінальною ділянкою маршруту до Сантьяго й запитує дорогу у досвідченої паломниці Марти."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "¡Hola, buen Camino! Perdona, ¿este sendero va directo a Santiago?",
+          "translation": "Привіт, доброї дороги! Перепрошую, ця стежка веде прямо до Сантьяго?",
+          "note": "Між мандрівниками на стежці природно звертатися на <code>tú</code> (<code>Perdona</code>)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Buen Camino! Sí, sigue siempre las flechas amarillas por el bosque.",
+          "translation": "Доброї дороги! Так, іди завжди за жовтими стрілками через ліс.",
+          "note": "<code>sigue</code> — вказівка на <code>tú</code> від <code>seguir</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Genial. ¿Cuánto se tarda en llegar hasta la catedral desde aquí?",
+          "translation": "Чудово. Скільки часу йти до собору звідси?",
+          "note": "<code>¿Cuánto se tarda en llegar…?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Faltan unos seis kilómetros. A pie se tarda más o menos una hora y media.",
+          "translation": "Залишилося близько шести кілометрів. Пішки це займає приблизно півтори години.",
+          "note": "<code>más o menos</code> — «приблизно»."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perfecto. Hoy hay un poco de niebla y hace viento, ¿no?",
+          "translation": "Ідеально. Сьогодні трохи туман і вітряно, правда?",
+          "note": "Поєднуємо <code>hay niebla</code> + <code>hace viento</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, típico de Galicia. Pero no llueve y hace buena temperatura para caminar con mochila.",
+          "translation": "Так, типово для Галісії. Але дощу немає, і гарна температура, щоб іти з рюкзаком.",
+          "note": "<code>no llueve</code> — «дощу немає»."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Una última cosa: ¿hay una fuente de agua potable o un refugio cerca?",
+          "translation": "І останнє: чи є поблизу джерело питної води або прихисток?",
+          "note": "<code>fuente de agua potable</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, a quinientos metros hay una fuente y un pequeño bar para descansar. ¡Ánimo, ya casi llegas!",
+          "translation": "Так, за п’ятсот метрів є джерело й невеликий бар для відпочинку. Тримайся, ти вже майже на місці!",
+          "note": "<code>¡Ánimo!</code> — «Тримайся / Підбадьорся!»."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Магічне слово підтримки: «¡Ánimo!»",
+        "body": "В Іспанії <code>¡Ánimo!</code> кажуть на підйомах, на марафонах і на останніх кілометрах Каміно — це тепле побажання сил та енергії."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el sendero",
+      "el camino",
+      "el refugio",
+      "la fuente de agua",
+      "las botas",
+      "la mochila",
+      "el chubasquero",
+      "el calor",
+      "el viento",
+      "la niebla",
+      "llover",
+      "tardar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿cuánto se ___ en llegar al refugio a pie? (займає часу)",
+        "solution": "tarda",
+        "accepted": [
+          "tarda"
+        ],
+        "hint": "Безособова форма від <code>tardar</code> — <code>se tarda</code>.",
+        "explanation": "Стала конструкція для часу в дорозі: <code>¿Cuánto se tarda en llegar…?</code>"
+      },
+      {
+        "prompt": "En verano ___ mucho calor en este sendero. (стоїть / є — про погоду)",
+        "solution": "hace",
+        "accepted": [
+          "hace"
+        ],
+        "hint": "Для спеки, холоду й вітру в іспанській вживаємо дієслово <code>hacer</code>.",
+        "explanation": "Правильна форма погоди: <code>hace calor / frío / viento</code>."
+      },
+      {
+        "prompt": "Esta mañana ___ mucha niebla en la montaña. (є — про туман)",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Зі словами <code>niebla</code> (туман) та <code>nubes</code> (хмари) вживаємо <code>hay</code>.",
+        "explanation": "«Є туман» іспанською — <code>hay niebla</code>."
+      },
+      {
+        "prompt": "Necesito llenar mi botella en una ___ de agua potable. (джерело)",
+        "solution": "fuente",
+        "accepted": [
+          "fuente"
+        ],
+        "hint": "Джерело або питний фонтанчик — <code>la fuente de agua</code>.",
+        "explanation": "<code>fuente de agua potable</code> — джерело питної води на маршруті."
+      },
+      {
+        "prompt": "Llevo agua, fruta y un chubasquero en mi ___. (рюкзак)",
+        "solution": "mochila",
+        "accepted": [
+          "mochila"
+        ],
+        "hint": "Рюкзак іспанською — <code>la mochila</code>.",
+        "explanation": "<code>en mi mochila</code> — «у моєму рюкзаку»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Скільки часу йти до Сантьяго?",
+        "solution": "¿Cuánto se tarda en llegar a Santiago?",
+        "accepted": [
+          "¿Cuánto se tarda en llegar a Santiago?"
+        ],
+        "hint": "<code>¿Cuánto se tarda</code> + <code>en llegar a</code> + <code>Santiago</code>?",
+        "explanation": "Після <code>se tarda</code> завжди ставимо прийменник <code>en</code> + інфінітив."
+      },
+      {
+        "prompt": "Сьогодні вітряно і є туман.",
+        "solution": "Hoy hace viento y hay niebla.",
+        "accepted": [
+          "Hoy hace viento y hay niebla."
+        ],
+        "hint": "<code>hace viento</code> + <code>y hay niebla</code>.",
+        "explanation": "Зверніть увагу на різницю дієслів: <code>hace viento</code>, але <code>hay niebla</code>."
+      },
+      {
+        "prompt": "Чи є джерело води на цій стежці?",
+        "solution": "¿Hay una fuente de agua en este sendero?",
+        "accepted": [
+          "¿Hay una fuente de agua en este sendero?"
+        ],
+        "hint": "<code>¿Hay una fuente de agua</code> + <code>en este sendero</code>?",
+        "explanation": "<code>el sendero</code> — чоловічого роду, тому «на цій стежці» = <code>en este sendero</code>."
+      },
+      {
+        "prompt": "У мене зручні черевики і легкий рюкзак.",
+        "solution": "Tengo unas botas cómodas y una mochila ligera.",
+        "accepted": [
+          "Tengo unas botas cómodas y una mochila ligera.",
+          "Tengo botas cómodas y una mochila ligera."
+        ],
+        "hint": "<code>Tengo</code> + <code>(unas) botas cómodas</code> + <code>y una mochila ligera</code>.",
+        "explanation": "<code>las botas</code> — жіночого роду множини, тому <code>cómodas</code>."
+      },
+      {
+        "prompt": "Пішки до прихистку йти пів години.",
+        "solution": "Se tarda media hora a pie hasta el refugio.",
+        "accepted": [
+          "Se tarda media hora a pie hasta el refugio.",
+          "Se tarda media hora en llegar al refugio a pie.",
+          "A pie se tarda media hora hasta el refugio."
+        ],
+        "hint": "<code>Se tarda media hora</code> + <code>a pie</code> + <code>hasta el refugio</code>.",
+        "explanation": "<code>a pie</code> означає «пішки», а <code>media hora</code> — «пів години»."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Погода й час у дорозі",
+      "items": [
+        {
+          "term": "hace calor / frío / viento / sol",
+          "meaning": "спекотно / холодно / вітряно / сонячно"
+        },
+        {
+          "term": "hay niebla / llueve",
+          "meaning": "туман / йде дощ"
+        },
+        {
+          "term": "¿Cuánto se tarda en llegar a…?",
+          "meaning": "Скільки часу добиратися до…?"
+        },
+        {
+          "term": "Se tarda media hora a pie",
+          "meaning": "Пішки це займає пів години"
+        },
+        {
+          "term": "¡Buen Camino! · ¡Ánimo!",
+          "meaning": "Доброї дороги! · Тримайся!"
+        }
+      ]
+    },
+    {
+      "title": "Маршрут і спорядження",
+      "items": [
+        {
+          "term": "el sendero · las flechas amarillas",
+          "meaning": "стежка · жовті стрілки"
+        },
+        {
+          "term": "el refugio · el albergue",
+          "meaning": "гірський прихисток · хостел паломників"
+        },
+        {
+          "term": "la fuente de agua potable",
+          "meaning": "джерело питної води"
+        },
+        {
+          "term": "las botas · la mochila · el chubasquero",
+          "meaning": "черевики · рюкзак · дощовик"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний варіант для фрази «Сьогодні дуже вітряно»:",
+      "options": [
+        "Hoy es mucho viento.",
+        "Hoy está mucho viento.",
+        "Hoy hace mucho viento.",
+        "Hoy tiene mucho viento."
+      ],
+      "answer": 2,
+      "why": "Зі словами <code>calor, frío, viento, sol</code> в іспанській для опису погоди завжди використовуємо <code>hace</code>."
+    },
+    {
+      "prompt": "Який прийменник потрібний у фразі «¿Cuánto se tarda ___ llegar al pueblo?»?",
+      "options": [
+        "de",
+        "en",
+        "por",
+        "con"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>tardar</code> перед інфінітивом завжди вимагає прийменника <code>en</code>: <code>tardar en + infinitivo</code>."
+    },
+    {
+      "prompt": "Ви бачите напис «Agua no potable» біля джерела на стежці. Що це означає?",
+      "options": [
+        "Вода дуже холодна",
+        "Вода платна",
+        "Цю воду не можна пити",
+        "Джерело зачинене вночі"
+      ],
+      "answer": 2,
+      "why": "<code>potable</code> означає «питна», а <code>no potable</code> — «непридатна для пиття»."
+    },
+    {
+      "prompt": "З яким дієсловом вживається слово <code>niebla</code> (туман)?",
+      "options": [
+        "Hay niebla",
+        "Es niebla",
+        "Tiene niebla",
+        "Llueve niebla"
+      ],
+      "answer": 0,
+      "why": "Для наявності туману чи хмар вживаємо безособове <code>hay</code>: <code>hay niebla</code>, <code>hay nubes</code>."
+    },
+    {
+      "prompt": "Що показують «las flechas amarillas» на Шляху святого Якова?",
+      "options": [
+        "Небезпечну зону",
+        "Напрямок маршруту до Сантьяго-де-Компостела",
+        "Лише вхід до ресторанів",
+        "Місце для паркування авто"
+      ],
+      "answer": 1,
+      "why": "Жовті стрілки (<code>flechas amarillas</code>) — головний орієнтир паломників і мандрівників на Каміно."
+    }
+  ],
+  "mission": {
+    "title": "День на маршруті Каміно-де-Сантьяго",
+    "prompt": "<p>Уявіть, що ви йдете пішохідною стежкою в Галісії і зустрічаєте іншого мандрівника. Напишіть короткий діалог (6–8 реплік):</p><ol><li><strong>Привітання й напрямок:</strong> привітайтеся (<code>¡Buen Camino!</code>) і запитайте, скільки часу йти до найближчого села або <code>refugio</code> (<code>¿Cuánto se tarda en llegar…?</code>).</li><li><strong>Погода:</strong> обговоріть погоду сьогодні (<code>hace calor / viento</code>, <code>hay niebla</code> або <code>llueve</code>).</li><li><strong>Вода і спорядження:</strong> запитайте про <code>fuente de agua</code> та згадайте свої <code>botas</code>, <code>mochila</code> або <code>chubasquero</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано конструкцію «¿Cuánto se tarda en llegar…?» і відповідь із «Se tarda…».",
+      "Коректно вжито щонайменше два вирази про погоду (hace calor/viento, hay niebla, llueve).",
+      "Включено мінімум 5 ключових слів уроку (sendero, refugio, fuente de agua, botas, mochila, chubasquero)."
+    ]
+  }
+}

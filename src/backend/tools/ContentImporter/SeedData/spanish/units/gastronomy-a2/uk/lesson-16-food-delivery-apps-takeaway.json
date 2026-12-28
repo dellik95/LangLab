@@ -1,0 +1,610 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено замовляти їжу з доставкою та із собою в Іспанії: <code>a domicilio</code>, <code>para llevar</code>, <code>sin cebolla</code>, <code>poca sal</code>, <code>cubiertos</code>, <code>repartidor</code>.",
+    "Безпомилково розрізняти три ключові дієслова замовлення й доставки: <code>pedir</code> (замовляти), <code>traer</code> (приносити/привозити сюди) і <code>llevar</code> (забирати/відвозити туди).",
+    "Ввічливо та чітко вирішувати проблеми із замовленням телефоном: <code>Falta una bebida</code>, <code>Lleva retraso</code>, <code>Se han equivocado de plato</code>.",
+    "Розуміти сучасну культуру додатків доставки в Мадриді та залишати зрозумілі примітки кур’єру."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "«Pedir», «traer», «llevar» + фрази, коли із замовленням щось пішло не так",
+      "notes": [
+        "Під час замовлення їжі додому в Іспанії найважливіше чітко розрізняти три дієслова. <strong>Pedir</strong> (e → i: <code>pido, pides, pide</code>) — «замовляти їжу» (<code>Pedimos cena a domicilio</code>).",
+        "<strong>Traer</strong> означає рух <em>до мовця</em> («принести / привезти сюди»): <code>El repartidor nos trae el pedido a casa</code> («Кур’єр везе нам замовлення додому»). <strong>Llevar</strong> означає рух <em>від мовця</em> або «взяти із собою»: <code>Es para llevar</code> («Із собою»), <code>Lleva veinte minutos de retraso</code> («Запізнюється на двадцять хвилин»).",
+        "Якщо чогось не вистачає в пакеті, використовуйте просте дієслово <strong>faltar</strong> (працює як <code>gustar</code>!): <code>Falta una bebida</code> (однина — «бракує одного напою») або <code>Faltan los cubiertos y las servilletas</code> (множина — «бракує приборів і серветок»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово / формула (ES)",
+            "Значення (UK)",
+            "Важлива деталь",
+            "Приклад при замовленні (ES)"
+          ],
+          "rows": [
+            [
+              "pedir (e → i)",
+              "замовляти",
+              "yo pido, nosotros pedimos",
+              "Hoy pedimos comida a domicilio por la aplicación."
+            ],
+            [
+              "traer (до мене/нас)",
+              "привозити / приносити сюди",
+              "yo traigo, él trae",
+              "¿Podéis traer la salsa aparte, por favor?"
+            ],
+            [
+              "llevar (із собою / тривалість)",
+              "забирати із собою / запізнюватися",
+              "para llevar / lleva retraso",
+              "Paso a recoger dos menús para llevar."
+            ],
+            [
+              "Falta + одн. / Faltan + мн.",
+              "Бракує / не поклали…",
+              "Узгоджується з предметом!",
+              "Perdone, falta una bebida y faltan cubiertos."
+            ],
+            [
+              "Lleva + час + de retraso",
+              "Запізнюється на…",
+              "Універсальна фраза для доставки",
+              "Mi pedido lleva media hora de retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hemos pedido dos hamburguesas a domicilio, pero falta una bebida en la bolsa.",
+          "Ми замовили два бургери з доставкою додому, але в пакеті бракує одного напою.",
+          "",
+          "/ˈemos peˈðiðo ˈdos ambuɾˈɣesas a ðomiˈθiljo | ˈpeɾo ˈfalta ˈuna βeˈβiða en la ˈβolsa/"
+        ],
+        [
+          "Hola, llamo porque mi pedido lleva veinticinco minutos de retraso.",
+          "Добрий день, я телефоную, бо моє замовлення запізнюється на двадцять п’ять хвилин.",
+          "",
+          "/ˈola | ˈʎamo ˈpoɾke mi peˈðiðo ˈʎeβa βejntiˈθiŋko miˈnutos ðe reˈtɾaso/"
+        ],
+        [
+          "Si no queréis esperar al repartidor, podemos pedirlo para llevar y recogerlo nosotros.",
+          "Якщо не хочете чекати на кур’єра, можемо замовити із собою та забрати самі.",
+          "",
+          "/si no keˈɾejs espeˈɾaɾ al repaɾtiˈðoɾ | poˈðemos peˈðiɾlo ˈpaɾa ʎeˈβaɾ i rekoˈxeɾlo noˈsotɾos/"
+        ],
+        [
+          "¿Nos traen el arroz sin cebolla y con poca sal, por favor?",
+          "Чи не могли б ви приготувати (привезти) нам рис без цибулі й із невеликою кількістю солі, будь ласка?",
+          "",
+          "/nos ˈtɾaen el aˈroθ siŋ θeˈβoʎa i kom ˈpoka ˈsal poɾ faˈβoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «Falta» vs. «Faltan»",
+        "body": "Дієслово <code>faltar</code> завжди узгоджується з тим, чого саме бракує: <code>Falta una bebida</code> (однина), але <code>Faltan dos refrescos</code> і <code>Faltan los cubiertos</code> (множина — <code>cubiertos</code> в іспанській завжди у множині!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Забрати замовлення para llevar у кав’ярні Мадрида або оформити доставку a domicilio.",
+        "altText": "Ілюстрація іспанської кав’ярні зі стійкою видачі замовлень"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Доставка їжі в Іспанії: додатки, коментарі й контакт із кур’єром",
+      "notes": [
+        "У Мадриді й інших містах Іспанії замовлення їжі додому (<code>pedir comida a domicilio</code>) або самовивіз (<code>recoger en el local / para llevar</code>) стали частиною щоденного життя. Найпоширеніші слова в інтерфейсі додатків: <code>el pedido</code> (замовлення), <code>gastos de envío</code> (вартість доставки), <code>hora estimada</code> (орієнтовний час) і <code>notas para el restaurante</code>.",
+        "<strong>Як налаштувати страву в коментарі:</strong> короткі й точні формули без зайвих слів — <code>sin cebolla</code> (без цибулі), <code>poca sal</code> (мало солі), <code>salsa aparte</code> (соус окремо), <code>sin cubiertos</code> (без одноразових приборів — багато додатків за замовчуванням не кладуть прибори заради екології!).",
+        "<strong>Підказки кур’єру (<code>el repartidor / la repartidora</code>):</strong> в іспанських будинках важливо вказати поверх і квартиру, наприклад <code>3.º B (tercero B)</code>, а також дзвінок домофона: <code>El telefonillo no funciona, llame al móvil</code> («Домофон не працює, зателефонуйте на мобільний»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація в додатку чи телефоном",
+            "Коротка фраза іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Уточнення інгредієнтів",
+              "Sin cebolla y con poca sal, por favor.",
+              "Без цибулі та з малою кількістю солі, будь ласка."
+            ],
+            [
+              "Прибори й серветки",
+              "Por favor, incluyan cubiertos y servilletas.",
+              "Будь ласка, покладіть прибори та серветки."
+            ],
+            [
+              "Затримка доставки",
+              "Hola, el pedido lleva retraso.",
+              "Добрий день, замовлення запізнюється."
+            ],
+            [
+              "Бракує позиції",
+              "Acaba de llegar el pedido, pero falta una bebida.",
+              "Замовлення щойно приїхало, але бракує напою."
+            ],
+            [
+              "Підказка кур’єру",
+              "Deje la bolsa en portería / Llame al timbre 2.º A.",
+              "Залиште пакет у консьєржа / Подзвоніть у 2-й поверх А."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En las notas he escrito: sin cebolla, poca sal y salsa aparte.",
+          "У коментарях я написав(ла): без цибулі, мало солі й соус окремо.",
+          "",
+          "/en laz ˈnotas ˈe esˈkɾito | siŋ θeˈβoʎa | ˈpoka ˈsal i ˈsalsa aˈpaɾte/"
+        ],
+        [
+          "El repartidor está a dos minutos de nuestra calle.",
+          "Кур’єр за дві хвилини від нашої вулиці.",
+          "",
+          "/el repaɾtiˈðoɾ esˈta a ˈdoz miˈnutos ðe ˈnwestɾa ˈkaʎe/"
+        ],
+        [
+          "Como estamos en un hotel, necesitamos cubiertos de madera.",
+          "Оскільки ми в готелі, нам потрібні дерев’яні прибори.",
+          "",
+          "/ˈkomo esˈtamos en un oˈtel | neθesiˈtamos kuˈβjeɾtoz ðe maˈðeɾa/"
+        ],
+        [
+          "Prefiero pedir para llevar y ahorrar los gastos de envío.",
+          "Я волію замовити із собою й зекономити на вартості доставки.",
+          "",
+          "/pɾeˈfjeɾo peˈðiɾ ˈpaɾa ʎeˈβaɾ i aoˈraɾ loz ˈɣastoz ðe emˈbio/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Еко-правило в іспанських додатках",
+        "body": "В Іспанії ресторани зазвичай не кладуть одноразові <code>cubiertos</code> (прибори), якщо ви спеціально не поставите галочку <code>Incluir cubiertos</code> у додатку або не попросите про це телефоном."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 слів для доставки їжі та «para llevar»",
+      "notes": [
+        "Ці 12 слів і фраз врятують вас у будь-якому додатку доставки чи під час телефонного дзвінка до ресторану в Мадриді.",
+        "Звертайте увагу на іспанське <code>/θ/</code> у <code>domicilio</code> й <code>cebolla</code> та на подвійне <code>/ʎ/</code> у <code>llevar</code> і <code>cebolla</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "a domicilio",
+              "із доставкою додому",
+              "вираз",
+              "/a ðomiˈθiljo/",
+              "Hoy no cocinamos: pedimos cena a domicilio."
+            ],
+            [
+              "para llevar",
+              "із собою (на винос)",
+              "вираз",
+              "/ˈpaɾa ʎeˈβaɾ/",
+              "Quería una ración de croquetas para llevar."
+            ],
+            [
+              "el pedido",
+              "замовлення",
+              "ім. ч.р.",
+              "/el peˈðiðo/",
+              "Mi pedido todavía está en preparación."
+            ],
+            [
+              "el repartidor / la repartidora",
+              "кур’єр / кур’єрка",
+              "ім.",
+              "/el repaɾtiˈðoɾ/",
+              "El repartidor acaba de llamar al timbre."
+            ],
+            [
+              "los cubiertos",
+              "столові прибори (виделка, ніж, ложка)",
+              "ім. мн.",
+              "/los kuˈβjeɾtos/",
+              "¿Podéis poner cubiertos y servilletas?"
+            ],
+            [
+              "sin cebolla",
+              "без цибулі",
+              "вираз",
+              "/siŋ θeˈβoʎa/",
+              "La tortilla de patatas la quiero sin cebolla."
+            ],
+            [
+              "poca sal",
+              "мало солі",
+              "вираз",
+              "/ˈpoka ˈsal/",
+              "Por favor, preparad las verduras con poca sal."
+            ],
+            [
+              "llevar retraso",
+              "запізнюватися (про замовлення)",
+              "вираз",
+              "/ʎeˈβaɾ reˈtɾaso/",
+              "El pedido lleva veinte minutos de retraso."
+            ],
+            [
+              "faltar (falta / faltan)",
+              "бракувати, не вистачати",
+              "дієсл. (-ar)",
+              "/falˈtaɾ/",
+              "Disculpe, falta una bebida en la bolsa."
+            ],
+            [
+              "pedir (e → i)",
+              "замовляти",
+              "дієсл. (-ir)",
+              "/peˈðiɾ/",
+              "Siempre pido en este restaurante del barrio."
+            ],
+            [
+              "traer",
+              "приносити / привозити (сюди)",
+              "дієсл. (-er)",
+              "/tɾaˈeɾ/",
+              "¿En cuánto tiempo nos traen la cena?"
+            ],
+            [
+              "recoger",
+              "забирати (самовивіз)",
+              "дієсл. (-er)",
+              "/rekoˈxeɾ/",
+              "Paso a recoger el pedido a las nueve."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuánto tardan en traer un pedido a domicilio al centro de Madrid?",
+          "Скільки часу займає доставка замовлення додому в центр Мадрида?",
+          "",
+          "/ˈkwanto ˈtaɾðan en tɾaˈeɾ um peˈðiðo a ðomiˈθiljo al ˈθentɾo ðe maˈðɾið/"
+        ],
+        [
+          "He llamado al restaurante porque faltaban los cubiertos y un agua con gas.",
+          "Я зателефонував(ла) до ресторану, бо не вистачало приборів і газованої води.",
+          "",
+          "/ˈe ʎaˈmaðo al restawˈɾante ˈpoɾke falˈtaβan los kuˈβjeɾtos i un ˈaɣwa koŋ ˈɡas/"
+        ],
+        [
+          "Paso en diez minutos a recoger la comida para llevar.",
+          "Я зайду за десять хвилин забрати їжу із собою.",
+          "",
+          "/ˈpaso en ˈdjeθ miˈnutos a rekoˈxeɾ la koˈmiða ˈpaɾa ʎeˈβaɾ/"
+        ],
+        [
+          "El repartidor ha sido muy amable y ha llegado antes de lo previsto.",
+          "Кур’єр був дуже ввічливим і приїхав раніше запланованого часу.",
+          "",
+          "/el repaɾtiˈðoɾ ˈa ˈsiðo ˈmuj aˈmaβle i ˈa ʎeˈɣaðo ˈantes ðe lo pɾeˈβisto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Вічна іспанська дискусія: «¿Con cebolla o sin cebolla?»",
+        "body": "Фраза <code>sin cebolla</code> знадобиться не лише для доставки салатів і бургерів: в Іспанії головне гастрономічне питання для <code>tortilla de patatas</code> — завжди <code>¿con cebolla o sin cebolla?</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Телефонний дзвінок до ресторану в Мадриді через затримку",
+      "notes": [
+        "Олена замовила вечерю з доставкою додому в Мадриді, але замовлення запізнюється, а потім виявляється, що в пакеті бракує напою. Послухайте спокійний, ввічливий тон розв’язання проблеми."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Restaurante",
+          "target": "Restaurante La Esquina, buenas noches. ¿En qué puedo ayudarle?",
+          "translation": "Ресторан «Ла Ескіна», добрий вечір. Чим я можу вам допомогти?",
+          "note": "Стандартне ввічливе вітання адміністратора телефоном."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Hola, buenas noches. He hecho un pedido a domicilio hace casi una hora y lleva bastante retraso.",
+          "translation": "Добрий вечір. Я зробила замовлення з доставкою додому майже годину тому, і воно добряче запізнюється.",
+          "note": "<code>hacer un pedido</code> + <code>lleva bastante retraso</code>."
+        },
+        {
+          "speaker": "Restaurante",
+          "target": "Disculpe las molestias. ¿Me dice su nombre o el número de pedido para comprobarlo?",
+          "translation": "Перепрошую за незручності. Назвете ваше ім’я або номер замовлення, щоб я перевірив?",
+          "note": "<code>Disculpe las molestias</code> — ввічливе вибачення персоналу."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, a nombre de Olena, pedido 418. Pedí una ensalada sin cebolla, pollo con poca sal y dos bebidas.",
+          "translation": "Так, на ім’я Олена, замовлення 418. Я замовила салат без цибулі, курку з малою кількістю солі та два напої.",
+          "note": "Чіткий перелік деталей: <code>sin cebolla</code>, <code>con poca sal</code>."
+        },
+        {
+          "speaker": "Restaurante",
+          "target": "Justo acaba de salir el repartidor, llega en cinco minutos. ¡Uy, un momento! Veo aquí una limonada en la barra…",
+          "translation": "Кур’єр щойно виїхав, буде за п’ять хвилин. Ой, хвилинку! Я бачу тут на стійці один лимонад…",
+          "note": "<code>acaba de salir</code> («щойно вийшов / виїхав»)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Ah, entonces falta una bebida en la bolsa. ¿Y habéis incluido cubiertos?",
+          "translation": "А, тоді в пакеті бракує одного напою. А прибори ви поклали?",
+          "note": "<code>falta una bebida</code> (однина) + <code>cubiertos</code> (множина)."
+        },
+        {
+          "speaker": "Restaurante",
+          "target": "Sí, los cubiertos van dentro. Por el error, le devolvemos el importe de la bebida y en el próximo pedido le invitamos al postre.",
+          "translation": "Так, прибори всередині. Через помилку ми повернемо вам вартість напою, а до наступного замовлення почастуємо десертом.",
+          "note": "<code>le invitamos al postre</code> — «пригощаємо десертом за наш рахунок»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Графік кухонь і чайові кур’єру в Іспанії",
+        "body": "В Іспанії чимало ресторанів відкривають вечірню доставку лише о 20:00 (<code>horario de cenas</code>). Чайові кур’єру (<code>propina al repartidor</code>) не обов’язкові, але 1–2 євро в дощ або пізно ввечері завжди сприймаються з великою вдячністю."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "a domicilio",
+      "para llevar",
+      "el pedido",
+      "el repartidor",
+      "los cubiertos",
+      "sin cebolla",
+      "poca sal",
+      "llevar retraso",
+      "faltar",
+      "pedir",
+      "traer",
+      "recoger"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy estoy muy cansado y no cocino: ___ comida a domicilio por el móvil. (yo, pedir)",
+        "solution": "pido",
+        "accepted": [
+          "pido"
+        ],
+        "hint": "Дієслово <code>pedir</code> має чергування <code>e → i</code> у формі <code>yo</code>.",
+        "explanation": "Правильна форма від <code>pedir</code> для <code>yo</code> — <code>pido</code>."
+      },
+      {
+        "prompt": "Hola, llamo por mi pedido 305: ___ veinte minutos de retraso. (llevar, він)",
+        "solution": "lleva",
+        "accepted": [
+          "lleva"
+        ],
+        "hint": "Стійкий вираз <code>llevar + час + de retraso</code> у 3-й особі однини.",
+        "explanation": "Для опису затримки доставки вживаємо <code>lleva … de retraso</code>."
+      },
+      {
+        "prompt": "Acaba de llegar la bolsa, pero ___ una bebida que hemos pagado. (faltar)",
+        "solution": "falta",
+        "accepted": [
+          "falta"
+        ],
+        "hint": "<code>una bebida</code> — однина, тому 3-тя особа однини від <code>faltar</code>.",
+        "explanation": "Оскільки йдеться про один напій (однина), правильно <code>falta una bebida</code>."
+      },
+      {
+        "prompt": "Como vamos a comer en el parque, por favor incluyan ___ de madera. (столові прибори)",
+        "solution": "cubiertos",
+        "accepted": [
+          "cubiertos",
+          "los cubiertos"
+        ],
+        "hint": "Іменник у множині, що означає виделку, ніж і ложку.",
+        "explanation": "<code>Cubiertos</code> — столові прибори, завжди вживається у множині."
+      },
+      {
+        "prompt": "No hace falta repartidor: paso yo a recoger el menú ___ en diez minutos. (із собою)",
+        "solution": "para llevar",
+        "accepted": [
+          "para llevar"
+        ],
+        "hint": "Стандартний вираз «із собою / на винос».",
+        "explanation": "<code>Para llevar</code> означає замовлення на винос (на відміну від <code>a domicilio</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні ми замовляємо вечерю з доставкою додому.",
+        "solution": "Hoy pedimos la cena a domicilio.",
+        "accepted": [
+          "Hoy pedimos la cena a domicilio.",
+          "Hoy pedimos cena a domicilio.",
+          "Hoy vamos a pedir la cena a domicilio."
+        ],
+        "hint": "<code>Hoy pedimos</code> + <code>la cena a domicilio</code>.",
+        "explanation": "<code>Pedir a domicilio</code> — головна фраза для замовлення доставки."
+      },
+      {
+        "prompt": "Перепрошую, у пакеті бракує одного напою.",
+        "solution": "Perdone, falta una bebida en la bolsa.",
+        "accepted": [
+          "Perdone, falta una bebida en la bolsa.",
+          "Disculpe, falta una bebida en la bolsa.",
+          "Perdona, falta una bebida en la bolsa."
+        ],
+        "hint": "<code>Perdone,</code> + <code>falta una bebida</code> + <code>en la bolsa</code>.",
+        "explanation": "<code>Falta</code> узгоджується з одниною <code>una bebida</code>."
+      },
+      {
+        "prompt": "Моє замовлення запізнюється на двадцять хвилин.",
+        "solution": "Mi pedido lleva veinte minutos de retraso.",
+        "accepted": [
+          "Mi pedido lleva veinte minutos de retraso.",
+          "Mi pedido lleva 20 minutos de retraso."
+        ],
+        "hint": "<code>Mi pedido lleva</code> + <code>veinte minutos de retraso</code>.",
+        "explanation": "Стійка конструкція <code>llevar + час + de retraso</code>."
+      },
+      {
+        "prompt": "Будь ласка, приготуйте салат без цибулі й із малою кількістю солі.",
+        "solution": "Por favor, preparen la ensalada sin cebolla y con poca sal.",
+        "accepted": [
+          "Por favor, preparen la ensalada sin cebolla y con poca sal.",
+          "Por favor, la ensalada sin cebolla y con poca sal.",
+          "Por favor, preparad la ensalada sin cebolla y con poca sal."
+        ],
+        "hint": "<code>sin cebolla</code> + <code>y con poca sal</code>.",
+        "explanation": "Короткі й чіткі побажання для кухні: <code>sin cebolla</code> і <code>con poca sal</code>."
+      },
+      {
+        "prompt": "Кур’єр привозить замовлення, але бракує приборів.",
+        "solution": "El repartidor trae el pedido, pero faltan los cubiertos.",
+        "accepted": [
+          "El repartidor trae el pedido, pero faltan los cubiertos.",
+          "El repartidor trae el pedido, pero faltan cubiertos."
+        ],
+        "hint": "<code>El repartidor trae el pedido</code> + <code>pero faltan (los) cubiertos</code>.",
+        "explanation": "<code>Traer</code> (привозити до нас) + <code>faltan</code> (множина з <code>cubiertos</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Замовлення, доставка та налаштування страви",
+      "items": [
+        {
+          "term": "a domicilio / para llevar",
+          "meaning": "із доставкою додому / із собою (самовивіз)"
+        },
+        {
+          "term": "el pedido / el repartidor",
+          "meaning": "замовлення / кур’єр"
+        },
+        {
+          "term": "sin cebolla / con poca sal",
+          "meaning": "без цибулі / із малою кількістю солі"
+        },
+        {
+          "term": "los cubiertos",
+          "meaning": "столові прибори"
+        }
+      ]
+    },
+    {
+      "title": "Ключові дієслова й вирішення проблем",
+      "items": [
+        {
+          "term": "pedir / traer / llevar",
+          "meaning": "замовляти / привозити сюди / забирати із собою"
+        },
+        {
+          "term": "Falta una bebida / Faltan los cubiertos",
+          "meaning": "Бракує напою / Бракує приборів"
+        },
+        {
+          "term": "Lleva veinte minutos de retraso",
+          "meaning": "Запізнюється на двадцять хвилин"
+        },
+        {
+          "term": "Paso a recoger el pedido",
+          "meaning": "Я зайду забрати замовлення"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення граматично ПРАВИЛЬНЕ, коли в пакеті бракує столових приборів?",
+      "options": [
+        "Falta los cubiertos en la bolsa.",
+        "Faltan los cubiertos en la bolsa.",
+        "Lleva los cubiertos en la bolsa.",
+        "Pide los cubiertos en la bolsa."
+      ],
+      "answer": 1,
+      "why": "<code>Los cubiertos</code> — множина, тому дієслово <code>faltar</code> має стояти в 3-й особі множини: <code>faltan</code>."
+    },
+    {
+      "prompt": "Яка різниця між «traer» і «llevar» під час доставки їжі?",
+      "options": [
+        "«Traer» — привозити до вас (сюди); «llevar» — забирати із собою або везти кудись",
+        "«Traer» вживають лише для напоїв, а «llevar» — для їжі",
+        "Обидва дієслова означають «оплачувати рахунок»",
+        "«Llevar» вживають лише в ресторані, а «traer» — у магазині"
+      ],
+      "answer": 0,
+      "why": "<code>Traer</code> вказує на рух до мовця (<code>el repartidor trae el pedido</code>), а <code>llevar</code> — від мовця (<code>para llevar</code>)."
+    },
+    {
+      "prompt": "Як природно сказати іспанською «Моє замовлення запізнюється на пів години»?",
+      "options": [
+        "Mi pedido trae media hora tarde.",
+        "Mi pedido falta media hora.",
+        "Mi pedido lleva media hora de retraso.",
+        "Mi pedido pide media hora de retraso."
+      ],
+      "answer": 2,
+      "why": "Стійка іспанська конструкція для затримки — <code>llevar + час + de retraso</code>."
+    },
+    {
+      "prompt": "Як назвати кур’єра, який привозить замовлення на велосипеді або скутері?",
+      "options": [
+        "El camarero",
+        "El repartidor",
+        "El cocinero",
+        "El sumiller"
+      ],
+      "answer": 1,
+      "why": "<code>El repartidor / la repartidora</code> (від дієслова <code>repartir</code> — розвозити) — кур’єр доставки."
+    },
+    {
+      "prompt": "Оберіть правильну форму дієслова «pedir» (e → i) для «yo»:",
+      "options": [
+        "Yo pedo una pizza sin cebolla.",
+        "Yo piedo una pizza sin cebolla.",
+        "Yo pido una pizza sin cebolla.",
+        "Yo pida una pizza sin cebolla."
+      ],
+      "answer": 2,
+      "why": "<code>Pedir</code> належить до дієслів із чергуванням <code>e → i</code>: <code>yo pido</code>."
+    }
+  ],
+  "mission": {
+    "title": "Замовлення вечері та дзвінок у ресторан (Мадрид)",
+    "prompt": "<p>Уявіть, що ви замовили вечерю додому в Мадриді: залиште коротку примітку для ресторану й розіграйте короткий дзвінок (5–6 реплік), коли кур’єр привіз пакет:</p><ol><li><strong>Примітка в додатку (2 речення):</strong> уточніть, що замовлення <code>a domicilio</code>, попросіть страву <code>sin cebolla</code> та <code>con poca sal</code> і додайте прохання про <code>cubiertos</code>.</li><li><strong>Дзвінок у ресторан:</strong> ввічливо повідомте, що замовлення <code>lleva retraso</code> або що <code>falta una bebida</code>.</li><li><strong>Правильні дієслова:</strong> використайте кожне з трьох дієслів — <code>pedir</code>, <code>traer</code> і <code>llevar</code>.</li></ol>",
+    "criteria": [
+      "Включено точні інструкції для кухні й доставки («a domicilio», «sin cebolla», «poca sal», «cubiertos»).",
+      "Коректно вжито «faltar» («falta / faltan») та «llevar retraso» для ввічливого опису проблеми.",
+      "Правильно розрізнено та провідміняно дієслова «pedir», «traer» і «llevar»."
+    ]
+  }
+}

@@ -1,0 +1,594 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 50,
+  "objectives": [
+    "Запрошувати друзів і знайомих на каву чи прогулянку природними іспанськими фразами: <code>¿Te apetece tomar algo?</code>, <code>¿Os apetece un café?</code>, <code>¿Quedamos el sábado?</code>",
+    "Узгоджувати день і час зустрічі (<code>el sábado por la tarde, a las seis, ¿te viene bien?</code>).",
+    "Тепло приймати запрошення (<code>¡Sí, claro! ¡Genial! ¡Vale!</code>) або ввічливо відмовлятися з альтернативою (<code>Lo siento, no puedo… ¿Y el domingo?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Запрошення на каву та зустріч: quedar · apetecer · venir bien",
+      "notes": [
+        "У Севільї та по всій Іспанії два найулюбленіші дієслова для зустрічей із друзями — це <code>quedar</code> («домовитися про зустріч») і <code>apetecer</code> («хотітися, бути до душі»).",
+        "<strong>1. <code>Quedar</code> («зустрітися / домовитися»):</strong> це звичайне дієслово на <code>-ar</code>! <code>¿Quedamos el sábado?</code> («Зустрінемося в суботу?»), <code>¿A qué hora quedamos?</code> («О котрій зустрінемося?»), <code>Quedamos en la plaza</code> («Зустрічаємося на площі»).",
+        "<strong>2. <code>Apetecer</code> працює так само, як <code>gustar</code>!</strong> <code>¿Te apetece tomar un café?</code> («Хочеться випити кави?»), <code>¿Os apetece tomar algo?</code> («Вам хочеться щось випити/перекусити?»). Це звучить значно м’якше й природніше в Іспанії, ніж пряме <code>¿Quieres…?</code>.",
+        "<strong>3. Узгодження часу:</strong> дні тижня для конкретної зустрічі завжди йдуть з артиклем <strong><code>el</code></strong> (<code>el viernes</code> — у п’ятницю, <code>el sábado por la tarde</code> — у суботу вдень), а час — із <strong><code>a la / a las</code></strong> (<code>a la una</code>, <code>a las seis</code>). Щоб перевірити, чи зручно, питаємо: <code>¿Te viene bien a las seis?</code> («Тобі підходить о шостій?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мета",
+            "Конструкція (ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Запросити на каву / щось випити",
+              "¿Te / Os apetece + інфінітив?",
+              "¿Te apetece tomar algo después del trabajo?",
+              "Хочеш зайти щось випити після роботи?"
+            ],
+            [
+              "Запропонувати зустріч",
+              "¿Quedamos + день / місце?",
+              "¿Quedamos el sábado por la mañana?",
+              "Зустрінемося в суботу вранці?"
+            ],
+            [
+              "Запитати, чи зручний час",
+              "¿Te / Os viene bien + час?",
+              "¿Te viene bien a las cinco y media?",
+              "Тобі підходить о пів на шосту?"
+            ],
+            [
+              "Прийняти запрошення",
+              "¡Sí, claro! / ¡Genial! / ¡Vale!",
+              "¡Sí, me apetece mucho! Me viene perfecto.",
+              "Так, із радістю! Мені ідеально підходить."
+            ],
+            [
+              "Ввічливо відмовитися",
+              "Lo siento, no puedo + причина",
+              "Qué pena, el sábado no puedo porque trabajo.",
+              "Яка шкода, у суботу я не можу, бо працюю."
+            ],
+            [
+              "Запропонувати інший час",
+              "¿Y el domingo? / ¿Qué tal el…?",
+              "El sábado no puedo, ¿y el domingo por la tarde?",
+              "У суботу не можу, а як щодо неділі вдень?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Te apetece tomar un café esta tarde en el centro de Sevilla?",
+          "Хочеш випити кави сьогодні вдень у центрі Севільї?",
+          "",
+          "/te apeˈteθe toˈmaɾ uŋ kaˈfe ˈesta ˈtaɾðe en el ˈθentɾo ðe seˈβiʎa/"
+        ],
+        [
+          "¿Quedamos el sábado a las seis en la plaza?",
+          "Зустрінемося в суботу о шостій на площі?",
+          "",
+          "/keˈðamos el ˈsaβaðo a las ˈsejs en la ˈplaθa/"
+        ],
+        [
+          "¡Sí, genial! El sábado por la tarde me viene muy bien.",
+          "Так, чудово! У суботу вдень мені дуже підходить.",
+          "",
+          "/ˈsi xeˈnjal el ˈsaβaðo poɾ la ˈtaɾðe me ˈβjene muj ˈβjen/"
+        ],
+        [
+          "Lo siento, hoy no puedo porque tengo clase. ¿Quedamos mañana?",
+          "Вибач, сьогодні я не можу, бо в мене заняття. Зустрінемося завтра?",
+          "",
+          "/lo ˈsjento ˈoj ˈno ˈpweðo ˈpoɾke ˈteŋɡo ˈklase keˈðamos maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "День тижня = «el lunes / el sábado», а НЕ «en sábado»!",
+        "body": "В іспанській перед днем тижня для зустрічі ставиться артикль <code>el</code> без прийменника <code>en</code>: <code>Quedamos <strong>el sábado</strong></code> («Зустрічаємося в суботу»), <code>¿Te viene bien <strong>el viernes</strong>?</code> («Тобі зручно в п’ятницю?»)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Затишна кав’ярня в Севільї: легкі запрошення «¿Tomamos algo?» — серце іспанської дружби.",
+        "altText": "Ілюстрація до уроку про запрошення на каву та планування зустрічей в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як ввічливо відмовити по-іспанськи, не зіпсувавши настрій",
+      "notes": [
+        "Іспанці дуже цінують теплоту навіть у відмовах. Сухе <code>No, no puedo</code> може прозвучати різкувато — набагато краще використати 3-крокову формулу ввічливості!",
+        "<strong>Формула 3 кроків:</strong> 1) Тепла реакція чи жаль (<code>¡Qué pena! / Lo siento mucho / Me encantaría, pero…</code>) + 2) Коротка причина (<code>tengo clase / estoy ocupado(a) / trabajo</code>) + 3) Пропозиція іншого дня (<code>¿Y el domingo? / ¿Lo dejamos para otro día?</code>).",
+        "А ще в Іспанії фраза <strong><code>tomar algo</code></strong> («щось випити/перекусити») — це універсальний код для дружньої зустрічі: це може бути кава з молоком (<code>café con leche</code>), свіжий сік, безалкогольне пиво чи тапас на терасі."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап ввічливої відмови",
+            "Фраза (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "1. Висловити жаль / бажання",
+              "¡Qué pena! / Me encantaría, pero…",
+              "Яка шкода! / Я б із радістю, але…"
+            ],
+            [
+              "2. Назвати просту причину",
+              "Hoy no puedo, tengo mucho trabajo.",
+              "Сьогодні не можу, маю багато роботи."
+            ],
+            [
+              "3. Запропонувати альтернативу",
+              "¿Qué tal el domingo por la tarde?",
+              "Як щодо неділі ввечері / після обіду?"
+            ],
+            [
+              "Перенести на інший раз",
+              "¿Lo dejamos para la semana que viene?",
+              "Перенесемо на наступний тиждень?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encantaría tomar un café, pero hoy estoy ocupada. ¿Y mañana?",
+          "Я б із радістю випила кави, але сьогодні зайнята. А завтра?",
+          "",
+          "/me eŋkantaˈɾia toˈmaɾ uŋ kaˈfe ˈpeɾo ˈoj esˈtoj okuˈpaða i maˈɲana/"
+        ],
+        [
+          "¡Qué pena! El viernes trabajo hasta tarde. ¿Os viene bien el sábado?",
+          "Яка шкода! У п’ятницю я працюю допізна. Вам підійде субота?",
+          "",
+          "/ˈke ˈpena el ˈbjeɾnes tɾaˈβaxo ˈasta ˈtaɾðe os ˈβjene ˈβjen el ˈsaβaðo/"
+        ],
+        [
+          "¡Vale, perfecto! Entonces quedamos a las siete cerca del metro.",
+          "Гаразд, чудово! Тоді зустрічаємося о сьомій біля метро.",
+          "",
+          "/ˈbale peɾˈfekto enˈtonθes keˈðamos a las ˈsjete ˈθeɾka ðel ˈmetɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське слово №1 для згоди — «¡Vale!»",
+        "body": "В Іспанії <code>¡Vale!</code> означає «Гаразд! / Домовилися! / Окей!». Його вживають буквально в кожному діалозі, коли узгоджують час і місце зустрічі: <code>—¿Quedamos a las seis? —¡Vale, genial!</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для запрошень і домовленостей",
+      "notes": [
+        "14 ключових слів і виразів, щоб запросити друзів на каву, узгодити час або ввічливо перенести зустріч.",
+        "Звертайте увагу на <code>/θ/</code> у <code>apetecer</code> і <code>plaza</code> та <code>/x/</code> у <code>genial</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "quedar (quedamos)",
+              "домовлятися про зустріч, зустрічатися",
+              "дієсл. (-ar)",
+              "/keˈðaɾ/",
+              "¿Quedamos este sábado para desayunar?"
+            ],
+            [
+              "apetecer (te apetece)",
+              "хотітися (як gustar)",
+              "дієсл. (-er)",
+              "/apeteˈθeɾ/",
+              "¿Te apetece un café con leche?"
+            ],
+            [
+              "tomar algo",
+              "випити / перекусити щось у кафе",
+              "дієсл. вираз",
+              "/toˈmaɾ ˈalɣo/",
+              "¿Vamos a tomar algo a la terraza?"
+            ],
+            [
+              "venir bien (me viene bien)",
+              "підходити, бути зручним (про час)",
+              "дієсл. вираз",
+              "/beˈniɾ ˈβjen/",
+              "A las seis me viene muy bien."
+            ],
+            [
+              "¡vale!",
+              "гаразд! окей! домовилися! (Іспанія)",
+              "вигук",
+              "/ˈbale/",
+              "¡Vale, nos vemos allí a las cinco!"
+            ],
+            [
+              "¡genial!",
+              "чудово! супер!",
+              "вигук / прикм.",
+              "/xeˈnjal/",
+              "¡Genial, me apetece muchísimo!"
+            ],
+            [
+              "¡claro!",
+              "звісно! звичайно!",
+              "вигук",
+              "/ˈklaɾo/",
+              "—¿Vienes con nosotros? —¡Sí, claro!"
+            ],
+            [
+              "lo siento",
+              "вибач / мені шкода",
+              "вираз",
+              "/lo ˈsjento/",
+              "Lo siento, esta tarde no puedo."
+            ],
+            [
+              "¡qué pena!",
+              "яка шкода!",
+              "вигук",
+              "/ˈke ˈpena/",
+              "¡Qué pena que no puedas venir hoy!"
+            ],
+            [
+              "me encantaría",
+              "я б із радістю / дуже хотів(ла) би",
+              "ввічл. вираз",
+              "/me eŋkantaˈɾia/",
+              "Me encantaría, pero tengo clase."
+            ],
+            [
+              "ocupado / ocupada",
+              "зайнятий / зайнята",
+              "прикм.",
+              "/okuˈpaðo/",
+              "El viernes por la mañana estoy ocupado."
+            ],
+            [
+              "libre",
+              "вільний / вільна",
+              "прикм.",
+              "/ˈliβɾe/",
+              "¿Estás libre el domingo por la tarde?"
+            ],
+            [
+              "por la mañana / tarde",
+              "вранці / після обіду (вдень)",
+              "вираз часу",
+              "/poɾ la maˈɲana/",
+              "El sábado por la tarde tengo tiempo libre."
+            ],
+            [
+              "otro día",
+              "іншого дня / іншим разом",
+              "вираз часу",
+              "/ˈotɾo ˈðia/",
+              "No pasa nada, quedamos otro día."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський день: «por la tarde» триває аж до 20:00–21:00!",
+        "body": "В Іспанії <code>por la tarde</code> («вдень / після обіду») починається після обіду (приблизно з 14:00) і триває аж до 20:00–21:00. Тому зустрітися на каву <code>a las seis de la tarde</code> — цілком звична справа!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Домовляємося про каву в центрі Севільї",
+      "notes": [
+        "Софія і Пабло щойно вийшли з курсу іспанської в Севільї й хочуть зустрітися випити кави разом із подругою Лаурою на вихідних."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Oye, Sofía, ¿te apetece tomar algo esta tarde después de clase?",
+          "translation": "Слухай, Софіє, хочеш зайти щось випити сьогодні вдень після заняття?",
+          "note": "М’яке запрошення <code>¿te apetece tomar algo…?</code>"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Me encantaría, pero hoy no puedo! Tengo una reunión de trabajo a las cinco.",
+          "translation": "Я б із радістю, але сьогодні не можу! У мене робоча зустріч о п’ятій.",
+          "note": "Ввічлива відмова: <code>Me encantaría, pero…</code> + причина."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué pena! No pasa nada. ¿Estás libre el sábado? Podemos invitar también a Laura.",
+          "translation": "Яка шкода! Нічого страшного. Ти вільна в суботу? Можемо запросити також Лауру.",
+          "note": "<code>No pasa nada</code> («нічого страшного») + <code>el sábado</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Sí, claro! El sábado por la mañana estoy libre. ¿Os viene bien a las once?",
+          "translation": "Так, звісно! У суботу вранці я вільна. Вам підійде об одинадцятій?",
+          "note": "Звертання до двох друзів (<code>vosotros</code>): <code>¿Os viene bien…?</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "A mí me viene genial. Le escribo ahora a Laura, pero seguro que le apetece mucho.",
+          "translation": "Мені чудово підходить. Я зараз напишу Лаурі, але впевнений, що вона дуже захоче.",
+          "note": "<code>me viene genial</code> + <code>le apetece</code> (3-тя ос. одн.)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Dónde quedamos? ¿En la cafetería nueva cerca de la plaza?",
+          "translation": "Де зустрінемося? У новій кав’ярні біля площі?",
+          "note": "Узгодження місця через <code>¿Dónde quedamos?</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Vale, perfecto! Entonces quedamos el sábado a las once allí. ¡Hasta el sábado!",
+          "translation": "Гаразд, супер! Тоді зустрічаємося в суботу об одинадцятій там. До суботи!",
+          "note": "Підсумок із <code>¡Vale!</code>, <code>el sábado a las once</code> та <code>¡Hasta el sábado!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культура «quedar para tomar algo» у Севільї",
+        "body": "У Севільї зустрічі з друзями рідко бувають формальними: достатньо написати <code>¿Quedamos para tomar un café?</code> — і пів години кави легко перетворюються на дві години теплої розмови на площі під апельсиновими деревами!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "quedar",
+      "te apetece",
+      "tomar algo",
+      "me viene bien",
+      "¡vale!",
+      "¡genial!",
+      "¡claro!",
+      "lo siento",
+      "¡qué pena!",
+      "me encantaría",
+      "ocupado / ocupada",
+      "libre"
+    ],
+    "gaps": [
+      {
+        "prompt": "Oye, ¿te ___ tomar un café con leche esta tarde? (apetecer)",
+        "solution": "apetece",
+        "accepted": [
+          "apetece"
+        ],
+        "hint": "<code>Apetecer</code> перед інфінітивом (<code>tomar</code>) вживається в 3-й ос. одн.",
+        "explanation": "<code>¿Te apetece tomar…?</code> — найприродніше запрошення в Іспанії."
+      },
+      {
+        "prompt": "¿___ el sábado por la mañana en la plaza del centro? (quedar, nosotros)",
+        "solution": "Quedamos",
+        "accepted": [
+          "Quedamos",
+          "quedamos"
+        ],
+        "hint": "1-ша особа множини (nosotros) від дієслова <code>quedar</code>.",
+        "explanation": "<code>¿Quedamos…?</code> означає «Зустрінемося…? / Домовимося…?»."
+      },
+      {
+        "prompt": "¿A vosotros os ___ bien a las seis de la tarde? (venir)",
+        "solution": "viene",
+        "accepted": [
+          "viene"
+        ],
+        "hint": "Конструкція <code>venir bien</code> узгоджується в 3-й ос. одн. (час/зустріч підходить).",
+        "explanation": "<code>¿Os viene bien a las seis?</code> («Вам підходить о шостій?»)."
+      },
+      {
+        "prompt": "Lo ___ , hoy estoy muy ocupado. ¿Quedamos otro día? (sentir, yo)",
+        "solution": "siento",
+        "accepted": [
+          "siento"
+        ],
+        "hint": "Ввічливе «вибач / мені шкода» — 1-ша особа однини від <code>sentir</code> (e → ie).",
+        "explanation": "<code>Lo siento</code> пом’якшує відмову й звучить дружньо."
+      },
+      {
+        "prompt": "¡Sí, ___! El domingo estoy libre y me apetece mucho.",
+        "solution": "claro",
+        "accepted": [
+          "claro",
+          "vale",
+          "genial"
+        ],
+        "hint": "Популярне слово згоди, що означає «звісно!».",
+        "explanation": "<code>¡Sí, claro!</code> — тепле й енергійне підтвердження запрошення."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Хочеш зайти щось випити сьогодні вдень?",
+        "solution": "¿Te apetece tomar algo esta tarde?",
+        "accepted": [
+          "¿Te apetece tomar algo esta tarde?",
+          "¿Te apetece tomar algo hoy por la tarde?"
+        ],
+        "hint": "<code>¿Te apetece tomar algo…</code> + <code>esta tarde</code>.",
+        "explanation": "Класичне неформальне запрошення на каву чи напій в Іспанії."
+      },
+      {
+        "prompt": "Зустрінемося в суботу о шостій на площі?",
+        "solution": "¿Quedamos el sábado a las seis en la plaza?",
+        "accepted": [
+          "¿Quedamos el sábado a las seis en la plaza?",
+          "¿Quedamos el sábado a las 6 en la plaza?"
+        ],
+        "hint": "<code>¿Quedamos</code> + <code>el sábado</code> + <code>a las seis</code> + <code>en la plaza?</code>",
+        "explanation": "Пам’ятайте: день тижня бере артикль <code>el</code> (<code>el sábado</code>), а час — <code>a las</code>."
+      },
+      {
+        "prompt": "Я б із радістю, але в п’ятницю я зайнятий. А як щодо неділі?",
+        "solution": "Me encantaría, pero el viernes estoy ocupado. ¿Y el domingo?",
+        "accepted": [
+          "Me encantaría, pero el viernes estoy ocupado. ¿Y el domingo?",
+          "Me encantaría, pero el viernes estoy ocupada. ¿Y el domingo?",
+          "Me encantaría, pero el viernes estoy ocupado. ¿Qué tal el domingo?"
+        ],
+        "hint": "<code>Me encantaría, pero…</code> + <code>ocupado</code> + <code>¿Y el domingo?</code>",
+        "explanation": "Зразкова 3-крокова ввічлива відмова з альтернативним днем."
+      },
+      {
+        "prompt": "Тобі підходить завтра вранці об одинадцятій?",
+        "solution": "¿Te viene bien mañana por la mañana a las once?",
+        "accepted": [
+          "¿Te viene bien mañana por la mañana a las once?",
+          "¿Te viene bien mañana a las once de la mañana?",
+          "¿Te viene bien mañana por la mañana a las 11?"
+        ],
+        "hint": "<code>¿Te viene bien…</code> + <code>mañana por la mañana</code> + <code>a las once</code>.",
+        "explanation": "<code>Venir bien</code> — найзручніша фраза для узгодження графіка."
+      },
+      {
+        "prompt": "Гаразд, чудово! Я вільна в неділю після обіду.",
+        "solution": "¡Vale, genial! Estoy libre el domingo por la tarde.",
+        "accepted": [
+          "¡Vale, genial! Estoy libre el domingo por la tarde.",
+          "Vale, genial. El domingo por la tarde estoy libre."
+        ],
+        "hint": "<code>¡Vale, genial!</code> + <code>estoy libre</code> + <code>el domingo por la tarde</code>.",
+        "explanation": "Поєднує іспанську згоду <code>¡Vale, genial!</code> і точний вираз часу."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Запрошення та узгодження часу",
+      "items": [
+        {
+          "term": "¿Te / Os apetece tomar algo / un café?",
+          "meaning": "Хочеш / хочете зайти щось випити / на каву?"
+        },
+        {
+          "term": "¿Quedamos el sábado a las seis?",
+          "meaning": "Зустрінемося в суботу о шостій?"
+        },
+        {
+          "term": "¿Te / Os viene bien + час?",
+          "meaning": "Тобі / вам підходить…?"
+        },
+        {
+          "term": "el viernes / el sábado por la tarde",
+          "meaning": "у п’ятницю / у суботу вдень (без «en»!)"
+        }
+      ]
+    },
+    {
+      "title": "Прийняти або ввічливо відмовити",
+      "items": [
+        {
+          "term": "¡Sí, claro! · ¡Vale! · ¡Genial!",
+          "meaning": "Так, звісно! · Гаразд! · Чудово!"
+        },
+        {
+          "term": "Me viene muy bien / perfecto",
+          "meaning": "Мені дуже підходить / ідеально"
+        },
+        {
+          "term": "Me encantaría, pero hoy no puedo",
+          "meaning": "Я б із радістю, але сьогодні не можу"
+        },
+        {
+          "term": "¡Qué pena! ¿Y otro día? / ¿Qué tal el domingo?",
+          "meaning": "Яка шкода! А іншого дня? / Як щодо неділі?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як найбільш природно запросити друга на каву в Іспанії?",
+      "options": [
+        "¿Te apetece tomar un café?",
+        "¿Te apeteces tomar un café?",
+        "¿Tú apetece tomar un café?",
+        "¿Quedas un café?"
+      ],
+      "answer": 0,
+      "why": "<code>Apetecer</code> працює як <code>gustar</code>: перед інфінітивом <code>tomar</code> ставимо <code>¿Te apetece…?</code>"
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення для призначення зустрічі в суботу:",
+      "options": [
+        "¿Quedamos en sábado a las seis?",
+        "¿Quedamos el sábado a las seis?",
+        "¿Quedamos a sábado en las seis?",
+        "¿Quedamos sábado las seis?"
+      ],
+      "answer": 1,
+      "why": "Дні тижня вживаються з артиклем <code>el</code> (<code>el sábado</code>), а точний час — із <code>a las</code> (<code>a las seis</code>)."
+    },
+    {
+      "prompt": "Що означає запитання «¿Os viene bien a las cinco?»?",
+      "options": [
+        "Ви приїжджаєте о п’ятій?",
+        "Вам зручно / підходить о п’ятій?",
+        "Вам подобається п’ята година?",
+        "Ви вільні після п’ятої?"
+      ],
+      "answer": 1,
+      "why": "<code>Venir bien</code> («підходити, бути зручним») з <code>os</code> (vosotros) означає «Чи зручно вам…?»."
+    },
+    {
+      "prompt": "Яка відмова звучить найбільш ввічливо й природно по-іспанськи?",
+      "options": [
+        "No. Adiós.",
+        "No quiero hoy.",
+        "Me encantaría, pero hoy trabajo. ¿Quedamos mañana?",
+        "No me viene nunca."
+      ],
+      "answer": 2,
+      "why": "Ввічлива іспанська відмова поєднує теплоту (<code>Me encantaría, pero…</code>), причину й пропозицію іншого дня."
+    },
+    {
+      "prompt": "Що означає іспанський вигук «¡Vale!» у домовленостях про зустріч?",
+      "options": [
+        "Скільки це коштує?",
+        "Я не впевнений(а).",
+        "Гаразд! / Домовилися! / Окей!",
+        "До побачення!"
+      ],
+      "answer": 2,
+      "why": "У повсякденній іспанській мові Іспанії <code>¡Vale!</code> — головне слово для підтвердження та згоди."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Севільї: запросіть друга на каву й узгодьте час",
+    "prompt": "<p>Напишіть короткий діалог (6 реплік) між двома друзями в Севільї, які планують зустрітися на каву:</p><ol><li>Перший співрозмовник запрошує через <code>¿Te apetece tomar algo / un café?</code> і пропонує день (<code>el viernes</code>).</li><li>Другий ввічливо відмовляється (<code>Me encantaría, pero… / Lo siento…</code>) і пропонує інший день (<code>¿Y el sábado?</code>).</li><li>Обидва узгоджують точний час (<code>¿Te viene bien a las…?</code>) і підтверджують зустріч із <code>¡Vale, genial!</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито ¿Te apetece…? та ¿Quedamos…? із днем тижня (el + день) і часом (a las…).",
+      "Включено ввічливу відмову з причиною та альтернативою.",
+      "Діалог завершується природною іспанською згодою (¡Vale! / ¡Genial! / Me viene bien)."
+    ]
+  }
+}

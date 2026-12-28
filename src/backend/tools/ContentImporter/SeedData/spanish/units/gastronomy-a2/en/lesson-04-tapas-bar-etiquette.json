@@ -1,0 +1,655 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Master Spanish tapas bar etiquette: choosing where to sit (<code>en la barra / en la mesa / en la terraza</code>) and exact portion sizes (<code>tapa, media ración, ración, para compartir</code>).",
+    "Replace dish names smoothly with direct object pronouns <code>lo / la / los / las</code> combined with indirect pronouns <code>me / nos</code> (<code>¿Me lo pones para compartir?</code>, <code>¿Nos las traes al centro?</code>).",
+    "Understand Granada's famous free-tapas culture (<code>ir de tapas / tapear</code>) and classic tapas staples (<code>patatas bravas, croquetas, ensaladilla rusa, aceitunas</code>).",
+    "Use both the <code>Pretérito Perfecto</code> and <code>Pretérito Indefinido</code> when talking about dishes ordered today vs. last night's tapas crawl."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Direct Object Pronouns (lo / la / los / las) with Dishes + 'me/nos + lo/la/los/las'",
+      "notes": [
+        "In a bustling Spanish tapas bar, nobody repeats a long dish name three times. At CEFR A2, replace an already-mentioned dish with a direct object pronoun (<code>Complemento Directo</code>): <code>lo</code> (masc. sing.: <code>el queso → lo</code>), <code>la</code> (fem. sing.: <code>la tortilla → la</code>), <code>los</code> (masc. pl.: <code>los pimientos → los</code>), <code>las</code> (fem. pl.: <code>las croquetas → las</code>).",
+        "Golden word-order rule: when an indirect pronoun (to whom: <code>me, te, nos, os</code>) meets a direct pronoun (what: <code>lo, la, los, las</code>), the <mark>INDIRECT pronoun ALWAYS comes FIRST</mark>! Example: <code>¿Las patatas bravas? ¿Nos las pones para compartir?</code> ('Could you put them out for us to share?'), <code>¿El jamón? ¿Me lo traes ahora?</code>",
+        "Place both pronouns directly BEFORE the conjugated verb (<code>Nos lo trae enseguida</code>) or attach them to an infinitive (<code>¿Puedes traérnoslo al centro?</code> — notice the accent!). At the bar, putting them before the verb is fast and crystal clear: <code>¿Nos las pones con dos tenedores?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Dish Gender & Number",
+            "Direct Pronoun",
+            "With Indirect (me / nos)",
+            "Tapas Bar Example (ES)"
+          ],
+          "rows": [
+            [
+              "el queso / el pulpo (m. sg.)",
+              "lo",
+              "me lo / nos lo",
+              "¿El plato de jamón? ¿Nos lo pones para compartir?"
+            ],
+            [
+              "la ración / la ensaladilla (f. sg.)",
+              "la",
+              "me la / nos la",
+              "La media ración de ensaladilla, ¿me la traes luego?"
+            ],
+            [
+              "los calamares / los pimientos (m. pl.)",
+              "los",
+              "me los / nos los",
+              "Los pimientos de Padrón están ricos, ¿nos los pones al centro?"
+            ],
+            [
+              "las croquetas / las bravas (f. pl.)",
+              "las",
+              "me las / nos las",
+              "Las croquetas de jamón, ¿nos las traes bien calientes?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Las patatas bravas las queréis para compartir al centro? —Sí, pónnoslas al centro, por favor.",
+          "Do you want the patatas bravas to share in the middle? —Yes, put them in the middle for us, please.",
+          "",
+          "/las paˈtatas ˈβɾaβas las keˈɾejs ˈpaɾa kompaɾˈtiɾ al ˈθentɾo | ˈsi ˈponoslas al ˈθentɾo poɾ faˈβoɾ/"
+        ],
+        [
+          "He pedido una ración de croquetas de jamón; el camarero nos la trae enseguida.",
+          "I ordered a full portion of ham croquettes; the waiter is bringing it right out to us.",
+          "",
+          "/ˈe peˈðiðo ˈuna raˈθjon de kɾoˈketas de xaˈmon | el kamaˈɾeɾo nos la ˈtɾae enseˈɣiða/"
+        ],
+        [
+          "El queso curado está buenísimo, ¿me lo pones con un poco de pan?",
+          "The aged cheese is delicious; could you serve it to me with a bit of bread?",
+          "",
+          "/el ˈkeso kuˈɾaðo esˈta βweˈnisimo me lo ˈpones kon um ˈpoko ðe ˈpan/"
+        ],
+        [
+          "Anoche fuimos de tapas por el Albaicín y probamos cuatro bares distintos.",
+          "Last night we went for tapas in the Albaicín and tried four different bars.",
+          "",
+          "/aˈnotʃe ˈfwimos de ˈtapas poɾ el alβajˈθin i pɾoˈβamos ˈkwatɾo ˈβaɾes disˈtintos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Gender Agreement with 'media ración' & 'ración'!",
+        "body": "If you refer to a plural dish (<code>las croquetas</code>), use <code>las</code> (<code>¿Nos las traes?</code>). If your anchor noun is <code>una ración</code> or <code>una media ración</code> (feminine singular!), use <code>la</code>: <code>¿La media ración de bravas? Nos la pones al centro</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Tapas bar in Granada: lively bar counter, complimentary tapas with every drink, and dishes para compartir.",
+        "altText": "Illustration of a Spanish tapas bar with drinks and small plates"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Tapas Bar Etiquette: Barra vs. Mesa/Terraza, Portion Sizes & Granada's Secret",
+      "notes": [
+        "Your first decision when stepping into a Spanish bar is where to be. <code>En la barra</code> (at the bar counter) is fastest, liveliest, and often cheapest. <code>En una mesa</code> (at an indoor table) or <code>en la terraza</code> (on the outdoor terrace) is ideal for lingering with friends, though many bars charge a small terrace surcharge (<code>suplemento de terraza</code>, 10–15%).",
+        "Know Spain's three portion tiers: <code>una tapa</code> is a small individual bite; <code>una media ración</code> is a half-plate (perfect for 2 people); and <code>una ración</code> is a generous full plate meant <code>para compartir</code> ('to share'), placed <code>al centro</code> (in the middle of the table) so everyone digs in!",
+        "Granada (alongside León, Almería, and Alcalá) follows a beloved custom: order any drink and you automatically receive a <mark>complimentary <code>tapa</code></mark>! In some Granada bars the kitchen chooses (and each round gets bigger!); in others you pick from a list (<code>tapa a elegir</code>).",
+        "The verb <code>tapear</code> or phrase <code>ir de tapas</code> means 'to go tapas hopping' — Spaniards rarely stay in one bar all night, preferring a relaxed circuit of 2–3 bars with one drink and a couple of bites at each stop."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Size / Seating (ES)",
+            "Best For",
+            "Natural Bar Phrase"
+          ],
+          "rows": [
+            [
+              "en la barra",
+              "1–2 people, quick & no surcharge",
+              "¿Podemos tomar algo en la barra?"
+            ],
+            [
+              "en la mesa / en la terraza",
+              "Groups, relaxed dining",
+              "¿Tenéis una mesa libre en la terraza?"
+            ],
+            [
+              "una tapa",
+              "1 person (small bite)",
+              "Con la caña entra una tapa gratis."
+            ],
+            [
+              "una media ración",
+              "2 people (half plate)",
+              "¿Nos pones media ración de patatas bravas?"
+            ],
+            [
+              "una ración (para compartir)",
+              "3–4 people (full sharing plate)",
+              "Una ración de croquetas de jamón para compartir."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En Granada, con cada bebida te ponen una tapa gratis.",
+          "In Granada, with every drink they bring you a free tapa.",
+          "",
+          "/eŋ ɡɾaˈnaða koŋ ˈkaða βeˈβiða te ˈponen ˈuna ˈtapa ˈɣɾatis/"
+        ],
+        [
+          "¿Tenéis sitio en la terraza o mejor nos quedamos en la barra?",
+          "Do you have space on the terrace, or should we stay at the bar counter?",
+          "",
+          "/teˈnejs ˈsitjo en la teˈraθa o meˈxoɾ nos keˈðamos en la ˈβara/"
+        ],
+        [
+          "Para empezar, pedimos una media ración de ensaladilla rusa y unas croquetas al centro.",
+          "To start, let's order a half-portion of ensaladilla rusa and some croquettes for the centre.",
+          "",
+          "/ˈpaɾa empeˈθaɾ peˈðimos ˈuna ˈmeðja raˈθjon de ensalaˈðiʎa ˈrusa i ˈunas kɾoˈketas al ˈθentɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The Golden Group Phrase: 'Todo al centro, para compartir'",
+        "body": "In Spain, tapas are almost always shared rather than eaten solo. When the server asks <code>¿Es para compartir?</code>, answer <code>Sí, todo al centro, por favor</code> — dishes will arrive gradually in the middle with fresh plates and forks!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Key Words for Spanish Tapas Bars",
+      "notes": [
+        "Master these 15 essential terms to feel completely at home in any tapas bar from Granada to Madrid.",
+        "Pay attention to the European Spanish <code>/θ/</code> in <code>ración, terraza, aceitunas, centro</code> and the cultural phrase <code>ir de tapas / tapear</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la barra",
+              "bar counter",
+              "noun (f.)",
+              "/la ˈβara/",
+              "Prefiero tomar una caña en la barra."
+            ],
+            [
+              "la mesa",
+              "table (indoor)",
+              "noun (f.)",
+              "/la ˈmesa/",
+              "¿Tenéis una mesa libre para tres?"
+            ],
+            [
+              "la terraza",
+              "outdoor terrace",
+              "noun (f.)",
+              "/la teˈraθa/",
+              "Hoy hace buen tiempo para sentarnos en la terraza."
+            ],
+            [
+              "la tapa",
+              "tapa (small bar dish)",
+              "noun (f.)",
+              "/la ˈtapa/",
+              "En este bar de Granada la tapa es gratis."
+            ],
+            [
+              "la media ración",
+              "half-portion (serves ~2)",
+              "noun (f.)",
+              "/la ˈmeðja raˈθjon/",
+              "¿Nos pones una media ración de queso?"
+            ],
+            [
+              "la ración",
+              "full sharing portion (serves 3–4)",
+              "noun (f.)",
+              "/la raˈθjon/",
+              "Hemos pedido una ración de croquetas."
+            ],
+            [
+              "para compartir",
+              "to share",
+              "phrase",
+              "/ˈpaɾa kompaɾˈtiɾ/",
+              "¿Me lo pones para compartir, por favor?"
+            ],
+            [
+              "al centro",
+              "in the middle of the table",
+              "phrase",
+              "/al ˈθentɾo/",
+              "Tráenos las patatas bravas al centro."
+            ],
+            [
+              "ir de tapas / tapear",
+              "to go tapas hopping",
+              "verb phrase",
+              "/ˈiɾ ðe ˈtapas/ · /tapeˈaɾ/",
+              "Los viernes salimos a tapear por el centro."
+            ],
+            [
+              "las patatas bravas",
+              "fried potatoes with spicy brava sauce",
+              "noun (f. pl.)",
+              "/las paˈtatas ˈβɾaβas/",
+              "Las patatas bravas de aquí pican un poco."
+            ],
+            [
+              "las croquetas",
+              "creamy fried croquettes (ham, chicken, mushroom)",
+              "noun (f. pl.)",
+              "/las kɾoˈketas/",
+              "Las croquetas caseras están riquísimas."
+            ],
+            [
+              "la ensaladilla rusa",
+              "Spanish potato, tuna & mayo salad",
+              "noun (f.)",
+              "/la ensalaˈðiʎa ˈrusa/",
+              "¿Nos pones una tapa de ensaladilla rusa?"
+            ],
+            [
+              "las aceitunas",
+              "olives",
+              "noun (f. pl.)",
+              "/las aθejˈtunas/",
+              "Con la bebida siempre traen aceitunas."
+            ],
+            [
+              "el camarero / la camarera",
+              "waiter / waitress",
+              "noun (m./f.)",
+              "/el kamaˈɾeɾo/",
+              "El camarero ya nos las ha traído."
+            ],
+            [
+              "la bebida",
+              "drink, beverage",
+              "noun (f.)",
+              "/la βeˈβiða/",
+              "En Granada cada bebida incluye una tapa."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "In Mainland Spain: 'las patatas', Not 'las papas'!",
+        "body": "Across mainland Spain (outside the Canary Islands and parts of western Andalusia), potatoes are <code>las patatas</code> (<code>patatas bravas, patatas fritas, tortilla de patatas</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Evening Tapas Crawl on Calle Navas in Granada",
+      "notes": [
+        "Taras and his friends Sofía and Javi step into a lively tapas bar on Granada's famous <code>Calle Navas</code>. Notice how seating choices (<code>barra / mesa / terraza</code>), portion sizes, and direct pronouns (<code>lo / la / los / las</code>) flow naturally."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas noches, chicos! Bienvenidos. ¿Queréis quedaros en la barra o buscáis una mesa en la terraza?",
+          "translation": "Good evening, folks! Welcome. Would you like to stay at the bar counter or are you looking for a table on the terrace?",
+          "note": "Classic entrance greeting contrasting <code>barra</code> and <code>mesa en la terraza</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Si tenéis una mesa libre en la terraza, genial. Ayer fuimos de tapas por el Albaicín y estuvimos todo el rato de pie.",
+          "translation": "If you have a free table on the terrace, awesome. Yesterday we went for tapas in the Albaicín and stood the whole time.",
+          "note": "<code>Ayer fuimos</code> uses the <code>Pretérito Indefinido</code> for a finished past day."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Sí, tenéis suerte! Hay una mesa libre allí al fondo. ¿Qué vais a tomar de bebida? Recordad que aquí en Granada cada bebida viene con su tapa gratis.",
+          "translation": "Yes, you're in luck! There's a free table right at the back. What are you having to drink? Remember that here in Granada every drink comes with its free tapa.",
+          "note": "<code>vosotros</code> imperative (<code>Recordad</code>) + Granada's signature free-tapa rule."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Qué maravilla. Para beber, tres refrescos por ahora, con aceitunas si puede ser. Y las tapas gratis, ¿se pueden elegir?",
+          "translation": "How wonderful. To drink, three soft drinks for now, with olives if possible. And can we choose the free tapas?",
+          "note": "Impersonal <code>¿se pueden elegir?</code> ('can they be chosen?')."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sí, claro. Hoy tenemos ensaladilla rusa, carne en salsa y tortilla. Además, podéis pedir medias raciones o raciones completas de la carta.",
+          "translation": "Yes, of course. Today we have ensaladilla rusa, braised meat in sauce, and Spanish omelette. You can also order half or full portions from the menu.",
+          "note": "Portion hierarchy: <code>tapa</code> → <code>media ración</code> → <code>ración completa</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perfecto: de tapa queremos probar la ensaladilla rusa. Y de la carta, ¿nos pones una media ración de patatas bravas y una ración de croquetas de jamón?",
+          "translation": "Perfect: for our tapa we'd like to try the ensaladilla rusa. And from the menu, could you bring us a half-portion of patatas bravas and a full portion of ham croquettes?",
+          "note": "<code>media ración de patatas bravas</code> + <code>una ración de croquetas</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Muy bien. Las croquetas y las patatas bravas, ¿os las pongo para compartir al centro?",
+          "translation": "Very good. The croquettes and patatas bravas — shall I put them in the middle for you to share?",
+          "note": "Double pronoun combo: <code>os las pongo</code> (<code>os</code> = to you all, <code>las</code> = las croquetas y las patatas bravas)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Sí, pónnoslas al centro, por favor. Y el pan con tomate, ¿me lo traes también cuando puedas?",
+          "translation": "Yes, put them in the middle for us, please. And the tomato bread, could you bring it to me as well when you get a chance?",
+          "note": "<code>¿me lo traes?</code> (<code>me</code> = to me, <code>lo</code> = el pan con tomate)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Marchando! En cinco minutos os lo traigo todo a la mesa. ¡A disfrutar del tapeo!",
+          "translation": "Coming right up! In five minutes I'll bring everything to your table. Enjoy the tapas!",
+          "note": "<code>¡Marchando!</code> is an authentic Spanish waiter expression meaning 'Right away / Coming right up!'."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Why Granada Is Spain's Free-Tapas Capital",
+        "body": "In Granada, <code>ir de tapas</code> (<code>el tapeo</code>) is a local art form: for the price of a single drink (2.50–3.50 €) along <code>Calle Navas</code>, <code>Calle Elvira</code>, or in the <code>Realejo</code> quarter, bars serve a generous hot or cold <code>tapa</code> on the house. Visit three bars and you've had a full dinner!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la barra",
+      "la mesa / la terraza",
+      "la tapa",
+      "la media ración",
+      "la ración",
+      "para compartir",
+      "al centro",
+      "ir de tapas / tapear",
+      "las patatas bravas",
+      "las croquetas",
+      "la ensaladilla rusa",
+      "las aceitunas"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿El plato de jamón? ¿___ pones para compartir al centro, por favor? (me + lo)",
+        "solution": "Me lo",
+        "accepted": [
+          "Me lo",
+          "me lo"
+        ],
+        "hint": "The indirect pronoun (<code>me</code>) ALWAYS comes before the direct pronoun (<code>lo</code> = <code>el plato</code>).",
+        "explanation": "Correct order: indirect first (<code>me</code>), then direct (<code>lo</code>): <code>¿Me lo pones para compartir?</code>"
+      },
+      {
+        "prompt": "Las croquetas de jamón están riquísimas. ¿___ traes bien calientes? (nos + las)",
+        "solution": "Nos las",
+        "accepted": [
+          "Nos las",
+          "nos las"
+        ],
+        "hint": "'To us' (<code>nos</code>) + 'them' for feminine plural <code>las croquetas</code> (<code>las</code>).",
+        "explanation": "<code>Las croquetas</code> becomes <code>las</code>, and <code>nos</code> comes first: <code>¿Nos las traes…?</code>"
+      },
+      {
+        "prompt": "Somos solo dos personas, así que pedimos una ___ de patatas bravas.",
+        "solution": "media ración",
+        "accepted": [
+          "media ración"
+        ],
+        "hint": "Half-portion (ideal for two people).",
+        "explanation": "<code>Una media ración</code> is a half-plate — the sweet spot for two diners."
+      },
+      {
+        "prompt": "Hace mucho sol y buen tiempo: ¿nos sentamos en la ___ o dentro en la barra?",
+        "solution": "terraza",
+        "accepted": [
+          "terraza"
+        ],
+        "hint": "Outdoor seating area of a café or bar (<code>la ___</code>).",
+        "explanation": "<code>La terraza</code> is the outdoor terrace, contrasted with <code>la barra</code> inside."
+      },
+      {
+        "prompt": "Queremos todo ___ para que todos podamos probar un poco.",
+        "solution": "para compartir",
+        "accepted": [
+          "para compartir",
+          "al centro"
+        ],
+        "hint": "Phrase meaning 'to share' = <code>para ___</code>.",
+        "explanation": "<code>Para compartir</code> (and <code>al centro</code>) tells the server the dishes are for the whole table."
+      },
+      {
+        "prompt": "Ayer por la noche ___ de tapas por el centro de Granada. (nosotros, ir — Indefinido)",
+        "solution": "fuimos",
+        "accepted": [
+          "fuimos"
+        ],
+        "hint": "Closed past marker <code>ayer</code> requires the <code>Pretérito Indefinido</code> of <code>ir</code> (<code>nosotros</code>).",
+        "explanation": "In the <code>Pretérito Indefinido</code>, <code>ir</code> for <code>nosotros</code> is <code>fuimos</code>: <code>Ayer fuimos de tapas</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Can you serve it (masc. dish) to me to share in the middle?",
+        "solution": "¿Me lo pones para compartir al centro?",
+        "accepted": [
+          "¿Me lo pones para compartir al centro?",
+          "¿Me lo pones al centro para compartir?"
+        ],
+        "hint": "<code>¿Me lo pones</code> + <code>para compartir al centro?</code>",
+        "explanation": "Indirect pronoun <code>me</code> precedes direct pronoun <code>lo</code> right before <code>pones</code>."
+      },
+      {
+        "prompt": "Do you have a free table on the terrace, or shall we stay at the bar counter?",
+        "solution": "¿Tenéis una mesa libre en la terraza o nos quedamos en la barra?",
+        "accepted": [
+          "¿Tenéis una mesa libre en la terraza o nos quedamos en la barra?",
+          "¿Tenéis mesa libre en la terraza o nos quedamos en la barra?"
+        ],
+        "hint": "<code>¿Tenéis una mesa libre en la terraza</code> + <code>o nos quedamos en la barra?</code>",
+        "explanation": "Contrasting <code>en la mesa / en la terraza</code> with <code>en la barra</code> is essential Spanish bar etiquette."
+      },
+      {
+        "prompt": "In Granada, with every drink they serve a free tapa and olives.",
+        "solution": "En Granada con cada bebida ponen una tapa gratis y aceitunas.",
+        "accepted": [
+          "En Granada con cada bebida ponen una tapa gratis y aceitunas.",
+          "En Granada, con cada bebida te ponen una tapa gratis y aceitunas."
+        ],
+        "hint": "<code>En Granada con cada bebida</code> + <code>ponen una tapa gratis y aceitunas</code>.",
+        "explanation": "Using 3rd person plural <code>ponen</code> without a subject expresses impersonal 'they serve'."
+      },
+      {
+        "prompt": "The croquettes and patatas bravas — could you bring them to us in the middle, please?",
+        "solution": "Las croquetas y las patatas bravas, ¿nos las traes al centro, por favor?",
+        "accepted": [
+          "Las croquetas y las patatas bravas, ¿nos las traes al centro, por favor?",
+          "Las croquetas y las patatas bravas, ¿nos las pones al centro, por favor?"
+        ],
+        "hint": "Both dishes are feminine plural → pronoun <code>las</code>: <code>¿nos las traes al centro, por favor?</code>",
+        "explanation": "<code>Nos</code> (to us) + <code>las</code> (them, fem. pl.) directly before <code>traes</code>."
+      },
+      {
+        "prompt": "We have ordered a half-portion of ensaladilla rusa and a full portion of croquettes.",
+        "solution": "Hemos pedido una media ración de ensaladilla rusa y una ración de croquetas.",
+        "accepted": [
+          "Hemos pedido una media ración de ensaladilla rusa y una ración de croquetas.",
+          "Hemos pedido media ración de ensaladilla rusa y una ración de croquetas."
+        ],
+        "hint": "<code>Hemos pedido</code> + <code>una media ración de ensaladilla rusa</code> + <code>y una ración de croquetas</code>.",
+        "explanation": "<code>Pretérito Perfecto</code> (<code>hemos pedido</code>) + accurate Spanish portion sizes."
+      },
+      {
+        "prompt": "Yesterday we went for tapas with friends and the waiter was very friendly.",
+        "solution": "Ayer fuimos de tapas con amigos y el camarero fue muy amable.",
+        "accepted": [
+          "Ayer fuimos de tapas con amigos y el camarero fue muy amable.",
+          "Ayer fuimos de tapas con unos amigos y el camarero era muy amable."
+        ],
+        "hint": "<code>Ayer fuimos de tapas con amigos</code> + <code>y el camarero fue muy amable</code>.",
+        "explanation": "With <code>ayer</code>, use the <code>Pretérito Indefinido</code>: <code>fuimos de tapas</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Tapas Bar Etiquette & Portion Sizes",
+      "items": [
+        {
+          "term": "en la barra / en la mesa / en la terraza",
+          "meaning": "at the bar counter / at a table / on the terrace"
+        },
+        {
+          "term": "tapa → media ración → ración",
+          "meaning": "small bite → half-portion → full sharing plate"
+        },
+        {
+          "term": "para compartir / al centro",
+          "meaning": "to share / in the middle of the table"
+        },
+        {
+          "term": "ir de tapas / tapear",
+          "meaning": "to go tapas hopping"
+        },
+        {
+          "term": "patatas bravas · croquetas · ensaladilla rusa",
+          "meaning": "three iconic Spanish tapas classics"
+        },
+        {
+          "term": "con cada bebida entra una tapa gratis",
+          "meaning": "Granada's complimentary tapa tradition"
+        }
+      ]
+    },
+    {
+      "title": "Direct & Indirect Pronouns with Dishes",
+      "items": [
+        {
+          "term": "lo (el plato, el queso)",
+          "meaning": "it (masc. singular)"
+        },
+        {
+          "term": "la (la ración, la ensaladilla)",
+          "meaning": "it (fem. singular)"
+        },
+        {
+          "term": "los (los pimientos, los calamares)",
+          "meaning": "them (masc. plural)"
+        },
+        {
+          "term": "las (las croquetas, las patatas bravas)",
+          "meaning": "them (fem. plural)"
+        },
+        {
+          "term": "¿Me lo pones…? / ¿Nos las traes…?",
+          "meaning": "indirect (me/nos) ALWAYS precedes direct (lo/la/los/las)!"
+        },
+        {
+          "term": "ayer fuimos de tapas (Indefinido)",
+          "meaning": "yesterday we went for tapas"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which option CORRECTLY replaces 'las patatas bravas' in 'Could you bring them to us in the middle?'?",
+      "options": [
+        "¿Las nos traes al centro?",
+        "¿Nos las traes al centro?",
+        "¿Nos los traes al centro?",
+        "¿Me la traes al centro?"
+      ],
+      "answer": 1,
+      "why": "The indirect pronoun (<code>nos</code>) always goes BEFORE the direct pronoun (<code>las</code>, matching feminine plural <code>las patatas bravas</code>): <code>¿Nos las traes al centro?</code>"
+    },
+    {
+      "prompt": "There are two of you at a tapas bar and you want to sample several dishes without over-ordering. Which portion size fits best?",
+      "options": [
+        "una botella",
+        "una media ración",
+        "una barra",
+        "una bebida"
+      ],
+      "answer": 1,
+      "why": "<code>Una media ración</code> (half-portion) is designed for two diners sharing several plates."
+    },
+    {
+      "prompt": "What does 'Todo al centro, para compartir' mean?",
+      "options": [
+        "Bring everyone an individual plate in the centre of the room",
+        "Place all dishes in the middle of the table so the group can share",
+        "Pack all the tapas to go",
+        "Bring the bill right after the first dish"
+      ],
+      "answer": 1,
+      "why": "<code>Al centro, para compartir</code> tells the waiter everyone will share from communal plates in the middle."
+    },
+    {
+      "prompt": "What makes Granada's tapas culture unique in Spain?",
+      "options": [
+        "Tapas are only sold at breakfast",
+        "You can only order on outdoor terraces",
+        "Every drink traditionally includes a complimentary tapa",
+        "Half-portions do not exist in Granada"
+      ],
+      "answer": 2,
+      "why": "Granada is famous across Spain because every drink (<code>cada bebida</code>) comes with a free <code>tapa</code>."
+    },
+    {
+      "prompt": "Replace 'el queso manchego' with the right pronoun: '¿Me ___ pones con un poco de pan?'",
+      "options": [
+        "la",
+        "los",
+        "las",
+        "lo"
+      ],
+      "answer": 3,
+      "why": "<code>El queso manchego</code> is masculine singular → direct object pronoun <code>lo</code>: <code>¿Me lo pones…?</code>"
+    },
+    {
+      "prompt": "Why do Spaniards often prefer eating 'en la barra' rather than 'en la terraza'?",
+      "options": [
+        "Drinks are not served on the terrace",
+        "The bar counter is quicker, livelier, and avoids any terrace surcharge",
+        "Croquettes are forbidden inside the bar",
+        "Only large groups may stand at the bar counter"
+      ],
+      "answer": 1,
+      "why": "<code>En la barra</code> is the beating heart of a Spanish bar: quick service, lively atmosphere, and no <code>suplemento de terraza</code>."
+    }
+  ],
+  "mission": {
+    "title": "Tapas Night on Calle Navas (Granada)",
+    "prompt": "<p>Write a lively 6–8 line dialogue set in a Granada tapas bar between you, a friend, and the waiter:</p><ol><li><strong>Seating choice:</strong> ask whether there is a free table <code>en la terraza</code> or whether to stay <code>en la barra</code>.</li><li><strong>Ordering drinks & plates:</strong> order drinks (<code>bebida</code>), ask about the free <code>tapa</code>, and order a <code>media ración</code> and a <code>ración</code> (e.g., <code>patatas bravas, croquetas, ensaladilla rusa</code>) <code>para compartir al centro</code>.</li><li><strong>A2 pronouns & past tense:</strong> use at least two <code>me/nos + lo/la/los/las</code> combinations (e.g., <code>¿Me lo pones para compartir?</code>, <code>¿Nos las traes al centro?</code>) and mention last night's tapas crawl in the <code>Pretérito Indefinido</code>.</li></ol>",
+    "criteria": [
+      "Used authentic tapas bar etiquette ('en la barra / mesa / terraza', 'tapa / media ración / ración', 'para compartir / al centro').",
+      "Correctly used at least two 'me/nos + lo/la/los/las' pronoun combinations matching dish gender and number.",
+      "Highlighted Granada's complimentary tapa tradition and classic dishes (patatas bravas, croquetas, ensaladilla rusa, aceitunas).",
+      "Used the 'Pretérito Indefinido' accurately to mention a past outing ('Ayer fuimos de tapas…')."
+    ]
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 65,
+  "objectives": [
+    "Navigate Spain's digital e-government ecosystem: <code>Certificado Digital (FNMT)</code>, <code>Cl@ve PIN / Permanente</code>, <code>Sede Electrónica</code>, identity verification (<code>acreditar la identidad</code>), and online filings (<code>solicitud telemática</code>).",
+    "Use purpose and time clauses with the <strong>Presente de Subjuntivo</strong> accurately: <code>para que + Subjuntivo</code> (different subjects) and <code>antes de que + Subjuntivo</code> (always subjunctive!).",
+    "Follow step-by-step digital instructions and ask for help smoothly at a registration office or helpdesk in Valencia."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Digital Spain: Certificado Digital (FNMT), Cl@ve & Sede Electrónica",
+      "notes": [
+        "In Spain, most public services—from address certificates and <code>Seguridad Social</code> records to tax returns and <code>DGT</code> fines—can be completed in five minutes from home through each agency's <code>Sede Electrónica</code> (official e-government portal), with no lines or paper forms.",
+        "<strong>1. Certificado Digital (FNMT):</strong> a digital credential installed in your computer or phone browser. Getting it takes three steps: request a code on the <code>FNMT</code> (<code>Fábrica Nacional de Moneda y Timbre</code>) site, go in person to <code>acreditar la identidad</code> (verify your identity with your NIE/TIE at city hall, the tax office, or a <code>PROP</code> office in Valencia), and <code>descargar e instalar</code> the certificate on the exact same device.",
+        "<strong>2. Sistema Cl@ve:</strong> Spain's national login system for apps and web portals. It comes in two modes: <code>Cl@ve PIN / Cl@ve Móvil</code> (a one-time code in the <code>Cl@ve</code> app for quick logins) and <code>Cl@ve Permanente</code> (your own password + SMS code, ideal for regular procedures).",
+        "After every submission via <code>Sede Electrónica</code>, always download and save your <code>justificante de registro</code> (a timestamped PDF with a <code>CSV</code> verification code)—it is your legal proof that you submitted your <code>solicitud telemática</code> on time."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Tool (ES)",
+            "How It Works",
+            "Best Used For"
+          ],
+          "rows": [
+            [
+              "Certificado Digital (FNMT)",
+              "Browser-installed file + one-time in-person ID check",
+              "Full access to every Sede Electrónica, signing PDFs (AutoFirma), Hacienda, Extranjería."
+            ],
+            [
+              "Cl@ve Móvil / Cl@ve PIN",
+              "One-time code inside the Cl@ve mobile app",
+              "Fast mobile logins to miDGT, Carpeta Ciudadana, Seguridad Social."
+            ],
+            [
+              "Cl@ve Permanente",
+              "Personal password + SMS confirmation",
+              "Frequent portal access across multiple devices without moving a certificate file."
+            ],
+            [
+              "Sede Electrónica + CSV",
+              "Official agency portal + document authenticity code",
+              "Filing online applications (solicitud telemática) and downloading receipts 24/7."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con el Certificado Digital puedes descargar tu volante de empadronamiento en la Sede Electrónica.",
+          "With your digital certificate you can download your registration slip on the Sede Electrónica.",
+          "",
+          "/kon el θeɾtifiˈkaðo ðixiˈtal ˈpweðes deskaɾˈɣaɾ tu βoˈlante ðe empaðɾonaˈmjento en la ˈseðe eleɣˈtɾonika/"
+        ],
+        [
+          "He pedido cita en la oficina PROP de Valencia para acreditar mi identidad con el NIE.",
+          "I booked an appointment at Valencia's PROP office to verify my identity with my NIE.",
+          "",
+          "/ˈe peˈðiðo ˈθita en la ofiˈθina ˈpɾop de βaˈlenθja ˈpaɾa akɾeðiˈtaɾ mi iðentiˈðað kon el ˈnje/"
+        ],
+        [
+          "Después de presentar la solicitud telemática, guarda siempre el justificante en PDF.",
+          "After submitting the online application, always save the PDF filing receipt.",
+          "",
+          "/desˈpwes ðe pɾesenˈtaɾ la soliθiˈtuð teleˈmatika ˈɣwaɾða ˈsjempɾe el xustifiˈkante em pe ðe ˈefe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Valencia Tip: PROP Offices & 'Mi Carpeta Ciudadana'",
+        "body": "In the Valencian Community, regional <code>PROP</code> offices and municipal offices make in-person <code>FNMT</code> and <code>Cl@ve</code> verification fast and easy. Once active, install the <code>Mi Carpeta Ciudadana</code> app to see all your official Spanish records in one place!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Spain's e-government workflow: from one-time ID verification to filing procedures online.",
+        "altText": "Illustration for Cl@ve and Certificado Digital e-government tools in Valencia"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Purpose & Step-by-Step Timing: Para que + Subjuntivo · Antes de que + Subjuntivo",
+      "notes": [
+        "When giving or following step-by-step digital instructions, two B1 connectors do the heavy lifting: <strong>purpose</strong> (<code>para / para que</code>) and <strong>before-time clauses</strong> (<code>antes de / antes de que</code>).",
+        "<strong>1. Purpose:</strong> with the <em>same subject</em>, use <code>para + infinitivo</code> (<code>Entro en la web <strong>para descargar</strong> el justificante</code>). With <em>two different subjects</em> (you do something so another person or the system does something), use <mark><code>para que + Presente de Subjuntivo</code></mark>: <code>Te envío el código <strong>para que actives</strong> Cl@ve</code>.",
+        "<strong>2. Before an action happens:</strong> with the <em>same subject</em>, use <code>antes de + infinitivo</code> (<code>Haz una copia de seguridad <strong>antes de cambiar</strong> de ordenador</code>). Whenever you use <mark><code>antes de que</code></mark> (usually with a different subject), it <strong>ALWAYS requires the Subjunctive</strong>: <code>Guarda el archivo <strong>antes de que caduque</strong> el enlace</code> ('Save the file before the link expires').",
+        "Watch the <code>-car</code> spelling change in the subjunctive: <code>caducar → caduque</code> ('to expire'), <code>verificar → verifique</code> ('to verify'), <code>autenticar → autentique</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Connector",
+            "Verb Form",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "para + infinitivo",
+              "Infinitive (same subject)",
+              "Necesito el código para descargar el certificado.",
+              "I need the code to download the certificate."
+            ],
+            [
+              "para que + Subjuntivo",
+              "Subjunctive (different subjects)",
+              "Muestro mi TIE para que acrediten mi identidad.",
+              "I show my TIE so they can verify my identity."
+            ],
+            [
+              "antes de + infinitivo",
+              "Infinitive (same subject)",
+              "Revisa los datos antes de enviar la solicitud.",
+              "Review your details before submitting the application."
+            ],
+            [
+              "antes de que + Subjuntivo",
+              "ALWAYS Subjunctive!",
+              "Descarga el certificado antes de que caduque el código.",
+              "Download the certificate before the code expires."
+            ],
+            [
+              "en cuanto / cuando + Subjuntivo",
+              "Subjunctive for future events",
+              "En cuanto recibas el SMS, confirma el acceso.",
+              "As soon as you receive the SMS, confirm access."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tienes que usar el mismo navegador para que el sistema reconozca tu código de solicitud.",
+          "You need to use the same browser so the system recognizes your request code.",
+          "",
+          "/ˈtjenes ke uˈsaɾ el ˈmizmo naβeɣaˈðoɾ ˈpaɾa ke el sisˈtema rekoˈnoθka tu ˈkoðiɣo ðe soliθiˈtuð/"
+        ],
+        [
+          "Renueva tu Certificado Digital antes de que caduque para no perder el acceso telemático.",
+          "Renew your digital certificate before it expires so you don't lose online access.",
+          "",
+          "/reˈnweβa tu θeɾtifiˈkaðo ðixiˈtal ˈantes ðe ke kaˈðuke ˈpaɾa ˈno peɾˈðeɾ el aɣˈθeso teleˈmatiko/"
+        ],
+        [
+          "Presenta la solicitud hoy antes de que se cierre el plazo en la Sede Electrónica.",
+          "Submit the application today before the deadline closes on the Sede Electrónica.",
+          "",
+          "/pɾeˈsenta la soliθiˈtuð ˈoj ˈantes ðe ke se ˈθjere el ˈplaθo en la ˈseðe eleɣˈtɾonika/"
+        ],
+        [
+          "Te paso la guía paso a paso para que puedas instalar AutoFirma sin problemas.",
+          "I'm sending you the step-by-step guide so you can install AutoFirma smoothly.",
+          "",
+          "/te ˈpaso la ˈɣia ˈpaso a ˈpaso ˈpaɾa ke ˈpweðas instaˈlaɾ awtoˈfiɾma sim pɾoˈβlemas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Golden Rule: 'para que' & 'antes de que' = 100% Subjunctive!",
+        "body": "Spanish <strong>NEVER</strong> uses the indicative after <code>para que</code> or <code>antes de que</code>! Quick test: if you see <code>que</code> after <code>para</code> or <code>antes de</code>, trigger the subjunctive right away (<code>caduque, funcione, recibas, acrediten</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essential E-Government Terms in Spain",
+      "notes": [
+        "These 12 terms appear across every Spanish government website—from <code>Agencia Tributaria</code> to Valencia's city hall portal.",
+        "Listen for Peninsular <code>/θ/</code> in <code>certificado, solicitud, plazo</code> and crisp stress on <code>telemática, electrónica, código</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el certificado digital",
+              "digital certificate (electronic ID)",
+              "noun (m.)",
+              "/el θeɾtifiˈkaðo ðixiˈtal/",
+              "Con el certificado digital firmo trámites desde casa."
+            ],
+            [
+              "Cl@ve PIN / Permanente",
+              "Spanish national e-login system",
+              "proper noun",
+              "/ˈklaβe ˈpim peɾmaˈnente/",
+              "Prefiero entrar con Cl@ve Permanente desde el móvil."
+            ],
+            [
+              "la Sede Electrónica",
+              "official online public portal",
+              "noun (f.)",
+              "/la ˈseðe eleɣˈtɾonika/",
+              "El trámite se realiza en la Sede Electrónica municipal."
+            ],
+            [
+              "acreditar la identidad",
+              "to verify one's identity (in person)",
+              "verb phrase",
+              "/akɾeðiˈtaɾ la iðentiˈðað/",
+              "Hay que ir a una oficina para acreditar la identidad."
+            ],
+            [
+              "la solicitud telemática",
+              "online / electronic application",
+              "noun (f.)",
+              "/la soliθiˈtuð teleˈmatika/",
+              "Ya he enviado mi solicitud telemática de beca."
+            ],
+            [
+              "descargar el justificante",
+              "to download the filing receipt",
+              "verb phrase",
+              "/deskaɾˈɣaɾ el xustifiˈkante/",
+              "No cierres la ventana antes de descargar el justificante."
+            ],
+            [
+              "el código de solicitud",
+              "application / request code (FNMT)",
+              "noun (m.)",
+              "/el ˈkoðiɣo ðe soliθiˈtuð/",
+              "La funcionaria me pidió el código de solicitud de FNMT."
+            ],
+            [
+              "la firma electrónica",
+              "electronic signature",
+              "noun (f.)",
+              "/la ˈfiɾma eleɣˈtɾonika/",
+              "El documento requiere firma electrónica con AutoFirma."
+            ],
+            [
+              "caducar",
+              "to expire",
+              "verb (-ar)",
+              "/kaðuˈkaɾ/",
+              "Renuévalo antes de que caduque el certificado."
+            ],
+            [
+              "el plazo",
+              "deadline, filing window",
+              "noun (m.)",
+              "/el ˈplaθo/",
+              "El plazo de presentación termina el viernes."
+            ],
+            [
+              "adjuntar un archivo",
+              "to attach a file",
+              "verb phrase",
+              "/aðxunˈtaɾ un aɾˈtʃiβo/",
+              "Tienes que adjuntar un archivo en formato PDF."
+            ],
+            [
+              "la copia de seguridad",
+              "backup copy",
+              "noun (f.)",
+              "/la ˈkopja ðe seɣuɾiˈðað/",
+              "Haz una copia de seguridad del certificado con contraseña."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Exporta una copia de seguridad con contraseña para que puedas instalar el certificado en otro portátil.",
+          "Export a password-protected backup so you can install the certificate on another laptop.",
+          "",
+          "/eɣsˈpoɾta ˈuna ˈkopja ðe seɣuɾiˈðað koŋ kontɾaˈseɲa ˈpaɾa ke ˈpweðas instaˈlaɾ el θeɾtifiˈkaðo en ˈotɾo poɾˈtatil/"
+        ],
+        [
+          "Antes de que se cierre la sesión, descarga el justificante con su código de verificación.",
+          "Before the session times out, download the receipt with its verification code.",
+          "",
+          "/ˈantes ðe ke se ˈθjere la seˈsjon desˈkaɾɣa el xustifiˈkante kon su ˈkoðiɣo ðe βeɾifikaˈθjon/"
+        ],
+        [
+          "Tienes que adjuntar el PDF firmado con firma electrónica antes de finalizar el envío.",
+          "You need to attach the electronically signed PDF before finalizing your submission.",
+          "",
+          "/ˈtjenes ke aðxunˈtaɾ el pe ðe ˈefe fiɾˈmaðo koɱ ˈfiɾma eleɣˈtɾonika ˈantes ðe finaliˈθaɾ el emˈbio/"
+        ],
+        [
+          "En cuanto acredites tu identidad en el ayuntamiento, recibirás un correo de la FNMT.",
+          "As soon as you verify your identity at city hall, you will receive an email from the FNMT.",
+          "",
+          "/eŋ ˈkwanto akɾeˈðites tu iðentiˈðað en el ajuntaˈmjento reθiβiˈɾas uŋ koˈreo ðe la ˈefe ˈene ˈeme ˈte/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch Your Browser When Requesting FNMT!",
+        "body": "If you generate your <code>código de solicitud</code> in Chrome on your home laptop, you MUST <strong>download the finished certificate</strong> after your office visit <em>in the exact same browser on the exact same computer</em> (without clearing cookies or running major OS updates in between)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Activating Certificado Digital & Cl@ve at Valencia's PROP Office",
+      "notes": [
+        "Sofía visits a <code>PROP</code> public service office in Valencia to verify her identity for her <code>Certificado Digital (FNMT)</code> and activate <code>Cl@ve Permanente</code> in the same appointment."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Buenos días. Vengo con cita previa para acreditar mi identidad y activar tanto el Certificado Digital de la FNMT como Cl@ve.",
+          "translation": "Good morning. I have an appointment to verify my identity and activate both the FNMT Digital Certificate and Cl@ve.",
+          "note": "Key collocation: <code>acreditar la identidad</code> + <code>tanto… como…</code> ('both… and…')."
+        },
+        {
+          "speaker": "Funcionario",
+          "target": "Buenos días. Muy bien, déjeme su TIE y el código de solicitud que recibió por correo para que verifique sus datos.",
+          "translation": "Good morning. Great, let me see your TIE and the request code you received by email so I can verify your details.",
+          "note": "<code>Para que verifique</code> (subjunctive of <code>verificar</code>, <code>c → qu</code>!)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Aquí tiene ambos. ¿Puedo descargar el certificado hoy mismo desde casa en la Sede Electrónica?",
+          "translation": "Here are both. Can I download the certificate today from home on the Sede Electrónica?",
+          "note": "<code>Descargar el certificado</code> + <code>Sede Electrónica</code>."
+        },
+        {
+          "speaker": "Funcionario",
+          "target": "Sí, en una hora le llegará el enlace. Recuerde descargarlo desde el mismo ordenador antes de que caduque el código.",
+          "translation": "Yes, the link will arrive within an hour. Remember to download it from the same computer before the code expires.",
+          "note": "<code>Antes de que caduque</code> — always <code>Subjuntivo</code> (<code>caducar → caduque</code>)!"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Estupendo. ¿Y también me podría dar de alta en Cl@ve Permanente para que pueda usar la aplicación en el móvil?",
+          "translation": "Wonderful. And could you also enroll me in Cl@ve Permanente so I can use the app on my phone?",
+          "note": "<code>Dar de alta</code> ('to register / enroll in a system') + <code>para que pueda</code>."
+        },
+        {
+          "speaker": "Funcionario",
+          "target": "Claro que sí. Ahora le llega un SMS con un código de activación; fírmeme este documento para que quede registrado en el sistema.",
+          "translation": "Of course. You'll receive an SMS with an activation code now; please sign this form for me so it's registered in the system.",
+          "note": "<code>Para que quede registrado</code> (subjunctive of <code>quedar</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Muchísimas gracias! Así podré presentar cualquier solicitud telemática y descargar mis justificantes sin perder toda la mañana.",
+          "translation": "Thank you so much! Now I'll be able to submit any online application and download my receipts without losing a whole morning.",
+          "note": "Natural B1 wrap-up using <code>solicitud telemática</code> and <code>justificantes</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Life Before and After 'Certificado Digital' in Spain",
+        "body": "Expats in Spain joke that life splits into 'before' and 'after' getting a <code>Certificado Digital</code>: once installed in your browser, you can pull your <code>vida laboral</code>, download council certificates, file <code>Extranjería</code> updates, and check tax notifications in one click!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el certificado digital",
+      "Cl@ve PIN",
+      "Cl@ve Permanente",
+      "la Sede Electrónica",
+      "acreditar la identidad",
+      "la solicitud telemática",
+      "descargar el justificante",
+      "el código de solicitud",
+      "la firma electrónica",
+      "caducar",
+      "adjuntar un archivo",
+      "la copia de seguridad"
+    ],
+    "gaps": [
+      {
+        "prompt": "Descarga el certificado hoy mismo antes de que ___ el enlace de la FNMT. (caducar)",
+        "solution": "caduque",
+        "accepted": [
+          "caduque"
+        ],
+        "hint": "<code>Antes de que</code> always requires <code>Subjuntivo</code>! Watch the spelling shift <code>c → qu</code> before <code>e</code>.",
+        "explanation": "<code>Caducar</code> in 3rd-person singular <code>Presente de Subjuntivo</code> is spelled <code>caduque</code>."
+      },
+      {
+        "prompt": "Te envío el código de verificación para que ___ activar Cl@ve Permanente en tu móvil. (poder, tú)",
+        "solution": "puedas",
+        "accepted": [
+          "puedas"
+        ],
+        "hint": "Different subjects (<code>yo → tú</code>) after <code>para que</code> → <code>Subjuntivo</code> of <code>poder</code> (o→ue).",
+        "explanation": "<code>Para que</code> always takes the subjunctive: <code>poder → puedas</code>."
+      },
+      {
+        "prompt": "Revisa bien todos los datos del formulario antes de ___ la solicitud telemática. (enviar — same subject!)",
+        "solution": "enviar",
+        "accepted": [
+          "enviar"
+        ],
+        "hint": "Same subject (<code>tú</code>) and no <code>que</code> → <code>antes de + infinitivo</code>!",
+        "explanation": "Without <code>que</code>, <code>antes de</code> takes a plain infinitive: <code>antes de enviar</code>."
+      },
+      {
+        "prompt": "Hay que ir a una oficina con el TIE para ___ la identidad y completar el alta. (verify identity)",
+        "solution": "acreditar",
+        "accepted": [
+          "acreditar"
+        ],
+        "hint": "Official Spanish verb used in 'to verify one's identity' (<code>… la identidad</code>).",
+        "explanation": "<code>Acreditar la identidad</code> is the standard phrase for in-person ID verification."
+      },
+      {
+        "prompt": "Adjunta el archivo PDF antes de que se ___ el plazo en la Sede Electrónica. (cerrar)",
+        "solution": "cierre",
+        "accepted": [
+          "cierre"
+        ],
+        "hint": "<code>Antes de que + Subjuntivo</code> of <code>cerrar</code> (stem change e→ie).",
+        "explanation": "<code>Cerrar</code> shifts <code>e → ie</code>: <code>antes de que se cierre el plazo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Download the certificate before the code expires.",
+        "solution": "Descarga el certificado antes de que caduque el código.",
+        "accepted": [
+          "Descarga el certificado antes de que caduque el código.",
+          "Descargue el certificado antes de que caduque el código."
+        ],
+        "hint": "<code>Descarga el certificado</code> + <code>antes de que caduque el código</code>.",
+        "explanation": "<code>Antes de que</code> always triggers the subjunctive (<code>caducar → caduque</code>)."
+      },
+      {
+        "prompt": "I show my TIE so they can verify my identity.",
+        "solution": "Muestro mi TIE para que acrediten mi identidad.",
+        "accepted": [
+          "Muestro mi TIE para que acrediten mi identidad.",
+          "Enseño mi TIE para que acrediten mi identidad."
+        ],
+        "hint": "<code>Muestro mi TIE</code> + <code>para que acrediten mi identidad</code>.",
+        "explanation": "Different subjects (<code>yo → ellos</code>) require <code>para que + Subjuntivo</code> (<code>acrediten</code>)."
+      },
+      {
+        "prompt": "Don't forget to download the receipt after submitting the online application.",
+        "solution": "No olvides descargar el justificante después de presentar la solicitud telemática.",
+        "accepted": [
+          "No olvides descargar el justificante después de presentar la solicitud telemática.",
+          "No te olvides de descargar el justificante después de presentar la solicitud telemática."
+        ],
+        "hint": "<code>No olvides descargar el justificante</code> + <code>después de presentar la solicitud telemática</code>.",
+        "explanation": "After <code>después de</code> with the same subject, use the infinitive <code>presentar</code>."
+      },
+      {
+        "prompt": "Make a backup copy before changing computers.",
+        "solution": "Haz una copia de seguridad antes de cambiar de ordenador.",
+        "accepted": [
+          "Haz una copia de seguridad antes de cambiar de ordenador.",
+          "Haga una copia de seguridad antes de cambiar de ordenador."
+        ],
+        "hint": "Command of <code>hacer</code> = <code>haz</code> + <code>una copia de seguridad</code> + <code>antes de cambiar de ordenador</code>.",
+        "explanation": "Same subject → <code>antes de + infinitivo</code> (<code>antes de cambiar</code>)."
+      },
+      {
+        "prompt": "I am installing AutoFirma so the system accepts my electronic signature.",
+        "solution": "Instalo AutoFirma para que el sistema acepte mi firma electrónica.",
+        "accepted": [
+          "Instalo AutoFirma para que el sistema acepte mi firma electrónica.",
+          "Estoy instalando AutoFirma para que el sistema acepte mi firma electrónica."
+        ],
+        "hint": "<code>Instalo AutoFirma</code> + <code>para que el sistema acepte</code> + <code>mi firma electrónica</code>.",
+        "explanation": "Subject change (<code>yo → el sistema</code>) triggers <code>para que + Subjuntivo</code> (<code>acepte</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Grammar: Para que & Antes de que",
+      "items": [
+        {
+          "term": "para + infinitivo",
+          "meaning": "same subject: Entro para descargar el justificante"
+        },
+        {
+          "term": "para que + Subjuntivo",
+          "meaning": "different subjects (always Subj.): para que acrediten mi identidad"
+        },
+        {
+          "term": "antes de + infinitivo",
+          "meaning": "same subject: antes de enviar la solicitud"
+        },
+        {
+          "term": "antes de que + Subjuntivo",
+          "meaning": "ALWAYS Subjunctive: antes de que caduque / se cierre"
+        },
+        {
+          "term": "caducar → caduque · verificar → verifique",
+          "meaning": "-car → -que spelling shift in Subjuntivo"
+        }
+      ]
+    },
+    {
+      "title": "Spanish E-Government Vocabulary",
+      "items": [
+        {
+          "term": "Certificado Digital (FNMT) · firma electrónica",
+          "meaning": "digital certificate · electronic signature"
+        },
+        {
+          "term": "Cl@ve PIN / Móvil · Cl@ve Permanente",
+          "meaning": "one-time app code · permanent password + SMS"
+        },
+        {
+          "term": "la Sede Electrónica · solicitud telemática",
+          "meaning": "official online portal · online application"
+        },
+        {
+          "term": "acreditar la identidad · código de solicitud",
+          "meaning": "verify identity · FNMT request code"
+        },
+        {
+          "term": "descargar el justificante · copia de seguridad",
+          "meaning": "download filing receipt · backup copy"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct verb form: «Guarda una copia del certificado antes de que ___ el ordenador.»",
+      "options": [
+        "cambias",
+        "cambies",
+        "cambiar",
+        "cambiado"
+      ],
+      "answer": 1,
+      "why": "In Spanish, <code>antes de que</code> ALWAYS takes the <code>Subjuntivo</code>: <code>cambiar → cambies</code>."
+    },
+    {
+      "prompt": "Which sentence correctly contrasts «para + infinitivo» and «para que + Subjuntivo»?",
+      "options": [
+        "Voy a la oficina para que acreditar mi identidad.",
+        "Le doy mi NIE para acreditar ella mis datos.",
+        "Le doy mi NIE para que verifique mis datos.",
+        "Voy a la oficina para que yo acredite mi identidad."
+      ],
+      "answer": 2,
+      "why": "Two different subjects (<code>yo le doy → ella verifique</code>) require <code>para que + Subjuntivo</code>: <code>verifique</code> (<code>c → qu</code>)."
+    },
+    {
+      "prompt": "What is the most common mistake people make when obtaining a Certificado Digital (FNMT)?",
+      "options": [
+        "Downloading the finished certificate from a different computer or browser than the one used for the request.",
+        "Verifying their identity in person with a passport or TIE.",
+        "Saving a password-protected backup copy of the certificate.",
+        "Using the certificate to log into a Sede Electrónica."
+      ],
+      "answer": 0,
+      "why": "Requesting and downloading an <code>FNMT</code> certificate must be done in the same browser on the same device."
+    },
+    {
+      "prompt": "Choose the correct subjunctive spelling of «caducar»: «Renuévalo antes de que ___.»",
+      "options": [
+        "caduce",
+        "caduca",
+        "caduque",
+        "caducar"
+      ],
+      "answer": 2,
+      "why": "Verbs ending in <code>-car</code> change <code>c → qu</code> before <code>e</code>: <code>caducar → caduque</code>."
+    },
+    {
+      "prompt": "What is a «justificante de registro» on a Spanish Sede Electrónica?",
+      "options": [
+        "The Wi-Fi password inside city hall",
+        "An official PDF confirmation with a verification code proving your online application was filed",
+        "Your plastic TIE residency card",
+        "A mobile parking payment app"
+      ],
+      "answer": 1,
+      "why": "<code>El justificante</code> is your timestamped legal proof of submitting a <code>solicitud telemática</code>, complete with a <code>CSV</code> code."
+    }
+  ],
+  "mission": {
+    "title": "Step-by-Step Guide for a Friend: Getting Certificado Digital in Valencia",
+    "prompt": "<p>Your friend has just moved to Valencia and asks how to set up a <code>Certificado Digital (FNMT)</code> or <code>Cl@ve</code>. Write a clear, friendly mini-guide in Spanish (7–9 sentences):</p><ol><li>Walk through the 3 core steps (requesting the code, <code>acreditar la identidad</code>, downloading & making a <code>copia de seguridad</code>).</li><li>Use at least <strong>two <code>para que + Subjuntivo</code></strong> clauses and <strong>one <code>antes de que + Subjuntivo</code></strong> clause.</li><li>Explain how to file a <code>solicitud telemática</code> on a <code>Sede Electrónica</code> and why saving the <code>justificante</code> matters.</li></ol>",
+    "criteria": [
+      "Accurately uses at least two 'para que + Subjuntivo' clauses and one 'antes de que + Subjuntivo' clause.",
+      "Clearly distinguishes same-subject infinitives ('para / antes de + infinitivo') from subject-change subjunctives.",
+      "Naturally includes at least 6 e-government terms (Certificado Digital, Cl@ve, Sede Electrónica, acreditar la identidad, solicitud telemática, justificante, caducar)."
+    ]
+  }
+}

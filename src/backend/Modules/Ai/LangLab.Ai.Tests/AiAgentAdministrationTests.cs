@@ -1,14 +1,18 @@
+using LangLab.Ai.Contracts;
 using LangLab.Billing.Contracts;
-using LangLab.Ai.Application.Admin;
-using LangLab.Ai.Application.Gateway;
-using LangLab.Ai.Application.Prompts;
-using LangLab.Ai.Application.Safety;
-using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Application.Features.Admin;
+using LangLab.Ai.Application.Features.Gateway;
+using LangLab.Ai.Application.Common.Prompts;
+using LangLab.Ai.Application.Features.Safety;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
 using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Ai.Infrastructure.Providers;
+using LangLab.Ai.Infrastructure.Providers.AzureAi;
+using LangLab.Ai.Infrastructure.Providers.Ollama;
+using LangLab.Ai.Infrastructure.Providers.OpenAi;
 using LangLab.Ai.Infrastructure.Testing;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using Microsoft.EntityFrameworkCore;
@@ -67,7 +71,7 @@ public sealed class AiAgentAdministrationTests
         await AiAgentSeeder.SeedAsync(db);
 
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero));
-        var repo = new EfAdminAiRepository(db);
+        var repo = new AdminAiRepository(db);
         var renderer = new PromptTemplateRenderer();
         var createVersionCommand = new CreateVersionCommandHandler(repo, renderer, clock);
         var publishVersionCommand = new PublishVersionCommandHandler(repo, clock);
@@ -75,14 +79,17 @@ public sealed class AiAgentAdministrationTests
         var playgroundHandler = new EvaluateVersionCommandHandler(repo, new MockLlmProvider(), renderer, clock);
         var adminId = Guid.NewGuid();
 
-        // 1. Create draft v3 for translator
+        var initialTranslator = await db.AgentVersions.SingleAsync(a => a.AgentKey == AiAgentKeys.Translator && a.IsActive);
+        var initialVersion = initialTranslator.Version;
+
+        // 1. Create next draft version for translator
         var createOutcome = await createVersionCommand.HandleAsync(
             AiAgentKeys.Translator,
             new CreateAgentVersionRequest(
                 Provider: "AzureOpenAI",
                 Model: "gpt-4.1-mini",
-                PromptVersion: "translator-v3",
-                SchemaVersion: "1.0",
+                PromptVersion: $"translator-v{initialVersion + 1}",
+                SchemaVersion: "2.0",
                 SystemPromptTemplate: AiAgentSeeder.DefaultTranslatorSystemPromptTemplate,
                 EnabledToolsJson: """["lookup_language_grammar_rule"]""",
                 LanguageOverridesJson: """{"es":"Emphasize verb tense nuances."}""",
@@ -95,7 +102,7 @@ public sealed class AiAgentAdministrationTests
             adminId);
 
         var draft = Assert.IsType<AdminAgentVersionDto>(createOutcome.Value);
-        Assert.Equal(3, draft.Version);
+        Assert.Equal(initialVersion + 1, draft.Version);
         Assert.Equal("Draft", draft.Status);
         Assert.Equal("NotRun", draft.EvalStatus);
 
@@ -122,10 +129,10 @@ public sealed class AiAgentAdministrationTests
         Assert.True(published.IsActive);
         Assert.Equal("Published", published.Status);
 
-        // 5. Instant Rollback -> Restores v2
+        // 5. Instant Rollback -> Restores previous version
         var rollbackOutcome = await rollbackAgentCommand.HandleAsync(AiAgentKeys.Translator, null, adminId);
         var rolledBack = Assert.IsType<AdminAgentVersionDto>(rollbackOutcome.Value);
-        Assert.Equal(2, rolledBack.Version);
+        Assert.Equal(initialVersion, rolledBack.Version);
         Assert.True(rolledBack.IsActive);
         Assert.Equal("Published", rolledBack.Status);
     }
@@ -137,13 +144,13 @@ public sealed class AiAgentAdministrationTests
         await AiAgentSeeder.SeedAsync(db);
 
         var clock = new FixedClock(DateTimeOffset.UtcNow);
-        var adminHandler = new ToggleAgentCommandHandler(new EfAdminAiRepository(db));
+        var adminHandler = new ToggleAgentCommandHandler(new AdminAiRepository(db));
         var toggleOutcome = await adminHandler.HandleAsync(AiAgentKeys.Translator, isEnabled: false);
         var summary = Assert.IsType<AdminAiAgentSummaryDto>(toggleOutcome.Value);
         Assert.False(summary.IsEnabled);
 
         var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
-            new EfAiRepository(db),
+            new AiRepository(db),
             new MockLlmProvider(),
             new RuleBasedAiContentModerator(),
             new PromptTemplateRenderer(),
@@ -151,7 +158,7 @@ public sealed class AiAgentAdministrationTests
             clock,
             NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
-        var runOutcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var runOutcome = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             new AgentRunRequest(
                 Guid.NewGuid(),
                 AiAgentKeys.Translator,
@@ -175,7 +182,7 @@ public sealed class AiAgentAdministrationTests
 
         var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
         var clock = new FixedClock(now);
-        var repo = new EfAdminAiRepository(db);
+        var repo = new AdminAiRepository(db);
         var playground = new RunPlaygroundCommandHandler(repo, new MockLlmProvider(), new RuleBasedAiContentModerator(),
             new PromptTemplateRenderer(), new AiGatewayOptions { Provider = "Ollama", Ollama = new() { Model = "local-chat" } });
         var getUsageSummaryQuery = new GetUsageSummaryQueryHandler(repo, clock);
@@ -233,5 +240,124 @@ public sealed class AiAgentAdministrationTests
         var updatedReport = Assert.IsType<AdminAiSafetyReportDto>(updateOutcome.Value);
         Assert.Equal("Resolved", updatedReport.Status);
         Assert.Equal("Adjusted Spanish ser/estar rule.", updatedReport.ResolutionNote);
+    }
+
+    [Fact]
+    public async Task GetRuntimeConfig_ReturnsOnlyLiveDiscoveredProviderModels()
+    {
+        var options = Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
+        {
+            Provider = AiProviderNames.Ollama,
+            EmbeddingProvider = AiGatewayOptions.Disabled,
+            AllowRequestModelOverride = true,
+            Timeout = 180,
+            Ollama = new AiProviderOptions
+            {
+                Endpoint = "http://localhost:11434/v1",
+                Model = "langlab-chat"
+            },
+            OpenAI = new AiProviderOptions
+            {
+                Endpoint = "https://api.openai.com/v1",
+                Model = "gpt-4.1-mini",
+                ApiKey = "sk-test-never-exposed"
+            }
+        });
+
+        using var ollamaHttp = new HttpClient(new StubJsonHandler("""
+            {"models":[{"name":"langlab-chat","size":4700000000,"details":{"parameter_size":"7B","quantization_level":"Q4_K_M"}},{"name":"custom-finetune:latest"}]}
+            """));
+        using var azureHttp = new HttpClient(new StubJsonHandler("{}"));
+        using var openAiHttp = new HttpClient(new StubJsonHandler("""
+            {"data":[{"id":"gpt-4.1-mini"},{"id":"whisper-1"}]}
+            """));
+
+        var resolver = new AiProviderStrategyResolver([
+            new OllamaAiProviderStrategy(ollamaHttp),
+            new AzureAiProviderStrategy(azureHttp),
+            new OpenAiProviderStrategy(openAiHttp)
+        ]);
+        var catalog = new AiRuntimeCatalog(options, resolver);
+        var handler = new GetRuntimeConfigQueryHandler(catalog);
+
+        var runtime = await handler.HandleAsync();
+
+        Assert.Equal(AiProviderNames.Ollama, runtime.ActiveProvider);
+        Assert.Equal("langlab-chat", runtime.DefaultModel);
+        Assert.True(runtime.AllowRequestModelOverride);
+        Assert.True(runtime.IsLocalInference);
+        Assert.Contains(runtime.Providers, p => p.Name == AiProviderNames.Ollama && p.IsActive && p.Reachable == true && p.CanManageModels);
+        Assert.Contains(runtime.Providers, p => p.Name == AiProviderNames.OpenAI && p.IsConfigured && p.Reachable == true);
+        Assert.DoesNotContain(runtime.Providers, p => p.Name == AiGatewayOptions.MockProvider);
+        Assert.DoesNotContain(runtime.Models, m => m.Provider == AiGatewayOptions.MockProvider);
+        Assert.Equal(3, runtime.Models.Count);
+        Assert.Contains(runtime.Models, m =>
+            m.Provider == AiProviderNames.Ollama
+            && m.Model == "langlab-chat"
+            && m.IsConfiguredDefault
+            && m.IsInstalledLocally
+            && m.SizeLabel == "4.4 GB"
+            && m.Details == "7B · Q4_K_M"
+            && !m.CanActivate
+            && !m.CanDelete);
+        Assert.Contains(runtime.Models, m =>
+            m.Provider == AiProviderNames.Ollama
+            && m.Model == "custom-finetune:latest"
+            && m.IsInstalledLocally
+            && m.CanActivate
+            && m.CanDelete);
+        Assert.Contains(runtime.Models, m =>
+            m.Provider == AiProviderNames.OpenAI
+            && m.Model == "gpt-4.1-mini"
+            && !m.IsConfiguredDefault);
+        Assert.DoesNotContain(runtime.Models, m => m.Model == "whisper-1");
+        Assert.True(OllamaAiProviderStrategy.TryBuildApiUri("http://localhost:11434/v1", OllamaAiProviderStrategy.TagsApiPath, out var tagsUri));
+        Assert.Equal("http://localhost:11434/api/tags", tagsUri.ToString());
+    }
+
+    [Fact]
+    public async Task Playground_ReturnsGatewayTimeout_WhenProviderTimesOut()
+    {
+        await using var db = CreateDb();
+        await AiAgentSeeder.SeedAsync(db);
+
+        var repo = new AdminAiRepository(db);
+        var failingProvider = new MockLlmProvider { FaultMode = MockLlmFaultMode.Timeout };
+        var handler = new RunPlaygroundCommandHandler(
+            repo,
+            failingProvider,
+            new RuleBasedAiContentModerator(),
+            new PromptTemplateRenderer(),
+            new AiGatewayOptions { Provider = "Ollama", Ollama = new() { Model = "qwen2.5:3b" } });
+
+        var failedOutcome = await handler.HandleAsync(
+            new PlaygroundRunRequest(
+                AgentKey: AiAgentKeys.Translator,
+                VersionId: null,
+                SystemPromptTemplate: null,
+                LanguageOverridesJson: null,
+                Model: "qwen2.5:3b",
+                Temperature: 0.2f,
+                MaxOutputTokens: 300,
+                TargetLanguage: "es",
+                TargetVariant: "es-ES",
+                InstructionLocale: "en",
+                LevelCode: "A1",
+                SampleInput: "Hello",
+                Provider: "Ollama"),
+            Guid.NewGuid());
+
+        var failure = Assert.IsType<DomainFailure>(failedOutcome.Value);
+        var unexpected = Assert.IsType<UnexpectedFailure>(failure.Value);
+        Assert.Equal(UpstreamErrorKind.GatewayTimeout, unexpected.Kind);
+    }
+
+    private sealed class StubJsonHandler(string json) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
+            });
     }
 }

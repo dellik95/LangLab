@@ -6,15 +6,6 @@ public static class AiSchema
     public const string MigrationsHistoryTable = "__EFMigrationsHistory";
 }
 
-public static class TranslationContentTypes
-{
-    public const string Word = "word";
-    public const string Phrase = "phrase";
-    public const string Sentence = "sentence";
-    public const string Block = "block";
-    public static IReadOnlyList<string> All { get; } = [Word, Phrase, Sentence, Block];
-}
-
 public static class AgentGenerationLimits
 {
     public const float MinTemperature = 0f;
@@ -49,6 +40,28 @@ public static class AiAgentKeys
     public const string StudyPlanner = "study-planner";
     public const string SpeakingCoach = "speaking-coach";
     public const string PlacementAssessor = "placement-assessor";
+    public const string CourseArchitect = "course_architect";
+    public const string LessonArchitect = "lesson_architect";
+}
+
+public static class AiStructuredOutputModes
+{
+    public const string NativeJsonSchema = "NativeJsonSchema";
+    public const string TypedResponse = "TypedResponse";
+    public const string JsonObject = "JsonObject";
+
+    public static IReadOnlyList<string> All { get; } = [NativeJsonSchema, TypedResponse, JsonObject];
+}
+
+public static class AiCourseArchitectLimits
+{
+    public const int MaxSourceChars = 40_000;
+    public const int MaxExistingHandbookChars = 4_000;
+    public const int OutlineMaxOutputTokens = 8_192;
+    public const int LessonMaxOutputTokens = 6_500;
+    public const float OutlineTemperature = 0.3f;
+    public const float LessonTemperature = 0.45f;
+    public const int OutlineMaxAttempts = 2;
 }
 
 public static class AiErrorCodes
@@ -76,10 +89,7 @@ public static class AiErrorCodes
     public const string ProviderRateLimited = "ai.provider_rate_limited";
     public const string ProviderUnavailable = "ai.provider_unavailable";
     public const string NonEuRegionRejected = "ai.non_eu_region_rejected";
-    public const string TranslationQuotaExceeded = "translation_quota_exceeded";
     public const string TranslationUnavailable = "translation_unavailable";
-    public const string TranslationProviderUnavailable = "translation_provider_unavailable";
-    public const string TranslationNotFound = "ai.translation_not_found";
     public const string ConversationNotFound = "ai.conversation_not_found";
     public const string ConversationForbidden = "ai.conversation_forbidden";
     public const string ConversationHistoryLimit = "ai.conversation_history_limit";
@@ -110,11 +120,48 @@ public static class AiErrorCodes
     public const string RollbackUnavailable = "ai.rollback_unavailable";
     public const string SafetyReportNotFound = "ai.safety_report_not_found";
     public const string InvalidLanguageOverrides = "ai.invalid_language_overrides";
+    public const string ModelValidationFailed = "ai.model_validation_failed";
+    public const string ModelNotFound = "ai.model_not_found";
+    public const string ModelInUse = "ai.model_in_use";
+    public const string ModelOperationFailed = "ai.model_operation_failed";
+    public const string ProviderNotConfigured = "ai.provider_not_configured";
+    public const string ProviderNotActive = "ai.provider_not_active";
+}
+
+public static class AiProviderNames
+{
+    public const string Ollama = "Ollama";
+    public const string AzureAI = "AzureAI";
+    public const string OpenAI = "OpenAI";
+}
+
+public static class AiProviderManagementModes
+{
+    public const string OllamaPull = "ollama_pull";
+    public const string AzureDeployment = "azure_deployment";
+}
+
+public static class AiModelKinds
+{
+    public const string Chat = "chat";
+    public const string Embedding = "embedding";
+}
+
+public static class AiModelManagementLimits
+{
+    public const int MinAzureSkuCapacity = 1;
+    public const int MaxAzureSkuCapacity = 10_000;
+    public const int DefaultAzureSkuCapacity = 10;
+    public const string DefaultAzureSkuName = "GlobalStandard";
+    public const string DefaultAzureModelFormat = "OpenAI";
+    public const int ModelOperationTimeoutMinutes = 15;
+
+    public static IReadOnlyList<string> AllowedAzureSkuNames { get; } =
+        [DefaultAzureSkuName, "DataZoneStandard", "Standard", "ProvisionedManaged"];
 }
 
 public static class AiLimits
 {
-    public const int TranslationPriceScale = 4;
     public const int GenerationPromptTokens = 1_200;
     public const int GenerationTokensPerExercise = 250;
     public const int GenerationMaxOutputTokens = 2_000;
@@ -137,9 +184,7 @@ public static class AiLimits
     public const int LevelCodeMaxLength = 16;
     public const int CurrencyMaxLength = 8;
     public const int ErrorCodeMaxLength = 64;
-    public const int TranslationTextMaxLength = 4000;
     public const int TranslationOutputMaxLength = 12000;
-    public const int TranslationContextMaxLength = 300;
     public const int TutorMessageMaxLength = 1200;
     public const int TutorTitleMaxLength = 160;
     public const int TutorModeMaxLength = 32;

@@ -1,23 +1,20 @@
-using LangLab.Content.Application.Vocabulary.LearningPaths;
-using LangLab.Content.Application.Vocabulary.Lexemes;
-using LangLab.Content.Application.Vocabulary.Lookup;
-using LangLab.Content.Application.Vocabulary.PersonalDictionary;
-using LangLab.Content.Application.Vocabulary.Reviews;
-using LangLab.Content.Application.Speech;
-using LangLab.Content.Application.AdminCourses;
-using LangLab.Content.Application.Catalog;
-using LangLab.Content.Application.Cms;
-using LangLab.Content.Application.Exercises;
-using LangLab.Content.Application.Gamification;
-using LangLab.Content.Application.Grammar;
-using LangLab.Content.Application.Languages;
-using LangLab.Content.Application.Mistakes;
-using LangLab.Content.Application.Placement;
-using LangLab.Content.Application.Progress;
-using LangLab.Content.Application.Leaderboards;
-using LangLab.Content.Application.Offline;
-using LangLab.Content.Application.Taxonomy;
-using LangLab.Content.Application.Teams;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Decks;
+using LangLab.Content.Application.Features.Learning.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Lexemes;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Lookup;
+using LangLab.Content.Application.Features.Learning.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Reviews;
+using LangLab.Content.Application.Features.Curriculum.AdminCourses;
+using LangLab.Content.Application.Features.Curriculum.Catalog;
+using LangLab.Content.Application.Features.Curriculum.Cms;
+using LangLab.Content.Application.Features.Learning.Exercises;
+using LangLab.Content.Application.Features.Learning.Gamification;
+using LangLab.Content.Application.Features.Curriculum.Grammar;
+using LangLab.Content.Application.Features.Curriculum.Languages;
+using LangLab.Content.Application.Features.Learning.Mistakes;
+using LangLab.Content.Application.Features.Learning.Progress;
+using LangLab.Content.Application.Features.Learning.Offline;
+using LangLab.Content.Application.Features.Curriculum.Taxonomy;
 using LangLab.Content.Domain.Normalization;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -27,10 +24,20 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddContentApplication(this IServiceCollection services)
     {
-        services.AddScoped<SpeechSynthesisService>();
         services.AddSingleton<ITextNormalizer, SpanishTextNormalizer>();
         services.AddSingleton<LanguageNormalizerRegistry>();
-        services.AddSingleton<ExerciseGradingService>();
+        services.AddSingleton<IExerciseGradingStrategy, MultipleChoiceGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, TrueFalseGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, ReadingComprehensionGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, FillInBlankGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, TranslationGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, DictationGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, ErrorCorrectionGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, WordOrderGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, MatchingGradingStrategy>();
+        services.AddSingleton<IExerciseGradingStrategy, ConjugationGradingStrategy>();
+        services.AddSingleton<ExerciseGradingService>(sp =>
+            new ExerciseGradingService(sp.GetServices<IExerciseGradingStrategy>()));
         services.AddScoped<TargetLanguageValidator>();
         services.AddScoped<SearchAdminCoursesQueryHandler>();
         services.AddScoped<GetAdminCourseQueryHandler>();
@@ -87,6 +94,13 @@ public static class DependencyInjection
         services.AddScoped<ImportStarterPackCommandHandler>();
         services.AddScoped<PatchWordCommandHandler>();
         services.AddScoped<DeleteWordCommandHandler>();
+        services.AddScoped<GetDecksQueryHandler>();
+        services.AddScoped<CreateDeckCommandHandler>();
+        services.AddScoped<UpdateDeckCommandHandler>();
+        services.AddScoped<DeleteDeckCommandHandler>();
+        services.AddScoped<AddWordsToDeckCommandHandler>();
+        services.AddScoped<RemoveWordFromDeckCommandHandler>();
+        services.AddScoped<AutoOrganizeDecksCommandHandler>();
         services.AddScoped<GetDueReviewsQueryHandler>();
         services.AddScoped<RateCardCommandHandler>();
         services.AddScoped<CompleteSrsSessionCommandHandler>();
@@ -105,10 +119,6 @@ public static class DependencyInjection
         services.AddScoped<RefreshDailyChallengesCommandHandler>();
         services.AddScoped<GetRewardRulesQueryHandler>();
         services.AddScoped<CreateRewardRuleVersionCommandHandler>();
-        services.AddScoped<StartOrResumePlacementAttemptCommandHandler>();
-        services.AddScoped<SubmitPlacementAnswerCommandHandler>();
-        services.AddScoped<FinishPlacementAttemptCommandHandler>();
-        services.AddScoped<GetLatestPlacementAttemptQueryHandler>();
         services.AddScoped<ReorderLessonsCommandHandler>();
         services.AddScoped<MoveLessonCommandHandler>();
         services.AddScoped<GetLessonDetailQueryHandler>();
@@ -128,6 +138,7 @@ public static class DependencyInjection
         services.AddScoped<ImportCoursePackageCommandHandler>();
         services.AddScoped<ListContentImportJobsQueryHandler>();
         services.AddScoped<ReportLessonIssueCommandHandler>();
+        services.AddScoped<UploadIssueScreenshotCommandHandler>();
         services.AddScoped<QueryIssuesQueryHandler>();
         services.AddScoped<UpdateIssueStatusCommandHandler>();
         services.AddScoped<GetHealthSummaryQueryHandler>();
@@ -150,19 +161,6 @@ public static class DependencyInjection
         services.AddScoped<SearchCoursesQueryHandler>();
         services.AddScoped<GetTranslationsQueryHandler>();
         services.AddScoped<UpsertTranslationCommandHandler>();
-        services.AddScoped<ListMyTeamsQueryHandler>();
-        services.AddScoped<TeamWriteAccess>();
-        services.AddScoped<CreateTeamCommandHandler>();
-        services.AddScoped<CreateInviteCommandHandler>();
-        services.AddScoped<AcceptInviteCommandHandler>();
-        services.AddScoped<RemoveMemberCommandHandler>();
-        services.AddScoped<AssignCourseCommandHandler>();
-        services.AddScoped<GetTeamProgressQueryHandler>();
-        services.AddScoped<GetLeaderboardPreferenceQueryHandler>();
-        services.AddScoped<UpdatePreferenceCommandHandler>();
-        services.AddScoped<GetLeaderboardQueryHandler>();
-        services.AddScoped<ListTeamChallengesQueryHandler>();
-        services.AddScoped<CreateTeamChallengeCommandHandler>();
         services.AddScoped<GetCourseManifestQueryHandler>();
         services.AddScoped<SyncActionsCommandHandler>();
         return services;

@@ -7,75 +7,109 @@
   backLinkTo="/app"
   [backLinkLabel]="'nav.dashboard' | t"
 >
+  <!-- Domain-Grouped Admin Sidebar Navigation (9 focused items across 4 domains) -->
   <ng-container sidebarNav>
-    <ll-link to="/admin" variant="sidebar" [exact]="true">
-      <ll-icon name="home" [size]="18" />
-      <span>{{ 'nav.adminOverview' | t }}</span>
-    </ll-link>
-
-    @if (sessionStore.canViewSupport()) {
-      <ll-link to="/admin/users" variant="sidebar">
-        <ll-icon name="users" [size]="18" />
-        <span>{{ 'nav.adminUsers' | t }}</span>
+    <!-- Group 1: Overview & Analytics -->
+    <div class="space-y-1">
+      <p class="px-3 pb-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[var(--color-text-secondary)]">
+        {{ 'nav.adminSectionInsights' | t }}
+      </p>
+      <ll-link to="/admin" variant="sidebar" [exact]="true">
+        <ll-icon name="home" [size]="18" />
+        <span>{{ 'nav.adminOverview' | t }}</span>
       </ll-link>
-    }
+      <ll-link to="/admin/analytics" variant="sidebar">
+        <ll-icon name="bar-chart" [size]="18" />
+        <span>{{ 'nav.adminAnalytics' | t }}</span>
+      </ll-link>
+    </div>
 
+    <!-- Group 2: Content & Curriculum -->
     @if (sessionStore.canEditContent()) {
-      <ll-link to="/admin/courses" variant="sidebar" [exact]="true">
-        <ll-icon name="book-open" [size]="18" />
-        <span>{{ 'nav.adminCourses' | t }}</span>
-      </ll-link>
-
-      <ll-link to="/admin/courses/ai-studio" variant="sidebar">
-        <ll-icon name="sparkles" [size]="18" />
-        <span>{{ 'nav.adminAiCourseStudio' | t }}</span>
-      </ll-link>
-
-      <ll-link to="/admin/exercises" variant="sidebar">
-        <ll-icon name="target" [size]="18" />
-        <span>{{ 'nav.adminExercises' | t }}</span>
-      </ll-link>
-
-      <ll-link to="/admin/media" variant="sidebar">
-        <ll-icon name="image" [size]="18" />
-        <span>{{ 'nav.adminMedia' | t }}</span>
-      </ll-link>
-
-      <ll-link to="/admin/content-ops" variant="sidebar">
-        <ll-icon name="folder" [size]="18" />
-        <span>{{ 'nav.adminContentOps' | t }}</span>
-      </ll-link>
+      <div class="space-y-1">
+        <p class="px-3 pb-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[var(--color-text-secondary)]">
+          {{ 'nav.adminSectionContent' | t }}
+        </p>
+        <ll-link to="/admin/courses" variant="sidebar">
+          <ll-icon name="book-open" [size]="18" />
+          <span>{{ 'nav.adminCourses' | t }}</span>
+        </ll-link>
+        <ll-link to="/admin/exercises" variant="sidebar">
+          <ll-icon name="target" [size]="18" />
+          <span>{{ 'nav.adminExercises' | t }}</span>
+        </ll-link>
+        <ll-link to="/admin/media" variant="sidebar">
+          <ll-icon name="image" [size]="18" />
+          <span>{{ 'nav.adminMedia' | t }}</span>
+        </ll-link>
+      </div>
     }
 
+    <!-- Group 3: People & Access -->
+    @if (sessionStore.canViewSupport() || sessionStore.isAdmin()) {
+      <div class="space-y-1">
+        <p class="px-3 pb-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[var(--color-text-secondary)]">
+          {{ 'nav.adminSectionPeople' | t }}
+        </p>
+        <ll-link to="/admin/users" variant="sidebar">
+          <ll-icon name="users" [size]="18" />
+          <span>{{ (sessionStore.isAdmin() ? 'admin.usersAndRolesTitle' : 'nav.adminUsers') | t }}</span>
+        </ll-link>
+      </div>
+    }
+
+    <!-- Group 4: AI & Platform Configuration -->
     @if (sessionStore.isAdmin()) {
-      <ll-link to="/admin/roles" variant="sidebar">
-        <ll-icon name="shield" [size]="18" />
-        <span>{{ 'nav.adminRoles' | t }}</span>
-      </ll-link>
-
-      <ll-link to="/admin/ai" variant="sidebar">
-        <ll-icon name="bot" [size]="18" />
-        <span>{{ 'nav.adminAi' | t }}</span>
-      </ll-link>
-
-      <ll-link to="/admin/system" variant="sidebar">
-        <ll-icon name="activity" [size]="18" />
-        <span>{{ 'nav.adminSystemOps' | t }}</span>
-      </ll-link>
+      <div class="space-y-1">
+        <p class="px-3 pb-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[var(--color-text-secondary)]">
+          {{ 'nav.adminSectionPlatform' | t }}
+        </p>
+        <ll-link to="/admin/ai" variant="sidebar">
+          <ll-icon name="bot" [size]="18" />
+          <span>{{ 'nav.adminAi' | t }}</span>
+        </ll-link>
+        <ll-link to="/admin/system" variant="sidebar">
+          <ll-icon name="activity" [size]="18" />
+          <span>{{ 'nav.adminSystemOps' | t }}</span>
+        </ll-link>
+        <ll-link to="/admin/settings" variant="sidebar">
+          <ll-icon name="settings" [size]="18" />
+          <span>{{ 'nav.adminSettings' | t }}</span>
+        </ll-link>
+      </div>
     }
-
-    <ll-link to="/admin/analytics" variant="sidebar">
-      <ll-icon name="bar-chart" [size]="18" />
-      <span>{{ 'nav.adminAnalytics' | t }}</span>
-    </ll-link>
-
-    <ll-link to="/admin/settings" variant="sidebar">
-      <ll-icon name="settings" [size]="18" />
-      <span>{{ 'nav.adminSettings' | t }}</span>
-    </ll-link>
   </ng-container>
 
-  <span topBarLeft class="text-xs font-medium text-[var(--color-text-secondary)]">
-    {{ 'nav.adminConsole' | t }}
-  </span>
+  <!-- Contextual Admin Breadcrumb in Top Bar -->
+  <div topBarLeft class="flex items-center gap-2 min-w-0 text-xs">
+    <span class="font-semibold text-[var(--color-text-muted)] shrink-0">
+      {{ routeContext().sectionKey | t }}
+    </span>
+    <ll-icon name="chevron-right" [size]="13" class="text-[var(--color-text-muted)] shrink-0" />
+    <span class="inline-flex items-center gap-1.5 font-extrabold text-[var(--color-text-primary)] truncate">
+      <ll-icon [name]="routeContext().icon" [size]="14" class="text-[var(--color-primary)] shrink-0" />
+      <span class="truncate">{{ routeContext().pageKey | t }}</span>
+    </span>
+  </div>
+
+  <!-- Quick-Access Operational Shortcuts in Top Bar -->
+  <ng-container topBarExtra>
+    @if (sessionStore.isAdmin()) {
+      <a
+        routerLink="/admin/ai"
+        [queryParams]="{ tab: 'playground' }"
+        class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]/45 hover:text-[var(--color-primary)] transition-colors shadow-xs"
+      >
+        <ll-icon name="terminal" [size]="13" />
+        <span>{{ 'admin.quickPlayground' | t }}</span>
+      </a>
+      <a
+        routerLink="/admin/settings"
+        class="hidden xl:inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]/45 hover:text-[var(--color-primary)] transition-colors shadow-xs"
+      >
+        <ll-icon name="sliders" [size]="13" />
+        <span>{{ 'admin.quickSettings' | t }}</span>
+      </a>
+    }
+  </ng-container>
 </ll-app-shell>

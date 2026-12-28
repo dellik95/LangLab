@@ -12,10 +12,10 @@ import { PricingPage } from './pricing-page';
 vi.mock('@stripe/stripe-js/pure', () => ({ loadStripe: vi.fn() }));
 
 const plans = [
-  { code: 'free', name: 'Free', currency: 'EUR', monthlyPriceCents: 0, annualPriceCents: 0, entitlements: {} },
-  { code: 'pro', name: 'Pro', currency: 'EUR', monthlyPriceCents: 1345, annualPriceCents: 11040, monthlyTokensPerAgent: 12345, entitlements: {} },
-  { code: 'ultra', name: 'Ultra', currency: 'EUR', monthlyPriceCents: 2399, annualPriceCents: 21060, monthlyTokensPerAgent: 34567, entitlements: {} },
-  { code: 'team', name: 'Team', requiresQuote: true, monthlyTokensPerAgent: 56789, entitlements: { 'team.manage': true } },
+  { code: 'free', name: 'Free', currency: 'EUR', monthlyPriceCents: 0, annualPriceCents: 0, monthlyTranslationCharacters: 5_000, entitlements: {} },
+  { code: 'pro', name: 'Pro', currency: 'EUR', monthlyPriceCents: 1345, annualPriceCents: 11040, monthlyTokensPerAgent: 100_000, monthlyTranslationCharacters: 50_000, entitlements: {} },
+  { code: 'ultra', name: 'Ultra', currency: 'EUR', monthlyPriceCents: 2399, annualPriceCents: 21060, monthlyTokensPerAgent: 300_000, monthlyTranslationCharacters: 150_000, entitlements: {} },
+  { code: 'team', name: 'Team', requiresQuote: true, monthlyTokensPerAgent: 500_000, monthlyTranslationCharacters: 250_000, entitlements: { 'team.manage': true } },
 ];
 
 describe('PricingPage (#50)', () => {
@@ -84,7 +84,8 @@ describe('PricingPage (#50)', () => {
     fixture.detectChanges();
     const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('article');
     expect(cards.length).toBe(4);
-    expect(cards[2].textContent).toMatch(/34[\s,]?567/);
+    expect(cards[2].textContent).toContain('×3');
+    expect(cards[2].textContent).not.toMatch(/300[\s,]?000/);
     expect(cards[3].querySelector('button')).toBeNull();
     expect(cards[3].querySelector('a')?.href).toBe('mailto:test@example.com');
     expect(cards[3].textContent).not.toContain('€');
@@ -101,10 +102,11 @@ describe('PricingPage (#50)', () => {
   });
 
   it('uses the selected Ultra offer and never sends the quote-only plan to checkout', async () => {
-    const { fixture, httpMock } = await prepareCheckout(true);
+    const { fixture, httpMock } = await prepareCheckout(true, 2);
     await fixture.componentInstance['onRequestPaidPlan']('team');
     httpMock.expectNone('/api/billing/checkout');
-    fixture.nativeElement.querySelectorAll('article')[2].querySelector('button').click();
+    const confirmButton = getConfirmCheckoutButton(fixture.nativeElement);
+    confirmButton.click();
     const checkout = httpMock.expectOne('/api/billing/checkout');
     expect(checkout.request.body.planCode).toBe('ultra');
     checkout.flush({}, { status: 400, statusText: 'Bad Request' });
@@ -112,7 +114,12 @@ describe('PricingPage (#50)', () => {
     httpMock.verify();
   });
 
-  async function prepareCheckout(embeddedCheckoutEnabled = false) {
+  function getConfirmCheckoutButton(root: HTMLElement): HTMLButtonElement {
+    const buttons = Array.from(root.querySelectorAll('ll-modal button')) as HTMLButtonElement[];
+    return buttons[buttons.length - 1];
+  }
+
+  async function prepareCheckout(embeddedCheckoutEnabled = false, cardIndex = 1) {
     TestBed.configureTestingModule({
       imports: [PricingPage],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -147,14 +154,21 @@ describe('PricingPage (#50)', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
+    // Consent checkbox must NOT appear on the pricing overview before selecting a plan
+    expect(fixture.nativeElement.querySelector('#checkout-waiver')).toBeNull();
+
     const cards = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('article')) as HTMLElement[];
-    const premiumButton = cards[1].querySelector('button') as HTMLButtonElement;
-    expect(premiumButton.disabled).toBe(true);
-    premiumButton.click();
+    const planSelectButton = cards[cardIndex].querySelector('button') as HTMLButtonElement;
+    planSelectButton.click();
+    fixture.detectChanges();
+
+    const confirmButton = getConfirmCheckoutButton(fixture.nativeElement);
+    expect(confirmButton.disabled).toBe(true);
+    confirmButton.click();
     httpMock.expectNone('/api/billing/checkout');
     fixture.nativeElement.querySelector('#checkout-waiver').click();
     fixture.detectChanges();
-    return { premiumButton, fixture, httpMock, redirectSpy };
+    return { premiumButton: confirmButton, fixture, httpMock, redirectSpy };
   }
 
   it('keeps the key while processing, starts a new intent after expiry and opens billing on confirmation', async () => {
@@ -215,7 +229,11 @@ describe('PricingPage (#50)', () => {
     fixture.nativeElement.querySelector('ll-embedded-checkout header button').click();
     fixture.detectChanges();
     expect(destroy).toHaveBeenCalledTimes(1);
-    expect(await open(fixture.nativeElement.querySelectorAll('article')[1].querySelector('button'), 2)).toBe(key);
+    fixture.nativeElement.querySelectorAll('article')[1].querySelector('button').click();
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('#checkout-waiver').click();
+    fixture.detectChanges();
+    expect(await open(getConfirmCheckoutButton(fixture.nativeElement), 2)).toBe(key);
     complete();
     expect(navigate).toHaveBeenCalledWith(['/pricing/success'], { queryParams: { session_id: 'cs_example' } });
     expect(redirectSpy).not.toHaveBeenCalled();

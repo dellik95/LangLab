@@ -1,0 +1,599 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 70,
+  "objectives": [
+    "Описувати й критично оцінювати мистецтво, архітектуру й культурну спадщину Іспанії на рівні B2 (<code>patrimonio, vanguardia, pincelada, fachada, evocar, transmitir</code>).",
+    "Точно розрізняти підрядні означальні речення з <strong>Indicativo</strong> (конкретний, відомий об’єкт: <code>el museo que alberga…</code>) та <strong>Subjuntivo</strong> (невідомий, бажаний або заперечений: <code>un museo que combine…</code>).",
+    "Орієнтуватися в знакових явищах іспанської культури — від музею Прадо й архітектури Гауді до музею Гуггенгайма в Більбао та фламенко.",
+    "Вести жваву розмову в Більбао про виставки, архітектуру й збереження спадщини, природно вживаючи <code>vosotros</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Підрядні означальні (oraciones de relativo): Indicativo vs. Subjuntivo",
+      "notes": [
+        "Коли ми описуємо музей, будівлю чи твір мистецтва, вибір між <strong>Indicativo</strong> та <strong>Subjuntivo</strong> після <code>que / donde / quien</code> показує, чи говоримо ми про <strong>конкретну, відому реальність</strong>, чи про <strong>пошук ідеалу / гіпотетичний об’єкт</strong>.",
+        "<strong>1. Конкретний, відомий об’єкт → <code>Indicativo</code>:</strong> ми точно знаємо, про що йдеться, і це реально існує: <code>Visitamos <strong>el</strong> museo que <strong>alberga</strong> obras de Goya</code> («Ми відвідуємо [той конкретний] музей, де зберігаються твори Гої»).",
+        "<strong>2. Невідомий, шуканий або гіпотетичний об’єкт → <code>Subjuntivo</code>:</strong> ми описуємо бажані риси чогось, що ще не знайдено або не визначено: <code>Buscamos <strong>un</strong> museo que <strong>combine</strong> patrimonio clásico y vanguardia</code> («Ми шукаємо якийсь музей, що поєднував би…»).",
+        "<strong>3. Заперечення існування → ЗАВЖДИ <code>Subjuntivo</code>:</strong> після <code>no hay nadie que…</code>, <code>no conozco ninguna obra que…</code> завжди ставимо <strong>Subjuntivo</strong>: <code>No hay ninguna fachada que me <strong>impresione</strong> más</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Контекст",
+            "Спосіб дієслова",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Конкретний, відомий об’єкт",
+              "Indicativo",
+              "El Museo del Prado es un espacio que alberga siglos de historia.",
+              "Музей Прадо — це простір, який зберігає століття історії."
+            ],
+            [
+              "Пошук / бажана характеристика",
+              "Subjuntivo",
+              "Queremos una exposición que evoque el diálogo entre culturas.",
+              "Ми хочемо виставку, яка б викликала діалог між культурами."
+            ],
+            [
+              "Заперечення існування",
+              "Subjuntivo",
+              "No conozco a nadie que visite Bilbao sin fotografiar esa fachada.",
+              "Я не знаю нікого, хто відвідав би Більбао й не сфотографував би цей фасад."
+            ],
+            [
+              "Узагальнення (quien / donde)",
+              "Subjuntivo",
+              "Quien quiera entender el modernismo debe pasear por Barcelona.",
+              "Кожен, хто хоче зрозуміти модернізм, має прогулятися Барселоною."
+            ],
+            [
+              "Реальний факт у минулому",
+              "Indicativo",
+              "La escultura que vimos junto a la ría transmitía mucha fuerza.",
+              "Скульптура, яку ми бачили біля річки, передавала велику силу."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El Guggenheim es el edificio que transformó la imagen industrial de Bilbao en un icono de vanguardia.",
+          "Гуггенгайм — це будівля, яка перетворила індустріальний образ Більбао на ікону авангарду.",
+          "",
+          "/el ɣuɣenˈxajm ˈes el eðiˈfiθjo ke tɾansfoɾˈmo la iˈmaxen indusˈtɾjal de βilˈβao en un iˈkono ðe βaŋˈɡwaɾðja/"
+        ],
+        [
+          "Necesitamos una política cultural que proteja el patrimonio histórico sin frenar la creación contemporánea.",
+          "Нам потрібна культурна політика, яка б захищала історичну спадщину, не гальмуючи сучасну творчість.",
+          "",
+          "/neθesiˈtamos ˈuna poˈlitika kultuˈɾal ke pɾoˈtexa el patɾiˈmonjo isˈtoɾiko siɱ fɾeˈnaɾ la kɾeaˈθjoŋ kontempoˈɾanea/"
+        ],
+        [
+          "No hay ningún cuadro en esa sala cuya pincelada no transmita una emoción intensa.",
+          "У тій залі немає жодної картини, чий мазок не передавав би глибокої емоції.",
+          "",
+          "/no ˈaj niŋˈɡuŋ ˈkwaðɾo en ˈesa ˈsala ˈkuʝa pinθeˈlaða no tɾanzˈmita ˈuna emoˈθjon inˈtensa/"
+        ],
+        [
+          "Busco un espectáculo de flamenco que evoque las raíces tradicionales con una puesta en escena moderna.",
+          "Я шукаю виставу фламенко, яка б пробуджувала традиційне коріння в сучасній постановці.",
+          "",
+          "/ˈbusko un espekˈtakulo ðe flaˈmeŋko ke eˈβoke las raˈiθes tɾaðiθjoˈnales kon ˈuna ˈpwesta en esˈθena moˈðeɾna/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірте себе за 2 секунди: конкретне чи шукане?",
+        "body": "Порівняйте: <code>Conozco una guía que <strong>explica</strong> muy bien a Gaudí</code> (я знаю конкретну екскурсоводку → <strong>Indicativo</strong>) vs. <code>Busco una guía que <strong>explique</strong> bien a Gaudí</code> (я ще шукаю таку людину → <strong>Subjuntivo</strong>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Іспанська спадщина й авангард: діалог класичної архітектури та сучасного мистецтва.",
+        "altText": "Ілюстрація до уроку про іспанське мистецтво, архітектуру та культурну спадщину"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Від Прадо до Гуггенгайма: як Іспанія поєднує спадщину та авангард",
+      "notes": [
+        "Іспанська культура — це постійний діалог між <strong><code>el patrimonio</code></strong> (історичною спадщиною) та <strong><code>la vanguardia</code></strong> (авангардом). У мадридському музеї <em>Prado</em> можна вивчати сміливу <code>pincelada</code> Веласкеса й Гої, а за кілька хвилин пішки, у <em>Reina Sofía</em>, побачити «Герніку» Пікассо.",
+        "В архітектурі цей контраст ще яскравіший: органічний <strong><code>modernismo</code></strong> Антоніо Гауді в Барселоні (Саграда Фамілія, Каса-Батльо) та титанова <strong><code>fachada</code></strong> музею Гуггенгайма в Більбао, спроєктована Френком Гері, що перетворила колишнє промислове місто на світовий культурний центр.",
+        "Говорячи про живі традиції, зокрема <strong>фламенко</strong> (визнане ЮНЕСКО нематеріальною спадщиною людства — <code>Patrimonio Cultural Inmaterial</code>), іспанські критики найчастіше послуговуються дієсловами <mark><code>evocar</code></mark> (пробуджувати асоціації, навіювати) та <mark><code>transmitir</code></mark> (передавати емоцію чи сенс)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Культурна пам’ятка / явище",
+            "Місто / регіон",
+            "Ключовий фокус (ES → UK)"
+          ],
+          "rows": [
+            [
+              "Museo del Prado",
+              "Madrid",
+              "obra maestra, pincelada — шедеври класичного живопису"
+            ],
+            [
+              "Museo Guggenheim",
+              "Bilbao",
+              "fachada de titanio, vanguardia — сучасна архітектура й мистецтво"
+            ],
+            [
+              "Arquitectura de Gaudí",
+              "Barcelona",
+              "modernismo, restauración — органічні форми й мозаїка"
+            ],
+            [
+              "El flamenco",
+              "Andalucía / España",
+              "patrimonio inmaterial, transmitir — жива музика, спів і танець"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La restauración de la fachada modernista permitió recuperar los colores originales del siglo XIX.",
+          "Реставрація модерністського фасаду дозволила повернути оригінальні барви XIX століття.",
+          "",
+          "/la restauɾaˈθjon de la faˈtʃaða moðeɾˈnista peɾmiˈtjo rekupeˈɾaɾ los koˈloɾes oɾixiˈnales del ˈsiɣlo ðjeθiˈnweβe/"
+        ],
+        [
+          "Las pinturas negras de Goya evocan una época turbulenta con una pincelada libre y desgarradora.",
+          "«Чорні картини» Гої навіюють образ буремної епохи завдяки вільному й пронизливому мазку.",
+          "",
+          "/las pinˈtuɾaz ˈneɣɾaz ðe ˈɣoʝa eˈβokan ˈuna ˈepoka tuɾβuˈlenta kon ˈuna pinθeˈlaða ˈliβɾe i ðezɣaraˈðoɾa/"
+        ],
+        [
+          "El flamenco forma parte de la identidad cultural española y sigue renovándose sin perder su esencia.",
+          "Фламенко є частиною іспанської культурної ідентичності й продовжує оновлюватися, не втрачаючи суті.",
+          "",
+          "/el flaˈmeŋko ˈfoɾma ˈpaɾte ðe la iðentiˈðað kultuˈɾal espaˈɲola i ˈsiɣe renoˈβandose sim peɾˈðeɾ su eˈsenθja/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«El efecto Guggenheim» — вираз, який знає кожен в Іспанії",
+        "body": "В іспанській публіцистиці <code>el efecto Guggenheim</code> означає культурну та економічну трансформацію міста завдяки одному сміливому архітектурному проєкту — саме так Більбао назавжди змінило свою долю після 1997 року."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів про мистецтво, архітектуру та спадщину",
+      "notes": [
+        "12 виразних термінів рівня B2 для опису музеїв, виставок, будівель і культурних подій в Іспанії.",
+        "Звертайте увагу на кастильську вимову <code>/θ/</code> у <code>pincelada, restauración, exposición</code> та <code>/tʃ/</code> у <code>fachada</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el patrimonio",
+              "спадщина (культурна, архітектурна)",
+              "ім. ч. р.",
+              "/el patɾiˈmonjo/",
+              "Cuidar el patrimonio histórico es responsabilidad de todos."
+            ],
+            [
+              "la vanguardia",
+              "авангард, передовий мистецький напрям",
+              "ім. ж. р.",
+              "/la βaŋˈɡwaɾðja/",
+              "Bilbao apostó por la arquitectura de vanguardia."
+            ],
+            [
+              "la pincelada",
+              "мазок пензля",
+              "ім. ж. р.",
+              "/la pinθeˈlaða/",
+              "De cerca se aprecia la pincelada rápida de Velázquez."
+            ],
+            [
+              "la fachada",
+              "фасад (будівлі)",
+              "ім. ж. р.",
+              "/la faˈtʃaða/",
+              "La fachada de titanio cambia de tono según la luz."
+            ],
+            [
+              "evocar",
+              "навіювати, пробуджувати образи чи спогади",
+              "дієсл. (-ar)",
+              "/eβoˈkaɾ/",
+              "Esta melodía evoca las noches de verano en Sevilla."
+            ],
+            [
+              "transmitir",
+              "передавати (емоцію, сенс, атмосферу)",
+              "дієсл. (-ir)",
+              "/tɾanzmiˈtiɾ/",
+              "Una buena escultura logra transmitir movimiento."
+            ],
+            [
+              "la obra maestra",
+              "шедевр",
+              "ім. ж. р.",
+              "/la ˈoβɾa maˈestɾa/",
+              "Las Meninas es una obra maestra universal."
+            ],
+            [
+              "la escultura",
+              "скульптура",
+              "ім. ж. р.",
+              "/la eskulˈtuɾa/",
+              "La escultura floral Puppy da la bienvenida al museo."
+            ],
+            [
+              "el modernismo",
+              "модернізм (архітектурний стиль Гауді)",
+              "ім. ч. р.",
+              "/el moðeɾˈnizmo/",
+              "El modernismo catalán combina hierro, vidrio y cerámica."
+            ],
+            [
+              "la restauración",
+              "реставрація, відновлення",
+              "ім. ж. р.",
+              "/la restauɾaˈθjon/",
+              "Tras una larga restauración, la capilla reabrió al público."
+            ],
+            [
+              "la exposición temporal",
+              "тимчасова виставка",
+              "ім. ж. р.",
+              "/la eksposiˈθjon tempoˈɾal/",
+              "No os perdáis la exposición temporal sobre diseño vasco."
+            ],
+            [
+              "la identidad cultural",
+              "культурна ідентичність",
+              "ім. ж. р.",
+              "/la iðentiˈðað kultuˈɾal/",
+              "La arquitectura dialoga siempre con la identidad cultural."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La exposición temporal reúne piezas de vanguardia que evocan el pasado marítimo de Bilbao.",
+          "Тимчасова виставка об’єднує авангардні роботи, які навіюють морське минуле Більбао.",
+          "",
+          "/la eksposiˈθjon tempoˈɾal reˈune ˈpjeθaz ðe βaŋˈɡwaɾðja ke eˈβokan el paˈsaðo maˈɾitimo ðe βilˈβao/"
+        ],
+        [
+          "Admiro el modo en que Gaudí logró que una fachada de piedra transmitiera ligereza orgánica.",
+          "Я захоплююся тим, як Гауді вдалося зробити так, щоб кам’яний фасад передавав органічну легкість.",
+          "",
+          "/aðˈmiɾo el ˈmoðo eŋ ke ɣauˈði loˈɣɾo ke ˈuna faˈtʃaða ðe ˈpjeðɾa tɾanzmiˈtjeɾa lixeˈɾeθa oɾˈɣanika/"
+        ],
+        [
+          "No hay obra maestra que no merezca contemplarse sin prisas, observando cada pincelada.",
+          "Немає жодного шедевра, який не заслуговував би на неспішне споглядання кожного мазка.",
+          "",
+          "/no ˈaj ˈoβɾa maˈestɾa ke no meˈɾeθka kontemˈplaɾse sim ˈpɾisas oβseɾˈβando ˈkaða pinθeˈlaða/"
+        ],
+        [
+          "Invertir en la restauración del patrimonio fortalece la identidad cultural de todo un territorio.",
+          "Інвестувати в реставрацію спадщини означає зміцнювати культурну ідентичність цілого регіону.",
+          "",
+          "/imbeɾˈtiɾ en la restauɾaˈθjon del patɾiˈmonjo foɾtaˈleθe la iðentiˈðað kultuˈɾal de ˈtoðo un teriˈtoɾjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Фокус на орфографії: «evocar → evoque»",
+        "body": "У <code>Subjuntivo</code> дієслово <code>evocar</code> змінює <code>c → qu</code> перед <code>e</code>: <code>Busco un arte que <strong>evoque</strong> calma</code>. Так само змінюються <code>destacar → destaque</code> та <code>buscar → busque</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Біля музею Гуггенгайма в Більбао — класика чи авангард?",
+      "notes": [
+        "Андер, Ірина й Клаудія прогулюються набережною річки Нервіон у Більбао після відвідин музею. Звертайте увагу на контраст між <strong>означальними реченнями з Indicativo та Subjuntivo</strong>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Ander",
+          "target": "¿Habéis visto cómo cambia el color de la fachada al atardecer? Cada vez que paso por aquí, el edificio me sorprende.",
+          "translation": "Ви бачили, як змінюється колір фасаду на заході сонця? Щоразу, коли я тут проходжу, ця будівля мене дивує.",
+          "note": "<code>fachada</code> + <code>al atardecer</code> («на заході сонця»)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Es espectacular. Me encantan los museos que combinan arquitectura de vanguardia con un diálogo real con el río y el barrio.",
+          "translation": "Це неймовірно. Я обожнюю музеї, які поєднують авангардну архітектуру зі справжнім діалогом із річкою та районом.",
+          "note": "<code>los museos que combinan…</code> (Indicativo — загальний реальний тип музеїв, які існують)."
+        },
+        {
+          "speaker": "Claudia",
+          "target": "Pues yo sigo buscando una exposición temporal que me emocione tanto como las salas de Goya en el Prado. Allí cada pincelada transmite vértigo.",
+          "translation": "А я й досі шукаю тимчасову виставку, яка б зворушила мене так само, як зали Гої в Прадо. Там кожен мазок передає запаморочення.",
+          "note": "<code>una exposición… que me emocione</code> (Subjuntivo — шуканий, ще не знайдений об’єкт!)."
+        },
+        {
+          "speaker": "Ander",
+          "target": "No hay ningún conflicto entre ambos mundos. El Prado conserva un patrimonio irrepetible, mientras que el Guggenheim evoca el futuro industrial y creativo de Bilbao.",
+          "translation": "Між цими двома світами немає жодного конфлікту. Прадо зберігає неповторну спадщину, тоді як Гуггенгайм пробуджує образ індустріального й творчого майбутнього Більбао.",
+          "note": "<code>patrimonio</code> + <code>evoca</code> (Indicativo — конкретний відомий музей)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Es verdad, lo mismo me pasó en Barcelona con el modernismo de Gaudí: no conozco a nadie que entre en la Sagrada Familia y salga indiferente.",
+          "translation": "Це правда, те саме зі мною сталося в Барселоні з модернізмом Гауді: я не знаю нікого, хто зайшов би до Саграда Фамілія й вийшов байдужим.",
+          "note": "<code>no conozco a nadie que entre… y salga</code> (Subjuntivo після заперечення!)."
+        },
+        {
+          "speaker": "Claudia",
+          "target": "Y en Andalucía pasa algo parecido con el flamenco: quien quiera comprender nuestra identidad cultural necesita verlo en directo, en una peña pequeña.",
+          "translation": "І в Андалусії відбувається щось подібне з фламенко: кожен, хто хоче зрозуміти нашу культурну ідентичність, має побачити його наживо, у маленькому клубі.",
+          "note": "<code>quien quiera…</code> (Subjuntivo — будь-хто, хто захоче)."
+        },
+        {
+          "speaker": "Ander",
+          "target": "Totalmente. Ojalá sigamos invirtiendo en la restauración de obras maestras y, a la vez, apoyando a artistas que arriesguen con lenguajes nuevos.",
+          "translation": "Повністю згоден. Хотілося б, щоб ми й далі інвестували в реставрацію шедеврів і водночас підтримували митців, які ризикують із новими художніми мовами.",
+          "note": "<code>artistas que arriesguen</code> (Subjuntivo — невизначена категорія бажаних митців)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Річка Нервіон і переродження Більбао",
+        "body": "До кінця 1990-х уздовж річки Нервіон (<em>la ría de Bilbao</em>) стояли верфі та металургійні заводи. Відкриття Гуггенгайма, мосту Субісурі та реновація Старого міста (<em>Casco Viejo</em>) зробили Більбао еталоном міської культурної трансформації в Європі."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el patrimonio",
+      "la vanguardia",
+      "la pincelada",
+      "la fachada",
+      "evocar",
+      "transmitir",
+      "la obra maestra",
+      "la escultura",
+      "el modernismo",
+      "la restauración",
+      "la exposición temporal",
+      "la identidad cultural"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buscamos un museo contemporáneo que ___ exposiciones interactivas y arquitectura de vanguardia. (combinar — шуканий об’єкт)",
+        "solution": "combine",
+        "accepted": [
+          "combine"
+        ],
+        "hint": "Мовець шукає поки не визначений музей (<code>un museo que…</code>) → <code>Presente de Subjuntivo</code>.",
+        "explanation": "Невизначений / бажаний об’єкт у підрядному означальному вимагає <code>Subjuntivo</code>: <code>combine</code>."
+      },
+      {
+        "prompt": "El Museo del Prado es la institución que ___ la mayor colección de Velázquez y Goya. (albergar — конкретний відомий факт)",
+        "solution": "alberga",
+        "accepted": [
+          "alberga"
+        ],
+        "hint": "Йдеться про конкретний, реально відомий музей → <code>Indicativo</code>.",
+        "explanation": "Конкретний, визначений іменник перед que вимагає <code>Indicativo</code>: <code>alberga</code>."
+      },
+      {
+        "prompt": "No conozco ninguna fachada modernista que ___ tanta fantasía como la Casa Batlló. (evocar — заперечення)",
+        "solution": "evoque",
+        "accepted": [
+          "evoque"
+        ],
+        "hint": "Після заперечення існування (<code>no conozco ninguna…</code>) завжди <code>Subjuntivo</code>. Пам’ятайте <code>c → qu</code>!",
+        "explanation": "<code>Evocar → evoque</code> у <code>Presente de Subjuntivo</code> після запереченого іменника перед que."
+      },
+      {
+        "prompt": "Quien ___ disfrutar del flamenco auténtico debería visitar una peña tradicional en Cádiz o Sevilla. (querer — узагальнення)",
+        "solution": "quiera",
+        "accepted": [
+          "quiera"
+        ],
+        "hint": "Невизначена особа («будь-хто, хто захоче…») після <code>quien</code> → <code>Subjuntivo</code> від <code>querer</code>.",
+        "explanation": "<code>Quien + Subjuntivo (quiera)</code> передає узагальнене «кожен, хто захоче»."
+      },
+      {
+        "prompt": "En ese cuadro se aprecia una ___ tan suelta que parece pintada en pocos minutos. (іменник: мазок пензля)",
+        "solution": "pincelada",
+        "accepted": [
+          "pincelada"
+        ],
+        "hint": "Ключове слово уроку для позначення техніки нанесення фарби пензлем.",
+        "explanation": "<code>La pincelada</code> — «мазок пензля» (від <code>el pincel</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ми шукаємо виставку, яка б поєднувала історичну спадщину й сучасний авангард.",
+        "solution": "Buscamos una exposición que combine el patrimonio histórico y la vanguardia actual.",
+        "accepted": [
+          "Buscamos una exposición que combine el patrimonio histórico y la vanguardia actual.",
+          "Buscamos una exposición que combine patrimonio histórico y vanguardia actual.",
+          "Buscamos una exposición que combine el patrimonio histórico con la vanguardia actual."
+        ],
+        "hint": "Пошук невизначеної виставки → <code>que combine</code> (Subjuntivo) + <code>patrimonio, vanguardia</code>.",
+        "explanation": "Оскільки виставку ще не знайдено, означальне речення ставимо в <code>Subjuntivo (combine)</code>."
+      },
+      {
+        "prompt": "Музей, який зберігає цю скульптуру, розташований у центрі Більбао.",
+        "solution": "El museo que alberga esta escultura está situado en el centro de Bilbao.",
+        "accepted": [
+          "El museo que alberga esta escultura está situado en el centro de Bilbao.",
+          "El museo que alberga esa escultura está en el centro de Bilbao.",
+          "El museo que guarda esta escultura está situado en el centro de Bilbao."
+        ],
+        "hint": "Конкретний відомий музей → <code>El museo que alberga…</code> (Indicativo) + <code>escultura</code>.",
+        "explanation": "Відомий іменник перед que (<code>el museo</code>) вимагає <code>Indicativo (alberga)</code>."
+      },
+      {
+        "prompt": "Немає жодної будівлі в місті, яка б передавала стільки світла, як цей фасад.",
+        "solution": "No hay ningún edificio en la ciudad que transmita tanta luz como esta fachada.",
+        "accepted": [
+          "No hay ningún edificio en la ciudad que transmita tanta luz como esta fachada.",
+          "No hay ningún edificio en la ciudad que transmita tanta luz como esa fachada."
+        ],
+        "hint": "Заперечення існування → <code>No hay ningún edificio… que transmita</code> (Subjuntivo).",
+        "explanation": "Після <code>no hay ningún… que</code> дієслово завжди стоїть у <code>Subjuntivo</code>: <code>transmita</code>."
+      },
+      {
+        "prompt": "Реставрація цього шедевра повернула йому первісну силу.",
+        "solution": "La restauración de esta obra maestra le devolvió su fuerza original.",
+        "accepted": [
+          "La restauración de esta obra maestra le devolvió su fuerza original.",
+          "La restauración de esa obra maestra le devolvió su fuerza original.",
+          "La restauración de esta obra maestra le ha devuelto su fuerza original."
+        ],
+        "hint": "<code>La restauración de esta obra maestra…</code>.",
+        "explanation": "Точна мистецтвознавча лексика рівня B2: <code>restauración</code> та <code>obra maestra</code>."
+      },
+      {
+        "prompt": "Ця картина навіює спогади про дитинство завдяки кожному мазку.",
+        "solution": "Este cuadro evoca recuerdos de la infancia gracias a cada pincelada.",
+        "accepted": [
+          "Este cuadro evoca recuerdos de la infancia gracias a cada pincelada.",
+          "Esta pintura evoca recuerdos de la infancia gracias a cada pincelada."
+        ],
+        "hint": "<code>evoca recuerdos…</code> + <code>pincelada</code>.",
+        "explanation": "<code>Evocar</code> (пробуджувати образи чи спогади) + <code>pincelada</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Означальні речення: Indicativo vs. Subjuntivo",
+      "items": [
+        {
+          "term": "el museo que alberga… (Indicativo)",
+          "meaning": "конкретний, відомий об’єкт"
+        },
+        {
+          "term": "un museo que combine… (Subjuntivo)",
+          "meaning": "невизначений / бажаний об’єкт"
+        },
+        {
+          "term": "no hay nadie que + Subjuntivo",
+          "meaning": "заперечення існування (завжди Subjuntivo)"
+        },
+        {
+          "term": "quien quiera… (Subjuntivo)",
+          "meaning": "будь-хто, хто захоче (узагальнення)"
+        }
+      ]
+    },
+    {
+      "title": "Мистецтво, архітектура й спадщина (B2)",
+      "items": [
+        {
+          "term": "el patrimonio · la restauración",
+          "meaning": "спадщина · реставрація"
+        },
+        {
+          "term": "la vanguardia · el modernismo",
+          "meaning": "авангард · модернізм"
+        },
+        {
+          "term": "la pincelada · la fachada · la escultura",
+          "meaning": "мазок · фасад · скульптура"
+        },
+        {
+          "term": "evocar · transmitir · obra maestra",
+          "meaning": "навіювати · передавати · шедевр"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне дієслово: «Buscamos un arquitecto que ___ respetar el patrimonio y aportar ideas de vanguardia.»",
+      "options": [
+        "sabe",
+        "sepa",
+        "sabrá",
+        "sabía"
+      ],
+      "answer": 1,
+      "why": "Мовець шукає поки невідомого спеціаліста (<code>un arquitecto que…</code>), тому потрібен <code>Subjuntivo</code>: <code>saber → sepa</code>."
+    },
+    {
+      "prompt": "Чому в реченні «Visitamos una galería que expone cerámica contemporánea» вжито Indicativo (expone)?",
+      "options": [
+        "Тому що це невизначена гіпотеза.",
+        "Тому що галерея конкретна й реально існує — мовець її відвідав.",
+        "Тому що в іспанській після que завжди Indicativo.",
+        "Тому що дієслово exponer не має Subjuntivo."
+      ],
+      "answer": 1,
+      "why": "Йдеться про реальну, конкретну галерею, яку відвідали, отже іменник перед que відомий → <code>Indicativo</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «No conozco ninguna obra de arte que ___ indiferente al espectador.»",
+      "options": [
+        "deja",
+        "deje",
+        "dejará",
+        "dejó"
+      ],
+      "answer": 1,
+      "why": "Заперечення існування (<code>no conozco ninguna…</code>) завжди вимагає <code>Subjuntivo</code>: <code>deje</code>."
+    },
+    {
+      "prompt": "Яке дієслово означає «навіювати / пробуджувати образи чи спогади»?",
+      "options": [
+        "fomentar",
+        "evocar",
+        "desmentir",
+        "peatonalizar"
+      ],
+      "answer": 1,
+      "why": "<code>Evocar</code> вживається в мистецтві й літературі для опису образів та асоціацій, які викликає твір."
+    },
+    {
+      "prompt": "З яким архітектурним напрямом насамперед пов’язана творчість Антоніо Гауді в Барселоні?",
+      "options": [
+        "el modernismo",
+        "la turistificación",
+        "el sensacionalismo",
+        "la transición ecológica"
+      ],
+      "answer": 0,
+      "why": "Антоніо Гауді — головний представник каталонського модернізму (<code>el modernismo</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Більбао: культурний гід для вибагливого мандрівника",
+    "prompt": "<p>Уявіть, що ви пишете міні-есей для культурного журналу в Більбао (8–10 речень) про <strong>музей, будівлю або художній напрям, який варто побачити в Іспанії чи вашій країні</strong>:</p><ol><li>Опишіть конкретну пам’ятку або твір, використовуючи щонайменше <strong>два означальні речення з Indicativo</strong> (реальні факти).</li><li>Додайте щонайменше <strong>два означальні речення з Subjuntivo</strong> (пошук ідеального культурного простору, узагальнення <code>quien quiera…</code> або заперечення <code>no hay… que…</code>).</li><li>Використайте щонайменше шість слів уроку: <code>patrimonio, vanguardia, pincelada, fachada, evocar, transmitir, obra maestra, restauración</code>.</li></ol>",
+    "criteria": [
+      "Чітко й безпомилково протиставлено означальні речення з Indicativo та Subjuntivo.",
+      "Природно вжито щонайменше шість мистецьких та архітектурних термінів рівня B2.",
+      "Текст створює яскравий образ пам’ятки та висловлює особисту естетичну оцінку."
+    ]
+  }
+}

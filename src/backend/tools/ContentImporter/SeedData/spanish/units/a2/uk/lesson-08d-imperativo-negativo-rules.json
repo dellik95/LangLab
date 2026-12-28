@@ -1,0 +1,757 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Утворювати <strong>заперечний імператив для ВСІХ осіб</strong> (<code>no + tú / vosotros / usted / ustedes</code>) за єдиним правилом «обміну голосних» від основи <code>yo</code> (<code>¡No hables!</code>, <code>¡No comas!</code>, <code>¡No salgáis!</code>, <code>¡No diga eso!</code>, <code>¡No se preocupen!</code>).",
+    "Завжди ставити займенники <strong>ПЕРЕД дієсловом</strong> (одразу після <code>no</code>) у будь-якому заперечному наказі (<code>No me lo digas</code>, <code>No te preocupes</code>, <code>No lo hagas</code>, <code>No os perdáis</code>) — без жодних тильд від приєднання.",
+    "Безпомилково застосовувати 5 неправильних основ (<code>no vayas/vayáis</code>, <code>no seas/seáis</code>, <code>no sepas</code>, <code>no des</code>, <code>no estés</code>) та орфографію <code>-car/-gar/-zar</code> (<code>no busques, no llegues, no empieces, no toques</code>).",
+    "Розуміти й формулювати заборони, застереження та дружні поради в іспанських містах (Сарагоса: Базиліка дель Пілар, старий центр і вітер сьєрсо)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Заперечний імператив для ВСІХ осіб: обмін голосних, винятки та контраст із «ТАК»",
+      "notes": [
+        "Чудова новина: заперечний імператив (<code>¡No…!</code>) використовує <strong>ТОЙ САМИЙ «обмін голосних»</strong> від основи <code>yo</code> Presente, що ви вже вивчили для <code>usted / ustedes</code>! Просто додаємо закінчення для <code>tú</code> і <code>vosotros</code>: <strong><code>-ar → -es / -éis / -e / -en</code></strong>, а <strong><code>-er / -ir → -as / -áis / -a / -an</code></strong>.",
+        "<strong>Головний контраст для <code>tú</code> і <code>vosotros</code>:</strong> у стверджувальному наказі ви кажете <code>¡Habla! / ¡Hablad!</code>, <code>¡Ven!</code>, <code>¡Haz!</code>, <code>¡Sal!</code>, <code>¡Ve!</code> — а щойно з’являється <code>no</code>, ВСІ особи переходять на обмін голосних: <code>¡No hables! / ¡No habléis!</code>, <code>¡No vengas!</code>, <code>¡No hagas!</code>, <code>¡No salgas!</code>, <code>¡No vayas!</code>. Запам’ятайте: <code>*No haz</code> або <code>*No hablad</code> — груба помилка!",
+        "<strong>Ті самі 5 неправильних основ:</strong> <code>ir → no vayas / no vayáis / no vaya / no vayan</code>, <code>ser → no seas / no seáis / no sea / no sean</code>, <code>saber → no sepas / no sepáis</code>, <code>dar → no des / no deis / no dé / no den</code>, <code>estar → no estés / no estéis / no esté / no estén</code>.",
+        "<strong>Орфографія <code>-car / -gar / -zar</code> перед <code>-e</code>:</strong> <code>buscar → no busques / no busquéis</code> (<code>c→qu</code>), <code>tocar → no toques / no toquen</code>, <code>llegar → no llegues / no lleguéis</code> (<code>g→gu</code>), <code>apagar → no apagues</code>, <code>empezar → no empieces / no empecéis</code> (<code>z→c</code> — зверніть увагу: у <code>vosotros</code> чергування <code>e→ie</code> немає!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив (yo Presente)",
+            "no + tú",
+            "no + vosotros",
+            "no + usted",
+            "no + ustedes"
+          ],
+          "rows": [
+            [
+              "hablar (hablo)",
+              "no hables",
+              "no habléis",
+              "no hable",
+              "no hablen"
+            ],
+            [
+              "comer (como)",
+              "no comas",
+              "no comáis",
+              "no coma",
+              "no coman"
+            ],
+            [
+              "salir (salgo)",
+              "no salgas",
+              "no salgáis",
+              "no salga",
+              "no salgan"
+            ],
+            [
+              "hacer (hago)",
+              "no hagas",
+              "no hagáis",
+              "no haga",
+              "no hagan"
+            ],
+            [
+              "decir (digo)",
+              "no digas",
+              "no digáis",
+              "no diga",
+              "no digan"
+            ],
+            [
+              "tener (tengo)",
+              "no tengas",
+              "no tengáis",
+              "no tenga",
+              "no tengan"
+            ],
+            [
+              "ir (неправ.)",
+              "no vayas",
+              "no vayáis",
+              "no vaya",
+              "no vayan"
+            ],
+            [
+              "ser (неправ.)",
+              "no seas",
+              "no seáis",
+              "no sea",
+              "no sean"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Орфографія -car / -gar / -zar",
+            "no + tú",
+            "no + vosotros",
+            "no + usted / ustedes",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "buscar (c → qu)",
+              "no busques",
+              "no busquéis",
+              "no busque / busquen",
+              "не шукай / не шукайте"
+            ],
+            [
+              "tocar (c → qu)",
+              "no toques",
+              "no toquéis",
+              "no toque / toquen",
+              "не торкайся / не торкайтеся"
+            ],
+            [
+              "llegar (g → gu)",
+              "no llegues",
+              "no lleguéis",
+              "no llegue / lleguen",
+              "не спізнюйся / не приходьте (пізно)"
+            ],
+            [
+              "apagar (g → gu)",
+              "no apagues",
+              "no apaguéis",
+              "no apague / apaguen",
+              "не вимикай / не вимикайте"
+            ],
+            [
+              "empezar (z → c)",
+              "no empieces",
+              "no empecéis",
+              "no empiece / empiecen",
+              "не починай / не починайте"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡No hables tan alto dentro de la Basílica del Pilar y no hagas fotos con flash!",
+          "Не говори так голосно всередині Базиліки дель Пілар і не роби фото зі спалахом!",
+          "",
+          "/no ˈaβles tan ˈalto ˈdentɾo ðe la βaˈsilika ðel piˈlaɾ i no ˈaɣas ˈfotos koɱ ˈflas/"
+        ],
+        [
+          "Chicos, no salgáis sin abrigo hoy: el cierzo de Zaragoza es muy frío.",
+          "Друзі, не виходьте сьогодні без пальта: сарагоський вітер сьєрсо дуже холодний.",
+          "",
+          "/ˈtʃikos no salˈɣajs sin aˈβɾiɣo ˈoj el ˈθjeɾθo ðe θaɾaˈɣoθa ˈez ˈmuj ˈfɾio/"
+        ],
+        [
+          "Señores, por favor, no toquen los frescos de Goya y no enciendan el móvil.",
+          "Панове, будь ласка, не торкайтеся фресок Гої й не вмикайте телефон.",
+          "",
+          "/seˈɲoɾes poɾ faˈβoɾ no ˈtoken los ˈfɾeskos de ˈɣoʝa i no enˈθjendan el ˈmoβil/"
+        ],
+        [
+          "No llegues tarde a cenar en El Tubo y no empieces sin nosotros.",
+          "Не спізнися на вечерю в кварталі Ель-Тубо й не починай без нас.",
+          "",
+          "/no ˈʎeɣes ˈtaɾðe a θeˈnaɾ en el ˈtuβo i no emˈpjeθes sin noˈsotɾos/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Маленький нюанс у «no + vosotros» для дієслів на -ir",
+        "body": "У дієсловах на <code>-ar / -er</code> у <code>no + vosotros</code> чергувань кореня немає (<code>no cerréis, no volváis, no os perdáis</code>). А в дієсловах на <code>-ir</code> із чергуванням голосна звужується (<code>o→u, e→i</code>): <code>dormir → no durmáis</code>, <code>pedir → no pidáis</code>, <code>seguir → no sigáis</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Площа Пілар у Сарагосі: заборони, попередження й дружні поради в заперечному імперативі.",
+        "altText": "Іспанська площа як контекст для заперечного імператива"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Залізне правило займенників у запереченні: ЗАВЖДИ ПЕРЕД дієсловом!",
+      "notes": [
+        "Якщо у стверджувальному імперативі (<code>¡Dímelo! ¡Hazlo! ¡Siéntese!</code>) займенники приклеюються <strong>після</strong> дієслова, то в будь-якому заперечному наказі працює <strong>протилежний закон</strong>: усі займенники (<code>me, te, se, nos, os, lo, la, los, las</code>) стоять <strong>ОКРЕМО ПЕРЕД дієсловом</strong>, одразу після <code>no</code>!",
+        "Порядок слів у заперечному імперативі незмінний: <strong><code>No + (зворотний / непрямий) + (прямий) + дієслово</code></strong>. Наприклад: <code>¡No me lo digas!</code> («Не кажи мені цього! / Не може бути!»), <code>¡No lo hagas!</code> («Не роби цього!»), <code>¡No te preocupes!</code> («Не хвилюйся!»), <code>¡No se preocupen!</code> («Не хвилюйтеся!»), <code>¡No os perdáis!</code> («Не загубіться!»).",
+        "Приємний бонус: оскільки займенники в запереченні стоять окремо, <strong>додаткові тильди від приєднання зникають</strong>! Порівняйте: <code>¡Dímelo! → ¡No me lo digas!</code> · <code>¡Siéntese! → ¡No se siente!</code> · <code>¡Lávate! → ¡No te laves!</code> (Залишаються лише власні тильди закінчень <code>-éis / -áis</code> у <code>vosotros</code> та <code>dé / esté</code>.)",
+        "Щоденні іспанські фрази підтримки та порад майже завжди використовують саме цю модель: <code>¡No te preocupes!</code> («Не хвилюйся!»), <code>¡No te olvides de…!</code> («Не забудь про…!»), <code>¡No le hagas caso!</code> («Не зважай на нього/неї!»), <code>¡No me digas!</code> («Та що ти кажеш! / Невже!»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Стверджувальний (займ. ПІСЛЯ)",
+            "Заперечний (займ. ПЕРЕД!)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "tú",
+              "¡Dímelo!",
+              "¡No me lo digas!",
+              "Скажи мені це! / Не кажи мені цього!"
+            ],
+            [
+              "tú",
+              "¡Hazlo ya!",
+              "¡No lo hagas!",
+              "Зроби це вже! / Не роби цього!"
+            ],
+            [
+              "tú",
+              "¡Preocúpate! (рідко)",
+              "¡No te preocupes!",
+              "Не хвилюйся!"
+            ],
+            [
+              "tú",
+              "¡Olvídalo!",
+              "¡No te olvides de eso!",
+              "Забудь це! / Не забудь про це!"
+            ],
+            [
+              "vosotros",
+              "¡Sentaos! / ¡Idos!",
+              "¡No os sentéis! / ¡No os vayáis!",
+              "Не сідайте! / Не йдіть!"
+            ],
+            [
+              "usted",
+              "¡Dígame! / ¡Siéntese!",
+              "¡No me diga! / ¡No se siente!",
+              "Не кажіть мені! / Не сідайте!"
+            ],
+            [
+              "ustedes",
+              "¡Acérquense!",
+              "¡No se acerquen! / ¡No se preocupen!",
+              "Не підходьте близько! / Не хвилюйтеся!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡No te preocupes por el viento, el cierzo parará por la tarde!",
+          "Не хвилюйся через вітер, сьєрсо вщухне ввечері!",
+          "",
+          "/no te pɾeokuˈpes poɾ el ˈβjento el ˈθjeɾθo paɾaˈɾa poɾ la ˈtaɾðe/"
+        ],
+        [
+          "¡No me lo digas! ¿De verdad está en obras el Puente de Piedra hoy?",
+          "Та не кажи! Невже Кам’яний міст сьогодні справді на ремонті?",
+          "",
+          "/no me lo ˈðiɣas de βeɾˈðað esˈta en ˈoβɾas el ˈpwente ðe ˈpjeðɾa ˈoj/"
+        ],
+        [
+          "Por favor, no se acerquen a las columnas antiguas ni se olviden de respetar las prohibiciones.",
+          "Будь ласка, не наближайтеся до старовинних колон і не забудьте дотримуватися заборон.",
+          "",
+          "/poɾ faˈβoɾ no se aˈθeɾken a las koˈlumnas anˈtiɣwaz ni se olˈβiðen de respeˈtaɾ las pɾojβiˈθjones/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Типова пастка: ніколи «*No dímelo» і ніколи «*No hazlo»!",
+        "body": "В іспанській заборонено просто дописати <code>no</code> перед стверджувальною командою! Завжди виконуйте два кроки разом: 1) перенесіть займенники ПЕРЕД дієслово; 2) увімкніть обмін голосних: <code>¡Dímelo! → ¡No me lo digas!</code> · <code>¡Hazlo! → ¡No lo hagas!</code> · <code>¡Siéntese! → ¡No se siente!</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для заборон, порад і прогулянки Сарагосою",
+      "notes": [
+        "Вивчіть 15 практичних слів, які постійно звучать у заперечному імперативі — від правил у базиліках до дружніх застережень у Сарагосі.",
+        "Зверніть увагу на дієслова з орфографією <code>-car/-gar/-zar</code>: <code>tocar, acercarse, apagar, llegar, empezar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "preocuparse",
+              "хвилюватися, перейматися",
+              "дієсл. звор.",
+              "/pɾeokuˈpaɾse/",
+              "¡No te preocupes, todo saldrá bien!"
+            ],
+            [
+              "olvidarse (de)",
+              "забувати (про)",
+              "дієсл. звор.",
+              "/olβiˈðaɾse/",
+              "No te olvides de coger la bufanda."
+            ],
+            [
+              "tocar (-car → qu)",
+              "торкатися; грати (на інстр.)",
+              "дієсл. (-ar)",
+              "/toˈkaɾ/",
+              "Por favor, no toquen las esculturas."
+            ],
+            [
+              "apagar (-gar → gu)",
+              "вимикати",
+              "дієсл. (-ar)",
+              "/apaˈɣaɾ/",
+              "No apagues la luz todavía."
+            ],
+            [
+              "llegar (-gar → gu)",
+              "приходити, прибувати",
+              "дієсл. (-ar)",
+              "/ʎeˈɣaɾ/",
+              "Chicos, no lleguéis tarde a la cena."
+            ],
+            [
+              "empezar (-zar → c)",
+              "починати",
+              "дієсл. (-ar)",
+              "/empeˈθaɾ/",
+              "No empieces sin leer las instrucciones."
+            ],
+            [
+              "encender (e → ie)",
+              "вмикати, запалювати",
+              "дієсл. (-er)",
+              "/enθenˈdeɾ/",
+              "No encienda el flash en la basílica."
+            ],
+            [
+              "acercarse (-car → qu)",
+              "наближатися, підходити близько",
+              "дієсл. звор.",
+              "/aθeɾˈkaɾse/",
+              "No se acerquen demasiado al cuadro."
+            ],
+            [
+              "perderse (e → ie)",
+              "загубитися; пропустити",
+              "дієсл. звор.",
+              "/peɾˈðeɾse/",
+              "¡No os perdáis por las calles de El Tubo!"
+            ],
+            [
+              "moverse (o → ue)",
+              "рухатися, ворушитися",
+              "дієсл. звор.",
+              "/moˈβeɾse/",
+              "No te muevas mientras hago la foto."
+            ],
+            [
+              "en obras",
+              "на ремонті (про вулицю/будівлю)",
+              "вираз",
+              "/en ˈoβɾas/",
+              "No vaya por esa calle, está en obras."
+            ],
+            [
+              "la prohibición",
+              "заборона",
+              "ім. ж. р.",
+              "/pɾojβiˈθjon/",
+              "Respeten la prohibición de hacer fotos."
+            ],
+            [
+              "la basílica",
+              "базиліка",
+              "ім. ж. р.",
+              "/baˈsilika/",
+              "La Basílica del Pilar domina la plaza."
+            ],
+            [
+              "el cierzo",
+              "сьєрсо (сильний холодний вітер у Сарагосі)",
+              "ім. ч. р.",
+              "/ˈθjeɾθo/",
+              "Con este cierzo, no salgas sin chaqueta."
+            ],
+            [
+              "hacer caso (a)",
+              "зважати, слухатися",
+              "вираз",
+              "/aˈθeɾ ˈkaso/",
+              "No le hagas caso a ese rumor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сарагоса та її знаменитий вітер «el cierzo»",
+        "body": "Жителі Сарагоси (Арагон) жартують, що в місті є два сезони: спека й <code>el cierzo</code> — поривчастий північно-західний вітер долини річки Ебро. Саме тому найкраща дружня порада тут — <code>¡No salgas sin abrigo ni bufanda!</code>"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У Базиліці дель Пілар і вечірні застереження в Сарагосі",
+      "notes": [
+        "Катерина та її друзі відвідують величну Базиліку дель Пілар у Сарагосі, а потім збираються на тапас у квартал <em>El Tubo</em>. Подивіться, як звучить заперечний імператив для всіх чотирьох осіб (<code>usted, ustedes, tú, vosotros</code>) і як усі займенники стоять ПЕРЕД дієсловом!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vigilante",
+          "target": "Buenas tardes, señores. Recuerden la prohibición dentro de la basílica: no hagan fotos, no enciendan el flash y no hablen en voz alta.",
+          "translation": "Добрий день, панове. Пам’ятайте про заборону всередині базиліки: не робіть фото, не вмикайте спалах і не говоріть голосно.",
+          "note": "Заперечне <code>ustedes</code>: <code>no hagan</code> (від <code>yo hago</code>), <code>no enciendan</code>, <code>no hablen</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Por supuesto, no se preocupe. ¿Podemos ver las pinturas de Goya desde aquí?",
+          "translation": "Звісно, не хвилюйтеся. Чи можемо ми подивитися фрески Гої звідси?",
+          "note": "Заперечне <code>usted</code> із займенником попереду: <code>no se preocupe</code>."
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "Sí, pero no se acerquen demasiado a las columnas y no toquen las rejas antiguas, por favor.",
+          "translation": "Так, але не підходьте надто близько до колон і не торкайтеся старовинних ґрат, будь ласка.",
+          "note": "<code>c → qu</code> у <code>no se acerquen</code> (<code>se</code> попереду!) і <code>no toquen</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Fuera ya sí podemos hacer una foto con el río Ebro. Kateryna, no te muevas ni un segundo… ¡perfecto!",
+          "translation": "Зовні вже точно можемо зробити фото з річкою Ебро. Катерино, не рухайся ані секунди… чудово!",
+          "note": "Заперечне <code>tú</code>: <code>no te muevas</code> (займенник <code>te</code> перед дієсловом!)."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Oye, no apagues el móvil todavía, que necesito ver el mapa de El Tubo. ¡Uy, mira, la calle Alfonso está en obras!",
+          "translation": "Слухай, не вимикай телефон ще, бо мені треба подивитися карту Ель-Тубо. Ой, дивися, вулиця Альфонсо на ремонті!",
+          "note": "<code>g → gu</code> у <code>no apagues</code> + вираз <code>en obras</code>."
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "No vayan por esa calle, está en obras hoy; rodeen la plaza por el otro lado.",
+          "translation": "Не йдіть тією вулицею, там сьогодні ремонт; обійдіть площу з іншого боку.",
+          "note": "Неправильне <code>ir → no vayan</code> (<code>ustedes</code>)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Chicos, nosotros vamos delante a reservar mesa. ¡No lleguéis tarde, no os perdáis por las callejuelas y no salgáis sin chaqueta por el cierzo!",
+          "translation": "Друзі, ми йдемо вперед бронювати столик. Не спізніться, не загубіться у вузьких вуличках і не виходьте без куртки через сьєрсо!",
+          "note": "Три форми <code>no + vosotros</code>: <code>no lleguéis</code> (<code>g→gu</code>), <code>no os perdáis</code> (<code>os</code> попереду!), <code>no salgáis</code>!"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡No te preocupes y no me lo digas dos veces! Tú no empieces a pedir tapas sin nosotros y no te olvides de pedir croquetas.",
+          "translation": "Не хвилюйся й не повторюй мені двічі! Ти не починай замовляти тапас без нас і не забудь замовити крокети.",
+          "note": "Займенники попереду: <code>no me lo digas</code>, <code>no te olvides</code> + <code>z→c</code> у <code>no empieces</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡No seas exagerada y no le hagas caso al reloj, llegaremos a tiempo! ¡No comáis nada antes de venir!",
+          "translation": "Не перебільшуй і не зважай на годинник, ми встигнемо! Не їжте нічого перед тим, як прийти!",
+          "note": "Неправильне <code>no seas</code>, вираз <code>no le hagas caso</code>, <code>no comáis</code> (<code>-er → -áis</code>)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сарагоса: Базиліка дель Пілар і тапас-лабіринт «El Tubo»",
+        "body": "Велична <code>Basílica de Nuestra Señora del Pilar</code> на березі річки Ебро прикрашена фресками самого Франсіско де Гої. А за кілька хвилин пішки починається <code>El Tubo</code> — лабіринт вузьких вуличок із легендарними тапас-барами Арагону."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¡No hables!",
+      "¡No comas!",
+      "¡No salgáis!",
+      "¡No diga eso!",
+      "¡No se preocupen!",
+      "¡No me lo digas!",
+      "¡No te preocupes!",
+      "¡No lo hagas!",
+      "¡No vayas!",
+      "no busques",
+      "no llegues tarde",
+      "no empieces"
+    ],
+    "gaps": [
+      {
+        "prompt": "Por favor, ¡no ___ tan alto dentro de la basílica! (hablar, tú)",
+        "solution": "hables",
+        "accepted": [
+          "hables"
+        ],
+        "hint": "Заперечне <code>tú</code> для дієслова на <code>-ar</code>: обмін голосних <code>-ar → -es</code>.",
+        "explanation": "<code>hablar → no hables</code> (у заперечному <code>tú</code> завжди <code>-es</code> для <code>-ar</code>)."
+      },
+      {
+        "prompt": "¡Chicos, no ___ sin chaqueta hoy porque sopla mucho cierzo! (salir, vosotros)",
+        "solution": "salgáis",
+        "accepted": [
+          "salgáis"
+        ],
+        "hint": "Основа <code>yo</code> (<code>salgo → salg-</code>) + закінчення <code>-áis</code> із тильдою!",
+        "explanation": "<code>salir → yo salgo → no salgáis</code> (для <code>-er/-ir</code> закінчення <code>-áis</code>)."
+      },
+      {
+        "prompt": "Señores, no se ___ por la obra; el puente abrirá mañana. (preocuparse, ustedes)",
+        "solution": "preocupen",
+        "accepted": [
+          "preocupen"
+        ],
+        "hint": "Займенник <code>se</code> уже стоїть попереду; обмін <code>-ar → -en</code> для <code>ustedes</code>.",
+        "explanation": "<code>preocuparse → no se preocupen</code>."
+      },
+      {
+        "prompt": "No ___ tarde a la cena en El Tubo; hemos reservado a las nueve. (llegar, tú)",
+        "solution": "llegues",
+        "accepted": [
+          "llegues"
+        ],
+        "hint": "Обмін <code>-ar → -es</code> + орфографічна зміна <code>g → gu</code> перед <code>e</code>!",
+        "explanation": "Щоб зберегти звук <code>/g/</code> перед <code>e</code>, пишемо <code>gu</code>: <code>no llegues</code>."
+      },
+      {
+        "prompt": "Oye, no ___ a comer todavía; espera a tus amigos. (empezar, tú)",
+        "solution": "empieces",
+        "accepted": [
+          "empieces"
+        ],
+        "hint": "Чергування <code>e → ie</code> + орфографічна зміна <code>z → c</code> перед <code>e</code>!",
+        "explanation": "<code>empezar → no empieces</code> (<code>z</code> перед <code>e</code> завжди стає <code>c</code>)."
+      },
+      {
+        "prompt": "Perdone, señor, no ___ por la calle Alfonso porque está en obras. (ir, usted)",
+        "solution": "vaya",
+        "accepted": [
+          "vaya"
+        ],
+        "hint": "Одне з 5 неправильних дієслів (<code>ir</code> у формі <code>usted</code>).",
+        "explanation": "<code>ir</code> має неправильну основу <code>vay-</code>: <code>no vaya</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Не кажи мені цього! (tú: decir + me + lo)",
+        "solution": "¡No me lo digas!",
+        "accepted": [
+          "¡No me lo digas!",
+          "No me lo digas."
+        ],
+        "hint": "Обидва займенники стоять ПЕРЕД дієсловом (<code>no me lo</code>) + <code>digo → digas</code>.",
+        "explanation": "Порядок у заперечному імперативі: <code>no + непрямий + прямий + дієслово</code> → <code>¡No me lo digas!</code>"
+      },
+      {
+        "prompt": "Не хвилюйся й не роби цього зараз! (tú: preocuparse, hacer + lo)",
+        "solution": "¡No te preocupes y no lo hagas ahora!",
+        "accepted": [
+          "¡No te preocupes y no lo hagas ahora!",
+          "No te preocupes y no lo hagas ahora."
+        ],
+        "hint": "Займенники <code>te</code> і <code>lo</code> ставимо ПЕРЕД дієсловами: <code>no te preocupes</code>, <code>no lo hagas</code>.",
+        "explanation": "У запереченні займенники завжди перед дієсловом, і тильда не потрібна: <code>no te preocupes</code>, <code>no lo hagas</code>."
+      },
+      {
+        "prompt": "Не торкайтеся картин і не підходьте занадто близько, будь ласка. (ustedes: tocar, acercarse)",
+        "solution": "No toquen los cuadros ni se acerquen demasiado, por favor.",
+        "accepted": [
+          "No toquen los cuadros ni se acerquen demasiado, por favor.",
+          "No toquen los cuadros y no se acerquen demasiado, por favor.",
+          "Por favor, no toquen los cuadros ni se acerquen demasiado."
+        ],
+        "hint": "<code>c → qu</code> в обох дієсловах: <code>no toquen</code>, <code>se acerquen</code> (<code>se</code> попереду!).",
+        "explanation": "Орфографія <code>-car → -quen</code> + займенник <code>se</code> перед дієсловом."
+      },
+      {
+        "prompt": "Не шукай ключі в машині й не вимикай світло! (tú: buscar, apagar)",
+        "solution": "¡No busques las llaves en el coche y no apagues la luz!",
+        "accepted": [
+          "¡No busques las llaves en el coche y no apagues la luz!",
+          "No busques las llaves en el coche y no apagues la luz."
+        ],
+        "hint": "<code>buscar (c→qu) → no busques</code>; <code>apagar (g→gu) → no apagues</code>.",
+        "explanation": "Обидва дієслова вимагають орфографічної зміни перед <code>-es</code>: <code>no busques</code>, <code>no apagues</code>."
+      },
+      {
+        "prompt": "Друзі, не їжте так швидко й не загубіться в центрі! (vosotros: comer, perderse)",
+        "solution": "¡Chicos, no comáis tan rápido y no os perdáis en el centro!",
+        "accepted": [
+          "¡Chicos, no comáis tan rápido y no os perdáis en el centro!",
+          "Chicos, no comáis tan rápido y no os perdáis en el centro.",
+          "¡Chicos, no comáis tan rápido y no os perdáis por el centro!",
+          "¡Amigos, no comáis tan rápido y no os perdáis en el centro!"
+        ],
+        "hint": "<code>-er → -áis</code> (<code>no comáis</code>), <code>os</code> стоїть ПЕРЕД <code>perdáis</code> (без чергування <code>e→ie</code>!).",
+        "explanation": "Заперечне <code>vosotros</code>: <code>no comáis</code> і <code>no os perdáis</code>."
+      },
+      {
+        "prompt": "Не кажіть цього й не забудьте про заборону! (usted: decir, olvidarse de)",
+        "solution": "No diga eso y no se olvide de la prohibición.",
+        "accepted": [
+          "No diga eso y no se olvide de la prohibición.",
+          "¡No diga eso y no se olvide de la prohibición!"
+        ],
+        "hint": "<code>digo → no diga</code>; займенник <code>se</code> перед <code>olvide</code>.",
+        "explanation": "Заперечне <code>usted</code>: <code>No diga eso</code> і <code>no se olvide</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Заперечний імператив для всіх 4 осіб",
+      "items": [
+        {
+          "term": "-ar → no -es / -éis / -e / -en",
+          "meaning": "no hables · no habléis · no hable · no hablen"
+        },
+        {
+          "term": "-er/-ir → no -as / -áis / -a / -an",
+          "meaning": "no comas · no comáis · no coma · no coman"
+        },
+        {
+          "term": "від основи yo (salgo, hago, digo, tengo)",
+          "meaning": "no salgáis · no lo hagas · no diga eso · no tengas miedo"
+        },
+        {
+          "term": "5 неправильних (ir, ser, saber, dar, estar)",
+          "meaning": "no vayas · no seas · no sepas · no des · no estés"
+        },
+        {
+          "term": "-car → qu · -gar → gu · -zar → c",
+          "meaning": "no busques / no toquen · no llegues / no apagues · no empieces"
+        },
+        {
+          "term": "контраст tú: ТАК vs НІ",
+          "meaning": "ven/no vengas · haz/no hagas · ve/no vayas · sé/no seas"
+        }
+      ]
+    },
+    {
+      "title": "Займенники ПЕРЕД дієсловом у запереченні",
+      "items": [
+        {
+          "term": "¡No me lo digas! / ¡No lo hagas!",
+          "meaning": "обидва займенники окремо між no і дієсловом"
+        },
+        {
+          "term": "¡No te preocupes! / ¡No se preocupen!",
+          "meaning": "Не хвилюйся! / Не хвилюйтеся!"
+        },
+        {
+          "term": "¡No te olvides de…! / ¡No te muevas!",
+          "meaning": "Не забудь про…! / Не рухайся!"
+        },
+        {
+          "term": "¡No os perdáis! / ¡No se acerquen!",
+          "meaning": "Не загубіться! / Не підходьте близько!"
+        },
+        {
+          "term": "no le hagas caso",
+          "meaning": "не зважай на нього/неї (не слухай)"
+        },
+        {
+          "term": "en obras · la prohibición · el cierzo",
+          "meaning": "на ремонті · заборона · сарагоський вітер сьєрсо"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно перетворити стверджувальну команду «¡Ven y hazlo!» на заперечну (<code>tú</code>)?",
+      "options": [
+        "¡No ven y no hazlo!",
+        "¡No vengas y no lo hagas!",
+        "¡No vienes y no lo haces!",
+        "¡No vengas y no hagaslo!"
+      ],
+      "answer": 1,
+      "why": "Заперечний імператив бере основу <code>yo</code> з обміном голосних (<code>vengas, hagas</code>), а займенник <code>lo</code> переходить ПЕРЕД дієслово: <code>no lo hagas</code>."
+    },
+    {
+      "prompt": "Оберіть рядок, де ВСІ три форми заперечного імператива <code>vosotros</code> правильні:",
+      "options": [
+        "no hablad / no comed / no salid",
+        "no habléis / no comáis / no salgáis",
+        "no habláis / no coméis / no salís",
+        "no hableis / no comais / no salais"
+      ],
+      "answer": 1,
+      "why": "У заперечному <code>vosotros</code> працює обмін голосних із тильдою (<code>-ar → -éis</code>, <code>-er/-ir → -áis</code>) і основа <code>yo</code>: <code>no habléis, no comáis, no salgáis</code>."
+    },
+    {
+      "prompt": "Який рядок містить ПРАВИЛЬНУ орфографію <code>-car / -gar / -zar</code> у заперечному <code>tú</code>?",
+      "options": [
+        "no busces / no lleges / no empiezes",
+        "no buscas / no llegas / no empiezas",
+        "no busques / no llegues / no empieces",
+        "no busque / no llegue / no empiece"
+      ],
+      "answer": 2,
+      "why": "Перед <code>-es</code> діють правила <code>c→qu</code>, <code>g→gu</code>, <code>z→c</code>: <code>no busques, no llegues, no empieces</code>."
+    },
+    {
+      "prompt": "Оберіть речення з ПРАВИЛЬНОЮ позицією займенника та правильним дієсловом (<code>ustedes</code>):",
+      "options": [
+        "No preocúpense, la basílica abre a las siete.",
+        "No se preocupen, la basílica abre a las siete.",
+        "No se preocupan, la basílica abre a las siete.",
+        "Se no preocupen, la basílica abre a las siete."
+      ],
+      "answer": 1,
+      "why": "У заперечному імперативі займенник завжди стоїть між <code>no</code> і дієсловом (з обміном голосних): <code>No se preocupen</code>."
+    },
+    {
+      "prompt": "Заповніть пропуски (<code>tú</code>): «¡No ___ injusto y no ___ allí solo por la noche!» (ser / ir)",
+      "options": [
+        "eres / vas",
+        "sé / ve",
+        "seas / vayas",
+        "se / vaya"
+      ],
+      "answer": 2,
+      "why": "<code>ser</code> і <code>ir</code> належать до 5 неправильних основ: у заперечному <code>tú</code> — <code>no seas</code> та <code>no vayas</code>."
+    },
+    {
+      "prompt": "Як правильно перетворити «¡Dímelo!» на заперечний наказ для <code>tú</code>?",
+      "options": [
+        "¡No dímelo!",
+        "¡No me lo di!",
+        "¡No me lo dices!",
+        "¡No me lo digas!"
+      ],
+      "answer": 3,
+      "why": "У запереченні обидва займенники виходять ПЕРЕД дієслово (<code>no me lo</code>), а <code>decir</code> бере основу <code>yo</code> + <code>-as</code>: <code>¡No me lo digas!</code>"
+    }
+  ],
+  "mission": {
+    "title": "Заборони в базиліці та чекліст «Чого НЕ робити в Сарагосі»",
+    "prompt": "<p>Напишіть два короткі списки застережень (8–9 речень загалом), щоб відпрацювати заперечний імператив для ВСІХ осіб:</p><ol><li><strong>Офіційні правила у Базиліці дель Пілар (<code>no + usted / ustedes</code>, 3–4 речення):</strong> сформулюйте заборони для відвідувачів, використавши щонайменше 1 орфографічну зміну (<code>no toquen, no se acerquen, no apaguen</code>), 1 дієслово від основи <code>yo</code> або виняток (<code>no hagan, no vayan, no diga</code>) та 1 заперечний наказ із займенником попереду (<code>no se preocupen, no se olviden</code>).</li><li><strong>Дружні поради перед прогулянкою Сарагосою (<code>no + tú / vosotros</code>, 4–5 речень):</strong> застережіть друзів, чого НЕ робити (вітер сьєрсо, квартал El Tubo, вулиці на ремонті), використавши <code>no salgáis / no salgas</code>, 1 форму <code>-car/-gar/-zar</code> (<code>no busques, no llegues, no empieces</code>) і 2 заперечні команди із займенниками ПЕРЕД дієсловом (<code>no te preocupes, no lo hagas, no me lo digas, no os perdáis</code>).</li></ol>",
+    "criteria": [
+      "Правильно застосовано обмін голосних для всіх заперечних осіб (no + tú, vosotros, usted, ustedes).",
+      "Безпомилково вжито щонайменше 2 основи від yo або 5 неправильних (no salgas/salgáis, no hagas/hagan, no vayas/vayan, no seas, no digas/diga).",
+      "Дотримано орфографії -car/-gar/-zar (no busques, no toquen, no llegues/lleguéis, no empieces, no apagues).",
+      "Усі займенники в запереченні стоять ПЕРЕД дієсловом без помилкового приклеювання в кінці (no me lo digas, no te preocupes, no lo hagas, no se acerquen, no os perdáis)."
+    ]
+  }
+}

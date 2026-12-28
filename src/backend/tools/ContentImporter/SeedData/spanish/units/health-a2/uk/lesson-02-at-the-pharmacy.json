@@ -1,0 +1,610 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Впевнено звертатися до фармацевта в Іспанії з ввічливими проханнями (<code>¿Tiene algo para…?, ¿Necesito receta médica?, ¿Me puede dar…?</code>).",
+    "Розуміти форми ліків і дозування (<code>comprimidos, jarabe, pomada, sobres, cada ocho horas, después de las comidas</code>).",
+    "Орієнтуватися в роботі іспанських аптек, зокрема чергових аптек <strong>farmacia de guardia</strong> та зеленого хреста на вулиці."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливі прохання в аптеці (usted) та вирази дозування",
+      "notes": [
+        "В іспанській аптеці фармацевти — це кваліфіковані медичні фахівці, тому з ними найприродніше спілкуватися ввічливо (на <code>usted</code> або в безособовій формі) за допомогою формул <code><strong>¿Tiene algo para…?</strong></code> («У вас є щось від…?»), <code><strong>¿Me puede dar…?</strong></code> («Не могли б Ви дати мені…?») та <code><strong>Quería…</strong></code> («Я хотів/хотіла б…»).",
+        "<strong>Зверніть увагу на прийменник <code>para</code>!</strong> В українській ми кажемо «ліки <em>від</em> кашлю», а в іспанській — <mark><code>algo <strong>para</strong> la tos / el dolor de cabeza / la fiebre</code></mark> (дослівно «для [лікування] кашлю»)! Не кажіть <em>de la tos</em> у цьому значенні.",
+        "<strong>Як розуміти дозування:</strong> частоту прийому передає конструкція <code><strong>cada</strong> + число + horas / días</code> (<code>cada ocho horas</code> — кожні 8 годин), а зв’язок із їжею — <code><strong>antes de</strong></code> (до їди) або <code><strong>después de</strong> las comidas</code> (після їди) та <code>con el estómago lleno / en ayunas</code> (на повний шлунок / натщесерце)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція в аптеці",
+            "Готова формула (ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Попросити пораду",
+              "¿Tiene algo para + симптом?",
+              "¿Tiene algo para la tos seca?",
+              "У Вас є щось від сухого кашлю?"
+            ],
+            [
+              "Попросити конкретні ліки",
+              "Quería… / ¿Me puede dar…?",
+              "Quería una caja de paracetamol.",
+              "Я хотів(ла) б упаковку парацетамолу."
+            ],
+            [
+              "Запитати про рецепт",
+              "¿Hace falta / Necesito receta?",
+              "¿Necesito receta médica para esto?",
+              "Мені потрібен рецепт на це?"
+            ],
+            [
+              "Запитати про прийом",
+              "¿Cómo se toma / se aplica?",
+              "¿Cómo se toma este jarabe?",
+              "Як приймати цей сироп?"
+            ],
+            [
+              "Частота прийому",
+              "cada + число + horas",
+              "Un comprimido cada ocho horas.",
+              "По одній таблетці кожні вісім годин."
+            ],
+            [
+              "Прив’язка до їди",
+              "antes / después de las comidas",
+              "Tómelo siempre después de las comidas.",
+              "Приймайте його завжди після їди."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, ¿tiene algo para el dolor de garganta y la congestión nasal?",
+          "Доброго дня, у Вас є щось від болю в горлі та закладеності носа?",
+          "",
+          "/ˈbwenas ˈtaɾðes ˈtjene ˈalɣo ˈpaɾa el doˈloɾ ðe ɣaɾˈɣanta i la koŋxesˈtjon naˈsal/"
+        ],
+        [
+          "Tiene que tomar un comprimido cada ocho horas, siempre después de las comidas.",
+          "Вам потрібно приймати по одній таблетці кожні вісім годин, завжди після їди.",
+          "",
+          "/ˈtjene ke toˈmaɾ uŋ kompɾiˈmiðo ˈkaða ˈotʃo ˈoɾas ˈsjempɾe ðesˈpwes ðe las koˈmiðas/"
+        ],
+        [
+          "¿Necesito receta médica para este antibiótico o puedo comprarlo sin receta?",
+          "Мені потрібен лікарський рецепт на цей антибіотик чи я можу купити його без рецепта?",
+          "",
+          "/neθeˈsito reˈθeta ˈmeðika ˈpaɾa ˈeste antiˈβjotiko o ˈpweðo komˈpɾaɾlo sin reˈθeta/"
+        ],
+        [
+          "Si os duele la espalda, esta pomada se aplica dos veces al día con un masaje suave.",
+          "Якщо у вас болить спина, цю мазь наносять двічі на день легким масажем.",
+          "",
+          "/si os ˈðwele la esˈpalda ˈesta poˈmaða se aˈplika ˈdos ˈβeθes al ˈdia kon um maˈsaxe ˈswaβe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Антибіотики в Іспанії — суворо за рецептом!",
+        "body": "В Іспанії антибіотики (<code>antibióticos</code>) та сильні препарати продають <strong>лише за рецептом лікаря</strong> (<code>con receta médica</code>). Натомість без рецепта (<code>sin receta</code>) фармацевт легко підбере парацетамол, ібупрофен 400 мг, сироп від кашлю, пастилки для горла або спрей для носа."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Сарагоса: спілкування в іспанській аптеці та розуміння інструкцій.",
+        "altText": "Ілюстрація до уроку про візит до іспанської аптеки"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як працює іспанська аптека: зелений хрест, форми ліків і «farmacia de guardia»",
+      "notes": [
+        "У будь-якому місті Іспанії аптеку впізнаєте здалеку за яскравим <mark>зеленим світлодіодним хрестом</mark> (<code>la cruz verde</code>), який часто показує ще й час та температуру повітря. Ліки в Іспанії продають <strong>виключно в аптеках</strong> — у супермаркетах ви не знайдете навіть парацетамолу.",
+        "Якщо ліки знадобилися вночі, у неділю або на свято, шукайте <strong><code>la farmacia de guardia</code></strong> (чергову аптеку). Список найближчих чергових аптек із адресами завжди висить на дверях кожної зачиненої аптеки!",
+        "Обов’язково знайте різницю між <code><strong>tomar</strong></code> (приймати всередину: <code>comprimidos, pastillas, jarabe, sobres</code>) та <code><strong>aplicar / ponerse</strong></code> (наносити зовнішньо: <code>pomada, crema, gotas</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Форма ліків (ES)",
+            "Дієслово",
+            "Переклад і пояснення (UK)"
+          ],
+          "rows": [
+            [
+              "los comprimidos / las pastillas",
+              "tomar (con agua / chupar)",
+              "таблетки / пастилки (<code>pastillas para chupar</code> — льодяники для горла)"
+            ],
+            [
+              "el jarabe",
+              "tomar (una cucharada / ml)",
+              "сироп (найчастіше від кашлю)"
+            ],
+            [
+              "los sobres",
+              "disolver en agua y tomar",
+              "саше / пакетики з порошком (розчиняються у воді)"
+            ],
+            [
+              "la pomada / la crema",
+              "aplicar / ponerse",
+              "мазь / крем (для м’язів, шкіри чи синців)"
+            ],
+            [
+              "las gotas / el espray nasal",
+              "echarse / ponerse",
+              "краплі (для очей/вух) / спрей для носа"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ayer por la noche fuimos a la farmacia de guardia del centro de Zaragoza.",
+          "Учора ввечері ми ходили до чергової аптеки в центрі Сарагоси.",
+          "",
+          "/aˈʝeɾ poɾ la ˈnotʃe ˈfwimos a la faɾˈmaθja ðe ˈɣwaɾðja ðel ˈθentɾo ðe θaɾaˈɣoθa/"
+        ],
+        [
+          "Disuelve un sobre en un vaso de agua y tómalo antes de dormir.",
+          "Розчини одне саше у склянці води й випий перед сном.",
+          "",
+          "/diˈswelβe un ˈsoβɾe en um ˈbaso ðe ˈaɣwa i ˈtomalo ˈantes ðe ðoɾˈmiɾ/"
+        ],
+        [
+          "Aquí tienes el prospecto: léelo bien para ver los efectos secundarios.",
+          "Ось інструкція: уважно прочитай її, щоб подивитися побічні ефекти.",
+          "",
+          "/aˈki ˈtjenes el pɾosˈpekto ˈleelo ˈβjem ˈpaɾa ˈβeɾ los eˈfektos sekunˈdaɾjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«El prospecto» та «el medicamento genérico»",
+        "body": "Вкладиш-інструкція всередині коробки називається <code>el prospecto</code>. А якщо хочете зекономити, запитайте фармацевта: <code>¿Tiene el genérico?</code> («Чи є у Вас генерик?») — в Іспанії це абсолютно стандартна й вигідна практика."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 ключових слів для іспанської аптеки",
+      "notes": [
+        "14 практичних слів і виразів, які зроблять будь-який візит до аптеки в Іспанії легким і спокійним.",
+        "Звертайте увагу на <code>/θ/</code> у <code>farmacia, receta</code> та <code>/x/</code> у <code>jarabe</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la farmacia de guardia",
+              "чергова аптека (24/7 або вихідного дня)",
+              "ім. ж. р.",
+              "/la faɾˈmaθja ðe ˈɣwaɾðja/",
+              "¿Cuál es la farmacia de guardia hoy?"
+            ],
+            [
+              "la receta médica",
+              "лікарський рецепт",
+              "ім. ж. р.",
+              "/la reˈθeta ˈmeðika/",
+              "Este medicamento necesita receta médica."
+            ],
+            [
+              "el comprimido",
+              "таблетка (медичний термін)",
+              "ім. ч. р.",
+              "/el kompɾiˈmiðo/",
+              "Tome un comprimido cada ocho horas."
+            ],
+            [
+              "la pastilla",
+              "таблетка / пастилка (розмовне)",
+              "ім. ж. р.",
+              "/la pasˈtiʎa/",
+              "Quiero unas pastillas para la garganta."
+            ],
+            [
+              "el jarabe",
+              "сироп",
+              "ім. ч. р.",
+              "/el xaˈɾaβe/",
+              "Este jarabe calma muy bien la tos."
+            ],
+            [
+              "el sobre",
+              "саше, пакетик із порошком",
+              "ім. ч. р.",
+              "/el ˈsoβɾe/",
+              "Un sobre disuelto en agua cada doce horas."
+            ],
+            [
+              "la pomada",
+              "мазь",
+              "ім. ж. р.",
+              "/la poˈmaða/",
+              "Aplíquese la pomada por la mañana y por la noche."
+            ],
+            [
+              "las gotas",
+              "краплі",
+              "ім. ж. р. мн.",
+              "/las ˈɣotas/",
+              "Necesito unas gotas para los ojos secos."
+            ],
+            [
+              "el analgésico",
+              "знеболювальне",
+              "ім. ч. р.",
+              "/el analˈxesiko/",
+              "¿Tiene algún analgésico suave sin receta?"
+            ],
+            [
+              "la dosis",
+              "доза, дозування",
+              "ім. ж. р.",
+              "/la ˈdosis/",
+              "No supere la dosis diaria recomendada."
+            ],
+            [
+              "el prospecto",
+              "інструкція до ліків",
+              "ім. ч. р.",
+              "/el pɾosˈpekto/",
+              "En el prospecto vienen las indicaciones."
+            ],
+            [
+              "los efectos secundarios",
+              "побічні ефекти",
+              "ім. ч. р. мн.",
+              "/los eˈfektos sekunˈdaɾjos/",
+              "¿Este jarabe produce sueño como efecto secundario?"
+            ],
+            [
+              "en ayunas",
+              "натщесерце",
+              "присл. вираз",
+              "/en aˈʝunas/",
+              "Estas pastillas se toman en ayunas."
+            ],
+            [
+              "cada ocho horas",
+              "кожні вісім годин",
+              "присл. вираз",
+              "/ˈkaða ˈotʃo ˈoɾas/",
+              "Tome cinco mililitros cada ocho horas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисне питання про сонливість: «¿Da sueño?»",
+        "body": "Якщо ви за кермом або працюєте, запитайте фармацевта про сироп чи антигістамінне просто й природно: <code>¿Esto da sueño?</code> («Це викликає сонливість?»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: В аптеці в центрі Сарагоси — підбираємо ліки від застуди",
+      "notes": [
+        "Наталя заходить до аптеки в Сарагосі після робочого дня, щоб купити засоби від застуди й кашлю. Зверніть увагу на ввічливий стиль спілкування та чіткі пояснення дозування."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Farmacéutico",
+          "target": "Buenas tardes. ¿En qué le puedo ayudar?",
+          "translation": "Доброго дня. Чим я можу Вам допомогти?",
+          "note": "Стандартне ввічливе вітання працівника аптеки в Іспанії (на <code>usted</code>)."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Buenas tardes. Mire, estoy bastante resfriada y tengo tos seca. ¿Tiene algo para la tos y el dolor de garganta?",
+          "translation": "Доброго дня. Дивіться, я досить сильно застуджена і в мене сухий кашель. У Вас є щось від кашлю та болю в горлі?",
+          "note": "<code>Mire…</code> (ввічливий вступ на <code>usted</code>) + <code>¿Tiene algo para…?</code>."
+        },
+        {
+          "speaker": "Farmacéutico",
+          "target": "¿Tiene fiebre o algún otro síntoma? ¿Es alérgica a algún medicamento?",
+          "translation": "У Вас є температура чи ще якісь симптоми? Чи є алергія на якісь ліки?",
+          "note": "Фармацевти в Іспанії завжди уточнюють алергії й супутні симптоми перед рекомендацією."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "No, alergias no tengo, y fiebre tampoco, solo un poco de congestión nasal.",
+          "translation": "Ні, алергій немає, температури теж, лише трохи закладений ніс.",
+          "note": "Природне заперечення з <code>tampoco</code> («теж ні»)."
+        },
+        {
+          "speaker": "Farmacéutico",
+          "target": "Perfecto. Para la tos le recomiendo este jarabe, y para la garganta unas pastillas para chupar. Ninguno necesita receta médica.",
+          "translation": "Чудово. Від кашлю рекомендую цей сироп, а для горла — пастилки для розсмоктування. Жоден із них не потребує рецепта.",
+          "note": "<code>Pastillas para chupar</code> + <code>necesitar receta médica</code>."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Genial. ¿Cómo se toma el jarabe? ¿Da sueño?",
+          "translation": "Чудово. Як приймати сироп? Він викликає сонливість?",
+          "note": "Два найпрактичніші запитання в аптеці: <code>¿Cómo se toma?</code> і <code>¿Da sueño?</code>."
+        },
+        {
+          "speaker": "Farmacéutico",
+          "target": "No da sueño. Tome diez mililitros cada ocho horas, preferiblemente después de las comidas. Y si quiere, tengo también sobres para el resfriado.",
+          "translation": "Він не викликає сонливості. Приймайте десять мілілітрів кожні вісім годин, бажано після їди. І якщо хочете, у мене є також саше від застуди.",
+          "note": "<code>Cada ocho horas</code> + <code>después de las comidas</code> + <code>sobres</code>."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "De momento llevo solo el jarabe y las pastillas, gracias. ¿Cuánto es todo?",
+          "translation": "Поки що візьму лише сироп і пастилки, дякую. Скільки з мене за все?",
+          "note": "<code>Llevo…</code> («беру з собою / купую») — дуже природне дієслово в магазинах і аптеках Іспанії."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сарагоса та мережа аптек Іспанії",
+        "body": "В Іспанії понад 22 000 аптек, розташованих рівномірно в кожному районі — від історичного центру Сарагоси біля <code>Basílica del Pilar</code> до маленьких містечок. Завдяки графіку <code>farmacias de guardia</code> ви завжди знайдете відкриту аптеку 24 години на добу, 365 днів на рік!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la farmacia de guardia",
+      "la receta médica",
+      "el comprimido",
+      "la pastilla",
+      "el jarabe",
+      "el sobre",
+      "la pomada",
+      "las gotas",
+      "el analgésico",
+      "la dosis",
+      "el prospecto",
+      "cada ocho horas"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿tiene algo ___ el dolor de cabeza? (прийменник)",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "У фразі «щось від болю / кашлю» іспанська завжди вживає <code>para</code>!",
+        "explanation": "<code>¿Tiene algo para + симптом?</code> — базова формула в аптеці."
+      },
+      {
+        "prompt": "Tiene que tomar un comprimido ___ ocho horas con un vaso de agua. (кожні)",
+        "solution": "cada",
+        "accepted": [
+          "cada"
+        ],
+        "hint": "Слово для позначення регулярного інтервалу часу («кожні 8 годин»).",
+        "explanation": "<code>Cada ocho horas</code> означає «кожні вісім годин»."
+      },
+      {
+        "prompt": "No puedo comprar este antibiótico sin ___ médica. (рецепт)",
+        "solution": "receta",
+        "accepted": [
+          "receta"
+        ],
+        "hint": "Іменник жіночого роду, що означає «лікарський рецепт».",
+        "explanation": "<code>Receta médica</code> — обов’язковий документ для рецептурних ліків."
+      },
+      {
+        "prompt": "Para la tos seca, el farmacéutico me ha recomendado este ___. (сироп)",
+        "solution": "jarabe",
+        "accepted": [
+          "jarabe"
+        ],
+        "hint": "Рідка форма ліків від кашлю (чоловічий рід, починається на <code>j</code>).",
+        "explanation": "<code>El jarabe</code> — сироп."
+      },
+      {
+        "prompt": "Anoche a las dos de la madrugada tuvimos que buscar una farmacia de ___. (чергова)",
+        "solution": "guardia",
+        "accepted": [
+          "guardia"
+        ],
+        "hint": "Стійкий вираз для цілодобової / чергової аптеки в Іспанії.",
+        "explanation": "<code>La farmacia de guardia</code> — чергова аптека."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У Вас є щось від болю в горлі?",
+        "solution": "¿Tiene algo para el dolor de garganta?",
+        "accepted": [
+          "¿Tiene algo para el dolor de garganta?",
+          "¿Tienes algo para el dolor de garganta?",
+          "Tiene algo para el dolor de garganta?"
+        ],
+        "hint": "<code>¿Tiene algo para…</code> + <code>el dolor de garganta</code>.",
+        "explanation": "Увічливе звертання до фармацевта на <code>usted</code> із прийменником <code>para</code>."
+      },
+      {
+        "prompt": "Мені потрібен лікарський рецепт на ці таблетки?",
+        "solution": "¿Necesito receta médica para estos comprimidos?",
+        "accepted": [
+          "¿Necesito receta médica para estos comprimidos?",
+          "¿Necesito receta médica para estas pastillas?",
+          "¿Hace falta receta médica para estos comprimidos?",
+          "¿Hace falta receta médica para estas pastillas?"
+        ],
+        "hint": "<code>¿Necesito receta médica para…</code> + <code>estos comprimidos / estas pastillas</code>.",
+        "explanation": "Природне запитання про безрецептурний чи рецептурний відпуск."
+      },
+      {
+        "prompt": "Приймайте по одній таблетці кожні вісім годин після їди.",
+        "solution": "Tome un comprimido cada ocho horas después de las comidas.",
+        "accepted": [
+          "Tome un comprimido cada ocho horas después de las comidas.",
+          "Toma un comprimido cada ocho horas después de las comidas.",
+          "Tome una pastilla cada ocho horas después de las comidas."
+        ],
+        "hint": "<code>Tome un comprimido</code> + <code>cada ocho horas</code> + <code>después de las comidas</code>.",
+        "explanation": "Типова інструкція фармацевта на <code>usted</code>."
+      },
+      {
+        "prompt": "Цей сироп викликає сонливість?",
+        "solution": "¿Este jarabe da sueño?",
+        "accepted": [
+          "¿Este jarabe da sueño?",
+          "¿Da sueño este jarabe?",
+          "Este jarabe da sueño?"
+        ],
+        "hint": "<code>El jarabe</code> + вираз <code>dar sueño</code>.",
+        "explanation": "<code>¿Da sueño?</code> — найприродніший спосіб запитати про сонливість від ліків."
+      },
+      {
+        "prompt": "Де знаходиться найближча чергова аптека?",
+        "solution": "¿Dónde está la farmacia de guardia más cercana?",
+        "accepted": [
+          "¿Dónde está la farmacia de guardia más cercana?",
+          "¿Cuál es la farmacia de guardia más cercana?",
+          "¿Dónde hay una farmacia de guardia cerca?"
+        ],
+        "hint": "<code>¿Dónde está la farmacia de guardia más cercana?</code>",
+        "explanation": "Незамінне запитання вночі чи у святковий день в Іспанії."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ключові фрази в аптеці",
+      "items": [
+        {
+          "term": "¿Tiene algo para la tos / la fiebre / el dolor?",
+          "meaning": "У Вас є щось від кашлю / температури / болю?"
+        },
+        {
+          "term": "¿Necesito receta médica? / ¿Tiene el genérico?",
+          "meaning": "Мені потрібен рецепт? / Чи є генерик?"
+        },
+        {
+          "term": "¿Cómo se toma? / ¿Da sueño?",
+          "meaning": "Як це приймати? / Чи викликає сонливість?"
+        },
+        {
+          "term": "cada ocho horas · después de las comidas · en ayunas",
+          "meaning": "кожні 8 годин · після їди · натщесерце"
+        },
+        {
+          "term": "la farmacia de guardia",
+          "meaning": "чергова аптека (працює вночі та у свята)"
+        }
+      ]
+    },
+    {
+      "title": "Форми ліків та інструкція",
+      "items": [
+        {
+          "term": "los comprimidos · las pastillas para chupar",
+          "meaning": "таблетки · льодяники / пастилки для розсмоктування"
+        },
+        {
+          "term": "el jarabe · los sobres · las gotas",
+          "meaning": "сироп · саше (порошок) · краплі"
+        },
+        {
+          "term": "la pomada · el analgésico",
+          "meaning": "мазь · знеболювальне"
+        },
+        {
+          "term": "el prospecto · la dosis · los efectos secundarios",
+          "meaning": "інструкція · дозування · побічні ефекти"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який прийменник правильно вжити в аптеці: «¿Tiene algo ___ la congestión nasal?»?",
+      "options": [
+        "de",
+        "por",
+        "para",
+        "desde"
+      ],
+      "answer": 2,
+      "why": "Іспанська завжди використовує <code>algo para + симптом</code> («щось від симптому»)."
+    },
+    {
+      "prompt": "Що таке «la farmacia de guardia» в Іспанії?",
+      "options": [
+        "Аптека при поліцейській дільниці.",
+        "Чергова аптека, відкрита вночі, у вихідні та свята.",
+        "Ветеринарна аптека.",
+        "Онлайн-магазин вітамінів."
+      ],
+      "answer": 1,
+      "why": "<code>Farmacia de guardia</code> — чергова аптека, яка обслуговує місто в неробочі години."
+    },
+    {
+      "prompt": "Що означає вказівка в інструкції «Tomar un sobre en ayunas»?",
+      "options": [
+        "Випити саше перед сном.",
+        "Приймати саше кожні вісім годин.",
+        "Випити саше натщесерце (до їди).",
+        "Нанести вміст на шкіру."
+      ],
+      "answer": 2,
+      "why": "<code>En ayunas</code> означає «натщесерце», до першого прийому їжі."
+    },
+    {
+      "prompt": "Яку форму ліків потрібно розчиняти у воді (disolver en agua)?",
+      "options": [
+        "la pomada",
+        "el sobre",
+        "el prospecto",
+        "la receta"
+      ],
+      "answer": 1,
+      "why": "<code>El sobre</code> — пакетик із порошком (саше), який розчиняють у склянці води."
+    },
+    {
+      "prompt": "Що означає коротке запитання фармацевту «¿Esto da sueño?»?",
+      "options": [
+        "Скільки це коштує?",
+        "Це можна купити без рецепта?",
+        "Чи викликає цей препарат сонливість?",
+        "Чи є у Вас більша упаковка?"
+      ],
+      "answer": 2,
+      "why": "<code>Dar sueño</code> — природний вираз «викликати сонливість»."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Сарагосі: Короткий діалог біля прилавка аптеки",
+    "prompt": "<p>Уявіть, що ви зайшли до аптеки в Сарагосі, бо у вас болить горло й закладений ніс. Напишіть короткий діалог між вами (<code>Cliente</code>) та фармацевтом (<code>Farmacéutico</code>) на 6–8 реплік:</p><ol><li>Привітайтеся й запитайте <code>¿Tiene algo para…?</code>.</li><li>Уточніть, чи потрібен рецепт (<code>receta médica</code>) і чи викликає препарат сонливість (<code>¿Da sueño?</code>).</li><li>Нехай фармацевт запропонує дві форми ліків (наприклад, <code>jarabe, pastillas, sobres</code> або <code>pomada</code>) та чітко пояснить дозування (<code>cada ocho horas</code>, <code>después de las comidas</code>).</li><li>Подякуйте й запитайте загальну вартість.</li></ol>",
+    "criteria": [
+      "Правильно використано ввічливі формули аптеки (¿Tiene algo para…?, ¿Necesito receta médica?, ¿Cómo se toma?).",
+      "Коректно вжито вирази дозування (cada + число + horas, antes/después de las comidas або en ayunas).",
+      "Природно використано щонайменше п’ять слів зі словника уроку (comprimido, pastilla, jarabe, sobre, pomada, receta médica, prospecto).",
+      "Діалог логічний, реалістичний і відповідає рівню CEFR A2."
+    ]
+  }
+}

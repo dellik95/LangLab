@@ -28,9 +28,12 @@ public interface IPublicDemoReader
     Task<PublicLanguageDemoResponse?> GetDemoAsync(string code, CancellationToken ct, string? locale = null);
 }
 
+public sealed record MediaStorageUsageSnapshot(long Bytes, int Files);
+
 public interface ICatalogStatistics
 {
     Task<(int Courses, int Lessons)> GetCountsAsync(CancellationToken ct);
+    MediaStorageUsageSnapshot MeasureMediaStorage(CancellationToken ct);
 }
 
 public interface ILessonIndexSource

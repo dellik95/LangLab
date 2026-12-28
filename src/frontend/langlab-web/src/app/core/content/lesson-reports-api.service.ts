@@ -2,6 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 
+export interface ContentIssueAttachmentDto {
+  readonly mediaId: string;
+  readonly url: string;
+  readonly fileName: string;
+  readonly mimeType: string;
+  readonly sizeBytes: number;
+}
+
 export interface ContentIssueReportDto {
   readonly id: string;
   readonly lessonId: string;
@@ -16,16 +24,35 @@ export interface ContentIssueReportDto {
   readonly resolutionNote: string | null;
   readonly resolvedAtUtc: string | null;
   readonly createdAtUtc: string;
+  readonly attachments?: readonly ContentIssueAttachmentDto[];
 }
 
 @Service()
 export class LessonReportsApiService {
   private readonly http = inject(HttpClient);
 
-  reportStudentLessonIssue(lessonId: string, category: string, description: string): Observable<ContentIssueReportDto> {
+  uploadIssueScreenshot(lessonId: string, file: File): Observable<ContentIssueAttachmentDto> {
+    const formData = new FormData();
+    formData.append('file', file, file.name || 'image.png');
+    return this.http.post<ContentIssueAttachmentDto>(
+      `/api/lessons/${encodeURIComponent(lessonId)}/reports/screenshots`,
+      formData,
+    );
+  }
+
+  reportStudentLessonIssue(
+    lessonId: string,
+    category: string,
+    description: string,
+    attachmentMediaIds: readonly string[] = [],
+  ): Observable<ContentIssueReportDto> {
+    const body =
+      attachmentMediaIds.length > 0
+        ? { category, description, attachmentMediaIds }
+        : { category, description };
     return this.http.post<ContentIssueReportDto>(
       `/api/lessons/${encodeURIComponent(lessonId)}/reports`,
-      { category, description },
+      body,
     );
   }
 }

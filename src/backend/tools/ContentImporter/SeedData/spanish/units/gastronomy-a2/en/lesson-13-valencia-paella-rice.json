@@ -1,0 +1,616 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Tell apart Valencia's iconic rice and noodle dishes: <code>paella valenciana</code>, <code>arroz a banda</code>, <code>arroz negro</code>, <code>fideuà</code>, <code>socarrat</code>, and <code>azafrán</code>.",
+    "Use impersonal <code>se</code> confidently in recipes and cooking rules: <code>Se cocina con fuego lento</code>, <code>No se echa chorizo</code>, <code>Se añade el caldo caliente</code>.",
+    "Master core A2 cooking verbs (<code>sofreír, añadir, remover, hervir, reposar</code>) to explain how Spanish rice dishes are made.",
+    "Understand Valencian dining traditions around paella: lunchtime rituals, wooden spoons, and prized crispy <code>socarrat</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Impersonal 'se' + Cooking Verbs: Explaining Recipes the Spanish Way",
+      "notes": [
+        "When Spaniards explain how a dish is cooked or state a kitchen rule ('rice is cooked over low heat', 'you don't add chorizo'), they naturally use <strong>se + 3rd-person verb</strong> (impersonal / passive <code>se</code>).",
+        "The agreement rule is clean and logical: use the <strong>3rd-person singular</strong> with a singular noun or no noun (<code>Se cocina el arroz con fuego lento</code>, <code>No se echa chorizo</code>), and the <strong>3rd-person plural</strong> with a plural noun (<code>Se añaden las judías verdes</code>, <code>Se comen los arroces al mediodía</code>).",
+        "Pair impersonal <code>se</code> with five workhorse cooking verbs — <code>sofreír</code> (sauté), <code>echar / añadir</code> (add), <code>hervir</code> (boil), <code>remover</code> (stir), and <code>dejar reposar</code> (let rest) — and you can describe virtually any Spanish recipe."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure (ES)",
+            "When to Use It",
+            "Meaning (EN)",
+            "Kitchen Example (ES)"
+          ],
+          "rows": [
+            [
+              "Se + verb (singular) + singular noun",
+              "Action on one ingredient",
+              "One cooks / it is cooked…",
+              "Se cocina el arroz con fuego lento."
+            ],
+            [
+              "Se + verb (plural) + plural noun",
+              "Action on multiple ingredients",
+              "They are sautéed / added…",
+              "Se sofríen las verduras con aceite de oliva."
+            ],
+            [
+              "No se + verb (rule / taboo)",
+              "Culinary rule or warning",
+              "You don't add / stir…",
+              "En la paella valenciana no se echa chorizo."
+            ],
+            [
+              "Se deja reposar + time",
+              "Final step before serving",
+              "You let it rest…",
+              "Al final se deja reposar cinco minutos."
+            ],
+            [
+              "¿Cómo se prepara / se hace…?",
+              "Asking how a dish is made",
+              "How is … prepared?",
+              "¿Cómo se prepara el arroz a banda?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La paella auténtica se cocina con fuego lento y un poco de azafrán.",
+          "Authentic paella is cooked over low heat with a pinch of saffron.",
+          "",
+          "/la paˈeʎa awˈtentika se koˈθina koɱ ˈfweɣo ˈlento i um ˈpoko ðe aθaˈfɾan/"
+        ],
+        [
+          "Cuando el caldo ya hierve, no se remueve el arroz para formar el socarrat.",
+          "Once the broth is boiling, you don't stir the rice so that socarrat forms.",
+          "",
+          "/ˈkwando el ˈkaldo ˈʝa ˈʝeɾβe | no se reˈmweβe el aˈroθ ˈpaɾa foɾˈmaɾ el sokaˈrat/"
+        ],
+        [
+          "En Valencia no se echa chorizo ni guisantes a la paella valenciana.",
+          "In Valencia, you never put chorizo or peas into Valencian paella.",
+          "",
+          "/em baˈlenθja no se ˈetʃa tʃoˈɾiθo ni ɣiˈsantes a la paˈeʎa βalenˈθjana/"
+        ],
+        [
+          "Primero se sofríen el pollo y el conejo, y luego se añaden las verduras.",
+          "First the chicken and rabbit are sautéed, and then the vegetables are added.",
+          "",
+          "/pɾiˈmeɾo se soˈfɾien el ˈpoʎo i el koˈnexo | i ˈlweɣo se aˈɲaðen laz βeɾˈðuɾas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Valencia's Golden Rule: 'No se remueve el arroz'",
+        "body": "Unlike Italian risotto, paella rice is <strong>never stirred</strong> once the broth (<code>caldo</code>) goes in. Letting it simmer undisturbed creates the prized caramelised, crispy bottom crust known as <code>el socarrat</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Cooking traditional Valencian paella in a wide, shallow pan.",
+        "altText": "Illustration of paella being cooked in a Spanish kitchen"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Valencia's Rice Map: Far Beyond Just Paella",
+      "notes": [
+        "In Valencia, <code>la paella</code> originally referred to the wide, shallow two-handled pan itself before giving its name to the dish. While visitors often call any yellow rice 'paella', locals distinguish each <code>arroz</code> carefully.",
+        "<strong>La paella valenciana</strong> is not a seafood dish at all — it is a land-and-garden classic made with chicken (<code>pollo</code>), rabbit (<code>conejo</code>), flat green beans (<code>judías verdes</code>), large butter beans (<code>garrofó</code>), grated tomato, olive oil, and fragrant saffron (<code>azafrán</code>).",
+        "Craving coastal flavours? Look for <strong>arroz a banda</strong> (rice simmered in rich fish stock and served with garlicky <code>alioli</code>), <strong>arroz negro</strong> (jet-black rice coloured with squid ink, <code>tinta de calamar</code>), or <strong>la fideuà</strong>, paella's seaside cousin made with short thin noodles instead of rice.",
+        "Menus also signal texture: <code>arroz seco</code> (dry, thin layer in a pan like paella), <code>arroz meloso</code> (creamy and spoonable), and <code>arroz caldoso</code> (soupy, served in a deep pot with hot broth)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Dish (ES)",
+            "Key Ingredients",
+            "How It Is Served"
+          ],
+          "rows": [
+            [
+              "paella valenciana",
+              "Bomba rice, chicken, rabbit, green beans, garrofó, saffron",
+              "Dry thin layer, often eaten straight from the pan"
+            ],
+            [
+              "arroz a banda",
+              "Rice cooked in deep fish stock (caldo de pescado)",
+              "Served alongside creamy garlic alioli"
+            ],
+            [
+              "arroz negro",
+              "Rice, squid, prawns, squid ink (tinta de calamar)",
+              "Rich black colour topped with a spoonful of alioli"
+            ],
+            [
+              "fideuà",
+              "Short thin noodles (fideos), fish broth, seafood",
+              "Cooked in a paella pan with toasted golden noodle tips"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Para comer hoy pedimos un arroz a banda para dos personas con alioli aparte.",
+          "For lunch today let's order an arroz a banda for two with alioli on the side.",
+          "",
+          "/ˈpaɾa koˈmeɾ ˈoj peˈðimos un aˈroθ a ˈβanda ˈpaɾa ˈdos peɾˈsonas kon aˈljoli aˈpaɾte/"
+        ],
+        [
+          "La fideuà se prepara como una paella, pero se usa pasta corta en vez de arroz.",
+          "Fideuà is prepared like a paella, except short noodles are used instead of rice.",
+          "",
+          "/la fiðeˈwa se pɾeˈpaɾa ˈkomo ˈuna paˈeʎa | ˈpeɾo se ˈusa ˈpasta ˈkoɾta em ˈbeθ ðe aˈroθ/"
+        ],
+        [
+          "El arroz negro tiene un sabor intenso a mar gracias a la tinta de calamar.",
+          "Black rice has a deep flavour of the sea thanks to the squid ink.",
+          "",
+          "/el aˈroθ ˈneɣɾo ˈtjene un saˈβoɾ inˈtenso a ˈmaɾ ˈɡɾaθjas a la ˈtinta ðe kalaˈmaɾ/"
+        ],
+        [
+          "¿Prefieres un arroz seco con mucho socarrat o un arroz meloso de marisco?",
+          "Do you prefer a dry rice with plenty of socarrat or a creamy seafood rice?",
+          "",
+          "/pɾeˈfjeɾes un aˈroθ ˈseko kom ˈmutʃo sokaˈrat o un aˈroθ meˈloso ðe maˈɾisko/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch for 'mínimo dos personas'",
+        "body": "Authentic Valencian <code>arrocerías</code> cook every pan fresh to order (20–30 minutes). That is why menus almost always say <code>mínimo dos personas</code>, with the listed price being <strong>per person</strong> (<code>precio por persona</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essential Words for Valencian Rice Culture",
+      "notes": [
+        "Learn these 12 dishes, ingredients, and kitchen verbs to read any rice menu or follow a cooking workshop in Valencia.",
+        "Watch for peninsular Spanish <code>/θ/</code> in <code>arroz</code> and <code>azafrán</code>, and the rolled <code>/r/</code> in <code>socarrat</code> and <code>remover</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la paella valenciana",
+              "Valencian paella",
+              "noun (f.)",
+              "/la paˈeʎa βalenˈθjana/",
+              "La paella valenciana lleva pollo, conejo y verduras."
+            ],
+            [
+              "el arroz a banda",
+              "rice cooked in rich fish stock",
+              "noun (m.)",
+              "/el aˈroθ a ˈβanda/",
+              "En la costa se come mucho arroz a banda."
+            ],
+            [
+              "el arroz negro",
+              "black rice (with squid ink)",
+              "noun (m.)",
+              "/el aˈroθ ˈneɣɾo/",
+              "El arroz negro se sirve siempre con alioli."
+            ],
+            [
+              "la fideuà",
+              "fideuà (seafood noodle paella)",
+              "noun (f.)",
+              "/la fiðeˈwa/",
+              "Hoy prefiero probar la fideuà de marisco."
+            ],
+            [
+              "el socarrat",
+              "crispy caramelised rice crust on the bottom",
+              "noun (m.)",
+              "/el sokaˈrat/",
+              "Lo mejor de una buena paella es el socarrat."
+            ],
+            [
+              "el azafrán",
+              "saffron",
+              "noun (m.)",
+              "/el aθaˈfɾan/",
+              "El azafrán da color dorado y aroma al arroz."
+            ],
+            [
+              "el caldo",
+              "broth, stock",
+              "noun (m.)",
+              "/el ˈkaldo/",
+              "Se añade el caldo caliente al sofrito."
+            ],
+            [
+              "a fuego lento",
+              "over low heat",
+              "phrase",
+              "/a ˈfweɣo ˈlento/",
+              "El arroz se cocina a fuego lento diez minutos."
+            ],
+            [
+              "sofreír",
+              "to sauté gently",
+              "verb (-ir)",
+              "/sofɾeˈiɾ/",
+              "Primero se sofríe el tomate rallado con ajo."
+            ],
+            [
+              "añadir / echar",
+              "to add / to toss in",
+              "verb",
+              "/aɲaˈðiɾ/ · /eˈtʃaɾ/",
+              "No se echa chorizo en la receta tradicional."
+            ],
+            [
+              "remover",
+              "to stir",
+              "verb (-er)",
+              "/remoˈβeɾ/",
+              "Una vez repartido el arroz, no se remueve."
+            ],
+            [
+              "reposar",
+              "to rest, stand before serving",
+              "verb (-ar)",
+              "/repoˈsaɾ/",
+              "La paella se deja reposar cinco minutos antes de servir."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El secreto del buen sabor es un caldo casero y un buen sofrito de tomate.",
+          "The secret to great flavour is homemade stock and a proper tomato sofrito.",
+          "",
+          "/el seˈkɾeto ðel ˈbwem saˈβoɾ es uŋ ˈkaldo kaˈseɾo i um ˈbwen soˈfɾito ðe toˈmate/"
+        ],
+        [
+          "¿Se echa el azafrán antes o después de añadir el agua?",
+          "Do you add the saffron before or after pouring in the water?",
+          "",
+          "/se ˈetʃa el aθaˈfɾan ˈantes o ðesˈpwes ðe aɲaˈðiɾ el ˈaɣwa/"
+        ],
+        [
+          "Con cinco minutos de reposo el grano absorbe todo el aroma.",
+          "With five minutes of resting, the grain absorbs all the aroma.",
+          "",
+          "/koŋ ˈθiŋko miˈnutos ðe reˈposo el ˈɡɾano aβˈsoɾβe ˈtoðo el aˈɾoma/"
+        ],
+        [
+          "El arroz bomba aguanta muy bien la cocción y queda suelto.",
+          "Bomba rice holds up wonderfully during cooking and stays loose, not mushy.",
+          "",
+          "/el aˈroθ ˈbomba aˈɣwanta muj ˈbjen la kokˈθjon i ˈkeða ˈswelto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Añadir' vs. 'echar'",
+        "body": "Both verbs mean 'to add' in the kitchen: <code>añadir</code> sounds slightly neater (like a written recipe), while <code>echar</code> is warmly everyday Spanish (<code>Se echa una pizca de sal</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Lunch at an Arrocería by La Malvarrosa Beach, Valencia",
+      "notes": [
+        "Sunday lunch in Valencia: Olena and Carlos choose a rice dish and ask the waiter how their paella is made. Listen for impersonal <code>se</code> and regional rice names."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas tardes! ¿Ya sabéis qué arroz os apetece probar hoy?",
+          "translation": "Good afternoon! Do you already know which rice dish you feel like trying today?",
+          "note": "<code>¿Qué os apetece…?</code> is a natural Spanish way to ask what you feel like having."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Dudamos entre la paella valenciana y el arroz negro. ¿Cómo se prepara vuestra paella?",
+          "translation": "We're torn between Valencian paella and black rice. How is your paella prepared?",
+          "note": "<code>¿Cómo se prepara…?</code> uses impersonal <code>se</code> to ask about a recipe."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Seguimos la receta tradicional: se sofríen el pollo, el conejo y las verduras, se añade azafrán y se cocina a fuego lento con leña de naranjo.",
+          "translation": "We follow the traditional recipe: the chicken, rabbit, and vegetables are sautéed, saffron is added, and it is cooked over low heat with orange-tree wood.",
+          "note": "Notice agreement: <code>se sofríen</code> (plural) vs. <code>se añade</code> / <code>se cocina</code> (singular)."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Qué pinta tiene eso… ¡Y seguro que aquí no se echa chorizo!",
+          "translation": "That sounds amazing… And I'm sure you don't put chorizo in it here!",
+          "note": "<code>No se echa chorizo</code> is a classic Valencian culinary joke."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Nunca jamás! Si os gusta el marisco, también hacemos un arroz a banda y una fideuà espectaculares.",
+          "translation": "Never ever! If you enjoy seafood, we also make a spectacular arroz a banda and fideuà.",
+          "note": "<code>¡Nunca jamás!</code> is an emphatic 'Never in a million years!'."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Pues nos quedamos con la paella valenciana para dos. ¿Sale con socarrat?",
+          "translation": "Then we'll go with the Valencian paella for two. Does it come out with socarrat?",
+          "note": "<code>Nos quedamos con…</code> is a natural way to settle on a menu choice."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Por supuesto: al final se sube el fuego un minuto y se deja reposar cinco minutos. En veinticinco minutos la tenéis en la mesa.",
+          "translation": "Of course: at the end the heat is turned up for a minute and it is left to rest for five minutes. In twenty-five minutes it will be on your table.",
+          "note": "<code>se sube el fuego</code> + <code>se deja reposar</code> — the finishing touch of authentic paella."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Why Valencians Eat Paella Strictly for Lunch",
+        "body": "For locals, <code>la paella</code> is a celebratory midday meal (around 14:30–15:30), especially on Sundays with family. Eating heavy rice late at night is rare, and traditionalists eat straight from the pan with a wooden spoon — each diner keeping to their own slice."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la paella valenciana",
+      "el arroz a banda",
+      "el arroz negro",
+      "la fideuà",
+      "el socarrat",
+      "el azafrán",
+      "el caldo",
+      "a fuego lento",
+      "sofreír",
+      "añadir / echar",
+      "remover",
+      "reposar"
+    ],
+    "gaps": [
+      {
+        "prompt": "La auténtica paella ___ a fuego lento para conseguir un buen sabor. (cocinar, impersonal se)",
+        "solution": "se cocina",
+        "accepted": [
+          "se cocina"
+        ],
+        "hint": "<code>la paella</code> is singular → <code>se</code> + 3rd-person singular of <code>cocinar</code>.",
+        "explanation": "With a singular noun (<code>la paella</code>), impersonal <code>se</code> takes the singular verb: <code>se cocina</code>."
+      },
+      {
+        "prompt": "En Valencia nunca ___ chorizo en la paella tradicional. (echar, impersonal se)",
+        "solution": "se echa",
+        "accepted": [
+          "se echa"
+        ],
+        "hint": "<code>chorizo</code> is singular → <code>se</code> + 3rd-person singular of <code>echar</code>.",
+        "explanation": "Stating a recipe rule: <code>no se echa chorizo</code> / <code>nunca se echa chorizo</code>."
+      },
+      {
+        "prompt": "Primero ___ las judías verdes y el tomate con aceite de oliva. (sofreír, impersonal se)",
+        "solution": "se sofríen",
+        "accepted": [
+          "se sofríen"
+        ],
+        "hint": "Multiple ingredients (plural) → <code>se</code> + 3rd-person plural of <code>sofreír</code> (accent on <code>í</code>!).",
+        "explanation": "Because the subject is plural (<code>las judías verdes y el tomate</code>), use the plural verb: <code>se sofríen</code>."
+      },
+      {
+        "prompt": "La capa crujiente y tostada de arroz en el fondo de la paella se llama ___.",
+        "solution": "socarrat",
+        "accepted": [
+          "socarrat",
+          "el socarrat"
+        ],
+        "hint": "The famous Valencian word for the crispy rice crust on the bottom of the pan.",
+        "explanation": "<code>El socarrat</code> is the caramelised crispy crust at the bottom, the hallmark of great paella."
+      },
+      {
+        "prompt": "La ___ es muy parecida a la paella de marisco, pero lleva fideos finos en vez de arroz.",
+        "solution": "fideuà",
+        "accepted": [
+          "fideuà",
+          "fideua"
+        ],
+        "hint": "Valencian coastal dish made with short noodles (<code>fideos</code>).",
+        "explanation": "<code>La fideuà</code> is cooked in a paella pan with rich fish stock and short thin noodles."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Authentic paella is cooked over low heat with saffron.",
+        "solution": "La paella auténtica se cocina a fuego lento con azafrán.",
+        "accepted": [
+          "La paella auténtica se cocina a fuego lento con azafrán.",
+          "La auténtica paella se cocina a fuego lento con azafrán.",
+          "La paella auténtica se cocina con fuego lento y azafrán."
+        ],
+        "hint": "<code>La paella auténtica</code> + <code>se cocina a fuego lento</code> + <code>con azafrán</code>.",
+        "explanation": "Impersonal <code>se cocina</code> + the phrase <code>a fuego lento</code> ('over low heat')."
+      },
+      {
+        "prompt": "You don't put chorizo in Valencian paella.",
+        "solution": "En la paella valenciana no se echa chorizo.",
+        "accepted": [
+          "En la paella valenciana no se echa chorizo.",
+          "No se echa chorizo en la paella valenciana.",
+          "En la paella valenciana no se añade chorizo."
+        ],
+        "hint": "<code>En la paella valenciana</code> + <code>no se echa chorizo</code>.",
+        "explanation": "Negative impersonal <code>no se echa</code> naturally expresses culinary rules."
+      },
+      {
+        "prompt": "How is black rice prepared?",
+        "solution": "¿Cómo se prepara el arroz negro?",
+        "accepted": [
+          "¿Cómo se prepara el arroz negro?",
+          "¿Cómo se hace el arroz negro?",
+          "¿Cómo se cocina el arroz negro?"
+        ],
+        "hint": "<code>¿Cómo se prepara</code> + <code>el arroz negro?</code>",
+        "explanation": "<code>¿Cómo se prepara…?</code> is the standard way to ask how a dish is cooked."
+      },
+      {
+        "prompt": "First you add the hot broth, and then you don't stir the rice.",
+        "solution": "Primero se añade el caldo caliente y luego no se remueve el arroz.",
+        "accepted": [
+          "Primero se añade el caldo caliente y luego no se remueve el arroz.",
+          "Primero se echa el caldo caliente y luego no se remueve el arroz.",
+          "Primero se añade el caldo caliente y después no se remueve el arroz."
+        ],
+        "hint": "<code>Primero se añade el caldo caliente</code> + <code>y luego no se remueve el arroz</code>.",
+        "explanation": "Both nouns (<code>el caldo</code>, <code>el arroz</code>) are singular, so use <code>se añade</code> and <code>no se remueve</code>."
+      },
+      {
+        "prompt": "At the end, the paella is left to rest for five minutes.",
+        "solution": "Al final la paella se deja reposar cinco minutos.",
+        "accepted": [
+          "Al final la paella se deja reposar cinco minutos.",
+          "Al final se deja reposar la paella cinco minutos."
+        ],
+        "hint": "<code>Al final</code> + <code>se deja reposar</code> + <code>cinco minutos</code>.",
+        "explanation": "<code>Se deja reposar</code> means 'it is left to rest' before serving."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Valencian Rice & Noodle Classics",
+      "items": [
+        {
+          "term": "la paella valenciana",
+          "meaning": "traditional paella with chicken, rabbit, and beans"
+        },
+        {
+          "term": "el arroz a banda",
+          "meaning": "rice simmered in deep fish broth, served with alioli"
+        },
+        {
+          "term": "el arroz negro",
+          "meaning": "squid-ink black rice"
+        },
+        {
+          "term": "la fideuà",
+          "meaning": "seafood pan dish made with short noodles instead of rice"
+        },
+        {
+          "term": "el socarrat / el azafrán",
+          "meaning": "crispy bottom rice crust / saffron"
+        }
+      ]
+    },
+    {
+      "title": "Impersonal 'se' in the Kitchen",
+      "items": [
+        {
+          "term": "Se cocina a fuego lento",
+          "meaning": "It is cooked over low heat"
+        },
+        {
+          "term": "Se sofríen las verduras",
+          "meaning": "The vegetables are sautéed (plural!)"
+        },
+        {
+          "term": "No se echa chorizo",
+          "meaning": "You don't add chorizo"
+        },
+        {
+          "term": "No se remueve el arroz",
+          "meaning": "You don't stir the rice"
+        },
+        {
+          "term": "Se deja reposar cinco minutos",
+          "meaning": "Let it rest for five minutes"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence with impersonal 'se' has CORRECT plural agreement?",
+      "options": [
+        "Primero se sofríe las verduras y el ajo.",
+        "Primero se sofríen las verduras en la paella.",
+        "Primero se sofrío las verduras con aceite.",
+        "Primero se sofríes las verduras poco a poco."
+      ],
+      "answer": 1,
+      "why": "With a plural subject (<code>las verduras</code>), impersonal <code>se</code> requires the 3rd-person plural verb: <code>se sofríen</code>."
+    },
+    {
+      "prompt": "What goes into an authentic 'paella valenciana'?",
+      "options": [
+        "Chorizo, prawns, and heavy cream",
+        "Chicken, rabbit, flat green beans, garrofó, and saffron",
+        "Short noodles and squid ink",
+        "Only mussels, squid, and potatoes"
+      ],
+      "answer": 1,
+      "why": "Traditional <code>paella valenciana</code> combines chicken, rabbit, <code>judías verdes</code>, <code>garrofó</code>, and <code>azafrán</code>."
+    },
+    {
+      "prompt": "What does 'el socarrat' refer to in a Valencian restaurant?",
+      "options": [
+        "Garlic mayonnaise served with seafood",
+        "Fish stock used to cook rice",
+        "The crispy, toasted rice crust at the bottom of the pan",
+        "A wooden spoon used for stirring"
+      ],
+      "answer": 2,
+      "why": "<code>El socarrat</code> is the caramelised, lightly toasted (never burnt!) rice crust on the bottom of the pan."
+    },
+    {
+      "prompt": "How does 'la fideuà' differ from classic paella?",
+      "options": [
+        "It is served chilled as a starter",
+        "It uses short thin noodles instead of rice",
+        "It is always made without fish stock",
+        "It is traditionally eaten for breakfast"
+      ],
+      "answer": 1,
+      "why": "<code>La fideuà</code> is cooked in a paella pan just like rice, but with short thin noodles (<code>fideos</code>)."
+    },
+    {
+      "prompt": "Why do Valencian cooks say 'Cuando el caldo hierve, no se remueve el arroz'?",
+      "options": [
+        "Otherwise the rice becomes too salty",
+        "So the rice stays even and forms a crispy socarrat on the bottom",
+        "Because saffron loses its colour if touched by a spoon",
+        "Because the broth cools down too fast"
+      ],
+      "answer": 1,
+      "why": "Leaving the rice undisturbed keeps the grains distinct and lets the prized <code>socarrat</code> caramelise underneath."
+    }
+  ],
+  "mission": {
+    "title": "Mini Guide to Valencian Rice Dishes for a Friend",
+    "prompt": "<p>Your friend is visiting Valencia for the first time and asks what rice dish to order and how authentic paella is cooked. Write a short message in Spanish (6–8 sentences):</p><ol><li><strong>Recommend two dishes:</strong> contrast <code>paella valenciana</code> with <code>arroz a banda</code>, <code>arroz negro</code>, or <code>fideuà</code>.</li><li><strong>Explain 3 cooking rules using impersonal <code>se</code>:</strong> include verbs like <code>sofreír</code>, <code>añadir / echar</code>, <code>cocinar a fuego lento</code>, <code>no remover</code>, and <code>dejar reposar</code>.</li><li><strong>Add a local tip:</strong> explain what <code>socarrat</code> is and why paella is best enjoyed at lunch.</li></ol>",
+    "criteria": [
+      "Named at least two Valencian rice/noodle dishes and accurately described their ingredients.",
+      "Used at least three grammatically accurate impersonal 'se' sentences (including both singular and plural agreement).",
+      "Naturally integrated key lesson vocabulary ('socarrat', 'azafrán', 'caldo', 'a fuego lento')."
+    ]
+  }
+}

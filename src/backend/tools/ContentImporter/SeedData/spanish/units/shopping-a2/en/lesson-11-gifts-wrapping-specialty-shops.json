@@ -1,0 +1,605 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Shop for gifts in Spanish specialty boutiques (<code>la librería, la perfumería, la tienda de artesanía, cerámica</code>) and request gift wrapping (<code>envolver para regalo, el tique regalo</code>).",
+    "Combine indirect and direct object pronouns (<strong>IO + DO</strong>) naturally at the counter: <code>¿Me lo puede envolver?, ¿Me lo envuelve?, Te la recomiendo</code>.",
+    "Apply the essential <strong>le / les → se</strong> shift before <code>lo / la / los / las</code> (<code>Se lo regalo a mi hermana, Se la compro a mis padres</code>).",
+    "Use authentic Spanish gift and craft vocabulary (<code>el detalle, la artesanía, la cerámica, el papel de regalo, la tarjeta</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Double Object Pronouns in Shops ('¿Me lo envuelve?', 'Se lo regalo a mi hermana')",
+      "notes": [
+        "In Toledo's charming specialty shops—from hand-painted ceramics (<code>artesanía y cerámica</code>) to cozy bookshops (<code>librería</code>) and perfumeries (<code>perfumería</code>)—you'll constantly say things like 'Can you wrap <strong>it for me</strong>?' or 'I'm giving <strong>it to her</strong>.'",
+        "<strong>1. One fixed order — WHO (indirect) + WHAT (direct):</strong> put <code>me / te / nos / os</code> first, immediately followed by <code>lo / la / los / las</code>: <code>¿<strong>Me lo</strong> envuelve para regalo?</code> ('Will you wrap it for me as a gift?'), <code>¿<strong>Me la</strong> puede envolver, por favor?</code> (for a feminine item such as <code>la taza</code>).",
+        "<strong>2. The golden <code>le / les → se</code> rule:</strong> Spanish never says 'le lo' or 'les la'! Whenever <code>le</code> or <code>les</code> lands right before <code>lo / la / los / las</code>, it <strong>always changes to <code>se</code></strong>: <code><strong>Se lo</strong> regalo a mi hermana</code> ('I'm giving it to my sister'), <code><strong>Se las</strong> compro a mis amigos</code> ('I'm buying them for my friends').",
+        "<strong>3. Pronoun placement with <code>poder + infinitive</code>:</strong> both positions are correct! Either place the pair before the conjugated verb (<code>¿<strong>Me lo</strong> puede envolver?</code>) or attach them to the infinitive (<code>¿Puede envolver<strong>melo</strong>?</code>—adding an accent to keep the stress: <code>envolvérmelo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pronoun Pair",
+            "Rule",
+            "Shop Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "me + lo / la",
+              "it for me (m. / f.)",
+              "¿Me lo puede envolver para regalo, por favor?",
+              "Could you wrap it for me as a gift, please?"
+            ],
+            [
+              "me + los / las",
+              "them for me (m. / f.)",
+              "¿Me los envuelve por separado, por favor?",
+              "Could you wrap them separately for me, please?"
+            ],
+            [
+              "te + lo / la",
+              "it for you",
+              "Claro, ahora mismo te lo envuelvo con un lazo.",
+              "Of course, I'll wrap it for you with a ribbon right now."
+            ],
+            [
+              "le → se + lo / la",
+              "it to him/her (Never 'le lo'!)",
+              "Se lo regalo a mi hermana por su cumpleaños.",
+              "I'm giving it to my sister for her birthday."
+            ],
+            [
+              "les → se + los / las",
+              "them to them (Never 'les los'!)",
+              "Estas tazas de cerámica se las llevo a mis padres.",
+              "I'm taking these ceramic mugs to my parents."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿me lo puede envolver para regalo y poner un tique regalo?",
+          "Excuse me, could you gift-wrap it for me and include a gift receipt?",
+          "",
+          "/peɾˈðone me lo ˈpweðe emboˈlβeɾ ˈpaɾa reˈɣalo i poˈneɾ un ˈtike reˈɣalo/"
+        ],
+        [
+          "Es un detalle de artesanía de Toledo: se lo regalo a mi hermana.",
+          "It's a small handmade gift from Toledo: I'm giving it to my sister.",
+          "",
+          "/ˈes un deˈtaʎe ðe aɾtesaˈnia ðe toˈleðo se lo reˈɣalo a mi eɾˈmana/"
+        ],
+        [
+          "¿Me la envuelve, por favor? Esta cerámica es para mi madre.",
+          "Could you wrap it for me, please? This ceramic piece is for my mother.",
+          "",
+          "/me la emˈbwelβe poɾ faˈβoɾ ˈesta θeˈɾamika ˈes ˈpaɾa mi ˈmaðɾe/"
+        ],
+        [
+          "Compré dos novelas en la librería y se las voy a regalar a mis amigos.",
+          "I bought two novels at the bookshop and I'm going to give them to my friends.",
+          "",
+          "/komˈpɾe ˈðoz noˈβelas en la liβɾeˈɾia i se laz ˈβoj a reɣaˈlaɾ a mis aˈmiɣos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "False Friend Alert: 'la librería' ≠ Library!",
+        "body": "In Spain, <code>la librería</code> is a <strong>bookshop</strong> (where you buy books), while a library is <code>la biblioteca</code>! Likewise, <code>la papelería</code> is a stationery shop, and <code>la perfumería</code> is a perfume and cosmetics store."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Boutiques and gift shops in Spain: gift wrapping and 'tique regalo'.",
+        "altText": "Illustration of a Spanish boutique for choosing gifts and gift wrapping"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Gift Shopping in Spain: 'detalle', 'tique regalo' & Toledo's Specialty Shops",
+      "notes": [
+        "Toledo is famous across Spain for its specialty workshops: hand-painted <strong>cerámica</strong> (ceramics), traditional <strong>artesanía</strong> (crafts), local marzipan (<code>mazapán de Toledo</code>), plus inviting bookshops and perfumeries along the winding streets of the old town.",
+        "When buying a gift in Spain, two quick requests at the register are worth knowing by heart: <mark><code>¿Me lo puede envolver para regalo?</code></mark> (gift wrapping) and <strong><code>¿Me puede dar un tique regalo?</code></strong>—a special <strong>price-free gift receipt</strong> so the recipient can exchange the item if the size or scent isn't quite right!",
+        "In Spanish gift culture, <strong>un detalle</strong> ('a thoughtful little gift / token') sounds wonderfully warm and modest. When visiting someone or bringing back a souvenir, Spaniards love saying: <code>Te he traído un pequeño detalle de Toledo</code> ('I brought you a little something from Toledo')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Gift-Shop Phrase (ES)",
+            "When to Use It",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Es para regalo, ¿me lo puede envolver?",
+              "At the counter before paying",
+              "It's a gift—could you wrap it for me?"
+            ],
+            [
+              "¿Me puede hacer un tique regalo, por favor?",
+              "Asking for a receipt without the price",
+              "Could you print me a gift receipt, please?"
+            ],
+            [
+              "Busco un detalle especial para mi hermana.",
+              "Asking staff for gift ideas",
+              "I'm looking for a special little gift for my sister."
+            ],
+            [
+              "¿Tenéis una bolsa o una tarjeta para escribir algo?",
+              "Adding a gift bag or note card",
+              "Do you have a gift bag or a card to write a message?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Me puede hacer un tique regalo por si mi hermana quiere cambiar el perfume?",
+          "Could you make me a gift receipt in case my sister wants to exchange the perfume?",
+          "",
+          "/me ˈpweðe aˈθeɾ un ˈtike reˈɣalo poɾ si mi eɾˈmana ˈkjeɾe kamˈbjaɾ el peɾˈfume/"
+        ],
+        [
+          "En Toledo hay tiendas preciosas de artesanía y cerámica pintada a mano.",
+          "In Toledo there are gorgeous craft shops with hand-painted ceramics.",
+          "",
+          "/en toˈleðo ˈaj ˈtjendas pɾeˈθjosaz ðe aɾtesaˈnia i θeˈɾamika pinˈtaða a ˈmano/"
+        ],
+        [
+          "Busco un detalle bonito en la perfumería o en la librería del centro.",
+          "I'm looking for a nice little gift at the perfumery or the downtown bookshop.",
+          "",
+          "/ˈbusko un deˈtaʎe βoˈnito en la peɾfumeˈɾia o en la liβɾeˈɾia ðel ˈθentɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Stem Change in 'envolver' (o → ue)",
+        "body": "The verb <code>envolver</code> ('to wrap') changes <code>o → ue</code> in the present tense: <code>envuelvo, envuelves, envuelve</code> (<code>¿Me lo envuelve?</code>). Its past participle is irregular too: <code>envuelto</code> (<code>ya está envuelto</code> = 'it's already wrapped')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essential Words for Gifts, Wrapping & Boutiques",
+      "notes": [
+        "12 vivid words for choosing thoughtful gifts, crafts, and gift wrapping anywhere in Spain.",
+        "Pay attention to Castilian <code>/θ/</code> in <code>cerámica, lazo, especial</code> and <code>/ʎ/</code> in <code>detalle</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "envolver para regalo",
+              "to gift-wrap",
+              "verb phrase",
+              "/emboˈlβeɾ ˈpaɾa reˈɣalo/",
+              "¿Me lo puede envolver para regalo, por favor?"
+            ],
+            [
+              "el tique regalo",
+              "gift receipt (no price shown)",
+              "noun (m.)",
+              "/el ˈtike reˈɣalo/",
+              "Con el tique regalo tiene treinta días para cambiarlo."
+            ],
+            [
+              "el detalle",
+              "small thoughtful gift / token",
+              "noun (m.)",
+              "/el deˈtaʎe/",
+              "Quiero llevar un detalle de Toledo a mis amigos."
+            ],
+            [
+              "la artesanía",
+              "handicrafts / artisan goods",
+              "noun (f.)",
+              "/la aɾtesaˈnia/",
+              "Esta tienda vende artesanía tradicional española."
+            ],
+            [
+              "la cerámica",
+              "ceramics / pottery",
+              "noun (f.)",
+              "/la θeˈɾamika/",
+              "Me encanta este cuenco de cerámica azul."
+            ],
+            [
+              "la perfumería",
+              "perfume & cosmetics shop",
+              "noun (f.)",
+              "/la peɾfumeˈɾia/",
+              "En la perfumería me dieron dos muestras gratis."
+            ],
+            [
+              "la librería",
+              "bookshop / bookstore",
+              "noun (f.)",
+              "/la liβɾeˈɾia/",
+              "Compré una guía de viaje en una librería local."
+            ],
+            [
+              "regalar",
+              "to give as a gift",
+              "verb (-ar)",
+              "/reɣaˈlaɾ/",
+              "Se lo regalo a mi hermana por su cumpleaños."
+            ],
+            [
+              "el papel de regalo",
+              "wrapping paper",
+              "noun (m.)",
+              "/el paˈpel de reˈɣalo/",
+              "Tienen un papel de regalo precioso con flores."
+            ],
+            [
+              "el lazo",
+              "bow / decorative ribbon",
+              "noun (m.)",
+              "/el ˈlaθo/",
+              "¿Quieres que le ponga un lazo rojo?"
+            ],
+            [
+              "la tarjeta",
+              "greeting / gift card",
+              "noun (f.)",
+              "/la taɾˈxeta/",
+              "Voy a escribir una dedicatoria en la tarjeta."
+            ],
+            [
+              "por separado",
+              "separately",
+              "adv. phrase",
+              "/poɾ sepaˈɾaðo/",
+              "Son dos regalos distintos, ¿me los envuelve por separado?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Me lo envuelve para regalo con papel bonito y un lazo, por favor?",
+          "Could you gift-wrap it for me with nice paper and a bow, please?",
+          "",
+          "/me lo emˈbwelβe ˈpaɾa reˈɣalo kom paˈpel boˈnito i un ˈlaθo poɾ faˈβoɾ/"
+        ],
+        [
+          "Este plato de cerámica pintado a mano se lo regalo a mi hermana.",
+          "I'm giving this hand-painted ceramic plate to my sister.",
+          "",
+          "/ˈeste ˈplato ðe θeˈɾamika pinˈtaðo a ˈmano se lo reˈɣalo a mi eɾˈmana/"
+        ],
+        [
+          "¿Me da también un tique regalo y una tarjeta pequeña?",
+          "Could you also give me a gift receipt and a small card?",
+          "",
+          "/me ˈða tamˈbjen un ˈtike reˈɣalo i ˈuna taɾˈxeta peˈkeɲa/"
+        ],
+        [
+          "Compré un detalle en la perfumería y una novela en la librería de la plaza.",
+          "I bought a little gift at the perfumery and a novel at the bookshop on the square.",
+          "",
+          "/komˈpɾe un deˈtaʎe en la peɾfumeˈɾia i ˈuna noˈβela en la liβɾeˈɾia ðe la ˈplaθa/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Inside a Craft & Ceramics Shop in Toledo",
+      "notes": [
+        "Anna is shopping for gifts in Toledo's historic center for her sister and friends. Listen closely for double object pronouns (<code>se lo regalo, me lo puede envolver, me los envuelve</code>) and <code>tique regalo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependienta",
+          "target": "¡Buenos días! Bienvenida. ¿Buscas algún recuerdo de Toledo o un regalo especial?",
+          "translation": "Good morning! Welcome. Are you looking for a souvenir from Toledo or a special gift?",
+          "note": "<code>recuerdo</code> = travel keepsake / souvenir."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Buenos días. Busco un detalle de artesanía para mi hermana; es su cumpleaños la semana que viene.",
+          "translation": "Good morning. I'm looking for a handmade little gift for my sister; it's her birthday next week.",
+          "note": "<code>un detalle de artesanía</code> = a thoughtful artisan gift."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Mira, tenemos estas tazas y este plato de cerámica hechos a mano aquí en la región.",
+          "translation": "Look, we have these mugs and this ceramic plate handmade right here in the region.",
+          "note": "<code>hechos a mano</code> = handmade."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Qué bonito el plato azul! Me encanta: se lo regalo a mi hermana seguro.",
+          "translation": "How pretty that blue plate is! I love it: I'm definitely giving it to my sister.",
+          "note": "<code>se lo regalo a mi hermana</code> applies <code>le → se</code> before <code>lo</code> (<code>el plato</code>)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Y también me llevo estas dos tazas pequeñas. ¿Me lo puede envolver todo para regalo, por favor?",
+          "translation": "And I'll also take these two small mugs. Could you gift-wrap everything for me, please?",
+          "note": "<code>¿Me lo puede envolver para regalo?</code> pairs <code>me + lo</code>."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "¡Por supuesto! ¿Te lo envuelvo junto o prefieres los regalos por separado?",
+          "translation": "Of course! Shall I wrap it together, or would you prefer the gifts separately?",
+          "note": "<code>por separado</code> = separately."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Por separado, por favor. ¿Y me puede dar un tique regalo para el plato?",
+          "translation": "Separately, please. And could you give me a gift receipt for the plate?",
+          "note": "<code>tique regalo</code> = price-free receipt for exchanges."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Claro que sí. Te pongo también una tarjeta pequeña y un lazo dorado, sin coste extra.",
+          "translation": "Of course. I'll include a little card and a gold ribbon as well, at no extra charge.",
+          "note": "Many independent Spanish boutiques include complimentary gift wrapping."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spanish Gift-Giving Traditions: Día de Reyes & Book Day",
+        "body": "Beyond birthdays, Spain's biggest gift day is <strong>January 6 (Día de Reyes)</strong>, when streets buzz with gift bags from toy shops, bookshops, and perfumeries. And on <strong>April 23</strong> (<code>Día del Libro</code> / <code>Sant Jordi</code> in Catalonia), every <code>librería</code> celebrates by gifting books and roses!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "envolver para regalo",
+      "el tique regalo",
+      "el detalle",
+      "la artesanía",
+      "la cerámica",
+      "la perfumería",
+      "la librería",
+      "regalar",
+      "el papel de regalo",
+      "el lazo",
+      "la tarjeta",
+      "por separado"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿me ___ puede envolver para regalo, por favor? (el libro — m. sing.)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "Direct object pronoun for a masculine singular noun (<code>el libro</code>).",
+        "explanation": "Use <code>lo</code> for <code>el libro</code>: <code>¿Me lo puede envolver?</code>"
+      },
+      {
+        "prompt": "Este perfume es para mi hermana: ___ lo regalo por su cumpleaños. (le → ?)",
+        "solution": "se",
+        "accepted": [
+          "se"
+        ],
+        "hint": "What does <code>le</code> change into right before <code>lo / la / los / las</code>?",
+        "explanation": "Before <code>lo / la / los / las</code>, <code>le</code> always shifts to <code>se</code>: <code>se lo regalo</code>."
+      },
+      {
+        "prompt": "¿Me puede dar un ___ regalo por si quiere cambiar la talla?",
+        "solution": "tique",
+        "accepted": [
+          "tique",
+          "ticket"
+        ],
+        "hint": "A gift receipt without the price printed: <code>el ___ regalo</code>.",
+        "explanation": "<code>El tique regalo</code> lets the recipient exchange a gift without seeing its price."
+      },
+      {
+        "prompt": "Compré esta novela en una ___ muy acogedora del centro de Toledo.",
+        "solution": "librería",
+        "accepted": [
+          "librería",
+          "libreria"
+        ],
+        "hint": "A bookshop (where you buy books—not a library!).",
+        "explanation": "<code>La librería</code> means bookshop."
+      },
+      {
+        "prompt": "¿Me lo ___ para regalo con un lazo, por favor? (envolver — usted, o → ue)",
+        "solution": "envuelve",
+        "accepted": [
+          "envuelve"
+        ],
+        "hint": "3rd-person singular of <code>envolver</code> with the <code>o → ue</code> stem change.",
+        "explanation": "<code>Envolver → envuelve</code>: <code>¿Me lo envuelve para regalo?</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Could you wrap it for me as a gift, please?",
+        "solution": "¿Me lo puede envolver para regalo, por favor?",
+        "accepted": [
+          "¿Me lo puede envolver para regalo, por favor?",
+          "¿Me lo puedes envolver para regalo, por favor?",
+          "¿Puede envolvérmelo para regalo, por favor?"
+        ],
+        "hint": "<code>¿Me lo puede envolver…?</code> + <code>para regalo</code>.",
+        "explanation": "Double object order: indirect <code>me</code> first, then direct <code>lo</code>."
+      },
+      {
+        "prompt": "I am giving it to my sister.",
+        "solution": "Se lo regalo a mi hermana.",
+        "accepted": [
+          "Se lo regalo a mi hermana."
+        ],
+        "hint": "<code>le → se</code> before <code>lo</code> + <code>regalo a mi hermana</code>.",
+        "explanation": "Never say 'le lo'—always shift to <code>se lo regalo</code>."
+      },
+      {
+        "prompt": "Could you give me a gift receipt?",
+        "solution": "¿Me puede dar un tique regalo?",
+        "accepted": [
+          "¿Me puede dar un tique regalo?",
+          "¿Me puedes dar un tique regalo?",
+          "¿Me puede hacer un tique regalo?"
+        ],
+        "hint": "<code>¿Me puede dar…?</code> + <code>un tique regalo</code>.",
+        "explanation": "<code>Tique regalo</code> is Spain's standard phrase for a price-free gift receipt."
+      },
+      {
+        "prompt": "I am looking for a small handmade ceramic gift.",
+        "solution": "Busco un detalle de artesanía de cerámica.",
+        "accepted": [
+          "Busco un detalle de artesanía de cerámica.",
+          "Busco un detalle de cerámica artesanal."
+        ],
+        "hint": "<code>un detalle</code> + <code>de artesanía</code> + <code>de cerámica</code>.",
+        "explanation": "<code>Un detalle</code> is the natural Spanish word for a thoughtful little gift."
+      },
+      {
+        "prompt": "Could you wrap them separately for me, please?",
+        "solution": "¿Me los envuelve por separado, por favor?",
+        "accepted": [
+          "¿Me los envuelve por separado, por favor?",
+          "¿Me las envuelve por separado, por favor?",
+          "¿Me los envuelves por separado, por favor?"
+        ],
+        "hint": "<code>¿Me los envuelve…?</code> + <code>por separado</code>.",
+        "explanation": "<code>Envolver</code> shifts to <code>envuelve</code>, and 'separately' is <code>por separado</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Double Object Pronouns in Shops",
+      "items": [
+        {
+          "term": "¿Me lo puede envolver, por favor?",
+          "meaning": "Could you wrap it for me, please?"
+        },
+        {
+          "term": "¿Me lo / la envuelve?",
+          "meaning": "Will you wrap it (m. / f.) for me?"
+        },
+        {
+          "term": "le / les → se (before lo, la, los, las)",
+          "meaning": "golden shift rule (never 'le lo'!)"
+        },
+        {
+          "term": "Se lo regalo a mi hermana.",
+          "meaning": "I'm giving it to my sister."
+        },
+        {
+          "term": "por separado",
+          "meaning": "separately"
+        }
+      ]
+    },
+    {
+      "title": "Gifts, Wrapping & Specialty Shops",
+      "items": [
+        {
+          "term": "envolver para regalo · el papel de regalo · el lazo",
+          "meaning": "to gift-wrap · wrapping paper · bow/ribbon"
+        },
+        {
+          "term": "el tique regalo · la tarjeta",
+          "meaning": "gift receipt (no price) · greeting card"
+        },
+        {
+          "term": "el detalle · la artesanía · la cerámica",
+          "meaning": "thoughtful gift · crafts · ceramics"
+        },
+        {
+          "term": "la librería · la perfumería",
+          "meaning": "bookshop · perfume & cosmetics shop"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct Spanish sentence for 'I'm giving it to my sister':",
+      "options": [
+        "Le lo regalo a mi hermana.",
+        "Se lo regalo a mi hermana.",
+        "Lo le regalo a mi hermana.",
+        "Me se regalo a mi hermana."
+      ],
+      "answer": 1,
+      "why": "Before <code>lo / la / los / las</code>, indirect pronoun <code>le</code> always changes to <code>se</code>."
+    },
+    {
+      "prompt": "What is «el tique regalo» in Spanish stores?",
+      "options": [
+        "A free-shipping voucher",
+        "A price-free receipt so the recipient can exchange the gift",
+        "Wrapping paper with a ribbon",
+        "A promotional flyer"
+      ],
+      "answer": 1,
+      "why": "<code>El tique regalo</code> hides the price while letting the recipient exchange the item."
+    },
+    {
+      "prompt": "Where do you go in Spain to buy a new book as a gift?",
+      "options": [
+        "En la biblioteca",
+        "En la librería",
+        "En la perfumería",
+        "En el almacén"
+      ],
+      "answer": 1,
+      "why": "<code>La librería</code> is a bookshop (whereas <code>la biblioteca</code> is a library)."
+    },
+    {
+      "prompt": "Fill in the blank: «Perdone, ¿me lo ___ para regalo, por favor?» (envolver, usted)",
+      "options": [
+        "envolve",
+        "envuelve",
+        "envuelvo",
+        "envuelven"
+      ],
+      "answer": 1,
+      "why": "<code>Envolver</code> has an <code>o → ue</code> stem change: for <code>usted</code> it is <code>envuelve</code>."
+    },
+    {
+      "prompt": "What does «¿Me los envuelve por separado?» mean?",
+      "options": [
+        "Will you wrap them together in one box?",
+        "Will you wrap them separately for me?",
+        "Can I return them tomorrow?",
+        "Is there a discount on them?"
+      ],
+      "answer": 1,
+      "why": "<code>Por separado</code> means 'separately'—handy when buying gifts for different people."
+    }
+  ],
+  "mission": {
+    "title": "Toledo Mission: Picking Out & Wrapping Gifts at a Boutique",
+    "prompt": "<p>Imagine strolling through Toledo's old town and stepping into an <strong>artesanía / cerámica</strong> shop, a <strong>librería</strong>, or a <strong>perfumería</strong> to buy two gifts (for example, for your sister and a friend). Write a dialogue with the shop assistant (6–8 lines):</p><ol><li>Say who you're shopping for using <code>detalle</code> and include at least one <code>se lo / se la / se los</code> sentence (e.g., <code>Se lo regalo a mi hermana</code>).</li><li>Ask for gift wrapping with double object pronouns (<code>¿Me lo puede envolver, por favor?</code> or <code>¿Me los envuelve por separado?</code>).</li><li>Ask for a <code>tique regalo</code> plus a <code>tarjeta</code> or <code>lazo</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses double object pronouns: «me lo / me la / me los» and the «le → se» shift (se lo regalo…).",
+      "Naturally uses «envolver para regalo» and asks for a «tique regalo».",
+      "Incorporates at least five lesson terms (detalle, artesanía, cerámica, librería, perfumería, papel de regalo, lazo, por separado)."
+    ]
+  }
+}

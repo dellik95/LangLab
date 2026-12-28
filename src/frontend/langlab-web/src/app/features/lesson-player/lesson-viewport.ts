@@ -7,7 +7,6 @@ import type { PublishedLessonDto } from '../../core/content/course.models';
 
 const MOBILE_CLOSE_MS = 40;
 const SCROLL_GRACE_MS = 1200;
-const POSITION_DELAY_MS = 450;
 const RENDER_DELAY_MS = 100;
 const FLUSH_THRESHOLD_SEC = 30;
 const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
@@ -47,7 +46,6 @@ export class LessonViewport {
   private readonly document = inject(DOCUMENT);
   private attempt?: LessonAttempt;
   private clock = new LessonActivity();
-  private positionSyncTimer: ReturnType<typeof setTimeout> | null = null;
   private resumeTimer: ReturnType<typeof setTimeout> | null = null;
   private mobileTimer?: ReturnType<typeof setTimeout>;
   private rendering?: MutationObserver;
@@ -115,7 +113,6 @@ export class LessonViewport {
     this.sectionObserver?.disconnect();
     clearTimeout(this.mobileTimer);
     if (this.sectionObserverTimer !== null) clearTimeout(this.sectionObserverTimer);
-    if (this.positionSyncTimer !== null) clearTimeout(this.positionSyncTimer);
     if (this.resumeTimer !== null) clearTimeout(this.resumeTimer);
     if (this.highlightTimer !== null) clearTimeout(this.highlightTimer);
     this.highlightedEl?.classList.remove('ll-exercise-highlight');
@@ -147,8 +144,6 @@ export class LessonViewport {
     this.suppressObserverUntil = Date.now() + SCROLL_GRACE_MS;
     this.activeOutlineId.set(elementId);
     this.mobileOutlineOpen.set(false);
-    this.recordCurrentAnchor(elementId);
-    this.schedulePositionSync();
 
     const doScroll = () => {
       const el = this.document.getElementById(elementId);
@@ -185,35 +180,6 @@ export class LessonViewport {
     const currentLessonId = this.attempt?.owner.lessonId;
     if (!currentLessonId || !anchorId) return;
     this.lastTrackedSectionId = anchorId;
-    try {
-      this.document.defaultView?.localStorage?.setItem(
-        `langlab:lesson-pos:${this.attempt?.owner.userId}:${currentLessonId}`,
-        anchorId,
-      );
-    } catch {
-      // Ignore storage quota or private-mode restrictions
-    }
-  }
-
-  private readLocalAnchor(lessonId: string): string | null {
-    try {
-      const value = this.document.defaultView?.localStorage?.getItem(
-        `langlab:lesson-pos:${this.attempt?.owner.userId}:${lessonId}`,
-      );
-      return value && value.trim().length > 0 ? value.trim() : null;
-    } catch {
-      return null;
-    }
-  }
-
-  private clearLocalAnchor(lessonId: string): void {
-    try {
-      this.document.defaultView?.localStorage?.removeItem(
-        `langlab:lesson-pos:${this.attempt?.owner.userId}:${lessonId}`,
-      );
-    } catch {
-      // Ignore storage restrictions
-    }
   }
 
   scrollToExercise(anchorId: string, delayMs = 450): void {
@@ -233,6 +199,12 @@ export class LessonViewport {
     }
     if (anchorId.startsWith('handbook-quiz-')) {
       return 'handbook-quiz';
+    }
+    if (anchorId.startsWith('handbook-tf-')) {
+      return 'handbook-true-false';
+    }
+    if (anchorId.startsWith('handbook-listening-')) {
+      return 'handbook-listening';
     }
     return anchorId;
   }
@@ -259,32 +231,14 @@ export class LessonViewport {
     }
 
     const progress = lesson.progress;
+    if (progress?.isCompleted) {
+      return null;
+    }
+
     const parsedState = parseProgressState(progress?.stateJson);
-    if (!progress) {
-      this.clearLocalAnchor(lesson.id);
-      return null;
-    }
 
-    const hasStarted =
-      progress.progressPercent > 0 ||
-      Boolean(progress.lastSectionId) ||
-      parsedState.completedSections.length > 0 ||
-      parsedState.studiedWords.length > 0 ||
-      Object.keys(parsedState.quizAnswers).length > 0 ||
-      parsedState.gapSolved.length > 0 ||
-      parsedState.translationSolved.length > 0 ||
-      parsedState.checklistDone.length > 0 ||
-      parsedState.missionText.trim().length > 0 ||
-      parsedState.missionCriteria.length > 0 ||
-      parsedState.matchGameDone ||
-      parsedState.sentenceGameDone ||
-      Boolean(parsedState.lastAnchorId);
-
-    if (!hasStarted || progress.isCompleted) {
-      return null;
-    }
-
-    // Exercise-anchored resume: always jump directly to the first incomplete exercise
+    // Task-anchored navigation: always jump directly to the FIRST incomplete exercise in page order
+    // (never to a saved scroll position or outline heading).
     if (hb) {
       const prepared = prepareHandbook(hb);
       const nextExercise = findNextIncompleteExerciseAnchor(prepared, parsedState);
@@ -299,37 +253,7 @@ export class LessonViewport {
       }
     }
 
-    return this.normalizeAnchorId(
-      progress.lastSectionId ?? parsedState.lastAnchorId ?? this.readLocalAnchor(lesson.id),
-      hb,
-    );
-  }
-
-  private normalizeAnchorId(
-    raw: string | null | undefined,
-    hb: ReturnType<typeof parseHandbookJson>,
-  ): string | null {
-    if (!raw || raw.trim().length === 0) {
-      return null;
-    }
-    const trimmed = raw.trim();
-    if (trimmed.startsWith('handbook-')) {
-      return trimmed;
-    }
-    if (hb?.sections.some((s) => s.id === trimmed)) {
-      return `handbook-${trimmed}`;
-    }
-    return trimmed;
-  }
-
-  private schedulePositionSync(): void {
-    if (this.positionSyncTimer !== null) {
-      clearTimeout(this.positionSyncTimer);
-    }
-    this.positionSyncTimer = setTimeout(() => {
-      this.positionSyncTimer = null;
-      this.flush();
-    }, POSITION_DELAY_MS);
+    return null;
   }
 
   private scheduleResumeScroll(
@@ -362,7 +286,10 @@ export class LessonViewport {
         anchorId.startsWith('handbook-gap-') ||
         anchorId.startsWith('handbook-translation-') ||
         anchorId.startsWith('handbook-quiz-') ||
-        anchorId.startsWith('handbook-game-');
+        anchorId.startsWith('handbook-game-') ||
+        anchorId.startsWith('handbook-tf-') ||
+        anchorId.startsWith('handbook-categorize-') ||
+        anchorId.startsWith('handbook-listening-');
       el.scrollIntoView({
         behavior: smooth ? this.scrollBehavior : 'auto',
         block: isExerciseCard ? 'center' : 'start',

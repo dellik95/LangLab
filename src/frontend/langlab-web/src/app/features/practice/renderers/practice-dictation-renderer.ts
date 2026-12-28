@@ -2,14 +2,15 @@ import { Component, inject, input, OnDestroy, output, signal } from '@angular/co
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../../core/practice/practice-api.service';
+import { SessionStore } from '../../../core/session/session.store';
 import { SpeechService } from '../../../core/speech/speech.service';
 import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
-import { UiAlert } from '../../../shared/ui';
+import { UiAlert, UiIcon } from '../../../shared/ui';
 
 @Component({
   selector: 'll-practice-dictation-renderer',
   host: { class: 'block space-y-4' },
-  imports: [CharPaletteInput, TranslatePipe, UiAlert],
+  imports: [CharPaletteInput, TranslatePipe, UiAlert, UiIcon],
   template: `
     <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-pastel-lavender)] p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center gap-2.5">
@@ -19,7 +20,7 @@ import { UiAlert } from '../../../shared/ui';
           (click)="playAudio(1)"
           class="inline-flex items-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:opacity-95 disabled:opacity-50 cursor-pointer"
         >
-          <span aria-hidden="true">{{ playing() ? '⏹' : '🔊' }}</span>
+          <ll-icon [name]="playing() ? 'square' : 'volume'" [size]="15" />
           <span>{{ playing() ? ('lesson.stop' | t) : ('practice.dictationPlayNormal' | t) }}</span>
         </button>
 
@@ -29,7 +30,7 @@ import { UiAlert } from '../../../shared/ui';
           (click)="playAudio(0.75)"
           class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] disabled:opacity-50 cursor-pointer"
         >
-          <span aria-hidden="true">🐢</span>
+          <ll-icon name="clock" [size]="14" />
           <span>{{ 'practice.dictationPlaySlow' | t }} (0.75x)</span>
         </button>
 
@@ -69,6 +70,7 @@ import { UiAlert } from '../../../shared/ui';
 })
 export class PracticeDictationRenderer implements OnDestroy {
   private readonly practiceApi = inject(PracticeApiService);
+  private readonly session = inject(SessionStore);
   private readonly speech = inject(SpeechService);
 
   readonly sessionId = input.required<string>();
@@ -105,6 +107,15 @@ export class PracticeDictationRenderer implements OnDestroy {
 
     this.loadingAudio.set(true);
     this.audioFallbackNotice.set(false);
+
+    if (!this.session.hasNeuralTts()) {
+      try {
+        await this.fallbackSpeakOrTranscript(speed);
+      } finally {
+        this.loadingAudio.set(false);
+      }
+      return;
+    }
 
     try {
       const playback = await firstValueFrom(this.practiceApi.getDictationAudio(this.sessionId(), itemId));

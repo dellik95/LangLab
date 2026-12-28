@@ -1,0 +1,606 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 65,
+  "objectives": [
+    "Розуміти систему шкіл і садочків в Іспанії: <code>guardería</code>, <code>colegio público / concertado / privado</code>, <code>comedor escolar</code>, <code>actividades extraescolares</code>, <code>tutoría</code> та батьківська асоціація <code>AMPA</code>.",
+    "Щиро висловлювати батьківські очікування, надії та хвилювання через <strong>Presente de Subjuntivo</strong> (<code>espero que se adapte bien, me preocupa que…, ojalá haga amigos, me alegra que…</code>).",
+    "Упевнено спілкуватися з класним керівником (<code>tutor/a</code>) і в батьківських чатах WhatsApp у Севільї."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Очікування та хвилювання батьків: Espero que… · Me preocupa que… + Subjuntivo",
+      "notes": [
+        "Коли родина переїжджає до Іспанії з дітьми, найчастіші розмови — про адаптацію в новій школі, мову, друзів і харчування. Щоб природно передати надії, хвилювання чи радість за іншу людину (вашу дитину, вчителя, клас), іспанська вживає <strong>тригер емоції або очікування + <code>que</code> + Presente de Subjuntivo</strong>.",
+        "Запам’ятайте головну четвірку батьківських фраз рівня B1: <code>Espero que se adapte bien</code> («Сподіваюся, дитина добре адаптується»), <code>Me preocupa que le cueste el idioma</code> («Мене хвилює, що їй буде важко з мовою»), <code>Me alegra que esté contenta</code> («Радію, що вона задоволена»), <code>Me da miedo que se sienta sola</code> («Боюся, що вона почуватиметься самотньо»).",
+        "Зверніть увагу на зворотні дієслова й дієслова зі зміною кореня у <code>Subjuntivo</code>: <code>adaptarse → se adapte</code>, <code>costar → cueste</code>, <code>sentirse → se sienta</code>, <code>entender → entienda</code>, <code>hacer amigos → haga amigos</code>.",
+        "Не забувайте правило одного підмета: <code>Espero <strong>hablar</strong> con la tutora mañana</code> (я сподіваюся сам поговорити → інфінітив) vs <code>Espero que la tutora <strong>hable</strong> conmigo mañana</code> (два підмети → <code>Subjuntivo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Відтінок почуття",
+            "Тригер + Subjuntivo",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Надія / очікування",
+              "espero que + Subjuntivo",
+              "Espero que nuestro hijo se adapte bien al colegio.",
+              "Сподіваюся, наш син добре адаптується до школи."
+            ],
+            [
+              "Хвилювання / занепокоєння",
+              "me preocupa que + Subjuntivo",
+              "Me preocupa que no entienda las tareas al principio.",
+              "Мене хвилює, що він спочатку не розумітиме завдання."
+            ],
+            [
+              "Острах / тривога",
+              "me da miedo que / temo que + Subj.",
+              "Me da miedo que le cueste hacer amigos nuevos.",
+              "Боюся, що йому буде важко завести нових друзів."
+            ],
+            [
+              "Радість / полегшення",
+              "me alegra que / qué bien que + Subj.",
+              "Me alegra mucho que le guste el comedor escolar.",
+              "Я дуже радий(а), що йому подобається шкільна їдальня."
+            ],
+            [
+              "Щире побажання",
+              "ojalá + Subjuntivo",
+              "¡Ojalá haga muchos amigos en las extraescolares!",
+              "Хоч би він(вона) знайшов(ла) багато друзів на гуртках!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Espero que nuestra hija se adapte rápido a la guardería y que se sienta a gusto con sus profes.",
+          "Сподіваюся, наша донька швидко адаптується в садочку й почуватиметься комфортно зі своїми вихователями.",
+          "",
+          "/esˈpeɾo ke ˈnwestɾa ˈixa se aˈðapte ˈrapiðo a la ɣwaɾðeˈɾia i ke se ˈsjenta a ˈɣusto kon sus ˈpɾofes/"
+        ],
+        [
+          "Me preocupa un poco que al principio le cueste seguir las clases en español.",
+          "Мене трохи хвилює, що спочатку їй буде складно стежити за уроками іспанською.",
+          "",
+          "/me pɾeoˈkupa um ˈpoko ke al pɾinˈθipjo le ˈkweste seˈɣiɾ las ˈklases en espaˈɲol/"
+        ],
+        [
+          "Me alegra muchísimo que el colegio ofrezca clases de apoyo lingüístico para recién llegados.",
+          "Я неймовірно радий(а), що школа пропонує уроки мовної підтримки для новоприбулих дітей.",
+          "",
+          "/me aˈleɣɾa muˈtʃisimo ke el koˈlexjo oˈfɾeθka ˈklases ðe aˈpoʝo liŋˈɡwistiko ˈpaɾa reˈθjeŋ ʎeˈɣaðos/"
+        ],
+        [
+          "¡Ojalá tenga un buen grupo en el colegio público del barrio y disfrute de la excursión!",
+          "Хоч би в нього(неї) був гарний клас у державній школі району й сподобалася екскурсія!",
+          "",
+          "/oxaˈla ˈteŋɡa um ˈbweŋ ˈɡɾupo en el koˈlexjo ˈpuβliko ðel ˈbarjo i ðisˈfɾute ðe la eɣskuɾˈsjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з «costar» (бути важким) і «sentirse»!",
+        "body": "В іспанській «йому важко» — це конструкція типу <code>gustar</code>: <code>le cuesta + infinitivo</code>. У <code>Subjuntivo</code> вона набуває форми <code>Me preocupa que <strong>le cueste</strong> hablar al principio</code> (<code>o → ue</code>). А <code>sentirse</code> змінює корінь <code>e → ie</code>: <code>se sienta</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Шкільне життя в Іспанії: садочки, коледжі, гуртки та тепле спілкування на tutoría.",
+        "altText": "Ілюстрація до уроку про іспанські школи, садочки та батьківську комунікацію в Севільї"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як влаштовані садочки, школи, AMPA та батьківські чати в Іспанії",
+      "notes": [
+        "<strong>1. Три типи шкіл в Іспанії:</strong> <code>colegio público</code> (державна безкоштовна школа, куди закріплюють за районом <code>empadronamiento</code>), <code>colegio concertado</code> (напівприватна школа з держфінансуванням і помірними щомісячними внесками — часто за додаткові послуги чи форму) та <code>colegio privado</code> (повністю приватна, зокрема міжнародні школи).",
+        "<strong>2. Вікові етапи:</strong> до 3 років — <code>guardería</code> або <code>escuela infantil</code> (ясла/садок); із 3 до 6 років — <code>Educación Infantil</code> (уже при самій школі <code>colegio</code>!); із 6 до 12 років — <code>Primaria</code>; із 12 до 16 років — обов’язкова середня школа <code>ESO</code> у закладі <code>instituto</code>.",
+        "<strong>3. Розклад, comedor та extraescolares:</strong> багато шкіл у Севільї та Андалусії мають <code>jornada continua</code> (уроки з 9:00 до 14:00), а далі дитина може залишитися на <code>comedor escolar</code> (шкільний обід, зазвичай 14:00–16:00) та <code>actividades extraescolares</code> (спорт, музика, англійська, малювання до 17:00). Для тих, хто працює зранку, є <code>aula matinal</code> (ранковий догляд із 7:30).",
+        "<strong>4. Tutoría, AMPA та чат WhatsApp:</strong> індивідуальна зустріч із класним керівником (<code>tutor / tutora</code>) називається <code>tutoría</code>. Батьківська асоціація <code>AMPA</code> (<em>Asociación de Madres y Padres de Alumnos</em>) організовує гуртки, свята й допомагає сім’ям. І так — у кожному класі майже неминуче існує активний <code>grupo de WhatsApp de padres</code>, де обговорюють дні народження, екскурсії та списки речей!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Елемент шкільного життя",
+            "Термін (ES)",
+            "Що важливо знати батькам"
+          ],
+          "rows": [
+            [
+              "Тип навчального закладу",
+              "público · concertado · privado",
+              "У público та concertado набір (escolarización) залежить від балів за районом empadronamiento."
+            ],
+            [
+              "Харчування і подовжений день",
+              "aula matinal · comedor escolar · extraescolares",
+              "Дозволяє зручно поєднати робочий день батьків із графіком школи (9:00–14:00)."
+            ],
+            [
+              "Зв’язок зі школою",
+              "tutor / tutora · tutoría · plataforma escolar",
+              "Оцінки, прогули й запис на tutoría в Андалусії часто ведуться через додаток iPasen."
+            ],
+            [
+              "Батьківська спільнота",
+              "AMPA · grupo de WhatsApp de padres",
+              "Членство в AMPA добровільне (невеликий річний внесок) і дає знижки на extraescolares."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El colegio público del barrio tiene aula matinal, comedor escolar y varias actividades extraescolares.",
+          "Державна школа району має ранковий догляд, шкільну їдальню та різні гуртки.",
+          "",
+          "/el koˈlexjo ˈpuβliko ðel ˈbarjo ˈtjene ˈawla matiˈnal komeˈðoɾ eskoˈlaɾ i ˈβaɾjas aɣtiβiˈðaðes eɣstɾaeskoˈlaɾes/"
+        ],
+        [
+          "He pedido una tutoría con la profesora para preguntarle cómo va la adaptación de Mateo.",
+          "Я попросив(ла) про індивідуальну зустріч із вчителькою, щоб запитати, як іде адаптація Матео.",
+          "",
+          "/ˈe peˈðiðo ˈuna tutoˈɾia kon la pɾofeˈsoɾa ˈpaɾa pɾeɣunˈtaɾle ˈkomo ˈβa la aðaptaˈθjon de maˈteo/"
+        ],
+        [
+          "En el grupo de WhatsApp de padres del cole siempre recuerdan qué días hay excursión o disfraz.",
+          "У батьківському чаті WhatsApp школи завжди нагадують, у які дні екскурсія чи карнавальний костюм.",
+          "",
+          "/en el ˈɡɾupo ðe waˈsap de ˈpaðɾes ðel ˈkole ˈsjempɾe reˈkweɾðan ˈke ˈðias ˈaj eɣskuɾˈsjon o ðisˈfɾaθ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Словечко дня в Іспанії: «el cole» і «la profe»",
+        "body": "У живій мові батьків та дітей майже ніхто не каже повне <code>colegio</code> щодня — усі кажуть <code>el cole</code> (<code>Voy a recoger a los niños al cole</code>) і тепло звертаються до вчительки <code>la seño</code> (особливо в Андалусії!) або <code>la profe</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів для школи, садочка та батьків в Іспанії",
+      "notes": [
+        "Необхідна лексика для вибору школи, спілкування на <code>tutoría</code> та розуміння шкільних повідомлень.",
+        "Зверніть увагу на вимову <code>/x/</code> у <code>colegio</code> та <code>/θ/</code> у <code>concertado, escolarización</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la guardería",
+              "ясла / дитячий садок (0–3 роки)",
+              "ім. ж. р.",
+              "/la ɣwaɾðeˈɾia/",
+              "El peque empieza la guardería en septiembre."
+            ],
+            [
+              "el colegio público",
+              "державна школа (3–12 років)",
+              "ім. ч. р.",
+              "/el koˈlexjo ˈpuβliko/",
+              "Solicitamos plaza en el colegio público del barrio."
+            ],
+            [
+              "el colegio concertado",
+              "напівприватна школа з держпідтримкою",
+              "ім. ч. р.",
+              "/el koˈlexjo konθeɾˈtaðo/",
+              "Muchos colegios concertados piden uniforme escolar."
+            ],
+            [
+              "el colegio privado",
+              "приватна / міжнародна школа",
+              "ім. ч. р.",
+              "/el koˈlexjo pɾiˈβaðo/",
+              "El colegio privado ofrece programa bilingüe."
+            ],
+            [
+              "el comedor escolar",
+              "шкільна їдальня (обід у школі)",
+              "ім. ч. р.",
+              "/el komeˈðoɾ eskoˈlaɾ/",
+              "Nuestra hija se queda al comedor escolar todos los días."
+            ],
+            [
+              "las actividades extraescolares",
+              "позашкільні гуртки та секції",
+              "ім. ж. р. мн.",
+              "/las aɣtiβiˈðaðes eɣstɾaeskoˈlaɾes/",
+              "Se ha apuntado a fútbol y robótica en las extraescolares."
+            ],
+            [
+              "la tutoría",
+              "індивідуальна зустріч із класним керівником",
+              "ім. ж. р.",
+              "/la tutoˈɾia/",
+              "Tenemos tutoría el martes a las cinco de la tarde."
+            ],
+            [
+              "el tutor / la tutora",
+              "класний керівник / керівниця",
+              "ім. ч./ж. р.",
+              "/el tuˈtoɾ/",
+              "La tutora nos dijo que participa mucho en clase."
+            ],
+            [
+              "el AMPA",
+              "батьківська асоціація школи",
+              "абрев. ж./ч. р.",
+              "/el ˈampa/",
+              "El AMPA organiza la fiesta de fin de curso."
+            ],
+            [
+              "la matrícula",
+              "зарахування, запис до школи",
+              "ім. ж. р.",
+              "/la maˈtɾikula/",
+              "El plazo de matrícula suele abrirse en primavera."
+            ],
+            [
+              "adaptarse bien",
+              "добре адаптуватися",
+              "дієсл. вираз",
+              "/aðapˈtaɾse ˈβjen/",
+              "Espero que los niños se adapten bien al nuevo cole."
+            ],
+            [
+              "el grupo de WhatsApp de padres",
+              "батьківський чат у WhatsApp",
+              "ім. ч. р.",
+              "/el ˈɡɾupo ðe waˈsap de ˈpaðɾes/",
+              "En el grupo de WhatsApp de padres pregunté por el uniforme."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me preocupa que no queden plazas en el comedor escolar si hacemos la matrícula tarde.",
+          "Мене хвилює, що не залишиться місць у шкільній їдальні, якщо ми запишемося пізно.",
+          "",
+          "/me pɾeoˈkupa ke ˈno ˈkeðem ˈplaθas en el komeˈðoɾ eskoˈlaɾ si aˈθemos la maˈtɾikula ˈtaɾðe/"
+        ],
+        [
+          "Esperamos que el AMPA vuelva a organizar las actividades extraescolares de natación y teatro.",
+          "Ми сподіваємося, що AMPA знову організує позашкільні гуртки з плавання та театру.",
+          "",
+          "/espeˈɾamos ke el ˈampa ˈbwelβa a oɾɣaniˈθaɾ las aɣtiβiˈðaðes eɣstɾaeskoˈlaɾes ðe nataˈθjon i teˈatɾo/"
+        ],
+        [
+          "¿Te han metido ya en el grupo de WhatsApp de padres de segundo de Primaria?",
+          "Тебе вже додали в батьківський чат WhatsApp другого класу початкової школи?",
+          "",
+          "/te ˈam meˈtiðo ˈʝa en el ˈɡɾupo ðe waˈsap de ˈpaðɾes ðe seˈɣundo ðe pɾiˈmaɾja/"
+        ],
+        [
+          "Me alegra mucho que la tutora nos escriba por la plataforma escolar cada semana.",
+          "Я дуже радий(а), що класна керівниця пише нам через шкільну платформу щотижня.",
+          "",
+          "/me aˈleɣɾa ˈmutʃo ke la tuˈtoɾa nos esˈkɾiβa poɾ la plataˈfoɾma eskoˈlaɾ ˈkaða seˈmana/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанські шкільні свята, про які варто знати заздалегідь",
+        "body": "В Іспанії діти готуються до <code>Carnaval</code> (костюмований парад у лютому), <code>Día de Andalucía</code> (у Севільї — хліб із оливковою олією <code>desayuno andaluz</code> у школі!) та літньої <code>fiesta de fin de curso</code> у червні."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Перша tutoría в державній школі в Севільї",
+      "notes": [
+        "Олександр прийшов на першу <code>tutoría</code> в державній школі Севільї до класної керівниці Кармен, щоб обговорити перші тижні сина Максима."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Oleksandr",
+          "target": "Buenas tardes, Carmen. Muchas gracias por recibirme en esta tutoría. La verdad es que me preocupa un poco que a Maksym le cueste el español al principio.",
+          "translation": "Доброго дня, Кармен. Щиро дякую, що прийняли мене на цю зустріч. Чесно кажучи, мене трохи хвилює, що Максиму спочатку буде складно з іспанською.",
+          "note": "<code>Me preocupa que le cueste</code> (<code>Subjuntivo</code> від <code>costar</code>)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Buenas tardes, Oleksandr. Tranquilo, es totalmente normal. Me alegra decirte que Maksym es un niño muy curioso y ya se lleva genial con sus compañeros.",
+          "translation": "Доброго дня, Олександре. Не хвилюйтеся, це абсолютно нормально. Рада сказати тобі, що Максим дуже допитливий хлопчик і вже чудово ладнає з однокласниками.",
+          "note": "У школах Іспанії вчителі й батьки швидко переходять на тепле <code>tú</code>!"
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "¡Qué bien que esté tan integrado! Espero que se adapte igual de bien al comedor escolar porque antes nunca comía fuera de casa.",
+          "translation": "Як добре, що він так добре влився! Сподіваюся, він так само добре адаптується до шкільної їдальні, бо раніше ніколи не обідав поза домом.",
+          "note": "<code>¡Qué bien que esté…!</code> + <code>Espero que se adapte…</code> (<code>Subjuntivo</code>)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Las monitoras del comedor me han contado que prueba casi todo. Además, el cole ofrece dos horas de apoyo de lengua para que gane confianza.",
+          "translation": "Виховательки їдальні розповіли мені, що він куштує майже все. Крім того, школа надає дві години мовної підтримки, щоб він набув упевненості.",
+          "note": "<code>Monitoras del comedor</code> (наглядачі в їдальні) + <code>para que gane confianza</code>."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "¡Estupendo! También queremos apuntarlo a fútbol en las actividades extraescolares del AMPA. Ojalá haga todavía más amigos allí.",
+          "translation": "Чудово! Ми також хочемо записати його на футбол на позашкільні гуртки від AMPA. Хоч би він знайшов там ще більше друзів.",
+          "note": "<code>Apuntarse / apuntar a</code> («записати на гурток») + <code>Ojalá haga</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Es una idea fantástica; el deporte ayuda muchísimo con el idioma. Por cierto, ¿ya estás en el grupo de WhatsApp de padres de la clase?",
+          "translation": "Це фантастична ідея; спорт неймовірно допомагає з мовою. До речі, ти вже є в батьківському чаті WhatsApp класу?",
+          "note": "<code>Grupo de WhatsApp de padres</code> — головний неформальний канал новин."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "Sí, entré ayer y me sorprendió lo amables que son todos. Me tranquiliza muchísimo que Maksym tenga un colegio tan acogedor en Sevilla.",
+          "translation": "Так, я приєднався вчора й здивувався, наскільки всі доброзичливі. Мене страшенно заспокоює, що в Максима така затишна школа в Севільї.",
+          "note": "<code>Me tranquiliza que tenga</code> (<code>Subjuntivo</code> після емоції спокою)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Шкільна спільнота в Севільї: вихід біля воріт о 14:00",
+        "body": "В Іспанії двері школи (<code>la puerta del cole</code>) о 14:00 — це справжній соціальний клуб! Батьки спілкуються, знайомляться й часто ведуть дітей разом на майданчик (<code>el parque</code>) або на полуденок (<code>la merienda</code>). Це один із найкращих способів завести місцевих друзів після переїзду."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la guardería",
+      "el colegio público",
+      "el colegio concertado",
+      "el colegio privado",
+      "el comedor escolar",
+      "las actividades extraescolares",
+      "la tutoría",
+      "el tutor",
+      "el AMPA",
+      "la matrícula",
+      "adaptarse bien",
+      "el grupo de WhatsApp de padres"
+    ],
+    "gaps": [
+      {
+        "prompt": "Espero que nuestra hija se ___ muy bien a su nuevo colegio en Sevilla. (adaptar)",
+        "solution": "adapte",
+        "accepted": [
+          "adapte"
+        ],
+        "hint": "Різні підмети після <code>espero que</code> → <code>Presente de Subjuntivo</code> від <code>adaptar</code> (-ar → -e).",
+        "explanation": "<code>Adaptarse</code> у 3-й ос. одн. <code>Subjuntivo</code> — <code>se adapte</code>."
+      },
+      {
+        "prompt": "Me preocupa que al principio le ___ entender los deberes de matemáticas en español. (costar)",
+        "solution": "cueste",
+        "accepted": [
+          "cueste"
+        ],
+        "hint": "<code>Me preocupa que + Subjuntivo</code> від <code>costar</code> (зміна кореня o→ue).",
+        "explanation": "<code>Costar</code> у <code>Presente de Subjuntivo</code> (3-тя ос. одн.) має форму <code>cueste</code>."
+      },
+      {
+        "prompt": "¡Ojalá nuestro hijo ___ muchos amigos nuevos en las actividades extraescolares! (hacer)",
+        "solution": "haga",
+        "accepted": [
+          "haga"
+        ],
+        "hint": "Після <code>Ojalá</code> завжди ставимо <code>Subjuntivo</code>! Неправильне <code>hacer</code> (<code>hago → haga</code>).",
+        "explanation": "Основа <code>hag-</code> дає форму <code>haga</code>: <code>¡Ojalá haga muchos amigos!</code>"
+      },
+      {
+        "prompt": "He pedido una ___ con la profesora de Primaria para hablar sobre el progreso de Sofía. (зустріч із класним керівником)",
+        "solution": "tutoría",
+        "accepted": [
+          "tutoría"
+        ],
+        "hint": "Іспанське слово для індивідуальної батьківської зустрічі з учителем.",
+        "explanation": "<code>La tutoría</code> — регулярна індивідуальна бесіда батьків із <code>tutor / tutora</code>."
+      },
+      {
+        "prompt": "Me alegra muchísimo que el colegio ___ clases de apoyo para niños recién llegados. (ofrecer)",
+        "solution": "ofrezca",
+        "accepted": [
+          "ofrezca"
+        ],
+        "hint": "<code>Me alegra que + Subjuntivo</code> від дієслова <code>ofrecer</code> (<code>ofrezco → ofrezca</code>).",
+        "explanation": "Дієслова на <code>-cer</code> після голосного беруть <code>-zc-</code>: <code>ofrezco → ofrezca</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сподіваюся, наш син добре адаптується до школи.",
+        "solution": "Espero que nuestro hijo se adapte bien al colegio.",
+        "accepted": [
+          "Espero que nuestro hijo se adapte bien al colegio.",
+          "Espero que nuestro hijo se adapte bien al cole."
+        ],
+        "hint": "<code>Espero que nuestro hijo se adapte bien</code> + <code>al colegio</code>.",
+        "explanation": "<code>Esperar que + Subjuntivo</code> зі зміною підмета: <code>se adapte</code>."
+      },
+      {
+        "prompt": "Мене хвилює, що їй спочатку буде важко з мовою.",
+        "solution": "Me preocupa que le cueste el idioma al principio.",
+        "accepted": [
+          "Me preocupa que le cueste el idioma al principio.",
+          "Me preocupa que al principio le cueste el idioma."
+        ],
+        "hint": "<code>Me preocupa que le cueste</code> (<code>costar</code> o→ue) + <code>el idioma al principio</code>.",
+        "explanation": "Емоційна реакція хвилювання завжди запускає <code>Subjuntivo</code>: <code>le cueste</code>."
+      },
+      {
+        "prompt": "Я дуже радий(а), що йому подобається шкільна їдальня.",
+        "solution": "Me alegra mucho que le guste el comedor escolar.",
+        "accepted": [
+          "Me alegra mucho que le guste el comedor escolar.",
+          "Me alegro mucho de que le guste el comedor escolar."
+        ],
+        "hint": "<code>Me alegra mucho que le guste</code> + <code>el comedor escolar</code>.",
+        "explanation": "<code>Gustar</code> у <code>Presente de Subjuntivo</code> (3-тя ос. одн.) — <code>guste</code>."
+      },
+      {
+        "prompt": "Ми записали її на позашкільні гуртки, які організовує AMPA.",
+        "solution": "La hemos apuntado a las actividades extraescolares que organiza el AMPA.",
+        "accepted": [
+          "La hemos apuntado a las actividades extraescolares que organiza el AMPA.",
+          "La apuntamos a las actividades extraescolares que organiza el AMPA.",
+          "La hemos apuntado a las extraescolares que organiza el AMPA."
+        ],
+        "hint": "<code>La hemos apuntado a</code> + <code>las actividades extraescolares que organiza el AMPA</code>.",
+        "explanation": "<code>Apuntar a alguien a una actividad</code> — природне іспанське дієслово «записати на гурток»."
+      },
+      {
+        "prompt": "Хоч би він почувався комфортно зі своїми новими однокласниками!",
+        "solution": "¡Ojalá se sienta a gusto con sus nuevos compañeros!",
+        "accepted": [
+          "¡Ojalá se sienta a gusto con sus nuevos compañeros!",
+          "Ojalá se sienta a gusto con sus nuevos compañeros.",
+          "¡Ojalá se sienta cómodo con sus nuevos compañeros!"
+        ],
+        "hint": "<code>¡Ojalá se sienta a gusto</code> (<code>sentirse</code> e→ie) + <code>con sus nuevos compañeros!</code>",
+        "explanation": "<code>Sentirse a gusto</code> («почуватися комфортно») у <code>Subjuntivo</code> має форму <code>se sienta</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматика: надії та хвилювання (Subjuntivo)",
+      "items": [
+        {
+          "term": "espero que + Subjuntivo",
+          "meaning": "надія: Espero que se adapte bien al cole"
+        },
+        {
+          "term": "me preocupa que + Subjuntivo",
+          "meaning": "хвилювання: Me preocupa que le cueste el idioma"
+        },
+        {
+          "term": "me alegra que / me tranquiliza que + Subj.",
+          "meaning": "радість і спокій: Me alegra que esté integrado"
+        },
+        {
+          "term": "ojalá + Subjuntivo",
+          "meaning": "щире побажання: ¡Ojalá haga muchos amigos!"
+        },
+        {
+          "term": "adaptarse → se adapte · costar → cueste · sentirse → se sienta",
+          "meaning": "ключові дієслова адаптації в Subjuntivo"
+        }
+      ]
+    },
+    {
+      "title": "Школа та садочок в Іспанії: ключові слова",
+      "items": [
+        {
+          "term": "guardería · colegio público / concertado / privado",
+          "meaning": "садочок · державна / напівприватна / приватна школа"
+        },
+        {
+          "term": "aula matinal · comedor escolar · extraescolares",
+          "meaning": "ранковий догляд · шкільна їдальня · гуртки"
+        },
+        {
+          "term": "la tutoría · el tutor / la tutora",
+          "meaning": "зустріч із вчителем · класний керівник"
+        },
+        {
+          "term": "el AMPA · la matrícula",
+          "meaning": "батьківська асоціація · зарахування до школи"
+        },
+        {
+          "term": "el grupo de WhatsApp de padres · el cole",
+          "meaning": "батьківський чат · школа (розмовне)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну форму дієслова: «Me preocupa mucho que mi hijo no ___ bien las clases al principio.»",
+      "options": [
+        "entiende",
+        "entienda",
+        "entender",
+        "entendido"
+      ],
+      "answer": 1,
+      "why": "Після емоційного тригера <code>me preocupa que</code> ставимо <code>Subjuntivo</code> від <code>entender</code> (e→ie): <code>entienda</code>."
+    },
+    {
+      "prompt": "Що таке «colegio concertado» в Іспанії?",
+      "options": [
+        "Музична школа при консерваторії",
+        "Напівприватна школа, яка отримує державне фінансування та зазвичай має помірні додаткові внески",
+        "Лише літній спортивний табір",
+        "Університетський підготовчий курс"
+      ],
+      "answer": 1,
+      "why": "<code>Colegio concertado</code> поєднує приватне управління з державним фінансуванням і є дуже поширеним типом шкіл в Іспанії."
+    },
+    {
+      "prompt": "Чим займається «AMPA» в іспанських школах?",
+      "options": [
+        "Це державна інспекція з податків",
+        "Це батьківська асоціація школи, яка організовує гуртки, свята й представляє інтереси родин",
+        "Це мережа шкільних автобусів",
+        "Це іспит після закінчення 11 класу"
+      ],
+      "answer": 1,
+      "why": "<code>AMPA</code> (Asociación de Madres y Padres de Alumnos) — активна батьківська спільнота, що організовує <code>extraescolares</code> і шкільні заходи."
+    },
+    {
+      "prompt": "У якому реченні правильно вжито зворотне дієслово «adaptarse» в Subjuntivo?",
+      "options": [
+        "Espero que tu hija se adapta bien a la guardería.",
+        "Espero que tu hija adaptarse bien a la guardería.",
+        "Espero que tu hija se adapte bien a la guardería.",
+        "Espero que tu hija adapten bien a la guardería."
+      ],
+      "answer": 2,
+      "why": "Зміна підмета після <code>espero que</code> потребує <code>Presente de Subjuntivo</code>: <code>adaptarse → se adapte</code>."
+    },
+    {
+      "prompt": "Як в Іспанії називається індивідуальна зустріч батьків із класним керівником?",
+      "options": [
+        "La matrícula",
+        "La tutoría",
+        "El comedor",
+        "La guardería"
+      ],
+      "answer": 1,
+      "why": "<code>La tutoría</code> — офіційна індивідуальна зустріч із класним керівником (<code>tutor / tutora</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Лист класному керівнику та повідомлення у батьківський чат Севільї",
+    "prompt": "<p>Ваша дитина щойно пішла до нової школи в Севільї. Напишіть короткий лист класному керівнику (<code>tutor/a</code>) або повідомлення до <code>grupo de WhatsApp de padres</code> (7–9 речень іспанською):</p><ol><li>Поділіться вашими надіями та хвилюваннями, використавши щонайменше <strong>три тригери з Subjuntivo</strong> (<code>Espero que…, Me preocupa que…, Me alegra que…, Ojalá…</code>).</li><li>Згадайте щонайменше 5 шкільних реалій уроку (<code>colegio público / concertado, comedor escolar, actividades extraescolares, tutoría, AMPA, adaptarse bien</code>).</li><li>Попросіть про коротку <code>tutoría</code> або пораду в батьків щодо гуртків.</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше три конструкції очікування чи емоцій із Presente de Subjuntivo (espero que, me preocupa que, me alegra que, ojalá).",
+      "Природно використано щонайменше 5 ключових термінів шкільної системи Іспанії (colegio, comedor escolar, extraescolares, tutoría, AMPA, guardería, adaptarse).",
+      "Текст звучить тепло, коректно й реалістично для спілкування в іспанській шкільній спільноті."
+    ]
+  }
+}

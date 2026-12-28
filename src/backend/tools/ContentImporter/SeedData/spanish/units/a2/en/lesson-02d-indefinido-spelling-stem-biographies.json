@@ -1,0 +1,712 @@
+{
+  "place": "Valladolid, España",
+  "heroImage": "/images/cities/valladolid.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Apply <code>yo</code>-only spelling changes in the Indefinido for <code>-car → -qué</code>, <code>-gar → -gué</code>, and <code>-zar → -cé</code> verbs (<code>busqué, llegué, empecé</code>), keeping all other persons completely regular.",
+    "Accurately conjugate 3rd-person 'sandal' verbs (<code>él/ella/usted</code> and <code>ellos/ellas/ustedes</code> only): <code>e → i</code> (<code>pidió / pidieron</code>), <code>o → u</code> (<code>durmió / durmieron</code>), and <code>i → y</code> (<code>leyó / leyeron</code>, <code>oyó / oyeron</code>, <code>construyó / construyeron</code>).",
+    "Narrate life stories and biographies using milestone verbs: <code>nacer, estudiar, graduarse, mudarse, casarse, empezar a trabajar, conocer a</code>.",
+    "Link life milestones smoothly with biographical connectors: <code>a los … años</code>, <code>dos años después</code>, <code>al año siguiente</code>, <code>más tarde</code>, and <code>finalmente</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Spelling Changes in 'yo' (-car/-gar/-zar) & 3rd-Person 'Sandal' Verbs",
+      "notes": [
+        "Why does <code>buscar</code> become <code>busqué</code> instead of <code>buscé</code>? Pure pronunciation logic! In Spanish, <code>c</code> and <code>g</code> change sound before <code>e</code>. To keep the exact stem consonant sound before <code>-é</code>, <mark>ONLY the yo form</mark> makes a quick spelling shift: <code>-car → -qué</code> (<code>buscar → busqué</code>, <code>sacar → saqué</code>, <code>tocar → toqué</code>), <code>-gar → -gué</code> (<code>llegar → llegué</code>, <code>pagar → pagué</code>, <code>jugar → jugué</code>), and <code>-zar → -cé</code> (<code>empezar → empecé</code>, <code>almorzar → almorcé</code>, <code>cruzar → crucé</code>). Every other person stays untouched: <code>buscaste, llegó, empezamos</code>!",
+        "The second key Indefinido group is nicknamed <mark>'sandal' verbs</mark> (or 'basement' verbs) because the stem shift happens ONLY in the bottom two rows of the chart: <code>él / ella / usted</code> and <code>ellos / ellas / ustedes</code>!",
+        "First, <code>-ir</code> verbs that stem-change in Presente make a single-letter shift in 3rd person: <code>e → i</code> (<code>pedir → pidió / pidieron</code>, <code>servir → sirvió / sirvieron</code>, <code>seguir → siguió / siguieron</code>, <code>preferir → prefirió / prefirieron</code>, <code>sentir → sintió / sintieron</code>, <code>vestirse → se vistió / se vistieron</code>) and <code>o → u</code> (<code>dormir → durmió / durmieron</code>, <code>morir → murió / murieron</code>). In <code>yo, tú, nosotros, vosotros</code>, they stay 100% regular: <code>pedí, dormimos</code>!",
+        "Next, vowel-stem <code>-er / -ir</code> verbs change unstressed <code>i → y</code> in 3rd person to avoid three vowels in a row: <code>leer → leyó / leyeron</code>, <code>oír → oyó / oyeron</code>, <code>creer → creyó / creyeron</code>, <code>caer → cayó / cayeron</code>, <code>construir → construyó / construyeron</code>. Watch the accents: <code>leer, oír, creer, caer</code> carry a tilde on <code>í</code> in all other persons (<code>leí, leíste, leímos, leísteis</code>), whereas <code>-uir</code> verbs (<code>construir, incluir</code>) only accent <code>yo</code> and <code>él</code> (<code>construí, construiste, construyó, construimos, construisteis, construyeron</code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spelling Shift (yo ONLY!)",
+            "Verb",
+            "yo (change!)",
+            "tú / él-ella (regular!)",
+            "More Examples"
+          ],
+          "rows": [
+            [
+              "-car → -qué",
+              "buscar",
+              "busqué (/busˈke/)",
+              "buscaste / buscó",
+              "sacar → saqué, explicar → expliqué, tocar → toqué"
+            ],
+            [
+              "-gar → -gué",
+              "llegar",
+              "llegué (/ʎeˈɣe/)",
+              "llegaste / llegó",
+              "pagar → pagué, jugar → jugué, apagar → apagué"
+            ],
+            [
+              "-zar → -cé",
+              "empezar",
+              "empecé (/empeˈθe/)",
+              "empezaste / empezó",
+              "comenzar → comencé, cruzar → crucé, organizar → organicé"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Sandal Pattern",
+            "Verb",
+            "yo / tú / nosotros",
+            "él-ella (3rd sg.!)",
+            "ellos (3rd pl.!)"
+          ],
+          "rows": [
+            [
+              "e → i (-ir)",
+              "pedir",
+              "pedí / pediste / pedimos",
+              "pidió",
+              "pidieron"
+            ],
+            [
+              "e → i (-ir)",
+              "preferir",
+              "preferí / preferiste / preferimos",
+              "prefirió",
+              "prefirieron"
+            ],
+            [
+              "o → u (-ir)",
+              "dormir",
+              "dormí / dormiste / dormimos",
+              "durmió",
+              "durmieron"
+            ],
+            [
+              "o → u (-ir)",
+              "morir",
+              "morí / moriste / morimos",
+              "murió",
+              "murieron"
+            ],
+            [
+              "i → y (-er/-ir)",
+              "leer",
+              "leí / leíste / leímos",
+              "leyó",
+              "leyeron"
+            ],
+            [
+              "i → y (-ir)",
+              "oír",
+              "oí / oíste / oímos",
+              "oyó",
+              "oyeron"
+            ],
+            [
+              "i → y (-uir)",
+              "construir",
+              "construí / construiste / construimos",
+              "construyó",
+              "construyeron"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ayer busqué un libro en la librería, pagué con tarjeta y llegué a casa antes de las ocho.",
+          "Yesterday I looked for a book in the bookshop, paid by card, and got home before eight.",
+          "",
+          "/aˈʝeɾ βusˈke ul ˈliβɾo en la liβɾeˈɾia paˈɣe kon taɾˈxeta i ʎeˈɣe a ˈkasa ˈantes ðe las ˈotʃo/"
+        ],
+        [
+          "Mi abuelo leyó toda la prensa por la mañana y luego durmió una siesta larga.",
+          "My grandfather read the whole newspaper in the morning and then took a long nap.",
+          "",
+          "/mi aˈβwelo leˈʝo ˈtoða la ˈpɾensa poɾ la maˈɲana i ˈlweɣo ðuɾˈmjo ˈuna ˈsjesta ˈlaɾɣa/"
+        ],
+        [
+          "En el siglo XVI construyeron la Plaza Mayor de Valladolid después de un gran incendio.",
+          "In the 16th century they built Valladolid's Plaza Mayor after a great fire.",
+          "",
+          "/en el ˈsiɣlo ðjeθiˈsejs konstɾuˈʝeɾon la ˈplaθa maˈʝoɾ ðe βaʎaðoˈlið desˈpwes ðe uŋ ˈɡɾan inˈθendjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Put 'e→i / o→u' in the 'yo' Form!",
+        "body": "A super common slip is saying <code>yo pidí</code> or <code>yo durmí</code>. Remember: the sandal shift hits <mark>ONLY</mark> 3rd person (<code>él/ella/usted</code> and <code>ellos/ellas/ustedes</code>)! Always say: <code>yo pedí / él pidió</code>, <code>yo dormí / ellos durmieron</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Milestones and biographies in Valladolid: spelling shifts and sandal verbs.",
+        "altText": "Vintage illustration of life milestones and biographies in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Telling Life Biographies: Milestones & Time Connectors",
+      "notes": [
+        "The <code>Pretérito Indefinido</code> is the go-to tense for biographies—whether telling your own story or profiling a famous figure. Build your narrative around core milestone verbs: <code>nacer</code> (to be born), <code>crecer</code> (to grow up), <code>estudiar</code> (to study), <code>graduarse / licenciarse</code> (to graduate), <code>empezar a trabajar</code> (to start working), <code>mudarse a</code> (to move to), <code>conocer a</code> (to meet for the first time), <code>enamorarse de</code> (to fall in love with), <code>casarse con</code> (to marry), <code>tener hijos</code> (to have children), <code>jubilarse</code> (to retire), and <code>morir</code> (to die).",
+        "Pay special attention to <code>conocer</code>: in Presente it means 'to know (a person/place)', but in the <code>Pretérito Indefinido</code> it means <mark>'to meet for the first time'</mark>! Example: <code>En 2019 conocí a mi pareja en Valladolid</code> ('In 2019 I met my partner in Valladolid').",
+        "To avoid repeating <code>y luego… y luego…</code>, weave in crisp biographical connectors: <code>en + year</code> (<code>en 1994</code>), <code>a los + age + años</code> (<code>a los dieciocho años</code> = 'at age eighteen'), <code>un año después / dos años más tarde</code> (a year later / two years later), <code>al año siguiente</code> (the following year), <code>desde 2015 hasta 2020</code>, and <code>finalmente</code>.",
+        "Lock in the exact prepositions of biography verbs: <code>mudarse a</code> (to move to: <code>Me mudé a Madrid</code>), <code>casarse con</code> (to marry someone: <code>Se casó con Pablo</code>), <code>empezar a + inf.</code> (to start doing: <code>Empecé a trabajar</code>), and <code>graduarse en</code> (to graduate in a field: <code>Se graduó en Derecho</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Milestone / Connector",
+            "English Meaning (EN)",
+            "Biography Example (ES)"
+          ],
+          "rows": [
+            [
+              "nacer en (+ year / place)",
+              "to be born in…",
+              "Miguel Delibes nació en Valladolid en 1920."
+            ],
+            [
+              "a los 18 años",
+              "at age 18 / when 18 years old",
+              "A los dieciocho años me mudé a Madrid."
+            ],
+            [
+              "graduarse en (+ major)",
+              "to graduate in…",
+              "Se graduó en Arquitectura en 2021."
+            ],
+            [
+              "empezar a trabajar",
+              "to start working",
+              "Al año siguiente empecé a trabajar en una empresa."
+            ],
+            [
+              "conocer a (+ person)",
+              "to meet (for the first time)",
+              "En 2022 conocí a mi mejor amigo en un curso."
+            ],
+            [
+              "casarse con (+ person)",
+              "to marry / get married to…",
+              "Dos años después se casaron en la costa."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nací en Kyiv en 1996, estudié diseño en la universidad y a los veinticuatro años me mudé a España.",
+          "I was born in Kyiv in 1996, studied design at university, and at age twenty-four I moved to Spain.",
+          "",
+          "/naˈθi eŋ ˈkiif em ˈmil noβeˈθjentos noˈβenta i ˈsejs estuˈðje ðiˈseɲo en la uniβeɾsiˈðað i a los βejntiˈkwatɾo ˈaɲos me muˈðe a esˈpaɲa/"
+        ],
+        [
+          "Cervantes vivió en Valladolid entre 1604 y 1606 y allí publicó la primera parte del Quijote.",
+          "Cervantes lived in Valladolid between 1604 and 1606 and published Part I of Don Quixote there.",
+          "",
+          "/θeɾˈβantes biˈβjo em baʎaðoˈlið ˈentɾe ˈmil sejsˈθjentos ˈkwatɾo i ˈsejs i aˈʎi puβliˈko la pɾiˈmeɾa ˈpaɾte ðel kiˈxote/"
+        ],
+        [
+          "Me gradué en junio, busqué trabajo todo el verano y en septiembre empecé en mi puesto actual.",
+          "I graduated in June, looked for work all summer, and in September I started in my current role.",
+          "",
+          "/me ɣɾaˈðwe en ˈxunjo βusˈke tɾaˈβaxo ˈtoðo el βeˈɾano i en sepˈtjembɾe empeˈθe em mi ˈpwesto akˈtwal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Biography Shortcut: 'a los … años'",
+        "body": "To say 'at age 20' when an event occurred, Spanish always uses <code>a los veinte años</code>—never <code>en veinte años</code>! Example: <code>A los veintidós años me gradué y me mudé a Valencia.</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Spelling/Sandal Verbs & Biography Milestones",
+      "notes": [
+        "Master 8 high-frequency spelling-change and sandal verbs alongside 7 essential biography verbs and time connectors.",
+        "Drill both groups out loud: <code>busqué, llegué, empecé</code> (yo-only) and <code>pidió, durmió, leyó, oyó, construyó</code> (3rd-person sandal)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "buscar (busqué)",
+              "to look for, search",
+              "verb (-car)",
+              "/busˈkaɾ/ · /busˈke/",
+              "Ayer busqué piso cerca del centro."
+            ],
+            [
+              "llegar (llegué)",
+              "to arrive",
+              "verb (-gar)",
+              "/ʎeˈɣaɾ/ · /ʎeˈɣe/",
+              "Llegué a Valladolid a las diez en punto."
+            ],
+            [
+              "empezar (empecé)",
+              "to begin, start (+ a + inf.)",
+              "verb (-zar)",
+              "/empeˈθaɾ/ · /empeˈθe/",
+              "Empecé a trabajar en esa empresa en 2023."
+            ],
+            [
+              "pedir (pidió / pidieron)",
+              "to ask for, order",
+              "verb (e→i)",
+              "/peˈðiɾ/ · /piˈðjo/",
+              "Marta pidió un café con leche en la barra."
+            ],
+            [
+              "dormir (durmió / durmieron)",
+              "to sleep",
+              "verb (o→u)",
+              "/doɾˈmiɾ/ · /duɾˈmjo/",
+              "Anoche los niños durmieron diez horas."
+            ],
+            [
+              "leer (leyó / leyeron)",
+              "to read",
+              "verb (i→y)",
+              "/leˈeɾ/ · /leˈʝo/",
+              "Mi abuelo leyó todas las novelas de Delibes."
+            ],
+            [
+              "oír (oyó / oyeron)",
+              "to hear",
+              "verb (i→y)",
+              "/oˈiɾ/ · /oˈʝo/",
+              "¿Oísteis el ruido? Elena oyó algo fuera."
+            ],
+            [
+              "construir (construyó / construyeron)",
+              "to build, construct",
+              "verb (-uir)",
+              "/konstɾuˈiɾ/ · /konstɾuˈʝo/",
+              "Construyeron este teatro en 1864."
+            ],
+            [
+              "nacer (nací / nació)",
+              "to be born",
+              "verb (-er)",
+              "/naˈθeɾ/",
+              "Nací en 1995 en una ciudad pequeña."
+            ],
+            [
+              "graduarse (me gradué / se graduó)",
+              "to graduate",
+              "reflex. verb",
+              "/ɡɾaˈðwaɾse/",
+              "Se graduó en Medicina hace tres años."
+            ],
+            [
+              "mudarse (me mudé / se mudó)",
+              "to move house / relocate",
+              "reflex. verb",
+              "/muˈðaɾse/",
+              "Nos mudamos a Valladolid en otoño."
+            ],
+            [
+              "casarse (me casé / se casó)",
+              "to get married (+ con)",
+              "reflex. verb",
+              "/kaˈsaɾse/",
+              "Mis padres se casaron en 1990."
+            ],
+            [
+              "conocer a (conocí / conoció)",
+              "to meet for the first time (Indefinido)",
+              "verb (-er)",
+              "/konoˈθeɾ/",
+              "Conocí a mi pareja en la universidad."
+            ],
+            [
+              "a los … años",
+              "at age …",
+              "adv. phrase",
+              "/a los … ˈaɲos/",
+              "A los veinte años viajó sola por Europa."
+            ],
+            [
+              "al año siguiente / … años después",
+              "the following year / … years later",
+              "connector",
+              "/al ˈaɲo siˈɣjente/",
+              "Dos años después abrieron su propio estudio."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Two Literary Giants of Valladolid: Cervantes & Delibes",
+        "body": "In Valladolid you can visit the <code>Casa de Cervantes</code>—the only surviving house where the author of <em>Don Quixote</em> lived (1604–1606)—and explore the city of 20th-century master novelist Miguel Delibes, who was born here in 1920 and captured Castile in dozens of beloved books."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Outside Casa de Cervantes & Sharing Life Stories in Valladolid",
+      "notes": [
+        "Maksym and Beatriz have just stepped out of the Casa de Cervantes museum in Valladolid and sat down at a café near Plaza Mayor. Watch how seamlessly <code>-car/-gar/-zar</code> forms, 3rd-person sandal verbs, and biography vocabulary weave together."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué visita tan interesante! No sabía que Cervantes vivió justo aquí en Valladolid cuando publicó el Quijote.",
+          "translation": "What an interesting visit! I didn't know Cervantes lived right here in Valladolid when he published Don Quixote.",
+          "note": "Biographical facts in Indefinido: <code>vivió</code>, <code>publicó</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, vivió aquí entre 1604 y 1606. Y mi abuelo también leyó el Quijote tres veces en su vida; era fanático de los escritores de esta ciudad.",
+          "translation": "Yes, he lived here between 1604 and 1606. And my grandfather read Don Quixote three times in his life; he was a huge fan of this city's writers.",
+          "note": "Sandal shift <code>i → y</code>: <code>leer → leyó</code>!"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Por cierto, Beatriz, ¿tú naciste aquí en Valladolid o te mudaste después?",
+          "translation": "By the way, Beatriz, were you born here in Valladolid or did you move here later?",
+          "note": "Biography verbs <code>nacer</code> and <code>mudarse</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Nací aquí en 1995, pero a los dieciocho años me mudé a Madrid para estudiar periodismo. Me gradué en 2017 y al año siguiente empecé a trabajar en una radio local.",
+          "translation": "I was born here in 1995, but at age eighteen I moved to Madrid to study journalism. I graduated in 2017 and the following year I started working at a local radio station.",
+          "note": "<code>a los dieciocho años</code>, <code>me gradué</code>, <code>empecé</code> (<code>-zar → -cé</code>!)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¿Y cuándo volviste a Valladolid?",
+          "translation": "And when did you move back to Valladolid?",
+          "note": "Asking about a biographical turning point."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "En 2021. Busqué un piso luminoso cerca del Campo Grande, llegué en octubre con diez cajas y a los pocos meses conocí a Javier en el festival de cine Seminci.",
+          "translation": "In 2021. I looked for a bright flat near Campo Grande, arrived in October with ten boxes, and a few months later I met Javier at the Seminci film festival.",
+          "note": "Three key points at once: <code>Busqué</code> (<code>-car → -qué</code>), <code>llegué</code> (<code>-gar → -gué</code>), and <code>conocí a</code> (met for the first time!)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué historia tan bonita! ¿Y os casasteis aquí también?",
+          "translation": "What a lovely story! And did you two get married here as well?",
+          "note": "Reflexive <code>vosotros</code> form: <code>os casasteis</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, nos casamos el año pasado en un pueblo de la Ribera del Duero. ¡Bailamos hasta las cuatro y nuestros invitados durmieron hasta mediodía!",
+          "translation": "Yes, we got married last year in a village in Ribera del Duero. We danced until four and our guests slept until noon!",
+          "note": "Sandal shift <code>o → u</code> in 3rd plural: <code>dormir → durmieron</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Mira, ahí viene el camarero: antes le pedí dos cafés y un trozo de tarta para celebrar que por fin conocí Valladolid.",
+          "translation": "Look, here comes the waiter: earlier I ordered two coffees and a slice of cake to celebrate finally getting to know Valladolid.",
+          "note": "Notice the contrast: <code>yo pedí</code> (no shift!), whereas <code>él pidió</code> shifts <code>e → i</code>!"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Valladolid: Birthplace of Spain's First Plaza Mayor & Seminci",
+        "body": "Valladolid served as Spain's royal capital from 1601 to 1606, and its crimson <code>Plaza Mayor</code>—rebuilt after the great fire of 1561—became the architectural blueprint for the main squares of Madrid, Salamanca, and Spanish America. Every autumn the city hosts <code>Seminci</code>, one of Europe's oldest and most prestigious auteur film festivals!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "busqué (-car → -qué)",
+      "llegué (-gar → -gué)",
+      "empecé (-zar → -cé)",
+      "pidió / pidieron",
+      "durmió / durmieron",
+      "leyó / leyeron",
+      "oyó / oyeron",
+      "construyó / construyeron",
+      "nacer / graduarse",
+      "mudarse / casarse",
+      "conocer a",
+      "a los … años / al año siguiente"
+    ],
+    "gaps": [
+      {
+        "prompt": "Ayer ___ a Valladolid a las nueve de la noche por un retraso del tren. (yo, llegar)",
+        "solution": "llegué",
+        "accepted": [
+          "llegué"
+        ],
+        "hint": "<code>-gar</code> verbs change <code>g → gu</code> before <code>é</code> in the <code>yo</code> form!",
+        "explanation": "To preserve the hard <code>/g/</code> sound before <code>é</code>, write <code>llegué</code> (<code>-gar → -gué</code>)."
+      },
+      {
+        "prompt": "En 2021 ___ a estudiar español por mi cuenta. (yo, empezar)",
+        "solution": "empecé",
+        "accepted": [
+          "empecé"
+        ],
+        "hint": "<code>-zar</code> verbs change <code>z → c</code> before <code>é</code> in the <code>yo</code> form!",
+        "explanation": "Spanish never writes <code>z</code> before <code>e</code>, so <code>empezar → empecé</code>."
+      },
+      {
+        "prompt": "En el restaurante de la plaza, Marta ___ un vino de Ribera del Duero. (ella, pedir)",
+        "solution": "pidió",
+        "accepted": [
+          "pidió"
+        ],
+        "hint": "3rd-person singular sandal shift <code>e → i</code> (with mandatory tilde!).",
+        "explanation": "In 3rd-person singular, <code>pedir</code> shifts <code>e → i</code>: <code>pidió</code>."
+      },
+      {
+        "prompt": "Después de la excursión, los niños ___ diez horas seguidas. (ellos, dormir)",
+        "solution": "durmieron",
+        "accepted": [
+          "durmieron"
+        ],
+        "hint": "3rd-person plural sandal shift <code>o → u</code>!",
+        "explanation": "In 3rd-person plural, <code>dormir</code> shifts <code>o → u</code>: <code>durmieron</code>."
+      },
+      {
+        "prompt": "Mi abuelo ___ el Quijote completo durante un solo verano. (él, leer)",
+        "solution": "leyó",
+        "accepted": [
+          "leyó"
+        ],
+        "hint": "3rd-person singular sandal shift <code>i → y</code> for <code>leer</code> (with tilde on <code>ó</code>!).",
+        "explanation": "Unstressed <code>i</code> between vowels turns into <code>y</code>: <code>leer → leyó</code>."
+      },
+      {
+        "prompt": "Los arquitectos ___ esta plaza en el siglo XVI. (ellos, construir)",
+        "solution": "construyeron",
+        "accepted": [
+          "construyeron"
+        ],
+        "hint": "<code>-uir</code> verbs change <code>i → y</code> in 3rd-person plural!",
+        "explanation": "<code>construir</code> in 3rd-person plural gives <code>construyeron</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Yesterday I looked for an apartment in Valladolid and got home late.",
+        "solution": "Ayer busqué un piso en Valladolid y llegué tarde a casa.",
+        "accepted": [
+          "Ayer busqué un piso en Valladolid y llegué tarde a casa.",
+          "Ayer busqué piso en Valladolid y llegué tarde a casa."
+        ],
+        "hint": "Two <code>yo</code> spelling shifts: <code>buscar → busqué</code> and <code>llegar → llegué</code>.",
+        "explanation": "<code>-car → -qué</code> (<code>busqué</code>) and <code>-gar → -gué</code> (<code>llegué</code>)—both with tildes!"
+      },
+      {
+        "prompt": "In 2018 I started studying medicine and graduated in 2024.",
+        "solution": "En 2018 empecé a estudiar medicina y me gradué en 2024.",
+        "accepted": [
+          "En 2018 empecé a estudiar medicina y me gradué en 2024.",
+          "En 2018 empecé a estudiar Medicina y me gradué en 2024."
+        ],
+        "hint": "<code>empezar → empecé a estudiar</code> + <code>graduarse → me gradué</code>.",
+        "explanation": "<code>-zar → -cé</code> (<code>empecé</code>) + reflexive milestone verb <code>me gradué</code>."
+      },
+      {
+        "prompt": "The waiter served us the food and Marta ordered a coffee.",
+        "solution": "El camarero nos sirvió la comida y Marta pidió un café.",
+        "accepted": [
+          "El camarero nos sirvió la comida y Marta pidió un café."
+        ],
+        "hint": "Two <code>e → i</code> sandal verbs in 3rd singular: <code>servir → sirvió</code> and <code>pedir → pidió</code>.",
+        "explanation": "Both verbs shift <code>e → i</code> in 3rd-person singular: <code>sirvió</code> and <code>pidió</code>."
+      },
+      {
+        "prompt": "Last night the children slept ten hours straight.",
+        "solution": "Anoche los niños durmieron diez horas seguidas.",
+        "accepted": [
+          "Anoche los niños durmieron diez horas seguidas.",
+          "Anoche los niños durmieron diez horas."
+        ],
+        "hint": "<code>Anoche</code> + <code>o → u</code> sandal shift in 3rd plural: <code>durmieron</code>.",
+        "explanation": "<code>dormir → durmieron</code> (<code>o → u</code> in 3rd-person plural)."
+      },
+      {
+        "prompt": "My grandfather was born in Valladolid and read thousands of books.",
+        "solution": "Mi abuelo nació en Valladolid y leyó miles de libros.",
+        "accepted": [
+          "Mi abuelo nació en Valladolid y leyó miles de libros."
+        ],
+        "hint": "<code>nacer → nació</code> + sandal verb <code>leer → leyó</code>.",
+        "explanation": "<code>Mi abuelo nació en Valladolid y leyó miles de libros.</code>"
+      },
+      {
+        "prompt": "Two years later they moved to Madrid and got married.",
+        "solution": "Dos años después se mudaron a Madrid y se casaron.",
+        "accepted": [
+          "Dos años después se mudaron a Madrid y se casaron.",
+          "Dos años más tarde se mudaron a Madrid y se casaron."
+        ],
+        "hint": "<code>Dos años después</code> + <code>se mudaron a Madrid y se casaron</code>.",
+        "explanation": "Classic biography link: <code>Dos años después se mudaron a Madrid y se casaron.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "'yo' Spelling Shifts & 3rd-Person Sandal Verbs",
+      "items": [
+        {
+          "term": "-car → -qué (yo ONLY!)",
+          "meaning": "busqué, saqué, toqué (but buscaste, buscó)"
+        },
+        {
+          "term": "-gar → -gué (yo ONLY!)",
+          "meaning": "llegué, pagué, jugué (but llegaste, llegó)"
+        },
+        {
+          "term": "-zar → -cé (yo ONLY!)",
+          "meaning": "empecé, comencé, crucé (but empezaste, empezó)"
+        },
+        {
+          "term": "Sandal e → i (3rd person ONLY)",
+          "meaning": "pedir: pidió / pidieron; servir: sirvió / sirvieron (but yo pedí!)"
+        },
+        {
+          "term": "Sandal o → u (3rd person ONLY)",
+          "meaning": "dormir: durmió / durmieron; morir: murió / murieron (but yo dormí!)"
+        },
+        {
+          "term": "Sandal i → y (3rd person ONLY)",
+          "meaning": "leer: leyó / leyeron; oír: oyó / oyeron; construir: construyó / construyeron"
+        }
+      ]
+    },
+    {
+      "title": "Biography Milestones & Connectors",
+      "items": [
+        {
+          "term": "nacer en · crecer en",
+          "meaning": "to be born in · to grow up in"
+        },
+        {
+          "term": "estudiar · graduarse en",
+          "meaning": "to study · to graduate in (a field)"
+        },
+        {
+          "term": "empezar a trabajar · mudarse a",
+          "meaning": "to start working · to move to"
+        },
+        {
+          "term": "conocer a · casarse con",
+          "meaning": "to meet for the first time (Indefinido!) · to marry"
+        },
+        {
+          "term": "a los … años",
+          "meaning": "at age …"
+        },
+        {
+          "term": "al año siguiente · … años después · más tarde",
+          "meaning": "the following year · … years later · later on"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the 'yo' blanks: «Ayer ___ un billete, ___ con tarjeta y ___ tarde.» (buscar / pagar / llegar)",
+      "options": [
+        "buscé / pagé / llegé",
+        "busqué / pagué / llegué",
+        "busque / pague / llegue",
+        "busqué / pagé / llegué"
+      ],
+      "answer": 1,
+      "why": "In <code>yo</code>, apply <code>-car → -qué</code> (<code>busqué</code>) and <code>-gar → -gué</code> (<code>pagué, llegué</code>) with mandatory tildes."
+    },
+    {
+      "prompt": "Choose the sentence that uses «pedir» CORRECTLY across both persons:",
+      "options": [
+        "Yo pidí agua y mi amigo pedió vino.",
+        "Yo pedí agua y mi amigo pedió vino.",
+        "Yo pedí agua y mi amigo pidió vino.",
+        "Yo pidí agua y mi amigo pidió vino."
+      ],
+      "answer": 2,
+      "why": "Sandal verbs shift <code>e → i</code> ONLY in 3rd person: <code>yo pedí</code> (regular!), <code>mi amigo pidió</code>."
+    },
+    {
+      "prompt": "Fill in the blanks: «¿___ vosotros el ruido anoche? Elena ___ algo en el jardín.» (oír)",
+      "options": [
+        "Oísteis / oyó",
+        "Oyisteis / oió",
+        "Oisteis / oyó",
+        "Oísteis / oió"
+      ],
+      "answer": 0,
+      "why": "<code>oír</code> takes an accented <code>í</code> in <code>vosotros</code> (<code>oísteis</code>) and shifts <code>i → y</code> in 3rd singular (<code>oyó</code>)."
+    },
+    {
+      "prompt": "Fill in the blanks: «Cervantes ___ en 1616, pero millones de personas ___ su novela.» (morir / leer)",
+      "options": [
+        "morió / leieron",
+        "murió / leieron",
+        "morió / leyeron",
+        "murió / leyeron"
+      ],
+      "answer": 3,
+      "why": "<code>morir</code> takes the <code>o → u</code> sandal shift (<code>murió</code>), and <code>leer</code> takes the <code>i → y</code> shift (<code>leyeron</code>)."
+    },
+    {
+      "prompt": "What is the exact meaning of «En 2020 conocí a Sofía en Valladolid»?",
+      "options": [
+        "In 2020 I already knew Sofía in Valladolid.",
+        "In 2020 I met Sofía (for the first time) in Valladolid.",
+        "In 2020 I married Sofía in Valladolid.",
+        "In 2020 I said goodbye to Sofía in Valladolid."
+      ],
+      "answer": 1,
+      "why": "In the <code>Pretérito Indefinido</code>, <code>conocer a</code> means meeting someone for the first time."
+    },
+    {
+      "prompt": "Choose the grammatically CORRECT biography sentence:",
+      "options": [
+        "En veinte años me mudé en Madrid y empecé trabajar.",
+        "A los veinte años me mudé a Madrid y empecé a trabajar.",
+        "A los veinte años me mudé a Madrid y empezé a trabajar.",
+        "A veinte años me mudé en Madrid y empecé a trabajar."
+      ],
+      "answer": 1,
+      "why": "Use <code>a los veinte años</code> ('at age 20'), <code>mudarse a</code>, and <code>empecé a trabajar</code> (<code>-zar → -cé</code> + <code>a</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Mini-Biography: My Journey or a Famous Portrait",
+    "prompt": "<p>Write a cohesive mini-biography (7–9 sentences) about yourself, a family member, or a famous figure (such as a Spanish writer, artist, or actor) in the <code>Pretérito Indefinido</code>:</p><ol><li><strong>Early milestones (2–3 sentences):</strong> use <code>nacer</code>, <code>estudiar</code>, <code>graduarse</code>, and an age marker (<code>a los … años</code>).</li><li><strong>Turning points & actions (3 sentences):</strong> include at least one <code>-car/-gar/-zar</code> verb in <code>yo</code> (e.g., <code>empecé / llegué / busqué</code>) and at least two 3rd-person sandal verbs (<code>pidió, durmió, leyó, oyó, murió, construyó</code>).</li><li><strong>Flow & connections (2–3 sentences):</strong> link events with <code>dos años después / al año siguiente / más tarde</code> and use <code>mudarse a</code>, <code>conocer a</code>, or <code>casarse con</code>.</li></ol>",
+    "criteria": [
+      "Correctly applies at least one 'yo' spelling shift (-car → -qué, -gar → -gué, -zar → -cé) with its final accent.",
+      "Uses at least two 3rd-person sandal verbs (e→i, o→u, or i→y) accurately without shifting non-3rd persons.",
+      "Incorporates at least 4 biography verbs with exact prepositions (nacer en, graduarse en, mudarse a, conocer a, casarse con, empezar a).",
+      "Connects milestones smoothly with biographical markers (a los … años, al año siguiente, … años después)."
+    ]
+  }
+}

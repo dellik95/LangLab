@@ -46,13 +46,15 @@ export class UiInteractiveText {
     event.stopPropagation();
     const element = event.currentTarget as HTMLElement;
     const rect = element.getBoundingClientRect();
-    const selection = element.ownerDocument.getSelection();
-    const phrase = selection?.toString().trim() ?? '';
-    const host = element.closest('ll-interactive-text');
-    const sameText = host?.contains(selection?.anchorNode ?? null) && host.contains(selection?.focusNode ?? null);
+    const fullPhrase = this.menu.cleanWord(this.text());
+    const targetPhrase =
+      fullPhrase.length > 0 &&
+      fullPhrase.length <= 160 &&
+      this.menu.isTargetLanguageText(fullPhrase, this.targetLanguage())
+        ? fullPhrase
+        : word;
     this.menu.open({
-      word: sameText && selection?.containsNode(element, true) && phrase.length <= 160
-        && this.menu.isTargetLanguageText(phrase, this.targetLanguage()) ? phrase : word,
+      word: targetPhrase,
       targetLanguage: this.targetLanguage(),
       contextSentence: this.text(),
       lessonId: this.lessonId(),

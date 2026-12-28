@@ -1,0 +1,669 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Бронювати столик телефоном і на місці ввічливою конструкцією A2: <code>Quería reservar una mesa para cuatro a las dos</code>.",
+    "Розуміти структуру іспанського комплексного обіду <code>menú del día</code> (<code>primer plato, segundo plato, postre, bebida y pan incluidos</code>).",
+    "Запитувати поради в офіціанта та уточнювати фірмові страви: <code>¿Qué nos recomienda?</code>, <code>¿Cuál es la especialidad de la casa?</code>.",
+    "Орієнтуватися в іспанському розкладі обідів і вечер (<code>mediodía</code> о 14:00–15:30, <code>cena</code> о 21:00–22:00) та обирати місце (<code>en la terraza / en el interior</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливе бронювання («quería + inf.») · рекомендації («¿Qué nos recomienda?») · години трапез",
+      "notes": [
+        "Щоб забронювати столик в іспанському ресторані природно й ввічливо, носії мови майже завжди використовують <strong>Imperfecto de cortesía</strong> дієслова <code>querer</code>: <code>Quería reservar una mesa…</code> («Я хотів би / хотіла б забронювати столик…»). Це звучить м’якше, ніж <code>Quiero reservar</code>.",
+        "Для формулювання прохань про місця (на терасі чи всередині) зручно поєднувати <code>¿Tienen mesa para + число + a las + година?</code> та ввічливе <code>¿Podría ser en la terraza?</code> («Чи може це бути на терасі?»).",
+        "Звертаючись до офіціанта в ресторані середнього й вищого класу (або телефоном), часто вживають форму <code>usted</code>: <code>¿Qué nos recomienda?</code> («Що Ви нам порадите?» — дієслово <code>recomendar</code> має чергування <code>e → ie</code>: <code>recomiendo, recomiendas, recomienda, recomendamos, recomendáis, recomiendan</code>). Із непрямим додатком <code>me / nos</code>: <code>¿Qué me recomienda de primero?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція (ES)",
+            "Функція (A2)",
+            "Приклад у ресторані (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Quería reservar una mesa para…",
+              "Ввічливе бронювання (Imperfecto)",
+              "Quería reservar una mesa para cuatro a las dos.",
+              "Я хотів(ла) б забронювати столик на чотирьох о другій."
+            ],
+            [
+              "¿Tienen mesa disponible…?",
+              "Запит про вільний столик",
+              "¿Tienen mesa en la terraza para las dos y media?",
+              "У вас є столик на терасі на пів на третю?"
+            ],
+            [
+              "¿A nombre de quién?",
+              "Уточнення імені для броні",
+              "A nombre de Marta Soler, por favor.",
+              "На ім’я Марти Солер, будь ласка."
+            ],
+            [
+              "¿Qué nos recomienda? (e→ie)",
+              "Прохання про пораду (usted)",
+              "¿Qué nos recomienda de segundo plato hoy?",
+              "Що Ви нам порадите на друге сьогодні?"
+            ],
+            [
+              "de primero / de segundo / de postre",
+              "Вибір страв у menú del día",
+              "De primero quiero ensalada y de segundo, pescado.",
+              "На перше я хочу салат, а на друге — рибу."
+            ],
+            [
+              "está incluido / están incluidos",
+              "Що входить у ціну меню",
+              "El pan, la bebida y el postre están incluidos.",
+              "Хліб, напій і десерт включені у вартість."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería reservar una mesa para cuatro personas hoy a las dos y media.",
+          "Доброго дня, я хотів(ла) б забронювати столик на чотирьох осіб сьогодні на пів на третю.",
+          "",
+          "/ˈbwenos ˈðias | keˈɾia reseɾˈβaɾ ˈuna ˈmesa ˈpaɾa ˈkwatɾo peɾˈsonas ˈoj a las ˈdos i ˈmeðja/"
+        ],
+        [
+          "¿Prefieren sentarse en el interior con aire acondicionado o en la terraza?",
+          "Ви волієте сісти всередині з кондиціонером чи на терасі?",
+          "",
+          "/pɾeˈfjeɾen senˈtaɾse en el inteˈɾjoɾ kon ˈajɾe akondiθjoˈnaðo o en la teˈraθa/"
+        ],
+        [
+          "¿Cuál es la especialidad de la casa? ¿Qué nos recomienda de primer plato?",
+          "Яка фірмова страва закладу? Що Ви нам порадите на перше?",
+          "",
+          "/kwal es la espeθjaliˈðað ðe la ˈkasa | ke nos rekoˈmjenda ðe pɾiˈmeɾ ˈplato/"
+        ],
+        [
+          "El menú del día cuesta dieciséis euros con bebida, pan y postre o café incluidos.",
+          "Комплексний обід дня коштує шістнадцять євро з напоєм, хлібом і десертом або кавою в ціні.",
+          "",
+          "/el meˈnu ðel ˈdia ˈkwesta djeθiˈsejs ˈewɾos kom beˈβiða pan i ˈpostɾe o kaˈfe iŋkluˈiðos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Іспанський годинник трапез: не приходьте на вечерю о 18:30!",
+        "body": "В Іспанії кухні ресторанів працюють за чіткими вікнами: обід (<code>la comida</code>) подають із <strong>13:30 до 16:00</strong> (пік — о 14:30), а вечерю (<code>la cena</code>) — із <strong>20:30 до 23:00</strong>. Між 16:30 і 20:00 більшість традиційних кухонь зачинені, хоча бари пропонують <code>tapas</code> і каву."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Обідній час у Барселоні: дошка з menú del día біля входу в ресторан в Ешампле.",
+        "altText": "Ілюстрація затишного іспанського ресторану та бару в обідню пору"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Секрет іспанського обіду: як працює «menú del día» у Барселоні та по всій Іспанії",
+      "notes": [
+        "<code>El menú del día</code> — це легендарний іспанський обід із фіксованою ціною (зазвичай 13–19 € у Барселоні), який подають у будні дні (<code>de lunes a viernes</code>) в обідню годину. Біля дверей ресторану його часто пишуть крейдою на дошці або друкують на окремому аркуші — якщо на столі лежить лише основна <code>la carta</code>, сміливо запитайте: <code>¿Tienen menú del día hoy?</code>",
+        "Класична структура завжди однакова: ви обираєте один <code>primer plato</code> (наприклад, <code>ensalada, gazpacho, pasta, verduras a la plancha</code> або в Каталонії <code>esqueixada</code> чи <code>pan con tomate</code>), один <code>segundo plato</code> (м’ясо, риба або рис, наприклад, <code>pollo al horno, merluza a la plancha, arroz caldoso</code>) і завершуєте вибором <code>postre o café</code> (наприклад, <code>flan casero</code>, <code>crema catalana</code> або <code>cortado</code>).",
+        "У вартість майже завжди входять <code>pan</code> (хліб) і <code>una bebida</code> (вода, келих вина <code>copa de vino</code>, <code>caña</code> або безалкогольний напій). На відміну від основної <code>carta</code>, тут не заведено замовляти один <code>menú del día</code> на двох — його беруть індивідуально.",
+        "Бронюючи столик у популярному ресторані в районі <code>Eixample</code> чи <code>Gràcia</code> в Барселоні, уточнюйте: кількість людей (<code>para cuatro</code>), час (<code>a las dos</code>), місце (<code>en la terraza / en el interior</code>) і своє ім’я та номер телефону (<code>a nombre de…</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап обіду",
+            "Іспанською (ES)",
+            "Типові приклади в Барселоні"
+          ],
+          "rows": [
+            [
+              "Бронювання",
+              "hacer una reserva / reservar mesa",
+              "Quería reservar una mesa para cuatro a las dos."
+            ],
+            [
+              "Перша страва",
+              "el primer plato (de primero)",
+              "Ensalada mediterránea, crema de verduras, gazpacho."
+            ],
+            [
+              "Друга страва",
+              "el segundo plato (de segundo)",
+              "Merluza a la plancha, pollo asado, arroz negro."
+            ],
+            [
+              "Десерт або кава",
+              "el postre / el café",
+              "Crema catalana, flan casero, fruta del tiempo."
+            ],
+            [
+              "Додатки в ціні",
+              "bebida y pan incluidos",
+              "Agua mineral, copa de vino tinto o caña + pan."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis menú del día hoy o solo servís a la carta?",
+          "У вас сьогодні є комплексний обід дня чи ви обслуговуєте лише за основним меню?",
+          "",
+          "/teˈnejs meˈnu ðel ˈdia ˈoj o ˈsolo seɾˈβis a la ˈkaɾta/"
+        ],
+        [
+          "De primero me apetece la crema de calabacín y de segundo, la especialidad de la casa.",
+          "На перше мені хочеться крем-суп із цукіні, а на друге — фірмову страву закладу.",
+          "",
+          "/de pɾiˈmeɾo me apeˈteθe la ˈkɾema ðe kalaβaˈθin i ðe seˈɣundo la espeθjaliˈðað ðe la ˈkasa/"
+        ],
+        [
+          "¿El menú incluye postre y café, o hay que elegir uno de los dos?",
+          "Меню включає і десерт, і каву, чи потрібно обрати щось одне з двох?",
+          "",
+          "/el meˈnu iŋˈkluʝe ˈpostɾe i kaˈfe o ˈaj ke eleˈxiɾ ˈuno ðe los ˈdos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Локальний хіт у Барселоні: «crema catalana» та «pa amb tomàquet»",
+        "body": "У каталонських ресторанах до <code>menú del día</code> замість звичайного хліба часто подають <code>pan con tomate</code> (підсмажений хліб, натертий стиглим помідором, оливковою олією й сіллю), а серед десертів шукайте <code>crema catalana</code> — ніжний заварний крем із хрусткою карамельною скоринкою!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для бронювання столика та «menú del día»",
+      "notes": [
+        "Вивчіть ці 15 виразів — вони покривають увесь сценарій від телефонного дзвінка до вибору десерту.",
+        "Зверніть увагу на вимову <code>/θ/</code> у <code>terraza, especialidad, incluir</code> та наголос у <code>menú</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "reservar una mesa",
+              "забронювати столик",
+              "дієсл. фр.",
+              "/reseɾˈβaɾ ˈuna ˈmesa/",
+              "Quería reservar una mesa para cuatro a las dos."
+            ],
+            [
+              "la reserva",
+              "бронювання, бронь",
+              "ім. ж.р.",
+              "/la reˈseɾβa/",
+              "Tenemos una reserva a nombre de Elena."
+            ],
+            [
+              "disponible",
+              "вільний, доступний",
+              "прикм.",
+              "/dispoˈniβle/",
+              "¿Tienen alguna mesa disponible para hoy?"
+            ],
+            [
+              "la terraza",
+              "тераса, літній майданчик",
+              "ім. ж.р.",
+              "/la teˈraθa/",
+              "Si es posible, preferimos una mesa en la terraza."
+            ],
+            [
+              "el interior",
+              "зал усередині ресторану",
+              "ім. ч.р.",
+              "/el inteˈɾjoɾ/",
+              "Hoy hace calor, así que mejor en el interior."
+            ],
+            [
+              "el menú del día",
+              "комплексний обід дня",
+              "ім. ч.р.",
+              "/el meˈnu ðel ˈdia/",
+              "El menú del día incluye dos platos, bebida y postre."
+            ],
+            [
+              "la carta",
+              "основне меню (a la carta)",
+              "ім. ж.р.",
+              "/la ˈkaɾta/",
+              "¿Nos puede traer la carta para ver las tapas?"
+            ],
+            [
+              "el primer plato",
+              "перша страва",
+              "ім. ч.р.",
+              "/el pɾiˈmeɾ ˈplato/",
+              "De primer plato voy a pedir gazpacho andaluz."
+            ],
+            [
+              "el segundo plato",
+              "друга (основна) страва",
+              "ім. ч.р.",
+              "/el seˈɣundo ˈplato/",
+              "De segundo plato me apetece pescado a la plancha."
+            ],
+            [
+              "el postre",
+              "десерт",
+              "ім. ч.р.",
+              "/el ˈpostɾe/",
+              "¿Qué tienen hoy de postre casero?"
+            ],
+            [
+              "la bebida",
+              "напій",
+              "ім. ж.р.",
+              "/la βeˈβiða/",
+              "La bebida y el pan están incluidos en el precio."
+            ],
+            [
+              "incluido / incluida",
+              "включений / включена (у ціну)",
+              "дієприкм.",
+              "/iŋkluˈiðo/",
+              "¿El café está incluido en el menú del día?"
+            ],
+            [
+              "recomendar (e→ie)",
+              "рекомендувати, радити",
+              "дієсл. (-ar)",
+              "/rekomenˈdaɾ/",
+              "¿Qué nos recomienda de segundo plato?"
+            ],
+            [
+              "la especialidad de la casa",
+              "фірмова страва закладу",
+              "ім. ж.р.",
+              "/la espeθjaliˈðað ðe la ˈkasa/",
+              "El arroz negro con alioli es la especialidad de la casa."
+            ],
+            [
+              "a nombre de",
+              "на ім’я (когось)",
+              "прийм. фр.",
+              "/a ˈnombɾe ðe/",
+              "La reserva está a nombre de Carlos Navarro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«La carta» vs «el menú»: не плутайте два слова!",
+        "body": "В Іспанії <code>la carta</code> — це повне меню ресторану з окремими цінами за кожну страву, а <code>el menú</code> (особливо <code>el menú del día</code>) означає саме комплексний обід із фіксованою ціною!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Бронювання телефоном і обід «menú del día» у Барселоні",
+      "notes": [
+        "Частина 1: Олена телефонує до ресторану в барселонському районі Eixample, щоб забронювати столик. Частина 2: Уже в ресторані компанія обирає <code>menú del día</code> та запитує поради в офіціанта."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Encargado (por teléfono)",
+          "target": "Restaurante La Rambla Verde, buenos días. ¿En qué puedo ayudarle?",
+          "translation": "Ресторан «La Rambla Verde», доброго дня. Чим можу Вам допомогти?",
+          "note": "Типове ввічливе вітання адміністратора телефоном (форма <code>usted</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Buenos días. Quería reservar una mesa para cuatro personas hoy a las dos.",
+          "translation": "Доброго дня. Я хотіла б забронювати столик на чотирьох осіб сьогодні о другій.",
+          "note": "<code>Quería reservar una mesa para cuatro a las dos</code> — ідеальна формула A2."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Un momento, miro la agenda… Sí, tenemos una mesa disponible. ¿Prefiere en el interior o en la terraza?",
+          "translation": "Хвилинку, гляну в журнал… Так, у нас є вільний столик. Ви волієте всередині чи на терасі?",
+          "note": "<code>disponible</code>, <code>en el interior</code>, <code>en la terraza</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "En la terraza, por favor, si hay sombra. La reserva puede ir a nombre de Olena.",
+          "translation": "На терасі, будь ласка, якщо там є тінь. Бронь може бути на ім’я Олени.",
+          "note": "<code>la reserva</code> + <code>a nombre de…</code>"
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Perfecto, anotado: mesa para cuatro a las dos en la terraza a nombre de Olena. ¡Hasta luego!",
+          "translation": "Чудово, записано: столик на чотирьох о другій на терасі на ім’я Олени. До зустрічі!",
+          "note": "Лаконічне підтвердження бронювання."
+        },
+        {
+          "speaker": "Camarero (a las 14:00)",
+          "target": "¡Bienvenidos! Aquí tienen la carta, pero hoy también tenemos un menú del día estupendo por dieciséis euros.",
+          "translation": "Ласкаво просимо! Ось основне меню, але сьогодні в нас також є чудовий комплексний обід дня за шістнадцять євро.",
+          "note": "Контраст між <code>la carta</code> та <code>el menú del día</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien! ¿Qué incluye el menú del día exactamente?",
+          "translation": "Як чудово! Що саме входить у меню дня?",
+          "note": "Уточнення складу комплексного обіду."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Incluye primer plato, segundo plato y postre o café. Además, la bebida y el pan están incluidos.",
+          "translation": "Входить перша страва, друга страва і десерт або кава. Крім того, напій і хліб включені у вартість.",
+          "note": "<code>primer plato, segundo plato, postre, bebida y pan incluidos</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Genial, vamos a pedir el menú del día. ¿Qué nos recomienda de segundo plato? ¿Cuál es la especialidad de la casa?",
+          "translation": "Чудово, ми візьмемо меню дня. Що Ви нам порадите на друге? Яка фірмова страва закладу?",
+          "note": "<code>¿Qué nos recomienda?</code> + <code>especialidad de la casa</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Hoy les recomiendo la merluza a la plancha o nuestro arroz negro, que es la especialidad de la casa. Y de postre, no se pierdan la crema catalana casera.",
+          "translation": "Сьогодні я раджу вам хек на грилі або наш чорний рис, який є фірмовою стравою закладу. А на десерт не пропустіть домашню каталонську крему.",
+          "note": "<code>les recomiendo</code> (ввічливе <code>ustedes</code>) + порада місцевих страв."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Обідня культура Барселони: «hacer sobremesa»",
+        "body": "В Іспанії після десерту й кави (<code>el postre y el café</code>) ніхто не вибігає з ресторану миттєво. Неспішна розмова за столом після трапези має власну назву — <code>hacer sobremesa</code>. Офіціант ніколи не принесе рахунок, поки ви самі його не попросите!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "reservar una mesa",
+      "la reserva",
+      "disponible",
+      "la terraza",
+      "el interior",
+      "el menú del día",
+      "la carta",
+      "el primer plato",
+      "el segundo plato",
+      "el postre",
+      "la bebida incluida",
+      "la especialidad de la casa"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ reservar una mesa para cuatro personas hoy a las dos. (querer, cortesía)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "Imperfecto de cortesía дієслова <code>querer</code> для <code>yo</code>.",
+        "explanation": "Ввічлива форма бронювання в Іспанії — <code>Quería reservar una mesa…</code>"
+      },
+      {
+        "prompt": "Disculpe, ¿qué nos ___ de segundo plato hoy? (usted, recomendar — e→ie)",
+        "solution": "recomienda",
+        "accepted": [
+          "recomienda"
+        ],
+        "hint": "Дієслово <code>recomendar</code> (e→ie) у формі <code>usted</code>.",
+        "explanation": "У формі <code>usted</code> дієслово <code>recomendar</code> має чергування <code>e → ie</code>: <code>recomienda</code>."
+      },
+      {
+        "prompt": "El pan, el postre y la bebida están ___ en el precio del menú del día. (incluir, m. pl.)",
+        "solution": "incluidos",
+        "accepted": [
+          "incluidos"
+        ],
+        "hint": "Дієприкметник від <code>incluir</code> у чоловічому роді множини.",
+        "explanation": "Із кількома іменниками різних родів узгоджуємо у чоловічому роді множини: <code>están incluidos</code>."
+      },
+      {
+        "prompt": "Tenemos una ___ para cuatro personas a nombre de Marta Soler.",
+        "solution": "reserva",
+        "accepted": [
+          "reserva"
+        ],
+        "hint": "Іменник жіночого роду: «бронь / бронювання».",
+        "explanation": "<code>Tener una reserva a nombre de…</code> — стандартна фраза при вході в ресторан."
+      },
+      {
+        "prompt": "De ___ plato quiero ensalada mediterránea, y de segundo, pescado a la plancha.",
+        "solution": "primer",
+        "accepted": [
+          "primer"
+        ],
+        "hint": "Скорочена форма порядкового числівника <code>primero</code> перед іменником чоловічого роду <code>plato</code>.",
+        "explanation": "Перед іменником чоловічого роду однини <code>primero</code> скорочується до <code>primer</code>: <code>el primer plato</code>."
+      },
+      {
+        "prompt": "Hoy hace un día precioso en Barcelona: preferimos una mesa en la ___.",
+        "solution": "terraza",
+        "accepted": [
+          "terraza"
+        ],
+        "hint": "Столик надворі / на літньому майданчику (жіночий рід).",
+        "explanation": "<code>En la terraza</code> — столик на відкритому майданчику, на противагу <code>en el interior</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хотів(ла) б забронювати столик на чотирьох о другій годині.",
+        "solution": "Quería reservar una mesa para cuatro a las dos.",
+        "accepted": [
+          "Quería reservar una mesa para cuatro a las dos.",
+          "Quería reservar una mesa para cuatro personas a las dos."
+        ],
+        "hint": "<code>Quería reservar una mesa para cuatro a las dos.</code>",
+        "explanation": "Класична ввічлива формула бронювання столика через <code>quería + inf.</code>"
+      },
+      {
+        "prompt": "У вас є вільний столик на терасі чи лише всередині?",
+        "solution": "¿Tienen una mesa disponible en la terraza o solo en el interior?",
+        "accepted": [
+          "¿Tienen una mesa disponible en la terraza o solo en el interior?",
+          "¿Tienen mesa disponible en la terraza o solo en el interior?",
+          "¿Tenéis una mesa disponible en la terraza o solo en el interior?"
+        ],
+        "hint": "<code>¿Tienen una mesa disponible en la terraza o solo en el interior?</code>",
+        "explanation": "Уточнюємо наявність вільного столика (<code>disponible</code>) і вибір зони (<code>terraza / interior</code>)."
+      },
+      {
+        "prompt": "Меню дня включає першу страву, другу страву, десерт, напій і хліб.",
+        "solution": "El menú del día incluye primer plato, segundo plato, postre, bebida y pan.",
+        "accepted": [
+          "El menú del día incluye primer plato, segundo plato, postre, bebida y pan.",
+          "El menú del día incluye un primer plato, un segundo plato, postre, bebida y pan."
+        ],
+        "hint": "<code>El menú del día incluye primer plato, segundo plato, postre, bebida y pan.</code>",
+        "explanation": "Повна формула класичного іспанського комплексного обіду <code>menú del día</code>."
+      },
+      {
+        "prompt": "Що Ви нам порадите сьогодні? Яка фірмова страва закладу?",
+        "solution": "¿Qué nos recomienda hoy? ¿Cuál es la especialidad de la casa?",
+        "accepted": [
+          "¿Qué nos recomienda hoy? ¿Cuál es la especialidad de la casa?",
+          "¿Qué nos recomienda hoy? ¿Cuál es la especialidad?"
+        ],
+        "hint": "<code>¿Qué nos recomienda hoy?</code> + <code>¿Cuál es la especialidad de la casa?</code>",
+        "explanation": "<code>Recomienda</code> (e→ie, <code>usted</code>) і <code>¿Cuál es…?</code> для запитання про фірмову страву."
+      },
+      {
+        "prompt": "Бронювання на ім’я Олени, на половину на третю.",
+        "solution": "La reserva está a nombre de Olena, a las dos y media.",
+        "accepted": [
+          "La reserva está a nombre de Olena, a las dos y media.",
+          "La reserva es a nombre de Olena, para las dos y media."
+        ],
+        "hint": "<code>La reserva está a nombre de Olena, a las dos y media.</code>",
+        "explanation": "<code>A nombre de…</code> вказує ім’я, на яке записана бронь."
+      },
+      {
+        "prompt": "Чи можемо ми подивитися основне меню? Кава включена в меню дня?",
+        "solution": "¿Podemos ver la carta? ¿El café está incluido en el menú del día?",
+        "accepted": [
+          "¿Podemos ver la carta? ¿El café está incluido en el menú del día?",
+          "¿Nos puede traer la carta? ¿El café está incluido en el menú del día?"
+        ],
+        "hint": "<code>¿Podemos ver la carta?</code> + <code>¿El café está incluido en el menú del día?</code>",
+        "explanation": "<code>La carta</code> (основне меню) протиставляється <code>el menú del día</code> (комплексному обіду)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Бронювання та вибір місця",
+      "items": [
+        {
+          "term": "Quería reservar una mesa para…",
+          "meaning": "Я хотів(ла) б забронювати столик на…"
+        },
+        {
+          "term": "la reserva · a nombre de…",
+          "meaning": "бронювання · на ім’я…"
+        },
+        {
+          "term": "disponible",
+          "meaning": "вільний, доступний"
+        },
+        {
+          "term": "en la terraza · en el interior",
+          "meaning": "на терасі · у залі всередині"
+        },
+        {
+          "term": "a las dos · a las dos y media",
+          "meaning": "о 14:00 · о 14:30 (іспанський обід)"
+        },
+        {
+          "term": "¿Qué nos recomienda?",
+          "meaning": "Що Ви нам порадите?"
+        }
+      ]
+    },
+    {
+      "title": "Структура «menú del día»",
+      "items": [
+        {
+          "term": "el menú del día vs la carta",
+          "meaning": "комплексний обід дня vs основне меню"
+        },
+        {
+          "term": "el primer plato (de primero)",
+          "meaning": "перша страва (на перше)"
+        },
+        {
+          "term": "el segundo plato (de segundo)",
+          "meaning": "друга страва (на друге)"
+        },
+        {
+          "term": "el postre (de postre)",
+          "meaning": "десерт (на десерт)"
+        },
+        {
+          "term": "bebida y pan incluidos",
+          "meaning": "напій і хліб включені в ціну"
+        },
+        {
+          "term": "la especialidad de la casa",
+          "meaning": "фірмова страва закладу"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка фраза звучить НАЙВВІЧЛИВІШЕ й найприродніше під час бронювання столика телефоном в Іспанії?",
+      "options": [
+        "Dame una mesa para cuatro a las dos.",
+        "Quería reservar una mesa para cuatro a las dos.",
+        "Tengo hambre para cuatro a las dos.",
+        "Reservo una carta para cuatro a las dos."
+      ],
+      "answer": 1,
+      "why": "Форма <code>Quería reservar una mesa…</code> (Imperfecto de cortesía) — золотий стандарт ввічливого бронювання в Іспанії."
+    },
+    {
+      "prompt": "Чим в Іспанії відрізняється «el menú del día» від «la carta»?",
+      "options": [
+        "La carta — це лише десерти, а menú — лише напої.",
+        "El menú del día — комплексний обід із фіксованою ціною, а la carta — повне меню з окремими цінами за кожну страву.",
+        "Вони означають абсолютно те саме й подаються лише ввечері.",
+        "El menú del día подають лише на сніданок до 10:00."
+      ],
+      "answer": 1,
+      "why": "<code>El menú del día</code> — це фіксований обідній сет (<code>primer plato, segundo plato, postre/café, bebida y pan</code>), а <code>la carta</code> — повний перелік страв à la carte."
+    },
+    {
+      "prompt": "Оберіть правильну форму дієслова «recomendar» (e→ie) для ввічливого звертання «usted»: «¿Qué nos ___ hoy?»",
+      "options": [
+        "recomenda",
+        "recomiendan",
+        "recomienda",
+        "recomendamos"
+      ],
+      "answer": 2,
+      "why": "У 3-й особі однини (<code>usted</code>) дієслово <code>recomendar</code> змінює <code>e → ie</code>: <code>¿Qué nos recomienda hoy?</code>"
+    },
+    {
+      "prompt": "Що зазвичай входить у класичний іспанський «menú del día»?",
+      "options": [
+        "Лише кава й круасан",
+        "Лише одна тапа й келих сидру",
+        "Перша страва, друга страва, десерт або кава, а також напій і хліб",
+        "Лише супи без хліба та напоїв"
+      ],
+      "answer": 2,
+      "why": "Стандартний <code>menú del día</code> складається з <code>primer plato, segundo plato, postre o café, bebida y pan incluidos</code>."
+    },
+    {
+      "prompt": "О котрій годині в Іспанії зазвичай подають «la comida» (обід і menú del día)?",
+      "options": [
+        "З 11:00 до 12:30",
+        "З 13:30 до 16:00",
+        "З 17:00 до 19:00",
+        "Лише після 22:00"
+      ],
+      "answer": 1,
+      "why": "В Іспанії традиційний обідній час у ресторанах — з 13:30 до 16:00 (найпопулярніший час бронювання — 14:00–14:30)."
+    },
+    {
+      "prompt": "Як адміністратор запитає, на чиє ім’я записати бронювання столика?",
+      "options": [
+        "¿A nombre de quién?",
+        "¿Qué postre prefiere?",
+        "¿Dónde está la carta?",
+        "¿Cuánto cuesta el pan?"
+      ],
+      "answer": 0,
+      "why": "<code>¿A nombre de quién?</code> — стандартна фраза для запису імені броні (відповідь: <code>A nombre de…</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Бронювання столика й вибір «menú del día» у Барселоні",
+    "prompt": "<p>Складіть короткий двочастинний сценарій для ресторану в Барселоні (8–10 реплік):</p><ol><li><strong>Телефонне бронювання:</strong> зателефонуйте в ресторан і забронюйте столик на 4 осіб о 14:30, використавши <code>Quería reservar una mesa…</code>, уточніть <code>en la terraza / en el interior</code> і назвіть ім’я через <code>a nombre de…</code></li><li><strong>У ресторані — «menú del día»:</strong> запитайте, що входить у <code>menú del día</code> (<code>primer plato, segundo plato, postre, bebida y pan incluidos</code>).</li><li><strong>Порада офіціанта:</strong> попросіть рекомендацію за допомогою <code>¿Qué nos recomienda?</code> і <code>¿Cuál es la especialidad de la casa?</code>, а потім зробіть замовлення (<code>de primero… / de segundo… / de postre…</code>).</li></ol>",
+    "criteria": [
+      "Вжито ввічливу формулу бронювання «Quería reservar una mesa para… a las…» та «a nombre de…».",
+      "Чітко розрізнено «en la terraza» / «en el interior» і «el menú del día» / «la carta».",
+      "Правильно використано «¿Qué nos recomienda?» (e→ie) та «la especialidad de la casa».",
+      "У замовленні є повна структура обіду: «de primero», «de segundo», «de postre», «bebida y pan incluidos»."
+    ]
+  }
+}

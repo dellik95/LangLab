@@ -1,9 +1,11 @@
 using LangLab.BuildingBlocks.Application.Configuration;
-using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.Retrieval;
+using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Knowledge.Application.Features.Retrieval;
+using LangLab.Knowledge.Domain.Constants;
+using LangLab.Knowledge.Infrastructure.Persistence;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Infrastructure.Persistence;
@@ -11,17 +13,19 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.BuildingBlocks.Infrastructure.Localization;
-using LangLab.Content.Application.Progress;
+using LangLab.Community.Domain.Constants;
+using LangLab.Community.Domain.Teams;
+using LangLab.Community.Infrastructure.Persistence;
+using LangLab.Community.Infrastructure.Teams;
+using LangLab.Content.Application.Features.Learning.Progress;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
-using LangLab.Content.Domain.Teams;
 using LangLab.Content.Infrastructure.Catalog;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Repositories;
-using LangLab.Content.Infrastructure.Teams;
-using LangLab.Identity.Application.Abstractions;
-using LangLab.Identity.Application.Sessions;
+using LangLab.Identity.Application.Common.Abstractions;
+using LangLab.Identity.Application.Features.Sessions;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
@@ -29,6 +33,17 @@ using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Email;
 using LangLab.Identity.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Repositories;
+using LangLab.Notifications.Domain.Constants;
+using LangLab.Notifications.Domain.Entities;
+using LangLab.Notifications.Infrastructure.Email;
+using LangLab.Notifications.Infrastructure.Persistence;
+using LangLab.Notifications.Infrastructure.Repositories;
+using LangLab.Speech.Domain.Constants;
+using LangLab.Speech.Infrastructure.Persistence;
+using LangLab.Placement.Domain.Constants;
+using LangLab.Placement.Infrastructure.Persistence;
+using LangLab.Translation.Domain.Constants;
+using LangLab.Translation.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
@@ -40,8 +55,7 @@ namespace LangLab.Api.Tests;
 [Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
 {
-    private const string SqlServerImage = "mcr.microsoft.com/mssql/server:2022-latest";
-    private readonly MsSqlContainer _sqlContainer = new MsSqlBuilder(SqlServerImage).Build();
+    private readonly MsSqlContainer _sqlContainer = TestContainers.CreateSqlServer();
 
     public Task InitializeAsync() => _sqlContainer.StartAsync();
 
@@ -185,7 +199,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         async Task<BudgetReservationResult> Reserve(string key, decimal amount)
         {
             await using var db = new AiDbContext(options);
-            return await new EfAiRepository(db).TryReserveBudgetAsync(user, key, key, "test", "2026-12",
+            return await new AiRepository(db).TryReserveBudgetAsync(user, key, key, "test", "2026-12",
                 50, amount, 500, 1m, "trace", now);
         }
 
@@ -196,12 +210,12 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         async Task Commit()
         {
             await using var db = new AiDbContext(options);
-            Assert.True(await new EfAiRepository(db).CommitReservationAsync(winner.Id, 80, 0.7m, "{}", now));
+            Assert.True(await new AiRepository(db).CommitReservationAsync(winner.Id, 80, 0.7m, "{}", now));
         }
         async Task Release(Guid id)
         {
             await using var db = new AiDbContext(options);
-            await new EfAiRepository(db).ReleaseReservationAsync(id, ReservationState.Failed, now);
+            await new AiRepository(db).ReleaseReservationAsync(id, ReservationState.Failed, now);
         }
 
         await Task.WhenAll(Commit(), Commit());
@@ -212,7 +226,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         Assert.Equal(0.4m, quota.ReservedUsd);
         Assert.Equal(50, quota.ReservedTokens);
         await Task.WhenAll(Release(neighbour.Id), Release(neighbour.Id));
-        Assert.False(await new EfAiRepository(check).CommitReservationAsync(neighbour.Id, 1, 0.1m, "{}", now));
+        Assert.False(await new AiRepository(check).CommitReservationAsync(neighbour.Id, 1, 0.1m, "{}", now));
         Assert.Equal(0m, (await check.AiQuotas.AsNoTracking().SingleAsync()).ReservedUsd);
     }
 
@@ -233,30 +247,29 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         var stale = await second.SystemSettings.SingleAsync(s => s.Key == setting.Key);
         setting.UpdateValue("winner", Guid.NewGuid(), now);
         stale.UpdateValue("loser", Guid.NewGuid(), now);
-        Assert.True(await new EfSystemOpsRepository(first).TrySaveChangesAsync(default));
-        Assert.False(await new EfSystemOpsRepository(second).TrySaveChangesAsync(default));
+        Assert.True(await new SystemOpsRepository(first).TrySaveChangesAsync(default));
+        Assert.False(await new SystemOpsRepository(second).TrySaveChangesAsync(default));
         Assert.Equal("winner", (await second.SystemSettings.AsNoTracking().SingleAsync(s => s.Key == setting.Key)).TypedValue);
     }
 
     [Fact]
     public async Task Concurrent_reminder_edits_allow_one_writer_and_reject_a_stale_opt_in()
     {
-        var options = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
+        var options = new DbContextOptionsBuilder<NotificationsDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
-                sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options;
-        await using var check = new IdentityDbContext(options);
+                sql.MigrationsHistoryTable(NotificationsSchema.MigrationsHistoryTable, NotificationsSchema.Name)).Options;
+        await using var check = new NotificationsDbContext(options);
         await check.Database.MigrateAsync();
         var now = new TestClock().UtcNow;
-        var user = User.Register(Email.FromTrusted("test@example.com"), "hash", "Test", "uk", "es");
-        check.Users.Add(user);
-        var original = ReminderPreference.CreateDefault(user.Id, "UTC", now);
+        var userId = Guid.NewGuid();
+        var original = ReminderPreference.CreateDefault(userId, "UTC", now);
         check.ReminderPreferences.Add(original);
         await check.SaveChangesAsync();
 
-        await using var first = new IdentityDbContext(options);
-        await using var second = new IdentityDbContext(options);
-        var a = await first.ReminderPreferences.SingleAsync(x => x.UserId == user.Id);
-        var b = await second.ReminderPreferences.SingleAsync(x => x.UserId == user.Id);
+        await using var first = new NotificationsDbContext(options);
+        await using var second = new NotificationsDbContext(options);
+        var a = await first.ReminderPreferences.SingleAsync(x => x.UserId == userId);
+        var b = await second.ReminderPreferences.SingleAsync(x => x.UserId == userId);
         a.Update(true, false, "12:30", "UTC", "Mon", true, true, "22:00", "08:00", now);
         b.Update(true, false, "13:45", "UTC", "Tue", true, true, "22:00", "08:00", now);
         var results = await Task.WhenAll(
@@ -277,16 +290,22 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task Concurrent_reminder_scheduling_and_consumers_claim_one_delivery()
     {
-        var options = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
+        var identityOptions = new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
                 sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options;
-        await using var check = new IdentityDbContext(options);
+        var notificationsOptions = new DbContextOptionsBuilder<NotificationsDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(NotificationsSchema.MigrationsHistoryTable, NotificationsSchema.Name)).Options;
+        await using var identityCheck = new IdentityDbContext(identityOptions);
+        await using var check = new NotificationsDbContext(notificationsOptions);
+        await identityCheck.Database.MigrateAsync();
         await check.Database.MigrateAsync();
         var clock = new TestClock { UtcNow = new DateTimeOffset(2026, 12, 14, 19, 0, 0, TimeSpan.Zero) };
         var sender = new TestEmailSender();
         var user = User.Register(Email.FromTrusted("test@example.org"), "hash", "Test", "uk", "es");
         user.ConfirmEmail(clock.UtcNow);
-        check.Users.Add(user);
+        identityCheck.Users.Add(user);
+        await identityCheck.SaveChangesAsync();
         var preference = ReminderPreference.CreateDefault(user.Id, "UTC", clock.UtcNow);
         check.ReminderPreferences.Add(preference);
         check.Entry(preference).Property(p => p.EmailEnabled).CurrentValue = true;
@@ -294,17 +313,18 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
 
         async Task Schedule()
         {
-            await using var db = new IdentityDbContext(options);
+            await using var db = new NotificationsDbContext(notificationsOptions);
             await new RemindersRepository(db).EnqueueStudyReminderAsync(user.Id,
                 DateOnly.FromDateTime(clock.UtcNow.UtcDateTime), clock.UtcNow, default);
         }
 
         async Task Deliver()
         {
-            await using var db = new IdentityDbContext(options);
-            var processor = new IdentityOutboxProcessor(db, sender, new JsonResourceLocalizationService(),
+            await using var idDb = new IdentityDbContext(identityOptions);
+            await using var db = new NotificationsDbContext(notificationsOptions);
+            var processor = new NotificationsOutboxProcessor(db, sender, new NotificationRecipientReader(idDb),
                 Options.Create(new PublicAppOptions { BaseUrl = "http://localhost:4200" }), clock,
-                NullLogger<IdentityOutboxProcessor>.Instance);
+                NullLogger<NotificationsOutboxProcessor>.Instance);
             await processor.ProcessPendingBatchAsync();
         }
 
@@ -330,22 +350,40 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Read_only_consistency_report_runs_on_all_four_migrated_schemas()
+    public async Task Read_only_consistency_report_runs_on_all_ten_migrated_schemas()
     {
         var connection = _sqlContainer.GetConnectionString();
         await using var billing = new BillingDbContext(new DbContextOptionsBuilder<BillingDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name)).Options);
         await using var identity = new IdentityDbContext(new DbContextOptionsBuilder<IdentityDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(IdentitySchema.MigrationsHistoryTable, IdentitySchema.Name)).Options);
+        await using var notifications = new NotificationsDbContext(new DbContextOptionsBuilder<NotificationsDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(NotificationsSchema.MigrationsHistoryTable, NotificationsSchema.Name)).Options);
         await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options);
+        await using var knowledge = new KnowledgeDbContext(new DbContextOptionsBuilder<KnowledgeDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(KnowledgeSchema.MigrationsHistoryTable, KnowledgeSchema.Name)).Options);
+        await using var translation = new TranslationDbContext(new DbContextOptionsBuilder<TranslationDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(TranslationSchema.MigrationsHistoryTable, TranslationSchema.Name)).Options);
         await using var content = new ContentDbContext(new DbContextOptionsBuilder<ContentDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options);
+        await using var placement = new PlacementDbContext(new DbContextOptionsBuilder<PlacementDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(PlacementSchema.MigrationsHistoryTable, PlacementSchema.Name)).Options);
+        await using var speech = new SpeechDbContext(new DbContextOptionsBuilder<SpeechDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(SpeechSchema.MigrationsHistoryTable, SpeechSchema.Name)).Options);
+        await using var community = new CommunityDbContext(new DbContextOptionsBuilder<CommunityDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(CommunitySchema.MigrationsHistoryTable, CommunitySchema.Name)).Options);
         await billing.Database.MigrateAsync();
         await identity.Database.MigrateAsync();
+        await notifications.Database.MigrateAsync();
         await ai.Database.MigrateAsync();
+        await knowledge.Database.MigrateAsync();
+        await translation.Database.MigrateAsync();
         await content.Database.MigrateAsync();
-        foreach (DbContext module in new DbContext[] { billing, identity, ai, content })
+        await placement.Database.MigrateAsync();
+        await speech.Database.MigrateAsync();
+        await community.Database.MigrateAsync();
+        foreach (DbContext module in new DbContext[] { billing, identity, notifications, ai, knowledge, translation, content, placement, speech, community })
         {
             var applied = (await module.Database.GetAppliedMigrationsAsync()).ToArray();
             Assert.NotEmpty(applied);
@@ -356,11 +394,6 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         Assert.Equal(1, await billing.Database.SqlQuery<int>($"""
             SELECT COUNT(*) AS [Value] FROM sys.sequences
             WHERE schema_id = SCHEMA_ID({BillingSchema.Name}) AND name = {BillingSchema.InvoiceNumberSequence}
-            """).SingleAsync());
-        Assert.Equal(1, await ai.Database.SqlQuery<int>($"""
-            SELECT CASE WHEN FULLTEXTSERVICEPROPERTY('IsFullTextInstalled') = 1 AND NOT EXISTS
-              (SELECT 1 FROM sys.fulltext_indexes WHERE object_id = OBJECT_ID('ai.KnowledgeChunks'))
-              THEN 0 ELSE 1 END AS [Value]
             """).SingleAsync());
         var user = User.Register(Email.FromTrusted("audit@example.org"), "hash", "Test", "uk", "es");
         user.ChangePlan("pro");
@@ -390,10 +423,10 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task Competing_invites_cannot_consume_the_same_last_seat()
     {
-        var options = new DbContextOptionsBuilder<ContentDbContext>().AddInterceptors(new ModuleCommandGuard())
+        var options = new DbContextOptionsBuilder<CommunityDbContext>().AddInterceptors(new ModuleCommandGuard())
             .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
-                sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
-        await using var db = new ContentDbContext(options);
+                sql.MigrationsHistoryTable(CommunitySchema.MigrationsHistoryTable, CommunitySchema.Name)).Options;
+        await using var db = new CommunityDbContext(options);
         await db.Database.MigrateAsync();
         var now = DateTimeOffset.UtcNow;
         var owner = Guid.NewGuid();
@@ -405,10 +438,10 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         db.TeamInvitations.AddRange(invites);
         await db.SaveChangesAsync();
 
-        await using var left = new ContentDbContext(options);
-        await using var right = new ContentDbContext(options);
-        var first = new EfTeamRepository(left);
-        var second = new EfTeamRepository(right);
+        await using var left = new CommunityDbContext(options);
+        await using var right = new CommunityDbContext(options);
+        var first = new TeamRepository(left);
+        var second = new TeamRepository(right);
         var a = await first.FindTeamAsync(team.Id, default);
         var b = await second.FindTeamAsync(team.Id, default);
         var inviteA = await left.TeamInvitations.SingleAsync(i => i.Id == invites[0].Id);
@@ -447,12 +480,12 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
     private static async Task VerifySearchVisibilityAsync(ContentDbContext content, Guid lessonId)
     {
         var connection = content.Database.GetConnectionString()!;
-        await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>().AddInterceptors(new ModuleCommandGuard())
-            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options);
+        await using var ai = new KnowledgeDbContext(new DbContextOptionsBuilder<KnowledgeDbContext>().AddInterceptors(new ModuleCommandGuard())
+            .UseSqlServer(connection, sql => sql.MigrationsHistoryTable(KnowledgeSchema.MigrationsHistoryTable, KnowledgeSchema.Name)).Options);
         await ai.Database.MigrateAsync();
         var catalog = new CatalogOperations(content);
         var search = new KnowledgeSearchReader(ai, catalog);
-        var knowledge = new EfKnowledgeRepository(ai);
+        var knowledge = new KnowledgeRepository(ai);
         var reindex = new KnowledgeReindexHandler(catalog, knowledge, new TestClock());
         await reindex.HandleAsync(default);
         var chunk = await ai.KnowledgeChunks.SingleAsync(c => c.LessonId == lessonId && c.IsActive);

@@ -52,6 +52,7 @@ public static class EntitlementKeys
     public const string PracticeUnlimited = "practice.unlimited";
     public const string VocabTapTranslate = "vocab.tap_translate";
     public const string SrsFlashcards = "srs.flashcards";
+    public const string SpeechNeuralTts = "speech.neural_tts";
     public const string AiTranslator = "ai.translator";
     public const string AiTutor = "ai.tutor";
     public const string AiExerciseGenerator = "ai.exercise_generator";
@@ -70,6 +71,7 @@ public static class EntitlementKeys
         PracticeUnlimited,
         VocabTapTranslate,
         SrsFlashcards,
+        SpeechNeuralTts,
         AiTranslator,
         AiTutor,
         AiExerciseGenerator,

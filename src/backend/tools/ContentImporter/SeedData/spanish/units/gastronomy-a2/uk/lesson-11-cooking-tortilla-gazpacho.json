@@ -1,0 +1,670 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Давати покрокові кулінарні інструкції в стверджувальному імперативі <code>tú</code> і <code>vosotros</code>: <code>pela, corta, fríe, bate, mezcla, añade, sirve / pelad, batid</code>.",
+    "Правильно приєднувати займенники в кінець стверджувального імператива й ставити наголос (тильду): <code>córtalas, fríelas, bátelos, añádele, mézclalo, sírvelo</code>.",
+    "Готувати дві найвідоміші іспанські страви — <code>tortilla de patatas</code> та <code>gazpacho andaluz</code> — використовуючи кухонну лексику Іспанії (<code>patatas, sartén, batidora, fuego lento</code>).",
+    "Логічно пов’язувати етапи рецепта за допомогою конекторів: <code>primero, luego, después, a continuación, por último</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Імператив на кухні («tú / vosotros») · приєднані займенники («córtalas, fríelas, añádele») · тильда",
+      "notes": [
+        "У кулінарних рецептах та на майстер-класах в Іспанії панує <strong>Imperativo afirmativo</strong> на <code>tú</code> (збігається з 3-ю особою однини Presente!): <code>pelar → pela</code>, <code>cortar → corta</code>, <code>freír (e→i) → fríe</code>, <code>batir → bate</code>, <code>mezclar → mezcla</code>, <code>añadir → añade</code>, <code>servir (e→i) → sirve</code>. Для звертання до групи друзів в Іспанії використовуйте <code>vosotros</code> (заміна <code>-r</code> на <code>-d</code>): <code>pelad, cortad, batid, añadid</code>!",
+        "У <strong>стверджувальному імперативі</strong> займенники прямого та непрямого додатку (<code>lo, la, los, las, le</code>) <strong>завжди пишуться разом у кінці дієслова</strong>: <code>Corta las patatas → Córtalas</code> («Наріж їх»), <code>Fríe las patatas → Fríelas</code> («Підсмаж їх»), <code>Bate los huevos → Bátelos</code> («Збий їх»), <code>Añade sal al gazpacho → Añádele sal</code> («Додай до нього солі»).",
+        "<strong>Золоте правило наголосу (тильди):</strong> коли ви приєднуєте займенник, наголос залишається на початковому наголошеному складі дієслова — через це слово стає <em>esdrújula</em> (наголос на третьому складі з кінця) і <strong>обов’язково отримує тильду</strong>: <code>corta → córtalas</code>, <code>bate → bátelos</code>, <code>mezcla → mézclalo</code>, <code>añade → añádele</code>, <code>sirve → sírvelo</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив (ES)",
+            "Імператив (tú / vosotros)",
+            "Із приєднаним займенником",
+            "Приклад у рецепті (ES)"
+          ],
+          "rows": [
+            [
+              "pelar (чистити)",
+              "pela / pelad",
+              "pélalas (las patatas)",
+              "Primero pela las patatas y lávalas bien."
+            ],
+            [
+              "cortar (різати)",
+              "corta / cortad",
+              "córtalas (en rodajas)",
+              "Córtalas en láminas finas con cuidado."
+            ],
+            [
+              "freír (e→i, смажити)",
+              "fríe / freíd",
+              "fríelas (a fuego lento)",
+              "Fríelas en aceite de oliva a fuego lento."
+            ],
+            [
+              "batir (збивати)",
+              "bate / batid",
+              "bátelos (los huevos)",
+              "Bate los huevos en un bol y bátelos bien."
+            ],
+            [
+              "mezclar (змішувати)",
+              "mezcla / mezclad",
+              "mézclalo (todo)",
+              "Mézclalo todo suavemente en el bol."
+            ],
+            [
+              "añadir (додавати)",
+              "añade / añadid",
+              "añádele (sal / aceite)",
+              "Añádele una pizca de sal y un chorrito de aceite."
+            ],
+            [
+              "servir (e→i, подавати)",
+              "sirve / servid",
+              "sírvelo (muy frío)",
+              "Por último, sirve el gazpacho y sírvelo bien frío."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero pela cuatro patatas grandes, córtalas en rodajas finas y fríelas a fuego lento.",
+          "Спочатку почисти чотири великі картоплини, наріж їх тонкими кружальцями й підсмаж на повільному вогні.",
+          "",
+          "/pɾiˈmeɾo ˈpela ˈkwatɾo paˈtatas ˈɣɾandes | ˈkoɾtalas en roˈðaxas ˈfinas i ˈfɾielas a ˈfweɣo ˈlento/"
+        ],
+        [
+          "Luego bate cinco huevos en un bol grande, añádele sal y mézclalo con las patatas.",
+          "Потім збий п’ять яєць у великій мисці, додай солі й змішай усе з картоплею.",
+          "",
+          "/ˈlweɣo ˈβate ˈθiŋko ˈweβos en um ˈbol ˈɣɾande | aˈɲaðele ˈsal i ˈmeθklalo kon las paˈtatas/"
+        ],
+        [
+          "Para el gazpacho andaluz, tritura los tomates con pepino, pimiento y ajo en la batidora.",
+          "Для андалузького гаспачо подрібни помідори з огірком, перцем і часником у блендері.",
+          "",
+          "/ˈpaɾa el ɡaθˈpatʃo andaˈluθ | tɾiˈtuɾa los toˈmates kom peˈpino piˈmjento i ˈaxo en la βatiˈðoɾa/"
+        ],
+        [
+          "Chicos, pelad los tomates, añadid aceite de oliva y servid el gazpacho bien frío.",
+          "Друзі, почистіть помідори, додайте оливкової олії й подайте гаспачо дуже холодним.",
+          "",
+          "/ˈtʃikos | peˈlað los toˈmates aɲaˈðið aˈθejte ðe oˈliβa i seɾˈβið el ɡaθˈpatʃo βjeɱ ˈfɾio/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Іспанські «patatas» і вічна дискусія: «¿Con cebolla o sin cebolla?»",
+        "body": "В Іспанії картопля завжди називається <code>las patatas</code> (не «papas», хоча на Канарах і в частині Андалусії теж кажуть «papas»). А головна кулінарна дискусія всієї країни — чи класти в <code>tortilla de patatas</code> цибулю (<code>¿con cebolla o sin cebolla?</code>)! У Кадісі й по всій Іспанії обидва табори палко відстоюють свій рецепт!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Кулінарний майстер-клас в Андалусії: готуємо домашню tortilla de patatas та освіжаючий gazpacho andaluz.",
+        "altText": "Ілюстрація світлої іспанської кухні зі свіжими овочами та посудом"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Дві королеви іспанської кухні: «tortilla de patatas» та «gazpacho andaluz» із Кадіса",
+      "notes": [
+        "<strong>1. Tortilla de patatas (іспанська тортилья):</strong> для класики на 4 осіб потрібні лише <code>patatas</code>, <code>huevos</code>, щедра кількість <code>aceite de oliva</code>, <code>sal</code> і (за бажанням!) <code>cebolla</code>. Секрет ніжної текстури: картоплю не засмажують до хрусту на сильному вогні, а повільно томлять (<code>pochar / freír a fuego lento</code>) на сковорідці (<code>la sartén</code>), поки вона не стане м’якою, а потім з’єднують зі збитими яйцями і перевертають (<code>dar la vuelta</code>) за допомогою пласкої тарілки!",
+        "<strong>2. Gazpacho andaluz (андалузький гаспачо):</strong> у спекотному Кадісі <code>el gazpacho</code> — це холодний овочевий суп, який часто п’ють навіть зі склянки! Інгредієнти: стиглі <code>tomates maduros</code>, <code>pepino</code> (огірок), <code>pimiento verde</code> (зелений перець), зубчик <code>ajo</code> (часнику), <code>aceite de oliva virgen extra</code>, <code>vinagre de Jerez</code> (знаменитий хересний оцет із провінції Кадіс!), дрібка <code>sal</code> і трохи холодної води. Усе збивають у блендері (<code>triturar en la batidora</code>) і охолоджують.",
+        "<strong>Конектори послідовності (A2):</strong> щоб ваш рецепт звучав як у справжнього шефа, розподіляйте кроки словами <code>Primero…</code> (Спочатку…), <code>Luego / Después…</code> (Потім / Після цього…), <code>A continuación…</code> (Далі…), <code>Por último / Finalmente…</code> (Нарешті / Наостанок…)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап рецепта",
+            "Tortilla de patatas",
+            "Gazpacho andaluz"
+          ],
+          "rows": [
+            [
+              "Primero (спочатку)",
+              "Pela las patatas y la cebolla, y córtalas finas.",
+              "Lava los tomates, el pepino y el pimiento."
+            ],
+            [
+              "Luego (потім)",
+              "Fríelas en la sartén a fuego lento en aceite de oliva.",
+              "Córtalos en trozos y ponlos en la batidora con ajo."
+            ],
+            [
+              "Después (після цього)",
+              "Bate los huevos en un bol y añádele sal.",
+              "Tritúralo todo y añádele aceite, vinagre de Jerez y sal."
+            ],
+            [
+              "Por último (наостанок)",
+              "Mézclalo todo, cuaja la tortilla y dale la vuelta.",
+              "Enfríalo en la nevera y sírvelo muy frío."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero pela las patatas, córtalas en láminas y fríelas despacio en la sartén.",
+          "Спочатку почисти картоплю, наріж її тонкими скибочками й повільно підсмаж на сковорідці.",
+          "",
+          "/pɾiˈmeɾo ˈpela las paˈtatas | ˈkoɾtalas en ˈlaminas i ˈfɾielas ðesˈpaθjo en la saɾˈten/"
+        ],
+        [
+          "Después tritura todos los ingredientes del gazpacho en la batidora hasta obtener una crema suave.",
+          "Після цього подрібни всі інгредієнти гаспачо в блендері до отримання ніжного крему.",
+          "",
+          "/desˈpwes tɾiˈtuɾa ˈtoðos los iŋɡɾeˈðjentes del ɡaθˈpatʃo en la βatiˈðoɾa ˈasta oβteˈneɾ ˈuna ˈkɾema ˈswaβe/"
+        ],
+        [
+          "Por último, añádele un chorrito de vinagre de Jerez y sírvelo recién sacado de la nevera.",
+          "Наостанок додай до нього трішки хересного оцту й подай щойно з холодильника.",
+          "",
+          "/poɾ ˈultimo | aˈɲaðele un tʃoˈrito ðe βiˈnaɣɾe ðe xeˈɾeθ i ˈsiɾβelo reˈθjen saˈkaðo ðe la neˈβeɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Кадіський секрет ідеального гаспачо: «vinagre de Jerez»",
+        "body": "Місто Херес-де-ла-Фронтера розташоване саме в провінції Кадіс! Кілька крапель витриманого <code>vinagre de Jerez</code> (хересного оцту) і найкраща андалузька оливкова олія — саме те, що робить <code>gazpacho andaluz</code> незабутнім."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 кулінарних дієслів і слів для іспанських рецептів",
+      "notes": [
+        "Ці 15 слів дають змогу читати й пояснювати будь-які іспанські рецепти — від <code>tortilla</code> до <code>gazpacho</code>.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>cebolla, mezclar, gazpacho</code> і наголос у <code>sartén, freír</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "pelar",
+              "чистити (від шкірки)",
+              "дієсл. (-ar)",
+              "/peˈlaɾ/",
+              "Pela las patatas y la cebolla antes de cortarlas."
+            ],
+            [
+              "cortar",
+              "різати, нарізати",
+              "дієсл. (-ar)",
+              "/koɾˈtaɾ/",
+              "Córtalas en rodajas finas."
+            ],
+            [
+              "freír (e→i)",
+              "смажити",
+              "дієсл. (-ir)",
+              "/fɾeˈiɾ/",
+              "Fríelas despacio en abundante aceite de oliva."
+            ],
+            [
+              "batir",
+              "збивати (яйця)",
+              "дієсл. (-ir)",
+              "/baˈtiɾ/",
+              "Bate los huevos en un bol con un tenedor."
+            ],
+            [
+              "mezclar",
+              "змішувати",
+              "дієсл. (-ar)",
+              "/meθˈklaɾ/",
+              "Mézclalo todo con cuidado."
+            ],
+            [
+              "añadir",
+              "додавати",
+              "дієсл. (-ir)",
+              "/aɲaˈðiɾ/",
+              "Añádele una pizca de sal y pimienta."
+            ],
+            [
+              "triturar",
+              "подрібнювати (блендером)",
+              "дієсл. (-ar)",
+              "/tɾituˈɾaɾ/",
+              "Tritura los tomates con el pepino y el ajo."
+            ],
+            [
+              "servir (e→i)",
+              "подавати (до столу)",
+              "дієсл. (-ir)",
+              "/seɾˈβiɾ/",
+              "Sírvelo muy frío en vasos o cuencos."
+            ],
+            [
+              "la sartén",
+              "сковорідка",
+              "ім. ж.р.",
+              "/la saɾˈten/",
+              "Calienta el aceite en una sartén antiadherente."
+            ],
+            [
+              "la batidora",
+              "блендер, міксер",
+              "ім. ж.р.",
+              "/la βatiˈðoɾa/",
+              "Pon todos los ingredientes en la batidora."
+            ],
+            [
+              "a fuego lento",
+              "на повільному вогні",
+              "присл. фр.",
+              "/a ˈfweɣo ˈlento/",
+              "Fríe las patatas y la cebolla a fuego lento."
+            ],
+            [
+              "la tortilla de patatas",
+              "іспанська картопляна тортилья",
+              "ім. ж.р.",
+              "/la toɾˈtiʎa ðe paˈtatas/",
+              "Hoy preparamos una tortilla de patatas jugosa."
+            ],
+            [
+              "el gazpacho andaluz",
+              "андалузький гаспачо (холодний суп)",
+              "ім. ч.р.",
+              "/el ɡaθˈpatʃo andaˈluθ/",
+              "En verano el gazpacho andaluz refresca muchísimo."
+            ],
+            [
+              "la cebolla",
+              "цибуля",
+              "ім. ж.р.",
+              "/la θeˈβoʎa/",
+              "¿Te gusta la tortilla con cebolla o sin cebolla?"
+            ],
+            [
+              "el ajo",
+              "часник",
+              "ім. ч.р.",
+              "/el ˈaxo/",
+              "Añade solo medio diente de ajo al gazpacho."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно з родом слова «la sartén»!",
+        "body": "В Іспанії слово <code>la sartén</code> («сковорідка») — <strong>жіночого роду</strong> (<code>una sartén grande</code>)! А ще зверніть увагу на дієслово <code>probar</code> («куштувати на смак»): у кінці рецепта шеф завжди скаже <code>Pruébalo de sal</code> («Скуштуй його на сіль»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Кулінарний майстер-клас у Кадісі — готуємо тортилью та гаспачо",
+      "notes": [
+        "Шеф-кухарка Кармен проводить кулінарний майстер-клас для Максима та Софії в Кадісі. Простежте за стверджувальними імперативами (<code>tú</code> і <code>vosotros</code>), приєднаними займенниками (<code>córtalas, fríelas, bátelos, añádele, sírvelo</code>) та конекторами."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Chef Carmen",
+          "target": "¡Bienvenidos a mi cocina en Cádiz! Hoy vais a cocinar dos clásicos: tortilla de patatas y gazpacho andaluz.",
+          "translation": "Ласкаво просимо на мою кухню в Кадісі! Сьогодні ви приготуєте два класичні хіти: картопляну тортилью та андалузький гаспачо.",
+          "note": "<code>tortilla de patatas</code> і <code>gazpacho andaluz</code> — дві головні страви уроку."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué emoción! Una pregunta importante antes de empezar: ¿hacemos la tortilla con cebolla o sin cebolla?",
+          "translation": "Яке захоплення! Важливе запитання перед початком: ми робимо тортилью з цибулею чи без цибулі?",
+          "note": "Улюблений іспанський кулінарний жарт про <code>la cebolla</code>."
+        },
+        {
+          "speaker": "Chef Carmen",
+          "target": "¡Con cebolla, claro, así queda más jugosa! Maksym, primero pela las patatas y la cebolla, y córtalas en láminas finas.",
+          "translation": "Звісно, з цибулею, так вона соковитіша! Максиме, спочатку почисти картоплю й цибулю та наріж їх тонкими скибочками.",
+          "note": "<code>pela</code> + <code>córtalas</code> (приєднаний займенник + тильда!)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Hecho, ya están cortadas. ¿Ahora las pongo en la sartén con el aceite muy caliente?",
+          "translation": "Готово, вже нарізані. Тепер покласти їх на сковорідку в дуже гарячу олію?",
+          "note": "<code>la sartén</code> (жіночий рід!)."
+        },
+        {
+          "speaker": "Chef Carmen",
+          "target": "No muy fuerte: fríelas a fuego lento unos quince minutos. Mientras tanto, bate cinco huevos en este bol y bátelos bien.",
+          "translation": "Не надто сильний вогонь: смаж їх на повільному вогні хвилин п’ятнадцять. Тим часом збий п’ять яєць у цій мисці, добре їх збий.",
+          "note": "<code>fríelas a fuego lento</code>, <code>bate</code>, <code>bátelos</code>."
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "¿Y qué hago yo para el gazpacho andaluz? Aquí tengo los tomates maduros, el pepino, el pimiento y el ajo.",
+          "translation": "А що робити мені для андалузького гаспачо? Ось тут у мене стиглі помідори, огірок, перець і часник.",
+          "note": "Основні інгредієнти класичного гаспачо (<code>el ajo</code>)."
+        },
+        {
+          "speaker": "Chef Carmen",
+          "target": "Sofiia, corta las verduras en trozos, ponlas en la batidora y tritúralo todo bien. Luego añádele sal, aceite de oliva virgen extra y un chorrito de vinagre de Jerez.",
+          "translation": "Софіє, наріж овочі шматочками, поклади їх у блендер і добре все подрібни. Потім додай до нього солі, оливкової олії першого віджиму й трішки хересного оцту.",
+          "note": "<code>batidora</code>, <code>tritúralo</code>, <code>añádele</code>."
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "¡Huele increíble! Ya lo he triturado. ¿Lo meto ahora en la nevera?",
+          "translation": "Пахне неймовірно! Я вже все подрібнила. Поставити його зараз у холодильник?",
+          "note": "Гаспачо завжди подають добре охолодженим."
+        },
+        {
+          "speaker": "Chef Carmen",
+          "target": "Sí, enfríalo y por último sírvelo bien frío. Maksym, ahora escurre las patatas, mézclalo todo con los huevos en el bol y vamos a darle la vuelta en la sartén.",
+          "translation": "Так, охолоди його й наостанок подай дуже холодним. Максиме, тепер злий олію з картоплі, змішай усе з яйцями в мисці — і перевернемо тортилью на сковорідці.",
+          "note": "<code>sírvelo</code> + <code>mézclalo</code> + <code>por último</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué pintaza tienen la tortilla y el gazpacho! Gracias, Carmen, ¡qué clase tan divertida!",
+          "translation": "Який апетитний вигляд мають тортилья й гаспачо! Дякуємо, Кармен, який чудовий майстер-клас!",
+          "note": "<code>¡Qué pintaza!</code> — живий іспанський вигук «Який неймовірний вигляд!»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кадіс: сонячна кухня Атлантики й вічна любов до «tortilla»",
+        "body": "У Кадісі — найдавнішому місті Західної Європи — домашня кухня будується на простоті й ідеальних продуктах: влітку на кожному столі стоїть глечик холодного <code>gazpacho andaluz</code> (або густішого <code>salmorejo</code>), а вранці на сніданок і ввечері до <code>caña</code> обов’язково ріжуть соковитий <code>pincho de tortilla de patatas</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "pelar",
+      "cortar",
+      "freír",
+      "batir",
+      "mezclar",
+      "añadir",
+      "triturar",
+      "servir",
+      "la sartén",
+      "la batidora",
+      "a fuego lento",
+      "la cebolla / el ajo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Primero pela las patatas y ___ en láminas finas. (tú, cortar + las)",
+        "solution": "córtalas",
+        "accepted": [
+          "córtalas"
+        ],
+        "hint": "Стверджувальний імператив <code>corta</code> + займенник <code>las</code> разом із тильдою на <code>ó</code>.",
+        "explanation": "Із приєднаним займенником слово стає <em>esdrújula</em> і отримує тильду: <code>córtalas</code>."
+      },
+      {
+        "prompt": "Pon aceite de oliva en la sartén y ___ a fuego lento. (tú, freír + las)",
+        "solution": "fríelas",
+        "accepted": [
+          "fríelas"
+        ],
+        "hint": "Імператив від <code>freír</code> (e→i: <code>fríe</code>) + займенник <code>las</code>.",
+        "explanation": "<code>Freír</code> у формі <code>tú</code> дає <code>fríe</code>; із займенником <code>las</code> — <code>fríelas</code>."
+      },
+      {
+        "prompt": "Coge cinco huevos grandes y ___ bien en un bol. (tú, batir + los)",
+        "solution": "bátelos",
+        "accepted": [
+          "bátelos"
+        ],
+        "hint": "Імператив <code>bate</code> + займенник <code>los</code> (із тильдою на <code>á</code>!).",
+        "explanation": "<code>Bate + los → bátelos</code>: наголос зберігається на <code>á</code>."
+      },
+      {
+        "prompt": "El gazpacho está un poco soso: ___ una pizca de sal y aceite. (tú, añadir + le)",
+        "solution": "añádele",
+        "accepted": [
+          "añádele"
+        ],
+        "hint": "Імператив <code>añade</code> + непрямий займенник <code>le</code> (із тильдою на <code>á</code>!).",
+        "explanation": "<code>Añade + le → añádele</code> («додай до нього»)."
+      },
+      {
+        "prompt": "Pon los tomates, el pepino y el ajo en la ___ para triturarlos.",
+        "solution": "batidora",
+        "accepted": [
+          "batidora"
+        ],
+        "hint": "Кухонний прилад для подрібнення гаспачо («блендер»).",
+        "explanation": "<code>La batidora</code> — блендер або занурювальний міксер, незамінний для <code>gazpacho</code>."
+      },
+      {
+        "prompt": "Por último, enfría bien el gazpacho andaluz y ___ muy frío. (tú, servir + lo)",
+        "solution": "sírvelo",
+        "accepted": [
+          "sírvelo"
+        ],
+        "hint": "Імператив від <code>servir</code> (e→i: <code>sirve</code>) + займенник <code>lo</code> (із тильдою на <code>í</code>!).",
+        "explanation": "<code>Sirve + lo → sírvelo</code> («подай його»)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Спочатку почисти картоплю й цибулю та наріж їх тонкими скибочками.",
+        "solution": "Primero pela las patatas y la cebolla, y córtalas en láminas finas.",
+        "accepted": [
+          "Primero pela las patatas y la cebolla, y córtalas en láminas finas.",
+          "Primero pela las patatas y la cebolla y córtalas finas.",
+          "Primero pela las patatas y la cebolla, y córtalas en rodajas finas."
+        ],
+        "hint": "<code>Primero pela las patatas y la cebolla, y córtalas en láminas finas.</code>",
+        "explanation": "Поєднуємо конектор <code>primero</code>, імператив <code>pela</code> та <code>córtalas</code> із займенником."
+      },
+      {
+        "prompt": "Підсмаж їх на сковорідці на повільному вогні в оливковій олії.",
+        "solution": "Fríelas en la sartén a fuego lento en aceite de oliva.",
+        "accepted": [
+          "Fríelas en la sartén a fuego lento en aceite de oliva.",
+          "Fríelas en la sartén a fuego lento con aceite de oliva."
+        ],
+        "hint": "<code>Fríelas en la sartén a fuego lento en aceite de oliva.</code>",
+        "explanation": "<code>Fríelas</code> + <code>la sartén</code> (ж.р.) + <code>a fuego lento</code>."
+      },
+      {
+        "prompt": "Потім збий яйця, додай до них солі й змішай усе.",
+        "solution": "Luego bate los huevos, añádele sal y mézclalo todo.",
+        "accepted": [
+          "Luego bate los huevos, añádele sal y mézclalo todo.",
+          "Luego bate los huevos, añádeles sal y mézclalo todo."
+        ],
+        "hint": "<code>Luego bate los huevos, añádele sal y mézclalo todo.</code>",
+        "explanation": "Класична послідовність імперативів із приєднаними займенниками: <code>añádele, mézclalo</code>."
+      },
+      {
+        "prompt": "Подрібни помідори й часник у блендері для андалузького гаспачо.",
+        "solution": "Tritura los tomates y el ajo en la batidora para el gazpacho andaluz.",
+        "accepted": [
+          "Tritura los tomates y el ajo en la batidora para el gazpacho andaluz."
+        ],
+        "hint": "<code>Tritura los tomates y el ajo en la batidora para el gazpacho andaluz.</code>",
+        "explanation": "<code>Triturar en la batidora</code> — головний етап приготування гаспачо."
+      },
+      {
+        "prompt": "Наостанок подай гаспачо дуже холодним!",
+        "solution": "Por último, sirve el gazpacho muy frío.",
+        "accepted": [
+          "Por último, sirve el gazpacho muy frío.",
+          "Por último, sirve el gazpacho bien frío.",
+          "Por último, sírvelo muy frío."
+        ],
+        "hint": "<code>Por último, sirve el gazpacho muy frío.</code>",
+        "explanation": "<code>Por último</code> завершує рецепт, а <code>servir</code> змінює <code>e → i</code>: <code>sirve</code>."
+      },
+      {
+        "prompt": "Друзі, почистіть картоплю і збийте яйця для картопляної тортильї!",
+        "solution": "Chicos, pelad las patatas y batid los huevos para la tortilla de patatas.",
+        "accepted": [
+          "Chicos, pelad las patatas y batid los huevos para la tortilla de patatas.",
+          "Amigos, pelad las patatas y batid los huevos para la tortilla de patatas."
+        ],
+        "hint": "Імператив <code>vosotros</code> (заміна <code>-r → -d</code>): <code>pelad</code> і <code>batid</code>.",
+        "explanation": "В Іспанії для групи друзів уживаємо форму <code>vosotros</code>: <code>pelad, batid</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Кулінарні імперативи й займенники",
+      "items": [
+        {
+          "term": "pela · pélalas (pelad)",
+          "meaning": "почисти · почисти їх (почистіть)"
+        },
+        {
+          "term": "corta · córtalas (cortad)",
+          "meaning": "наріж · наріж їх (наріжте)"
+        },
+        {
+          "term": "fríe · fríelas (freíd)",
+          "meaning": "підсмаж · підсмаж їх (підсмажте)"
+        },
+        {
+          "term": "bate · bátelos (batid)",
+          "meaning": "збий · збий їх (збийте)"
+        },
+        {
+          "term": "mezcla · mézclalo · añádele",
+          "meaning": "змішай · змішай це · додай до нього"
+        },
+        {
+          "term": "tritura · sirve · sírvelo",
+          "meaning": "подрібни · подай · подай його"
+        }
+      ]
+    },
+    {
+      "title": "Кухня, страви й конектори",
+      "items": [
+        {
+          "term": "la tortilla de patatas",
+          "meaning": "іспанська картопляна тортилья"
+        },
+        {
+          "term": "el gazpacho andaluz",
+          "meaning": "андалузький холодний суп гаспачо"
+        },
+        {
+          "term": "la sartén · la batidora",
+          "meaning": "сковорідка · блендер"
+        },
+        {
+          "term": "a fuego lento",
+          "meaning": "на повільному вогні"
+        },
+        {
+          "term": "la cebolla · el ajo",
+          "meaning": "цибуля · часник"
+        },
+        {
+          "term": "primero · luego · después · por último",
+          "meaning": "спочатку · потім · після цього · наостанок"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як ПРАВИЛЬНО написати імператив «tú» від «cortar» із займенником «las» («las patatas»)?",
+      "options": [
+        "las corta",
+        "cortálas",
+        "córtalas",
+        "cortalas"
+      ],
+      "answer": 2,
+      "why": "У стверджувальному імперативі займенник приєднується в кінець слова, а наголос на третьому складі з кінця потребує тильди: <code>córtalas</code>."
+    },
+    {
+      "prompt": "Яка форма стверджувального імператива «tú» від дієслова «freír» (e→i) із займенником «las»?",
+      "options": [
+        "freelas",
+        "fríelas",
+        "fríaslas",
+        "freílas"
+      ],
+      "answer": 1,
+      "why": "<code>Freír</code> у формі <code>tú</code> змінює <code>e → i</code> (<code>fríe</code>); разом із <code>las</code> отримуємо <code>fríelas</code>."
+    },
+    {
+      "prompt": "Якого роду іменник «sartén» («сковорідка») у стандартній іспанській мові Іспанії?",
+      "options": [
+        "Жіночого роду: la sartén",
+        "Чоловічого роду: el sartén",
+        "Тільки множини: los sartenes",
+        "Середнього роду: lo sartén"
+      ],
+      "answer": 0,
+      "why": "В Іспанії «сковорідка» завжди жіночого роду: <code>la sartén</code> (<code>una sartén grande</code>)."
+    },
+    {
+      "prompt": "Як правильно дати команду групі друзів («vosotros») в Іспанії: «Почистіть картоплю!»?",
+      "options": [
+        "¡Pela las patatas!",
+        "¡Pelad las patatas!",
+        "¡Peláis las patatas!",
+        "¡Pelen las patatas!"
+      ],
+      "answer": 1,
+      "why": "Стверджувальний імператив <code>vosotros</code> утворюється заміною кінцевої <code>-r</code> інфінітива на <code>-d</code>: <code>pelar → pelad</code>."
+    },
+    {
+      "prompt": "Який кухонний прилад потрібен, щоб подрібнити (triturar) інгредієнти для «gazpacho andaluz»?",
+      "options": [
+        "la sartén",
+        "la batidora",
+        "la propina",
+        "la terraza"
+      ],
+      "answer": 1,
+      "why": "<code>La batidora</code> (блендер) використовується, щоб подрібнити (<code>triturar</code>) помідори, огірок, перець і часник у ніжний гаспачо."
+    },
+    {
+      "prompt": "Оберіть ПРАВИЛЬНИЙ варіант фрази «Додай до нього солі» (про гаспачо):",
+      "options": [
+        "Le añade sal.",
+        "Añadele sal.",
+        "Añádele sal.",
+        "Añadéle sal."
+      ],
+      "answer": 2,
+      "why": "<code>Añade + le → añádele</code>: наголос падає на третій склад із кінця, тому обов’язкова тильда на <code>á</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій покроковий рецепт «tortilla de patatas» або «gazpacho andaluz»",
+    "prompt": "<p>Напишіть власний рецепт однієї з іспанських страв (<code>tortilla de patatas</code> або <code>gazpacho andaluz</code>) у форматі 5–6 чітких кроків для друга (на <code>tú</code>):</p><ol><li><strong>Інгредієнти й посуд:</strong> коротко перелічіть основні продукти (<code>patatas, cebolla, huevos, ajo, tomates, aceite de oliva</code>) і посуд (<code>la sartén / la batidora</code>).</li><li><strong>Імперативи + займенники:</strong> використайте щонайменше 6 кулінарних дієслів у стверджувальному імперативі, із них принаймні 4 з приєднаними займенниками та правильними тильдами (<code>córtalas, fríelas, bátelos, añádele, mézclalo, tritúralo, sírvelo</code>).</li><li><strong>Послідовність і порада шефа:</strong> поєднайте кроки конекторами (<code>primero, luego, después, por último</code>) та додайте практичну пораду (наприклад, <code>a fuego lento</code> або <code>con/sin cebolla</code>).</li></ol>",
+    "criteria": [
+      "Правильно утворено стверджувальний імператив «tú» (pela, corta, fríe, bate, mezcla, añade, tritura, sirve).",
+      "Коректно приєднано займенники з обов’язковою тильдою (córtalas, fríelas, bátelos, añádele, mézclalo, sírvelo).",
+      "Використано конектори послідовності (primero, luego, después, por último).",
+      "Точно застосовано іспанську кухонну лексику (patatas, la sartén, la batidora, a fuego lento, cebolla, ajo)."
+    ]
+  }
+}

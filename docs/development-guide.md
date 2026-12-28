@@ -89,7 +89,7 @@ dotnet run --project src/backend/tools/LangLab.Migrator/LangLab.Migrator.csproj
 | **Архітектура** | `LangLab.ArchitectureTests` (`NetArchTest`) | `dotnet test tests/architecture/LangLab.ArchitectureTests` | 7 тестів (шари + ізоляція всіх 4 модулів) |
 | **Бекенд Unit / Domain / App** | `Identity.Tests`, `Content.Tests`, `Ai.Tests`, `Billing.Tests` | `dotnet test src/backend/LangLab.slnx --configuration Release` | 144 тести (домен, грейдинг, FSRS-5, AI-шлюз, Stripe HMAC/replay, MFA, RBAC) |
 | **Бекенд API / Integration** | `LangLab.Api.Tests` | `dotnet test src/backend/LangLab.Api.Tests` | 24 тести (OpenAPI, Privacy/GDPR, TTS 2-tier cache, Auth/Contracts) |
-| **Міграції SQL Server** | `LangLab.Migrator` + `MigrationsIntegrationTests` | Виконується у `ci.yml` проти SQL Server 2022 | Перевірка чистого застосування міграцій і bootstrap admin |
+| **Міграції SQL Server** | `LangLab.Migrator` + `MigrationsIntegrationTests` | Виконується у `ci.yml` проти SQL Server 2025 | Перевірка чистого застосування міграцій і bootstrap admin |
 | **Фронтенд Unit (Vitest)** | `src/frontend/langlab-web` | `npx ng test --watch=false` | 26 файлів / 53 тести (інтерсептори 401 refresh, картки, офлайн, AI, словник, форми, роутинг) |
 | **i18n паритет** | `scripts/check-i18n.mjs` | `npm run i18n:check` | 1470 ключів (`uk.json` == `en.json`) |
 | **E2E & Accessibility** | `tests/e2e` (`Playwright` + `@axe-core/playwright`) | `npm run test:a11y` / `npm run test:e2e` | WCAG 2.1 AA для світлої/темної тем, `uk`/`en`, публічних та `/app` маршрутів |

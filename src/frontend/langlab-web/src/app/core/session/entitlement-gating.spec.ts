@@ -27,9 +27,11 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
           [ENTITLEMENT_KEYS.aiTutor]: false,
           [ENTITLEMENT_KEYS.aiTranslator]: false,
           [ENTITLEMENT_KEYS.aiExerciseGenerator]: false,
-          [ENTITLEMENT_KEYS.srsFlashcards]: false,
-          [ENTITLEMENT_KEYS.practiceUnlimited]: false,
-          [ENTITLEMENT_KEYS.vocabTapTranslate]: false,
+          [ENTITLEMENT_KEYS.speechNeuralTts]: false,
+          [ENTITLEMENT_KEYS.coursesAllLevels]: true,
+          [ENTITLEMENT_KEYS.srsFlashcards]: true,
+          [ENTITLEMENT_KEYS.practiceUnlimited]: true,
+          [ENTITLEMENT_KEYS.vocabTapTranslate]: true,
         },
       },
     });
@@ -37,9 +39,10 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
     expect(store.planCode()).toBe(PLAN_CODES.free);
     expect(store.hasPaidPlan()).toBe(false);
     expect(store.hasAnyAiEntitlement()).toBe(false);
-    expect(store.hasSrsFlashcards()).toBe(false);
-    expect(store.hasPracticeUnlimited()).toBe(false);
-    expect(store.hasTapTranslate()).toBe(false);
+    expect(store.hasNeuralTts()).toBe(false);
+    expect(store.hasSrsFlashcards()).toBe(true);
+    expect(store.hasPracticeUnlimited()).toBe(true);
+    expect(store.hasTapTranslate()).toBe(true);
 
     const fixture = TestBed.createComponent(AiToolsNav);
     fixture.detectChanges();
@@ -78,6 +81,7 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
     expect(store.hasSrsFlashcards()).toBe(true);
     expect(store.hasPracticeUnlimited()).toBe(true);
     expect(store.hasTapTranslate()).toBe(true);
+    expect(store.hasNeuralTts()).toBe(true);
     expect(store.hasEntitlement(ENTITLEMENT_KEYS.teamManage)).toBe(false);
 
     const fixture = TestBed.createComponent(AiToolsNav);

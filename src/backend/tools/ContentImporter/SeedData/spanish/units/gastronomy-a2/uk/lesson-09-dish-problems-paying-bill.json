@@ -1,0 +1,674 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Ввічливо й спокійно повідомляти про проблеми зі стравою або замовленням: <code>está frío, está muy salado, poco hecho / en su punto / muy hecho, no es lo que he pedido</code>.",
+    "Просити виправити ситуацію за допомогою ввічливих конструкцій A2: <code>Disculpe, es que…</code>, <code>¿Nos lo podría calentar / cambiar?</code>, <code>Falta un plato</code>.",
+    "Просити рахунок і розраховуватися по-іспанськи: <code>la cuenta, por favor</code>, <code>pagar con tarjeta / en efectivo</code>, <code>pagar por separado / a medias</code>.",
+    "Знати реальні звичаї чайових в Іспанії (<code>la propina</code>, <code>quédese con el cambio</code>) та перевіряти рахунок без ніяковості."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Стан страви («estar + прикметник») · недавня помилка («Pretérito Perfecto») · ввічливе прохання",
+      "notes": [
+        "Щоб описати поточний стан поданої страви (температуру, смак, ступінь просмаження), завжди вживайте дієслово <code>estar</code> + прикметник, узгоджений із родом і числом страви: <code>La sopa está fría</code> («Суп холодний»), <code>El pescado está muy salado</code> («Риба дуже солона»), <code>La carne está poco hecha / en su punto / muy hecha</code> («М’ясо слабо просмажене / середнє / добре просмажене»).",
+        "Щоб повідомити про помилку щойно зробленого замовлення, в Іспанії природно звучить <strong>Pretérito Perfecto</strong> (<code>haber + participio</code>): <code>Perdone, esto no es lo que he pedido</code> («Перепрошую, це не те, що я замовив(ла)»), <code>Creo que hay un error en la cuenta: nos han cobrado dos bebidas de más</code> («Здається, у рахунку помилка: нам порахували два зайві напої»).",
+        "Щоб зауваження звучало доброзичливо й не різко, починайте з пом’якшувача <code>Disculpe / Perdone, es que…</code> і просіть про рішення через <code>¿Puede / Podría + inf.?</code>: <code>Disculpe, es que el plato está frío. ¿Me lo podría calentar un poco?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція (ES)",
+            "Функція (A2)",
+            "Приклад у ресторані (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "estar frío/a · muy salado/a",
+              "Стан поданої страви (estar)",
+              "Disculpe, es que el arroz está frío y muy salado.",
+              "Перепрошую, рис холодний і дуже солоний."
+            ],
+            [
+              "poco hecho / en su punto / muy hecho",
+              "Ступінь просмаження м’яса",
+              "La carne está poco hecha; la prefiero en su punto.",
+              "М’ясо слабо просмажене; я волію середнє просмаження."
+            ],
+            [
+              "No es lo que he pedido",
+              "Pretérito Perfecto (помилка)",
+              "Perdone, esto no es lo que he pedido.",
+              "Вибачте, це не те, що я замовив(ла)."
+            ],
+            [
+              "¿Me lo podría calentar / cambiar?",
+              "Ввічливе прохання виправити",
+              "¿Nos lo podría cambiar por otro plato, por favor?",
+              "Чи могли б Ви замінити нам це на іншу страву, будь ласка?"
+            ],
+            [
+              "La cuenta, por favor",
+              "Прохання принести рахунок",
+              "Perdone, cuando pueda, ¿nos trae la cuenta?",
+              "Перепрошую, коли зможете, принесете нам рахунок?"
+            ],
+            [
+              "pagar por separado / a medias",
+              "Поділ рахунку",
+              "¿Podemos pagar a medias con tarjeta?",
+              "Чи можемо ми заплатити порівну карткою?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Disculpe, es que la sopa está fría. ¿Me la podría calentar un momento, por favor?",
+          "Перепрошую, але суп холодний. Чи не могли б Ви трохи його підігріти, будь ласка?",
+          "",
+          "/disˈkulpe | es ke la ˈsopa esˈta ˈfɾia | me la poˈðɾia kalenˈtaɾ um moˈmento poɾ faˈβoɾ/"
+        ],
+        [
+          "Perdone, creo que ha habido un error: esto no es lo que he pedido, yo pedí pescado a la plancha.",
+          "Вибачте, здається, сталася помилка: це не те, що я замовив(ла), я замовляв(ла) рибу на грилі.",
+          "",
+          "/peɾˈðone | ˈkɾeo ke ˈa aˈβiðo un eˈroɾ | ˈesto no es lo ke ˈe peˈðiðo | ˈʝo peˈði pesˈkaðo a la ˈplantʃa/"
+        ],
+        [
+          "¿Nos trae la cuenta, por favor? Queremos pagar con tarjeta y a medias.",
+          "Принесете нам рахунок, будь ласка? Ми хочемо заплатити карткою порівну.",
+          "",
+          "/nos ˈtɾae la ˈkwenta poɾ faˈβoɾ | keˈɾemos paˈɣaɾ kon taɾˈxeta i a ˈmeðjas/"
+        ],
+        [
+          "Tome cincuenta euros y quédese con el cambio: el servicio ha sido excelente.",
+          "Візьміть п’ятдесят євро і решту залиште собі: обслуговування було чудовим.",
+          "",
+          "/ˈtome θiŋˈkwenta ˈewɾos i ˈkeðese kon el ˈkambjo | el seɾˈβiθjo ˈa ˈsiðo eksθeˈlente/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Магічне іспанське пом’якшення: «Disculpe, es que…»",
+        "body": "В Іспанії пряма скарга без вступу може прозвучати надто різко. Коротка формула <code>Disculpe / Perdone, es que…</code> («Перепрошую, річ у тім, що…») миттєво знімає напругу й налаштовує офіціанта швидко й із посмішкою вирішити проблему!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Вечір у тапас-барі в Малазі: спокійне вирішення дрібних непорозумінь і розрахунок за столиком.",
+        "altText": "Ілюстрація іспанського бару й ресторану під час вечері"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як платять у ресторанах Іспанії: рахунок, поділ оплати та реальний етикет чайових",
+      "notes": [
+        "В Іспанії офіціант майже ніколи не приносить рахунок без вашого прохання — це вважалося б натяком, що вас проганяють. Коли будете готові йти, встановіть зоровий контакт і скажіть: <code>Perdone, ¿nos trae la cuenta, por favor?</code> або просто <code>La cuenta, por favor</code>.",
+        "Поділ рахунку працює по-різному: <code>pagar junto</code> — заплатити разом одним платежем; <code>pagar a medias</code> — поділити суму порівну (наприклад, навпіл або на всіх: <code>a partes iguales</code>); <code>pagar por separado</code> — кожен платить за свої страви. У завантажених ресторанах Малаги офіціанти дуже цінують оплату <code>a medias</code> або <code>todo junto</code>, але майже скрізь можна оплатити <code>con tarjeta</code> (карткою чи телефоном) або <code>en efectivo</code> (готівкою).",
+        "<strong>Чайові в Іспанії (<code>la propina</code>):</strong> на відміну від США, в Іспанії чайові <strong>НЕ є обов’язковими</strong>, а обслуговування вже входить у ціну. У звичайному кафе за каву чи тапас достатньо залишити кілька монет (0,50–1 €). У хорошому ресторані за чудову вечерю зазвичай округлюють суму або залишають <strong>5–10% готівкою</strong> на блюдці, де принесли рахунок (<code>el platito</code>), адже термінали в Іспанії рідко мають опцію чайових.",
+        "Якщо в рахунку щось не сходиться (наприклад, порахували хліб, якого ви не замовляли, або зайвий напій), спокійно скажіть: <code>Perdone, creo que hay un error en la cuenta: nosotros solo hemos pedido dos cañas.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Іспанською (ES)",
+            "Коли використовувати"
+          ],
+          "rows": [
+            [
+              "Страва холодна / пересолена",
+              "Está frío/a · Está muy salado/a",
+              "Коли страву треба підігріти або замінити"
+            ],
+            [
+              "Ступінь просмаження",
+              "poco hecho · en su punto · muy hecho",
+              "Для м’яса на грилі (solomillo, entrecot)"
+            ],
+            [
+              "Помилка в замовленні",
+              "No es lo que he pedido · Falta un plato",
+              "Коли принесли чужу або неповну страву"
+            ],
+            [
+              "Спосіб оплати",
+              "con tarjeta · en efectivo",
+              "Карткою (безконтактно) або готівкою"
+            ],
+            [
+              "Поділ рахунку",
+              "a medias · por separado",
+              "Порівну або кожен за себе"
+            ],
+            [
+              "Чайові в Іспанії",
+              "la propina · quédese con el cambio",
+              "Добровільно, зазвичай монети або 5–10% готівкою"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, falta un plato: también hemos pedido unas croquetas de jamón.",
+          "Перепрошую, бракує однієї страви: ми також замовляли крокети з хамоном.",
+          "",
+          "/peɾˈðone | ˈfalta um ˈplato | tamˈbjen ˈemos peˈðiðo ˈunas kɾoˈketas ðe xaˈmon/"
+        ],
+        [
+          "¿Podemos pagar con tarjeta? Nos gustaría pagar a medias, si no es molestia.",
+          "Чи можемо ми заплатити карткою? Нам хотілося б поділити рахунок порівну, якщо це не завдасть клопоту.",
+          "",
+          "/poˈðemos paˈɣaɾ kon taɾˈxeta | nos ɣustaˈɾia paˈɣaɾ a ˈmeðjas si no es moˈlestja/"
+        ],
+        [
+          "En España la propina no es obligatoria, pero si el servicio es bueno dejamos unas monedas.",
+          "В Іспанії чайові не є обов’язковими, але якщо обслуговування гарне, ми залишаємо кілька монет.",
+          "",
+          "/en esˈpaɲa la pɾoˈpina no es oβliɣaˈtoɾja | ˈpeɾo si el seɾˈβiθjo es ˈbweno ðeˈxamos ˈunas moˈneðas/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Хитрик у Малазі: «pescaíto frito» і рядок «pan / servicio» в чеку",
+        "body": "На узбережжі Коста-дель-Соль (у пляжних <code>chiringuitos</code> Малаги) ви часто замовляєте свіжі <code>espetos de sardinas</code> або <code>pescaíto frito</code>. Якщо на стіл поставили кошик хліба чи оливок, яких ви не просили, уточніть, чи входять вони в ціну — в Іспанії ви маєте право відмовитися від небажаного <code>pan</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для вирішення проблем зі стравами та оплати рахунку",
+      "notes": [
+        "Ці 15 виразів допоможуть вам упевнено й тактовно врегулювати будь-яку ситуацію за столом і легко розрахуватися.",
+        "Звертайте увагу на вимову <code>/x/</code> у <code>tarjeta</code>, <code>/tʃ/</code> у <code>hecho</code> і <code>/θ/</code> у <code>servicio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "frío / fría",
+              "холодний / холодна",
+              "прикм.",
+              "/ˈfɾio/",
+              "Disculpe, es que el pescado está frío."
+            ],
+            [
+              "salado / salada",
+              "солоний / пересолений",
+              "прикм.",
+              "/saˈlaðo/",
+              "Esta salsa está muy salada para mi gusto."
+            ],
+            [
+              "poco hecho / muy hecho",
+              "слабо просмажений / добре просмажений",
+              "прикм. фр.",
+              "/ˈpoko ˈetʃo/",
+              "La carne está poco hecha, la prefiero más hecha."
+            ],
+            [
+              "en su punto",
+              "ідеального просмаження (medium)",
+              "присл. фр.",
+              "/en su ˈpunto/",
+              "Quiero el entrecot en su punto, por favor."
+            ],
+            [
+              "calentar (e→ie)",
+              "підігріти",
+              "дієсл. (-ar)",
+              "/kalenˈtaɾ/",
+              "¿Me lo podría calentar un poco, por favor?"
+            ],
+            [
+              "cambiar",
+              "замінити, поміняти",
+              "дієсл. (-ar)",
+              "/kamˈbjaɾ/",
+              "¿Nos puede cambiar este plato, por favor?"
+            ],
+            [
+              "el error",
+              "помилка",
+              "ім. ч.р.",
+              "/el eˈroɾ/",
+              "Perdone, creo que hay un error en la cuenta."
+            ],
+            [
+              "faltar",
+              "бракувати, не вистачати",
+              "дієсл. (-ar)",
+              "/falˈtaɾ/",
+              "Disculpe, falta un plato en nuestra mesa."
+            ],
+            [
+              "la cuenta",
+              "рахунок",
+              "ім. ж.р.",
+              "/la ˈkwenta/",
+              "¿Nos trae la cuenta, por favor?"
+            ],
+            [
+              "pagar con tarjeta",
+              "платити карткою",
+              "дієсл. фр.",
+              "/paˈɣaɾ kon taɾˈxeta/",
+              "¿Se puede pagar con tarjeta aquí?"
+            ],
+            [
+              "pagar en efectivo",
+              "платити готівкою",
+              "дієсл. фр.",
+              "/paˈɣaɾ en efekˈtiβo/",
+              "Prefiero pagar en efectivo, tengo billetes."
+            ],
+            [
+              "por separado",
+              "окремо (кожен за себе)",
+              "присл. фр.",
+              "/poɾ sepaˈɾaðo/",
+              "¿Podemos pagar por separado, por favor?"
+            ],
+            [
+              "a medias",
+              "порівну, навпіл",
+              "присл. фр.",
+              "/a ˈmeðjas/",
+              "Vamos a pagar la cena a medias."
+            ],
+            [
+              "la propina",
+              "чайові",
+              "ім. ж.р.",
+              "/la pɾoˈpina/",
+              "Vamos a dejar dos euros de propina."
+            ],
+            [
+              "el cambio",
+              "решта",
+              "ім. ч.р.",
+              "/el ˈkambjo/",
+              "Muchas gracias, quédese con el cambio."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Як сказати про температуру й смак точно?",
+        "body": "Запам’ятайте корисну четвірку з <code>estar</code>: <code>está frío</code> (холодний), <code>está muy salado</code> (пересолений), <code>está soso</code> (прісний / недосолений) і <code>está quemado</code> (підгорілий). А якщо все чудово — скажіть <code>¡Está en su punto!</code> («Ідеально приготовано!»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Спокійно виправляємо замовлення і розраховуємося в Малазі",
+      "notes": [
+        "Дмитро й Наталя вечеряють у ресторані біля порту в Малазі. Спочатку виникають дві дрібні проблеми зі стравами, а потім вони просять рахунок і ділять його. Зверніть увагу на доброзичливий тон і формули ввічливості."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "Aquí tienen sus platos: el solomillo a la plancha y la sopa de marisco. ¡Que aproveche!",
+          "translation": "Ось ваші страви: вирізка на грилі та суп із морепродуктами. Смачного!",
+          "note": "<code>¡Que aproveche!</code> — традиційне іспанське побажання «Смачного!»."
+        },
+        {
+          "speaker": "Nataliia",
+          "target": "Muchas gracias… Disculpe, un momento: creo que esto no es lo que he pedido. Yo he pedido la merluza al horno, no la sopa.",
+          "translation": "Щиро дякую… Перепрошую, хвилинку: здається, це не те, що я замовила. Я замовила хек у духовці, а не суп.",
+          "note": "<code>Disculpe… no es lo que he pedido</code> (Pretérito Perfecto)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Uy, cuánto lo siento! Ha sido un error mío. Ahora mismo se lo cambio por la merluza.",
+          "translation": "Ой, як мені шкода! Це була моя помилка. Зараз же заміню Вам на хек.",
+          "note": "<code>error</code> + <code>cambiar</code> — миттєва позитивна реакція."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perdone, y una cosita más: es que el solomillo está bastante frío y un poco hecho de menos… Yo lo prefiero en su punto, ni muy hecho ni poco hecho.",
+          "translation": "Перепрошую, і ще одна дрібничка: річ у тім, що вирізка доволі холодна й трохи недосмажена… Я волію середнє просмаження, не пересмажену й не сиру.",
+          "note": "<code>está frío</code>, <code>en su punto</code>, <code>muy hecho</code>, <code>poco hecho</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sin problema ninguno, caballero. Se lo paso un minuto por la plancha para calentarlo y dejarlo en su punto. Y además falta vuestra ensalada, ¿verdad?",
+          "translation": "Жодних проблем, пане. Я на хвилинку підсмажу його на грилі, щоб підігріти й довести до ідеального просмаження. І ще бракує вашого салату, правда?",
+          "note": "<code>calentarlo</code> + <code>falta</code> («бракує»)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Sí, exacto, faltaba la ensalada. Muchísimas gracias por su amabilidad.",
+          "translation": "Так, точно, бракувало салату. Щиро дякую за Вашу люб’язність.",
+          "note": "Ввічливість завжди відкриває серця в Іспанії."
+        },
+        {
+          "speaker": "Nataliia (después de cenar)",
+          "target": "Todo ha estado buenísimo al final, nada salado y perfecto. Perdone, ¿nos trae la cuenta, por favor?",
+          "translation": "Зрештою все було неймовірно смачно, зовсім не пересолено й ідеально. Перепрошую, принесете нам рахунок, будь ласка?",
+          "note": "<code>nada salado</code> + <code>¿nos trae la cuenta, por favor?</code>"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Aquí tienen la cuenta: son cuarenta y ocho euros en total. ¿Van a pagar juntos o por separado?",
+          "translation": "Ось рахунок: разом сорок вісім євро. Будете платити разом чи окремо?",
+          "note": "<code>juntos o por separado</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¿Podemos pagar a medias con tarjeta, veinticuatro euros cada uno? Y dejamos tres euros en efectivo de propina.",
+          "translation": "Чи можемо ми заплатити порівну карткою, по двадцять чотири євро кожен? І ми залишимо три євро готівкою на чайові.",
+          "note": "<code>pagar a medias</code>, <code>con tarjeta</code>, <code>en efectivo</code>, <code>propina</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Por supuesto! Aquí tiene el datáfono. Y muchas gracias por la propina — si pagan en efectivo la próxima vez, tampoco hace falta dejar mucho, ¡con el cambio basta!",
+          "translation": "Звісно! Ось платіжний термінал. І щиро дякую за чайові — якщо наступного разу платитимете готівкою, також не треба залишати багато, вистачить і решти!",
+          "note": "<code>el datáfono</code> (термінал для картки в Іспанії) + <code>el cambio</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Малага та доброзичливий сервіс Андалусії",
+        "body": "В Андалусії (і зокрема в Малазі) офіціанти цінують теплу, неформальну розмову з усмішкою. Коли ви кажете <code>Disculpe, es que…</code> і потім щиро дякуєте, вам із радістю підігріють або замінять страву — а іноді навіть пригостять маленьким келишком солодкого малагського вина (<code>vino dulce de Málaga</code>) за рахунок закладу (<code>invita la casa</code>)!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "está frío",
+      "muy salado",
+      "poco hecho / muy hecho",
+      "en su punto",
+      "calentar",
+      "cambiar",
+      "hay un error",
+      "falta un plato",
+      "la cuenta",
+      "pagar con tarjeta / en efectivo",
+      "por separado / a medias",
+      "la propina / el cambio"
+    ],
+    "gaps": [
+      {
+        "prompt": "Disculpe, es que el pescado ___ frío y muy salado. (estar, 3-тя ос. одн.)",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Тимчасовий стан конкретної поданої страви виражається через <code>estar</code>.",
+        "explanation": "Для температури та смаку конкретної страви використовуємо <code>estar</code>: <code>está frío</code>."
+      },
+      {
+        "prompt": "Perdone, esto no es lo que ___ pedido: yo pedí ensalada. (haber, yo)",
+        "solution": "he",
+        "accepted": [
+          "he"
+        ],
+        "hint": "Допоміжне дієслово <code>haber</code> у 1-й особі однини для Pretérito Perfecto.",
+        "explanation": "<code>No es lo que he pedido</code> — природна іспанська фраза в Pretérito Perfecto для щойно зробленого замовлення."
+      },
+      {
+        "prompt": "La carne está poco hecha; yo la prefiero en su ___.",
+        "solution": "punto",
+        "accepted": [
+          "punto"
+        ],
+        "hint": "Вираз для ідеального середнього просмаження (<code>en su ___</code>).",
+        "explanation": "<code>En su punto</code> означає «ідеального просмаження (medium)»."
+      },
+      {
+        "prompt": "Perdone, cuando pueda, ¿nos trae la ___, por favor?",
+        "solution": "cuenta",
+        "accepted": [
+          "cuenta"
+        ],
+        "hint": "Іменник жіночого роду: «рахунок».",
+        "explanation": "<code>La cuenta, por favor</code> — стандартна фраза для прохання про рахунок."
+      },
+      {
+        "prompt": "No queremos dividir cada plato: preferimos pagar a ___ con tarjeta.",
+        "solution": "medias",
+        "accepted": [
+          "medias"
+        ],
+        "hint": "Поділити суму навпіл / порівну: <code>pagar a ___</code>.",
+        "explanation": "<code>Pagar a medias</code> означає поділити рахунок порівну (на відміну від <code>por separado</code>)."
+      },
+      {
+        "prompt": "Disculpe, ___ un plato en nuestra mesa: también pedimos patatas bravas. (faltar)",
+        "solution": "falta",
+        "accepted": [
+          "falta"
+        ],
+        "hint": "3-тя особа однини дієслова <code>faltar</code> («бракувати»).",
+        "explanation": "<code>Falta un plato</code> («бракує однієї страви») — ввічливий спосіб нагадати про забуту позицію."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Перепрошую, але суп холодний. Чи не могли б Ви його підігріти?",
+        "solution": "Disculpe, es que la sopa está fría. ¿Me la podría calentar?",
+        "accepted": [
+          "Disculpe, es que la sopa está fría. ¿Me la podría calentar?",
+          "Perdone, es que la sopa está fría. ¿Me la podría calentar?",
+          "Disculpe, es que la sopa está fría. ¿La podría calentar?"
+        ],
+        "hint": "<code>Disculpe, es que la sopa está fría. ¿Me la podría calentar?</code>",
+        "explanation": "Пом’якшувач <code>Disculpe, es que…</code> + <code>está fría</code> + ввічливе <code>¿Me la podría calentar?</code>"
+      },
+      {
+        "prompt": "Вибачте, це не те, що я замовив(ла). Чи можете замінити цю страву?",
+        "solution": "Perdone, esto no es lo que he pedido. ¿Me puede cambiar este plato?",
+        "accepted": [
+          "Perdone, esto no es lo que he pedido. ¿Me puede cambiar este plato?",
+          "Disculpe, esto no es lo que he pedido. ¿Me puede cambiar este plato?",
+          "Perdone, esto no es lo que he pedido. ¿Puede cambiar este plato?"
+        ],
+        "hint": "<code>Perdone, esto no es lo que he pedido. ¿Me puede cambiar este plato?</code>",
+        "explanation": "Pretérito Perfecto (<code>he pedido</code>) + <code>cambiar</code> для ввічливої заміни."
+      },
+      {
+        "prompt": "М’ясо дуже пересмажене, а соус дуже солоний.",
+        "solution": "La carne está muy hecha y la salsa está muy salada.",
+        "accepted": [
+          "La carne está muy hecha y la salsa está muy salada."
+        ],
+        "hint": "<code>La carne está muy hecha y la salsa está muy salada.</code>",
+        "explanation": "Узгоджуємо прикметники в жіночому роді з <code>la carne</code> і <code>la salsa</code> після <code>estar</code>."
+      },
+      {
+        "prompt": "Рахунок, будь ласка! Чи можемо ми заплатити окремо карткою?",
+        "solution": "¡La cuenta, por favor! ¿Podemos pagar por separado con tarjeta?",
+        "accepted": [
+          "¡La cuenta, por favor! ¿Podemos pagar por separado con tarjeta?",
+          "La cuenta, por favor. ¿Podemos pagar por separado con tarjeta?"
+        ],
+        "hint": "<code>La cuenta, por favor. ¿Podemos pagar por separado con tarjeta?</code>",
+        "explanation": "Поєднуємо <code>la cuenta</code>, <code>por separado</code> та <code>con tarjeta</code>."
+      },
+      {
+        "prompt": "Здається, у рахунку є помилка: ми платимо готівкою і порівну.",
+        "solution": "Creo que hay un error en la cuenta: pagamos en efectivo y a medias.",
+        "accepted": [
+          "Creo que hay un error en la cuenta: pagamos en efectivo y a medias.",
+          "Creo que hay un error en la cuenta; pagamos en efectivo y a medias."
+        ],
+        "hint": "<code>Creo que hay un error en la cuenta: pagamos en efectivo y a medias.</code>",
+        "explanation": "<code>Hay un error en la cuenta</code> звучить спокійно й коректно; <code>en efectivo</code> = готівкою."
+      },
+      {
+        "prompt": "Залиште решту собі як чайові, дякую за обслуговування!",
+        "solution": "Quédese con el cambio de propina, ¡gracias por el servicio!",
+        "accepted": [
+          "Quédese con el cambio de propina, ¡gracias por el servicio!",
+          "Quédese con el cambio como propina, ¡gracias por el servicio!",
+          "Quédate con el cambio de propina, ¡gracias por el servicio!"
+        ],
+        "hint": "<code>Quédese con el cambio de propina, ¡gracias por el servicio!</code>",
+        "explanation": "<code>Quédese con el cambio</code> — класичний спосіб залишити невеликі чайові готівкою в Іспанії."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Проблеми зі стравами (ввічливо)",
+      "items": [
+        {
+          "term": "Disculpe, es que está frío / salado",
+          "meaning": "Перепрошую, але це холодне / пересолене"
+        },
+        {
+          "term": "poco hecho · en su punto · muy hecho",
+          "meaning": "слабо просмажене · середнє · добре просмажене"
+        },
+        {
+          "term": "No es lo que he pedido",
+          "meaning": "Це не те, що я замовив(ла)"
+        },
+        {
+          "term": "Falta un plato",
+          "meaning": "Бракує однієї страви"
+        },
+        {
+          "term": "¿Me lo podría calentar / cambiar?",
+          "meaning": "Чи могли б Ви це підігріти / замінити?"
+        },
+        {
+          "term": "Creo que hay un error en la cuenta",
+          "meaning": "Здається, у рахунку помилка"
+        }
+      ]
+    },
+    {
+      "title": "Оплата рахунку та чайові в Іспанії",
+      "items": [
+        {
+          "term": "La cuenta, por favor",
+          "meaning": "Рахунок, будь ласка"
+        },
+        {
+          "term": "pagar con tarjeta",
+          "meaning": "платити карткою"
+        },
+        {
+          "term": "pagar en efectivo",
+          "meaning": "платити готівкою"
+        },
+        {
+          "term": "pagar por separado",
+          "meaning": "платити окремо (кожен за себе)"
+        },
+        {
+          "term": "pagar a medias",
+          "meaning": "платити порівну / навпіл"
+        },
+        {
+          "term": "la propina · quédese con el cambio",
+          "meaning": "чайові · залиште решту собі"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як ввічливо сказати офіціантові, що Вам принесли не ту страву, яку Ви замовляли?",
+      "options": [
+        "Perdone, esto no es lo que he pedido.",
+        "Esto es muy malo y no pago.",
+        "No quiero la carta hoy.",
+        "Falta el cambio de la sopa."
+      ],
+      "answer": 0,
+      "why": "<code>Perdone, esto no es lo que he pedido</code> — коректна, спокійна й природна фраза з Pretérito Perfecto."
+    },
+    {
+      "prompt": "Що означає вираз «en su punto», коли йдеться про стейк або м’ясо на грилі?",
+      "options": [
+        "Сире й холодне",
+        "Ідеального середнього просмаження (medium)",
+        "Повністю пересмажене й сухе",
+        "Подане без гарніру"
+      ],
+      "answer": 1,
+      "why": "Шкала просмаження в Іспанії: <code>poco hecho</code> (слабке), <code>en su punto</code> (ідеальне середнє), <code>muy hecho</code> (сильне)."
+    },
+    {
+      "prompt": "Яка різниця між «pagar a medias» і «pagar por separado»?",
+      "options": [
+        "Жодної різниці немає.",
+        "A medias — платити готівкою, а por separado — лише карткою.",
+        "A medias — поділити рахунок порівну/навпіл, а por separado — кожен платить за свої окремі страви.",
+        "A medias означає не залишати чайових."
+      ],
+      "answer": 2,
+      "why": "<code>Pagar a medias</code> ділить суму порівну (50/50), а <code>por separado</code> означає роздільні чеки за кожним гостем."
+    },
+    {
+      "prompt": "Яке правило щодо чайових («la propina») є ПРАВДИВИМ для Іспанії?",
+      "options": [
+        "В Іспанії обов’язково залишати 20% від суми чеку.",
+        "Чайові в Іспанії заборонені законом.",
+        "Чайові не є обов’язковими; за хороший сервіс зазвичай залишають решту або 5–10% готівкою.",
+        "Чайові залишають лише за сніданок."
+      ],
+      "answer": 2,
+      "why": "В Іспанії сервіс включено в ціну, тому <code>la propina</code> добровільна: зазвичай округлюють суму або залишають 5–10% готівкою за відмінний сервіс."
+    },
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНЕ речення про температуру страви:",
+      "options": [
+        "La sopa es frío.",
+        "La sopa está fría.",
+        "La sopa está frío.",
+        "La sopa tiene fría."
+      ],
+      "answer": 1,
+      "why": "Стан поданої страви виражається через <code>estar</code>, а прикметник узгоджується з жіночим родом <code>la sopa</code>: <code>está fría</code>."
+    },
+    {
+      "prompt": "Як ввічливо попросити офіціанта підігріти холодну страву?",
+      "options": [
+        "¿Me lo podría calentar un poco, por favor?",
+        "¿Me lo podría pagar en efectivo?",
+        "¿Me lo podría reservar en la terraza?",
+        "¿Me lo podría comer por separado?"
+      ],
+      "answer": 0,
+      "why": "<code>¿Me lo podría calentar un poco, por favor?</code> — ввічливе й природне прохання підігріти страву."
+    }
+  ],
+  "mission": {
+    "title": "Тактовне вирішення проблеми й оплата в ресторані Малаги",
+    "prompt": "<p>Напишіть реалістичний діалог у ресторані в Малазі (7–9 реплік) між двома гостями та офіціантом:</p><ol><li><strong>Ввічливе зауваження:</strong> повідомте про дві проблеми зі стравами за допомогою <code>Disculpe, es que…</code> (використайте <code>está frío / muy salado / poco hecho / muy hecho / no es lo que he pedido / falta un plato</code>) і попросіть <code>calentar</code> або <code>cambiar</code>.</li><li><strong>Прохання про рахунок:</strong> завершіть вечерю фразою <code>¿Nos trae la cuenta, por favor?</code> і перевірте (або похваліть) рахунок.</li><li><strong>Оплата і чайові по-іспанськи:</strong> обговоріть спосіб оплати (<code>con tarjeta / en efectivo</code>), поділ (<code>a medias / por separado</code>) та доречну іспанську <code>propina</code> (<code>quédese con el cambio</code>).</li></ol>",
+    "criteria": [
+      "Вжито ввічливий вступ «Disculpe / Perdone, es que…» та «estar» із правильним узгодженням роду.",
+      "Використано Pretérito Perfecto («no es lo que he pedido») та прохання «¿Me lo podría calentar / cambiar?».",
+      "Включено лексику просмаження та стану («poco hecho / en su punto / muy hecho / frío / salado»).",
+      "Коректно оформлено оплату («la cuenta, con tarjeta / en efectivo, a medias / por separado») і реалістичну іспанську «propina»."
+    ]
+  }
+}

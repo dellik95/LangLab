@@ -193,7 +193,7 @@
             </button>
           }
           <span class="text-xs font-semibold text-[var(--color-text-secondary)]">
-            {{ items().length }} {{ 'catalog.coursesUnit' | t }}
+            {{ items().length | plural : 'course' }}
           </span>
         </div>
       </div>

@@ -101,6 +101,7 @@ export interface AiQuotaSummaryDto {
   readonly usedTranslationCharacters?: number;
   readonly remainingTranslationCharacters?: number;
   readonly translationResetsAtUtc?: string | null;
+  readonly isAvailable?: boolean;
 }
 
 // --- AI Tutor (#40 [A03]) ---

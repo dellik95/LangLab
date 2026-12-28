@@ -5,9 +5,17 @@ import { I18nStore } from '../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AchievementsApiService, DailyChallengeDto, UserAchievementDto } from '../../core/learning/achievements-api.service';
 import { SessionStore } from '../../core/session/session.store';
-import { UiBadge, UiIcon, UiPageHeader, UiStateBox } from '../../shared/ui';
+import { UiBadge, UiIcon, type UiIconName, UiPageHeader, UiStateBox } from '../../shared/ui';
 
 type AchievementFilter = 'all' | 'progress' | 'consistency' | 'mastery' | 'vocabulary' | 'practice';
+
+const CATEGORY_ICONS: Readonly<Record<string, UiIconName>> = {
+  progress: 'book-open',
+  consistency: 'flame',
+  mastery: 'trophy',
+  vocabulary: 'layers',
+  practice: 'target',
+};
 
 @Component({
   selector: 'll-achievements-page',
@@ -68,4 +76,8 @@ export class AchievementsPage {
     if (!ov || ov.levelXpTarget <= 0) return 0;
     return Math.min(100, Math.round((ov.levelXpProgress / ov.levelXpTarget) * 100));
   });
+
+  protected badgeIcon(category: string): UiIconName {
+    return CATEGORY_ICONS[category] ?? 'trophy';
+  }
 }

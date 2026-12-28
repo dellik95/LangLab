@@ -1,0 +1,609 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено спілкуватися в магазині електроніки в Іспанії: запитувати про сумісність, комплектацію та гарантію (<code>¿Es compatible con…?, ¿Viene con cable incluido?, garantía de tres años</code>).",
+    "Порівнювати моделі техніки за характеристиками й автономністю за допомогою конструкцій <code>dura más, pesa menos, carga más rápido, tiene mejor pantalla</code>.",
+    "Називати основні пристрої й аксесуари (<code>el cargador, el adaptador, los auriculares, la pantalla, la batería, el enchufe</code>) на рівні A2.",
+    "Розуміти права покупця електроніки в Іспанії (трирічна офіційна гарантія та перевірка роз’ємів USB-C)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Порівняння моделей («dura más / pesa menos») та запитання про сумісність",
+      "notes": [
+        "У магазині електроніки в Мадриді (наприклад, біля <code>Gran Vía</code> чи у великих техномаркетах) вам постійно потрібно порівнювати дві моделі — не лише через прикметники, а й через <strong>дієслово + más / menos</strong>.",
+        "<strong>1. Порівняння характеристик дієсловами:</strong> <code>Este modelo <strong>dura más</strong></code> («Ця модель працює довше»), <code>Este portátil <strong>pesa menos</strong></code> («Цей ноутбук важить менше»), <code>Este cargador <strong>carga más rápido</strong></code> («Цей зарядний пристрій заряджає швидше»). Якщо додаємо другий об’єкт, ставимо <code>que</code>: <code>La batería dura más <strong>que</strong> la del modelo anterior</code>.",
+        "<strong>2. Сумісність і комплектація:</strong> запам’ятайте дві ключові формули з прийменником <code>con</code>: <code>¿Es compatible <strong>con</strong>…?</code> («Чи сумісний із…?») та <code>¿Viene <strong>con</strong> … incluido/a?</code> («Чи йде в комплекті з …?»).",
+        "<strong>3. Узгодження прикметника <code>incluido</code>:</strong> залежно від роду й числа аксесуара змінюємо закінчення: <code>cable <strong>incluido</strong></code>, <code>funda <strong>incluida</strong></code>, <code>auriculares <strong>incluidos</strong></code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мета запитання",
+            "Конструкція (ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Перевірити сумісність",
+              "¿Es compatible con + пристрій?",
+              "¿Este cargador es compatible con mi portátil?",
+              "Чи сумісний цей зарядний пристрій із моїм ноутбуком?"
+            ],
+            [
+              "Дізнатися комплектацію",
+              "¿Viene con + аксесуар + incluido/a?",
+              "¿Viene con cable USB-C incluido en la caja?",
+              "Чи йде в коробці кабель USB-C у комплекті?"
+            ],
+            [
+              "Порівняти автономність",
+              "durar más / menos (que)",
+              "Esta batería dura más que la del otro modelo.",
+              "Ця батарея тримає довше, ніж в іншій моделі."
+            ],
+            [
+              "Порівняти вагу",
+              "pesar menos / más (que)",
+              "Estos auriculares pesan menos y son más cómodos.",
+              "Ці навушники важать менше і зручніші."
+            ],
+            [
+              "Запитати про гарантію",
+              "tener garantía de … años",
+              "¿Tiene garantía de tres años en España?",
+              "Чи є трирічна гарантія в Іспанії?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Este adaptador es compatible con enchufes europeos y con carga rápida?",
+          "Чи сумісний цей адаптер із європейськими розетками та швидкою зарядкою?",
+          "",
+          "/ˈeste aðaptaˈðoɾ ˈes kompaˈtiβle kon enˈtʃufes ewɾoˈpeos i koŋ ˈkaɾɣa ˈrapiða/"
+        ],
+        [
+          "¿El móvil viene con cargador incluido o hay que comprarlo aparte?",
+          "Телефон іде із зарядним пристроєм у комплекті чи його треба купувати окремо?",
+          "",
+          "/el ˈmoβil ˈbjene koŋ kaɾɣaˈðoɾ iŋkluˈiðo o ˈaj ke komˈpɾaɾlo aˈpaɾte/"
+        ],
+        [
+          "El modelo nuevo pesa menos y su batería dura mucho más.",
+          "Нова модель важить менше, а її батарея тримає набагато довше.",
+          "",
+          "/el moˈðelo ˈnweβo ˈpesa ˈmenos i su βateˈɾia ˈðuɾa ˈmutʃo ˈmas/"
+        ],
+        [
+          "Prefiero esta pantalla porque tiene mejor resolución y cansa menos la vista.",
+          "Я надаю перевагу цьому екрану, бо в нього краща роздільна здатність і менше втомлюються очі.",
+          "",
+          "/pɾeˈfjeɾo ˈesta panˈtaʎa ˈpoɾke ˈtjene meˈxoɾ resoluˈθjon i ˈkansa ˈmenos la ˈβista/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Словник Іспанії: «el móvil» і «el ordenador portátil»",
+        "body": "В Іспанії смартфон майже завжди називають <code>el móvil</code> (а не <code>celular</code>), комп’ютер — <code>el ordenador</code> (а не <code>computadora</code>), а ноутбук — <code>el portátil</code>. Навушники — <code>los auriculares</code> або розмовне <code>los cascos</code> (великі накладні)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "У магазині електроніки в Мадриді: порівнюємо характеристики та уточнюємо умови гарантії.",
+        "altText": "Ілюстрація до уроку про покупки електроніки в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "У магазині техніки в Мадриді: характеристики, кабелі та 3 роки гарантії",
+      "notes": [
+        "З 2022 року в Іспанії на всю нову електроніку діє офіційна <strong>garantía legal de tres años</strong> (трирічна гарантія — раніше було два роки!). Якщо пристрій має заводський дефект (<code>un fallo de fábrica</code>), ви маєте право на ремонт або заміну, зберігши чек (<code>el tique</code>) чи фактуру.",
+        "Сьогодні більшість смартфонів продаються без блока живлення в коробці, тому одне з найкорисніших запитань у магазині — <mark><code>¿Viene con cargador y cable incluidos?</code></mark> або <code>¿Lo venden aparte?</code> («Його продають окремо?»).",
+        "Щоб описати технічні характеристики просто й точно на рівні A2, використовуйте дієслова <code>tener</code> (<code>tiene buena memoria, tiene cancelación de ruido</code>), <code>durar</code> (<code>la batería dura diez horas</code>) і <code>funcionar</code> (<code>funciona por Bluetooth</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза в магазині (ES)",
+            "Коли сказати",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¿Qué diferencia hay entre estos dos modelos?",
+              "Коли обираєте між двома гаджетами",
+              "Яка різниця між цими двома моделями?"
+            ],
+            [
+              "¿Cuántas horas dura la batería?",
+              "Уточнити автономність пристрою",
+              "Скільки годин тримає батарея?"
+            ],
+            [
+              "¿Se puede probar antes de comprarlo?",
+              "Перевірити звук навушників чи екран",
+              "Чи можна перевірити перед покупкою?"
+            ],
+            [
+              "¿El tique sirve para la garantía de tres años?",
+              "На касі перед оплатою",
+              "Чи підходить чек для трирічної гарантії?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué diferencia hay entre estos dos auriculares inalámbricos?",
+          "Яка різниця між цими двома бездротовими навушниками?",
+          "",
+          "/ˈke ðifeˈɾenθja ˈaj ˈentɾe ˈestos ˈðos awɾikuˈlaɾes inalamˈbɾikos/"
+        ],
+        [
+          "Todos los productos nuevos en España tienen garantía de tres años.",
+          "Усі нові товари в Іспанії мають трирічну гарантію.",
+          "",
+          "/ˈtoðos los pɾoˈðuktos ˈnweβos en esˈpaɲa ˈtjenen ɡaɾanˈtia ðe ˈtɾes ˈaɲos/"
+        ],
+        [
+          "Este adaptador universal funciona con casi todos los portátiles modernos.",
+          "Цей універсальний адаптер працює майже з усіма сучасними ноутбуками.",
+          "",
+          "/ˈeste aðaptaˈðoɾ uniβeɾˈsal funˈθjona koŋ ˈkasi ˈtoðos los poɾˈtatiles moˈðeɾnos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленький лайфхак на касі: «¿Quiere ampliar la garantía?»",
+        "body": "Касир у великому магазині електроніки часто запитує: <code>¿Quiere contratar un seguro adicional?</code> («Хочете оформити додаткову страховку?»). Якщо достатньо базової гарантії, ввічливо відповідайте: <code>No, gracias, con la garantía normal me basta.</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів для магазину електроніки",
+      "notes": [
+        "12 найпотрібніших слів для купівлі зарядних пристроїв, навушників, смартфонів і ноутбуків в Іспанії.",
+        "Звертайте увагу на кастильський звук <code>/θ/</code> у <code>precio, enchufe, resolución</code> та наголос у <code>batería, garantía, portátil</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el cargador",
+              "зарядний пристрій",
+              "ім. ч. р.",
+              "/el kaɾɣaˈðoɾ/",
+              "Necesito un cargador rápido para el móvil."
+            ],
+            [
+              "el adaptador",
+              "адаптер, перехідник",
+              "ім. ч. р.",
+              "/el aðaptaˈðoɾ/",
+              "¿Tenéis un adaptador de USB-C a HDMI?"
+            ],
+            [
+              "los auriculares",
+              "навушники",
+              "ім. ч. р. мн.",
+              "/los awɾikuˈlaɾes/",
+              "Estos auriculares inalámbricos tienen muy buen sonido."
+            ],
+            [
+              "la pantalla",
+              "екран, дисплей",
+              "ім. ж. р.",
+              "/la panˈtaʎa/",
+              "La pantalla de este portátil se ve muy bien al sol."
+            ],
+            [
+              "la batería",
+              "батарея, акумулятор",
+              "ім. ж. р.",
+              "/la βateˈɾia/",
+              "La batería dura hasta dieciocho horas."
+            ],
+            [
+              "el cable",
+              "кабель, дріт",
+              "ім. ч. р.",
+              "/el ˈkaβle/",
+              "¿Viene con cable incluido o se compra aparte?"
+            ],
+            [
+              "la garantía",
+              "гарантія",
+              "ім. ж. р.",
+              "/la ɡaɾanˈtia/",
+              "Guarda el tique porque sirve para la garantía."
+            ],
+            [
+              "compatible (con)",
+              "сумісний (із)",
+              "прикм.",
+              "/kompaˈtiβle/",
+              "Este teclado es compatible con tabletas y móviles."
+            ],
+            [
+              "inalámbrico / inalámbrica",
+              "бездротовий",
+              "прикм.",
+              "/inalamˈbɾiko/",
+              "Prefiero un ratón inalámbrico para viajar."
+            ],
+            [
+              "el portátil",
+              "ноутбук",
+              "ім. ч. р.",
+              "/el poɾˈtatil/",
+              "Busco un portátil ligero que pese menos de un kilo."
+            ],
+            [
+              "durar",
+              "тримати (заряд), тривати",
+              "дієсл. (-ar)",
+              "/duˈɾaɾ/",
+              "Esta batería dura más que la de mi móvil viejo."
+            ],
+            [
+              "pesar",
+              "важити",
+              "дієсл. (-ar)",
+              "/peˈsaɾ/",
+              "El modelo gris pesa menos y cabe en cualquier mochila."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito un cargador de sesenta vatios compatible con mi portátil.",
+          "Мені потрібен зарядний пристрій на шістдесят ват, сумісний із моїм ноутбуком.",
+          "",
+          "/neθeˈsito uŋ kaɾɣaˈðoɾ ðe seˈsenta ˈβatjos kompaˈtiβle kom mi poɾˈtatil/"
+        ],
+        [
+          "Estos auriculares inalámbricos pesan menos y tienen mejor sonido.",
+          "Ці бездротові навушники важать менше і мають кращий звук.",
+          "",
+          "/ˈestos awɾikuˈlaɾes inalamˈbɾikos ˈpesan ˈmenos i ˈtjenem meˈxoɾ soˈniðo/"
+        ],
+        [
+          "¿La pantalla tiene protector incluido o tengo que comprarlo aparte?",
+          "Екран іде із захисним склом у комплекті чи мені треба купити його окремо?",
+          "",
+          "/la panˈtaʎa ˈtjene pɾotekˈtoɾ iŋkluˈiðo o ˈteŋɡo ke komˈpɾaɾlo aˈpaɾte/"
+        ],
+        [
+          "Guardo siempre la factura digital por si necesito usar la garantía de tres años.",
+          "Я завжди зберігаю електронну фактуру про всяк випадок, якщо знадобиться трирічна гарантія.",
+          "",
+          "/ˈɡwaɾðo ˈsjempɾe la fakˈtuɾa ðixiˈtal poɾ si neθeˈsito uˈsaɾ la ɡaɾanˈtia ðe ˈtɾes ˈaɲos/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У магазині електроніки біля Gran Vía в Мадриді",
+      "notes": [
+        "Данило загубив зарядний пристрій у поїзді й одночасно придивляється до нових бездротових навушників. Зверніть увагу на порівняння характеристик і питання про сумісність."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vendedor",
+          "target": "¡Hola, buenas tardes! ¿En qué te puedo ayudar hoy?",
+          "translation": "Привіт, добрий день! Чим можу тобі сьогодні допомогти?",
+          "note": "Звичне привітне звертання на <code>tú</code> у магазинах техніки Мадрида."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Buenas tardes. Necesito un cargador USB-C y también estoy mirando unos auriculares inalámbricos.",
+          "translation": "Добрий день. Мені потрібен зарядний пристрій USB-C, а ще я придивляюся до бездротових навушників.",
+          "note": "<code>estoy mirando</code> — «придивляюся / дивлюся»."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Perfecto. Este cargador rápido es compatible con casi todos los móviles y portátiles modernos.",
+          "translation": "Чудово. Цей швидкий зарядний пристрій сумісний майже з усіма сучасними телефонами й ноутбуками.",
+          "note": "<code>compatible con</code> — завжди з прийменником <code>con</code>."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¿Viene con cable incluido en la caja o se compra aparte?",
+          "translation": "Він іде з кабелем у комплекті в коробці чи кабель купується окремо?",
+          "note": "<code>¿Viene con … incluido?</code> — ключове питання про комплектацію."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Sí, trae un cable de dos metros incluido. Y en auriculares, estos dos modelos son los más vendidos.",
+          "translation": "Так, у комплекті є двометровий кабель. А щодо навушників, ось ці дві моделі продаються найкраще.",
+          "note": "<code>traer incluido</code> — розмовний синонім <code>venir con … incluido</code>."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¿Qué diferencia hay entre el modelo negro y el azul?",
+          "translation": "Яка різниця між чорною та синьою моделлю?",
+          "note": "Універсальне питання для порівняння двох товарів."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "El azul pesa menos y su batería dura más: unas treinta horas. Además, ambos tienen garantía de tres años.",
+          "translation": "Синій важить менше, і його батарея тримає довше: приблизно тридцять годин. До того ж обидва мають трирічну гарантію.",
+          "note": "<code>pesa menos</code> + <code>dura más</code> + <code>garantía de tres años</code>."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Genial, entonces me llevo el cargador y los auriculares azules. ¿Me envías el tique por correo?",
+          "translation": "Чудово, тоді я беру зарядний пристрій і сині навушники. Надішлеш мені чек на пошту?",
+          "note": "Електронний чек зручно зберігати для гарантії."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Єдиний стандарт USB-C і захист споживача в Іспанії",
+        "body": "В Іспанії, як і в усьому ЄС, стандарт <code>USB-C</code> став обов’язковим для нових смартфонів і малих гаджетів, а законна гарантія становить <strong>3 роки</strong>. Зберігайте електронний чек (<code>tique digital</code>) — паперовий часто вицвітає за кілька місяців!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el cargador",
+      "el adaptador",
+      "los auriculares",
+      "la pantalla",
+      "la batería",
+      "el cable",
+      "la garantía",
+      "compatible",
+      "inalámbrico",
+      "el portátil",
+      "durar",
+      "pesar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdona, ¿este adaptador es compatible ___ mi portátil?",
+        "solution": "con",
+        "accepted": [
+          "con"
+        ],
+        "hint": "Прикметник <code>compatible</code> завжди вимагає одного конкретного прийменника.",
+        "explanation": "Правильна зв’язка в іспанській мові — <code>ser compatible con algo</code>."
+      },
+      {
+        "prompt": "¿Este móvil viene con cable ___ en la caja?",
+        "solution": "incluido",
+        "accepted": [
+          "incluido"
+        ],
+        "hint": "Іменник <code>el cable</code> — чоловічого роду в однині.",
+        "explanation": "Прикметник узгоджується з <code>cable</code>: <code>con cable incluido</code>."
+      },
+      {
+        "prompt": "Prefiero este modelo porque la batería ___ más que la del otro. (durar)",
+        "solution": "dura",
+        "accepted": [
+          "dura"
+        ],
+        "hint": "3-тя особа однини від <code>durar</code> (підмет: <code>la batería</code>).",
+        "explanation": "<code>La batería dura más</code> — «батарея тримає довше»."
+      },
+      {
+        "prompt": "El portátil gris ___ menos y es más fácil de llevar en la mochila. (pesar)",
+        "solution": "pesa",
+        "accepted": [
+          "pesa"
+        ],
+        "hint": "3-тя особа однини від дієслова <code>pesar</code> («важити»).",
+        "explanation": "Для порівняння ваги використовуємо <code>pesa menos / pesa más</code>."
+      },
+      {
+        "prompt": "En España, todos los aparatos nuevos tienen una ___ de tres años.",
+        "solution": "garantía",
+        "accepted": [
+          "garantía",
+          "garantia"
+        ],
+        "hint": "Слово жіночого роду, що означає право на безкоштовний ремонт або заміну.",
+        "explanation": "<code>La garantía de tres años</code> — офіційна трирічна гарантія на електроніку в Іспанії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Чи сумісний цей зарядний пристрій із моїм телефоном?",
+        "solution": "¿Este cargador es compatible con mi móvil?",
+        "accepted": [
+          "¿Este cargador es compatible con mi móvil?",
+          "¿Es compatible este cargador con mi móvil?",
+          "¿Este cargador es compatible con mi teléfono?"
+        ],
+        "hint": "<code>cargador</code> + <code>es compatible con</code> + <code>mi móvil</code>.",
+        "explanation": "В Іспанії смартфон природно називають <code>el móvil</code>, а сумісність — <code>compatible con</code>."
+      },
+      {
+        "prompt": "Чи йде він із кабелем у комплекті?",
+        "solution": "¿Viene con cable incluido?",
+        "accepted": [
+          "¿Viene con cable incluido?",
+          "¿Viene con el cable incluido?",
+          "¿Trae cable incluido?"
+        ],
+        "hint": "Формула комплектації: <code>¿Viene con … incluido?</code>",
+        "explanation": "Це стандартне й дуже корисне питання в магазинах електроніки."
+      },
+      {
+        "prompt": "Ці навушники важать менше, а батарея тримає довше.",
+        "solution": "Estos auriculares pesan menos y la batería dura más.",
+        "accepted": [
+          "Estos auriculares pesan menos y la batería dura más.",
+          "Estos auriculares pesan menos y su batería dura más."
+        ],
+        "hint": "<code>auriculares</code> (мн.) → <code>pesan menos</code>; <code>la batería</code> → <code>dura más</code>.",
+        "explanation": "Порівняння характеристик через дієслова: <code>pesar menos</code> і <code>durar más</code>."
+      },
+      {
+        "prompt": "Чи має цей ноутбук трирічну гарантію?",
+        "solution": "¿Este portátil tiene garantía de tres años?",
+        "accepted": [
+          "¿Este portátil tiene garantía de tres años?",
+          "¿Tiene este portátil garantía de tres años?",
+          "¿Tiene garantía de tres años este portátil?"
+        ],
+        "hint": "<code>portátil</code> + <code>tiene garantía de tres años</code>.",
+        "explanation": "В Іспанії ноутбук — <code>el portátil</code>, а гарантія — <code>garantía de tres años</code>."
+      },
+      {
+        "prompt": "Яка різниця між цими двома екранами?",
+        "solution": "¿Qué diferencia hay entre estas dos pantallas?",
+        "accepted": [
+          "¿Qué diferencia hay entre estas dos pantallas?",
+          "¿Cuál es la diferencia entre estas dos pantallas?"
+        ],
+        "hint": "<code>¿Qué diferencia hay entre…?</code> + <code>estas dos pantallas</code>.",
+        "explanation": "<code>La pantalla</code> — жіночого роду, тому в множині <code>estas dos pantallas</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ключові питання в магазині техніки",
+      "items": [
+        {
+          "term": "¿Es compatible con…?",
+          "meaning": "Чи сумісний із…?"
+        },
+        {
+          "term": "¿Viene con cable incluido?",
+          "meaning": "Чи йде з кабелем у комплекті?"
+        },
+        {
+          "term": "¿Qué diferencia hay entre…?",
+          "meaning": "Яка різниця між…?"
+        },
+        {
+          "term": "dura más · pesa menos",
+          "meaning": "тримає довше · важить менше"
+        },
+        {
+          "term": "garantía de tres años",
+          "meaning": "трирічна гарантія (стандарт в Іспанії)"
+        }
+      ]
+    },
+    {
+      "title": "Пристрої та аксесуари (ES)",
+      "items": [
+        {
+          "term": "el cargador · el adaptador · el cable",
+          "meaning": "зарядний пристрій · адаптер · кабель"
+        },
+        {
+          "term": "los auriculares inalámbricos",
+          "meaning": "бездротові навушники"
+        },
+        {
+          "term": "la pantalla · la batería",
+          "meaning": "екран · батарея"
+        },
+        {
+          "term": "el móvil · el portátil",
+          "meaning": "смартфон · ноутбук"
+        },
+        {
+          "term": "comprarlo aparte",
+          "meaning": "купити окремо"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який прийменник потрібний у фразі «¿Este cargador es compatible ___ mi móvil?»?",
+      "options": [
+        "a",
+        "con",
+        "por",
+        "de"
+      ],
+      "answer": 1,
+      "why": "Прикметник <code>compatible</code> завжди поєднується з прийменником <code>con</code>."
+    },
+    {
+      "prompt": "Як правильно запитати, чи входить кабель у комплект коробки?",
+      "options": [
+        "¿Viene con cable incluido?",
+        "¿Tiene cable pesado?",
+        "¿Es cable garantía?",
+        "¿Dura cable incluido?"
+      ],
+      "answer": 0,
+      "why": "Природна іспанська конструкція для комплектації — <code>¿Viene con … incluido/a?</code>"
+    },
+    {
+      "prompt": "Що означає речення «Este modelo pesa menos y su batería dura más»?",
+      "options": [
+        "Ця модель коштує дорожче, а її екран менший.",
+        "Ця модель важить менше, а її батарея тримає довше.",
+        "Ця модель не має гарантії та кабелю.",
+        "Ця модель важча, ніж попередня."
+      ],
+      "answer": 1,
+      "why": "<code>pesar menos</code> = важити менше; <code>durar más</code> = тривати/тримати заряд довше."
+    },
+    {
+      "prompt": "Який стандартний термін офіційної гарантії на нову електроніку в Іспанії?",
+      "options": [
+        "Шість місяців",
+        "Один рік",
+        "Три роки",
+        "Лише тридцять днів"
+      ],
+      "answer": 2,
+      "why": "В Іспанії на нові електронні товари діє <code>garantía legal de tres años</code>."
+    },
+    {
+      "prompt": "Яке слово в Іспанії найчастіше використовують для слова «ноутбук»?",
+      "options": [
+        "la pantalla",
+        "el portátil",
+        "el enchufe",
+        "el tique"
+      ],
+      "answer": 1,
+      "why": "В Іспанії ноутбук називають <code>el portátil</code> (від <code>ordenador portátil</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Мадриді: обираємо гаджет у магазині техніки",
+    "prompt": "<p>Уявіть, що ви зайшли до магазину електроніки в Мадриді, щоб купити новий аксесуар або пристрій (наприклад, навушники, зарядний пристрій чи ноутбук). Напишіть короткий діалог із консультантом (6–8 реплік):</p><ol><li>Запитайте про сумісність із вашим пристроєм (<code>¿Es compatible con…?</code>) та комплектацію (<code>¿Viene con cable incluido?</code>).</li><li>Порівняйте дві моделі за допомогою щонайменше двох характеристик (<code>dura más, pesa menos, mejor pantalla</code>).</li><li>Уточніть про <code>garantía de tres años</code> і скажіть, який варіант обираєте.</li></ol>",
+    "criteria": [
+      "Правильно використано конструкції «¿Es compatible con…?» та «¿Viene con … incluido/a?».",
+      "Наведено щонайменше два порівняння моделей (dura más, pesa menos, más rápido тощо).",
+      "Природно вжито щонайменше п’ять слів уроку (cargador, adaptador, auriculares, pantalla, batería, garantía, portátil)."
+    ]
+  }
+}

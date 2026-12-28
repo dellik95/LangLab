@@ -1,0 +1,627 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 65,
+  "objectives": [
+    "Give crisp, concise status updates in a daily standup (<code>reunión diaria</code>) using <code>llevar + duration + gerundio</code> (ongoing work) and <code>acabar de + infinitivo</code> (just completed).",
+    "Use 12 high-frequency Spanish Agile terms confidently: <code>bloqueo, priorizar, desplegar, entregable, estar atascado en, ir con retraso</code>.",
+    "Discuss sprint priorities and constructive retrospective (<code>retrospectiva</code>) takeaways in natural Spanish without relying on Spanglish.",
+    "Navigate the collaborative tech-team culture of Barcelona's 22@ Poblenou innovation district."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "30-Second Status Updates: llevar + gerundio & acabar de + infinitivo",
+      "notes": [
+        "In Spanish tech teams, a good <code>reunión diaria</code> (daily standup) is brief and specific. To state how long you have been working on a task or waiting on something, use <code>llevar + time span + gerundio</code>: <code>Llevo dos horas revisando el código</code> ('I've been reviewing the code for two hours').",
+        "To report something you finished right before the call, use present-tense <code>acabar de + infinitivo</code>: <code>Acabo de desplegar los cambios</code> ('I've just deployed the changes'). It sounds much sharper than a wordy past tense.",
+        "Quick <code>gerundio</code> refresher: <code>-ar → -ando</code> (<code>priorizando, desplegando</code>), <code>-er / -ir → -iendo</code> (<code>corrigiendo, añadiendo</code>). Stem-changing <code>-ir</code> verbs shift <code>e → i</code> (<code>pedir → pidiendo, seguir → siguiendo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Standup Function",
+            "Forms (yo / nosotros)",
+            "IPA (es-ES)",
+            "Daily Standup Example"
+          ],
+          "rows": [
+            [
+              "llevar + time + gerundio",
+              "ongoing duration up to now",
+              "llevo / llevamos + -ando/-iendo",
+              "/ˈʎeβo/ · /ʎeˈβamos/",
+              "Llevo tres horas revisando el entregable."
+            ],
+            [
+              "llevar + time + sin + inf.",
+              "how long something has been missing",
+              "llevo / llevamos sin + inf.",
+              "/ˈʎeβo sin/",
+              "Llevamos dos días sin recibir acceso."
+            ],
+            [
+              "acabar de + infinitivo",
+              "just-completed task",
+              "acabo de / acabamos de + inf.",
+              "/aˈkaβo ðe/ · /akaˈβamos ðe/",
+              "Acabo de desplegar la versión en pruebas."
+            ],
+            [
+              "estar atascado/a en",
+              "being stuck on an issue",
+              "estoy atascado/a en",
+              "/esˈtoj atasˈkaðo en/",
+              "Estoy atascado en la integración de pagos."
+            ],
+            [
+              "ir con retraso",
+              "running behind schedule",
+              "voy / vamos con retraso",
+              "/ˈβoj kon reˈtɾaso/",
+              "Vamos con retraso en el módulo móvil."
+            ],
+            [
+              "tener un bloqueo",
+              "having a blocker",
+              "tengo / tenemos un bloqueo",
+              "/ˈtenɡo um bloˈkeo/",
+              "Tengo un bloqueo con los permisos de API."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Acabo de desplegar la última actualización en el entorno de pruebas.",
+          "I've just deployed the latest update to the staging environment.",
+          "",
+          "/aˈkaβo ðe ðespleˈɣaɾ la ˈultima aktwaliθaˈθjon en el enˈtoɾno ðe ˈpɾweβas/"
+        ],
+        [
+          "Llevo toda la mañana analizando el bloqueo del servicio de correo.",
+          "I've been analyzing the email service blocker all morning.",
+          "",
+          "/ˈʎeβo ˈtoða la maˈɲana analiˈθando el bloˈkeo ðel seɾˈβiθjo ðe koˈreo/"
+        ],
+        [
+          "Llevamos dos días esperando la aprobación del cliente para cerrar el entregable.",
+          "We've been waiting two days for client approval to close out the deliverable.",
+          "",
+          "/ʎeˈβamos ˈðos ˈðias espeˈɾando la apɾoβaˈθjon del kliˈente ˈpaɾa θeˈraɾ el entɾeˈɣaβle/"
+        ],
+        [
+          "Acabamos de priorizar las tareas críticas del sprint antes de la reunión diaria.",
+          "We've just prioritized the critical sprint tasks before the daily standup.",
+          "",
+          "/akaˈβamos ðe pɾjoɾiˈθaɾ las taˈɾeas ˈkɾitikas ðel esˈpɾint ˈantes ðe la rewˈnjon ˈdjaɾja/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Pair llevar With desde!",
+        "body": "Spanish uses <code>llevar + amount of time + gerundio</code> (<code>Llevo dos horas trabajando</code>), NEVER <code>*Llevo desde las nueve trabajando</code>. If you want to name the exact starting point, use <code>Estoy trabajando desde las nueve</code>. After <code>llevar</code>, always put a duration: <code>dos horas, tres días, una semana</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Keeping a Barcelona Agile team aligned with crisp daily standup updates.",
+        "altText": "Illustration for Spanish Agile standups and retrospectives lesson"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Standups, Sprint Planning & Retrospectives: Meeting Flow",
+      "notes": [
+        "A typical <code>reunión diaria</code> lasts 10–15 minutes and follows three beats: (1) completed work (<code>Ayer terminé… / Acabo de…</code>); (2) today's focus (<code>Hoy voy a centrarme en…</code>); and (3) blockers (<code>Estoy atascado/a en… / Necesito ayuda para desbloquear…</code>).",
+        "During sprint planning (<code>planificación del sprint</code>), the team aligns on scope and effort (<code>estimación</code>), deciding what to <code>priorizar</code> and what to defer (<code>posponer para el próximo sprint</code>) whenever the team <code>va con retraso</code>.",
+        "In a retrospective (<code>retrospectiva</code>), focus on processes rather than blaming teammates. Useful B1 frames: <code>Lo que ha funcionado bien es…</code> ('What worked well is…') and <code>De cara al próximo sprint, podríamos mejorar…</code> ('Looking ahead to the next sprint, we could improve…')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Agile Ceremony",
+            "Key Phrase (ES)",
+            "English Equivalent (EN)"
+          ],
+          "rows": [
+            [
+              "Standup — progress",
+              "Acabo de cerrar la tarea y paso a revisar las pruebas.",
+              "I've just closed the task and I'm moving on to review tests."
+            ],
+            [
+              "Standup — blocker",
+              "Estoy atascado en este punto; ¿lo vemos luego cinco minutos?",
+              "I'm stuck on this point; can we look at it for five minutes afterward?"
+            ],
+            [
+              "Planning",
+              "Si vamos con retraso, conviene priorizar el entregable clave.",
+              "If we're behind schedule, we should prioritize the key deliverable."
+            ],
+            [
+              "Retrospective (+)",
+              "Lo que mejor ha funcionado ha sido la comunicación diaria.",
+              "What worked best was our daily communication."
+            ],
+            [
+              "Retrospective (Δ)",
+              "Para el próximo sprint debemos afinar mejor las estimaciones.",
+              "For the next sprint we should refine our estimates more accurately."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si vamos con retraso, propongo priorizar el entregable del viernes y posponer los ajustes menores.",
+          "If we're running behind schedule, I propose prioritizing Friday's deliverable and postponing minor tweaks.",
+          "",
+          "/si ˈβamos kon reˈtɾaso pɾoˈponɡo pɾjoɾiˈθaɾ el entɾeˈɣaβle ðel ˈβjeɾnes i pospoˈneɾ los aˈxustes meˈnoɾes/"
+        ],
+        [
+          "¿Alguien puede echarme una mano después de la reunión diaria para desbloquear el despliegue?",
+          "Can someone give me a hand after the daily standup to unblock the deployment?",
+          "",
+          "/ˈalɣjem ˈpweðe eˈtʃaɾme ˈuna ˈmano ðesˈpwes de la rewˈnjon ˈdjaɾja ˈpaɾa ðesβlokeˈaɾ el desˈpljeɣe/"
+        ],
+        [
+          "En la retrospectiva acordamos limitar las reuniones para proteger el tiempo de foco.",
+          "In the retrospective we agreed to cap meetings to protect deep-focus time.",
+          "",
+          "/en la retɾospekˈtiβa akoɾˈðamos limiˈtaɾ las rewˈnjones ˈpaɾa pɾoteˈxeɾ el ˈtjempo ðe ˈfoko/"
+        ],
+        [
+          "Nuestra estimación inicial era optimista; por eso el sprint ha sido más ajustado.",
+          "Our initial estimate was optimistic; that's why the sprint felt tighter.",
+          "",
+          "/ˈnwestɾa estimaˈθjon iniˈθjal ˈeɾa optiˈmista | poɾ ˈeso el esˈpɾint ˈa ˈsiðo ˈmas axusˈtaðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Keep Standups Snappy With «¿Lo vemos luego?»",
+        "body": "Spanish tech teams love two friendly phrases that keep a <code>reunión diaria</code> from dragging on: <code>¿Lo vemos luego?</code> ('Shall we look at it together afterward?') and <code>¿Me puedes echar una mano?</code> ('Can you give me a hand?')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Core Terms for Spanish Agile Teams",
+      "notes": [
+        "Alongside shared international terms like <code>sprint</code> and <code>backlog</code>, Spanish teams rely heavily on natural native verbs and nouns such as <code>desplegar, bloqueo, entregable, reunión diaria</code>.",
+        "Pay attention to the European Spanish <code>/θ/</code> in <code>priorizar</code> and <code>estimación</code>, and the soft intervocalic <code>/ð/</code> in <code>atascado</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la reunión diaria",
+              "daily standup meeting",
+              "noun phrase (f.)",
+              "/la rewˈnjon ˈdjaɾja/",
+              "La reunión diaria empieza a las nueve y media."
+            ],
+            [
+              "el bloqueo",
+              "blocker, impediment",
+              "noun (m.)",
+              "/el bloˈkeo/",
+              "Hoy no tengo ningún bloqueo en mis tareas."
+            ],
+            [
+              "priorizar",
+              "to prioritize",
+              "verb (-ar)",
+              "/pɾjoɾiˈθaɾ/",
+              "Debemos priorizar la seguridad antes del lanzamiento."
+            ],
+            [
+              "desplegar",
+              "to deploy",
+              "verb (-ar)",
+              "/despleˈɣaɾ/",
+              "Vamos a desplegar la nueva función esta tarde."
+            ],
+            [
+              "el entregable",
+              "deliverable",
+              "noun (m.)",
+              "/el entɾeˈɣaβle/",
+              "El entregable estará listo antes del jueves."
+            ],
+            [
+              "estar atascado/a en",
+              "to be stuck on",
+              "verb phrase",
+              "/esˈtaɾ atasˈkaðo en/",
+              "Estoy atascada en una consulta de base de datos."
+            ],
+            [
+              "ir con retraso",
+              "to be behind schedule",
+              "verb phrase",
+              "/ˈiɾ kon reˈtɾaso/",
+              "Vamos con retraso porque cambió el alcance."
+            ],
+            [
+              "la retrospectiva",
+              "sprint retrospective",
+              "noun (f.)",
+              "/la retɾospekˈtiβa/",
+              "En la retrospectiva proponemos mejoras concretas."
+            ],
+            [
+              "desbloquear",
+              "to unblock",
+              "verb (-ar)",
+              "/desβlokeˈaɾ/",
+              "Necesitamos desbloquear este ticket hoy mismo."
+            ],
+            [
+              "la estimación",
+              "estimate (time / effort)",
+              "noun (f.)",
+              "/la estimaˈθjon/",
+              "La estimación de esta historia es de tres puntos."
+            ],
+            [
+              "el entorno de pruebas",
+              "staging / test environment",
+              "noun phrase (m.)",
+              "/el enˈtoɾno ðe ˈpɾweβas/",
+              "Todo funciona bien en el entorno de pruebas."
+            ],
+            [
+              "echar una mano",
+              "to give a hand, help out",
+              "verb phrase",
+              "/eˈtʃaɾ ˈuna ˈmano/",
+              "¿Puedes echarme una mano con la migración?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El entregable ya está validado en el entorno de pruebas y listo para producción.",
+          "The deliverable is already validated in staging and ready for production.",
+          "",
+          "/el entɾeˈɣaβle ˈʝa esˈta βaliˈðaðo en el enˈtoɾno ðe ˈpɾweβas i ˈlisto ˈpaɾa pɾoðukˈθjon/"
+        ],
+        [
+          "Estoy atascada en los permisos de red; ¿puedes echarme una mano diez minutos?",
+          "I'm stuck on network permissions; can you give me a hand for ten minutes?",
+          "",
+          "/esˈtoj atasˈkaða en los peɾˈmisos de ˈreð | ˈpweðes eˈtʃaɾme ˈuna ˈmano ˈðjeθ miˈnutos/"
+        ],
+        [
+          "Tras desbloquear la incidencia, podremos desplegar sin retraso mañana por la mañana.",
+          "Once we unblock the issue, we'll be able to deploy without delay tomorrow morning.",
+          "",
+          "/ˈtɾas desβlokeˈaɾ la inθiˈðenθja poˈðɾemos despleˈɣaɾ sin reˈtɾaso maˈɲana poɾ la maˈɲana/"
+        ],
+        [
+          "En la planificación del sprint ajustamos la estimación para evitar ir con retraso.",
+          "During sprint planning we adjusted the estimate to avoid falling behind schedule.",
+          "",
+          "/en la planifikaˈθjon del esˈpɾint axusˈtamos la estimaˈθjon ˈpaɾa eβiˈtaɾ ˈiɾ kon reˈtɾaso/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Use desplegar Instead of Spanglish «deployar»",
+        "body": "While developers sometimes say <code>deployar</code> casually, polished workplace Spanish, documentation, and stakeholder updates always prefer the clean verb <code>desplegar</code> (noun: <code>el despliegue</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Daily Standup at a Product Team in Barcelona's 22@ District",
+      "notes": [
+        "Marta (Scrum Master), Javi (developer), and Olena (QA engineer) run a crisp morning <code>reunión diaria</code> at their Barcelona office. Listen for <code>acabar de</code>, <code>llevar + gerundio</code>, and blocker phrasing."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Buenos días! Empezamos la reunión diaria. Javi, ¿cómo va el entregable del panel de facturación?",
+          "translation": "Good morning! Let's start the daily standup. Javi, how is the billing dashboard deliverable coming along?",
+          "note": "Natural standup opener: <code>reunión diaria</code> + <code>entregable</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Hola a todos. Acabo de desplegar los últimos cambios en el entorno de pruebas y los tests automáticos han pasado.",
+          "translation": "Hi everyone. I've just deployed the latest changes to staging and the automated tests passed.",
+          "note": "<code>Acabo de desplegar</code> for a just-completed action."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Genial! ¿Tienes algún bloqueo para hoy?",
+          "translation": "Awesome! Do you have any blockers for today?",
+          "note": "Direct check-in about a <code>bloqueo</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Sí, llevo casi dos horas atascado en la exportación a PDF porque falta una clave del proveedor. Me preocupa ir con retraso.",
+          "translation": "Yes, I've been stuck for almost two hours on the PDF export because a vendor key is missing. I'm worried about falling behind schedule.",
+          "note": "<code>llevar + duration</code> + <code>atascado en</code> + <code>ir con retraso</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Yo te puedo echar una mano justo después de la llamada. Llevo toda la semana probando esa integración y tengo las credenciales de pruebas.",
+          "translation": "I can give you a hand right after the call. I've been testing that integration all week and I have the test credentials.",
+          "note": "<code>echar una mano</code> + <code>llevo toda la semana probando</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfecto, así lo desbloqueamos hoy mismo. Olena, ¿qué vamos a priorizar en tus pruebas antes de la retrospectiva del viernes?",
+          "translation": "Perfect, that way we unblock it today. Olena, what are we prioritizing in your testing before Friday's retrospective?",
+          "note": "<code>desbloquear</code> + <code>priorizar</code> + <code>retrospectiva</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Hoy voy a validar el flujo de pago completo; además, en la retrospectiva quiero comentar cómo mejorar nuestras estimaciones.",
+          "translation": "Today I'll validate the full payment flow; plus, in the retrospective I want to discuss how to improve our estimates.",
+          "note": "Today's focus + a constructive topic for the <code>retrospectiva</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Barcelona's 22@ Tech District",
+        "body": "Barcelona's <code>22@</code> district in Poblenou (a transformed industrial neighborhood) is one of Europe's liveliest startup and R&D hubs. Office culture is warm and informal: teammates routinely use <code>tú</code> (<code>tuteo</code>) even with senior leads, and morning standups often kick off around 9:30–10:00 AM right after a quick <code>café con leche</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la reunión diaria",
+      "el bloqueo",
+      "priorizar",
+      "desplegar",
+      "el entregable",
+      "estar atascado/a en",
+      "ir con retraso",
+      "la retrospectiva",
+      "desbloquear",
+      "la estimación",
+      "llevar + gerundio",
+      "acabar de + infinitivo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Ahora mismo ___ la nueva versión en el entorno de pruebas. (yo, acabar de + desplegar)",
+        "solution": "acabo de desplegar",
+        "accepted": [
+          "acabo de desplegar"
+        ],
+        "hint": "Use present-tense 1st-person <code>acabar de + infinitivo</code>.",
+        "explanation": "<code>Acabo de desplegar</code> expresses an action completed moments ago."
+      },
+      {
+        "prompt": "Llevo toda la mañana ___ el bloqueo del servicio de pagos. (investigar — gerundio)",
+        "solution": "investigando",
+        "accepted": [
+          "investigando"
+        ],
+        "hint": "Regular <code>-ar</code> verbs form the <code>gerundio</code> with <code>-ando</code>.",
+        "explanation": "The structure <code>llevar + time span + gerundio</code> requires <code>investigando</code>."
+      },
+      {
+        "prompt": "Hoy ___ en la configuración del calendario y necesito ayuda. (yo, estar atascado)",
+        "solution": "estoy atascado",
+        "accepted": [
+          "estoy atascado",
+          "estoy atascada"
+        ],
+        "hint": "Standup phrase for being stuck: <code>estar atascado/a en</code>.",
+        "explanation": "<code>Estoy atascado/a en</code> is the natural way to flag a blocker."
+      },
+      {
+        "prompt": "Por un cambio de última hora, el equipo ___ en este sprint. (ir con retraso — presente)",
+        "solution": "va con retraso",
+        "accepted": [
+          "va con retraso"
+        ],
+        "hint": "<code>el equipo</code> takes the 3rd-person singular of <code>ir</code>.",
+        "explanation": "<code>El equipo va con retraso</code> means 'the team is running behind schedule'."
+      },
+      {
+        "prompt": "Antes de cerrar la planificación, debemos ___ los entregables más críticos. (verb: 'to prioritize')",
+        "solution": "priorizar",
+        "accepted": [
+          "priorizar"
+        ],
+        "hint": "Infinitive after <code>debemos</code> (ends in <code>-zar</code>).",
+        "explanation": "<code>Priorizar</code> is the core verb for ordering sprint scope."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I've just deployed the changes to the test environment.",
+        "solution": "Acabo de desplegar los cambios en el entorno de pruebas.",
+        "accepted": [
+          "Acabo de desplegar los cambios en el entorno de pruebas."
+        ],
+        "hint": "<code>acabar de desplegar</code> + <code>en el entorno de pruebas</code>.",
+        "explanation": "<code>Acabo de + infinitivo</code> naturally expresses a just-completed action."
+      },
+      {
+        "prompt": "We have been working on this deliverable for two days.",
+        "solution": "Llevamos dos días trabajando en este entregable.",
+        "accepted": [
+          "Llevamos dos días trabajando en este entregable."
+        ],
+        "hint": "<code>llevar + duration + gerundio</code> + <code>en este entregable</code>.",
+        "explanation": "<code>Llevamos dos días trabajando</code> conveys ongoing duration up to the present."
+      },
+      {
+        "prompt": "I have a blocker and I am stuck on the integration.",
+        "solution": "Tengo un bloqueo y estoy atascado en la integración.",
+        "accepted": [
+          "Tengo un bloqueo y estoy atascado en la integración.",
+          "Tengo un bloqueo y estoy atascada en la integración."
+        ],
+        "hint": "<code>tener un bloqueo</code> + <code>estar atascado/a en</code>.",
+        "explanation": "Clear and natural way to raise an impediment in a <code>reunión diaria</code>."
+      },
+      {
+        "prompt": "If we are behind schedule, we have to prioritize the main tasks.",
+        "solution": "Si vamos con retraso, hay que priorizar las tareas principales.",
+        "accepted": [
+          "Si vamos con retraso, hay que priorizar las tareas principales.",
+          "Si vamos con retraso, debemos priorizar las tareas principales.",
+          "Si vamos con retraso, necesitamos priorizar las tareas principales."
+        ],
+        "hint": "<code>ir con retraso</code> + <code>priorizar</code>.",
+        "explanation": "Classic sprint-planning sentence to protect the release timeline."
+      },
+      {
+        "prompt": "In the retrospective we want to improve our estimates.",
+        "solution": "En la retrospectiva queremos mejorar nuestras estimaciones.",
+        "accepted": [
+          "En la retrospectiva queremos mejorar nuestras estimaciones."
+        ],
+        "hint": "<code>en la retrospectiva</code> + <code>mejorar nuestras estimaciones</code>.",
+        "explanation": "Constructive sprint wrap-up focused on process improvement."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Daily Standup (reunión diaria) Formulas",
+      "items": [
+        {
+          "term": "acabar de + infinitivo",
+          "meaning": "to have just done something (Acabo de desplegar)"
+        },
+        {
+          "term": "llevar + time + gerundio",
+          "meaning": "to have been doing something for X time (Llevo dos horas revisando)"
+        },
+        {
+          "term": "estar atascado/a en",
+          "meaning": "to be stuck on a task or bug"
+        },
+        {
+          "term": "ir con retraso",
+          "meaning": "to run behind schedule"
+        },
+        {
+          "term": "echar una mano / desbloquear",
+          "meaning": "to give a hand / to unblock a task"
+        }
+      ]
+    },
+    {
+      "title": "Core Sprint & Retrospective Vocabulary",
+      "items": [
+        {
+          "term": "la reunión diaria / la retrospectiva",
+          "meaning": "daily standup / sprint retrospective"
+        },
+        {
+          "term": "el bloqueo",
+          "meaning": "blocker, impediment"
+        },
+        {
+          "term": "priorizar",
+          "meaning": "to prioritize"
+        },
+        {
+          "term": "desplegar / el entorno de pruebas",
+          "meaning": "to deploy / staging environment"
+        },
+        {
+          "term": "el entregable / la estimación",
+          "meaning": "deliverable / effort estimate"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence CORRECTLY says that you have been working on a task for three hours?",
+      "options": [
+        "Llevo desde tres horas trabajando en la tarea.",
+        "Llevo tres horas trabajando en la tarea.",
+        "Acabo tres horas trabajando en la tarea.",
+        "Llevo tres horas trabajar en la tarea."
+      ],
+      "answer": 1,
+      "why": "Use <code>llevar + duration + gerundio</code> without <code>desde</code>: <code>Llevo tres horas trabajando</code>."
+    },
+    {
+      "prompt": "How do you most naturally say 'I have just deployed the update' in a standup?",
+      "options": [
+        "Acabo de desplegar la actualización.",
+        "Acabo desplegando la actualización.",
+        "Llevo de desplegar la actualización.",
+        "Voy a desplegar la actualización ayer."
+      ],
+      "answer": 0,
+      "why": "A just-finished action uses <code>acabar de + infinitivo</code>: <code>Acabo de desplegar</code>."
+    },
+    {
+      "prompt": "What does «ir con retraso» mean during a sprint?",
+      "options": [
+        "To finish ahead of schedule",
+        "To run behind schedule",
+        "To cancel the project altogether",
+        "To kick off a new retrospective"
+      ],
+      "answer": 1,
+      "why": "<code>Ir con retraso</code> means 'to be running behind schedule'."
+    },
+    {
+      "prompt": "Choose the clearest, most idiomatic way to flag a blocker in a standup:",
+      "options": [
+        "Estoy atascado en la integración de pagos; ¿lo vemos luego?",
+        "Estoy desplegado en la integración de pagos.",
+        "Tengo un entregable con retraso ayer.",
+        "Acabo de bloquear toda la reunión."
+      ],
+      "answer": 0,
+      "why": "<code>Estar atascado/a en</code> followed by <code>¿lo vemos luego?</code> flags the blocker without derailing the standup."
+    },
+    {
+      "prompt": "Which Spanish noun refers to a concrete milestone or artifact delivered at the end of a sprint?",
+      "options": [
+        "el bloqueo",
+        "el entregable",
+        "la retrospectiva",
+        "el retraso"
+      ],
+      "answer": 1,
+      "why": "<code>El entregable</code> is the agreed output (feature, build, or document) handed over at the end of a phase."
+    }
+  ],
+  "mission": {
+    "title": "My Barcelona Daily Standup Update",
+    "prompt": "<p>Prepare a crisp spoken or written update (6–8 sentences) for a morning <code>reunión diaria</code> at a Barcelona product team:</p><ol><li><strong>Just completed:</strong> share 1–2 recent wins using <code>acabar de + infinitivo</code> (for example, <code>desplegar</code> or finishing an <code>entregable</code>).</li><li><strong>In progress & blocker:</strong> state how long you've been on your current task with <code>llevar + time + gerundio</code>, flag one <code>bloqueo</code> with <code>estar atascado/a en</code>, and ask someone to <code>echar una mano</code>.</li><li><strong>Priority & retro idea:</strong> suggest what to <code>priorizar</code> to avoid <code>ir con retraso</code>, and add one short idea for the <code>retrospectiva</code>.</li></ol>",
+    "criteria": [
+      "Accurately uses both acabar de + infinitivo and llevar + duration + gerundio (without desde).",
+      "Incorporates at least 5 lesson terms (reunión diaria, bloqueo, priorizar, desplegar, entregable, estar atascado en, ir con retraso).",
+      "Keeps the update concise, well-structured, and constructive for teammates."
+    ]
+  }
+}

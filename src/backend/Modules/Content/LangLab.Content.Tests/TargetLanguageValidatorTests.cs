@@ -1,6 +1,6 @@
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Content.Application.Languages;
+using LangLab.Content.Application.Features.Curriculum.Languages;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Constants;
 using Xunit;

@@ -1,0 +1,644 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Report unexpected travel disruptions calmly and clearly—cancelled or delayed flights, train breakdowns, and missing bags (<code>vuelo cancelado</code>, <code>retraso</code>, <code>equipaje perdido</code>, <code>avería</code>, <code>mostrador</code>).",
+    "Use polite yet firm Spanish complaint formulas (<code>Quisiera poner una reclamación</code>, <code>Se ha perdido mi maleta</code>, <code>¿Sería posible cambiar la reserva?</code>).",
+    "Protect your passenger and consumer rights in Spain: ask for a <code>reembolso</code>, <code>indemnización</code>, <code>justificante</code> for your <code>seguro de viaje</code>, and an official <code>hoja de reclamaciones</code>.",
+    "Navigate Málaga airport and Costa del Sol hotels smoothly while keeping a courteous <code>usted</code> register."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Spanish Travel-Complaint Formulas: Accidental 'se', Pretérito Perfecto & 'Quisiera…'",
+      "notes": [
+        "When travel goes sideways at a Spanish airport or train station (cancelled flight, delayed AVE train, missing suitcase), report what just happened using <strong>Pretérito Perfecto</strong> or <strong>accidental <code>se</code></strong>: <code>Mi vuelo ha sido cancelado</code> ('My flight has been cancelled'), <code>Se ha perdido mi maleta</code> ('My suitcase got lost'), <code>El tren ha sufrido una avería y lleva dos horas de retraso</code> ('The train broke down and is two hours late').",
+        "To sound both courteous and unmistakably firm at the desk (<code>mostrador</code>), open requests with <strong><code>Quisiera…</code></strong> ('I would like…'), <strong><code>¿Podría…?</code></strong> ('Could you…?'), or <strong><code>¿Sería posible…?</code></strong> ('Would it be possible…?'): <code>Quisiera poner una reclamación</code>, <code>¿Sería posible cambiar la reserva para el próximo vuelo?</code>.",
+        "Keep three travel-money terms clearly separated: <strong><code>reembolso</code></strong> = a refund of money you paid for the ticket/hotel; <strong><code>indemnización</code></strong> = extra statutory compensation for a major <code>retraso</code> or cancellation (up to €250–€600 in the EU!); <strong><code>seguro de viaje</code></strong> = travel insurance, for which you should always request written proof (<code>justificante</code> / <code>comprobante</code>).",
+        "Always hold onto your <code>tarjeta de embarque</code> (boarding pass) and <code>comprobante</code> (baggage claim tag)—airline desks require both to open a lost-luggage report (<code>parte de equipaje perdido</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Travel Situation",
+            "Polite Yet Firm Formula (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Cancelled flight",
+              "Mi vuelo ha sido cancelado; quisiera cambiar la reserva.",
+              "My flight has been cancelled; I'd like to rebook."
+            ],
+            [
+              "Delay / breakdown",
+              "El tren tiene un retraso de tres horas por una avería.",
+              "The train is three hours delayed due to a breakdown."
+            ],
+            [
+              "Lost luggage",
+              "Se ha perdido mi maleta; aquí tiene el comprobante.",
+              "My suitcase got lost; here is the claim tag."
+            ],
+            [
+              "Refund / compensation",
+              "Quisiera solicitar el reembolso y la indemnización.",
+              "I'd like to request a refund and compensation."
+            ],
+            [
+              "Insurance proof",
+              "¿Podría darme un justificante para mi seguro de viaje?",
+              "Could you give me written proof for my travel insurance?"
+            ],
+            [
+              "Official complaint",
+              "Quisiera poner una reclamación. Déme la hoja de reclamaciones.",
+              "I'd like to file a complaint. Please give me the complaint form."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, se ha perdido mi maleta facturada en el vuelo a Málaga; aquí tiene mi tarjeta de embarque y el comprobante.",
+          "Excuse me, my checked suitcase got lost on the flight to Málaga; here is my boarding pass and baggage tag.",
+          "",
+          "/peɾˈðone se ˈa peɾˈðiðo mi maˈleta faktuˈɾaða en el ˈβwelo a ˈmalaɣa aˈki ˈtjene mi taɾˈxeta ðe emˈbaɾke i el kompɾoˈβante/"
+        ],
+        [
+          "Por este vuelo cancelado, necesito cambiar la reserva o solicitar el reembolso completo.",
+          "Because of this cancelled flight, I need to change my booking or request a full refund.",
+          "",
+          "/poɾ ˈeste ˈβwelo kanθeˈlaðo neθeˈsito kamˈbjaɾ la reˈseɾβa o soliθiˈtaɾ el reemˈbolso komˈpleto/"
+        ],
+        [
+          "¿Sería posible conseguir un justificante del retraso para enviarlo a mi seguro de viaje?",
+          "Would it be possible to get written confirmation of the delay to send to my travel insurance?",
+          "",
+          "/seˈɾia poˈsiβle konseˈɣiɾ uŋ xustifiˈkante ðel reˈtɾaso ˈpaɾa emˈbjaɾlo a mi seˈɣuɾo ðe ˈβjaxe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why 'Quisiera…' Works Better Than 'Quiero…'",
+        "body": "While <code>Quiero poner una reclamación</code> is grammatically fine, softening it to <code>Quisiera…</code> ('I would like…') or <code>Me gustaría…</code> sounds poised and lowers tension immediately at airline and hotel desks."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "Málaga: handling airline counters and hotel desks calmly and effectively.",
+        "altText": "Customer service desk interaction in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Consumer Rights in Spain: 'La hoja de reclamaciones' & EU Passenger Compensation",
+      "notes": [
+        "Spain gives consumers a remarkably strong legal tool: <strong><code>la hoja de reclamaciones</code></strong> (official complaint form). By law, every hotel, restaurant, shop, airline desk, and car-rental agency in Spain <strong>must</strong> hand it over upon request—refusing is a fineable offense!",
+        "The form comes in triplicate: one copy stays with the business, one stays with you, and one goes to the regional consumer protection office (<code>Oficina de Consumo</code>). Often, simply asking calmly for <code>la hoja de reclamaciones</code> motivates a manager to solve your issue on the spot!",
+        "When flying in Spain and the EU, <strong>EU261</strong> rules protect you: if you experience a <code>vuelo cancelado</code> or a <code>retraso</code> over 3 hours within the airline's control, you are entitled not only to a <code>reembolso</code> or rebooking (<code>cambiar la reserva</code>), but also meals, hotel accommodation, and cash compensation (<code>indemnización</code>).",
+        "Spain's high-speed <strong>Renfe AVE</strong> trains also carry strict punctuality guarantees: delays caused by a breakdown (<code>avería</code>) of 60–90+ minutes trigger automatic 50%–100% refunds."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Protection Tool (ES)",
+            "When to Use It",
+            "Key Sentence"
+          ],
+          "rows": [
+            [
+              "la hoja de reclamaciones",
+              "A hotel/business refuses to fix a clear problem",
+              "Si no hay solución, quisiera la hoja de reclamaciones."
+            ],
+            [
+              "el parte de equipaje perdido",
+              "Your checked bag fails to appear on the belt",
+              "Necesito abrir un parte de equipaje perdido en el mostrador."
+            ],
+            [
+              "el justificante de retraso",
+              "You need proof of delay for insurance/work",
+              "¿Me puede sellar un justificante del retraso?"
+            ],
+            [
+              "la indemnización (UE)",
+              "Flight cancelled or delayed 3+ hours",
+              "Tengo derecho a una indemnización y a un hotel esta noche."
+            ],
+            [
+              "el seguro de viaje",
+              "Claiming emergency clothes or toiletries",
+              "Guardo los recibos para mi seguro de viaje."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si no nos cambian la habitación esta noche, voy a poner una reclamación oficial.",
+          "If they don't change our room tonight, I am going to file an official complaint.",
+          "",
+          "/si no nos ˈkambjan la aβitaˈθjon ˈesta ˈnotʃe ˈβoj a poˈneɾ ˈuna reklaˈmaθjon ofiˈθjal/"
+        ],
+        [
+          "La aerolínea nos pagó el hotel y tramitamos la indemnización por el retraso de cuatro horas.",
+          "The airline paid for our hotel and we filed for compensation for the four-hour delay.",
+          "",
+          "/la aeɾoˈlinea nos paˈɣo el oˈtel i tɾamiˈtamos la indemniθaˈθjon poɾ el reˈtɾaso ðe ˈkwatɾo ˈoɾas/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Málaga–Costa del Sol Airport & María Zambrano Station",
+        "body": "Málaga is Andalusia's sunny gateway, with a bustling international airport (<code>AGP</code>) and high-speed AVE trains (<code>María Zambrano</code> station—just 2.5 hours to Madrid). In peak summer season, mastering <code>mostrador</code>, <code>equipaje perdido</code>, and <code>retraso</code> saves huge stress!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Travel Mishap & Consumer Complaint Essentials",
+      "notes": [
+        "Learn 15 indispensable words for Spanish airports, train stations, hotels, and consumer rights.",
+        "Pay close attention to the verb <code>facturar</code> (to check in luggage) and the noun <code>la indemnización</code> (financial compensation)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el vuelo cancelado",
+              "cancelled flight",
+              "noun (m.)",
+              "/ˈβwelo kanθeˈlaðo/",
+              "Por el vuelo cancelado perdimos la conexión."
+            ],
+            [
+              "el retraso",
+              "delay",
+              "noun (m.)",
+              "/reˈtɾaso/",
+              "El tren AVE llega con una hora de retraso."
+            ],
+            [
+              "el equipaje perdido",
+              "lost luggage",
+              "noun (m.)",
+              "/ekiˈpaxe peɾˈðiðo/",
+              "Fui al mostrador de equipaje perdido."
+            ],
+            [
+              "el mostrador",
+              "desk, counter",
+              "noun (m.)",
+              "/mostɾaˈðoɾ/",
+              "Pregunte en el mostrador de la aerolínea."
+            ],
+            [
+              "la hoja de reclamaciones",
+              "official complaint form",
+              "noun (f.)",
+              "/ˈoxa ðe reklaˈmaθjones/",
+              "Por favor, déme la hoja de reclamaciones."
+            ],
+            [
+              "el reembolso",
+              "refund",
+              "noun (m.)",
+              "/reemˈbolso/",
+              "Quisiera solicitar el reembolso del billete."
+            ],
+            [
+              "cambiar la reserva",
+              "to change a booking / rebook",
+              "phrase",
+              "/kamˈbjaɾ la reˈseɾβa/",
+              "¿Podemos cambiar la reserva sin coste adicional?"
+            ],
+            [
+              "el seguro de viaje",
+              "travel insurance",
+              "noun (m.)",
+              "/seˈɣuɾo ðe ˈβjaxe/",
+              "Mi seguro de viaje cubre el equipaje perdido."
+            ],
+            [
+              "la indemnización",
+              "compensation (financial)",
+              "noun (f.)",
+              "/indemniθaˈθjon/",
+              "Tenemos derecho a una indemnización por el retraso."
+            ],
+            [
+              "el comprobante",
+              "receipt, claim tag, proof",
+              "noun (m.)",
+              "/kompɾoˈβante/",
+              "Guarde el comprobante del equipaje facturado."
+            ],
+            [
+              "la tarjeta de embarque",
+              "boarding pass",
+              "noun (f.)",
+              "/taɾˈxeta ðe emˈbaɾke/",
+              "Aquí tiene mi tarjeta de embarque y mi pasaporte."
+            ],
+            [
+              "poner una reclamación",
+              "to file a complaint",
+              "phrase",
+              "/poˈneɾ ˈuna reklaˈmaθjon/",
+              "Quisiera poner una reclamación por escrito."
+            ],
+            [
+              "facturar (el equipaje)",
+              "to check in (luggage)",
+              "verb (-ar)",
+              "/faktuˈɾaɾ/",
+              "Facturé una maleta grande esta mañana."
+            ],
+            [
+              "la avería",
+              "breakdown, technical fault",
+              "noun (f.)",
+              "/aβeˈɾia/",
+              "Hubo una avería técnica en el tren a Málaga."
+            ],
+            [
+              "el justificante",
+              "written confirmation / official proof",
+              "noun (m.)",
+              "/xustifiˈkante/",
+              "Necesito un justificante oficial del retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Don't Confuse 'reembolso' and 'indemnización'!",
+        "body": "<code>El reembolso</code> returns the money you originally paid for an unused service (ticket, hotel). <code>La indemnización</code> is extra compensation for inconvenience or damage (for instance, €250 for a long EU flight delay)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At Málaga Airport — Cancelled Flight, Lost Suitcase & Passenger Rights",
+      "notes": [
+        "Olena arrived in Málaga for a conference after a technical breakdown cancelled her first flight, causing a four-hour delay—and now her checked suitcase is missing. Watch her handle the airline desk politely yet firmly."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Buenas tardes. Perdone, vengo del mostrador de información: mi primer vuelo fue cancelado por una avería y he llegado a Málaga con cuatro horas de retraso.",
+          "translation": "Good afternoon. Excuse me, I'm coming from the information desk: my first flight was cancelled due to a technical fault and I arrived in Málaga four hours late.",
+          "note": "<code>mostrador</code> + <code>vuelo cancelado</code> + <code>avería</code> + <code>retraso</code>."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Lo siento muchísimo, señora. ¿En qué puedo ayudarla ahora?",
+          "translation": "I'm terribly sorry, madam. How can I help you right now?",
+          "note": "Polite <code>usted</code> register (<code>ayudarla</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Además, se ha perdido mi maleta. Facturé una maleta azul esta mañana y no ha salido en la cinta.",
+          "translation": "On top of that, my suitcase got lost. I checked a blue suitcase this morning and it didn't come out on the carousel.",
+          "note": "Accidental <code>se</code> in Perfecto: <code>se ha perdido mi maleta</code> + <code>facturé</code>."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Entiendo perfectamente. ¿Podría enseñarme su tarjeta de embarque y el comprobante del equipaje facturado?",
+          "translation": "I completely understand. Could you show me your boarding pass and your checked-baggage claim tag?",
+          "note": "<code>tarjeta de embarque</code> + <code>comprobante</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, aquí los tiene. También perdí mi tren a Marbella, así que necesito cambiar la reserva o solicitar un reembolso.",
+          "translation": "Yes, here they are. I also missed my train to Marbella, so I need to change my booking or request a refund.",
+          "note": "<code>cambiar la reserva</code> + <code>solicitar un reembolso</code>."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Ahora mismo abrimos el parte de equipaje perdido. Su maleta llega esta noche en el último vuelo y la enviamos directamente a su hotel.",
+          "translation": "We'll open the lost-luggage report right away. Your suitcase arrives tonight on the last flight and we'll deliver it straight to your hotel.",
+          "note": "<code>parte de equipaje perdido</code> — Property Irregularity Report (PIR)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Muchas gracias. ¿Sería posible que me diera un justificante por escrito del vuelo cancelado y del retraso? Lo necesito para mi seguro de viaje y para pedir la indemnización.",
+          "translation": "Thank you very much. Would it be possible to give me written confirmation of the cancelled flight and delay? I need it for my travel insurance and to claim compensation.",
+          "note": "<code>justificante</code> + <code>seguro de viaje</code> + <code>indemnización</code>."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Por supuesto, aquí tiene el justificante sellado y la web para tramitar su indemnización europea.",
+          "translation": "Of course, here is the stamped confirmation and the website to process your EU compensation.",
+          "note": "<code>sellado</code> = stamped."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perfecto. Y si la maleta no llega esta noche, quisiera poner una reclamación mañana con la hoja de reclamaciones.",
+          "translation": "Perfect. And if the suitcase doesn't arrive tonight, I'd like to file a complaint tomorrow using the official complaint form.",
+          "note": "Calm, assertive phrasing: <code>quisiera poner una reclamación</code> + <code>hoja de reclamaciones</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Málaga & the Costa del Sol",
+        "body": "Málaga is Andalusia's sun-drenched jewel, the birthplace of Pablo Picasso, and one of Spain's busiest travel hubs. The commuter train <code>Cercanías C1</code> whisks travelers from the airport straight to downtown Málaga in just 12 minutes."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el vuelo cancelado",
+      "el retraso",
+      "el equipaje perdido",
+      "el mostrador",
+      "la hoja de reclamaciones",
+      "el reembolso",
+      "cambiar la reserva",
+      "el seguro de viaje",
+      "la indemnización",
+      "el comprobante",
+      "la tarjeta de embarque",
+      "poner una reclamación"
+    ],
+    "gaps": [
+      {
+        "prompt": "Por culpa de una avería técnica tenemos un ___ y debemos esperar hasta mañana. (cancelled flight)",
+        "solution": "vuelo cancelado",
+        "accepted": [
+          "vuelo cancelado"
+        ],
+        "hint": "Two words meaning 'cancelled flight'.",
+        "explanation": "<code>un vuelo cancelado</code> = a cancelled flight."
+      },
+      {
+        "prompt": "El tren AVE a Málaga llega hoy con dos horas de ___. (delay)",
+        "solution": "retraso",
+        "accepted": [
+          "retraso"
+        ],
+        "hint": "Masculine noun meaning 'delay'.",
+        "explanation": "A transport delay in Spanish is <code>el retraso</code>."
+      },
+      {
+        "prompt": "Si el hotel no resuelve el error del precio, voy a pedir la ___. (official complaint form)",
+        "solution": "hoja de reclamaciones",
+        "accepted": [
+          "hoja de reclamaciones"
+        ],
+        "hint": "Spain's mandatory consumer complaint form (three words).",
+        "explanation": "<code>la hoja de reclamaciones</code> is the legally required complaint form in Spain."
+      },
+      {
+        "prompt": "Como cancelaron el tren, he pedido el ___ completo del billete. (refund)",
+        "solution": "reembolso",
+        "accepted": [
+          "reembolso"
+        ],
+        "hint": "Masculine noun meaning 'refund'.",
+        "explanation": "A refund in Spanish is <code>el reembolso</code>."
+      },
+      {
+        "prompt": "Necesito un justificante oficial del retraso para enviarlo a mi ___. (travel insurance)",
+        "solution": "seguro de viaje",
+        "accepted": [
+          "seguro de viaje"
+        ],
+        "hint": "Three words meaning 'travel insurance'.",
+        "explanation": "Travel insurance in Spanish is <code>el seguro de viaje</code>."
+      },
+      {
+        "prompt": "Por una cancelación de última hora en Europa, tengo derecho a una ___. (financial compensation)",
+        "solution": "indemnización",
+        "accepted": [
+          "indemnización"
+        ],
+        "hint": "Feminine noun for financial compensation (don't forget the tilde on <code>ó</code>!).",
+        "explanation": "Financial compensation is <code>la indemnización</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I would like to file an official complaint.",
+        "solution": "Quisiera poner una reclamación oficial.",
+        "accepted": [
+          "Quisiera poner una reclamación oficial.",
+          "Quisiera poner una reclamación.",
+          "Me gustaría poner una reclamación oficial."
+        ],
+        "hint": "Polite <code>Quisiera</code> + <code>poner una reclamación</code>.",
+        "explanation": "<code>Quisiera poner una reclamación oficial.</code>"
+      },
+      {
+        "prompt": "My suitcase got lost on the flight to Málaga.",
+        "solution": "Se ha perdido mi maleta en el vuelo a Málaga.",
+        "accepted": [
+          "Se ha perdido mi maleta en el vuelo a Málaga.",
+          "Mi maleta se ha perdido en el vuelo a Málaga."
+        ],
+        "hint": "Accidental <code>se</code> in Pretérito Perfecto: <code>Se ha perdido mi maleta</code>.",
+        "explanation": "<code>Se ha perdido mi maleta en el vuelo a Málaga.</code>"
+      },
+      {
+        "prompt": "My flight has been cancelled and I need to change the booking.",
+        "solution": "Mi vuelo ha sido cancelado y necesito cambiar la reserva.",
+        "accepted": [
+          "Mi vuelo ha sido cancelado y necesito cambiar la reserva.",
+          "Han cancelado mi vuelo y necesito cambiar la reserva."
+        ],
+        "hint": "<code>ha sido cancelado</code> + <code>cambiar la reserva</code>.",
+        "explanation": "<code>Mi vuelo ha sido cancelado y necesito cambiar la reserva.</code>"
+      },
+      {
+        "prompt": "Here is my boarding pass and the receipt at the counter.",
+        "solution": "Aquí tiene mi tarjeta de embarque y el comprobante en el mostrador.",
+        "accepted": [
+          "Aquí tiene mi tarjeta de embarque y el comprobante en el mostrador.",
+          "Aquí tiene mi tarjeta de embarque y mi comprobante en el mostrador."
+        ],
+        "hint": "<code>tarjeta de embarque</code> + <code>comprobante</code> + <code>mostrador</code>.",
+        "explanation": "<code>Aquí tiene mi tarjeta de embarque y el comprobante en el mostrador.</code>"
+      },
+      {
+        "prompt": "Could you give me written proof of the delay for my travel insurance?",
+        "solution": "¿Podría darme un justificante del retraso para mi seguro de viaje?",
+        "accepted": [
+          "¿Podría darme un justificante del retraso para mi seguro de viaje?",
+          "¿Me podría dar un justificante del retraso para mi seguro de viaje?"
+        ],
+        "hint": "<code>¿Podría darme…?</code> + <code>justificante del retraso</code> + <code>seguro de viaje</code>.",
+        "explanation": "<code>¿Podría darme un justificante del retraso para mi seguro de viaje?</code>"
+      },
+      {
+        "prompt": "I want to ask for the official complaint form and request a refund.",
+        "solution": "Quiero pedir la hoja de reclamaciones y solicitar un reembolso.",
+        "accepted": [
+          "Quiero pedir la hoja de reclamaciones y solicitar un reembolso.",
+          "Quisiera pedir la hoja de reclamaciones y solicitar un reembolso."
+        ],
+        "hint": "<code>pedir la hoja de reclamaciones</code> + <code>solicitar un reembolso</code>.",
+        "explanation": "<code>Quiero pedir la hoja de reclamaciones y solicitar un reembolso.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Airport & Train Mishaps",
+      "items": [
+        {
+          "term": "el vuelo cancelado · el retraso · la avería",
+          "meaning": "cancelled flight · delay · technical breakdown"
+        },
+        {
+          "term": "el equipaje perdido · facturar",
+          "meaning": "lost luggage · to check in luggage"
+        },
+        {
+          "term": "el mostrador · la tarjeta de embarque",
+          "meaning": "desk / counter · boarding pass"
+        },
+        {
+          "term": "el comprobante · el justificante",
+          "meaning": "receipt / claim tag · written confirmation"
+        },
+        {
+          "term": "Se ha perdido mi maleta.",
+          "meaning": "My suitcase got lost (accidental se)."
+        },
+        {
+          "term": "cambiar la reserva",
+          "meaning": "to change a reservation / rebook"
+        }
+      ]
+    },
+    {
+      "title": "Complaints, Refunds & Consumer Rights",
+      "items": [
+        {
+          "term": "la hoja de reclamaciones",
+          "meaning": "official consumer complaint form (mandatory in Spain)"
+        },
+        {
+          "term": "Quisiera poner una reclamación.",
+          "meaning": "I would like to file a complaint (polite yet firm)."
+        },
+        {
+          "term": "el reembolso",
+          "meaning": "refund of what you paid"
+        },
+        {
+          "term": "la indemnización",
+          "meaning": "extra financial compensation (e.g., EU261)"
+        },
+        {
+          "term": "el seguro de viaje",
+          "meaning": "travel insurance"
+        },
+        {
+          "term": "¿Sería posible…? / ¿Podría…?",
+          "meaning": "Would it be possible…? / Could you…?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "A hotel in Málaga refuses to fix a serious booking error. What do you have the legal right to request?",
+      "options": [
+        "la tarjeta sanitaria",
+        "un cuarto de kilo",
+        "la cita previa",
+        "la hoja de reclamaciones"
+      ],
+      "answer": 3,
+      "why": "By Spanish law, every business must hand over an official <code>hoja de reclamaciones</code> when requested."
+    },
+    {
+      "prompt": "What does 'Quisiera cambiar la reserva o solicitar un reembolso' mean?",
+      "options": [
+        "I want to check in my bag and go through security.",
+        "I would like to change my booking or request a refund.",
+        "I want to buy travel insurance.",
+        "I want to order room-service breakfast."
+      ],
+      "answer": 1,
+      "why": "<code>cambiar la reserva</code> = change the booking; <code>solicitar un reembolso</code> = request a refund."
+    },
+    {
+      "prompt": "How do you naturally and grammatically say 'My suitcase got lost' at an airline counter?",
+      "options": [
+        "Perdí mi maleta a propósito.",
+        "Se ha perdido mi maleta.",
+        "Mi maleta es perdida mañana.",
+        "Se perdió mi maleta ahora mismo mañana."
+      ],
+      "answer": 1,
+      "why": "For a recent mishap, Spanish uses accidental <code>se</code> + Pretérito Perfecto: <code>Se ha perdido mi maleta.</code>"
+    },
+    {
+      "prompt": "What is the difference between <code>el reembolso</code> and <code>la indemnización</code>?",
+      "options": [
+        "They are exact synonyms for a baggage tag.",
+        "Reembolso refunds the ticket price; indemnización is extra financial compensation for a delay or cancellation.",
+        "Reembolso means a train breakdown; indemnización means a boarding pass.",
+        "Only police issue a reembolso, while hotels issue an indemnización."
+      ],
+      "answer": 1,
+      "why": "<code>reembolso</code> returns what you paid, whereas <code>indemnización</code> compensates you for the disruption or long delay."
+    },
+    {
+      "prompt": "Which two documents will an airport agent at the <code>mostrador</code> ask for to trace lost checked luggage?",
+      "options": [
+        "la tarjeta de embarque y el comprobante del equipaje",
+        "el currículum y el sueldo",
+        "la receta médica y el delantal",
+        "la audioguía y el mapa"
+      ],
+      "answer": 0,
+      "why": "Filing a <code>parte de equipaje perdido</code> requires your boarding pass (<code>tarjeta de embarque</code>) and baggage tag (<code>comprobante</code>)."
+    },
+    {
+      "prompt": "Why does a passenger ask for <code>un justificante del retraso</code> at the desk?",
+      "options": [
+        "To enter the airport lounge for free.",
+        "To get official written proof of the delay for their travel insurance (seguro de viaje) or employer.",
+        "To check an extra suitcase.",
+        "To switch to a window seat."
+      ],
+      "answer": 1,
+      "why": "<code>El justificante</code> provides written confirmation of a delay or cancellation for your <code>seguro de viaje</code> or work."
+    }
+  ],
+  "mission": {
+    "title": "Formal Airline or Hotel Complaint in Málaga",
+    "prompt": "<p>Imagine arriving in Málaga after a frustrating travel mishap. Write a short desk monologue or written complaint (7–9 sentences) in a polite yet firm <code>usted</code> register:</p><ol><li><strong>Report the disruption (3–4 sentences):</strong> explain what happened using <code>Pretérito Perfecto / Indefinido</code> and at least 3 key terms (<code>vuelo cancelado</code>, <code>retraso</code>, <code>avería</code>, <code>Se ha perdido mi maleta</code>, <code>facturar</code>, <code>comprobante</code>, <code>tarjeta de embarque</code>).</li><li><strong>State your requests & rights (4–5 sentences):</strong> make concrete requests with <code>Quisiera…</code> / <code>¿Sería posible…?</code> / <code>¿Podría…?</code>, covering <code>cambiar la reserva</code>, <code>reembolso</code> or <code>indemnización</code>, asking for a <code>justificante</code> for your <code>seguro de viaje</code>, and mentioning <code>hoja de reclamaciones</code> if unresolved.</li></ol>",
+    "criteria": [
+      "Clearly reports a travel disruption (vuelo cancelado / retraso / avería / Se ha perdido mi maleta) with accurate past tenses.",
+      "Uses at least 6 lesson terms (mostrador, equipaje perdido, comprobante, tarjeta de embarque, cambiar la reserva, reembolso, indemnización, seguro de viaje, justificante, hoja de reclamaciones).",
+      "Maintains a polite yet firm tone (Quisiera poner una reclamación, ¿Podría…?, ¿Sería posible…?, usted register).",
+      "Accurately distinguishes refund (reembolso) and/or compensation (indemnización) and requests written proof."
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 using System.Text.Json;
-using LangLab.Ai.Application.Abstractions;
+using System.Text.Json.Nodes;
+using LangLab.Ai.Application.Common.Abstractions;
 
 namespace LangLab.Ai.Infrastructure.AgentFramework;
 
@@ -106,7 +107,14 @@ public static class StructuredOutputParser
                 detailCategory: "schema_mismatch");
         }
 
-        var expectedKinds = AzureStructuredOutputSchema<TOutput>.ExpectedPropertyKinds;
+        if (typeof(TOutput) == typeof(JsonElement) ||
+            typeof(TOutput) == typeof(JsonNode) ||
+            typeof(TOutput) == typeof(JsonObject))
+        {
+            return;
+        }
+
+        var expectedKinds = StructuredOutputSchema<TOutput>.ExpectedPropertyKinds;
         if (expectedKinds.Count == 0)
         {
             return;

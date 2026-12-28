@@ -17,11 +17,22 @@ const pageTitles: Readonly<Record<string, string>> = {
   '/auth/login': 'auth.loginTitle', '/auth/register': 'auth.registerTitle',
   '/auth/verify-email': 'seo.verify', '/auth/forgot-password': 'seo.reset', '/auth/reset-password': 'seo.reset',
   '/legal/privacy': 'nav.privacy', '/legal/terms': 'nav.terms',
-  '/app': 'nav.dashboard', '/app/profile': 'nav.profile', '/app/onboarding': 'seo.onboarding',
+  '/app': 'nav.dashboard', '/app/courses': 'nav.courses', '/app/lessons': 'nav.courses',
+  '/app/profile': 'nav.profile', '/app/onboarding': 'seo.onboarding',
   '/app/vocabulary': 'nav.vocabulary', '/app/progress': 'nav.progress', '/app/practice': 'nav.practice',
-  '/app/ai-tutor': 'nav.aiTutor', '/app/grammar': 'nav.grammar', '/app/learning-path': 'nav.learningPath',
+  '/app/practice/mistakes': 'ux.mistakesPageTitle',
+  '/app/ai-tutor': 'nav.aiTutor', '/app/ai/translator': 'ai.plainTranslatorTitle',
+  '/app/ai/roleplay': 'ai.roleplayTitle', '/app/ai/writing': 'ai.writingTitle',
+  '/app/ai/speaking': 'ai.speakingTitle', '/app/ai/generator': 'ai.genTitle',
+  '/app/ai/study-plan': 'nav.aiStudyPlan',
+  '/app/grammar': 'nav.grammar', '/app/learning-path': 'nav.learningPath',
+  '/app/achievements': 'achievements.title', '/app/community': 'nav.community', '/app/teams': 'nav.teams',
   '/admin': 'nav.adminConsole', '/admin/ai': 'nav.adminAi', '/admin/courses': 'nav.adminCourses',
-  '/admin/users': 'nav.adminUsers', '/admin/roles': 'nav.adminRoles', '/admin/settings': 'nav.adminSettings',
+  '/admin/courses/ai-studio': 'nav.adminAiCourseStudio',
+  '/admin/exercises': 'nav.adminExercises', '/admin/media': 'nav.adminMedia',
+  '/admin/content-ops': 'nav.adminContentOps', '/admin/users': 'nav.adminUsers',
+  '/admin/roles': 'nav.adminRoles', '/admin/analytics': 'nav.adminAnalytics',
+  '/admin/settings': 'nav.adminSettings', '/admin/system': 'nav.adminSystemOps',
 };
 
 @Service()
@@ -52,8 +63,11 @@ export class SeoMetaService {
       const path = this.path();
       const demo = this.demo();
       const language = demo && path === '/learn/' + encodeURIComponent(demo.slug) ? demo.language : null;
-      const key = pageTitles[path] ?? pageTitles[path.split('/').slice(0, 3).join('/')]
-        ?? pageTitles['/' + path.split('/')[1]] ?? 'seo.title';
+      const key = pageTitles[path]
+        ?? pageTitles[path.split('/').slice(0, 4).join('/')]
+        ?? pageTitles[path.split('/').slice(0, 3).join('/')]
+        ?? pageTitles['/' + path.split('/')[1]]
+        ?? 'seo.title';
       const heading = language ? this.i18n.translate('seo.learn', { language }) : this.i18n.translate(key);
       this.apply({
         title: heading + ' — LangLab', canonicalPath: path,

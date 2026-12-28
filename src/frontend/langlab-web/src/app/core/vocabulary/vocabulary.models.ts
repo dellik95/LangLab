@@ -100,6 +100,7 @@ export interface UserWordDto {
   readonly isDue: boolean;
   readonly isMastered: boolean;
   readonly createdAtUtc: string;
+  readonly deckIds?: readonly string[];
 }
 
 export interface DictionarySummaryDto {
@@ -127,6 +128,56 @@ export interface SaveUserWordRequest {
   readonly partOfSpeech?: string | null;
   readonly sourceType?: WordSourceTypeValue;
   readonly sourceId?: string | null;
+  readonly deckId?: string | null;
+}
+
+export type VocabularyDeckColor = 'primary' | 'warm' | 'sky' | 'success' | 'rose' | 'violet';
+
+export interface VocabularyDeckDto {
+  readonly id: string;
+  readonly targetLanguage: string;
+  readonly title: string;
+  readonly description: string;
+  readonly icon: string;
+  readonly color: VocabularyDeckColor;
+  readonly isPinned: boolean;
+  readonly wordCount: number;
+  readonly dueCount: number;
+  readonly masteredCount: number;
+  readonly masteryPercent: number;
+  readonly previewWords: readonly string[];
+  readonly updatedAtUtc: string;
+}
+
+export interface VocabularyDecksResponseDto {
+  readonly targetLanguage: string;
+  readonly totalWordsCount: number;
+  readonly unassignedWordsCount: number;
+  readonly decks: readonly VocabularyDeckDto[];
+}
+
+export interface CreateVocabularyDeckRequest {
+  readonly title: string;
+  readonly description?: string | null;
+  readonly icon?: string | null;
+  readonly color?: VocabularyDeckColor | null;
+  readonly targetLanguage?: string | null;
+  readonly wordIds?: readonly string[] | null;
+  readonly fromTopic?: string | null;
+}
+
+export interface UpdateVocabularyDeckRequest {
+  readonly title?: string | null;
+  readonly description?: string | null;
+  readonly icon?: string | null;
+  readonly color?: VocabularyDeckColor | null;
+  readonly isPinned?: boolean | null;
+}
+
+export interface AutoOrganizeDecksResponseDto {
+  readonly createdDecksCount: number;
+  readonly assignedWordsCount: number;
+  readonly decks: readonly VocabularyDeckDto[];
 }
 
 export interface PatchUserWordRequest {

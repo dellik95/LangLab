@@ -7,6 +7,7 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
 import {
   UiAlert,
   UiBadge,
+  UiButton,
   UiCard,
   UiIcon,
   UiPageHeader,
@@ -18,7 +19,7 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
 
 @Component({
   selector: 'll-admin-analytics-page',
-  imports: [DecimalPipe, TranslatePipe, UiAlert, UiBadge, UiCard, UiIcon, UiPageHeader, UiSelect, UiStateBox],
+  imports: [DecimalPipe, TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiSelect, UiStateBox],
   template: `
     <section class="space-y-6 pb-10">
       <ll-page-header [title]="'nav.adminAnalytics' | t" [subtitle]="'admin.analyticsSubtitle' | t">
@@ -51,14 +52,26 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
               [ariaLabel]="'admin.courseTargetLanguage' | t"
             />
           </div>
+
+          <ll-button variant="secondary" size="sm" (clicked)="analyticsResource.reload()">
+            <ll-icon name="refresh" [size]="14" />
+            {{ 'common.refresh' | t }}
+          </ll-button>
         </div>
       </ll-page-header>
 
       @if (analyticsResource.isLoading()) {
         <ll-state-box kind="loading" [title]="'common.loading' | t" />
+      } @else if (analyticsResource.error()) {
+        <ll-state-box
+          kind="error"
+          [title]="'common.errorGeneric' | t"
+          [actionLabel]="'common.retry' | t"
+          (action)="analyticsResource.reload()"
+        />
       } @else if (analytics(); as data) {
         <!-- KPI Grid with % Deltas -->
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           @for (kpi of data.kpis; track kpi.key) {
             <ll-card padding="md">
               <div class="space-y-1.5">
@@ -67,8 +80,8 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                     {{ ('admin.kpi_' + kpi.key) | t }}
                   </span>
                   @if (kpi.deltaPercent !== null) {
-                    <ll-badge [tone]="kpi.deltaPercent >= 0 ? 'success' : 'danger'">
-                      {{ kpi.deltaPercent >= 0 ? '+' : '' }}{{ kpi.deltaPercent }}%
+                    <ll-badge [tone]="kpi.deltaPercent > 0 ? 'success' : kpi.deltaPercent < 0 ? 'danger' : 'neutral'">
+                      {{ kpi.deltaPercent > 0 ? '+' : '' }}{{ kpi.deltaPercent }}%
                     </ll-badge>
                   }
                 </div>
@@ -254,7 +267,7 @@ import { AdminAnalyticsApiService } from './admin-analytics-api.service';
                             <td class="py-2 pr-3">{{ a.requests }}</td>
                             <td class="py-2 pr-3">{{ a.totalTokens | number : undefined : formatLocale() }}</td>
                             <td class="py-2 pr-3">\${{ a.estimatedCostUsd | number : '1.4-4' : formatLocale() }}</td>
-                            <td class="py-2">{{ a.averageLatencyMs }} ms</td>
+                            <td class="py-2">{{ roundLatency(a.averageLatencyMs) | number : undefined : formatLocale() }} {{ 'admin.msUnit' | t }}</td>
                           </tr>
                         }
                       </tbody>
@@ -288,9 +301,13 @@ export class AdminAnalyticsPage {
   protected readonly analytics = computed(() => this.analyticsResource.value() ?? null);
 
   protected readonly languageSelectOptions = computed<readonly UiSelectOption[]>(() => [
-    { value: 'all', label: 'All languages' },
+    { value: 'all', label: this.i18n.translate('catalog.allLanguages') },
     ...this.languages.languages().map((l) => ({ value: l.code, label: `${l.nativeName} (${l.code})` })),
   ]);
+
+  protected roundLatency(value: number): number {
+    return Math.round(value);
+  }
 
   protected readonly recentSeries = computed(() => {
     const all = this.analytics()?.dailySeries ?? [];

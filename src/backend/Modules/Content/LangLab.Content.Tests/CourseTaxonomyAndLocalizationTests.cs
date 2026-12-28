@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.Content.Application.Taxonomy;
+using LangLab.Content.Application.Features.Curriculum.Taxonomy;
 using LangLab.Content.Domain.Taxonomy;
 using Xunit;
 

@@ -1,0 +1,661 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Ввічливо повідомляти про побутові проблеми в номері на рівні A1: <code>No funciona el aire acondicionado</code>, <code>No hay agua caliente</code>, <code>Falta una toalla</code>.",
+    "Правильно узгоджувати в однині та множині дієслова <code>funcionar</code> (<code>no funciona / no funcionan</code>) і <code>faltar</code> (<code>falta / faltan</code>).",
+    "Просити заміну номера, пізній виїзд (<code>salir más tarde</code>) або камеру схову для валіз (<code>guardar las maletas</code>) через ввічливе <code>¿Puede…? / ¿Podemos…?</code>.",
+    "Перевіряти й оплачувати рахунок готелю (<code>la factura</code>) при виїзді."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Як повідомити про проблему в номері: NO FUNCIONA/N, FALTA/N і ввічливе ¿PUEDE…?",
+      "notes": [
+        "Щоб спокійно й результативно вирішити будь-яку проблему в готелі на рівні A1, достатньо трьох надпростих конструкцій у теперішньому часі.",
+        "1) <code>No funciona + однина</code> / <code>No funcionan + множина</code> («Не працює / Не працюють»): <code>No funciona el aire acondicionado</code>, <code>No funciona la ducha</code>, <code>No funcionan las luces</code>.",
+        "2) <code>Falta + однина</code> / <code>Faltan + множина</code> («Не вистачає / Бракує»): <code>Falta una toalla en el baño</code>, <code>Faltan dos almohadas</code>.",
+        "3) <code>No hay + незлічуваний іменник</code> («Немає»): <code>No hay agua caliente</code>, <code>No hay wifi</code>, <code>Hay mucho ruido</code>. А прохання про допомогу завжди починаємо ввічливо: <code>Perdone, tengo un problema en mi habitación. ¿Puede…?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула A1",
+            "Однина / Множина",
+            "Приклад у готелі (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "No funciona…",
+              "однина",
+              "No funciona el aire acondicionado.",
+              "Не працює кондиціонер."
+            ],
+            [
+              "No funcionan…",
+              "множина",
+              "No funcionan las luces del baño.",
+              "Не працюють лампи у ванній."
+            ],
+            [
+              "Falta…",
+              "однина",
+              "Falta una toalla limpia.",
+              "Бракує чистого рушника."
+            ],
+            [
+              "Faltan…",
+              "множина",
+              "Faltan dos almohadas.",
+              "Бракує двох подушок."
+            ],
+            [
+              "No hay… / Hay mucho…",
+              "незмінна форма",
+              "No hay agua caliente en la ducha.",
+              "Немає гарячої води в душі."
+            ],
+            [
+              "¿Puede / ¿Podemos + inf.?",
+              "ввічливе прохання",
+              "¿Podemos salir más tarde mañana?",
+              "Чи можемо ми виїхати пізніше завтра?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, tengo un problema: no funciona el aire acondicionado.",
+          "Перепрошую, у мене проблема: не працює кондиціонер.",
+          "",
+          "/peɾˈðone | ˈteŋɡo um pɾoˈβlema | ˈno funˈθjona el ˈajɾe akondiθjoˈnaðo/"
+        ],
+        [
+          "En nuestra habitación falta una toalla y no hay agua caliente.",
+          "У нашому номері бракує одного рушника і немає гарячої води.",
+          "",
+          "/en ˈnwestɾa aβitaˈθjon ˈfalta ˈuna toˈaʎa i ˈno ˈaj ˈaɣwa kaˈljente/"
+        ],
+        [
+          "Hay mucho ruido en la calle, ¿podemos cambiar de habitación?",
+          "На вулиці дуже шумно, чи можемо ми змінити номер?",
+          "",
+          "/ˈaj ˈmutʃo ˈrwiðo en la ˈkaʎe | poˈðemos kamˈbjaɾ ðe aβitaˈθjon/"
+        ],
+        [
+          "¿Pueden guardar nuestras maletas hasta las cinco? Queremos pagar la factura ahora.",
+          "Чи можете ви зберегти наші валізи до п’ятої? Ми хочемо оплатити рахунок зараз.",
+          "",
+          "/ˈpweðen ɣwaɾˈðaɾ ˈnwestɾas maˈletas ˈasta las ˈθiŋko | keˈɾemos paˈɣaɾ la fakˈtuɾa aˈoɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з «el agua caliente» та «el problema»!",
+        "body": "1) <code>agua</code> — слово жіночого роду, але в однині з наголошеним <code>a-</code> бере артикль <code>el</code> для милозвучності: <code>el agua caliente</code> (але прикметник жіночий — <code>agua fría</code>!).<br>2) <code>el problema</code> — завжди ЧОЛОВІЧОГО роду: <code>un problema</code> (ніколи <code>una problema</code>)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "На рецепції готелю в Аліканте: ввічливо вирішуємо побутові дрібниці та оформлюємо виїзд.",
+        "altText": "Ілюстрація до уроку про вирішення проблем у номері та виїзд у готелі Аліканте"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Ідеальний виїзд із готелю в Аліканте: пізній чек-аут, багаж і рахунок",
+      "notes": [
+        "В іспанських готелях персонал дуже доброзичливо реагує на ввічливе звертання. Починайте з <code>Perdone / Disculpe</code> («Перепрошую»), коротко назвіть факт (<code>No funciona la luz</code>, <code>Falta una almohada</code>) і додайте <code>por favor</code>.",
+        "Якщо вам заважає шум із вулиці (<code>hay mucho ruido</code>) або поломка серйозна, спокійно запитайте: <code>¿Podemos cambiar de habitación?</code> («Чи можемо ми змінити номер?»).",
+        "У день виїзду часто потрібні три послуги: 1) пізній виїзд — <code>¿Podemos salir más tarde, a la una?</code>; 2) камера схову після чек-ауту — <code>¿Pueden guardar las maletas hasta la tarde?</code> (в Іспанії це майже завжди безкоштовно!); 3) оплата — <code>Quiero pagar la factura, por favor</code>.",
+        "Перш ніж платити, перевірте <code>la factura</code> (рахунок / інвойс): в Іспанії у курортних готелях інколи додають мінібар або сніданок окремим рядком, тож фраза <code>¿Todo está correcto en la factura?</code> завжди доречна."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація в готелі",
+            "Ввічлива фраза A1 (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Зламався прилад",
+              "Perdone, no funciona el aire acondicionado.",
+              "Перепрошую, не працює кондиціонер."
+            ],
+            [
+              "Чогось бракує",
+              "Falta una toalla en el baño, por favor.",
+              "Бракує одного рушника у ванній, будь ласка."
+            ],
+            [
+              "Пізній виїзд",
+              "¿Podemos salir más tarde hoy?",
+              "Чи можемо ми виїхати пізніше сьогодні?"
+            ],
+            [
+              "Зберігання багажу",
+              "¿Pueden guardar nuestras maletas aquí?",
+              "Чи можете ви зберегти наші валізи тут?"
+            ],
+            [
+              "Оплата при виїзді",
+              "Quiero pagar la factura con tarjeta.",
+              "Я хочу оплатити рахунок карткою."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La luz de la mesa no funciona y la ducha no tiene agua caliente.",
+          "Настільна лампа не працює, і в душі немає гарячої води.",
+          "",
+          "/la ˈluθ ðe la ˈmesa ˈno funˈθjona i la ˈdutʃa ˈno ˈtjene ˈaɣwa kaˈljente/"
+        ],
+        [
+          "¿Puede traer otra almohada a la habitación 302?",
+          "Чи можете ви принести ще одну подушку в номер 302?",
+          "",
+          "/ˈpweðe tɾaˈeɾ ˈotɾa almoˈaða a la aβitaˈθjon tɾesˈθjentos ˈðos/"
+        ],
+        [
+          "Aquí tiene la llave. Necesito la factura, por favor.",
+          "Ось ключ. Мені потрібен рахунок, будь ласка.",
+          "",
+          "/aˈki ˈtjene la ˈʎaβe | neθeˈsito la fakˈtuɾa poɾ faˈβoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«La cuenta» vs «La factura»",
+        "body": "У ресторані й барі просимо <code>la cuenta</code> (рахунок за їжу), а в готелі (особливо коли потрібен офіційний чек із деталями проживання) найчастіше кажуть <code>la factura</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 рятівних слів для проблем у номері та виїзду",
+      "notes": [
+        "Вивчіть ці 15 слів із правильними артиклями — вони миттєво знімуть будь-який стрес у готелі.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>funcionar</code>, <code>aire acondicionado</code> та на кінцевий <code>/θ/</code> у слові <code>la luz</code> (/la ˈluθ/, множина: <code>las luces</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el problema",
+              "проблема (ч. р.!)",
+              "ім. (ч. р.)",
+              "/el pɾoˈβlema/",
+              "Tengo un problema en mi habitación."
+            ],
+            [
+              "funcionar",
+              "працювати (про техніку)",
+              "дієсл. (-ar)",
+              "/funθjoˈnaɾ/",
+              "El wifi no funciona hoy."
+            ],
+            [
+              "el aire acondicionado",
+              "кондиціонер",
+              "ім. (ч. р.)",
+              "/el ˈajɾe akondiθjoˈnaðo/",
+              "No funciona el aire acondicionado."
+            ],
+            [
+              "el agua caliente",
+              "гаряча вода",
+              "ім. (ж. р.)",
+              "/el ˈaɣwa kaˈljente/",
+              "No hay agua caliente en el baño."
+            ],
+            [
+              "la ducha",
+              "душ",
+              "ім. (ж. р.)",
+              "/la ˈdutʃa/",
+              "La ducha no funciona bien."
+            ],
+            [
+              "la toalla",
+              "рушник",
+              "ім. (ж. р.)",
+              "/la toˈaʎa/",
+              "Falta una toalla limpia."
+            ],
+            [
+              "la almohada",
+              "подушка",
+              "ім. (ж. р.)",
+              "/la almoˈaða/",
+              "Necesito otra almohada, por favor."
+            ],
+            [
+              "la luz",
+              "світло, лампа",
+              "ім. (ж. р.)",
+              "/la ˈluθ/",
+              "No funciona la luz del baño."
+            ],
+            [
+              "el ruido",
+              "шум",
+              "ім. (ч. р.)",
+              "/el ˈrwiðo/",
+              "Hay mucho ruido por la noche."
+            ],
+            [
+              "faltar",
+              "бракувати, не вистачати",
+              "дієсл. (-ar)",
+              "/falˈtaɾ/",
+              "Faltan dos toallas en el baño."
+            ],
+            [
+              "cambiar",
+              "змінювати, міняти",
+              "дієсл. (-ar)",
+              "/kamˈbjaɾ/",
+              "¿Podemos cambiar de habitación?"
+            ],
+            [
+              "guardar",
+              "зберігати (багаж)",
+              "дієсл. (-ar)",
+              "/ɡwaɾˈðaɾ/",
+              "¿Pueden guardar las maletas?"
+            ],
+            [
+              "la factura",
+              "рахунок (у готелі)",
+              "ім. (ж. р.)",
+              "/la fakˈtuɾa/",
+              "Quiero pagar la factura ahora."
+            ],
+            [
+              "pagar",
+              "платити",
+              "дієсл. (-ar)",
+              "/paˈɣaɾ/",
+              "¿Puedo pagar con tarjeta?"
+            ],
+            [
+              "más tarde",
+              "пізніше",
+              "присл. вираз",
+              "/ˈmas ˈtaɾðe/",
+              "¿Podemos salir más tarde?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Множина слова «la luz» — «las luces»",
+        "body": "В іспанській іменники на <code>-z</code> у множині змінюють <code>z</code> на <code>ces</code>: <code>la luz → las luces</code> (<code>No funcionan las luces</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Рецепція пляжного готелю в Аліканте — вирішуємо проблему та виїжджаємо",
+      "notes": [
+        "Віктор зупинився в готелі неподалік пляжу Постігет в Аліканте. Спершу він спокійно повідомляє про несправність у номері, а наступного ранку оформлює виїзд."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Víktor",
+          "target": "Buenas tardes. Perdone, tengo un problema en la habitación 408.",
+          "translation": "Доброго дня. Перепрошую, у мене проблема в номері 408.",
+          "note": "Спокійний і ввічливий початок: <code>tengo un problema</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Buenas tardes, dígame. ¿Qué pasa en su habitación?",
+          "translation": "Доброго дня, кажіть, будь ласка. Що сталося у вашому номері?",
+          "note": "<code>Dígame</code> — стандартне ввічливе «Слухаю вас» в Іспанії."
+        },
+        {
+          "speaker": "Víktor",
+          "target": "No funciona el aire acondicionado y hace mucho calor. Además, falta una toalla en la ducha y no hay agua caliente.",
+          "translation": "Не працює кондиціонер, і дуже спекотно. До того ж бракує рушника в душі та немає гарячої води.",
+          "note": "Три головні формули разом: <code>No funciona…</code>, <code>falta…</code>, <code>no hay…</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Lo siento mucho! Ahora mismo sube el técnico. También podemos cambiar su habitación por otra más tranquila, sin ruido de la calle.",
+          "translation": "Мені дуже шкода! Прямо зараз підніметься технік. Ми також можемо поміняти ваш номер на інший, тихіший, без шуму з вулиці.",
+          "note": "<code>cambiar su habitación</code> + <code>sin ruido</code>."
+        },
+        {
+          "speaker": "Víktor",
+          "target": "Muchas gracias, prefiero cambiar de habitación. ¿Y puedo pedir otra almohada y revisar la luz del baño?",
+          "translation": "Дуже дякую, я віддаю перевагу змінити номер. А чи можу я попросити ще одну подушку і перевірити світло у ванній?",
+          "note": "<code>cambiar de habitación</code> + <code>almohada</code> + <code>luz</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Por supuesto, en la habitación 412 todo funciona perfectamente y tiene dos almohadas extra.",
+          "translation": "Звісно, у номері 412 усе працює бездоганно, і там є дві додаткові подушки.",
+          "note": "Швидке вирішення ситуації."
+        },
+        {
+          "speaker": "Víktor",
+          "target": "Fantástico. Mañana es mi salida: ¿puedo salir más tarde, a las doce, y después guardar la maleta aquí?",
+          "translation": "Фантастично. Завтра мій виїзд: чи можу я виїхати пізніше, о дванадцятій, а потім залишити валізу на зберігання тут?",
+          "note": "<code>salir más tarde</code> + <code>guardar la maleta</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Claro, sin problema: puede salir a las doce y guardar su maleta gratis hasta las seis.",
+          "translation": "Звісно, без проблем: можете виїхати о дванадцятій і безкоштовно залишити валізу до шостої.",
+          "note": "<code>sin problema</code> — улюблена відповідь в Іспанії."
+        },
+        {
+          "speaker": "Víktor",
+          "target": "¡Genial! Entonces quiero pagar la factura ahora mismo con tarjeta, por favor.",
+          "translation": "Чудово! Тоді я хочу оплатити рахунок прямо зараз карткою, будь ласка.",
+          "note": "<code>pagar la factura con tarjeta</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аліканте та Коста-Бланка: сонце 300 днів на рік",
+        "body": "В Аліканте на узбережжі <code>Costa Blanca</code> улітку температура легко піднімається вище 30 °C, тому <code>el aire acondicionado</code> — номер один у списку запитань у готелі! А після чек-ауту майже всі готелі біля пляжу <code>Playa del Postiguet</code> залюбки зберігають валізи (<code>consigna de equipajes</code>), щоб ви встигли ще раз скупатися в морі перед поїздом або літаком."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el problema",
+      "funcionar",
+      "el aire acondicionado",
+      "el agua caliente",
+      "la ducha",
+      "la toalla",
+      "la almohada",
+      "la luz",
+      "el ruido",
+      "faltar",
+      "cambiar",
+      "la factura"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, no ___ el aire acondicionado en mi habitación. (funcionar)",
+        "solution": "funciona",
+        "accepted": [
+          "funciona"
+        ],
+        "hint": "<code>el aire acondicionado</code> — однина, тому 3-тя особа однини від <code>funcionar</code>.",
+        "explanation": "Для одного несправного приладу завжди вживаємо <code>no funciona</code>."
+      },
+      {
+        "prompt": "En el baño ___ dos toallas limpias. (faltar, множина)",
+        "solution": "faltan",
+        "accepted": [
+          "faltan"
+        ],
+        "hint": "<code>dos toallas</code> — множина, тому потрібна форма 3-ї особи множини <code>faltan</code>.",
+        "explanation": "Із множиною дієслово <code>faltar</code> має форму <code>faltan</code>: <code>Faltan dos toallas</code>."
+      },
+      {
+        "prompt": "No hay ___ caliente en la ducha esta mañana. (вода)",
+        "solution": "agua",
+        "accepted": [
+          "agua"
+        ],
+        "hint": "Гаряча вода — <code>agua caliente</code>.",
+        "explanation": "Стала фраза про відсутність гарячої води: <code>No hay agua caliente</code>."
+      },
+      {
+        "prompt": "Hay mucho ___ en la calle, ¿podemos cambiar de habitación? (шум)",
+        "solution": "ruido",
+        "accepted": [
+          "ruido"
+        ],
+        "hint": "«Шум» іспанською — <code>el ruido</code>.",
+        "explanation": "<code>Hay mucho ruido</code> означає «Дуже шумно / Багато шуму»."
+      },
+      {
+        "prompt": "¿Pueden ___ nuestras maletas hasta las cinco de la tarde? (зберегти)",
+        "solution": "guardar",
+        "accepted": [
+          "guardar"
+        ],
+        "hint": "Дієслово «зберігати багаж» у готелі — <code>guardar</code>.",
+        "explanation": "<code>guardar las maletas</code> — залишити валізи в камері схову готелю."
+      },
+      {
+        "prompt": "Quiero pagar la ___ con tarjeta, por favor. (рахунок готелю)",
+        "solution": "factura",
+        "accepted": [
+          "factura"
+        ],
+        "hint": "Рахунок за проживання в готелі — <code>la factura</code>.",
+        "explanation": "<code>pagar la factura</code> — оплатити готельний рахунок при виїзді."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Не працює кондиціонер.",
+        "solution": "No funciona el aire acondicionado.",
+        "accepted": [
+          "No funciona el aire acondicionado.",
+          "El aire acondicionado no funciona."
+        ],
+        "hint": "<code>No funciona</code> + <code>el aire acondicionado</code>.",
+        "explanation": "Базова формула для однієї несправності: <code>No funciona…</code>"
+      },
+      {
+        "prompt": "У ванній бракує одного рушника.",
+        "solution": "Falta una toalla en el baño.",
+        "accepted": [
+          "Falta una toalla en el baño.",
+          "En el baño falta una toalla."
+        ],
+        "hint": "<code>Falta</code> + <code>una toalla</code> + <code>en el baño</code>.",
+        "explanation": "<code>una toalla</code> в однині, тому вживаємо <code>falta</code>."
+      },
+      {
+        "prompt": "У душі немає гарячої води.",
+        "solution": "No hay agua caliente en la ducha.",
+        "accepted": [
+          "No hay agua caliente en la ducha.",
+          "En la ducha no hay agua caliente."
+        ],
+        "hint": "<code>No hay agua caliente</code> + <code>en la ducha</code>.",
+        "explanation": "Для відсутності води чи інтернету використовуємо <code>No hay…</code>."
+      },
+      {
+        "prompt": "Чи можемо ми виїхати пізніше?",
+        "solution": "¿Podemos salir más tarde?",
+        "accepted": [
+          "¿Podemos salir más tarde?"
+        ],
+        "hint": "<code>¿Podemos</code> + <code>salir más tarde?</code>",
+        "explanation": "Ввічливий запит про пізній чек-аут на рівні A1."
+      },
+      {
+        "prompt": "Чи можете ви зберегти наші валізи?",
+        "solution": "¿Pueden guardar nuestras maletas?",
+        "accepted": [
+          "¿Pueden guardar nuestras maletas?",
+          "¿Puede guardar nuestras maletas?"
+        ],
+        "hint": "<code>¿Pueden guardar</code> + <code>nuestras maletas?</code>",
+        "explanation": "<code>guardar las maletas</code> — залишити багаж на рецепції після виїзду."
+      },
+      {
+        "prompt": "Я хочу оплатити рахунок карткою.",
+        "solution": "Quiero pagar la factura con tarjeta.",
+        "accepted": [
+          "Quiero pagar la factura con tarjeta.",
+          "Yo quiero pagar la factura con tarjeta."
+        ],
+        "hint": "<code>Quiero pagar</code> + <code>la factura</code> + <code>con tarjeta</code>.",
+        "explanation": "<code>la factura</code> — рахунок у готелі; оплата карткою — <code>con tarjeta</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули для вирішення проблем і чек-ауту",
+      "items": [
+        {
+          "term": "No funciona… / No funcionan…",
+          "meaning": "Не працює… / Не працюють…"
+        },
+        {
+          "term": "Falta… / Faltan…",
+          "meaning": "Бракує (одного)… / Бракує (кількох)…"
+        },
+        {
+          "term": "No hay agua caliente",
+          "meaning": "Немає гарячої води"
+        },
+        {
+          "term": "¿Podemos cambiar de habitación?",
+          "meaning": "Чи можемо ми змінити номер?"
+        },
+        {
+          "term": "¿Podemos salir más tarde?",
+          "meaning": "Чи можемо ми виїхати пізніше?"
+        },
+        {
+          "term": "¿Pueden guardar las maletas?",
+          "meaning": "Чи можете ви зберегти валізи?"
+        }
+      ]
+    },
+    {
+      "title": "Словник номера та виїзду",
+      "items": [
+        {
+          "term": "el problema (ч. р.!) · el ruido",
+          "meaning": "проблема · шум"
+        },
+        {
+          "term": "el aire acondicionado · la luz (las luces)",
+          "meaning": "кондиціонер · світло (лампи)"
+        },
+        {
+          "term": "la ducha · el agua caliente",
+          "meaning": "душ · гаряча вода"
+        },
+        {
+          "term": "la toalla · la almohada",
+          "meaning": "рушник · подушка"
+        },
+        {
+          "term": "la factura · pagar con tarjeta",
+          "meaning": "рахунок готелю · платити карткою"
+        },
+        {
+          "term": "funcionar · faltar · cambiar · guardar",
+          "meaning": "працювати · бракувати · міняти · зберігати"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильне речення у множині («Не працюють лампи»):",
+      "options": [
+        "No funciona las luces.",
+        "No funcionan las luces.",
+        "No faltan el luz.",
+        "No hay funcionan luces."
+      ],
+      "answer": 1,
+      "why": "<code>las luces</code> — множина (від <code>la luz</code>), тому дієслово <code>funcionar</code> має форму <code>funcionan</code>."
+    },
+    {
+      "prompt": "Як правильно сказати «У мене проблема в номері»?",
+      "options": [
+        "Tengo una problema en la habitación.",
+        "Tengo un problema en la habitación.",
+        "Estoy un problema en la habitación.",
+        "Falta un problema en la habitación."
+      ],
+      "answer": 1,
+      "why": "Іменник <code>problema</code> завжди чоловічого роду: <code>un problema</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Perdone, ___ dos almohadas en la habitación 204.» (бракує)",
+      "options": [
+        "falta",
+        "faltan",
+        "funciona",
+        "son"
+      ],
+      "answer": 1,
+      "why": "<code>dos almohadas</code> стоїть у множині, тому потрібна форма <code>faltan</code>."
+    },
+    {
+      "prompt": "Яка фраза означає «Чи можете ви зберегти наші валізи?»",
+      "options": [
+        "¿Pueden facturar nuestras maletas?",
+        "¿Pueden guardar nuestras maletas?",
+        "¿Pueden alquilar nuestras maletas?",
+        "¿Pueden aparcar nuestras maletas?"
+      ],
+      "answer": 1,
+      "why": "<code>guardar las maletas</code> — зберігати багаж на рецепції чи в камері схову."
+    },
+    {
+      "prompt": "Що потрібно попросити на рецепції перед оплатою проживання в готелі?",
+      "options": [
+        "la factura",
+        "la toalla",
+        "la almohada",
+        "la gasolinera"
+      ],
+      "answer": 0,
+      "why": "<code>la factura</code> — офіційний рахунок за проживання в готелі."
+    },
+    {
+      "prompt": "Як ввічливо попросити пізній виїзд із готелю?",
+      "options": [
+        "¿Podemos salir más tarde, por favor?",
+        "¿Dónde está el ruido, por favor?",
+        "No funciona más tarde, por favor.",
+        "Falta la factura más tarde, por favor."
+      ],
+      "answer": 0,
+      "why": "<code>¿Podemos salir más tarde, por favor?</code> — проста й ввічлива фраза A1 для пізнього чек-ауту."
+    }
+  ],
+  "mission": {
+    "title": "Вирішуємо проблему та виїжджаємо з готелю в Аліканте",
+    "prompt": "<p>Складіть невеликий діалог на рецепції готелю в Аліканте (6–8 реплік), який поєднує дві реальні ситуації:</p><ol><li><strong>Проблема в номері:</strong> ввічливо повідомте про одну поломку (<code>No funciona…</code>), одну нестачу (<code>Falta / Faltan…</code>) або <code>No hay agua caliente / Hay mucho ruido</code>.</li><li><strong>Прохання про допомогу:</strong> попросіть принести річ або змінити номер (<code>¿Puede…? / ¿Podemos cambiar de habitación?</code>).</li><li><strong>Виїзд і рахунок:</strong> запитайте про пізній виїзд (<code>salir más tarde</code>) або зберігання багажу (<code>guardar las maletas</code>) і попросіть <code>la factura</code> для оплати.</li></ol>",
+    "criteria": [
+      "Правильно узгоджено «no funciona / no funcionan» та «falta / faltan» за числом.",
+      "Вжито «el problema» у чоловічому роді та коректно побудовано «No hay agua caliente».",
+      "Включено ввічливе прохання про пізній виїзд або зберігання багажу через «¿Puede…? / ¿Podemos…?».",
+      "Використано щонайменше 6 слів уроку (aire acondicionado, ducha, toalla, almohada, luz, ruido, cambiar, guardar, factura, pagar)."
+    ]
+  }
+}

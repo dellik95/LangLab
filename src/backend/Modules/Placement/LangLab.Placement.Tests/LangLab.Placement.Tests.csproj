@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>LangLab.Placement.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LangLab.Placement.Domain\LangLab.Placement.Domain.csproj" />
+    <ProjectReference Include="..\LangLab.Placement.Application\LangLab.Placement.Application.csproj" />
+    <ProjectReference Include="..\LangLab.Placement.Infrastructure\LangLab.Placement.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

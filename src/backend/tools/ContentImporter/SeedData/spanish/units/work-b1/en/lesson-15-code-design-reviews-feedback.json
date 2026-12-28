@@ -1,0 +1,626 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 65,
+  "objectives": [
+    "Give tactful, constructive code and design review feedback using the <code>Condicional Simple</code> (<code>Yo cambiaría…, Podríamos simplificar…</code>) and <code>Te recomiendo que + Subjuntivo</code>.",
+    "Propose alternatives collaboratively with <code>¿Qué te parece si + Indicativo?</code> and acknowledge comments naturally (<code>Tiene sentido, buen punto</code>).",
+    "Use 12 core review terms with ease: <code>sugerir, mejorar el rendimiento, simplificar, legible, enfoque, aprobar los cambios</code>.",
+    "Match the warm, high-trust engineering culture of Málaga TechPark."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Tactful Feedback: Condicional, Te recomiendo que + Subjuntivo & ¿Qué te parece si…?",
+      "notes": [
+        "Direct imperatives in a review (<code>Cambia esto</code>) can sound blunt even among close teammates. To frame suggestions collaboratively, Spanish teams lean on the <code>Condicional Simple</code>: <code>Yo cambiaría el nombre de esta variable</code> ('I would change this variable name'), <code>Podríamos simplificar este bloque</code> ('We could simplify this block').",
+        "When giving a clear technical recommendation with <code>Te recomiendo que…</code> or <code>Te sugiero que…</code>, the verb in the subordinate clause ALWAYS takes the <code>Presente de Subjuntivo</code>: <code>Te recomiendo que simplifiques la consulta</code> ('I recommend you simplify the query').",
+        "By contrast, the friendly opener <code>¿Qué te parece si…?</code> ('What do you think if we…?') ALWAYS takes the <code>Presente de Indicativo</code>: <code>¿Qué te parece si dividimos este componente?</code> (never use Present Subjunctive after <code>si</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Feedback Formula",
+            "Grammar Rule",
+            "Team Tone",
+            "IPA (es-ES)",
+            "PR / Design Review Example"
+          ],
+          "rows": [
+            [
+              "Yo cambiaría / añadiría…",
+              "Condicional Simple",
+              "soft personal suggestion",
+              "/ˈʝo kambjaˈɾia/",
+              "Yo cambiaría este bucle para mejorar el rendimiento."
+            ],
+            [
+              "Podríamos + infinitivo",
+              "Condicional (inclusive we)",
+              "collaborative idea",
+              "/poˈðɾiamos/",
+              "Podríamos simplificar el diseño del formulario."
+            ],
+            [
+              "Sería más claro / legible…",
+              "Condicional + adjective",
+              "outcome-focused",
+              "/seˈɾia ˈmas ˈklaɾo/",
+              "Sería más legible separar estas dos funciones."
+            ],
+            [
+              "Te recomiendo que + Subj.",
+              "Presente de Subjuntivo",
+              "grounded advice",
+              "/te rekoˈmjendo ke/",
+              "Te recomiendo que añadas pruebas unitarias."
+            ],
+            [
+              "Te sugiero que + Subj.",
+              "Presente de Subjuntivo",
+              "tactful proposal",
+              "/te suˈxjeɾo ke/",
+              "Te sugiero que revises el contraste de colores."
+            ],
+            [
+              "¿Qué te parece si + Ind.?",
+              "Presente de Indicativo",
+              "open invitation",
+              "/ˈke te paˈɾeθe si/",
+              "¿Qué te parece si reducimos los pasos del registro?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Yo cambiaría esta consulta para mejorar el rendimiento en dispositivos móviles.",
+          "I would change this query to improve performance on mobile devices.",
+          "",
+          "/ˈʝo kambjaˈɾia ˈesta konˈsulta ˈpaɾa mexoˈɾaɾ el rendiˈmjento en disposiˈtiβos ˈmoβiles/"
+        ],
+        [
+          "Te recomiendo que simplifiques esta función para que el código sea más legible.",
+          "I recommend simplifying this function so that the code is more readable.",
+          "",
+          "/te rekoˈmjendo ke simpliˈfikes ˈesta funˈθjon ˈpaɾa ke el ˈkoðiɣo ˈsea ˈmas leˈxiβle/"
+        ],
+        [
+          "¿Qué te parece si movemos el botón principal a la parte superior de la pantalla?",
+          "What do you think about moving the main button to the top of the screen?",
+          "",
+          "/ˈke te paˈɾeθe si moˈβemos el boˈton pɾinθiˈpal a la ˈpaɾte supeˈɾjoɾ de la panˈtaʎa/"
+        ],
+        [
+          "Te sugiero que probemos este enfoque antes de aprobar los cambios definitivos.",
+          "I suggest we test this approach before approving the final changes.",
+          "",
+          "/te suˈxjeɾo ke pɾoˈβemos ˈeste emˈfoke ˈantes de apɾoˈβaɾ los ˈkambjos definiˈtiβos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Put Present Subjunctive After «si»!",
+        "body": "In <code>¿Qué te parece si…?</code>, the verb ALWAYS uses the <code>Presente de Indicativo</code>: <code>¿Qué te parece si simplificamos esto?</code> (correct!), NEVER <code>*¿Qué te parece si simplifiquemos esto?</code>. Reserve <code>Subjuntivo</code> for <code>Te recomiendo / sugiero que</code>: <code>Te recomiendo que simplifiques</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Constructive code and design review dialogue in a Málaga product team.",
+        "altText": "Illustration for Spanish code and design review feedback lesson"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Code & Design Review Etiquette: Giving & Receiving Feedback",
+      "notes": [
+        "The golden rule of healthy reviews in Spain: <mark>comment on the artifact, not the person</mark>. Instead of <code>Has hecho mal este bloque</code>, say <code>Este bloque resulta un poco complejo; podríamos simplificarlo</code>.",
+        "Lead with what works well: <code>Me gusta mucho el enfoque general</code> ('I really like the overall approach') or <code>Gran trabajo con la estructura</code> ('Great work on the structure'). Then introduce suggestions smoothly with <code>Solo un detalle…</code> ('Just one small detail…').",
+        "When receiving feedback, signal openness: <code>Tiene mucho sentido</code> ('That makes a lot of sense'), <code>Buen punto, no lo había visto</code> ('Good point, I hadn't noticed'), or explain trade-offs calmly: <code>Lo dejé así porque…, aunque podemos probar tu idea</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Review Moment",
+            "Natural Spanish (ES)",
+            "English Equivalent (EN)"
+          ],
+          "rows": [
+            [
+              "Positive opener",
+              "Me gusta mucho el enfoque; es muy limpio.",
+              "I really like the approach; it's super clean."
+            ],
+            [
+              "Gentle suggestion",
+              "Solo un detalle: aquí podríamos mejorar el rendimiento.",
+              "Just one detail: we could improve performance here."
+            ],
+            [
+              "Accepting feedback",
+              "Tienes razón, tiene mucho sentido. Aplico los ajustes hoy.",
+              "You're right, that makes total sense. I'll apply the tweaks today."
+            ],
+            [
+              "Polite context",
+              "Entiendo tu punto; lo planteé así por compatibilidad.",
+              "I see your point; I designed it that way for compatibility."
+            ],
+            [
+              "Approving a PR",
+              "Por mi parte, perfecto. Ya puedo aprobar los cambios.",
+              "Looks great on my end. I can approve the changes now."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta mucho el enfoque general; solo un detalle menor en el margen del botón.",
+          "I really like the overall approach; just one minor detail on the button margin.",
+          "",
+          "/me ˈɣusta ˈmutʃo el emˈfoke xeneˈɾal | ˈsolo un deˈtaʎe meˈnoɾ en el ˈmaɾxen del boˈton/"
+        ],
+        [
+          "Tiene mucho sentido tu comentario; voy a aplicar los ajustes antes de comer.",
+          "Your comment makes a lot of sense; I'll apply the adjustments before lunch.",
+          "",
+          "/ˈtjene ˈmutʃo senˈtiðo tu komenˈtaɾjo | ˈβoj a apliˈkaɾ los aˈxustes ˈantes de koˈmeɾ/"
+        ],
+        [
+          "Buen punto: si eliminamos esa carga duplicada, el panel cargará el doble de rápido.",
+          "Good catch: if we remove that duplicate fetch, the dashboard will load twice as fast.",
+          "",
+          "/ˈbwem ˈpunto | si elimiˈnamos ˈesa ˈkaɾɣa ðupliˈkaða el paˈnel kaɾɣaˈɾa el ˈdoβle ðe ˈrapiðo/"
+        ],
+        [
+          "Por mi parte no hace falta cambiar nada más; procedo a aprobar los cambios.",
+          "Nothing else needs changing from my side; I'll go ahead and approve the changes.",
+          "",
+          "/poɾ mi ˈpaɾte ˈno ˈaθe ˈfalta kamˈbjaɾ ˈnaða ˈmas | pɾoˈθeðo a apɾoˈβaɾ los ˈkambjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Say «Tiene sentido», Never «*Hace sentido»!",
+        "body": "English <em>It makes sense</em> translates with <code>tener</code> in Spanish: <mark><code>Tiene sentido</code> / <code>Tiene mucho sentido</code></mark>. Avoid the literal calque <code>*Hace sentido</code>, which sounds unnatural in Spain."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Key Terms for Code & Design Reviews",
+      "notes": [
+        "Master these 12 versatile terms—they fit seamlessly into GitHub Pull Requests, Figma threads, and live pair-review calls.",
+        "Watch the stem-changing verb <code>sugerir</code>: <code>yo sugiero</code> (Indicativo), <code>que tú sugieras</code>, <code>que nosotros sugiramos</code> (Subjuntivo)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "sugerir",
+              "to suggest",
+              "verb (-ir)",
+              "/suxeˈɾiɾ/",
+              "Te sugiero que dividas este archivo."
+            ],
+            [
+              "mejorar el rendimiento",
+              "to improve performance",
+              "verb phrase",
+              "/mexoˈɾaɾ el rendiˈmjento/",
+              "Este cambio ayuda a mejorar el rendimiento."
+            ],
+            [
+              "simplificar",
+              "to simplify",
+              "verb (-ar)",
+              "/simplifiˈkaɾ/",
+              "Podríamos simplificar la lógica de filtros."
+            ],
+            [
+              "tener sentido",
+              "to make sense",
+              "verb phrase",
+              "/teˈneɾ senˈtiðo/",
+              "Tu propuesta tiene mucho sentido."
+            ],
+            [
+              "la revisión de código",
+              "code review",
+              "noun phrase (f.)",
+              "/la reβiˈsjon de ˈkoðiɣo/",
+              "Gracias por la revisión de código tan rápida."
+            ],
+            [
+              "legible",
+              "readable, clear",
+              "adjective",
+              "/leˈxiβle/",
+              "Con nombres claros el código es más legible."
+            ],
+            [
+              "el enfoque",
+              "approach, angle",
+              "noun (m.)",
+              "/el emˈfoke/",
+              "Me convence este enfoque de navegación."
+            ],
+            [
+              "aprobar los cambios",
+              "to approve the changes",
+              "verb phrase",
+              "/apɾoˈβaɾ los ˈkambjos/",
+              "Cuando pases los tests, apruebo los cambios."
+            ],
+            [
+              "aplicar los ajustes",
+              "to apply the tweaks/edits",
+              "verb phrase",
+              "/apliˈkaɾ los aˈxustes/",
+              "Voy a aplicar los ajustes esta tarde."
+            ],
+            [
+              "recomendar",
+              "to recommend",
+              "verb (-ar)",
+              "/rekomenˈdaɾ/",
+              "Te recomiendo que pruebes el modo oscuro."
+            ],
+            [
+              "el comentario",
+              "comment, note",
+              "noun (m.)",
+              "/el komenˈtaɾjo/",
+              "He dejado dos comentarios menores en Figma."
+            ],
+            [
+              "la usabilidad",
+              "usability (UX)",
+              "noun (f.)",
+              "/la usaβiliˈðað/",
+              "Este ajuste mejora mucho la usabilidad."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Gracias por la revisión de código; tus comentarios me han ayudado a simplificar el módulo.",
+          "Thanks for the code review; your comments helped me simplify the module.",
+          "",
+          "/ˈɡɾaθjas poɾ la reβiˈsjon de ˈkoðiɣo | tus komenˈtaɾjos me ˈan aʝuˈðaðo a simplifiˈkaɾ el ˈmoðulo/"
+        ],
+        [
+          "Con este nuevo enfoque ganamos en usabilidad y el flujo queda mucho más legible.",
+          "With this new approach we gain usability and the flow becomes much clearer.",
+          "",
+          "/kon ˈeste ˈnweβo emˈfoke ɣaˈnamos en usaβiliˈðað i el ˈfluxo ˈkeða ˈmutʃo ˈmas leˈxiβle/"
+        ],
+        [
+          "Te recomiendo que revises los comentarios antes de la reunión de diseño.",
+          "I recommend reviewing the comments before the design meeting.",
+          "",
+          "/te rekoˈmjendo ke reˈβises los komenˈtaɾjos ˈantes de la rewˈnjon de ðiˈseɲo/"
+        ],
+        [
+          "Ya he aplicado los ajustes para mejorar el rendimiento; ¿puedes aprobar los cambios?",
+          "I've already applied the tweaks to improve performance; can you approve the changes?",
+          "",
+          "/ˈʝa ˈe apliˈkaðo los aˈxustes ˈpaɾa mexoˈɾaɾ el rendiˈmjento | ˈpweðes apɾoˈβaɾ los ˈkambjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Subjunctive Spelling for -car Verbs (simplificar)",
+        "body": "In the <code>Presente de Subjuntivo</code>, verbs ending in <code>-car</code> change <code>c → qu</code> to preserve the <code>/k/</code> sound: <code>que yo simplifique, que tú simplifiques, que simplifiquemos</code>. The same rule applies to <code>aplicar → apliques</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Joint Code & UI Review in Málaga",
+      "notes": [
+        "Diego (senior frontend engineer) and Lucía (UI developer/designer) review a new Pull Request at their Málaga office. Notice the <code>Condicional</code>, <code>Te recomiendo que</code>, and <code>¿Qué te parece si…?</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "Hola, Diego. ¿Has tenido un hueco para mirar mi revisión de código del buscador?",
+          "translation": "Hi, Diego. Have you had a moment to look at my search-bar code review?",
+          "note": "<code>tener un hueco</code> = natural Spanish for 'having a free slot'."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, la acabo de revisar. Me gusta mucho el enfoque general y el componente es muy legible.",
+          "translation": "Yes, I just reviewed it. I really like the overall approach and the component is very readable.",
+          "note": "Positive opening: <code>enfoque</code> + <code>legible</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué bien! ¿Has visto algo que debamos ajustar antes de fusionarlo?",
+          "translation": "Great! Did you spot anything we should adjust before merging it?",
+          "note": "Open invitation for feedback."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Solo dos detalles. Yo cambiaría la llamada al servidor para no repetir peticiones y mejorar el rendimiento.",
+          "translation": "Just two small things. I would change the server call so we don't duplicate requests and we improve performance.",
+          "note": "Tactful <code>Condicional</code>: <code>Yo cambiaría…</code> + <code>mejorar el rendimiento</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Tienes razón, tiene mucho sentido. ¿Y cuál era el segundo comentario?",
+          "translation": "You're right, that makes total sense. And what was the second comment?",
+          "note": "<code>tiene mucho sentido</code> — ideal response to a sharp catch."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Te recomiendo que simplifiques el menú de filtros; ¿qué te parece si dejamos solo los tres filtros principales visibles?",
+          "translation": "I recommend simplifying the filter menu; what do you think if we keep only the three main filters visible?",
+          "note": "<code>Te recomiendo que + Subjuntivo</code> (<code>simplifiques</code>) + <code>¿Qué te parece si + Indicativo?</code> (<code>dejamos</code>)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Buen punto, así mejora la usabilidad. Voy a aplicar los ajustes ahora y te aviso para aprobar los cambios.",
+          "translation": "Good point, that'll improve usability too. I'll apply the tweaks now and ping you to approve the changes.",
+          "note": "<code>usabilidad</code> + <code>aplicar los ajustes</code> + <code>aprobar los cambios</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Málaga — Southern Europe's Booming Tech Hub",
+        "body": "Centered around <code>Málaga TechPark</code> and coastal product studios, Málaga has become a major hub for European engineering centers. Local teams blend high technical rigor with Andalusian warmth: even candid code reviews stay respectful, collaborative, and friendly."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "sugerir",
+      "mejorar el rendimiento",
+      "simplificar",
+      "tiene sentido",
+      "¿Qué te parece si…?",
+      "Yo cambiaría…",
+      "Te recomiendo que…",
+      "la revisión de código",
+      "legible",
+      "el enfoque",
+      "aprobar los cambios",
+      "aplicar los ajustes"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ el orden de los campos para mejorar la usabilidad del formulario. (cambiar — condicional)",
+        "solution": "cambiaría",
+        "accepted": [
+          "cambiaría"
+        ],
+        "hint": "<code>Condicional Simple</code> for <code>yo</code>: infinitive + <code>-ía</code>.",
+        "explanation": "<code>Yo cambiaría…</code> softens feedback into a collaborative suggestion."
+      },
+      {
+        "prompt": "Te recomiendo que ___ este bloque para que sea más legible. (tú, simplificar — subjuntivo)",
+        "solution": "simplifiques",
+        "accepted": [
+          "simplifiques"
+        ],
+        "hint": "<code>Presente de Subjuntivo</code> of <code>simplificar</code> (<code>c → qu</code> change).",
+        "explanation": "<code>Te recomiendo que</code> triggers <code>Subjuntivo</code>: <code>simplifiques</code>."
+      },
+      {
+        "prompt": "¿Qué te parece si ___ los resultados en caché para mejorar el rendimiento? (nosotros, guardar — indicativo)",
+        "solution": "guardamos",
+        "accepted": [
+          "guardamos"
+        ],
+        "hint": "<code>¿Qué te parece si…?</code> ALWAYS takes <code>Presente de Indicativo</code>!",
+        "explanation": "After <code>si</code> in a suggestion question, use the indicative: <code>¿Qué te parece si guardamos…?</code>"
+      },
+      {
+        "prompt": "Te sugiero que ___ el tamaño de las imágenes antes de subir el diseño. (tú, revisar — subjuntivo)",
+        "solution": "revises",
+        "accepted": [
+          "revises"
+        ],
+        "hint": "2nd-person singular <code>Presente de Subjuntivo</code> of <code>revisar</code>.",
+        "explanation": "Recommendation verb <code>sugerir que</code> requires <code>Subjuntivo</code>: <code>revises</code>."
+      },
+      {
+        "prompt": "Tu comentario ___ mucho sentido; voy a aplicar los ajustes enseguida. (tener — presente)",
+        "solution": "tiene",
+        "accepted": [
+          "tiene"
+        ],
+        "hint": "Spanish for 'makes sense' uses the verb <code>tener</code>.",
+        "explanation": "Fixed expression: <code>tener sentido</code> (never <code>*hacer sentido</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I would change this function to improve performance.",
+        "solution": "Yo cambiaría esta función para mejorar el rendimiento.",
+        "accepted": [
+          "Yo cambiaría esta función para mejorar el rendimiento.",
+          "Cambiaría esta función para mejorar el rendimiento."
+        ],
+        "hint": "<code>Condicional</code> (<code>cambiaría</code>) + <code>mejorar el rendimiento</code>.",
+        "explanation": "Polite technical suggestion using the <code>Condicional Simple</code>."
+      },
+      {
+        "prompt": "I recommend that you simplify this component so that it is more readable.",
+        "solution": "Te recomiendo que simplifiques este componente para que sea más legible.",
+        "accepted": [
+          "Te recomiendo que simplifiques este componente para que sea más legible."
+        ],
+        "hint": "<code>Te recomiendo que + Subjuntivo</code> + <code>más legible</code>.",
+        "explanation": "Both clauses (<code>recomiendo que</code> and <code>para que</code>) take the <code>Subjuntivo</code>."
+      },
+      {
+        "prompt": "What do you think if we try another approach?",
+        "solution": "¿Qué te parece si probamos otro enfoque?",
+        "accepted": [
+          "¿Qué te parece si probamos otro enfoque?"
+        ],
+        "hint": "<code>¿Qué te parece si + Indicativo?</code> + <code>otro enfoque</code>.",
+        "explanation": "Natural collaborative way to propose an alternative during a review."
+      },
+      {
+        "prompt": "That makes a lot of sense; I'm going to apply the tweaks this afternoon.",
+        "solution": "Tiene mucho sentido; voy a aplicar los ajustes esta tarde.",
+        "accepted": [
+          "Tiene mucho sentido; voy a aplicar los ajustes esta tarde.",
+          "Esto tiene mucho sentido; voy a aplicar los ajustes esta tarde.",
+          "Tiene mucho sentido; aplicaré los ajustes esta tarde."
+        ],
+        "hint": "<code>tener mucho sentido</code> + <code>aplicar los ajustes</code>.",
+        "explanation": "Warm, constructive reply to a teammate's review comment."
+      },
+      {
+        "prompt": "Thanks for the code review; when everything is ready, approve the changes.",
+        "solution": "Gracias por la revisión de código; cuando esté todo listo, aprueba los cambios.",
+        "accepted": [
+          "Gracias por la revisión de código; cuando esté todo listo, aprueba los cambios.",
+          "Gracias por la revisión de código; cuando todo esté listo, aprueba los cambios."
+        ],
+        "hint": "<code>revisión de código</code> + <code>cuando + Subjuntivo</code> + <code>aprobar los cambios</code>.",
+        "explanation": "Combines review vocabulary with a future time clause (<code>cuando esté</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Tactful Code & Design Review Formulas",
+      "items": [
+        {
+          "term": "Yo cambiaría… / Podríamos simplificar…",
+          "meaning": "I would change… / We could simplify… (Condicional)"
+        },
+        {
+          "term": "Te recomiendo / sugiero que + Subjuntivo",
+          "meaning": "I recommend / suggest that you…"
+        },
+        {
+          "term": "¿Qué te parece si + Indicativo?",
+          "meaning": "What do you think if we…?"
+        },
+        {
+          "term": "Tiene mucho sentido / Buen punto",
+          "meaning": "That makes a lot of sense / Good point"
+        },
+        {
+          "term": "Me gusta mucho el enfoque; solo un detalle…",
+          "meaning": "I really like the approach; just one detail…"
+        }
+      ]
+    },
+    {
+      "title": "Core Review Vocabulary",
+      "items": [
+        {
+          "term": "la revisión de código",
+          "meaning": "code review"
+        },
+        {
+          "term": "mejorar el rendimiento / simplificar",
+          "meaning": "to improve performance / to simplify"
+        },
+        {
+          "term": "legible / la usabilidad",
+          "meaning": "readable / usability"
+        },
+        {
+          "term": "el enfoque / el comentario",
+          "meaning": "approach / review comment"
+        },
+        {
+          "term": "aplicar los ajustes / aprobar los cambios",
+          "meaning": "to apply tweaks / to approve the changes"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which Pull Request comment sounds BOTH the most tactful and grammatically correct?",
+      "options": [
+        "Cambia esta función ahora porque es muy lenta.",
+        "Yo cambiaría esta función para mejorar el rendimiento.",
+        "Yo cambiaré esta función si quieres que mejoras.",
+        "Te recomiendo que cambias esta función."
+      ],
+      "answer": 1,
+      "why": "The <code>Condicional Simple</code> (<code>Yo cambiaría…</code>) frames feedback smoothly without sounding bossy."
+    },
+    {
+      "prompt": "Choose the right verb form: «Te recomiendo que ___ este bloque»:",
+      "options": [
+        "simplificas",
+        "simplifiques",
+        "simplificarás",
+        "simplificaste"
+      ],
+      "answer": 1,
+      "why": "<code>Te recomiendo que</code> requires the <code>Presente de Subjuntivo</code>: <code>simplifiques</code> (with <code>c → qu</code>)."
+    },
+    {
+      "prompt": "Which verb form completes «¿Qué te parece si ___ el diseño?» correctly?",
+      "options": [
+        "simplifiquemos",
+        "simplificamos",
+        "simplificaríamos",
+        "simplifiquen"
+      ],
+      "answer": 1,
+      "why": "<code>¿Qué te parece si…?</code> ALWAYS takes the <code>Presente de Indicativo</code>: <code>simplificamos</code>."
+    },
+    {
+      "prompt": "How do you naturally say 'Your proposal makes sense' in Spain?",
+      "options": [
+        "Tu propuesta hace sentido.",
+        "Tu propuesta está sentido.",
+        "Tu propuesta tiene sentido.",
+        "Tu propuesta pone sentido."
+      ],
+      "answer": 2,
+      "why": "The idiomatic Spanish phrase is <code>tener sentido</code>: <code>Tu propuesta tiene sentido</code>."
+    },
+    {
+      "prompt": "What does «aplicar los ajustes» mean during a review?",
+      "options": [
+        "To delete the entire project",
+        "To apply the agreed tweaks/edits",
+        "To reject comments without explanation",
+        "To cancel the meeting"
+      ],
+      "answer": 1,
+      "why": "<code>Aplicar los ajustes</code> means implementing the minor tweaks requested during a review."
+    }
+  ],
+  "mission": {
+    "title": "Constructive PR or Design Review Comment",
+    "prompt": "<p>Write a constructive review comment (6–8 sentences) on a teammate's Pull Request or Figma mockup at a Málaga tech company:</p><ol><li><strong>Positive opener:</strong> highlight a genuine strength (e.g., <code>el enfoque</code> or how <code>legible</code> the code/layout is).</li><li><strong>Two tactful suggestions:</strong> use <code>Yo cambiaría…</code> (or <code>Podríamos…</code>), <code>Te recomiendo/sugiero que + Subjuntivo</code>, and <code>¿Qué te parece si + Indicativo?</code>, referencing <code>mejorar el rendimiento</code> or <code>simplificar</code>.</li><li><strong>Supportive close:</strong> let your teammate know you're ready to <code>aprobar los cambios</code> once they <code>aplicar los ajustes</code>.</li></ol>",
+    "criteria": [
+      "Accurately uses Condicional Simple, Te recomiendo/sugiero que + Subjuntivo, and ¿Qué te parece si + Indicativo.",
+      "Includes at least 5 lesson terms (sugerir, mejorar el rendimiento, simplificar, legible, enfoque, aprobar los cambios, aplicar los ajustes).",
+      "Maintains a friendly, specific, solution-oriented review tone."
+    ]
+  }
+}

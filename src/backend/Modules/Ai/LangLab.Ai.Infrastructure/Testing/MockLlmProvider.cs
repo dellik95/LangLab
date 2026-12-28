@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.Safety;
+using LangLab.Ai.Application.Common.Abstractions;
+using LangLab.Ai.Application.Features.Safety;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 
@@ -86,8 +86,8 @@ public sealed partial class MockLlmProvider : IAiChatProvider
             AiAgentKeys.StudyPlanner => MockStudyPlanResponses.Build(request.UserPrompt, isUk),
             AiAgentKeys.SpeakingCoach => MockSpeakingResponses.Build(isUk),
             AiAgentKeys.PlacementAssessor => MockPlacementResponses.Build(request.UserPrompt, isUk),
-            "course_architect" or "lesson_architect" => throw new InvalidOperationException(
-                "Для генерації курсу налаштуйте провайдер Azure OpenAI."),
+            AiAgentKeys.CourseArchitect or AiAgentKeys.LessonArchitect => throw new InvalidOperationException(
+                "Для генерації курсу налаштуйте реальний AI-провайдер (Ollama, AzureAI або OpenAI)."),
             _ => MockTranslationResponses.Build(sourceText, sourceLang, targetLang, isUk)
         };
 

@@ -1,10 +1,11 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SpeechService } from '../../../core/speech/speech.service';
+import { UiIcon } from '../icon/ui-icon';
 
 @Component({
   selector: 'll-speak-button',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, UiIcon],
   template: `
     @if (variant() === 'pill') {
       <button
@@ -21,7 +22,7 @@ import { SpeechService } from '../../../core/speech/speech.service';
         [class.text-[var(--color-primary-on-soft)]]="!isActive()"
         [class.hover:border-[var(--color-primary)]]="!isActive()"
       >
-        <span aria-hidden="true">{{ isActive() ? '⏹' : '🔊' }}</span>
+        <ll-icon [name]="isActive() ? 'square' : 'volume'" [size]="14" />
         @if (isActive()) {
           <span>{{ 'lesson.stopAudio' | t }}</span>
         } @else if (label()) {
@@ -47,10 +48,8 @@ import { SpeechService } from '../../../core/speech/speech.service';
         [class.w-7]="size() === 'sm'"
         [class.h-8]="size() === 'md'"
         [class.w-8]="size() === 'md'"
-        [class.text-xs]="size() !== 'md'"
-        [class.text-sm]="size() === 'md'"
       >
-        <span aria-hidden="true">{{ isActive() ? '⏹' : '🔊' }}</span>
+        <ll-icon [name]="isActive() ? 'square' : 'volume'" [size]="iconSize()" />
       </button>
     }
   `,
@@ -66,6 +65,7 @@ export class UiSpeakButton {
   readonly ariaLabel = input<string | null>(null);
 
   protected readonly isActive = computed(() => this.speech.isSpeakingText(this.text()));
+  protected readonly iconSize = computed(() => (this.size() === 'xs' ? 12 : this.size() === 'sm' ? 14 : 15));
 
   protected onSpeak(): void {
     const val = this.text().trim();

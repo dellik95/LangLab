@@ -23,9 +23,15 @@
         @for (rep of reports.result()?.items ?? []; track rep.id) {
           <div class="rounded-xl border border-[var(--color-border)] p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
                 <ll-badge tone="primary">{{ rep.agentKey }}</ll-badge>
-                <span class="font-mono text-[var(--color-text-muted)]">{{ rep.traceId }}</span>
+                <button
+                  type="button"
+                  class="font-mono text-[var(--color-primary)] hover:underline cursor-pointer"
+                  (click)="openTraceInLogs(rep)"
+                >
+                  {{ rep.traceId }}
+                </button>
                 <span class="font-mono text-[var(--color-text-muted)]">{{
                   rep.anonymizedUserHash
                 }}</span>
@@ -40,13 +46,18 @@
                 {{ rep.snippet }}
               </p>
             }
-            <div
-              class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)]"
-            >
-              <span class="text-xs text-[var(--color-text-muted)]">
-                {{ rep.createdAtUtc | date: 'short' : undefined : formatLocale() }}
-              </span>
-              <div class="flex items-center gap-1.5">
+
+            <div class="grid gap-2 sm:grid-cols-12 items-center pt-1">
+              <div class="sm:col-span-7">
+                <ll-input
+                  size="sm"
+                  [value]="noteValue(rep)"
+                  [disabled]="pending.has(rep.id)"
+                  [placeholder]="'admin.aiResolutionNotePlaceholder' | t"
+                  (valueChange)="setNoteValue(rep.id, $event)"
+                />
+              </div>
+              <div class="sm:col-span-5 flex flex-wrap items-center justify-end gap-1.5">
                 <ll-button
                   size="sm"
                   variant="secondary"
@@ -72,6 +83,18 @@
                   {{ 'controls.dismissed' | t }}
                 </ll-button>
               </div>
+            </div>
+
+            <div
+              class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-border)] text-xs text-[var(--color-text-muted)]"
+            >
+              <span>{{ rep.createdAtUtc | date: 'short' : undefined : formatLocale() }}</span>
+              @if (rep.reviewedAtUtc) {
+                <span>
+                  {{ 'admin.aiReviewedAt' | t }}:
+                  {{ rep.reviewedAtUtc | date: 'short' : undefined : formatLocale() }}
+                </span>
+              }
             </div>
           </div>
         } @empty {

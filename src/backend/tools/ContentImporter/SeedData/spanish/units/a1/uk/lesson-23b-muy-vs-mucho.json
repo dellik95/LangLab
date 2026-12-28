@@ -186,6 +186,128 @@
         "tone": "grammar",
         "title": "Швидкий тест за 2 секунди",
         "body": "Бачите прикметник (<code>bonita, caro, tranquilo</code>) або прислівник (<code>bien, cerca, tarde</code>)? → <code>muy</code>. Бачите дієслово (<code>gusta, lee, trabaja</code>)? → <code>mucho</code> після нього. Бачите іменник (<code>calor, hambre, libros, fotos</code>)? → <code>mucho / mucha / muchos / muchas</code> перед ним!"
+      },
+      "examples": [
+        [
+          "Hoy hace mucho sol y hace bastante calor en la plaza.",
+          "Сьогодні дуже сонячно і досить спекотно на площі.",
+          "",
+          "/ˈoj ˈaθe ˈmutʃo ˈsol i ˈaθe βasˈtante kaˈloɾ en la ˈplaθa/"
+        ],
+        [
+          "Después de caminar toda la tarde tengo mucha sed y mucha hambre.",
+          "Після прогулянки весь вечір я дуже хочу пити і дуже голодний(а).",
+          "",
+          "/desˈpwez ðe kamiˈnaɾ ˈtoða la ˈtaɾðe ˈteŋɡo ˈmutʃa ˈseð i ˈmutʃa ˈambɾe/"
+        ],
+        [
+          "Sacamos muchas fotos porque la ciudad es muy fotogénica.",
+          "Ми робимо багато фото, бо місто дуже фотогенічне.",
+          "",
+          "/saˈkamos ˈmutʃas ˈfotos ˈpoɾke la θjuˈðað ez ˈmuj fotoˈxenika/"
+        ]
+      ]
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Живий словник Іспанії: кількість, емоції та щоденні реакції",
+      "notes": [
+        "Ці короткі, живі слова іспанці вживають щодня на вулиці, у кафе й у переписці — вони миттєво роблять вашу мову природною, а не «підручниковою»!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Вимова (IPA)",
+            "Приклад у реченні"
+          ],
+          "rows": [
+            [
+              "un montón (de)",
+              "купа, дуже багато (розм.)",
+              "/um monˈton/",
+              "Tengo un montón de fotos de Granada."
+            ],
+            [
+              "demasiado / a",
+              "занадто, надто",
+              "/demaˈsjaðo/",
+              "Hace demasiado calor hoy."
+            ],
+            [
+              "bastante",
+              "досить, доволі",
+              "/basˈtante/",
+              "El centro está bastante cerca."
+            ],
+            [
+              "un poco (de)",
+              "трохи",
+              "/um ˈpoko/",
+              "Quiero un poco de agua fría."
+            ],
+            [
+              "casi nada",
+              "майже нічого",
+              "/ˈkasi ˈnaða/",
+              "No cuesta casi nada."
+            ],
+            [
+              "muy a gusto",
+              "дуже комфортно, із задоволенням",
+              "/ˈmuj a ˈɣusto/",
+              "Estamos muy a gusto en esta terraza."
+            ],
+            [
+              "¡Qué guay!",
+              "Як круто! (Іспанія)",
+              "/ˈke ˈɣwaj/",
+              "¿Vienes al concierto? ¡Qué guay!"
+            ],
+            [
+              "¡Qué pasada!",
+              "Неймовірно! Вау! (Іспанія)",
+              "/ˈke paˈsaða/",
+              "La Alhambra es una pasada."
+            ],
+            [
+              "mucha gente",
+              "багато людей (завжди однина!)",
+              "/ˈmutʃa ˈxente/",
+              "Hoy hay mucha gente en la plaza."
+            ],
+            [
+              "mucho ruido",
+              "багато шуму",
+              "/ˈmutʃo ˈrwiðo/",
+              "En esta calle hay mucho ruido."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encanta este barrio, estamos muy a gusto aquí.",
+          "Мені дуже подобається цей район, нам тут дуже комфортно.",
+          "",
+          "/me eŋˈkanta ˈeste ˈβarjo esˈtamos ˈmuj a ˈɣusto aˈki/"
+        ],
+        [
+          "En agosto hay demasiada gente en la playa, pero en septiembre es una pasada.",
+          "У серпні на пляжі занадто багато людей, але у вересні — просто супер.",
+          "",
+          "/en aˈɣosto ˈaj ðemaˈsjaða ˈxente en la ˈplaʝa ˈpeɾo en sepˈtjembɾe es ˈuna paˈsaða/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Слово «gente» (люди) — завжди в однині!",
+        "body": "В іспанській мові <code>la gente</code> граматично жіночого роду й однини, тому правильно казати <code>mucha gente</code> і <code>la gente es simpática</code> (а не <code>muchas gentes son</code>)."
       }
     },
     {
@@ -241,9 +363,9 @@
   ],
   "practice": {
     "words": [
-      "muy + прикметник",
-      "muy + прислівник",
-      "дієслово + mucho",
+      "muy bonito",
+      "muy bien",
+      "trabajar mucho",
       "¡Sí, mucho!",
       "mucho calor / frío / sol",
       "mucha hambre / sed / gente",

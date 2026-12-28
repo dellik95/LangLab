@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Gamification;
+using LangLab.Content.Application.Features.Learning.Gamification;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;

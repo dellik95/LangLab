@@ -1,0 +1,606 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 65,
+  "objectives": [
+    "Розуміти правила водіння в Іспанії: обмін водійського посвідчення в <code>DGT</code> (<code>canje de carné</code>), купівля вживаного авто (<code>transferencia</code>), страхування (<code>seguro a terceros / a todo riesgo</code>) та техогляд <code>ITV</code>.",
+    "Грамотно розрізняти безособові правила з інфінітивом (<code>hay que + infinitivo</code>, <code>es obligatorio + infinitivo</code>) та обов’язкові вимоги з підметом у <code>Presente de Subjuntivo</code> (<code>es obligatorio que / es necesario que + Subjuntivo</code>).",
+    "Упевнено ставити уточнювальні запитання у відділенні <code>Tráfico (DGT)</code>, автосалоні чи на станції <code>ITV</code> в Іспанії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Правила та обов’язки на дорозі: Hay que + Infinitivo vs Es obligatorio que + Subjuntivo",
+      "notes": [
+        "Коли ми пояснюємо <mark>загальне правило для всіх</mark> без вказівки конкретної особи, в іспанській мові вживаємо безособову конструкцію з <strong>інфінітивом</strong>: <code>Hay que llevar el seguro en vigor</code> («Потрібно мати чинну страховку»), <code>Es obligatorio pasar la ITV</code> («Обов’язково проходити техогляд»).",
+        "Як тільки з’являється <mark>конкретний підмет</mark> після сполучника <code>que</code> (водій, покупець, продавець, авто), після виразів обов’язку та необхідності (<code>es obligatorio que, es necesario que, es imprescindible que, hace falta que</code>) обов’язково вживається <strong>Presente de Subjuntivo</strong>!",
+        "Порівняйте: <code>Es obligatorio <strong>tener</strong> el permiso en regla</code> (загалом для всіх) vs <code>Es obligatorio que el coche <strong>tenga</strong> la pegatina medioambiental</code> (конкретно про автомобіль → <code>Subjuntivo</code>).",
+        "Не забувайте про неправильні основи в <code>Subjuntivo</code>, що постійно трапляються в темі авто: <code>tener → tenga</code>, <code>hacer → haga</code>, <code>traer → traiga</code>, <code>estar → esté</code>, <code>ir → vaya</code>, <code>pagar → pague</code> (<code>g → gu</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Коли вживаємо",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "hay que + infinitivo",
+              "Загальне практичне правило (без підмета)",
+              "Hay que pedir cita previa en la DGT.",
+              "Потрібно записатися на прийом у DGT."
+            ],
+            [
+              "es obligatorio + infinitivo",
+              "Офіційна вимога закону (загалом)",
+              "Es obligatorio contratar un seguro a terceros.",
+              "Обов’язково оформити базову страховку цивільної відповідальності."
+            ],
+            [
+              "es obligatorio que + Subjuntivo",
+              "Вимога до конкретної особи або авто",
+              "Es obligatorio que el vehículo pase la ITV a tiempo.",
+              "Обов’язково, щоб автомобіль вчасно пройшов техогляд ITV."
+            ],
+            [
+              "es necesario que + Subjuntivo",
+              "Необхідна умова для оформлення угоди",
+              "Es necesario que el vendedor firme el contrato de compraventa.",
+              "Необхідно, щоб продавець підписав договір купівлі-продажу."
+            ],
+            [
+              "hace falta que + Subjuntivo",
+              "Жива розмовна вимога в Іспанії",
+              "Hace falta que traigas el informe psicotécnico.",
+              "Потрібно, щоб ти приніс(ла) медичну довідку для водіїв."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Para conducir en Madrid, hay que comprobar si tu coche puede entrar en la Zona de Bajas Emisiones.",
+          "Щоб їздити в Мадриді, потрібно перевірити, чи може твоє авто заїжджати до Зони низьких викидів.",
+          "",
+          "/ˈpaɾa konduˈθiɾ em maˈðɾið ˈaj ke komˈpɾoβaɾ si tu ˈkotʃe ˈpweðe enˈtɾaɾ en la ˈθona ðe ˈβaxas emiˈsjones/"
+        ],
+        [
+          "Es obligatorio que el coche tenga la ITV en vigor y un seguro mínimo a terceros.",
+          "Обов’язково, щоб автомобіль мав чинний техогляд ITV і щонайменше базову страховку.",
+          "",
+          "/ˈes oβliɣaˈtoɾjo ke el ˈkotʃe ˈteŋɡa la i te ˈuβe em biˈɣoɾ i un seˈɣuɾo ˈminimo a teɾˈθeɾos/"
+        ],
+        [
+          "Es imprescindible que hagas la transferencia en la DGT dentro de treinta días tras la compra.",
+          "Вкрай необхідно, щоб ти оформив(ла) перереєстрацію в DGT протягом тридцяти днів після купівлі.",
+          "",
+          "/ˈes impɾesθinˈdiβle ke ˈaɣas la tɾansfeˈɾenθja en la ðe xe ˈte ˈdentɾo ðe ˈtɾejnta ˈðias tɾas la ˈkompɾa/"
+        ],
+        [
+          "Hace falta que el comprador pague el impuesto de transmisiones antes del cambio de titularidad.",
+          "Потрібно, щоб покупець сплатив податок на передачу власності перед зміною власника.",
+          "",
+          "/ˈaθe ˈfalta ke el kompɾaˈðoɾ ˈpaɣe el imˈpwesto ðe tɾansmiˈsjones ˈantes ðel ˈkambjo ðe titulaɾiˈðað/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Hay que» ніколи не приймає «que + Subjuntivo»!",
+        "body": "Після <code>hay que</code> завжди стоїть <strong>лише інфінітив</strong> (<code>Hay que renovar el carné</code>). Якщо потрібно назвати конкретного виконавця, замініть конструкцію на <code>Es necesario que…</code>, <code>Es obligatorio que…</code> або <code>Hace falta que… + Subjuntivo</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Мобільність і правила дорожнього руху в Іспанії: DGT, страхування та екологічні зони великих міст.",
+        "altText": "Ілюстрація до уроку про водіння в Іспанії, DGT і купівлю автомобіля"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "DGT, обмін прав, купівля авто з пробігом та техогляд ITV",
+      "notes": [
+        "<strong>Canje de carné de conducir (обмін прав у DGT):</strong> після отримання резиденції в Іспанії іноземні права країн, з якими діє двостороння угода (зокрема України), можна обміняти в <code>Dirección General de Tráfico (DGT)</code> без повторного навчання в автошколі — за попереднім записом (<code>cita previa</code>), із медичною довідкою <code>informe de aptitud psicofísica</code> та сплатою держмита (<code>tasa</code>).",
+        "<strong>Купівля вживаного авто (coche de segunda mano):</strong> перед оплатою варто замовити в DGT <code>informe del vehículo</code>, щоб перевірити, чи немає на авто штрафів або арештів (<code>cargas</code>). Після підписання <code>contrato de compraventa</code> оформлюють <code>transferencia</code> (зміну власника в DGT) — самостійно онлайн або через <code>gestoría</code>.",
+        "<strong>Страхування (el seguro):</strong> їздити без полісу в Іспанії заборонено навіть припаркованому авто! Базовий варіант — <code>seguro a terceros</code> (покриває шкоду іншим), розширений — <code>a terceros ampliado</code> (додає скло, крадіжку, пожежу), а повне каско — <code>seguro a todo riesgo</code> (із франшизою <code>con franquicia</code> або без неї).",
+        "<strong>ITV (Inspección Técnica de Vehículos):</strong> обов’язковий техогляд. Нові легкові авто проходять першу <code>ITV</code> через 4 роки, далі — раз на 2 роки до 10-річного віку, а старше 10 років — щороку. Після успішної перевірки ви отримуєте наліпку (<code>pegatina</code>) на лобове скло."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Процедура",
+            "Ключовий орган / термін (ES)",
+            "Що важливо знати в Іспанії"
+          ],
+          "rows": [
+            [
+              "Обмін водійських прав",
+              "DGT · canje de carné · psicotécnico",
+              "Зазвичай потрібно обміняти протягом 6 місяців після отримання резиденції (якщо є угода з країною)."
+            ],
+            [
+              "Купівля авто з пробігом",
+              "contrato de compraventa · transferencia",
+              "Спершу перевірте історію авто (informe DGT), потім подайте на зміну власника."
+            ],
+            [
+              "Обов’язкове страхування",
+              "seguro a terceros / a todo riesgo",
+              "Мінімум a terceros потрібен з першого дня; у полісі перевіряйте cobertura de grúa (евакуатор)."
+            ],
+            [
+              "Техогляд і еко-наліпка",
+              "ITV · etiqueta medioambiental",
+              "Наліпка ITV кріпиться у правому верхньому куті скла; еко-наліпка (0, ECO, C, B) потрібна в центрі Мадрида."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes de comprar un coche de segunda mano, hay que pedir el informe oficial en la DGT.",
+          "Перед купівлею вживаного авто потрібно замовити офіційний звіт у DGT.",
+          "",
+          "/ˈantes ðe komˈpɾaɾ uŋ ˈkotʃe ðe seˈɣunda ˈmano ˈaj ke peˈðiɾ el imˈfoɾme ofiˈθjal en la ðe xe ˈte/"
+        ],
+        [
+          "He pedido cita para el canje del carné y ya tengo el certificado psicotécnico.",
+          "Я записався(лася) на обмін водійського посвідчення й уже маю медичну довідку.",
+          "",
+          "/ˈe peˈðiðo ˈθita ˈpaɾa el ˈkaŋxe ðel kaɾˈne i ˈʝa ˈteŋɡo el θeɾtifiˈkaðo sikoˈteɣniko/"
+        ],
+        [
+          "Ayer pasé la ITV sin ningún fallo y me dieron la pegatina para los próximos dos años.",
+          "Учора я пройшов(ла) техогляд ITV без жодного зауваження, і мені видали наліпку на наступні два роки.",
+          "",
+          "/aˈʝeɾ paˈse la i te ˈuβe siŋ niŋˈɡuɱ ˈfaʎo i me ˈðjeɾon la peɣaˈtina ˈpaɾa los ˈpɾoɣsimos ˈðos ˈaɲos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Застосунок «miDGT» — права й документи на авто завжди в телефоні",
+        "body": "В Іспанії офіційний додаток <code>miDGT</code> (через <code>Cl@ve</code>) дозволяє тримати цифрове посвідчення водія, техпаспорт (<code>permiso de circulación</code>), дату наступної <code>ITV</code> та перевіряти бали (<code>puntos del carné</code>) прямо на смартфоні — у межах країни він має таку саму юридичну силу, як пластикова картка!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів про авто, DGT, страховку та ITV",
+      "notes": [
+        "Збережіть базову автомобільну лексику Іспанії: вона стане у пригоді під час обміну прав, купівлі авто та візиту на станцію техогляду.",
+        "Зверніть увагу на кастильську вимову <code>/θ/</code> у <code>circulación, transferencia, terceros</code> та <code>/x/</code> у <code>canje, gestoría</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el carné de conducir",
+              "водійське посвідчення",
+              "ім. ч. р.",
+              "/el kaɾˈne ðe konduˈθiɾ/",
+              "Es obligatorio llevar el carné de conducir encima."
+            ],
+            [
+              "el canje de carné",
+              "обмін іноземних прав на іспанські",
+              "ім. ч. р.",
+              "/el ˈkaŋxe ðe kaɾˈne/",
+              "El canje de carné se tramita en la DGT."
+            ],
+            [
+              "la DGT (Tráfico)",
+              "Головне управління дорожнього руху",
+              "абрев. ж. р.",
+              "/la ðe xe ˈte/",
+              "Tengo cita en la DGT el jueves por la mañana."
+            ],
+            [
+              "el psicotécnico",
+              "медкомісія / довідка для водіїв",
+              "ім. ч. р.",
+              "/el sikoˈteɣniko/",
+              "Me hice el psicotécnico en un centro médico del barrio."
+            ],
+            [
+              "el coche de segunda mano",
+              "вживаний автомобіль",
+              "ім. ч. р.",
+              "/el ˈkotʃe ðe seˈɣunda ˈmano/",
+              "Compramos un coche de segunda mano en Madrid."
+            ],
+            [
+              "la transferencia",
+              "перереєстрація авто на нового власника",
+              "ім. ж. р.",
+              "/la tɾansfeˈɾenθja/",
+              "La gestoría se encargó de toda la transferencia."
+            ],
+            [
+              "el permiso de circulación",
+              "свідоцтво про реєстрацію авто (техпаспорт)",
+              "ім. ч. р.",
+              "/el peɾˈmiso ðe θiɾkulaˈθjon/",
+              "El nuevo permiso de circulación llegó por correo."
+            ],
+            [
+              "el seguro a terceros",
+              "обов’язкова страховка (автоцивілка)",
+              "ім. ч. р.",
+              "/el seˈɣuɾo a teɾˈθeɾos/",
+              "Como mínimo hay que contratar un seguro a terceros."
+            ],
+            [
+              "el seguro a todo riesgo",
+              "повне страхування (КАСКО)",
+              "ім. ч. р.",
+              "/el seˈɣuɾo a ˈtoðo ˈrjesɣo/",
+              "Para un coche nuevo conviene un seguro a todo riesgo."
+            ],
+            [
+              "la ITV",
+              "обов’язковий технічний огляд авто",
+              "абрев. ж. р.",
+              "/la i te ˈuβe/",
+              "Mi coche tiene que pasar la ITV en octubre."
+            ],
+            [
+              "la multa",
+              "штраф (зокрема за порушення ПДР)",
+              "ім. ж. р.",
+              "/la ˈmulta/",
+              "Si pagas la multa en veinte días tienes un descuento."
+            ],
+            [
+              "la pegatina medioambiental",
+              "екологічна наліпка на лобове скло",
+              "ім. ж. р.",
+              "/la peɣaˈtina meðjoambjenˈtal/",
+              "En el centro de Madrid piden pegatina medioambiental."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Prefieres contratar un seguro a terceros ampliado o a todo riesgo con franquicia?",
+          "Ти волієш оформити розширену автоцивілку чи повне КАСКО з франшизою?",
+          "",
+          "/pɾeˈfjeɾes kontɾaˈtaɾ un seˈɣuɾo a teɾˈθeɾos ampliˈaðo o a ˈtoðo ˈrjesɣo koɱ fɾaŋˈkiθja/"
+        ],
+        [
+          "Es necesario que el vendedor entregue el permiso de circulación y la ficha técnica del coche.",
+          "Необхідно, щоб продавець передав техпаспорт і технічну картку автомобіля.",
+          "",
+          "/ˈes neθeˈsaɾjo ke el bendeˈðoɾ enˈtɾeɣe el peɾˈmiso ðe θiɾkulaˈθjon i la ˈfitʃa ˈteɣnika ðel ˈkotʃe/"
+        ],
+        [
+          "Con el sistema de carné por puntos, una multa grave puede quitarte hasta seis puntos.",
+          "За бальною системою прав серйозний штраф може зняти з тебе до шести балів.",
+          "",
+          "/kon el sisˈtema ðe kaɾˈne poɾ ˈpuntos ˈuna ˈmulta ˈɣɾaβe ˈpweðe kiˈtaɾte ˈasta ˈsejs ˈpuntos/"
+        ],
+        [
+          "En Correos puedes comprar la pegatina medioambiental por cinco euros presentando la documentación.",
+          "У відділенні Correos можна купити екологічну наліпку за п’ять євро, показавши документи на авто.",
+          "",
+          "/eŋ koˈreos ˈpweðes komˈpɾaɾ la peɣaˈtina meðjoambjenˈtal poɾ ˈθiŋko ˈewɾos pɾesenˈtando la ðokumentaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський лайфхак зі штрафами: «pronto pago» (-50%)",
+        "body": "Якщо ви отримали штраф від <code>DGT</code> (<code>una multa de tráfico</code>) і погоджуєтеся з ним, сплата протягом 20 календарних днів (<code>pronto pago</code>) дає автоматичну <strong>знижку 50%</strong>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Купівля вживаного авто та запитання про DGT в Мадриді",
+      "notes": [
+        "Дмитро купує своє перше вживане авто в Мадриді та уточнює у менеджерки автосалону Марти все про перереєстрацію (<code>transferencia</code>), страховку, <code>ITV</code> і обмін водійських прав."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dmytro",
+          "target": "Hola, Marta. Me gusta mucho este coche híbrido de segunda mano. ¿Tiene la etiqueta ECO y la ITV al día?",
+          "translation": "Привіт, Марто. Мені дуже подобається це вживане гібридне авто. У нього є еко-наліпка ECO та актуальний техогляд ITV?",
+          "note": "У Мадриді наліпка <code>ECO</code> дає вільний в’їзд у центр і знижки на паркування."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, tiene etiqueta ECO y pasó la ITV el mes pasado, así que no tendrás que volver hasta dentro de dos años.",
+          "translation": "Так, у нього наліпка ECO, і воно пройшло ITV минулого місяця, тож тобі не доведеться повертатися на техогляд ще два роки.",
+          "note": "<code>Pasar la ITV</code> — усталене дієслово для проходження техогляду."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Genial. ¿Cómo funciona la transferencia? ¿Hay que ir personalmente a la DGT?",
+          "translation": "Чудово. Як відбувається перереєстрація? Потрібно йти особисто до DGT?",
+          "note": "Безособове правило з інфінітивом: <code>¿Hay que ir…?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "No hace falta, nuestra gestoría tramita el cambio de titularidad. Solo es necesario que firmes el contrato y nos traigas tu TIE o NIE.",
+          "translation": "Не потрібно, наша хесторія оформлює зміну власника. Необхідно лише, щоб ти підписав договір і приніс свій TIE або NIE.",
+          "note": "<code>Es necesario que + Subjuntivo</code>: <code>firmes</code>, <code>traigas</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perfecto. Y respecto al seguro, ¿es obligatorio que ya esté activo el día que recoja el coche?",
+          "translation": "Чудово. А щодо страховки — обов’язково, щоб вона вже була активна в день, коли я забиратиму авто?",
+          "note": "<code>Es obligatorio que esté activo</code> (Subjuntivo від <code>estar</code>)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es obligatorio que el vehículo salga asegurado, al menos con un seguro a terceros, aunque para un híbrido te recomiendo a terceros ampliado.",
+          "translation": "Так, обов’язково, щоб автомобіль виїжджав застрахованим, щонайменше з базовою автоцивілкою, хоча для гібрида я раджу розширену.",
+          "note": "<code>Es obligatorio que salga</code> (неправильне <code>salir → salga</code>)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Me parece muy sensato. Por cierto, ya pedí cita en la DGT para el canje de mi carné con el psicotécnico listo, así que lo tendré todo en regla.",
+          "translation": "Звучить дуже розумно. До речі, я вже записався в DGT на обмін своїх прав із готовою меддовідкою, тож усе матиму в порядку.",
+          "note": "Корисний вираз: <code>tenerlo todo en regla</code> («мати всі документи в повному порядку»)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Мадридські ZBE (Zonas de Bajas Emisiones)",
+        "body": "У Мадриді, Барселоні та багатьох містах Іспанії діють зони низьких викидів (<code>ZBE</code>). Авто без еко-наліпки не можуть заїжджати в межі міста й автоматично отримують штраф із камер — завжди перевіряйте <code>pegatina medioambiental</code> перед купівлею!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el carné de conducir",
+      "el canje de carné",
+      "la DGT",
+      "el psicotécnico",
+      "el coche de segunda mano",
+      "la transferencia",
+      "el permiso de circulación",
+      "el seguro a terceros",
+      "el seguro a todo riesgo",
+      "la ITV",
+      "la multa",
+      "la pegatina medioambiental"
+    ],
+    "gaps": [
+      {
+        "prompt": "Es obligatorio que todos los vehículos ___ un seguro en vigor antes de circular. (tener)",
+        "solution": "tengan",
+        "accepted": [
+          "tengan"
+        ],
+        "hint": "<code>Es obligatorio que</code> + конкретний підмет (<code>todos los vehículos</code>) → <code>Subjuntivo</code> від <code>tener</code>.",
+        "explanation": "Неправильна основа <code>teng-</code> у 3-й ос. мн. <code>Presente de Subjuntivo</code>: <code>tengan</code>."
+      },
+      {
+        "prompt": "Para tramitar el canje de carné en la DGT, hay que ___ cita previa por internet. (записатися / попросити)",
+        "solution": "pedir",
+        "accepted": [
+          "pedir"
+        ],
+        "hint": "Після безособового <code>hay que</code> завжди ставимо інфінітив!",
+        "explanation": "<code>Hay que + infinitivo</code> виражає загальне правило: <code>hay que pedir cita previa</code>."
+      },
+      {
+        "prompt": "Es necesario que el comprador ___ el contrato de compraventa y pague las tasas. (firmar)",
+        "solution": "firme",
+        "accepted": [
+          "firme"
+        ],
+        "hint": "<code>Es necesario que + Subjuntivo</code> від <code>firmar</code> (-ar → -e).",
+        "explanation": "Після <code>es necesario que</code> зі зміною підмета ставимо <code>Subjuntivo</code>: <code>firmar → firme</code>."
+      },
+      {
+        "prompt": "Mi coche cumple cuatro años este mes, así que tengo que pasar la primera ___. (обов’язковий техогляд)",
+        "solution": "ITV",
+        "accepted": [
+          "ITV",
+          "itv"
+        ],
+        "hint": "Трилітерна іспанська абревіатура обов’язкового техогляду авто.",
+        "explanation": "<code>La ITV</code> (Inspección Técnica de Vehículos) вперше проходиться на 4-му році життя нового авто."
+      },
+      {
+        "prompt": "Hace falta que ___ el certificado psicotécnico original el día de la cita en Tráfico. (traer, tú)",
+        "solution": "traigas",
+        "accepted": [
+          "traigas"
+        ],
+        "hint": "<code>Hace falta que + Subjuntivo</code> (tú) від неправильного <code>traer</code> (<code>traigo → traigas</code>).",
+        "explanation": "Основа від <code>yo traigo</code> дає <code>traigas</code> у <code>Presente de Subjuntivo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Обов’язково, щоб автомобіль мав чинний техогляд ITV.",
+        "solution": "Es obligatorio que el coche tenga la ITV en vigor.",
+        "accepted": [
+          "Es obligatorio que el coche tenga la ITV en vigor.",
+          "Es obligatorio que el vehículo tenga la ITV en vigor."
+        ],
+        "hint": "<code>Es obligatorio que el coche tenga</code> + <code>la ITV en vigor</code>.",
+        "explanation": "Конкретний підмет (<code>el coche</code>) після <code>es obligatorio que</code> вимагає <code>tenga</code> (<code>Subjuntivo</code>)."
+      },
+      {
+        "prompt": "Потрібно оформити щонайменше базову страховку (автоцивілку).",
+        "solution": "Hay que contratar al menos un seguro a terceros.",
+        "accepted": [
+          "Hay que contratar al menos un seguro a terceros.",
+          "Hay que contratar como mínimo un seguro a terceros."
+        ],
+        "hint": "<code>Hay que contratar</code> + <code>al menos un seguro a terceros</code>.",
+        "explanation": "Загальне правило без підмета передається через <code>Hay que + infinitivo</code>."
+      },
+      {
+        "prompt": "Необхідно, щоб продавець передав техпаспорт автомобіля.",
+        "solution": "Es necesario que el vendedor entregue el permiso de circulación.",
+        "accepted": [
+          "Es necesario que el vendedor entregue el permiso de circulación.",
+          "Es necesario que el vendedor entregue el permiso de circulación del coche."
+        ],
+        "hint": "<code>Es necesario que el vendedor entregue</code> (<code>g → gu</code>!) + <code>el permiso de circulación</code>.",
+        "explanation": "Зверніть увагу на орфографічну зміну <code>entregar → entregue</code> у <code>Subjuntivo</code>."
+      },
+      {
+        "prompt": "Я записався(лася) в DGT на обмін водійського посвідчення.",
+        "solution": "He pedido cita en la DGT para el canje del carné.",
+        "accepted": [
+          "He pedido cita en la DGT para el canje del carné.",
+          "He pedido cita previa en la DGT para el canje de carné.",
+          "He pedido cita en la DGT para el canje de carné."
+        ],
+        "hint": "<code>He pedido cita en la DGT</code> + <code>para el canje del carné</code>.",
+        "explanation": "Стандартна іспанська формула для обміну прав — <code>el canje de(l) carné</code>."
+      },
+      {
+        "prompt": "Потрібно, щоб ти зробив(ла) перереєстрацію вживаного авто цього місяця.",
+        "solution": "Hace falta que hagas la transferencia del coche de segunda mano este mes.",
+        "accepted": [
+          "Hace falta que hagas la transferencia del coche de segunda mano este mes.",
+          "Es necesario que hagas la transferencia del coche de segunda mano este mes."
+        ],
+        "hint": "<code>Hace falta que hagas</code> (<code>hacer → hagas</code>) + <code>la transferencia del coche de segunda mano</code>.",
+        "explanation": "<code>Hacer</code> у <code>Presente de Subjuntivo</code> (tú) має форму <code>hagas</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматика: правила й обов’язки (Infinitivo vs Subjuntivo)",
+      "items": [
+        {
+          "term": "hay que + infinitivo",
+          "meaning": "загальне правило (ніколи не вживається з que + Subj.)"
+        },
+        {
+          "term": "es obligatorio / necesario + infinitivo",
+          "meaning": "загальна вимога без конкретного підмета"
+        },
+        {
+          "term": "es obligatorio / necesario que + Subjuntivo",
+          "meaning": "вимога до конкретного підмета (водія, авто, продавця)"
+        },
+        {
+          "term": "hace falta que + Subjuntivo",
+          "meaning": "розмовний синонім es necesario que"
+        },
+        {
+          "term": "tenga · haga · traiga · salga · pague",
+          "meaning": "часті форми Subjuntivo в темі авто й документів"
+        }
+      ]
+    },
+    {
+      "title": "Авто й DGT в Іспанії: ключові терміни",
+      "items": [
+        {
+          "term": "la DGT · el canje de carné · el psicotécnico",
+          "meaning": "Управління дорожнього руху · обмін прав · меддовідка"
+        },
+        {
+          "term": "la transferencia · el permiso de circulación",
+          "meaning": "перереєстрація власника · техпаспорт авто"
+        },
+        {
+          "term": "seguro a terceros vs a todo riesgo",
+          "meaning": "базова автоцивілка vs повне КАСКО"
+        },
+        {
+          "term": "pasar la ITV · la pegatina medioambiental",
+          "meaning": "пройти техогляд · екологічна наліпка (0, ECO, C, B)"
+        },
+        {
+          "term": "la multa · pronto pago",
+          "meaning": "штраф · сплата зі знижкою 50% за 20 днів"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильне речення про правила дорожнього руху в Іспанії:",
+      "options": [
+        "Hay que el coche tenga la ITV en vigor.",
+        "Es obligatorio que el coche tiene la ITV en vigor.",
+        "Es obligatorio que el coche tenga la ITV en vigor.",
+        "Es obligatorio que tener la ITV en vigor."
+      ],
+      "answer": 2,
+      "why": "Із конкретним підметом (<code>el coche</code>) після <code>es obligatorio que</code> вживається <code>Presente de Subjuntivo</code>: <code>tenga</code>."
+    },
+    {
+      "prompt": "Який документ оформлюють у DGT, щоб змінити власника після купівлі вживаного авто?",
+      "options": [
+        "El psicotécnico",
+        "La transferencia (cambio de titularidad)",
+        "La multa de tráfico",
+        "La pegatina medioambiental"
+      ],
+      "answer": 1,
+      "why": "<code>La transferencia</code> (офіційно <code>cambio de titularidad</code>) переоформлює авто на нового власника в реєстрі DGT."
+    },
+    {
+      "prompt": "Чим відрізняється «seguro a terceros» від «seguro a todo riesgo»?",
+      "options": [
+        "A terceros — обов’язкова базова страховка шкоди іншим, а todo riesgo — повне покриття (КАСКО).",
+        "A terceros діє лише в Мадриді, а todo riesgo — по всій Європі.",
+        "A terceros призначений лише для мотоциклів, а todo riesgo — для авто.",
+        "Вони означають одне й те саме, але todo riesgo дешевше."
+      ],
+      "answer": 0,
+      "why": "<code>Seguro a terceros</code> покриває цивільну відповідальність перед третіми особами (обов’язковий мінімум), а <code>a todo riesgo</code> покриває також власні пошкодження авто."
+    },
+    {
+      "prompt": "Доповніть речення правильною формою: «Hace falta que el vendedor ___ el impuesto antes de firmar.»",
+      "options": [
+        "paga",
+        "pagar",
+        "pague",
+        "pagado"
+      ],
+      "answer": 2,
+      "why": "Після <code>hace falta que</code> потрібен <code>Subjuntivo</code> від <code>pagar</code> із орфографічною зміною <code>g → gu</code>: <code>pague</code>."
+    },
+    {
+      "prompt": "Що означає іспанська абревіатура «ITV»?",
+      "options": [
+        "Податок на купівлю нового автомобіля",
+        "Обов’язковий періодичний технічний огляд транспортного засобу",
+        "Міжнародне водійське посвідчення",
+        "Електронна платна автострада"
+      ],
+      "answer": 1,
+      "why": "<code>ITV</code> (Inspección Técnica de Vehículos) — обов’язковий техогляд, який підтверджує безпечність і екологічні норми авто."
+    }
+  ],
+  "mission": {
+    "title": "Консультація щодо купівлі авто та обміну прав у Мадриді",
+    "prompt": "<p>Уявіть, що ви пишете повідомлення до <code>gestoría</code> або автосалону в Мадриді (7–9 речень), щоб уточнити купівлю вживаного авто й паралельно плануєте обмін прав у <code>DGT</code>:</p><ol><li>Запитайте про стан авто (<code>ITV</code>, <code>pegatina medioambiental</code>, відсутність <code>multas / cargas</code>).</li><li>Використайте щонайменше <strong>дві конструкції з Subjuntivo</strong> (<code>es obligatorio que…, es necesario que…, hace falta que…</code>) та <strong>одну безособову з інфінітивом</strong> (<code>hay que…</code>).</li><li>Уточніть деталі щодо <code>transferencia</code>, вибору <code>seguro a terceros / a todo riesgo</code> і згадайте про ваш <code>canje de carné</code>.</li></ol>",
+    "criteria": [
+      "Правильно розмежовано безособове «hay que + infinitivo» та «es obligatorio / necesario / hace falta que + Subjuntivo».",
+      "Природно використано щонайменше 6 ключових термінів уроку (DGT, canje de carné, psicotécnico, transferencia, seguro a terceros / todo riesgo, ITV, pegatina).",
+      "Повідомлення звучить ввічливо, зв’язно та реалістично для контексту Мадрида."
+    ]
+  }
+}

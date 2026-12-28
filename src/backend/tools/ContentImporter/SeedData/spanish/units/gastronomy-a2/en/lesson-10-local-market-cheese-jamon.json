@@ -1,0 +1,667 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Shop for gourmet Spanish products at a local <code>mercado municipal</code>: <code>queso manchego, jamón ibérico, aceitunas, aceite de oliva virgen extra</code>.",
+    "Order weights and portions confidently at the counter: <code>cien gramos, un cuarto (de kilo), medio kilo, una cuña, una botella</code>.",
+    "Master Spain's unique market queue etiquette (<code>¿Quién da la vez?</code> / <code>¿Quién es el último?</code>) and ask to taste items (<code>¿Lo puedo probar?</code>).",
+    "Use direct object pronouns for slicing and packing requests: <code>¿Me lo corta fino?</code>, <code>¿Me lo envasa al vacío?</code>"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Market Shopping: Weights ('cien gramos / un cuarto / medio kilo') · 'poner' · Pronouns 'lo / la / los / las'",
+      "notes": [
+        "At a Spanish market stall (<code>el puesto</code>) or deli counter (<code>charcutería / quesería</code>), the go-to verb for ordering is <code>poner</code>: <code>¿Me pone cien gramos de jamón ibérico?</code> or the polite <code>usted</code> imperative <code>Póngame un cuarto de aceitunas</code> ('Give me / weigh me a quarter kilo of olives').",
+        "Everyday Spanish weights are crisp and idiomatic: <code>cien gramos</code> (100 g), <code>ciento cincuenta gramos</code> (150 g), <code>un cuarto</code> (= <code>un cuarto de kilo</code>, 250 g), <code>medio kilo</code> (500 g), <code>un kilo</code> (1 kg). For cheese, ask for <code>una cuña de queso</code> ('a wedge of cheese').",
+        "To avoid repeating the product name when asking to taste, slice, or vacuum-pack it, pair direct object pronouns <code>lo / la / los / las</code> with indirect <code>me</code> before the verb: <code>¿Lo puedo probar?</code> ('Can I try it?' — <code>el queso</code>), <code>¿Me lo corta muy fino, por favor?</code> ('Could you slice it very thinly for me?' — <code>el jamón</code>), <code>¿Me la envasa al vacío?</code> ('Could you vacuum-pack it for me?' — <code>una cuña</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure (ES)",
+            "Market Function (A2)",
+            "Counter Example (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "¿Quién da la vez?",
+              "'Who's last in line?'",
+              "Buenos días, ¿quién da la vez aquí?",
+              "Good morning, who's last in the queue here?"
+            ],
+            [
+              "¿Me pone… / Póngame…",
+              "Ordering at the counter",
+              "Póngame cien gramos de jamón ibérico.",
+              "Could I have 100 grams of Iberian ham, please?"
+            ],
+            [
+              "un cuarto / medio kilo de…",
+              "Weights: 250 g / 500 g",
+              "Quiero un cuarto de aceitunas y medio kilo de tomates.",
+              "I'd like a quarter kilo of olives and half a kilo of tomatoes."
+            ],
+            [
+              "¿Lo / La puedo probar?",
+              "Asking for a taste",
+              "Este queso manchego tiene buena pinta: ¿lo puedo probar?",
+              "This manchego cheese looks great: may I try it?"
+            ],
+            [
+              "¿Me lo corta fino / a cuchillo?",
+              "Requesting slicing style",
+              "¿Me lo corta bien fino a cuchillo, por favor?",
+              "Could you hand-slice it very thinly for me, please?"
+            ],
+            [
+              "¿Me lo envasa al vacío?",
+              "Vacuum-packing for travel",
+              "Es para viajar: ¿me lo envasa al vacío?",
+              "It's for travelling: could you vacuum-pack it for me?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hola, buenos días, ¿quién da la vez? — La doy yo, voy detrás de este señor.",
+          "Hello, good morning, who's last in line? — I am, I'm right behind this gentleman.",
+          "",
+          "/ˈola ˈbwenos ˈðias | kjem ˈda la ˈβeθ | la ˈðoj ˈʝo ˈβoj ðeˈtɾas ðe ˈeste seˈɲoɾ/"
+        ],
+        [
+          "¿Me pone ciento cincuenta gramos de jamón ibérico cortado a cuchillo, por favor?",
+          "Could I have 150 grams of hand-sliced Iberian ham, please?",
+          "",
+          "/me ˈpone ˈθjento θiŋˈkwenta ˈɣɾamos ðe xaˈmon iˈβeɾiko koɾˈtaðo a kuˈtʃiʎo poɾ faˈβoɾ/"
+        ],
+        [
+          "Quería probar el queso manchego curado antes de llevarme una cuña de medio kilo.",
+          "I'd like to try the aged manchego cheese before taking a half-kilo wedge.",
+          "",
+          "/keˈɾia pɾoˈβaɾ el ˈkeso manˈtʃeɣo kuˈɾaðo ˈantes ðe ʎeˈβaɾme ˈuna ˈkuɲa ðe ˈmeðjo ˈkilo/"
+        ],
+        [
+          "Me llevo también un cuarto de aceitunas aliñadas y una botella de aceite de oliva virgen extra.",
+          "I'll also take a quarter kilo of marinated olives and a bottle of extra-virgin olive oil.",
+          "",
+          "/me ˈʎeβo tamˈbjen uŋ ˈkwaɾto ðe aθejˈtunas aliˈɲaðas i ˈuna βoˈteʎa ðe aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spain's Invisible Market Queue: '¿Quién da la vez?'",
+        "body": "At a Córdoba market stall (<code>el puesto</code>), shoppers rarely form a straight physical line! As soon as you arrive, ask aloud: <code>¿Quién da la vez?</code> ('Who holds the last spot?') or <code>¿Quién es el último?</code>. Someone will reply <code>Yo</code> ('Me'). Remember that person — your turn comes right after theirs, and when the next shopper asks, you reply <code>¡Yo!</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Stalls of a Spanish mercado municipal: aged queso manchego, jamón ibérico, marinated olives, and Andalusian olive oil.",
+        "altText": "Illustration of a traditional Spanish food market stocked with gourmet produce"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Gourmet Guide to Córdoba's Markets: Ham, Manchego, Olives & Andalusian 'Liquid Gold'",
+      "notes": [
+        "In Córdoba (Andalusia), food lovers flock to neighbourhood <code>mercados municipales</code> as well as the lively <code>Mercado Victoria</code>. Each <code>puesto</code> (stall) is run by a proud specialist who is happy to let you <code>probar</code> (taste) a sliver before you decide!",
+        "<strong>Cured ham (<code>jamón</code>):</strong> the crown jewel is <code>jamón ibérico de bellota</code> (acorn-fed Iberian ham — notably from Córdoba's own northern valley, <code>Los Pedroches</code>!). Ask for it thinly hand-carved: <code>cortado a cuchillo, bien fino</code>. Taking it home? Ask for <code>envasado al vacío</code> (vacuum-packing, offered almost everywhere in Spanish delis).",
+        "<strong>Manchego cheese (<code>queso manchego</code>):</strong> Spain's iconic sheep's-milk cheese from La Mancha comes in three main ages: <code>semicurado</code> (semi-cured, milder), <code>curado</code> (aged, nutty and rich), and <code>añejo / viejo</code> (extra-aged, intense). Buy it by weight or by the wedge (<code>una cuña</code>).",
+        "<strong>Olive oil & olives:</strong> Andalusia is the olive-oil capital of the world! Look for four magic words on the bottle: <code>aceite de oliva virgen extra</code> (abbreviated <code>AOVE</code>) — cold-pressed extra-virgin olive oil bursting with green fruity aroma — and pair it with <code>aceitunas aliñadas</code> (olives cured with garlic, fennel, and wild herbs)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Product (ES)",
+            "Key Varieties",
+            "How to Order at the Stall"
+          ],
+          "rows": [
+            [
+              "el jamón ibérico",
+              "de cebo · de bellota · cortado a cuchillo",
+              "Póngame cien gramos de jamón ibérico bien fino."
+            ],
+            [
+              "el queso manchego",
+              "semicurado · curado · viejo",
+              "¿Puedo probar el curado? Quiero una cuña."
+            ],
+            [
+              "las aceitunas",
+              "verdes · negras · aliñadas · sin hueso",
+              "Un cuarto de aceitunas aliñadas, por favor."
+            ],
+            [
+              "el aceite de oliva virgen extra",
+              "AOVE · cosecha temprana (early harvest)",
+              "Me llevo una botella de aceite de oliva virgen extra."
+            ],
+            [
+              "weights",
+              "cien gramos · un cuarto · medio kilo",
+              "¿Cuánto cuesta el kilo? Póngame medio kilo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuál es la diferencia entre el queso manchego semicurado y el curado?",
+          "What is the difference between semi-cured and aged manchego cheese?",
+          "",
+          "/kwal es la ðifeˈɾenθja ˈentɾe el ˈkeso manˈtʃeɣo semikuˈɾaðo i el kuˈɾaðo/"
+        ],
+        [
+          "Póngame dos sobres de cien gramos de jamón ibérico envasado al vacío para llevar de viaje.",
+          "Could I have two 100-gram vacuum-packed pouches of Iberian ham to take travelling?",
+          "",
+          "/ˈpoŋɡame ðos ˈsoβɾes ðe ˈθjeŋ ˈɡɾamos ðe xaˈmon iˈβeɾiko embaˈsaðo al βaˈθio ˈpaɾa ʎeˈβaɾ ðe ˈβjaxe/"
+        ],
+        [
+          "Estas aceitunas aliñadas de Córdoba están espectaculares, ¡póngame un cuarto más!",
+          "These Córdoba marinated olives are incredible — give me another quarter kilo!",
+          "",
+          "/ˈestas aθejˈtunas aliˈɲaðas ðe ˈkoɾðoβa esˈtan espektakuˈlaɾes | ˈpoŋɡame uŋ ˈkwaɾto mas/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Reading Price Tags: '¿A cuánto está el kilo?'",
+        "body": "Spanish market signs almost always list prices per kilogram (<code>el kilo</code>), even for prized <code>jamón ibérico</code>! Don't panic if you see €80/kg: <code>cien gramos</code> (a generous sharing plate for two!) is only €8. To check a price, ask: <code>¿A cuánto está el kilo?</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for Spanish Gourmet Markets",
+      "notes": [
+        "These 15 expressions turn any visit to a Spanish <code>mercado municipal</code> into a joy.",
+        "Mind the European Spanish <code>/θ/</code> in <code>vez, aceitunas, aceite, vacío, cien</code> and <code>/x/</code> in <code>jamón, virgen</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el mercado municipal",
+              "municipal food market",
+              "noun (m.)",
+              "/el meɾˈkaðo muniθiˈpal/",
+              "Cada sábado compro fruta y queso en el mercado municipal."
+            ],
+            [
+              "el puesto",
+              "market stall / stand",
+              "noun (m.)",
+              "/el ˈpwesto/",
+              "En este puesto venden el mejor jamón de Córdoba."
+            ],
+            [
+              "¿Quién da la vez?",
+              "Who is last in line?",
+              "phrase",
+              "/kjem ˈda la ˈβeθ/",
+              "Buenos días, ¿quién da la vez en la quesería?"
+            ],
+            [
+              "el queso manchego",
+              "Manchego sheep's cheese",
+              "noun (m.)",
+              "/el ˈkeso manˈtʃeɣo/",
+              "Me encanta el queso manchego curado."
+            ],
+            [
+              "el jamón ibérico",
+              "Iberian cured ham",
+              "noun (m.)",
+              "/el xaˈmon iˈβeɾiko/",
+              "Póngame cien gramos de jamón ibérico bien fino."
+            ],
+            [
+              "las aceitunas",
+              "olives",
+              "noun (f. pl.)",
+              "/las aθejˈtunas/",
+              "Quería un cuarto de aceitunas aliñadas."
+            ],
+            [
+              "el aceite de oliva virgen extra",
+              "extra-virgin olive oil (EVOO)",
+              "noun (m.)",
+              "/el aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa/",
+              "Córdoba produce un aceite de oliva virgen extra excelente."
+            ],
+            [
+              "cien gramos",
+              "one hundred grams (100 g)",
+              "quantity phrase",
+              "/ˈθjeŋ ˈɡɾamos/",
+              "¿Me pone cien gramos de lomo ibérico?"
+            ],
+            [
+              "un cuarto (de kilo)",
+              "a quarter kilo (250 g)",
+              "quantity phrase",
+              "/uŋ ˈkwaɾto/",
+              "Un cuarto de queso semicurado, por favor."
+            ],
+            [
+              "medio kilo",
+              "half a kilo (500 g)",
+              "quantity phrase",
+              "/ˈmeðjo ˈkilo/",
+              "Quiero medio kilo de tomates maduros."
+            ],
+            [
+              "una cuña (de queso)",
+              "a wedge of cheese",
+              "noun (f.)",
+              "/ˈuna ˈkuɲa/",
+              "Me llevo una cuña de queso manchego viejo."
+            ],
+            [
+              "probar (o→ue)",
+              "to taste, try",
+              "verb (-ar)",
+              "/pɾoˈβaɾ/",
+              "¿Lo puedo probar antes de comprarlo?"
+            ],
+            [
+              "cortar fino",
+              "to slice thinly",
+              "verb phrase",
+              "/koɾˈtaɾ ˈfino/",
+              "¿Me lo corta bien fino, por favor?"
+            ],
+            [
+              "curado / semicurado",
+              "aged / semi-cured (cheese)",
+              "adjective",
+              "/kuˈɾaðo/",
+              "Prefiero el queso curado porque tiene más sabor."
+            ],
+            [
+              "envasar al vacío",
+              "to vacuum-pack",
+              "verb phrase",
+              "/embaˈsaɾ al βaˈθio/",
+              "Es para un regalo: ¿me lo envasa al vacío?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'¿Algo más?' — The Spanish Market Stallholder's Classic Question",
+        "body": "After weighing each item, the vendor will ask <code>¿Algo más?</code> ('Anything else?') or <code>¿Qué más te pongo?</code>. When you're finished shopping, smile and say: <code>Nada más, gracias. ¿Cuánto es?</code> ('Nothing else, thank you. How much is it?')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Buying Manchego, Jamón & Olive Oil at a Córdoba Market",
+      "notes": [
+        "Kateryna visits a <code>mercado municipal</code> in Córdoba to pick up gourmet treats for dinner and gifts to take home. Notice the queue etiquette (<code>¿Quién da la vez?</code>), weights, tasting, and direct object pronouns."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Kateryna",
+          "target": "Buenos días. Perdón, ¿quién da la vez en este puesto?",
+          "translation": "Good morning. Excuse me, who is last in line at this stall?",
+          "note": "Authentic market queue phrase: <code>¿quién da la vez?</code>"
+        },
+        {
+          "speaker": "Señora en la cola",
+          "target": "La doy yo, guapa. Después de mí vas tú.",
+          "translation": "I am, dear. You're right after me.",
+          "note": "Warm Andalusian friendliness (<code>guapa / cariño</code>)."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "¡A ver, a quién le toca! Hola, buenos días, ¿qué te pongo hoy?",
+          "translation": "Right, whose turn is it! Hello, good morning, what can I get you today?",
+          "note": "<code>¿qué te pongo?</code> — classic counter greeting."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Buenos días. Quería queso manchego, pero dudo entre el semicurado y el curado. ¿Lo puedo probar?",
+          "translation": "Good morning. I'd like some manchego cheese, though I'm torn between the semi-cured and the aged. May I try it?",
+          "note": "<code>queso manchego</code>, <code>semicurado / curado</code>, <code>¿Lo puedo probar?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "¡Claro que sí, toma un trocito de cada uno! El curado tiene un sabor más intenso.",
+          "translation": "Of course, have a little piece of each! The aged one has a richer flavour.",
+          "note": "Complimentary tasting is part of Spanish market culture."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Mmm, qué rico está el curado! Póngame una cuña de un cuarto de kilo, por favor. ¿Me la envasa al vacío? Es para viajar.",
+          "translation": "Mmm, the aged one is delicious! Give me a quarter-kilo wedge, please. Could you vacuum-pack it for me? It's for travelling.",
+          "note": "<code>una cuña</code>, <code>un cuarto de kilo</code>, <code>¿Me la envasa al vacío?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Sin problema, ahora mismo te la envaso al vacío. ¿Algo más?",
+          "translation": "No problem, I'll vacuum-pack it right away. Anything else?",
+          "note": "Pronoun <code>la</code> agrees with feminine <code>una cuña</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Sí, quería cien gramos de jamón ibérico de Los Pedroches. ¿Me lo corta bien fino, por favor?",
+          "translation": "Yes, I'd like 100 grams of Iberian ham from Los Pedroches. Could you slice it very thinly for me, please?",
+          "note": "<code>cien gramos de jamón ibérico</code> + <code>¿Me lo corta bien fino?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Hecho, cortado a cuchillo bien fino. También tengo hoy aceitunas aliñadas y aceite de oliva virgen extra de Córdoba recién prensado.",
+          "translation": "Done, hand-sliced nice and thin. Today I also have marinated olives and freshly pressed Córdoba extra-virgin olive oil.",
+          "note": "<code>aceitunas aliñadas</code> + <code>aceite de oliva virgen extra</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡No me puedo resistir! Póngame medio kilo de aceitunas y una botella de aceite de oliva virgen extra. Nada más, gracias, ¿cuánto es?",
+          "translation": "I can't resist! Give me half a kilo of olives and a bottle of extra-virgin olive oil. Nothing else, thanks — how much is it?",
+          "note": "<code>medio kilo</code> + <code>Nada más, gracias, ¿cuánto es?</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Córdoba's Culinary Treasures: Los Pedroches Ham & Priego Olive Oil",
+        "body": "Córdoba province sits at the top of Spain's gourmet map: its northern oak pastures produce celebrated <code>DOP Los Pedroches jamón ibérico de bellota</code>, while its southern hills craft world-award-winning <code>aceite de oliva virgen extra</code> from <code>Priego de Córdoba</code> and <code>Baena</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el mercado municipal",
+      "el puesto",
+      "¿Quién da la vez?",
+      "el queso manchego",
+      "el jamón ibérico",
+      "las aceitunas",
+      "el aceite de oliva virgen extra",
+      "cien gramos",
+      "un cuarto de kilo",
+      "medio kilo",
+      "cortar fino",
+      "envasar al vacío"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ¿quién ___ la vez en este puesto de queso? (dar, 3rd sg.)",
+        "solution": "da",
+        "accepted": [
+          "da"
+        ],
+        "hint": "Spanish market queue idiom: <code>¿Quién ___ la vez?</code>",
+        "explanation": "<code>¿Quién da la vez?</code> is the traditional way to ask 'Who's last in line?' at Spanish markets."
+      },
+      {
+        "prompt": "___ cien gramos de jamón ibérico bien fino, por favor. (usted, poner + me)",
+        "solution": "Póngame",
+        "accepted": [
+          "Póngame"
+        ],
+        "hint": "Polite <code>usted</code> imperative of <code>poner</code> + pronoun <code>me</code> (with accent on <code>ó</code>!).",
+        "explanation": "<code>Póngame…</code> is the classic, idiomatic counter request in Spain."
+      },
+      {
+        "prompt": "Este queso manchego curado tiene muy buena pinta: ¿___ puedo probar? (direct pronoun, m. sg.)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "Masculine singular direct object pronoun replacing <code>el queso</code>.",
+        "explanation": "Replace <code>el queso</code> with <code>lo</code>: <code>¿Lo puedo probar?</code>"
+      },
+      {
+        "prompt": "Doscientos cincuenta gramos de aceitunas es un ___ de kilo.",
+        "solution": "cuarto",
+        "accepted": [
+          "cuarto"
+        ],
+        "hint": "'A quarter' of a kilo (250 g).",
+        "explanation": "At Spanish markets, shoppers almost always say <code>un cuarto (de kilo)</code> instead of 250 grams."
+      },
+      {
+        "prompt": "Quinientos gramos de tomates maduros es ___ kilo.",
+        "solution": "medio",
+        "accepted": [
+          "medio"
+        ],
+        "hint": "'Half' a kilo (500 g).",
+        "explanation": "500 grams in Spanish is <code>medio kilo</code>."
+      },
+      {
+        "prompt": "El jamón es para viajar en avión: ¿me lo envasa al ___, por favor?",
+        "solution": "vacío",
+        "accepted": [
+          "vacío"
+        ],
+        "hint": "Vacuum-packing: <code>envasar al ___</code> (with accent on <code>í</code>!).",
+        "explanation": "<code>Envasar al vacío</code> means to vacuum-pack — ideal for travelling with ham or cheese."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Good morning, who is last in line at this municipal market stall?",
+        "solution": "Buenos días, ¿quién da la vez en este puesto del mercado municipal?",
+        "accepted": [
+          "Buenos días, ¿quién da la vez en este puesto del mercado municipal?",
+          "Buenos días, ¿quién es el último en este puesto del mercado municipal?"
+        ],
+        "hint": "<code>Buenos días, ¿quién da la vez en este puesto del mercado municipal?</code>",
+        "explanation": "<code>¿Quién da la vez?</code> immediately shows you know authentic Spanish market etiquette."
+      },
+      {
+        "prompt": "Give me 100 grams of Iberian ham. Could you slice it thinly for me?",
+        "solution": "Póngame cien gramos de jamón ibérico. ¿Me lo corta fino?",
+        "accepted": [
+          "Póngame cien gramos de jamón ibérico. ¿Me lo corta fino?",
+          "¿Me pone cien gramos de jamón ibérico? ¿Me lo corta fino?"
+        ],
+        "hint": "<code>Póngame cien gramos de jamón ibérico. ¿Me lo corta fino?</code>",
+        "explanation": "Combines <code>Póngame cien gramos de…</code> with <code>¿Me lo corta fino?</code> using pronoun <code>lo</code>."
+      },
+      {
+        "prompt": "May I taste the aged manchego cheese?",
+        "solution": "¿Puedo probar el queso manchego curado?",
+        "accepted": [
+          "¿Puedo probar el queso manchego curado?"
+        ],
+        "hint": "<code>¿Puedo probar el queso manchego curado?</code>",
+        "explanation": "<code>Probar</code> = 'to taste'; <code>curado</code> = 'aged'."
+      },
+      {
+        "prompt": "I want a quarter-kilo wedge of cheese vacuum-packed.",
+        "solution": "Quiero una cuña de queso de un cuarto de kilo envasada al vacío.",
+        "accepted": [
+          "Quiero una cuña de queso de un cuarto de kilo envasada al vacío.",
+          "Quería una cuña de queso de un cuarto de kilo envasada al vacío."
+        ],
+        "hint": "<code>Quiero una cuña de queso de un cuarto de kilo envasada al vacío.</code>",
+        "explanation": "Feminine <code>una cuña</code> agrees with <code>envasada al vacío</code>."
+      },
+      {
+        "prompt": "Could I have half a kilo of marinated olives, please?",
+        "solution": "¿Me pone medio kilo de aceitunas aliñadas, por favor?",
+        "accepted": [
+          "¿Me pone medio kilo de aceitunas aliñadas, por favor?",
+          "Póngame medio kilo de aceitunas aliñadas, por favor."
+        ],
+        "hint": "<code>¿Me pone medio kilo de aceitunas aliñadas, por favor?</code>",
+        "explanation": "<code>Medio kilo</code> (500 g) + <code>aceitunas aliñadas</code> (Andalusian seasoned olives)."
+      },
+      {
+        "prompt": "I'll take a bottle of extra-virgin olive oil. Nothing else, thank you.",
+        "solution": "Me llevo una botella de aceite de oliva virgen extra. Nada más, gracias.",
+        "accepted": [
+          "Me llevo una botella de aceite de oliva virgen extra. Nada más, gracias.",
+          "Quiero una botella de aceite de oliva virgen extra. Nada más, gracias."
+        ],
+        "hint": "<code>Me llevo una botella de aceite de oliva virgen extra. Nada más, gracias.</code>",
+        "explanation": "<code>Me llevo…</code> ('I'll take…') + <code>Nada más, gracias</code> wraps up the purchase cleanly."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Spanish Market Delicacies",
+      "items": [
+        {
+          "term": "el mercado municipal · el puesto",
+          "meaning": "municipal market · market stall"
+        },
+        {
+          "term": "el queso manchego (semicurado / curado)",
+          "meaning": "Manchego cheese (semi-cured / aged)"
+        },
+        {
+          "term": "el jamón ibérico",
+          "meaning": "Iberian cured ham"
+        },
+        {
+          "term": "las aceitunas (aliñadas)",
+          "meaning": "olives (marinated)"
+        },
+        {
+          "term": "el aceite de oliva virgen extra",
+          "meaning": "extra-virgin olive oil (AOVE)"
+        },
+        {
+          "term": "una cuña de queso",
+          "meaning": "a wedge of cheese"
+        }
+      ]
+    },
+    {
+      "title": "Weights, Queue & Counter Requests",
+      "items": [
+        {
+          "term": "¿Quién da la vez?",
+          "meaning": "Who is last in line?"
+        },
+        {
+          "term": "¿Me pone…? · Póngame…",
+          "meaning": "Could I have…? / Give me…"
+        },
+        {
+          "term": "cien gramos · un cuarto · medio kilo",
+          "meaning": "100 g · 250 g · 500 g"
+        },
+        {
+          "term": "¿Lo / La puedo probar?",
+          "meaning": "May I try it?"
+        },
+        {
+          "term": "¿Me lo corta bien fino?",
+          "meaning": "Could you slice it very thinly for me?"
+        },
+        {
+          "term": "¿Me lo envasa al vacío?",
+          "meaning": "Could you vacuum-pack it for me?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What does '¿Quién da la vez?' mean at a Spanish market?",
+      "options": [
+        "How much is a kilo of cheese?",
+        "Who is last in line?",
+        "Can I pay by card?",
+        "What time does the market close?"
+      ],
+      "answer": 1,
+      "why": "<code>¿Quién da la vez?</code> (literally 'Who gives the turn?') is the classic Spanish phrase for asking who is last in the market queue."
+    },
+    {
+      "prompt": "How many grams will you get if you ask for 'un cuarto de aceitunas'?",
+      "options": [
+        "100 grams",
+        "250 grams",
+        "500 grams",
+        "1,000 grams"
+      ],
+      "answer": 1,
+      "why": "<code>Un cuarto (de kilo)</code> is a quarter of a kilogram — 250 grams."
+    },
+    {
+      "prompt": "Which sentence uses the correct direct object pronoun to ask for 'el jamón ibérico' to be sliced thinly?",
+      "options": [
+        "¿Me la corta fino, por favor?",
+        "¿Me los corta fino, por favor?",
+        "¿Me lo corta fino, por favor?",
+        "¿Me las corta fino, por favor?"
+      ],
+      "answer": 2,
+      "why": "<code>El jamón</code> is masculine singular, so the direct object pronoun is <code>lo</code>: <code>¿Me lo corta fino?</code>"
+    },
+    {
+      "prompt": "Which market service is ideal if you are packing ham or cheese in your suitcase to take home?",
+      "options": [
+        "calentar en el horno",
+        "envasar al vacío",
+        "pagar a medias",
+        "reservar una terraza"
+      ],
+      "answer": 1,
+      "why": "<code>Envasar al vacío</code> (vacuum-packing) keeps cured ham and cheese fresh and odour-free for travel."
+    },
+    {
+      "prompt": "Which manchego cheese has a deeper, more aged flavour?",
+      "options": [
+        "el queso fresco",
+        "el queso semicurado",
+        "el queso curado",
+        "el queso sin sal"
+      ],
+      "answer": 2,
+      "why": "<code>Curado</code> means aged — matured longer with a richer taste than <code>semicurado</code> or <code>fresco</code>."
+    },
+    {
+      "prompt": "What is Spain's top-grade cold-pressed olive oil called?",
+      "options": [
+        "aceite de oliva virgen extra",
+        "agua de oliva dulce",
+        "vino de oliva curado",
+        "aceituna en su punto"
+      ],
+      "answer": 0,
+      "why": "<code>Aceite de oliva virgen extra</code> (AOVE) is the highest quality category of Spanish olive oil."
+    }
+  ],
+  "mission": {
+    "title": "Gourmet Shopping at Córdoba's Municipal Market",
+    "prompt": "<p>Write a dialogue at a stall in Córdoba's <code>mercado municipal</code> (7–9 lines):</p><ol><li><strong>Queue & tasting:</strong> join the queue with <code>¿Quién da la vez?</code>, ask about <code>queso manchego</code> (<code>semicurado / curado</code>), and ask to sample it using <code>¿Lo puedo probar?</code></li><li><strong>Weights & delicacies:</strong> buy at least 3 products (<code>jamón ibérico, queso manchego, aceitunas, aceite de oliva virgen extra</code>), specifying exact weights (<code>cien gramos, un cuarto, medio kilo</code>, or <code>una cuña</code>) with <code>Póngame / ¿Me pone…?</code></li><li><strong>Slicing & packing:</strong> ask for thin slicing (<code>¿Me lo corta fino?</code>) and vacuum-packing (<code>¿Me lo envasa al vacío?</code>), then wrap up with <code>Nada más, gracias, ¿cuánto es?</code></li></ol>",
+    "criteria": [
+      "Uses the authentic queue formula '¿Quién da la vez?' and tasting request '¿Lo puedo probar?'.",
+      "Accurately uses market weights ('cien gramos, un cuarto, medio kilo, una cuña') with 'Póngame / ¿Me pone…?'.",
+      "Correctly agrees direct object pronouns ('¿Me lo corta fino?', '¿Me lo/la envasa al vacío?').",
+      "Includes key Spanish gourmet items ('queso manchego curado/semicurado, jamón ibérico, aceitunas, aceite de oliva virgen extra')."
+    ]
+  }
+}

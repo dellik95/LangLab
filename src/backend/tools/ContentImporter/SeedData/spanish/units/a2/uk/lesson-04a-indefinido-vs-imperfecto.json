@@ -1,0 +1,657 @@
+{
+  "place": "Tarragona, España",
+  "heroImage": "/images/cities/tarragona.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Чітко розрізняти тло події (<code>Pretérito Imperfecto</code>) та головну або переривальну дію (<code>Pretérito Indefinido</code>) в одному реченні.",
+    "Вільно будувати речення зі зв’язками <code>mientras + Imperfecto</code> та <code>cuando + Indefinido</code> (<code>Mientras cocinaba, sonó el teléfono</code>).",
+    "Розпізнавати й уживати зміну значення 4 класичних дієслів у двох минулих часах: <code>saber</code> (<code>sabía</code> vs <code>supe</code>), <code>conocer</code> (<code>conocía</code> vs <code>conocí</code>), <code>querer</code> (<code>quería</code> vs <code>quise / no quise</code>) та <code>poder</code> (<code>podía</code> vs <code>pude</code>).",
+    "Описувати атмосферу, погоду, час і несподівані події у живій розповіді про вечір у Таррагоні."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Сцена (Imperfecto) проти дії (Indefinido): «mientras» і «cuando»",
+      "notes": [
+        "Уявіть кінофільм про минуле. <code>Pretérito Imperfecto</code> — це <mark>декорації та тло</mark>: погода, час, настрій і тривала дія в процесі (<code>Hacía sol</code>, <code>Eran las ocho</code>, <code>Cocinaba</code>). Натомість <code>Pretérito Indefinido</code> — це <mark>кадр сюжету</mark>: конкретна завершена подія, яка рухає історію вперед або перериває фон (<code>sonó el teléfono</code>, <code>llegó el tren</code>).",
+        "Класична модель переривання поєднує обидва часи в одному реченні: <code>mientras</code> («поки») вводить фоновий процес у <code>Imperfecto</code>, а раптова дія йде в <code>Indefinido</code> — <code>Mientras cocinaba, sonó el teléfono</code>. Та сама ідея працює зі сполучником <code>cuando</code> перед переривальною дією: <code>Estaba cocinando / Cocinaba cuando sonó el teléfono</code>.",
+        "Якщо дві фонові дії відбувалися <mark>паралельно</mark> й жодна не переривала іншу, обидві ставляться в <code>Imperfecto</code>: <code>Mientras yo leía en el balcón, vosotros preparabais la cena</code>.",
+        "Якщо події йдуть <mark>ланцюжком одна за одною</mark> як послідовні кроки сюжету, усі вони стоять у <code>Indefinido</code>: <code>Llegué a Tarragona, dejé la maleta y bajé a la playa</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сюжетна модель",
+            "Формула часів",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Фон + раптове переривання",
+              "Mientras + Imperfecto, Indefinido",
+              "Mientras cocinaba, sonó el teléfono.",
+              "Поки я готував(ла), задзвонив телефон."
+            ],
+            [
+              "Фон + переривання через «cuando»",
+              "Imperfecto + cuando + Indefinido",
+              "Paseábamos por la Rambla cuando empezó a llover.",
+              "Ми гуляли Рамблою, коли почав падати дощ."
+            ],
+            [
+              "Дві паралельні фонові дії",
+              "Mientras + Imperfecto, Imperfecto",
+              "Mientras tú estudiabas, yo escuchaba música.",
+              "Поки ти вчився(лася), я слухав(ла) музику."
+            ],
+            [
+              "Ланцюжок завершених подій",
+              "Indefinido + Indefinido + Indefinido",
+              "Entró en el bar, pidió un café y leyó el periódico.",
+              "Він зайшов у бар, замовив каву й прочитав газету."
+            ],
+            [
+              "Опис декорацій (час, погода, стан)",
+              "Imperfecto (завжди!)",
+              "Eran las nueve, hacía viento y estábamos cansados.",
+              "Була дев’ята година, дув вітер, і ми були втомлені."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mientras cocinaba la pasta, se fue la luz en todo el edificio.",
+          "Поки я готував пасту, в усьому будинку зникло світло.",
+          "",
+          "/ˈmjentɾas koθiˈnaβa la ˈpasta se ˈfwe la ˈluθ en ˈtoðo el eðiˈfiθjo/"
+        ],
+        [
+          "Cuando llegamos a Tarragona, hacía mucho calor y la playa estaba llena.",
+          "Коли ми приїхали до Таррагони, було дуже спекотно, а пляж був переповнений.",
+          "",
+          "/ˈkwando ʎeˈɣamos a taraˈɣona aˈθia ˈmutʃo kaˈloɾ i la ˈplaʝa esˈtaβa ˈʎena/"
+        ],
+        [
+          "Mientras vosotros cenabais en la terraza, nosotros buscábamos aparcamiento.",
+          "Поки ви (друзі) вечеряли на терасі, ми шукали паркування.",
+          "",
+          "/ˈmjentɾas boˈsotɾos θeˈnaβajs en la teˈraθa noˈsotɾos busˈkaβamos apaɾkaˈmjento/"
+        ],
+        [
+          "Abrí la ventana, miré al mar y decidí salir a correr.",
+          "Я відчинив вікно, подивився на море й вирішив вийти на пробіжку.",
+          "",
+          "/aˈβɾi la βenˈtana miˈɾe al ˈmaɾ i deθiˈði saˈliɾ a koˈreɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золотий тест «камери»",
+        "body": "Запитайте себе: це <strong>відео на фоні</strong> (що тривало в той момент — <code>Imperfecto</code>) чи <strong>спалах фотоапарата</strong> (що сталося й завершилося — <code>Indefinido</code>)? Одне це питання миттєво знімає 90% сумнівів!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Середземноморська Таррагона: поєднуємо фон Imperfecto та головну дію Indefinido.",
+        "altText": "Ілюстрація контрасту фону та події в іспанській історії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Чотири дієслова, що змінюють значення: saber, conocer, querer, poder",
+      "notes": [
+        "У деяких дієсловах вибір між <code>Imperfecto</code> та <code>Indefinido</code> змінює не лише «тривалість», а й <mark>сам переклад</mark>! Причина логічна: <code>Imperfecto</code> описує <strong>наявний стан</strong> (знав, хотів, міг), а <code>Indefinido</code> показує <strong>точку початку або результат</strong> (дізнався, познайомився, спробував / відмовився, зумів).",
+        "<code>SABER</code>: <code>sabía</code> означає «знав раніше» (стан), а <code>supe</code> — «дізнався» у конкретний момент (<code>No sabía la noticia; la supe ayer por la tarde</code>). Зверніть увагу на неправильний корінь <code>sup-</code> у Indefinido!",
+        "<code>CONOCER</code>: <code>conocía</code> означає «знав людину чи місто, був знайомий раніше», тоді як <code>conocí</code> — «познайомився вперше» або «вперше побував у місті» (<code>Ya conocía Barcelona, pero el año pasado conocí Tarragona</code>).",
+        "<code>QUERER</code> і <code>PODER</code>: <code>quería</code> — «хотів / мав бажання», тоді як <code>quise</code> передає «спробував», а заперечення <code>no quise</code> дуже часто означає <mark>«відмовився / категорично не схотів»</mark> (<code>Le ofrecí ayuda, pero no quiso</code>). Так само <code>podía</code> — «міг / мав загальну можливість», а <code>pude / no pude</code> — «зумів (вдалося) / не зміг (не вдалося)»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Imperfecto (стан)",
+            "Indefinido (подія / результат)",
+            "Контраст у контексті (ES)"
+          ],
+          "rows": [
+            [
+              "saber",
+              "sabía — знав(ла)",
+              "supe — дізнався(лася)",
+              "Antes no sabía nada, pero ayer supe la verdad."
+            ],
+            [
+              "conocer",
+              "conocía — був(ла) знайомий(а)",
+              "conocí — познайомився(лася)",
+              "Conocí a Marta en 2023; antes no la conocía."
+            ],
+            [
+              "querer",
+              "quería — хотів(ла)",
+              "quise — спробував / no quise — відмовився",
+              "Quería ir al cine, pero mis amigos no quisieron."
+            ],
+            [
+              "poder",
+              "podía — міг(ла) (загалом)",
+              "pude — зумів(ла) / no pude — не зміг(ла)",
+              "Antes podía correr mucho; ayer no pude llegar a tiempo."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cómo supisteis que nos mudábamos a Tarragona?",
+          "Як ви (друзі) дізналися, що ми переїжджаємо до Таррагони?",
+          "",
+          "/ˈkomo suˈpistejs ke nos muˈðaβamos a taraˈɣona/"
+        ],
+        [
+          "Quise llamarte anoche, pero no pude porque me quedé sin batería.",
+          "Я спробував зателефонувати тобі вчора ввечері, але не зміг, бо розрядився телефон.",
+          "",
+          "/ˈkise ʎaˈmaɾte aˈnotʃe ˈpeɾo no ˈpuðe ˈpoɾke me keˈðe sim bateˈɾia/"
+        ],
+        [
+          "Conocí a Paula cuando estudiábamos en la universidad.",
+          "Я познайомився з Паулою, коли ми навчалися в університеті.",
+          "",
+          "/konoˈθi a ˈpawla ˈkwando estuˈðjaβamos en la uniβeɾsiˈðað/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з «no sabía» проти «no supe»!",
+        "body": "Фраза «Я не знав(ла), що ти тут!» іспанською — майже завжди <code>¡No sabía que estabas aquí!</code> (стан у минулому), а не <code>no supe</code>. Натомість <code>no supe qué decir</code> означає «я розгубився(лася) і не зміг(ла) знайти слів у той момент»."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів і зворотів для живих історій у минулому",
+      "notes": [
+        "Запам’ятайте 15 корисних слів і конструкцій, які найчастіше поєднують <code>Imperfecto</code> та <code>Indefinido</code> в іспанському мовленні. Звертайте увагу на іспанський звук <code>/θ/</code> у <code>conocer</code>, <code>anochecer</code> та <code>luz</code>.",
+        "Особливо цінні для побутових історій в Іспанії розмовні вирази <code>irse la luz</code> (зникнути світлу) та <code>quedarse sin batería</code> (розрядитися телефону)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "mientras",
+              "поки, у той час як",
+              "спол.",
+              "/ˈmjentɾas/",
+              "Mientras llovía, tomábamos un té."
+            ],
+            [
+              "cuando",
+              "коли",
+              "спол.",
+              "/ˈkwando/",
+              "Dormía cuando llamaron a la puerta."
+            ],
+            [
+              "de repente",
+              "раптом, несподівано",
+              "присл. вираз",
+              "/de reˈpente/",
+              "De repente se apagó toda la calle."
+            ],
+            [
+              "en aquel momento",
+              "у ту мить, у той момент",
+              "присл. вираз",
+              "/en aˈkel moˈmento/",
+              "En aquel momento supe la verdad."
+            ],
+            [
+              "sonar (o → ue)",
+              "дзвонити, лунати",
+              "дієсл.",
+              "/soˈnaɾ/",
+              "Sonó el móvil justo en la cena."
+            ],
+            [
+              "irse la luz",
+              "зникнути (про електрику / світло)",
+              "дієсл. вираз",
+              "/ˈiɾse la ˈluθ/",
+              "Se fue la luz en todo el barrio."
+            ],
+            [
+              "el apagón",
+              "вимкнення світла, блекаут",
+              "ім. ч. р.",
+              "/apaˈɣon/",
+              "El apagón duró media hora."
+            ],
+            [
+              "enterarse (de)",
+              "дізнатися (про щось)",
+              "зворот. дієсл.",
+              "/enteˈɾaɾse/",
+              "Me enteré de la boda ayer."
+            ],
+            [
+              "darse cuenta (de)",
+              "усвідомити, помітити",
+              "зворот. дієсл.",
+              "/ˈdaɾse ˈkwenta/",
+              "Me di cuenta de que no tenía llaves."
+            ],
+            [
+              "quedarse sin (+ ім.)",
+              "залишитися без (чогось)",
+              "дієсл. вираз",
+              "/keˈðaɾse sin/",
+              "Me quedé sin batería en el tren."
+            ],
+            [
+              "anochecer",
+              "сутеніти, смеркати",
+              "дієсл.",
+              "/anotʃeˈθeɾ/",
+              "Ya anochecía cuando llegamos."
+            ],
+            [
+              "el anfiteatro",
+              "амфітеатр",
+              "ім. ч. р.",
+              "/amfiteˈatɾo/",
+              "El anfiteatro romano mira al mar."
+            ],
+            [
+              "el paseo marítimo",
+              "набережна (морська)",
+              "ім. ч. р.",
+              "/paˈseo maˈɾitimo/",
+              "Caminábamos por el paseo marítimo."
+            ],
+            [
+              "la vela",
+              "свічка",
+              "ім. ж. р.",
+              "/ˈbela/",
+              "Encendimos dos velas en la terraza."
+            ],
+            [
+              "la casualidad",
+              "випадковість, збіг",
+              "ім. ж. р.",
+              "/kaswaliˈðað/",
+              "¡Qué casualidad encontrarte aquí!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Синонім до «supe» в розмовній мові: «me enteré»",
+        "body": "В Іспанії для значення «дізнався новину» поруч із <code>supe</code> надзвичайно часто кажуть <code>me enteré (de)</code>: <code>¿Cómo te enteraste?</code> = <code>¿Cómo lo supiste?</code> (Як ти дізнався?)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Вечірній блекаут біля Амфітеатру в Таррагоні",
+      "notes": [
+        "Марта і Пабло п’ють каву на терасі біля римського амфітеатру в Таррагоні й обговорюють учорашній несподіваний вечір. Зверніть увагу на переплетення <code>Imperfecto</code> (фон) та <code>Indefinido</code> (події), а також на <code>supe</code>, <code>conocí</code>, <code>no quiso</code> і <code>pude</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Pablo! Al final ayer no viniste al cine con nosotros. ¿Qué te pasó?",
+          "translation": "Пабло! Зрештою ти вчора не прийшов із нами в кіно. Що з тобою сталося?",
+          "note": "Завершені події вчорашнього вечора в <code>Indefinido</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡No te lo vas a creer! Eran las ocho y estaba duchándome para salir cuando, de repente, se fue la luz en toda la calle.",
+          "translation": "Ти не повіриш! Була восьма година, і я приймав душ перед виходом, коли раптом на всій вулиці зникло світло.",
+          "note": "Фон (<code>Eran las ocho</code>, <code>estaba duchándome</code>) + переривання (<code>cuando… se fue la luz</code>)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿En serio? Mientras vosotros teníais un apagón, nosotros esperábamos en la puerta del cine sin saber nada.",
+          "translation": "Серйозно? Поки у вас був блекаут, ми чекали біля входу в кінотеатр і нічого не знали.",
+          "note": "Дві паралельні фонові дії в <code>Imperfecto</code> + форма <code>vosotros</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Quise llamarte enseguida, pero no pude porque me quedé sin batería justo a las siete y media.",
+          "translation": "Я спробував зателефонувати тобі одразу, але не зміг, бо в мене сів телефон рівно о пів на восьму.",
+          "note": "Зміна значення: <code>quise</code> (спробував) + <code>no pude</code> (не вдалося)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Qué mala suerte! ¿Y qué hiciste entonces?",
+          "translation": "От не пощастило! І що ж ти тоді зробив?",
+          "note": "Наступний крок сюжету в <code>Indefinido</code> (<code>hiciste</code>)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Bajé al portal a preguntar a los vecinos y allí conocí a Javier, el chico nuevo del cuarto piso. Antes no lo conocía de nada.",
+          "translation": "Я спустився до під’їзду розпитати сусідів і там познайомився з Хав’єром, новим хлопцем із п’ятого поверху. Раніше я його зовсім не знав.",
+          "note": "Контраст <code>conocí</code> (познайомився) проти <code>no lo conocía</code> (не знав раніше)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Ah, sí? ¿Y qué tal es?",
+          "translation": "О, правда? І який він?",
+          "note": "Жива іспанська реакція."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Supermajo. Mientras charlábamos con unas velas en la terraza, supe que estudia arquitectura y que adora Tarragona. Le invité a cenar después, pero no quiso molestar y se fue a casa cuando volvió la luz.",
+          "translation": "Дуже приємний. Поки ми теревенили зі свічками на терасі, я дізнався, що він вивчає архітектуру і обожнює Таррагону. Потім я запросив його на вечерю, але він відмовився заважати й пішов додому, коли повернулося світло.",
+          "note": "<code>Mientras charlábamos</code> + <code>supe</code> (дізнався) + <code>no quiso</code> (відмовився)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Qué casualidad! Bueno, esta noche sí que puedes venir: vamos a pasear por el anfiteatro romano.",
+          "translation": "Який збіг! Ну, сьогодні ввечері ти вже точно можеш піти: ми йдемо гуляти біля римського амфітеатру.",
+          "note": "Підсилювальне іспанське <code>sí que</code> («уже точно»)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Римська Таррагона (Tarraco) і «el cuarto piso»",
+        "body": "Таррагона на узбережжі Каталонії славиться давньоримським амфітеатром просто над Середземним морем (спадщина ЮНЕСКО). А в іспанських будинках перший поверх — це <code>la planta baja</code>, тому <code>el cuarto piso</code> фактично відповідає українському п’ятому поверху!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "mientras + Imperfecto",
+      "cuando + Indefinido",
+      "sabía / supe",
+      "conocía / conocí",
+      "quería / quise",
+      "no quise",
+      "podía / pude",
+      "de repente",
+      "irse la luz",
+      "enterarse de",
+      "darse cuenta",
+      "quedarse sin batería"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mientras yo ___ la cena, sonó el teléfono. (cocinar)",
+        "solution": "cocinaba",
+        "accepted": [
+          "cocinaba"
+        ],
+        "hint": "Фонова тривала дія після <code>mientras</code> потребує <code>Imperfecto</code>.",
+        "explanation": "Дія в процесі, яку перервав дзвінок, ставиться в <code>Imperfecto</code>: <code>yo cocinaba</code>."
+      },
+      {
+        "prompt": "Estábamos paseando por la playa cuando ___ a llover. (empezar)",
+        "solution": "empezó",
+        "accepted": [
+          "empezó"
+        ],
+        "hint": "Раптова подія, що перериває прогулянку після <code>cuando</code> — це <code>Indefinido</code>.",
+        "explanation": "Переривальна дія після <code>cuando</code> вимагає <code>Indefinido</code> (3-тя ос. одн.): <code>empezó</code>."
+      },
+      {
+        "prompt": "Ayer ___ la verdad sobre el viaje gracias a Marta. (saber, yo)",
+        "solution": "supe",
+        "accepted": [
+          "supe"
+        ],
+        "hint": "Значення «дізнався(лася) вчора» — це <code>saber</code> у <code>Indefinido</code> (неправильний корінь!).",
+        "explanation": "У <code>Indefinido</code> дієслово <code>saber</code> (<code>yo supe</code>) означає «дізнатися»."
+      },
+      {
+        "prompt": "En aquella fiesta en Tarragona ___ a mi mejor amigo. (conocer, yo)",
+        "solution": "conocí",
+        "accepted": [
+          "conocí"
+        ],
+        "hint": "«Познайомився(лася) вперше» — це <code>conocer</code> у <code>Indefinido</code>.",
+        "explanation": "Перше знайомство завжди виражається через <code>Indefinido</code>: <code>conocí</code>."
+      },
+      {
+        "prompt": "Lo siento, intenté abrir la puerta pero no ___ . (poder, yo)",
+        "solution": "pude",
+        "accepted": [
+          "pude"
+        ],
+        "hint": "Конкретна невдала спроба («не зміг / не вдалося») потребує <code>Indefinido</code> від <code>poder</code>.",
+        "explanation": "<code>no pude</code> (<code>Indefinido</code>) передає конкретний результат: «не зумів / не вдалося»."
+      },
+      {
+        "prompt": "Le ofrecimos ayuda, pero él no ___ aceptarla. (querer)",
+        "solution": "quiso",
+        "accepted": [
+          "quiso"
+        ],
+        "hint": "«Він відмовився» передається через <code>no</code> + <code>querer</code> у <code>Indefinido</code> (3-тя ос. одн.).",
+        "explanation": "<code>no quiso</code> означає активну відмову в конкретний момент («відмовився»)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Поки я готував(ла), задзвонив телефон.",
+        "solution": "Mientras cocinaba, sonó el teléfono.",
+        "accepted": [
+          "Mientras cocinaba, sonó el teléfono.",
+          "Mientras yo cocinaba, sonó el teléfono."
+        ],
+        "hint": "<code>Mientras</code> + <code>Imperfecto</code> (фон), <code>Indefinido</code> (переривання).",
+        "explanation": "Класична модель переривання: <code>Mientras cocinaba, sonó el teléfono.</code>"
+      },
+      {
+        "prompt": "Було дуже спекотно, коли ми приїхали до Таррагони.",
+        "solution": "Hacía mucho calor cuando llegamos a Tarragona.",
+        "accepted": [
+          "Hacía mucho calor cuando llegamos a Tarragona.",
+          "Cuando llegamos a Tarragona, hacía mucho calor."
+        ],
+        "hint": "Погода як тло — <code>hacía mucho calor</code> (<code>Imperfecto</code>); приїзд — <code>llegamos</code> (<code>Indefinido</code>).",
+        "explanation": "Опис погоди завжди стоїть у <code>Imperfecto</code>, а факт прибуття — у <code>Indefinido</code>."
+      },
+      {
+        "prompt": "Я познайомився(лася) з Мартою минулого літа на пляжі.",
+        "solution": "Conocí a Marta el verano pasado en la playa.",
+        "accepted": [
+          "Conocí a Marta el verano pasado en la playa.",
+          "El verano pasado conocí a Marta en la playa."
+        ],
+        "hint": "«Познайомитися» = <code>conocer</code> у <code>Indefinido</code> + особисте <code>a</code> перед ім’ям.",
+        "explanation": "<code>Conocí a Marta</code> виражає першу зустріч, обов’язково з прийменником <code>a</code> перед людиною."
+      },
+      {
+        "prompt": "Учора я дізнався(лася), що ви (друзі) живете недалеко від центру.",
+        "solution": "Ayer supe que vosotros vivís cerca del centro.",
+        "accepted": [
+          "Ayer supe que vosotros vivís cerca del centro.",
+          "Ayer supe que vivís cerca del centro."
+        ],
+        "hint": "«Дізнався» = <code>supe</code>; для друзів в Іспанії — <code>vosotros vivís</code>.",
+        "explanation": "<code>saber</code> у <code>Indefinido</code> (<code>supe</code>) означає «дізнатися»."
+      },
+      {
+        "prompt": "Зрештою мені вдалося купити квитки до амфітеатру.",
+        "solution": "Al final pude comprar las entradas para el anfiteatro.",
+        "accepted": [
+          "Al final pude comprar las entradas para el anfiteatro.",
+          "Al final pude comprar entradas para el anfiteatro."
+        ],
+        "hint": "«Мені вдалося / я зумів» = <code>pude</code>; квитки на пам’ятку = <code>las entradas</code>.",
+        "explanation": "Успішний результат спроби передається через <code>pude + infinitivo</code>."
+      },
+      {
+        "prompt": "Я відмовився(лася) виходити, тому що був(ла) дуже втомлений(а).",
+        "solution": "No quise salir porque estaba muy cansado.",
+        "accepted": [
+          "No quise salir porque estaba muy cansado.",
+          "No quise salir porque estaba muy cansada."
+        ],
+        "hint": "Відмова = <code>no quise</code> (<code>Indefinido</code>); фізичний стан = <code>estaba cansado/a</code> (<code>Imperfecto</code>).",
+        "explanation": "<code>No quise salir</code> виражає відмову, а <code>estaba muy cansado</code> — фоновий стан."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Комбінації Imperfecto та Indefinido",
+      "items": [
+        {
+          "term": "Mientras + Imperfecto, Indefinido",
+          "meaning": "фонова дія, яку перериває раптова подія (Mientras cocinaba, sonó el teléfono)"
+        },
+        {
+          "term": "Imperfecto + cuando + Indefinido",
+          "meaning": "те саме переривання зі сполучником «коли» (Paseábamos cuando empezó a llover)"
+        },
+        {
+          "term": "Mientras + Imperfecto, Imperfecto",
+          "meaning": "дві паралельні фонові дії без переривання"
+        },
+        {
+          "term": "Indefinido + Indefinido",
+          "meaning": "послідовні завершені кроки сюжету (Llegué, abrí y encendí)"
+        },
+        {
+          "term": "Eran las… / Hacía sol / Estaba cansado",
+          "meaning": "час, погода та стан — декорації, завжди в Imperfecto"
+        },
+        {
+          "term": "de repente / en aquel momento",
+          "meaning": "раптом / у ту мить — сильні сигнали Indefinido"
+        }
+      ]
+    },
+    {
+      "title": "4 дієслова зі зміною значення",
+      "items": [
+        {
+          "term": "sabía vs supe",
+          "meaning": "знав (стан) vs дізнався (момент отримання новини)"
+        },
+        {
+          "term": "conocía vs conocí",
+          "meaning": "був знайомий (стан) vs познайомився вперше (подія)"
+        },
+        {
+          "term": "quería vs quise / no quise",
+          "meaning": "хотів (бажання) vs спробував / відмовився (рішення)"
+        },
+        {
+          "term": "podía vs pude / no pude",
+          "meaning": "міг загалом (можливість) vs зумів / не вдалося (результат)"
+        },
+        {
+          "term": "me enteré (de) / me di cuenta (de)",
+          "meaning": "дізнався (розмовний синонім supe) / усвідомив"
+        },
+        {
+          "term": "se fue la luz / me quedé sin batería",
+          "meaning": "зникло світло / сів телефон"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуски: «Mientras yo ___ por el paseo marítimo, de repente ___ a llover.»",
+      "options": [
+        "caminé / empezaba",
+        "caminaba / empezó",
+        "caminaba / empezaba",
+        "caminé / empezó"
+      ],
+      "answer": 1,
+      "why": "Тривала прогулянка на фоні — <code>Imperfecto</code> (<code>caminaba</code>), а раптовий початок дощу — <code>Indefinido</code> (<code>empezó</code>)."
+    },
+    {
+      "prompt": "Як правильно перекласти «Я познайомився з Аною в університеті»?",
+      "options": [
+        "Conocía a Ana en la universidad.",
+        "Sabía a Ana en la universidad.",
+        "Conocí a Ana en la universidad.",
+        "Supe a Ana en la universidad."
+      ],
+      "answer": 2,
+      "why": "Перше знайомство з людиною вимагає <code>conocer</code> у <code>Indefinido</code> (<code>conocí</code>) з прийменником <code>a</code>."
+    },
+    {
+      "prompt": "Оберіть правильне дієслово: «Ayer ___ que Marta se muda a Valencia.» (Учора я дізнався…)",
+      "options": [
+        "supe",
+        "sabía",
+        "conocí",
+        "conocía"
+      ],
+      "answer": 0,
+      "why": "Отримання новини в конкретний момент («дізнався») передає <code>saber</code> у <code>Indefinido</code>: <code>supe</code>."
+    },
+    {
+      "prompt": "Що означає речення «Le invitamos a cenar, pero no quiso venir»?",
+      "options": [
+        "Він не вмів готувати вечерю.",
+        "Він дізнався про вечерю запізно.",
+        "Він хотів прийти щовечора.",
+        "Він відмовився прийти."
+      ],
+      "answer": 3,
+      "why": "<code>no querer</code> у <code>Indefinido</code> (<code>no quiso</code>) означає конкретну відмову («відмовився»)."
+    },
+    {
+      "prompt": "У якому реченні обидві дії є паралельним фоном без переривання?",
+      "options": [
+        "Cuando abrí la puerta, vi a mi vecino.",
+        "Mientras yo leía en el sofá, mi hermana estudiaba en su cuarto.",
+        "Estábamos cenando cuando sonó la alarma.",
+        "Llegué a casa y preparé un café."
+      ],
+      "answer": 1,
+      "why": "Дві одночасні фонові дії, які не переривають одна одну, обидві ставляться в <code>Imperfecto</code>: <code>leía / estudiaba</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «El autobús iba llenísimo, pero al final ___ subir.» (зрештою я зумів сісти)",
+      "options": [
+        "podía",
+        "quise",
+        "pude",
+        "supe"
+      ],
+      "answer": 2,
+      "why": "Конкретний успішний результат спроби («зумів / вдалося») передається через <code>poder</code> у <code>Indefinido</code>: <code>pude</code>."
+    }
+  ],
+  "mission": {
+    "title": "Несподіваний вечір у Таррагоні: сцена і сюжет",
+    "prompt": "<p>Напишіть і розкажіть уголос коротку історію про несподівану пригоду в минулому (6–8 речень), де декорації <code>Imperfecto</code> переплітаються з подіями <code>Indefinido</code>:</p><ol><li><strong>Декорації (2 речення в <code>Imperfecto</code>):</strong> опишіть час, погоду й те, де ви були (наприклад, <code>Eran las…</code>, <code>Hacía…</code>, <code>Estábamos en…</code>).</li><li><strong>Переривання (2 речення):</strong> використайте принаймні один раз <code>Mientras + Imperfecto, Indefinido</code> і один раз <code>Imperfecto + cuando + Indefinido</code>.</li><li><strong>Зміна значення (2–4 речення):</strong> природно вплетіть мінімум два з чотирьох дієслів у <code>Indefinido</code> (<code>supe</code>, <code>conocí</code>, <code>no quise</code> або <code>pude / no pude</code>) і підсумуйте, чим усе закінчилося.</li></ol>",
+    "criteria": [
+      "Погоду, час і початковий стан описано в Pretérito Imperfecto.",
+      "Правильно поєднано фонову дію (Imperfecto) і переривальну подію (Indefinido) через mientras і cuando.",
+      "Коректно використано мінімум два дієслова зі зміною значення (supe, conocí, quise/no quise, pude/no pude).",
+      "Усі дієслова узгоджено в особі й числі, без плутанини між «sabía» і «supe» чи «conocía» і «conocí»."
+    ]
+  }
+}

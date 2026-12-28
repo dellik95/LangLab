@@ -1,0 +1,661 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено презентувати своє резюме та кар’єрний шлях на співбесіді в Іспанії (<code>currículum</code>, <code>entrevista de trabajo</code>, <code>experiencia laboral</code>, <code>solicitar un puesto</code>, <code>gestionar</code>).",
+    "Безпомилково поєднувати <code>Pretérito Indefinido</code> (завершені робочі етапи з датами) і <code>Pretérito Perfecto / Presente</code> (актуальний досвід без дати й поточна робота).",
+    "Обговорювати умови праці іспанського ринку: <code>jornada completa / media jornada</code>, <code>teletrabajo</code>, <code>modelo híbrido</code>, <code>sueldo</code>, <code>contrato indefinido</code>, <code>incorporación inmediata</code> та <code>vacaciones pagadas</code>.",
+    "Ставити дипломатичні запитання про зарплату й контракт через <code>Condicional Simple</code> (<code>¿Cuál sería el sueldo…?</code>, <code>¿Podría indicarme…?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Співбесіда іспанською: Indefinido vs Perfecto для досвіду та ввічливі запитання",
+      "notes": [
+        "На <code>entrevista de trabajo</code> в Іспанії головне граматичне вміння рівня A2 — чітко розрізняти часи при розповіді про кар’єру. Коли називаєте <strong>конкретний завершений період</strong> (<code>en 2022</code>, <code>durante tres años</code>, <code>en mi empresa anterior</code>) — використовуйте <strong>Pretérito Indefinido</strong>: <code>Trabajé tres años en una agencia de diseño</code>, <code>Estudié informática en Kyiv</code>.",
+        "Коли розповідаєте про <strong>накопичений досвід загалом</strong> (без точної дати завершення) або про досягнення, важливі саме зараз — вживайте <strong>Pretérito Perfecto</strong> (<code>He trabajado con clientes internacionales</code>, <code>He gestionado equipos remotos</code>). А для тривалості поточної роботи ідеально підходить конструкція <code>Llevo + час + герундій</code>: <code>Llevo dos años viviendo en Barcelona</code>.",
+        "Щоб запитати про зарплату (<code>sueldo</code>), формат роботи (<code>teletrabajo</code> / <code>modelo híbrido</code>) чи тип контракту (<code>contrato indefinido</code>) максимально дипломатично, використовуйте <strong>Condicional Simple</strong>: <code>¿Cuál sería el sueldo bruto anual?</code>, <code>¿Podría confirmarme si el puesto es de jornada completa?</code>.",
+        "Пильнуйте «хибного друга»: резюме на роботу — це завжди <code>el currículum</code> (або <code>el CV</code>, вимовляється /θe ˈuβe/). Слово <code>el resumen</code> означає «стислий переказ тексту чи фільму»!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап співбесіди",
+            "Час / Конструкція",
+            "Природна фраза (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Подача на вакансію",
+              "Presente / Perfecto",
+              "He enviado mi currículum para solicitar el puesto.",
+              "Я надіслав(-ла) резюме, щоб податися на посаду."
+            ],
+            [
+              "Попередня робота (з датою)",
+              "Pretérito Indefinido",
+              "En 2022 trabajé en atención al cliente.",
+              "У 2022 році я працював(-ла) у підтримці клієнтів."
+            ],
+            [
+              "Загальний досвід (без дати)",
+              "Pretérito Perfecto",
+              "He gestionado proyectos con clientes europeos.",
+              "Я керував(-ла) проєктами з європейськими клієнтами."
+            ],
+            [
+              "Поточний стаж",
+              "Llevo + час + -ndo",
+              "Llevo tres años trabajando en marketing digital.",
+              "Я вже три роки працюю в цифровому маркетингу."
+            ],
+            [
+              "Умови й формат",
+              "Presente / Condicional",
+              "¿Ofrecen contrato indefinido y modelo híbrido?",
+              "Чи пропонуєте ви безстроковий контракт і гібридний формат?"
+            ],
+            [
+              "Дипломатичне про зарплату",
+              "Condicional Simple",
+              "¿Cuál sería el sueldo aproximado para este puesto?",
+              "Якою була б приблизна зарплата на цій посаді?"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo cinco años de experiencia laboral: estudié ingeniería en 2019 y he trabajado con equipos internacionales.",
+          "Я маю п’ять років досвіду роботи: я закінчив(-ла) інженерію у 2019 році й працював(-ла) з міжнародними командами.",
+          "",
+          "/ˈteŋɡo ˈθiŋko ˈaɲos de ekspeˈɾjenθja laβoˈɾal estuˈðje inxeneˈɾia en doz ˈmil djeθiˈnweβe i ˈe tɾaβaˈxaðo kon eˈkipos inteɾnaθjoˈnales/"
+        ],
+        [
+          "Me interesa solicitar este puesto porque ofrece jornada completa, tres días de teletrabajo y contrato indefinido.",
+          "Мені цікаво податися на цю посаду, бо вона передбачає повну зайнятість, три дні дистанційної роботи й безстроковий контракт.",
+          "",
+          "/me inteˈɾesa soliθiˈtaɾ ˈeste ˈpwesto ˈpoɾke oˈfɾeθe xoɾˈnaða komˈpleta ˈtɾez ˈðias de teletɾaˈβaxo i konˈtɾato indefiˈniðo/"
+        ],
+        [
+          "Tengo disponibilidad de incorporación inmediata y puedo empezar el próximo lunes.",
+          "Я готовий(-а) вийти на роботу негайно й можу почати вже наступного понеділка.",
+          "",
+          "/ˈteŋɡo disponiβiliˈðað ðe iŋkoɾpoɾaˈθjon immeˈðjata i ˈpweðo empeˈθaɾ el ˈpɾoksimo ˈlunes/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно: «currículum», а не «resumen»!",
+        "body": "В іспанській мові резюме на роботу — завжди <code>el currículum</code> (або <code>el CV</code>). Слово <code>el resumen</code> означає «конспект / стислий переказ статті чи фільму». Ніколи не кажіть на співбесіді <code>Aquí tiene mi resumen</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Барселона: підготовка до співбесіди, резюме й кар’єра в міжнародному середовищі Іспанії.",
+        "altText": "Міжнародна освіта, робота та кар’єрна співбесіда"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як влаштований ринок праці в Іспанії: контракти, 14 зарплат і відпустка",
+      "notes": [
+        "В іспанських вакансіях ви постійно зустрічатимете два типи договорів: <strong><code>contrato indefinido</code></strong> (безстроковий контракт — найбажаніший і найстабільніший варіант в Іспанії) та <code>contrato temporal</code> (тимчасовий / строковий контракт).",
+        "Стандартна <strong><code>jornada completa</code></strong> (повна зайнятість) в Іспанії становить 40 годин на тиждень, часто з коротшою п’ятницею влітку (<code>jornada intensiva</code> — наприклад, 08:00–15:00). Студенти або ті, хто поєднує кілька проєктів, обирають <strong><code>media jornada</code></strong> (неповна зайнятість, зазвичай 20 годин).",
+        "За законом працівники в Іспанії мають щонайменше <strong>22–23 робочих дні</strong> (30 календарних днів) оплачуваної відпустки на рік — <code>vacaciones pagadas</code>. А зарплата (<code>sueldo</code>) традиційно обговорюється в річному брутто (<code>salario bruto anual</code>) і часто ділиться на <strong>14 виплат на рік</strong> (<code>catorce pagas</code>: 12 звичайних + додаткові у червні й грудні).",
+        "Якщо рекрутер із відділу кадрів (<code>departamento de RRHH</code> — <em>Recursos Humanos</em>) шукає кандидата, який може вийти одразу, в оголошенні пишуть <strong><code>incorporación inmediata</code></strong> («негайний вихід на роботу»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Термін вакансії (ES)",
+            "Що означає на практиці в Іспанії",
+            "Корисна фраза на співбесіді"
+          ],
+          "rows": [
+            [
+              "contrato indefinido",
+              "Безстроковий трудовий договір",
+              "¿El puesto ofrece contrato indefinido?"
+            ],
+            [
+              "jornada completa / media jornada",
+              "Повна (40 год) / неповна (~20 год) зайнятість",
+              "Busco un empleo de jornada completa."
+            ],
+            [
+              "teletrabajo / modelo híbrido",
+              "Повністю віддалено / 2–3 дні з дому",
+              "Me adapto muy bien al modelo híbrido."
+            ],
+            [
+              "incorporación inmediata",
+              "Готовність приступити до роботи одразу",
+              "Cuento con incorporación inmediata."
+            ],
+            [
+              "sueldo (12 o 14 pagas)",
+              "Річна зарплата у 12 або 14 виплатах",
+              "¿El sueldo se divide en doce o catorce pagas?"
+            ],
+            [
+              "vacaciones pagadas",
+              "Оплачувана відпустка (мін. 30 кал. днів)",
+              "¿Cuántos días de vacaciones pagadas tienen?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El departamento de RRHH me confirmó que el contrato es indefinido con veintitrés días de vacaciones pagadas.",
+          "Відділ кадрів підтвердив мені, що контракт безстроковий із двадцятьма трьома днями оплачуваної відпустки.",
+          "",
+          "/el depaɾtaˈmento ðe ˈere ˈere ˈatʃe me komfiɾˈmo ke el konˈtɾato ˈes indefiˈniðo kom bejntiˈtɾez ˈðias de βakaˈθjones paˈɣaðas/"
+        ],
+        [
+          "Cuando estudiaba en la universidad, trabajé a media jornada, pero ahora busco jornada completa.",
+          "Коли я навчався(-лася) в університеті, я працював(-ла) на пів ставки, але тепер шукаю повну зайнятість.",
+          "",
+          "/ˈkwando estuˈðjaβa en la uniβeɾsiˈðað tɾaβaˈxe a ˈmeðja xoɾˈnaða ˈpeɾo aˈoɾa ˈβusko xoɾˈnaða komˈpleta/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "14 зарплат на рік в Іспанії?",
+        "body": "В Іспанії зарплату (<code>sueldo</code>) часто виплачують не 12, а <strong>14 разів на рік</strong> (<code>catorce pagas</code>): 12 щомісячних + дві додаткові <code>pagas extraordinarias</code> у червні (перед відпусткою) та грудні (перед Різдвом). Тому на співбесіді завжди уточнюють саме річну суму — <code>salario bruto anual</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для резюме, співбесіди та кар’єри в Іспанії",
+      "notes": [
+        "Вивчіть 15 ключових термінів іспанського ринку праці, щоб упевнено читати вакансії на InfoJobs / LinkedIn і проходити співбесіди в Барселоні.",
+        "Зверніть увагу на наголос у <code>currículum</code> та <code>modelo híbrido</code>, а також на абревіатуру <code>RRHH</code> (Recursos Humanos)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el currículum (CV)",
+              "резюме",
+              "ім. ч. р.",
+              "/kuˈrikulum/",
+              "Ya he actualizado mi currículum en español."
+            ],
+            [
+              "la entrevista de trabajo",
+              "співбесіда на роботу",
+              "ім. ж. р.",
+              "/entɾeˈβista ðe tɾaˈβaxo/",
+              "Mañana tengo una entrevista de trabajo en Barcelona."
+            ],
+            [
+              "la experiencia laboral",
+              "досвід роботи",
+              "ім. ж. р.",
+              "/ekspeˈɾjenθja laβoˈɾal/",
+              "Cuento con cuatro años de experiencia laboral."
+            ],
+            [
+              "la jornada completa",
+              "повна зайнятість (повний день)",
+              "ім. ж. р.",
+              "/xoɾˈnaða komˈpleta/",
+              "Busco un empleo de jornada completa."
+            ],
+            [
+              "la media jornada",
+              "неповна зайнятість (пів ставки)",
+              "ім. ж. р.",
+              "/ˈmeðja xoɾˈnaða/",
+              "Mientras estudiaba, trabajé a media jornada."
+            ],
+            [
+              "el teletrabajo",
+              "дистанційна робота",
+              "ім. ч. р.",
+              "/teletɾaˈβaxo/",
+              "La empresa ofrece tres días de teletrabajo."
+            ],
+            [
+              "el sueldo",
+              "зарплата",
+              "ім. ч. р.",
+              "/ˈsweldo/",
+              "¿Cuál sería el sueldo bruto anual?"
+            ],
+            [
+              "solicitar un puesto",
+              "подаватися на вакансію / посаду",
+              "вираз",
+              "/soliθiˈtaɾ um ˈpwesto/",
+              "He decidido solicitar este puesto en el 22@."
+            ],
+            [
+              "el contrato indefinido",
+              "безстроковий контракт",
+              "ім. ч. р.",
+              "/konˈtɾato indefiˈniðo/",
+              "Ofrecemos un contrato indefinido desde el primer día."
+            ],
+            [
+              "la incorporación inmediata",
+              "негайний вихід на роботу",
+              "ім. ж. р.",
+              "/iŋkoɾpoɾaˈθjon immeˈðjata/",
+              "Tengo disponibilidad de incorporación inmediata."
+            ],
+            [
+              "el departamento de RRHH",
+              "відділ кадрів / HR-відділ",
+              "ім. ч. р.",
+              "/depaɾtaˈmento ðe ˈere ˈere ˈatʃe/",
+              "Me escribió el departamento de RRHH ayer."
+            ],
+            [
+              "el modelo híbrido",
+              "гібридний формат роботи",
+              "ім. ч. р.",
+              "/moˈðelo ˈiβɾiðo/",
+              "Trabajamos con un modelo híbrido muy flexible."
+            ],
+            [
+              "el candidato / la candidata",
+              "кандидат / кандидатка",
+              "ім. ч./ж. р.",
+              "/kandiˈðato/",
+              "Eres un candidato excelente para el equipo."
+            ],
+            [
+              "gestionar",
+              "керувати, вести (проєкти/клієнтів)",
+              "дієсл. (-ar)",
+              "/xestjoˈnaɾ/",
+              "He gestionado campañas en español e inglés."
+            ],
+            [
+              "las vacaciones pagadas",
+              "оплачувана відпустка",
+              "ім. ж. р. мн.",
+              "/bakaˈθjones paˈɣaðas/",
+              "El contrato incluye veintitrés días de vacaciones pagadas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Барселона та технологічний район 22@",
+        "body": "Район <code>22@</code> у Побленоу (Барселона) — один із головних інноваційних хабів Європи. У тутешніх стартапах та міжнародних компаніях під час співбесіди часто переходять на дружнє <code>tú</code>, але в першому листі чи при знайомстві безпечніше починати з <code>usted</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Співбесіда на посаду в офісі району 22@ у Барселоні",
+      "notes": [
+        "Максим проходить співбесіду з Лаурою з відділу кадрів (<code>RRHH</code>) технологічної компанії в Барселоні. Послухайте, як він чергує <strong>Pretérito Indefinido</strong> (попередня робота з датами) та <strong>Pretérito Perfecto</strong> (загальний досвід), і як дипломатично уточнює умови контракту, зарплату й гібридний формат."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "¡Buenos días, Maksym! Bienvenido al departamento de RRHH. Hemos leído tu currículum con mucho interés; gracias por solicitar este puesto.",
+          "translation": "Добрий день, Максиме! Ласкаво просимо до відділу кадрів. Ми з великим інтересом прочитали твоє резюме; дякуємо, що подався на цю посаду.",
+          "note": "<code>departamento de RRHH</code> + <code>currículum</code> + <code>solicitar este puesto</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Muchas gracias por la oportunidad, Laura. Me hace mucha ilusión estar en esta entrevista de trabajo aquí en Barcelona.",
+          "translation": "Дуже дякую за можливість, Лауро. Мені дуже приємно бути на цій співбесіді тут, у Барселоні.",
+          "note": "<code>entrevista de trabajo</code> — співбесіда на роботу."
+        },
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "Cuéntame un poco sobre tu experiencia laboral. ¿Qué proyectos has llevado en los últimos años?",
+          "translation": "Розкажи мені трохи про твій досвід роботи. Які проєкти ти вів останніми роками?",
+          "note": "Pretérito Perfecto (<code>has llevado</code>) для досвіду до теперішнього моменту."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Cuando estudiaba en la universidad trabajé a media jornada en soporte técnico. Luego, en 2022, entré en una agencia digital y trabajé allí dos años a jornada completa.",
+          "translation": "Коли я навчався в університеті, працював на неповній зайнятості в техпідтримці. Потім, у 2022 році, прийшов у діджитал-агенцію й пропрацював там два роки на повній зайнятості.",
+          "note": "Indefinido (<code>trabajé, entré</code>) для завершених етапів із датами; контраст <code>media jornada</code> vs <code>jornada completa</code>."
+        },
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "Qué buen recorrido. ¿Y has trabajado también con equipos internacionales?",
+          "translation": "Який гарний шлях. А ти працював також із міжнародними командами?",
+          "note": "Perfecto (<code>has trabajado</code>) для досвіду загалом."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, he gestionado proyectos con clientes de España y Reino Unido, tanto en oficina como en teletrabajo.",
+          "translation": "Так, я керував проєктами з клієнтами з Іспанії та Великої Британії, як в офісі, так і дистанційно.",
+          "note": "<code>he gestionado</code> + <code>teletrabajo</code>."
+        },
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "Genial, eres un candidato muy sólido. Por cierto, ¿tendrías disponibilidad de incorporación inmediata?",
+          "translation": "Чудово, ти дуже сильний кандидат. До речі, чи маєш ти можливість вийти на роботу негайно?",
+          "note": "<code>candidato</code> + <code>incorporación inmediata</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, puedo empezar la próxima semana. Si no te importa, ¿podrías confirmarme si el contrato es indefinido y si trabajáis con modelo híbrido?",
+          "translation": "Так, я можу почати наступного тижня. Якщо ти не проти, чи могла б ти підтвердити, чи контракт безстроковий і чи працюєте ви в гібридному форматі?",
+          "note": "Ввічливе <code>¿podrías confirmarme…?</code> + <code>contrato indefinido</code> + <code>modelo híbrido</code>."
+        },
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "Sí, es un contrato indefinido de jornada completa, con tres días de teletrabajo a la semana y veintitrés días de vacaciones pagadas.",
+          "translation": "Так, це безстроковий контракт на повну зайнятість, із трьома днями дистанційної роботи на тиждень і двадцятьма трьома днями оплачуваної відпустки.",
+          "note": "<code>vacaciones pagadas</code> — оплачувана відпустка."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Suena estupendo. Y una última pregunta: ¿cuál sería el sueldo bruto anual para este puesto?",
+          "translation": "Звучить чудово. І останнє запитання: якою була б річна зарплата брутто на цій посаді?",
+          "note": "Дипломатичне запитання через Condicional Simple: <code>¿cuál sería el sueldo…?</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Як закінчити співбесіду іспанською на сильній ноті",
+        "body": "В Іспанії рекрутери цінують щиру зацікавленість у команді. Наприкінці співбесіди чудово звучать фрази: <code>Muchas gracias por tu/su tiempo</code>, <code>¿Cuáles serían los próximos pasos del proceso?</code> («Якими були б наступні кроки відбору?»)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el currículum",
+      "la entrevista de trabajo",
+      "la experiencia laboral",
+      "jornada completa",
+      "media jornada",
+      "el teletrabajo",
+      "el sueldo",
+      "solicitar un puesto",
+      "el contrato indefinido",
+      "incorporación inmediata",
+      "el modelo híbrido",
+      "vacaciones pagadas"
+    ],
+    "gaps": [
+      {
+        "prompt": "Busco un empleo de ___ (40 horas a la semana), no de media jornada.",
+        "solution": "jornada completa",
+        "accepted": [
+          "jornada completa"
+        ],
+        "hint": "Іспанський термін для повної зайнятості.",
+        "explanation": "Повна зайнятість (40 год/тиждень) — <code>jornada completa</code>."
+      },
+      {
+        "prompt": "Estoy preparando mis respuestas porque mañana tengo una ___ en Barcelona. (співбесіда)",
+        "solution": "entrevista de trabajo",
+        "accepted": [
+          "entrevista de trabajo",
+          "entrevista"
+        ],
+        "hint": "Три слова: «співбесіда на роботу».",
+        "explanation": "<code>una entrevista de trabajo</code> — співбесіда при прийомі на роботу."
+      },
+      {
+        "prompt": "La empresa me ofrece estabilidad desde el primer día con un ___. (безстроковий контракт)",
+        "solution": "contrato indefinido",
+        "accepted": [
+          "contrato indefinido"
+        ],
+        "hint": "Два слова: «безстроковий трудовий договір».",
+        "explanation": "<code>un contrato indefinido</code> — безстроковий контракт в Іспанії."
+      },
+      {
+        "prompt": "Trabajamos con modelo híbrido: dos días en la oficina y tres días de ___ desde casa.",
+        "solution": "teletrabajo",
+        "accepted": [
+          "teletrabajo"
+        ],
+        "hint": "Іменник ч. р. для дистанційної роботи.",
+        "explanation": "Дистанційна робота іспанською — <code>el teletrabajo</code>."
+      },
+      {
+        "prompt": "En 2023 ___ en una empresa de logística en Madrid, pero ahora vivo en Barcelona. (trabajar)",
+        "solution": "trabajé",
+        "accepted": [
+          "trabajé"
+        ],
+        "hint": "Конкретний завершений рік (<code>En 2023</code>) вимагає <code>Pretérito Indefinido</code>!",
+        "explanation": "Із завершеним періодом у минулому вживаємо Indefinido: <code>trabajé</code>."
+      },
+      {
+        "prompt": "En los últimos años ___ proyectos con clientes de toda Europa. (gestionar — досвід до зараз)",
+        "solution": "he gestionado",
+        "accepted": [
+          "he gestionado"
+        ],
+        "hint": "Досвід без конкретної дати завершення — <code>Pretérito Perfecto</code> від <code>gestionar</code>.",
+        "explanation": "Для актуального досвіду до теперішнього моменту вживаємо Perfecto: <code>he gestionado</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я надіслав своє резюме, щоб податися на цю посаду в Барселоні.",
+        "solution": "He enviado mi currículum para solicitar este puesto en Barcelona.",
+        "accepted": [
+          "He enviado mi currículum para solicitar este puesto en Barcelona.",
+          "Envié mi currículum para solicitar este puesto en Barcelona.",
+          "He mandado mi currículum para solicitar este puesto en Barcelona."
+        ],
+        "hint": "<code>currículum</code> + <code>para solicitar este puesto</code>.",
+        "explanation": "<code>He enviado mi currículum para solicitar este puesto en Barcelona.</code>"
+      },
+      {
+        "prompt": "У мене три роки досвіду роботи, і я керував міжнародними проєктами.",
+        "solution": "Tengo tres años de experiencia laboral y he gestionado proyectos internacionales.",
+        "accepted": [
+          "Tengo tres años de experiencia laboral y he gestionado proyectos internacionales."
+        ],
+        "hint": "<code>experiencia laboral</code> + Perfecto <code>he gestionado</code>.",
+        "explanation": "<code>Tengo tres años de experiencia laboral y he gestionado proyectos internacionales.</code>"
+      },
+      {
+        "prompt": "У 2022 році я працював на неповній зайнятості, поки навчався.",
+        "solution": "En 2022 trabajé a media jornada mientras estudiaba.",
+        "accepted": [
+          "En 2022 trabajé a media jornada mientras estudiaba."
+        ],
+        "hint": "Indefinido <code>trabajé</code> + <code>a media jornada</code> + Imperfecto <code>mientras estudiaba</code>.",
+        "explanation": "<code>En 2022 trabajé a media jornada mientras estudiaba.</code>"
+      },
+      {
+        "prompt": "Я шукаю безстроковий контракт на повну зайнятість із гібридним форматом.",
+        "solution": "Busco un contrato indefinido de jornada completa con modelo híbrido.",
+        "accepted": [
+          "Busco un contrato indefinido de jornada completa con modelo híbrido.",
+          "Busco un contrato indefinido a jornada completa con modelo híbrido."
+        ],
+        "hint": "<code>contrato indefinido</code> + <code>jornada completa</code> + <code>modelo híbrido</code>.",
+        "explanation": "<code>Busco un contrato indefinido de jornada completa con modelo híbrido.</code>"
+      },
+      {
+        "prompt": "Якою була б приблизна зарплата на цій посаді?",
+        "solution": "¿Cuál sería el sueldo aproximado para este puesto?",
+        "accepted": [
+          "¿Cuál sería el sueldo aproximado para este puesto?",
+          "¿Cuál sería el salario aproximado para este puesto?"
+        ],
+        "hint": "Дипломатичне питання в Condicional Simple: <code>¿Cuál sería el sueldo…?</code>",
+        "explanation": "<code>¿Cuál sería el sueldo aproximado para este puesto?</code>"
+      },
+      {
+        "prompt": "Я готовий до негайного виходу на роботу, і контракт включає оплачувану відпустку.",
+        "solution": "Tengo incorporación inmediata y el contrato incluye vacaciones pagadas.",
+        "accepted": [
+          "Tengo incorporación inmediata y el contrato incluye vacaciones pagadas.",
+          "Tengo disponibilidad de incorporación inmediata y el contrato incluye vacaciones pagadas."
+        ],
+        "hint": "<code>incorporación inmediata</code> + <code>vacaciones pagadas</code>.",
+        "explanation": "<code>Tengo incorporación inmediata y el contrato incluye vacaciones pagadas.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Резюме, співбесіда та часи минулого",
+      "items": [
+        {
+          "term": "el currículum (CV)",
+          "meaning": "резюме (увага: НЕ el resumen!)"
+        },
+        {
+          "term": "la entrevista de trabajo · solicitar un puesto",
+          "meaning": "співбесіда · подаватися на вакансію"
+        },
+        {
+          "term": "la experiencia laboral · gestionar",
+          "meaning": "досвід роботи · керувати проєктами"
+        },
+        {
+          "term": "el departamento de RRHH · el/la candidato/a",
+          "meaning": "відділ кадрів (HR) · кандидат / кандидатка"
+        },
+        {
+          "term": "En 2022 trabajé… (Indefinido)",
+          "meaning": "конкретна завершена робота з датою в минулому"
+        },
+        {
+          "term": "He gestionado… / Llevo 2 años trabajando…",
+          "meaning": "загальний актуальний досвід / поточний стаж"
+        }
+      ]
+    },
+    {
+      "title": "Умови контракту в Іспанії",
+      "items": [
+        {
+          "term": "el contrato indefinido",
+          "meaning": "безстроковий трудовий договір"
+        },
+        {
+          "term": "jornada completa / media jornada",
+          "meaning": "повна зайнятість (40 год) / неповна зайнятість"
+        },
+        {
+          "term": "el teletrabajo · el modelo híbrido",
+          "meaning": "дистанційна робота · гібридний формат"
+        },
+        {
+          "term": "el sueldo (12 o 14 pagas)",
+          "meaning": "зарплата (12 або 14 виплат на рік в Іспанії)"
+        },
+        {
+          "term": "la incorporación inmediata",
+          "meaning": "негайний вихід на роботу"
+        },
+        {
+          "term": "las vacaciones pagadas",
+          "meaning": "оплачувана відпустка (мін. 30 кал. днів/рік)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке іспанське слово означає «резюме» при подачі на роботу?",
+      "options": [
+        "el currículum",
+        "el resumen",
+        "la receta",
+        "la fianza"
+      ],
+      "answer": 0,
+      "why": "Резюме іспанською — <code>el currículum</code> (або <code>el CV</code>); <code>el resumen</code> означає «стислий переказ тексту»."
+    },
+    {
+      "prompt": "Студент хоче працювати лише 20 годин на тиждень, щоб встигати на пари. Який тип зайнятості він шукає?",
+      "options": [
+        "jornada completa",
+        "incorporación inmediata",
+        "media jornada",
+        "contrato indefinido"
+      ],
+      "answer": 2,
+      "why": "Неповна зайнятість (пів ставки) називається <code>media jornada</code>."
+    },
+    {
+      "prompt": "Як дипломатично запитати на співбесіді про приблизну зарплату?",
+      "options": [
+        "¿Cuánto dinero me das ya?",
+        "¿Cuál sería el sueldo aproximado para este puesto?",
+        "¿Dónde está tu currículum?",
+        "¿Cuándo terminas la entrevista?"
+      ],
+      "answer": 1,
+      "why": "Використання <code>Condicional Simple</code> (<code>¿Cuál sería el sueldo…?</code>) звучить ввічливо й професійно."
+    },
+    {
+      "prompt": "Оберіть речення, де ПРАВИЛЬНО використано минулий час для конкретної попередньої роботи:",
+      "options": [
+        "En 2023 he trabajado en una oficina de diseño.",
+        "En 2023 trabajaba una vez y solicito el puesto.",
+        "En 2023 trabajé en una agencia de diseño en Madrid.",
+        "En 2023 trabajo tres años en Madrid."
+      ],
+      "answer": 2,
+      "why": "Із завершеним роком (<code>En 2023</code>) іспанська вимагає <code>Pretérito Indefinido</code>: <code>trabajé</code>."
+    },
+    {
+      "prompt": "Що означає в іспанській вакансії формулювання «contrato indefinido e incorporación inmediata»?",
+      "options": [
+        "Тимчасовий контракт і стажування за пів року.",
+        "Безстроковий контракт і готовність вийти на роботу одразу.",
+        "Робота лише на вихідних без відпустки.",
+        "Неповна зайнятість без оплати."
+      ],
+      "answer": 1,
+      "why": "<code>contrato indefinido</code> = безстроковий контракт; <code>incorporación inmediata</code> = негайний вихід на роботу."
+    },
+    {
+      "prompt": "Яка репліка ПРАВИЛЬНО описує ваш актуальний досвід без конкретної дати (Pretérito Perfecto)?",
+      "options": [
+        "He gestionado proyectos con clientes internacionales.",
+        "Gestioné proyectos hoy en la entrevista.",
+        "Gestionaba proyectos mañana por la tarde.",
+        "Gestionaré experiencia laboral ayer."
+      ],
+      "answer": 0,
+      "why": "Для накопиченого досвіду без фіксованої дати в минулому використовуємо <code>Pretérito Perfecto</code>: <code>He gestionado…</code>"
+    }
+  ],
+  "mission": {
+    "title": "Самопрезентація на співбесіді в Барселоні (60 секунд)",
+    "prompt": "<p>Підготуйте свою коротку самопрезентацію для співбесіди в іспанській компанії (7–9 речень) і прочитайте її вголос:</p><ol><li><strong>Досвід і резюме (4–5 речень):</strong> представте свій досвід (<code>currículum</code>, <code>experiencia laboral</code>, <code>gestionar</code>), обов’язково поєднавши мінімум 1 конкретний факт у <code>Pretérito Indefinido</code> (наприклад, рік навчання чи попередня робота) та 1 загальний факт у <code>Pretérito Perfecto</code> (або <code>Llevo + час + -ndo</code>).</li><li><strong>Очікування та ввічливі запитання до RRHH (3–4 речення):</strong> вкажіть, чи готові ви до <code>incorporación inmediata</code>, який графік вам підходить (<code>jornada completa / media jornada</code>, <code>teletrabajo / modelo híbrido</code>), і поставте 2 дипломатичні запитання через <code>Condicional Simple</code> про <code>contrato indefinido</code>, <code>sueldo</code> або <code>vacaciones pagadas</code>.</li></ol>",
+    "criteria": [
+      "Правильно розрізнено Pretérito Indefinido (завершений етап із датою) та Pretérito Perfecto / Presente (актуальний досвід).",
+      "Вжито щонайменше 6 слів із теми кар’єри (currículum, entrevista de trabajo, experiencia laboral, jornada completa / media jornada, teletrabajo, contrato indefinido, incorporación inmediata, sueldo).",
+      "Сформульовано мінімум 2 ввічливі запитання до рекрутера у Condicional Simple (¿Cuál sería…?, ¿Podría indicarme…?).",
+      "Текст не містить «хибного друга» el resumen замість el currículum і звучить природно для ділової розмови."
+    ]
+  }
+}

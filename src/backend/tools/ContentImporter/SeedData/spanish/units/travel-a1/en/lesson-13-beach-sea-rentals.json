@@ -1,0 +1,611 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 55,
+  "objectives": [
+    "Rent beach and sea gear in Spain with confidence: <code>alquilar una tumbona</code>, <code>una sombrilla</code>, <code>un kayak</code>, or <code>una tabla de paddle surf</code>.",
+    "Ask about rules and rental prices using <code>¿Se puede + infinitivo?</code> and <code>¿Cuánto cuesta alquilar…?</code>.",
+    "Understand Spanish beach safety flags (<code>bandera verde / amarilla / roja</code>) and sun-protection basics (<code>crema solar</code>, <code>gafas de sol</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Beach Rules & Rental Prices: ¿SE PUEDE + infinitivo? & ¿CUÁNTO CUESTA ALQUILAR…?",
+      "notes": [
+        "To politely ask whether something is allowed or possible at the beach, Spanish uses the impersonal frame <code>¿Se puede + infinitive?</code> ('Can one / Is it possible to…?'): <code>¿Se puede nadar hoy?</code> ('Can you swim today?'), <code>¿Se puede alquilar un kayak aquí?</code> ('Can you rent a kayak here?').",
+        "Short answers follow the exact same pattern: <code>Sí, se puede</code> ('Yes, you can') or <code>No, hoy no se puede</code> ('No, not today').",
+        "To check rental rates, use <code>¿Cuánto cuesta + infinitive / singular noun?</code> or <code>¿Cuánto cuestan + plural noun?</code>: <code>¿Cuánto cuesta alquilar una sombrilla?</code> ('How much does it cost to rent a beach umbrella?').",
+        "For rental duration, pair the price with <code>por</code> or <code>para</code>: <code>por una hora</code> ('for one hour'), <code>para todo el día</code> ('for the whole day')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "A1 Formula",
+            "Purpose",
+            "Málaga Example (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "¿Se puede + infinitivo?",
+              "Ask permission / possibility",
+              "¿Se puede nadar con bandera amarilla?",
+              "/se ˈpweðe naˈðaɾ kom banˈdeɾa amaˈɾiʎa/"
+            ],
+            [
+              "Sí, se puede / No se puede",
+              "Quick rule confirmation",
+              "Con bandera roja no se puede entrar al agua.",
+              "/kom banˈdeɾa ˈroxa ˈno se ˈpweðe enˈtɾaɾ al ˈaɣwa/"
+            ],
+            [
+              "¿Cuánto cuesta alquilar…?",
+              "Ask rental price (singular / action)",
+              "¿Cuánto cuesta alquilar una tumbona?",
+              "/ˈkwanto ˈkwesta alkiˈlaɾ ˈuna tumˈbona/"
+            ],
+            [
+              "¿Cuánto cuestan + plural?",
+              "Ask price for multiple items",
+              "¿Cuánto cuestan dos tumbonas y una sombrilla?",
+              "/ˈkwanto ˈkwestan ˈdos tumˈbonas i ˈuna somˈbɾiʎa/"
+            ],
+            [
+              "Quiero alquilar… por / para…",
+              "Book gear for a set time",
+              "Quiero alquilar un kayak por una hora.",
+              "/ˈkjeɾo alkiˈlaɾ uŋ ˈkaʝak poɾ ˈuna ˈoɾa/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿se puede alquilar una sombrilla aquí?",
+          "Excuse me, can you rent a beach umbrella here?",
+          "",
+          "/peɾˈðone | se ˈpweðe alkiˈlaɾ ˈuna somˈbɾiʎa aˈki/"
+        ],
+        [
+          "¿Cuánto cuesta alquilar una tabla de paddle surf por una hora?",
+          "How much does it cost to rent a paddleboard for one hour?",
+          "",
+          "/ˈkwanto ˈkwesta alkiˈlaɾ ˈuna ˈtaβla ðe ˈpaðel ˈsuɾf poɾ ˈuna ˈoɾa/"
+        ],
+        [
+          "Hoy hace mucho sol, necesitamos crema solar y gafas de sol.",
+          "It is very sunny today; we need sunscreen and sunglasses.",
+          "",
+          "/ˈoj ˈaθe ˈmutʃo ˈsol | neθesiˈtamos ˈkɾema soˈlaɾ i ˈɣafas ðe ˈsol/"
+        ],
+        [
+          "¿Se puede pagar con tarjeta en el chiringuito?",
+          "Can you pay by card at the beach bar?",
+          "",
+          "/se ˈpweðe paˈɣaɾ kon taɾˈxeta en el tʃiɾiŋˈɡito/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Beach Words: «tumbona» & «chiringuito»",
+        "body": "Along the Costa del Sol, a beach sunbed is <code>la tumbona</code> (or <code>la hamaca</code>), and a laid-back beachfront bar right on the sand is <code>el chiringuito</code>—often the same spot where you grab cold drinks and pay for your <code>tumbonas</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Sunny coastal relaxation in Spain: renting sunbeds, checking sea flags, and enjoying water sports.",
+        "altText": "Illustration for beach rentals and sea activities in Málaga"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spanish Beaches in Practice: Safety Flags, Sun Care & Water Sports",
+      "notes": [
+        "Every main Spanish beach has lifeguards (<code>el socorrista</code>) on duty and a prominent safety flag (<code>la bandera</code>). Flag colors are strict safety rules rather than casual suggestions.",
+        "<code>Bandera verde</code> means calm water and safe swimming (<code>se puede nadar</code>). <code>Bandera amarilla</code> signals waves or currents—swim with caution (<code>con precaución</code>). <code>Bandera roja</code> means swimming is strictly forbidden (<code>prohibido bañarse</code>).",
+        "The Andalusian sun is intense even in spring, so always pack <code>crema solar</code> (sunscreen, ideally <code>protección cincuenta</code>), a <code>toalla</code> (towel), and <code>gafas de sol</code> (sunglasses).",
+        "For sea activities, look for a water-sports kiosk (<code>alquiler náutico</code>) offering <code>kayak</code> and <code>paddle surf</code>; rentals normally include a life jacket (<code>el chaleco salvavidas</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Beach Flag (ES)",
+            "What It Means",
+            "Useful Spanish Phrase"
+          ],
+          "rows": [
+            [
+              "Bandera verde",
+              "Calm sea, safe to swim",
+              "Hoy hay bandera verde, ¡se puede nadar!"
+            ],
+            [
+              "Bandera amarilla",
+              "Waves or wind—swim carefully",
+              "Hay bandera amarilla, debemos tener cuidado."
+            ],
+            [
+              "Bandera roja",
+              "Dangerous sea—no entering the water",
+              "Hay bandera roja, hoy no se puede bañarse."
+            ],
+            [
+              "Bandera azul",
+              "Eco-label for clean, top-quality beaches",
+              "La playa de La Malagueta tiene bandera azul."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mira, hoy hay bandera verde y el agua está muy tranquila.",
+          "Look, there is a green flag today and the water is very calm.",
+          "",
+          "/ˈmiɾa | ˈoj ˈaj βanˈdeɾa ˈβeɾðe i el ˈaɣwa esˈta ˈmuj tɾaŋˈkila/"
+        ],
+        [
+          "Con bandera roja está prohibido nadar en el mar.",
+          "With a red flag, swimming in the sea is forbidden.",
+          "",
+          "/kom banˈdeɾa ˈroxa esˈta pɾojˈβiðo naˈðaɾ en el ˈmaɾ/"
+        ],
+        [
+          "¿El alquiler del kayak incluye el chaleco salvavidas?",
+          "Does the kayak rental include a life jacket?",
+          "",
+          "/el alkiˈleɾ ðel ˈkaʝak iŋˈkluʝe el tʃaˈleko salβaˈβiðas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Ignore the Red Flag (bandera roja)!",
+        "body": "Spanish lifeguards (<code>socorristas</code>) immediately blow their whistle if anyone enters the water under a <code>bandera roja</code>. Beyond dangerous rip currents, ignoring red-flag warnings can carry a local fine."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 13 Key Words for Beach & Rentals in Málaga",
+      "notes": [
+        "Learn these 13 beach essentials with their articles—they cover sunbed rentals, water sports, and coastal safety.",
+        "Notice the Spain pronunciation of <code>/ʎ/</code> in <code>sombrilla</code> (/somˈbɾiʎa/) and <code>toalla</code> (/toˈaʎa/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la playa",
+              "beach",
+              "noun (f.)",
+              "/la ˈplaʝa/",
+              "Vamos a la playa por la mañana."
+            ],
+            [
+              "alquilar",
+              "to rent",
+              "verb (-ar)",
+              "/alkiˈlaɾ/",
+              "Quiero alquilar dos tumbonas."
+            ],
+            [
+              "la tumbona",
+              "sunbed / lounger",
+              "noun (f.)",
+              "/la tumˈbona/",
+              "Esta tumbona está libre."
+            ],
+            [
+              "la sombrilla",
+              "beach umbrella / parasol",
+              "noun (f.)",
+              "/la somˈbɾiʎa/",
+              "Necesitamos una sombrilla grande."
+            ],
+            [
+              "la bandera",
+              "flag (beach safety)",
+              "noun (f.)",
+              "/la βanˈdeɾa/",
+              "Hoy hay bandera verde."
+            ],
+            [
+              "la crema solar",
+              "sunscreen",
+              "noun (f.)",
+              "/la ˈkɾema soˈlaɾ/",
+              "Siempre uso crema solar."
+            ],
+            [
+              "las gafas de sol",
+              "sunglasses",
+              "noun (f. pl.)",
+              "/las ˈɣafas ðe ˈsol/",
+              "No encuentro mis gafas de sol."
+            ],
+            [
+              "la toalla",
+              "towel",
+              "noun (f.)",
+              "/la toˈaʎa/",
+              "Llevo una toalla azul en la mochila."
+            ],
+            [
+              "el kayak",
+              "kayak",
+              "noun (m.)",
+              "/el ˈkaʝak/",
+              "¿Cuánto cuesta alquilar un kayak?"
+            ],
+            [
+              "el paddle surf",
+              "stand-up paddleboard",
+              "noun (m.)",
+              "/el ˈpaðel ˈsuɾf/",
+              "El paddle surf es muy divertido."
+            ],
+            [
+              "nadar",
+              "to swim",
+              "verb (-ar)",
+              "/naˈðaɾ/",
+              "¿Se puede nadar aquí?"
+            ],
+            [
+              "el socorrista",
+              "lifeguard",
+              "noun (m./f.)",
+              "/el sokoˈrista/",
+              "El socorrista vigila la playa."
+            ],
+            [
+              "el chiringuito",
+              "beach bar / café",
+              "noun (m.)",
+              "/el tʃiɾiŋˈɡito/",
+              "Comemos pescado en el chiringuito."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Queremos dos tumbonas y una sombrilla cerca del mar.",
+          "We want two sunbeds and a beach umbrella near the sea.",
+          "",
+          "/keˈɾemos ˈdos tumˈbonas i ˈuna somˈbɾiʎa ˈθeɾka ðel ˈmaɾ/"
+        ],
+        [
+          "¿Dónde está el alquiler de kayak y paddle surf?",
+          "Where is the kayak and paddleboard rental?",
+          "",
+          "/ˈdonde esˈta el alkiˈleɾ ðe ˈkaʝak i ˈpaðel ˈsuɾf/"
+        ],
+        [
+          "Ponte crema solar antes de entrar al agua.",
+          "Put on sunscreen before going into the water.",
+          "",
+          "/ˈponte ˈkɾema soˈlaɾ ˈantes ðe enˈtɾaɾ al ˈaɣwa/"
+        ],
+        [
+          "Necesito una toalla seca después de nadar.",
+          "I need a dry towel after swimming.",
+          "",
+          "/neθeˈsito ˈuna toˈaʎa ˈseka ðesˈpwes ðe naˈðaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Handy Pair: «sombrilla» vs. «paraguas»",
+        "body": "Spanish uses two separate words for umbrellas: <code>la sombrilla</code> shields you from the sun (<code>sombra</code> = shade), while <code>el paraguas</code> protects you from rain (<code>para aguas</code>)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At La Malagueta Beach — Renting Sunbeds & a Kayak",
+      "notes": [
+        "Iryna and a friend arrive at Málaga's famous city beach—<code>Playa de La Malagueta</code>—and speak with the beach rental attendant."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "¡Buenos días! Perdone, ¿se puede alquilar dos tumbonas y una sombrilla aquí?",
+          "translation": "Good morning! Excuse me, can we rent two sunbeds and a beach umbrella here?",
+          "note": "Polite <code>Perdone</code> + <code>¿se puede alquilar…?</code>"
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Buenos días. Sí, claro. Tenemos sitios libres en la segunda fila, muy cerca del agua.",
+          "translation": "Good morning. Yes, of course. We have free spots in the second row, very close to the water.",
+          "note": "<code>sitios libres</code> — available spots."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Genial. ¿Cuánto cuesta todo para el día entero?",
+          "translation": "Great. How much is everything for the whole day?",
+          "note": "<code>¿Cuánto cuesta…?</code> + <code>para el día entero</code>."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Son dieciocho euros por dos tumbonas y la sombrilla. ¿Quiere pagar con tarjeta o en efectivo?",
+          "translation": "It is eighteen euros for two sunbeds and the umbrella. Would you like to pay by card or in cash?",
+          "note": "<code>con tarjeta o en efectivo</code> — by card or cash."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Con tarjeta, por favor. Una pregunta más: hoy hay bandera verde, ¿verdad? ¿Se puede alquilar un kayak?",
+          "translation": "By card, please. One more question: there is a green flag today, right? Can we rent a kayak?",
+          "note": "<code>¿verdad?</code> — 'right?', a handy confirmation tag."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Sí, hoy hay bandera verde y el mar está perfecto. Un kayak doble cuesta quince euros por una hora, con chalecos incluidos.",
+          "translation": "Yes, there is a green flag today and the sea is perfect. A double kayak costs fifteen euros for one hour, life jackets included.",
+          "note": "<code>por una hora</code> — for one hour."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué bien! Primero nos ponemos crema solar y a las doce cogemos el kayak. ¡Muchas gracias!",
+          "translation": "Awesome! First we'll put on sunscreen and at twelve we'll take the kayak. Thank you very much!",
+          "note": "<code>coger</code> — classic Spain Spanish verb for 'to take / grab'."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Málaga & Beachfront «espetos de sardinas»",
+        "body": "Next to nearly every <code>chiringuito</code> in Málaga, you'll see old wooden fishing boats filled with glowing embers grilling <code>espetos de sardinas</code>—fresh sardines skewered on reeds. It is the signature coastal treat of the Costa del Sol!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la playa",
+      "alquilar",
+      "la tumbona",
+      "la sombrilla",
+      "la bandera",
+      "la crema solar",
+      "las gafas de sol",
+      "la toalla",
+      "el kayak",
+      "el paddle surf",
+      "nadar",
+      "el chiringuito"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿___ puede alquilar una sombrilla aquí? (can one / is it possible)",
+        "solution": "se",
+        "accepted": [
+          "se"
+        ],
+        "hint": "The impersonal Spanish permission frame is <code>¿se puede + infinitivo?</code>",
+        "explanation": "Use <code>¿Se puede + infinitive?</code> to ask 'Can you / Is it allowed to…?'"
+      },
+      {
+        "prompt": "¿Cuánto ___ alquilar un kayak por una hora? (does it cost)",
+        "solution": "cuesta",
+        "accepted": [
+          "cuesta"
+        ],
+        "hint": "Before an infinitive like <code>alquilar</code>, use the singular form of <code>costar</code>.",
+        "explanation": "With an infinitive, always use singular: <code>¿Cuánto cuesta alquilar…?</code>"
+      },
+      {
+        "prompt": "Hoy hay bandera ___ y el mar está muy tranquilo. (green)",
+        "solution": "verde",
+        "accepted": [
+          "verde"
+        ],
+        "hint": "A green flag means safe swimming conditions.",
+        "explanation": "<code>bandera verde</code> is the green safety flag on Spanish beaches."
+      },
+      {
+        "prompt": "Hace mucho sol, necesito comprar ___ solar en la farmacia. (cream / sunscreen)",
+        "solution": "crema",
+        "accepted": [
+          "crema"
+        ],
+        "hint": "Sunscreen in Spanish is <code>la crema solar</code>.",
+        "explanation": "<code>crema solar</code> is essential sun protection on the Spanish coast."
+      },
+      {
+        "prompt": "Queremos alquilar dos ___ cerca del mar para todo el día. (sunbeds)",
+        "solution": "tumbonas",
+        "accepted": [
+          "tumbonas"
+        ],
+        "hint": "Add <code>-s</code> to form the plural of <code>la tumbona</code>.",
+        "explanation": "<code>dos tumbonas</code> means two beach sunbeds."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Can you swim here today?",
+        "solution": "¿Se puede nadar aquí hoy?",
+        "accepted": [
+          "¿Se puede nadar aquí hoy?",
+          "¿Se puede nadar hoy aquí?"
+        ],
+        "hint": "<code>¿Se puede</code> + <code>nadar</code> + <code>aquí hoy</code>?",
+        "explanation": "The impersonal frame <code>¿Se puede + infinitive?</code> is ideal for checking beach rules."
+      },
+      {
+        "prompt": "How much does it cost to rent a beach umbrella?",
+        "solution": "¿Cuánto cuesta alquilar una sombrilla?",
+        "accepted": [
+          "¿Cuánto cuesta alquilar una sombrilla?"
+        ],
+        "hint": "<code>¿Cuánto cuesta</code> + <code>alquilar</code> + <code>una sombrilla</code>?",
+        "explanation": "A beach sun umbrella is <code>la sombrilla</code>."
+      },
+      {
+        "prompt": "I want to rent a kayak for one hour.",
+        "solution": "Quiero alquilar un kayak por una hora.",
+        "accepted": [
+          "Quiero alquilar un kayak por una hora.",
+          "Yo quiero alquilar un kayak por una hora."
+        ],
+        "hint": "<code>Quiero alquilar</code> + <code>un kayak</code> + <code>por una hora</code>.",
+        "explanation": "Use the preposition <code>por</code> for rental duration: <code>por una hora</code>."
+      },
+      {
+        "prompt": "There is a red flag today, you cannot swim.",
+        "solution": "Hoy hay bandera roja, no se puede nadar.",
+        "accepted": [
+          "Hoy hay bandera roja, no se puede nadar.",
+          "Hoy hay bandera roja y no se puede nadar."
+        ],
+        "hint": "<code>Hoy hay bandera roja</code> + <code>no se puede nadar</code>.",
+        "explanation": "Use <code>hay</code> to state the flag flying, and <code>no se puede nadar</code> for 'you cannot swim'."
+      },
+      {
+        "prompt": "We need sunscreen and two towels.",
+        "solution": "Necesitamos crema solar y dos toallas.",
+        "accepted": [
+          "Necesitamos crema solar y dos toallas.",
+          "Nosotros necesitamos crema solar y dos toallas."
+        ],
+        "hint": "<code>Necesitamos</code> + <code>crema solar</code> + <code>y dos toallas</code>.",
+        "explanation": "The plural of <code>toalla</code> is <code>toallas</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Key Beach Phrases",
+      "items": [
+        {
+          "term": "¿Se puede + infinitivo?",
+          "meaning": "Can you / Is it possible to…?"
+        },
+        {
+          "term": "¿Cuánto cuesta alquilar…?",
+          "meaning": "How much does it cost to rent…?"
+        },
+        {
+          "term": "por una hora / para todo el día",
+          "meaning": "for one hour / for the whole day"
+        },
+        {
+          "term": "bandera verde / amarilla / roja",
+          "meaning": "green / yellow / red flag"
+        },
+        {
+          "term": "con tarjeta / en efectivo",
+          "meaning": "by card / in cash"
+        }
+      ]
+    },
+    {
+      "title": "Beach Gear & Sea",
+      "items": [
+        {
+          "term": "la tumbona · la sombrilla",
+          "meaning": "sunbed · beach umbrella"
+        },
+        {
+          "term": "la crema solar · las gafas de sol",
+          "meaning": "sunscreen · sunglasses"
+        },
+        {
+          "term": "la toalla · el socorrista",
+          "meaning": "towel · lifeguard"
+        },
+        {
+          "term": "el kayak · el paddle surf",
+          "meaning": "kayak · paddleboard"
+        },
+        {
+          "term": "el chiringuito",
+          "meaning": "beach bar / café"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What does a yellow flag (<code>bandera amarilla</code>) mean on a Spanish beach?",
+      "options": [
+        "Swimming is completely forbidden",
+        "You can swim, but carefully due to waves or currents",
+        "The beach is closed for cleaning",
+        "Kayak rentals are free today"
+      ],
+      "answer": 1,
+      "why": "<code>Bandera amarilla</code> warns of waves or currents: you may enter the water only with caution (<code>con precaución</code>)."
+    },
+    {
+      "prompt": "Choose the right question to ask the price of renting a paddleboard:",
+      "options": [
+        "¿Cuánto cuesta alquilar una tabla de paddle surf?",
+        "¿Dónde cuestan alquilar paddle surf?",
+        "¿Se puede cuesta una tabla de paddle surf?",
+        "¿Qué hora alquilar el paddle surf?"
+      ],
+      "answer": 0,
+      "why": "Use singular <code>¿Cuánto cuesta + infinitive?</code> when asking the cost of an action."
+    },
+    {
+      "prompt": "What is the Spanish word for a beach sun umbrella?",
+      "options": [
+        "la tumbona",
+        "la toalla",
+        "la sombrilla",
+        "el paraguas"
+      ],
+      "answer": 2,
+      "why": "<code>la sombrilla</code> comes from <code>sombra</code> (shade) and refers to a sun umbrella, unlike rain umbrella <code>el paraguas</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «Perdone, ¿___ puede pagar con tarjeta en el chiringuito?»",
+      "options": [
+        "me",
+        "se",
+        "es",
+        "hay"
+      ],
+      "answer": 1,
+      "why": "The impersonal 'can you / is it allowed' structure is always <code>¿se puede + infinitivo?</code>"
+    },
+    {
+      "prompt": "What is <code>el chiringuito</code> on the beaches of Málaga?",
+      "options": [
+        "A kayak life jacket",
+        "A beachfront bar or café right on the sand",
+        "A lifeguard tower",
+        "SPF 50 sunscreen"
+      ],
+      "answer": 1,
+      "why": "<code>El chiringuito</code> is Spain's classic beach bar or casual seaside eatery right on the sand."
+    }
+  ],
+  "mission": {
+    "title": "Beach Day in Málaga",
+    "prompt": "<p>Imagine you arrive at La Malagueta Beach and want to rent gear. Write a short dialogue (6–8 lines) with the rental attendant:</p><ol><li><strong>Sunbeds & umbrella:</strong> ask if you can rent a <code>tumbona</code> and a <code>sombrilla</code>, and check the full-day price.</li><li><strong>Safety & water sports:</strong> confirm the beach flag color (<code>bandera verde / amarilla</code>) and ask how much a <code>kayak</code> or <code>paddle surf</code> costs per hour.</li><li><strong>Payment:</strong> ask whether you can pay by card (<code>¿Se puede pagar con tarjeta?</code>).</li></ol>",
+    "criteria": [
+      "Correctly uses at least two questions with '¿Se puede + infinitivo?'.",
+      "Accurately asks about prices using '¿Cuánto cuesta / cuestan…?'.",
+      "Includes at least 5 key lesson words (tumbona, sombrilla, bandera, crema solar, kayak/paddle surf, chiringuito)."
+    ]
+  }
+}

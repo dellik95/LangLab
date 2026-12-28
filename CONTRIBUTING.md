@@ -15,7 +15,7 @@
 ## Engineering Standards
 
 ### Backend (.NET 11 + C# 15)
-- **Modular Monolith + Clean Architecture + DDD:** Enforced by `LangLab.ArchitectureTests` (`NetArchTest.Rules`).
+- **Modular Monolith + Vertical Slice Architecture (VSA) + Clean Architecture Principles:** Enforced by `LangLab.ArchitectureTests` (`NetArchTest.Rules`). Each module owns its `Contracts`, `Domain`, `Application` (`Features/<...>/` with co-located `IEndpoint` / Handlers / Validators), `Infrastructure`, and `Tests` projects; `LangLab.Api` acts as a thin Composition Root (`/Host/`) using only `*.Contracts` outside module wiring.
 - **C# 15 Native Unions:** Use `Outcome<TValue>`, `CommandOutcome`, and `DomainFailure` unions with exhaustive `switch` expressions instead of legacy Result wrapper boilerplate.
 - **No magic strings or magic numbers:** Centralize routes, limits, error codes, field names, schema names, and status identifiers in strongly-typed enums and constant classes.
 - **EF Core Migrations:** **ALL** migrations MUST be generated strictly via `dotnet tool run dotnet-ef migrations add ...`. Manual edits to generated migration files or `*ModelSnapshot.cs` are strictly forbidden.

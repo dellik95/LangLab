@@ -6,14 +6,14 @@
   "objectives": [
     "Називати з правильним артиклем 25 базових слів на тему житла, кімнат, елементів будинку й меблів (включно з іспанськими реаліями piso, <code>salón</code>, nevera, ascensor).",
     "Правильно вживати незмінне безособове hay в однині й множині, у запитаннях (<code>¿Hay...?</code>, <code>¿Cuántos/as ... hay?</code>) і запереченнях (no hay).",
-    "Застосовувати суворе правило детермінативів із hay: лише неозначені артиклі, числа, mucho/poco або нульовий артикль — і ніколи el/la/los/las чи присвійні.",
+    "Застосовувати суворе правило службових слів із hay: лише неозначені артиклі, числа, mucho/poco або нульовий артикль — і ніколи el/la/los/las чи присвійні.",
     "Чітко розрізняти й обирати між hay (наявність), estar (розташування конкретного об’єкта) та ser (опис і характеристика).",
     "Скласти коротку розповідь про кімнати та меблі у своїй квартирі чи будинку іспанською мовою."
   ],
   "blocks": [
     {
       "kind": "grammar-table",
-      "title": "Безособове дієслово HAY і золоте правило детермінативів",
+      "title": "Безособове дієслово HAY і золоте правило службових слів",
       "media": {
         "mediaKind": "image",
         "url": "/images/lessons/a1-spanish-apartment.webp",
@@ -22,7 +22,7 @@
       },
       "notes": [
         "<strong>HAY</strong> (вимовляється [ai̯], літера h німа!) — це особлива безособова форма теперішнього часу дієслова haber. Вона означає «є, існує, наявний / є, існують, наявні» і <mark>НІКОЛИ</mark> не змінюється за особою чи числом: <code>En el salón hay un sofá</code> (однина) і <code>En el salón hay dos sofás</code> (множина) мають абсолютно однакову форму hay.",
-        "Формули вживання: (1) Ствердження: (Місце) + hay + неозначений іменник / число / квантифікатор (<code>En mi piso hay tres habitaciones</code>). (2) Заперечення: no hay + іменник зазвичай <mark>БЕЗ</mark> артикля (<code>En mi piso no hay terraza</code>, <code>No hay ascensor</code>), або з <code>ningún</code>/ninguna для підсилення (<code>Aquí no hay ninguna silla</code>). (3) Запитання: так/ні — <code>¿Hay ascensor en el edificio?</code>; про кількість — <code>¿Cuánto/a/os/as + іменник + hay?</code> (<code>¿Cuántas habitaciones hay en tu casa?</code>).",
+        "Формули вживання: (1) Ствердження: (Місце) + hay + неозначений іменник / число / слово кількості (<code>En mi piso hay tres habitaciones</code>). (2) Заперечення: no hay + іменник зазвичай <mark>БЕЗ</mark> артикля (<code>En mi piso no hay terraza</code>, <code>No hay ascensor</code>), або з <code>ningún</code>/ninguna для підсилення (<code>Aquí no hay ninguna silla</code>). (3) Запитання: так/ні — <code>¿Hay ascensor en el edificio?</code>; про кількість — <code>¿Cuánto/a/os/as + іменник + hay?</code> (<code>¿Cuántas habitaciones hay en tu casa?</code>).",
         "Важливі деталі роду, множини й іспанських реалій: <code>el sofá</code> — чоловічого роду (множина los <code>sofás</code>); в іменниках на -ón/-ión у множині тильда зникає: <code>la habitación → las habitaciones</code>, <code>el salón → los salones</code>, <code>el balcón → los balcones</code>. В Іспанії <code>piso</code> — звичайна квартира, <code>casa</code> — приватний будинок або поняття «дім» (<code>en casa</code> = вдома), а <code>apartamento</code> — невелика квартира на 1 спальню або житло для відпустки.",
         "Порівняння з українською та типові помилки: українське «є» теж незмінне, але воно може поєднуватися з конкретними словами («Ось є мій стіл»). В іспанській hay і означені слова (el/la/los/las, mi/tu/su, власні імена) КАТЕГОРИЧНО несумісні! Не кажіть <code>En el salón hay el sofá</code> (правильно: <code>En el salón hay un sofá</code> або <code>El sofá está en el salón</code>), <code>En mi casa hay mi cama</code> (правильно: <code>Mi cama está en mi dormitorio</code>) чи <code>¿Cuántos baños son?</code> (правильно: <code>¿Cuántos baños hay?</code>)."
       ],
@@ -48,7 +48,7 @@
               "Mi escritorio está en la habitación."
             ],
             [
-              "Квантифікатори (mucho/a/os/as, poco/a/os/as)",
+              "Слова кількості й міри (mucho/a/os/as, poco/a/os/as)",
               "Hay muchos libros. / Hay poca luz.",
               "Власні імена людей (Ana, Carlos...)",
               "Ana está en el salón."
@@ -642,7 +642,7 @@
           "Mi estantería está en el dormitorio y en la estantería hay muchos libros."
         ],
         "hint": "<code>Mi estantería</code> (присвійне → <code>está</code>); «багато книжок» (<code>muchos libros</code> → <code>hay</code>).",
-        "explanation": "Присвійне <code>mi</code> вимагає <code>está</code> для розташування, а квантифікатор <code>muchos</code> поєднується з <code>hay</code>."
+        "explanation": "Присвійне <code>mi</code> вимагає <code>está</code> для розташування, а слово кількості <code>muchos</code> поєднується з <code>hay</code>."
       }
     ]
   },
@@ -740,7 +740,7 @@
         "tu sofá grande"
       ],
       "answer": 1,
-      "why": "Після «hay» можна ставити лише неозначений артикль («un sofá grande»), число або квантифікатор; означений артикль («el») і присвійні («mi, tu») із «hay» заборонені."
+      "why": "Після «hay» можна ставити лише неозначений артикль («un sofá grande»), число або слово кількості; означений артикль («el») і присвійні («mi, tu») із «hay» заборонені."
     },
     {
       "prompt": "Оберіть правильний варіант для заперечення: En la cocina no hay ___.",

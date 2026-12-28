@@ -28,7 +28,7 @@ export class SpeechVoices {
   private readonly session = inject(SessionStore);
   private readonly voiceLanguage = signal('');
   private voiceRevision = 0;
-  private loadedLanguage?: string;
+  private loadedKey?: string;
   readonly neuralEnabled = signal(false);
   readonly serverVoices = signal<readonly SpeechVoiceOption[]>([]);
   private readonly browserVoices = signal<readonly SpeechSynthesisVoice[]>([]);
@@ -60,17 +60,18 @@ export class SpeechVoices {
 
   async ensureInitialized(language = this.session.learningContext()?.language ?? ''): Promise<void> {
     const code = language.trim().toLowerCase().split('-')[0];
-    if (this.loadedLanguage === code) return;
+    const cacheKey = `${code}|${this.session.sessionGeneration()}|${this.session.hasNeuralTts()}`;
+    if (this.loadedKey === cacheKey) return;
     const revision = ++this.voiceRevision;
     this.voiceLanguage.set(code);
-    this.loadedLanguage = undefined;
+    this.loadedKey = undefined;
     this.neuralEnabled.set(false);
     try {
       const base = buildApiUrl(this.apiBaseUrl, API_ROUTES.speechVoices);
       const url = code ? `${base}?language=${encodeURIComponent(code)}` : base;
       const response = await firstValueFrom(this.http.get<SpeechVoicesApiResponse>(url));
       if (revision !== this.voiceRevision) return;
-      this.loadedLanguage = code;
+      this.loadedKey = cacheKey;
       this.neuralEnabled.set(response.enabled && response.voices.length > 0);
       this.serverVoices.set(response.voices);
 

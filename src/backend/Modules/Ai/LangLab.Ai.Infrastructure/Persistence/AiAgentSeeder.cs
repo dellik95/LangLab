@@ -14,9 +14,11 @@ public static partial class AiAgentSeeder
         var added = 0;
         foreach (var seed in defaults)
         {
-            var history = byKey[seed.AgentKey];
-            // Preserve a deliberate rollback, a draft, or an administrator's decision to disable an agent.
-            if (history.Any(v => v.Version >= seed.Version || v.PublishedBy.HasValue || !v.IsEnabled || !v.IsActive))
+            var history = byKey[seed.AgentKey].ToList();
+            // Preserve a deliberate rollback, archive, custom admin publish, or an administrator's decision to disable an agent.
+            if (history.Count > 0 && (
+                history.Any(v => v.Version >= seed.Version || v.PublishedBy.HasValue || !v.IsEnabled)
+                || !history.Any(v => v.IsActive)))
                 continue;
 
             // Preserve the existing upgrade from the original translator to its newer built-in prompt.

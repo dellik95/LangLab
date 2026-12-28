@@ -135,7 +135,7 @@ describe('Interactive Lesson UI Primitives', () => {
     expect(parseHandbookJson(null)).toBeNull();
     expect(parseHandbookJson('{invalid')).toBeNull();
     const valid = parseHandbookJson(JSON.stringify({ schema: 'langlab.handbook.v1', sections: [], quiz: [] }));
-    expect(valid?.schema).toBe('langlab.handbook.v1');
+    expect(valid?.schema).toBe('langlab.lesson.v2');
   });
 });
 

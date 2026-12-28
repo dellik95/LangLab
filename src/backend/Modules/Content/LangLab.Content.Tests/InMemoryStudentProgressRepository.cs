@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Progress;
+using LangLab.Content.Application.Features.Learning.Progress;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 
@@ -84,6 +84,7 @@ internal sealed class InMemoryStudentProgressRepository(IReadOnlyList<PublishedL
                 .Where(a =>
                     a.UserId == userId &&
                     a.TargetLanguage == targetLanguage &&
+                    a.Kind != LearningActivityKind.ProgressSaved &&
                     a.LocalDate >= fromLocalDateInclusive &&
                     a.LocalDate <= toLocalDateInclusive)
                 .Select(a => a.LocalDate)

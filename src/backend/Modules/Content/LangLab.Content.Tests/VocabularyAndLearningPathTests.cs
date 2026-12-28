@@ -1,11 +1,11 @@
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Progress;
-using LangLab.Content.Application.Vocabulary.LearningPaths;
-using LangLab.Content.Application.Vocabulary.Lexemes;
-using LangLab.Content.Application.Vocabulary.PersonalDictionary;
-using LangLab.Content.Application.Vocabulary.Reviews;
+using LangLab.Content.Application.Features.Learning.Progress;
+using LangLab.Content.Application.Features.Learning.Vocabulary.LearningPaths;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Lexemes;
+using LangLab.Content.Application.Features.Learning.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Reviews;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;

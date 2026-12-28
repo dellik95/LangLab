@@ -1,0 +1,594 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 50,
+  "objectives": [
+    "Invite friends and acquaintances for coffee or a drink using natural Spain Spanish: <code>¿Te apetece tomar algo?</code>, <code>¿Os apetece un café?</code>, <code>¿Quedamos el sábado?</code>",
+    "Suggest and agree on a day and time (<code>el sábado por la tarde, a las seis, ¿te viene bien?</code>).",
+    "Accept warmly (<code>¡Sí, claro! ¡Genial! ¡Vale!</code>) or decline politely with an alternative (<code>Lo siento, no puedo… ¿Y el domingo?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Inviting for Coffee & Making Plans: quedar · apetecer · venir bien",
+      "notes": [
+        "In Seville—and everywhere in Spain—two favorite verbs power casual meetups with friends: <code>quedar</code> ('to meet up / make plans') and <code>apetecer</code> ('to feel like / fancy').",
+        "<strong>1. <code>Quedar</code> ('to meet up'):</strong> a regular <code>-ar</code> verb! <code>¿Quedamos el sábado?</code> ('Shall we meet up on Saturday?'), <code>¿A qué hora quedamos?</code> ('What time shall we meet?'), <code>Quedamos en la plaza</code> ('Let's meet in the square').",
+        "<strong>2. <code>Apetecer</code> works just like <code>gustar</code>!</strong> <code>¿Te apetece tomar un café?</code> ('Do you fancy grabbing a coffee?'), <code>¿Os apetece tomar algo?</code> ('Do you all feel like getting a drink?'). In Spain this sounds much warmer and more relaxed than blunt <code>¿Quieres…?</code>.",
+        "<strong>3. Locking in a day and time:</strong> specific days of the week take the article <strong><code>el</code></strong> (<code>el viernes</code> — on Friday, <code>el sábado por la tarde</code> — on Saturday afternoon), and clock times take <strong><code>a la / a las</code></strong> (<code>a la una</code>, <code>a las seis</code>). Check if a time works with <code>¿Te viene bien a las seis?</code> ('Does six work for you?')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Goal",
+            "Pattern (ES)",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Invite for coffee / a drink",
+              "¿Te / Os apetece + infinitive?",
+              "¿Te apetece tomar algo después del trabajo?",
+              "Do you fancy grabbing a drink after work?"
+            ],
+            [
+              "Suggest meeting up",
+              "¿Quedamos + day / place?",
+              "¿Quedamos el sábado por la mañana?",
+              "Shall we meet up on Saturday morning?"
+            ],
+            [
+              "Check if a time works",
+              "¿Te / Os viene bien + time?",
+              "¿Te viene bien a las cinco y media?",
+              "Does five-thirty work for you?"
+            ],
+            [
+              "Accept warmly",
+              "¡Sí, claro! / ¡Genial! / ¡Vale!",
+              "¡Sí, me apetece mucho! Me viene perfecto.",
+              "Yes, I'd love to! That works perfectly for me."
+            ],
+            [
+              "Decline politely",
+              "Lo siento, no puedo + reason",
+              "Qué pena, el sábado no puedo porque trabajo.",
+              "What a shame, I can't on Saturday because I'm working."
+            ],
+            [
+              "Suggest another time",
+              "¿Y el domingo? / ¿Qué tal el…?",
+              "El sábado no puedo, ¿y el domingo por la tarde?",
+              "I can't on Saturday—how about Sunday afternoon?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Te apetece tomar un café esta tarde en el centro de Sevilla?",
+          "Do you feel like grabbing a coffee this afternoon in central Seville?",
+          "",
+          "/te apeˈteθe toˈmaɾ uŋ kaˈfe ˈesta ˈtaɾðe en el ˈθentɾo ðe seˈβiʎa/"
+        ],
+        [
+          "¿Quedamos el sábado a las seis en la plaza?",
+          "Shall we meet on Saturday at six in the square?",
+          "",
+          "/keˈðamos el ˈsaβaðo a las ˈsejs en la ˈplaθa/"
+        ],
+        [
+          "¡Sí, genial! El sábado por la tarde me viene muy bien.",
+          "Yes, awesome! Saturday afternoon works really well for me.",
+          "",
+          "/ˈsi xeˈnjal el ˈsaβaðo poɾ la ˈtaɾðe me ˈβjene muj ˈβjen/"
+        ],
+        [
+          "Lo siento, hoy no puedo porque tengo clase. ¿Quedamos mañana?",
+          "I'm sorry, I can't today because I have class. Shall we meet tomorrow?",
+          "",
+          "/lo ˈsjento ˈoj ˈno ˈpweðo ˈpoɾke ˈteŋɡo ˈklase keˈðamos maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Days of the Week Take 'el' — Never 'en sábado'!",
+        "body": "In Spanish, 'on + day' uses the article <code>el</code> with no <code>en</code>: <code>Quedamos <strong>el sábado</strong></code> ('Let's meet on Saturday'), <code>¿Te viene bien <strong>el viernes</strong>?</code> ('Does Friday work for you?')."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "A cozy café in Seville: casual '¿Tomamos algo?' invitations are the heart of Spanish friendship.",
+        "altText": "Illustration for the A1 lesson on inviting friends for coffee and scheduling meetups in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How to Say 'No' Politely in Spain Without Cooling the Vibe",
+      "notes": [
+        "Spaniards value warmth even when turning down plans. A bare <code>No, no puedo</code> can sound abrupt—use a friendly 3-step cushion instead!",
+        "<strong>The 3-step polite decline:</strong> 1) Warm regret or enthusiasm (<code>¡Qué pena! / Lo siento mucho / Me encantaría, pero…</code>) + 2) Brief reason (<code>tengo clase / estoy ocupado(a) / trabajo</code>) + 3) Alternative suggestion (<code>¿Y el domingo? / ¿Lo dejamos para otro día?</code>).",
+        "Also notice <strong><code>tomar algo</code></strong> ('to grab a drink / something'): in Spain it's the universal social invitation—it can mean a <code>café con leche</code>, fresh juice, a soft drink, or tapas on a terrace."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Step of a Polite Decline",
+            "Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "1. Show regret / warmth",
+              "¡Qué pena! / Me encantaría, pero…",
+              "What a shame! / I'd love to, but…"
+            ],
+            [
+              "2. Give a brief reason",
+              "Hoy no puedo, tengo mucho trabajo.",
+              "I can't today, I have a lot of work."
+            ],
+            [
+              "3. Propose an alternative",
+              "¿Qué tal el domingo por la tarde?",
+              "How about Sunday afternoon?"
+            ],
+            [
+              "Rain-check for later",
+              "¿Lo dejamos para la semana que viene?",
+              "Shall we leave it for next week?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encantaría tomar un café, pero hoy estoy ocupada. ¿Y mañana?",
+          "I'd love to grab a coffee, but I'm busy today. What about tomorrow?",
+          "",
+          "/me eŋkantaˈɾia toˈmaɾ uŋ kaˈfe ˈpeɾo ˈoj esˈtoj okuˈpaða i maˈɲana/"
+        ],
+        [
+          "¡Qué pena! El viernes trabajo hasta tarde. ¿Os viene bien el sábado?",
+          "What a shame! On Friday I work late. Does Saturday work for you all?",
+          "",
+          "/ˈke ˈpena el ˈbjeɾnes tɾaˈβaxo ˈasta ˈtaɾðe os ˈβjene ˈβjen el ˈsaβaðo/"
+        ],
+        [
+          "¡Vale, perfecto! Entonces quedamos a las siete cerca del metro.",
+          "Okay, perfect! Then let's meet at seven near the metro.",
+          "",
+          "/ˈbale peɾˈfekto enˈtonθes keˈðamos a las ˈsjete ˈθeɾka ðel ˈmetɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's #1 Agreement Word: '¡Vale!'",
+        "body": "In Spain, <code>¡Vale!</code> means 'Okay! / Sounds good! / Deal!'. You'll hear it in almost every conversation when wrapping up plans: <code>—¿Quedamos a las seis? —¡Vale, genial!</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Essential Words for Invitations & Café Plans",
+      "notes": [
+        "14 core expressions for inviting friends, agreeing on times, and declining warmly.",
+        "Notice Castilian <code>/θ/</code> in <code>apetecer</code> and <code>plaza</code>, and strong <code>/x/</code> in <code>genial</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "quedar (quedamos)",
+              "to meet up / make plans",
+              "verb (-ar)",
+              "/keˈðaɾ/",
+              "¿Quedamos este sábado para desayunar?"
+            ],
+            [
+              "apetecer (te apetece)",
+              "to feel like / fancy (like gustar)",
+              "verb (-er)",
+              "/apeteˈθeɾ/",
+              "¿Te apetece un café con leche?"
+            ],
+            [
+              "tomar algo",
+              "to grab a drink / coffee / snack",
+              "verb phrase",
+              "/toˈmaɾ ˈalɣo/",
+              "¿Vamos a tomar algo a la terraza?"
+            ],
+            [
+              "venir bien (me viene bien)",
+              "to suit / work well (for a time)",
+              "verb phrase",
+              "/beˈniɾ ˈβjen/",
+              "A las seis me viene muy bien."
+            ],
+            [
+              "¡vale!",
+              "okay! / sounds good! (Spain)",
+              "interjection",
+              "/ˈbale/",
+              "¡Vale, nos vemos allí a las cinco!"
+            ],
+            [
+              "¡genial!",
+              "great! / awesome!",
+              "interjection",
+              "/xeˈnjal/",
+              "¡Genial, me apetece muchísimo!"
+            ],
+            [
+              "¡claro!",
+              "of course! / sure!",
+              "interjection",
+              "/ˈklaɾo/",
+              "—¿Vienes con nosotros? —¡Sí, claro!"
+            ],
+            [
+              "lo siento",
+              "I'm sorry",
+              "expression",
+              "/lo ˈsjento/",
+              "Lo siento, esta tarde no puedo."
+            ],
+            [
+              "¡qué pena!",
+              "what a shame!",
+              "exclamation",
+              "/ˈke ˈpena/",
+              "¡Qué pena que no puedas venir hoy!"
+            ],
+            [
+              "me encantaría",
+              "I would love to",
+              "polite phrase",
+              "/me eŋkantaˈɾia/",
+              "Me encantaría, pero tengo clase."
+            ],
+            [
+              "ocupado / ocupada",
+              "busy",
+              "adjective",
+              "/okuˈpaðo/",
+              "El viernes por la mañana estoy ocupado."
+            ],
+            [
+              "libre",
+              "free / available",
+              "adjective",
+              "/ˈliβɾe/",
+              "¿Estás libre el domingo por la tarde?"
+            ],
+            [
+              "por la mañana / tarde",
+              "in the morning / in the afternoon",
+              "time phrase",
+              "/poɾ la maˈɲana/",
+              "El sábado por la tarde tengo tiempo libre."
+            ],
+            [
+              "otro día",
+              "another day",
+              "time phrase",
+              "/ˈotɾo ˈðia/",
+              "No pasa nada, quedamos otro día."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spanish Clocks: 'por la tarde' Runs Until 8–9 PM!",
+        "body": "In Spain, <code>por la tarde</code> ('in the afternoon') starts after lunch (around 2 PM) and lasts until 8 or 9 PM. Meeting for coffee <code>a las seis de la tarde</code> is completely normal!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Making Coffee Plans in Central Seville",
+      "notes": [
+        "Sofía and Pablo just finished Spanish class in Seville and want to meet up for coffee with their friend Laura over the weekend."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Oye, Sofía, ¿te apetece tomar algo esta tarde después de clase?",
+          "translation": "Hey Sofía, do you feel like grabbing a drink this afternoon after class?",
+          "note": "Warm invitation <code>¿te apetece tomar algo…?</code>"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Me encantaría, pero hoy no puedo! Tengo una reunión de trabajo a las cinco.",
+          "translation": "I'd love to, but I can't today! I have a work meeting at five.",
+          "note": "Polite decline: <code>Me encantaría, pero…</code> + reason."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué pena! No pasa nada. ¿Estás libre el sábado? Podemos invitar también a Laura.",
+          "translation": "What a shame! No worries. Are you free on Saturday? We can invite Laura too.",
+          "note": "<code>No pasa nada</code> ('no worries') + <code>el sábado</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Sí, claro! El sábado por la mañana estoy libre. ¿Os viene bien a las once?",
+          "translation": "Yes, of course! I'm free Saturday morning. Does eleven work for you two?",
+          "note": "Addressing two friends (<code>vosotros</code>): <code>¿Os viene bien…?</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "A mí me viene genial. Le escribo ahora a Laura, pero seguro que le apetece mucho.",
+          "translation": "Works great for me. I'll text Laura now, and I'm sure she'll really want to come.",
+          "note": "<code>me viene genial</code> + <code>le apetece</code> (3rd-person singular)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Dónde quedamos? ¿En la cafetería nueva cerca de la plaza?",
+          "translation": "Where shall we meet? At the new café near the square?",
+          "note": "Picking a spot with <code>¿Dónde quedamos?</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Vale, perfecto! Entonces quedamos el sábado a las once allí. ¡Hasta el sábado!",
+          "translation": "Awesome, perfect! Then let's meet there Saturday at eleven. See you Saturday!",
+          "note": "Wrapping up with <code>¡Vale!</code>, <code>el sábado a las once</code>, and <code>¡Hasta el sábado!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "The Joy of 'Quedar para tomar algo' in Seville",
+        "body": "In Seville, meeting friends is rarely stiff or overly scheduled: a quick <code>¿Quedamos para tomar un café?</code> often turns a thirty-minute coffee into two unhurried hours of conversation under orange trees in a neighborhood square!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "quedar",
+      "te apetece",
+      "tomar algo",
+      "me viene bien",
+      "¡vale!",
+      "¡genial!",
+      "¡claro!",
+      "lo siento",
+      "¡qué pena!",
+      "me encantaría",
+      "ocupado / ocupada",
+      "libre"
+    ],
+    "gaps": [
+      {
+        "prompt": "Oye, ¿te ___ tomar un café con leche esta tarde? (apetecer)",
+        "solution": "apetece",
+        "accepted": [
+          "apetece"
+        ],
+        "hint": "Before an infinitive (<code>tomar</code>), <code>apetecer</code> takes the 3rd-person singular form.",
+        "explanation": "<code>¿Te apetece tomar…?</code> is the most natural way to invite someone in Spain."
+      },
+      {
+        "prompt": "¿___ el sábado por la mañana en la plaza del centro? (quedar, nosotros)",
+        "solution": "Quedamos",
+        "accepted": [
+          "Quedamos",
+          "quedamos"
+        ],
+        "hint": "1st-person plural (nosotros) of the verb <code>quedar</code>.",
+        "explanation": "<code>¿Quedamos…?</code> means 'Shall we meet up…?'."
+      },
+      {
+        "prompt": "¿A vosotros os ___ bien a las seis de la tarde? (venir)",
+        "solution": "viene",
+        "accepted": [
+          "viene"
+        ],
+        "hint": "The phrase <code>venir bien</code> uses 3rd-person singular (the time suits you).",
+        "explanation": "<code>¿Os viene bien a las seis?</code> ('Does six o'clock work for you all?')."
+      },
+      {
+        "prompt": "Lo ___ , hoy estoy muy ocupado. ¿Quedamos otro día? (sentir, yo)",
+        "solution": "siento",
+        "accepted": [
+          "siento"
+        ],
+        "hint": "Polite 'I'm sorry' — 1st-person singular of <code>sentir</code> (e → ie).",
+        "explanation": "<code>Lo siento</code> softens a refusal and keeps the tone warm."
+      },
+      {
+        "prompt": "¡Sí, ___! El domingo estoy libre y me apetece mucho.",
+        "solution": "claro",
+        "accepted": [
+          "claro",
+          "vale",
+          "genial"
+        ],
+        "hint": "Common agreement word meaning 'of course!'.",
+        "explanation": "<code>¡Sí, claro!</code> is a warm, enthusiastic way to accept an invitation."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Do you feel like grabbing a drink this afternoon?",
+        "solution": "¿Te apetece tomar algo esta tarde?",
+        "accepted": [
+          "¿Te apetece tomar algo esta tarde?",
+          "¿Te apetece tomar algo hoy por la tarde?"
+        ],
+        "hint": "<code>¿Te apetece tomar algo…</code> + <code>esta tarde</code>.",
+        "explanation": "Classic casual Spanish invitation for coffee or a drink."
+      },
+      {
+        "prompt": "Shall we meet on Saturday at six in the square?",
+        "solution": "¿Quedamos el sábado a las seis en la plaza?",
+        "accepted": [
+          "¿Quedamos el sábado a las seis en la plaza?",
+          "¿Quedamos el sábado a las 6 en la plaza?"
+        ],
+        "hint": "<code>¿Quedamos</code> + <code>el sábado</code> + <code>a las seis</code> + <code>en la plaza?</code>",
+        "explanation": "Remember: days take <code>el</code> (<code>el sábado</code>) and times take <code>a las</code>."
+      },
+      {
+        "prompt": "I'd love to, but I'm busy on Friday. What about Sunday?",
+        "solution": "Me encantaría, pero el viernes estoy ocupado. ¿Y el domingo?",
+        "accepted": [
+          "Me encantaría, pero el viernes estoy ocupado. ¿Y el domingo?",
+          "Me encantaría, pero el viernes estoy ocupada. ¿Y el domingo?",
+          "Me encantaría, pero el viernes estoy ocupado. ¿Qué tal el domingo?"
+        ],
+        "hint": "<code>Me encantaría, pero…</code> + <code>ocupado</code> + <code>¿Y el domingo?</code>",
+        "explanation": "A textbook 3-step polite decline with an alternative day."
+      },
+      {
+        "prompt": "Does tomorrow morning at eleven work for you?",
+        "solution": "¿Te viene bien mañana por la mañana a las once?",
+        "accepted": [
+          "¿Te viene bien mañana por la mañana a las once?",
+          "¿Te viene bien mañana a las once de la mañana?",
+          "¿Te viene bien mañana por la mañana a las 11?"
+        ],
+        "hint": "<code>¿Te viene bien…</code> + <code>mañana por la mañana</code> + <code>a las once</code>.",
+        "explanation": "<code>Venir bien</code> is the go-to phrase for confirming whether a time works."
+      },
+      {
+        "prompt": "Okay, awesome! I'm free on Sunday afternoon.",
+        "solution": "¡Vale, genial! Estoy libre el domingo por la tarde.",
+        "accepted": [
+          "¡Vale, genial! Estoy libre el domingo por la tarde.",
+          "Vale, genial. El domingo por la tarde estoy libre."
+        ],
+        "hint": "<code>¡Vale, genial!</code> + <code>estoy libre</code> + <code>el domingo por la tarde</code>.",
+        "explanation": "Combines Spain's signature agreement <code>¡Vale, genial!</code> with an exact time expression."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Inviting & Scheduling",
+      "items": [
+        {
+          "term": "¿Te / Os apetece tomar algo / un café?",
+          "meaning": "Do you / you all feel like grabbing a drink / coffee?"
+        },
+        {
+          "term": "¿Quedamos el sábado a las seis?",
+          "meaning": "Shall we meet on Saturday at six?"
+        },
+        {
+          "term": "¿Te / Os viene bien + time?",
+          "meaning": "Does [time] work for you / you all?"
+        },
+        {
+          "term": "el viernes / el sábado por la tarde",
+          "meaning": "on Friday / on Saturday afternoon (no 'en'!)"
+        }
+      ]
+    },
+    {
+      "title": "Accepting & Declining Politely",
+      "items": [
+        {
+          "term": "¡Sí, claro! · ¡Vale! · ¡Genial!",
+          "meaning": "Yes, of course! · Okay! · Awesome!"
+        },
+        {
+          "term": "Me viene muy bien / perfecto",
+          "meaning": "Works really well / perfectly for me"
+        },
+        {
+          "term": "Me encantaría, pero hoy no puedo",
+          "meaning": "I'd love to, but I can't today"
+        },
+        {
+          "term": "¡Qué pena! ¿Y otro día? / ¿Qué tal el domingo?",
+          "meaning": "What a shame! Another day? / How about Sunday?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the most natural way to invite a friend for coffee in Spain?",
+      "options": [
+        "¿Te apetece tomar un café?",
+        "¿Te apeteces tomar un café?",
+        "¿Tú apetece tomar un café?",
+        "¿Quedas un café?"
+      ],
+      "answer": 0,
+      "why": "<code>Apetecer</code> works like <code>gustar</code>: before the infinitive <code>tomar</code>, use <code>¿Te apetece…?</code>"
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence for suggesting a Saturday meetup:",
+      "options": [
+        "¿Quedamos en sábado a las seis?",
+        "¿Quedamos el sábado a las seis?",
+        "¿Quedamos a sábado en las seis?",
+        "¿Quedamos sábado las seis?"
+      ],
+      "answer": 1,
+      "why": "Days of the week use the article <code>el</code> (<code>el sábado</code>), and clock times use <code>a las</code> (<code>a las seis</code>)."
+    },
+    {
+      "prompt": "What does «¿Os viene bien a las cinco?» mean?",
+      "options": [
+        "Are you all arriving at five?",
+        "Does five o'clock work for you all?",
+        "Do you all like five o'clock?",
+        "Are you all free after five?"
+      ],
+      "answer": 1,
+      "why": "<code>Venir bien</code> ('to work / suit') with <code>os</code> (vosotros) asks 'Does [time] work for you all?'."
+    },
+    {
+      "prompt": "Which decline sounds the warmest and most polite in Spanish?",
+      "options": [
+        "No. Adiós.",
+        "No quiero hoy.",
+        "Me encantaría, pero hoy trabajo. ¿Quedamos mañana?",
+        "No me viene nunca."
+      ],
+      "answer": 2,
+      "why": "A polite Spanish decline pairs warmth (<code>Me encantaría, pero…</code>) with a brief reason and a new day."
+    },
+    {
+      "prompt": "What does the Spain exclamation «¡Vale!» mean when making plans?",
+      "options": [
+        "How much does it cost?",
+        "I'm not sure.",
+        "Okay! / Sounds good! / Deal!",
+        "Goodbye!"
+      ],
+      "answer": 2,
+      "why": "In Spain, <code>¡Vale!</code> is the go-to everyday word for agreeing and confirming plans."
+    }
+  ],
+  "mission": {
+    "title": "Seville Mission: Invite a Friend for Coffee & Lock In a Time",
+    "prompt": "<p>Write a short 6-line dialogue between two friends in Seville planning to meet for coffee:</p><ol><li>Speaker 1 invites with <code>¿Te apetece tomar algo / un café?</code> and suggests a day (<code>el viernes</code>).</li><li>Speaker 2 declines politely (<code>Me encantaría, pero… / Lo siento…</code>) and proposes another day (<code>¿Y el sábado?</code>).</li><li>Both agree on a time (<code>¿Te viene bien a las…?</code>) and wrap up with <code>¡Vale, genial!</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses ¿Te apetece…? and ¿Quedamos…? with a day (el + day) and clock time (a las…).",
+      "Includes a warm, polite decline with a reason and an alternative.",
+      "Closes with natural Spanish agreement (¡Vale! / ¡Genial! / Me viene bien)."
+    ]
+  }
+}

@@ -6,6 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { GeneratorExerciseType, TutorMode, WritingType } from '../ai/ai.models';
 import { API_BASE_URL, buildApiUrl } from '../api/api-config';
 import { API_ROUTES } from '../constants/api-routes';
+import { I18nStore } from '../i18n/i18n.store';
 
 export interface LanguageProfileDto {
   readonly code: string;
@@ -161,6 +162,15 @@ export const LanguageRegistryStore = signalStore(
   })),
   withHooks({
     onInit(store) {
+      const i18n = inject(I18nStore);
+      let lastLocale = i18n.locale();
+      effect(() => {
+        const locale = i18n.locale();
+        if (locale !== lastLocale) {
+          lastLocale = locale;
+          store.reload();
+        }
+      });
       effect(() => {
         if (!store._options.hasValue()) return;
         try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(store._options.value())); }

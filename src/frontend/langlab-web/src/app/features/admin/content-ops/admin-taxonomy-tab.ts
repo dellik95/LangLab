@@ -2,9 +2,11 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { extractApiError } from '../../../core/api/api-error.model';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { TaxonomyApiService } from '../../../core/content/taxonomy-api.service';
+import { TaxonomyApiService, type CourseTaxonomySummaryDto } from '../../../core/content/taxonomy-api.service';
 import { ContentTranslationsApiService, TranslationFieldPairDto } from '../../../core/content/content-translations-api.service';
+import { PendingRows } from '../pending-rows';
 import {
   UiAlert,
   UiBadge,
@@ -114,7 +116,9 @@ import {
                 <div class="space-y-1 min-w-[200px]">
                   <div class="flex items-center gap-2">
                     <span class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ course.title }}</span>
-                    <ll-badge [tone]="course.status === 'Published' ? 'success' : 'neutral'">{{ course.status }}</ll-badge>
+                    <ll-badge [tone]="course.status === 'Published' ? 'success' : 'neutral'">
+                      {{ courseStatusKey(course.status) | t }}
+                    </ll-badge>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
                     @for (t of course.tags; track t.id) {
@@ -132,16 +136,18 @@ import {
                   <div class="w-44">
                     <ll-select
                       size="sm"
+                      [disabled]="pending.has('cat:' + course.courseId)"
                       [options]="categorySelectOptions()"
                       [value]="course.categoryId || ''"
                       (valueChange)="setCourseCategory(course.courseId, $event)"
                     />
                   </div>
-                  @if (tags().length > 0) {
+                  @if (availableTagOptions(course).length > 1) {
                     <div class="w-40">
                       <ll-select
                         size="sm"
-                        [options]="tagSelectOptions()"
+                        [disabled]="pending.has('tag:' + course.courseId)"
+                        [options]="availableTagOptions(course)"
                         value=""
                         (valueChange)="attachTagToCourse(course.courseId, $event)"
                       />
@@ -311,6 +317,7 @@ export class AdminTaxonomyTabComponent {
   protected readonly editingTranslation = signal<TranslationFieldPairDto | null>(null);
   protected readonly editingTranslationDraft = signal('');
   protected readonly busy = signal(false);
+  protected readonly pending = new PendingRows();
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
 
@@ -336,10 +343,21 @@ export class AdminTaxonomyTabComponent {
     ...this.categories().map((c) => ({ value: c.id, label: c.name })),
   ]);
 
-  protected readonly tagSelectOptions = computed<readonly UiSelectOption[]>(() => [
-    { value: '', label: this.i18n.translate('controls.addTag') },
-    ...this.tags().map((t) => ({ value: t.id, label: `#${t.name}` })),
-  ]);
+  protected availableTagOptions(course: CourseTaxonomySummaryDto): readonly UiSelectOption[] {
+    const attached = new Set(course.tags.map((t) => t.id));
+    return [
+      { value: '', label: this.i18n.translate('controls.addTag') },
+      ...this.tags()
+        .filter((t) => !attached.has(t.id))
+        .map((t) => ({ value: t.id, label: `#${t.name}` })),
+    ];
+  }
+
+  protected courseStatusKey(status: string): string {
+    if (status === 'Published') return 'admin.statusPublished';
+    if (status === 'Archived') return 'admin.statusArchived';
+    return 'admin.statusDraft';
+  }
 
   protected openCategoryModal(): void {
     this.newCategoryName.set('');
@@ -373,15 +391,25 @@ export class AdminTaxonomyTabComponent {
   }
 
   protected async deleteCategory(id: string): Promise<void> {
-    await firstValueFrom(this.taxonomyApi.deleteCategory(id));
-    this.categoriesRes.reload();
-    this.coursesRes.reload();
+    if (!this.pending.start(`del-cat:${id}`)) return;
+    this.feedback.set(null);
+    try {
+      await firstValueFrom(this.taxonomyApi.deleteCategory(id));
+      this.categoriesRes.reload();
+      this.coursesRes.reload();
+    } catch (error: unknown) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
+    } finally {
+      this.pending.finish(`del-cat:${id}`);
+    }
   }
 
   protected async createTag(event: Event): Promise<void> {
     event.preventDefault();
     if (!this.newTagName().trim() || this.busy()) return;
     this.busy.set(true);
+    this.feedback.set(null);
     try {
       await firstValueFrom(this.taxonomyApi.createTag({ name: this.newTagName().trim() }));
       this.newTagName.set('');
@@ -389,36 +417,74 @@ export class AdminTaxonomyTabComponent {
       this.tagsRes.reload();
       this.feedbackTone.set('success');
       this.feedback.set(this.i18n.translate('notices.tag'));
+    } catch (error: unknown) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
     } finally {
       this.busy.set(false);
     }
   }
 
   protected async deleteTag(id: string): Promise<void> {
-    await firstValueFrom(this.taxonomyApi.deleteTag(id));
-    this.tagsRes.reload();
-    this.coursesRes.reload();
+    if (!this.pending.start(`del-tag:${id}`)) return;
+    this.feedback.set(null);
+    try {
+      await firstValueFrom(this.taxonomyApi.deleteTag(id));
+      this.tagsRes.reload();
+      this.coursesRes.reload();
+    } catch (error: unknown) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
+    } finally {
+      this.pending.finish(`del-tag:${id}`);
+    }
   }
 
   protected async setCourseCategory(courseId: string, catId: string): Promise<void> {
-    await firstValueFrom(this.taxonomyApi.assignCourseCategory(courseId, catId || null));
-    this.coursesRes.reload();
-    this.categoriesRes.reload();
-    this.feedbackTone.set('success');
-    this.feedback.set(this.i18n.translate('notices.courseCategory'));
+    if (!this.pending.start(`cat:${courseId}`)) return;
+    this.feedback.set(null);
+    try {
+      await firstValueFrom(this.taxonomyApi.assignCourseCategory(courseId, catId || null));
+      this.coursesRes.reload();
+      this.categoriesRes.reload();
+      this.feedbackTone.set('success');
+      this.feedback.set(this.i18n.translate('notices.courseCategory'));
+    } catch (error: unknown) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
+    } finally {
+      this.pending.finish(`cat:${courseId}`);
+    }
   }
 
   protected async attachTagToCourse(courseId: string, tagId: string): Promise<void> {
-    if (!tagId) return;
-    await firstValueFrom(this.taxonomyApi.assignTag('Course', courseId, tagId));
-    this.coursesRes.reload();
-    this.tagsRes.reload();
+    if (!tagId || !this.pending.start(`tag:${courseId}`)) return;
+    this.feedback.set(null);
+    try {
+      await firstValueFrom(this.taxonomyApi.assignTag('Course', courseId, tagId));
+      this.coursesRes.reload();
+      this.tagsRes.reload();
+    } catch (error: unknown) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
+    } finally {
+      this.pending.finish(`tag:${courseId}`);
+    }
   }
 
   protected async removeTagFromCourse(courseId: string, tagId: string): Promise<void> {
-    await firstValueFrom(this.taxonomyApi.removeTagAssignment('Course', courseId, tagId));
-    this.coursesRes.reload();
-    this.tagsRes.reload();
+    if (!this.pending.start(`rm-tag:${courseId}:${tagId}`)) return;
+    this.feedback.set(null);
+    try {
+      await firstValueFrom(this.taxonomyApi.removeTagAssignment('Course', courseId, tagId));
+      this.coursesRes.reload();
+      this.tagsRes.reload();
+    } catch (error: unknown) {
+      this.feedbackTone.set('error');
+      this.feedback.set(extractApiError(error, this.i18n.translate('common.errorGeneric')));
+    } finally {
+      this.pending.finish(`rm-tag:${courseId}:${tagId}`);
+    }
   }
 
   protected async saveTranslation(event: Event, row: TranslationFieldPairDto): Promise<void> {

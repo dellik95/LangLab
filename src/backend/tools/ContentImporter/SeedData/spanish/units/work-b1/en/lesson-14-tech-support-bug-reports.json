@@ -1,0 +1,632 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 65,
+  "objectives": [
+    "Report bugs, outages, and support incidents in Spanish with precise terms: <code>fallo, incidencia, reproducir el error, captura de pantalla, caerse el servidor, solución temporal</code>.",
+    "Use <code>Cuando + presente de subjuntivo</code> for future incident-response steps and passive <code>se</code> for objective technical reporting.",
+    "Distinguish clearly between <code>urgente</code> and <code>prioritario</code> when triaging support tickets.",
+    "Handle live troubleshooting calls between support and engineering teams in Madrid."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Incident Steps: Cuando + Subjuntivo & Passive se",
+      "notes": [
+        "During an outage or bug investigation, teams constantly coordinate next steps: 'when the server restarts…', 'when you reproduce the bug…'. Any future time clause after <code>cuando</code> ALWAYS requires the <code>Presente de Subjuntivo</code>: <code>Cuando se reinicie el servidor, avísame</code>.",
+        "By contrast, recurring symptoms or habitual triggers after <code>cuando</code> take the regular <code>Indicativo</code>: <code>Cuando los usuarios guardan el formulario, aparece un fallo</code> ('Whenever users save the form, a bug appears').",
+        "For objective bug reports and incident logs, passive <code>se</code> (<code>se + 3rd-person verb</code>) keeps the tone focused on the system rather than blame: <code>Se reproduce el error en Chrome</code> ('The error reproduces in Chrome'), <code>Se han revisado los registros</code> ('The logs have been checked')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Grammar Pattern",
+            "When to Use It",
+            "Key Form",
+            "IPA (es-ES)",
+            "Bug-Report Example"
+          ],
+          "rows": [
+            [
+              "Cuando + Subjuntivo",
+              "future step after an event",
+              "cuando reproduzcas / reinicie",
+              "/ˈkwando reproˈðuθkas/",
+              "Cuando reproduzcas el error, envíame la captura."
+            ],
+            [
+              "Cuando + Subjuntivo (we)",
+              "follow-up after resolution",
+              "cuando resolvamos / despleguemos",
+              "/ˈkwando resolˈβamos/",
+              "Cuando resolvamos la incidencia, avisaremos."
+            ],
+            [
+              "Cuando + Indicativo",
+              "recurring bug symptom",
+              "cuando pulso / abren",
+              "/ˈkwando ˈpulso/",
+              "Cuando pulso «Guardar», la pantalla se congela."
+            ],
+            [
+              "Passive se (singular)",
+              "single subject / action",
+              "se reproduce / se aplica",
+              "/se reproˈðuθe/",
+              "Se aplica una solución temporal hoy mismo."
+            ],
+            [
+              "Passive se (plural)",
+              "plural subjects (logs, files)",
+              "se revisan / se han perdido",
+              "/se reˈβisan/",
+              "Se revisan los registros de errores ahora."
+            ],
+            [
+              "caerse (accidental se)",
+              "unexpected system crash",
+              "se ha caído el servidor",
+              "/se ˈa kaˈiðo el seɾβiˈðoɾ/",
+              "Se ha caído el servidor hace diez minutos."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuando se reinicie el servidor, comprobaremos si persiste el fallo.",
+          "When the server restarts, we'll check whether the bug persists.",
+          "",
+          "/ˈkwando se rejˈniθje el seɾβiˈðoɾ kompɾoβaˈɾemos si peɾˈsiste el ˈfaʎo/"
+        ],
+        [
+          "Cuando reproduzcas el error, adjunta una captura de pantalla al ticket.",
+          "When you reproduce the bug, attach a screenshot to the ticket.",
+          "",
+          "/ˈkwando reproˈðuθkas el eˈroɾ aðˈxunta ˈuna kapˈtuɾa ðe panˈtaʎa al ˈtiket/"
+        ],
+        [
+          "El fallo solo se reproduce cuando se suben archivos de más de diez megas.",
+          "The bug only reproduces when files larger than ten megabytes are uploaded.",
+          "",
+          "/el ˈfaʎo ˈsolo se reproˈðuθe ˈkwando se ˈsuβen aɾˈtʃiβos de ˈmas de ˈðjeθ ˈmeɣas/"
+        ],
+        [
+          "Se recomienda aplicar una solución temporal mientras se investiga la causa raíz.",
+          "Applying a workaround is recommended while the root cause is investigated.",
+          "",
+          "/se rekoˈmjenda apliˈkaɾ ˈuna soluˈθjon tempoˈɾal ˈmjentɾas se imbesˈtiɣa la ˈkawsa raˈiθ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Match Passive se Verbs to Singular or Plural Nouns!",
+        "body": "In Spanish passive <code>se</code>, the verb agrees with the noun: <code>Se revisa el registro</code> (singular) vs. <code>Se revisan los registros</code> (plural). Likewise: <code>Se ha cerrado la incidencia</code> vs. <code>Se han cerrado tres incidencias</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Writing clear bug reports and triaging incidents smoothly in a Madrid tech team.",
+        "altText": "Illustration for Spanish bug reports and technical support lesson"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Anatomy of a Great Bug Report & Triage: urgente vs. prioritario",
+      "notes": [
+        "To help engineers fix a <code>fallo</code> or <code>incidencia</code> quickly, include four clear parts: (1) a short summary (<code>resumen</code>); (2) steps to reproduce (<code>pasos para reproducir el error</code>); (3) expected vs. actual behavior (<code>resultado esperado vs real</code>); and (4) evidence—a <code>captura de pantalla</code> and <code>registro de errores</code>.",
+        "In Spanish triage, keep <code>urgente</code> and <code>prioritario</code> distinct: <code>urgente</code> demands immediate action right now (e.g., <code>se ha caído el servidor</code>), whereas <code>prioritario</code> has high business impact but can be scheduled cleanly in the current sprint.",
+        "While engineering prepares a permanent fix (<code>solución definitiva</code>), support offers clients a <code>solución temporal</code> (workaround) to keep them unblocked."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Triage / Ticket Section",
+            "Spanish (ES)",
+            "When to Use It"
+          ],
+          "rows": [
+            [
+              "Critical / Immediate",
+              "Es urgente: afecta a todos los clientes.",
+              "Outage, server down, or checkout completely blocked."
+            ],
+            [
+              "High Priority",
+              "Es prioritario, pero hay solución temporal.",
+              "Important workflow, yet users have a safe workaround."
+            ],
+            [
+              "Reproduction Steps",
+              "Pasos para reproducir el error:",
+              "Numbered step list in a ticket or chat thread."
+            ],
+            [
+              "Evidence",
+              "Adjunto captura de pantalla y registro de errores.",
+              "Attaching visual proof and technical logs."
+            ],
+            [
+              "Closure",
+              "Cuando confirmes que funciona, cerramos la incidencia.",
+              "Polite verification before closing the ticket."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta incidencia es urgente porque se ha caído el servidor de pagos.",
+          "This incident is urgent because the payments server went down.",
+          "",
+          "/ˈesta inθiˈðenθja ˈes uɾˈxente ˈpoɾke se ˈa kaˈiðo el seɾβiˈðoɾ de ˈpaɣos/"
+        ],
+        [
+          "El fallo visual es prioritario para el lanzamiento, pero no es urgente hoy.",
+          "The visual bug is a priority for launch, but it isn't urgent today.",
+          "",
+          "/el ˈfaʎo βiˈswal ˈes pɾjoɾiˈtaɾjo ˈpaɾa el lanθaˈmjento | ˈpeɾo ˈno ˈes uɾˈxente ˈoj/"
+        ],
+        [
+          "¿Podrías enviarnos una captura de pantalla y el navegador que utilizas?",
+          "Could you send us a screenshot and the browser you're using?",
+          "",
+          "/poˈðɾias emˈbjaɾnos ˈuna kapˈtuɾa ðe panˈtaʎa i el naβeɣaˈðoɾ ke utiˈliθas/"
+        ],
+        [
+          "Como solución temporal, se puede exportar el informe en formato CSV.",
+          "As a workaround, the report can be exported in CSV format.",
+          "",
+          "/ˈkomo soluˈθjon tempoˈɾal se ˈpweðe ekspoɾˈtaɾ el imˈfoɾme en foɾˈmato θe ˈese ˈuβe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Fallo vs. incidencia — Know the Nuance",
+        "body": "<code>El fallo</code> is a specific technical bug or fault, whereas <code>la incidencia</code> is a formal support incident or ticket. In client-facing emails, <code>Hemos detectado una incidencia</code> sounds calmer and more professional than admitting a raw bug."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essential Terms for Tech Support & Bug Reports",
+      "notes": [
+        "These 12 terms cover the full incident lifecycle—from the first user report to logs, workarounds, and ticket closure.",
+        "Watch the irregular <code>Subjuntivo</code> stem of <code>reproducir → reproduzcas</code> (like <code>conducir → conduzcas</code>) and European Spanish <code>/θ/</code> in <code>incidencia, solución, reiniciar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el fallo",
+              "bug, fault, glitch",
+              "noun (m.)",
+              "/el ˈfaʎo/",
+              "Hemos encontrado un fallo en el inicio de sesión."
+            ],
+            [
+              "la incidencia",
+              "incident, support ticket",
+              "noun (f.)",
+              "/la inθiˈðenθja/",
+              "La incidencia afecta a unos veinte usuarios."
+            ],
+            [
+              "reproducir el error",
+              "to reproduce the error/bug",
+              "verb phrase",
+              "/reproðuˈθiɾ el eˈroɾ/",
+              "No consigo reproducir el error en mi equipo."
+            ],
+            [
+              "la captura de pantalla",
+              "screenshot",
+              "noun phrase (f.)",
+              "/la kapˈtuɾa ðe panˈtaʎa/",
+              "Adjunto la captura de pantalla del mensaje."
+            ],
+            [
+              "caerse el servidor",
+              "for the server to go down",
+              "verb phrase",
+              "/kaˈeɾse el seɾβiˈðoɾ/",
+              "Se ha caído el servidor de producción."
+            ],
+            [
+              "la solución temporal",
+              "workaround, temporary fix",
+              "noun phrase (f.)",
+              "/la soluˈθjon tempoˈɾal/",
+              "Ya tenemos una solución temporal para el cliente."
+            ],
+            [
+              "urgente",
+              "urgent (immediate action)",
+              "adjective",
+              "/uɾˈxente/",
+              "Es un caso urgente que requiere acción ahora."
+            ],
+            [
+              "prioritario/a",
+              "high-priority (important)",
+              "adjective",
+              "/pɾjoɾiˈtaɾjo/",
+              "Corregir este informe es prioritario esta semana."
+            ],
+            [
+              "el registro de errores",
+              "error log",
+              "noun phrase (m.)",
+              "/el reˈxistɾo ðe eˈroɾes/",
+              "En el registro de errores aparece un código 502."
+            ],
+            [
+              "reiniciar",
+              "to restart, reboot",
+              "verb (-ar)",
+              "/rejniˈθjaɾ/",
+              "Vamos a reiniciar el servicio tras guardar los datos."
+            ],
+            [
+              "afectar a",
+              "to affect, impact",
+              "verb (-ar)",
+              "/afekˈtaɾ a/",
+              "El fallo solo afecta a la versión móvil."
+            ],
+            [
+              "resolver la incidencia",
+              "to resolve the incident",
+              "verb phrase",
+              "/resolˈβeɾ la inθiˈðenθja/",
+              "Esperamos resolver la incidencia en una hora."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El fallo afecta a los usuarios que acceden desde el móvil.",
+          "The bug affects users accessing the app from mobile.",
+          "",
+          "/el ˈfaʎo aˈfekta a los uswaˈɾjos ke akˈθeðen ˈdesde el ˈmoβil/"
+        ],
+        [
+          "En el registro de errores se ve claramente por qué se ha caído el servidor.",
+          "In the error log you can clearly see why the server went down.",
+          "",
+          "/en el reˈxistɾo ðe eˈroɾes se ˈβe klaɾaˈmente poɾ ˈke se ˈa kaˈiðo el seɾβiˈðoɾ/"
+        ],
+        [
+          "Cuando resolvamos la incidencia, enviaremos un resumen técnico al cliente.",
+          "Once we resolve the incident, we'll send a technical summary to the client.",
+          "",
+          "/ˈkwando resolˈβamos la inθiˈðenθja embjaˈɾemos un reˈsumen ˈtekniko al kliˈente/"
+        ],
+        [
+          "Necesito reiniciar el servicio después de aplicar la solución temporal.",
+          "I need to restart the service after applying the workaround.",
+          "",
+          "/neθeˈsito rejniˈθjaɾ el seɾˈβiθjo ðesˈpwes de apliˈkaɾ la soluˈθjon tempoˈɾal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Accidental «se» in «se ha caído el servidor»",
+        "body": "In Spanish, pronominal <code>caerse</code> expresses sudden, unplanned failures: <code>Se ha caído el servidor / la red / la página</code>. You'll also hear <code>Se ha cortado la llamada</code> when a call drops."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Live Incident Triage at a Madrid SaaS Team",
+      "notes": [
+        "Carlos (support lead) and Nuria (backend engineer) in Madrid investigate an urgent enterprise client report. Notice <code>Cuando + subjuntivo</code> and passive <code>se</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carlos",
+          "target": "Nuria, perdona que te interrumpa: nos ha llegado una incidencia urgente de un cliente grande. Dicen que no pueden descargar facturas.",
+          "translation": "Nuria, sorry to interrupt: an urgent incident just came in from a major client. They say they can't download invoices.",
+          "note": "<code>incidencia urgente</code> for fast escalation."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Tranquilo, lo miramos ahora mismo. ¿Se ha caído el servidor o el fallo solo afecta a las facturas?",
+          "translation": "No worries, let's look at it right away. Did the server go down, or does the bug only affect invoices?",
+          "note": "<code>se ha caído el servidor</code> + <code>afectar a</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "El servidor sigue activo, así que solo afecta a la descarga. Ya te he pasado la captura de pantalla y el registro de errores en el ticket.",
+          "translation": "The server is still up, so it only affects downloads. I've already dropped the screenshot and error log into the ticket.",
+          "note": "Solid bug report: <code>captura de pantalla</code> + <code>registro de errores</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Perfecto, voy a intentar reproducir el error en el entorno de pruebas. ¿Ocurre siempre que pulsan «Descargar»?",
+          "translation": "Great, I'll try to reproduce the error in staging. Does it happen every time they click 'Download'?",
+          "note": "<code>reproducir el error</code> + indicative for a recurring symptom."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Sí, se reproduce cuando el archivo tiene más de cincuenta líneas. ¿Tenemos alguna solución temporal para desbloquearlos hoy?",
+          "translation": "Yes, it reproduces when the file has more than fifty lines. Do we have a workaround to unblock them today?",
+          "note": "Passive <code>se reproduce</code> + <code>solución temporal</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Sí: como solución temporal se puede dividir la factura por meses. Ya veo el origen del fallo en el registro.",
+          "translation": "Yes: as a workaround the invoice can be split by month. I can already see the source of the bug in the log.",
+          "note": "Impersonal/passive <code>se puede dividir</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¡Qué alivio! Entonces lo marcamos como prioritario y les explico la alternativa ahora mismo.",
+          "translation": "What a relief! Then we'll tag it as high-priority and I'll walk them through the workaround right now.",
+          "note": "Downgrading from <code>urgente</code> to <code>prioritario</code> once a workaround exists."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Genial. Cuando despliegue la corrección definitiva y se reinicie el servicio, te aviso para resolver la incidencia.",
+          "translation": "Awesome. Once I deploy the permanent fix and the service restarts, I'll let you know so we can resolve the incident.",
+          "note": "Double <code>Cuando + Subjuntivo</code> (<code>despliegue</code>, <code>se reinicie</code>) for future actions."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Calm, Blameless Incident Culture in Madrid Tech Hubs",
+        "body": "Across Madrid's tech and operations corridors (<code>Las Tablas, Méndez Álvaro, AZCA</code>), calm, solution-first phrasing matters during outages. Reassuring lines like <code>Tranquilo, lo miramos ahora mismo</code> paired with neutral passive <code>se</code> keep teams focused on fixing the system rather than pointing fingers."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el fallo",
+      "la incidencia",
+      "reproducir el error",
+      "la captura de pantalla",
+      "caerse el servidor",
+      "la solución temporal",
+      "urgente",
+      "prioritario/a",
+      "el registro de errores",
+      "reiniciar",
+      "afectar a",
+      "resolver la incidencia"
+    ],
+    "gaps": [
+      {
+        "prompt": "Cuando ___ el error en tu equipo, avísame por el chat. (tú, reproducir — subjuntivo)",
+        "solution": "reproduzcas",
+        "accepted": [
+          "reproduzcas"
+        ],
+        "hint": "Future action after <code>cuando</code> → <code>Presente de Subjuntivo</code> of <code>reproducir</code> (like <code>conducir</code>).",
+        "explanation": "Verbs ending in <code>-ducir</code> take <code>-zc-</code> in the <code>Subjuntivo</code>: <code>cuando reproduzcas</code>."
+      },
+      {
+        "prompt": "Cuando se ___ el servidor, comprobaremos el estado de la página. (reiniciar — subjuntivo, 3rd person sg.)",
+        "solution": "reinicie",
+        "accepted": [
+          "reinicie"
+        ],
+        "hint": "<code>Presente de Subjuntivo</code> of <code>reiniciar</code> after <code>cuando</code> (future event).",
+        "explanation": "Future time clauses after <code>cuando</code> require the <code>Subjuntivo</code>: <code>cuando se reinicie</code>."
+      },
+      {
+        "prompt": "Hace cinco minutos ___ el servidor y nadie puede acceder al portal. (caerse — pretérito perfecto)",
+        "solution": "se ha caído",
+        "accepted": [
+          "se ha caído"
+        ],
+        "hint": "In Spain, a recent event (<code>hace cinco minutos</code>) takes <code>Pretérito Perfecto</code> of <code>caerse</code>.",
+        "explanation": "<code>Se ha caído el servidor</code> is the standard Spanish phrase for 'the server went down'."
+      },
+      {
+        "prompt": "Mientras preparamos el parche, se ___ una solución temporal a todos los usuarios. (aplicar — passive se, present)",
+        "solution": "aplica",
+        "accepted": [
+          "aplica"
+        ],
+        "hint": "The subject <code>una solución temporal</code> is singular → 3rd-person singular present.",
+        "explanation": "Passive <code>se</code> agrees with the singular noun: <code>se aplica una solución temporal</code>."
+      },
+      {
+        "prompt": "Por favor, adjunta una ___ de pantalla para ver el mensaje exacto del fallo. (noun: 'screenshot')",
+        "solution": "captura",
+        "accepted": [
+          "captura"
+        ],
+        "hint": "Spanish for screenshot: <code>___ de pantalla</code>.",
+        "explanation": "<code>Captura de pantalla</code> is the standard tech-support term for a screenshot."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "The server went down, so this incident is urgent.",
+        "solution": "Se ha caído el servidor, por eso esta incidencia es urgente.",
+        "accepted": [
+          "Se ha caído el servidor, por eso esta incidencia es urgente.",
+          "Se ha caído el servidor; por lo tanto, esta incidencia es urgente."
+        ],
+        "hint": "<code>se ha caído el servidor</code> + <code>esta incidencia es urgente</code>.",
+        "explanation": "Clear link between the outage and its triage urgency."
+      },
+      {
+        "prompt": "When we resolve the incident, we will notify the client.",
+        "solution": "Cuando resolvamos la incidencia, avisaremos al cliente.",
+        "accepted": [
+          "Cuando resolvamos la incidencia, avisaremos al cliente.",
+          "Cuando resolvamos la incidencia, informaremos al cliente."
+        ],
+        "hint": "<code>cuando + Subjuntivo</code> (<code>resolvamos</code>) + future tense.",
+        "explanation": "The <code>nosotros</code> subjunctive form of <code>resolver</code> is <code>resolvamos</code>."
+      },
+      {
+        "prompt": "We can't manage to reproduce the error without the error log.",
+        "solution": "No conseguimos reproducir el error sin el registro de errores.",
+        "accepted": [
+          "No conseguimos reproducir el error sin el registro de errores.",
+          "No podemos reproducir el error sin el registro de errores."
+        ],
+        "hint": "<code>reproducir el error</code> + <code>el registro de errores</code>.",
+        "explanation": "Natural engineering reply when reviewing an incomplete bug report."
+      },
+      {
+        "prompt": "As a workaround, the app can be restarted.",
+        "solution": "Como solución temporal, se puede reiniciar la aplicación.",
+        "accepted": [
+          "Como solución temporal, se puede reiniciar la aplicación."
+        ],
+        "hint": "<code>como solución temporal</code> + passive <code>se puede reiniciar</code>.",
+        "explanation": "Workaround translates cleanly to <code>solución temporal</code>."
+      },
+      {
+        "prompt": "This bug is high-priority, but it only affects the mobile version.",
+        "solution": "Este fallo es prioritario, pero solo afecta a la versión móvil.",
+        "accepted": [
+          "Este fallo es prioritario, pero solo afecta a la versión móvil."
+        ],
+        "hint": "<code>prioritario</code> + <code>afectar a</code>.",
+        "explanation": "Remember to include the preposition <code>a</code> after <code>afectar</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Bug Report & Tech Support Vocabulary",
+      "items": [
+        {
+          "term": "el fallo / la incidencia",
+          "meaning": "technical bug / formal support incident (ticket)"
+        },
+        {
+          "term": "reproducir el error",
+          "meaning": "to reproduce the bug"
+        },
+        {
+          "term": "la captura de pantalla / el registro de errores",
+          "meaning": "screenshot / error log"
+        },
+        {
+          "term": "caerse el servidor / reiniciar",
+          "meaning": "server goes down / to restart"
+        },
+        {
+          "term": "la solución temporal",
+          "meaning": "workaround, temporary fix"
+        },
+        {
+          "term": "urgente vs prioritario",
+          "meaning": "urgent (act now) vs. high-priority (important, schedulable)"
+        }
+      ]
+    },
+    {
+      "title": "Incident-Response Grammar",
+      "items": [
+        {
+          "term": "Cuando + Subjuntivo",
+          "meaning": "future steps (Cuando se reinicie, avísame)"
+        },
+        {
+          "term": "Cuando + Indicativo",
+          "meaning": "recurring symptoms (Cuando pulso, falla)"
+        },
+        {
+          "term": "Passive se (sg. / pl.)",
+          "meaning": "Se revisa el registro / Se revisan los registros"
+        },
+        {
+          "term": "afectar a + object",
+          "meaning": "to affect/impact (afecta a los usuarios)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically CORRECT sentence for a future step after fixing a bug:",
+      "options": [
+        "Cuando resolvemos la incidencia, avisaremos al cliente.",
+        "Cuando resolvamos la incidencia, avisaremos al cliente.",
+        "Cuando resolveremos la incidencia, avisaremos al cliente.",
+        "Cuando resolvimos la incidencia, avisaremos al cliente."
+      ],
+      "answer": 1,
+      "why": "A future time clause introduced by <code>cuando</code> always requires <code>Presente de Subjuntivo</code>: <code>resolvamos</code>."
+    },
+    {
+      "prompt": "Which sentence uses passive «se» CORRECTLY?",
+      "options": [
+        "Se revisa los registros de errores cada mañana.",
+        "Se revisan los registros de errores cada mañana.",
+        "Se revisamos los registros de errores cada mañana.",
+        "Se revisar los registros de errores cada mañana."
+      ],
+      "answer": 1,
+      "why": "<code>Los registros</code> is plural, so the passive <code>se</code> verb must be 3rd-person plural: <code>se revisan</code>."
+    },
+    {
+      "prompt": "How do you naturally say 'workaround' in Spanish tech support?",
+      "options": [
+        "la captura de pantalla",
+        "el registro de errores",
+        "la solución temporal",
+        "el fallo prioritario"
+      ],
+      "answer": 2,
+      "why": "<code>La solución temporal</code> is the exact, idiomatic Spanish equivalent of 'workaround'."
+    },
+    {
+      "prompt": "What is the key difference between «urgente» and «prioritario» in ticket triage?",
+      "options": [
+        "Urgente requires immediate action now; prioritario is important but can be scheduled.",
+        "They are complete synonyms with no difference.",
+        "Prioritario always means the server is down.",
+        "Urgente only applies to minor visual issues."
+      ],
+      "answer": 0,
+      "why": "<code>Urgente</code> signals immediate action right now; <code>prioritario</code> signals high importance that can be planned cleanly."
+    },
+    {
+      "prompt": "Select the correct Spanish translation for 'When you reproduce the bug, send a screenshot':",
+      "options": [
+        "Cuando reproduces el error, envía una captura.",
+        "Cuando reproduzcas el error, envía una captura.",
+        "Cuando reproducirás el error, envía una captura.",
+        "Cuando reproduciste el error, envía una captura."
+      ],
+      "answer": 1,
+      "why": "The 2nd-person singular <code>Subjuntivo</code> of <code>reproducir</code> takes the irregular <code>-zc-</code> stem: <code>reproduzcas</code>."
+    }
+  ],
+  "mission": {
+    "title": "Bug Report & Response Plan for a Madrid Team",
+    "prompt": "<p>Write a concise support ticket report (7–9 sentences) for a web-app outage or bug:</p><ol><li><strong>Summary & triage:</strong> identify the <code>fallo / incidencia</code>, specify who it <code>afecta a</code>, and justify whether it is <code>urgente</code> or <code>prioritario</code>.</li><li><strong>Steps & evidence:</strong> use passive <code>se</code> (e.g., <code>Se reproduce cuando…</code>) and mention a <code>captura de pantalla</code> and <code>registro de errores</code>.</li><li><strong>Workaround & next step:</strong> propose a <code>solución temporal</code> and state a follow-up step with <code>Cuando + Subjuntivo</code> (e.g., <code>Cuando se reinicie… / Cuando resolvamos…</code>).</li></ol>",
+    "criteria": [
+      "Correctly uses Cuando + Presente de Subjuntivo for a future step and passive se with proper singular/plural agreement.",
+      "Includes at least 6 lesson terms (fallo, incidencia, reproducir el error, captura de pantalla, solución temporal, urgente/prioritario, registro de errores).",
+      "Keeps the report structured, calm, and actionable for engineers."
+    ]
+  }
+}

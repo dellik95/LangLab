@@ -169,4 +169,75 @@ describe('lesson table audio and word menus', () => {
     expect(text).toContain('First theory paragraph.');
     expect(text).toContain('Second theory paragraph rendered inline.');
   });
+
+  it('renders v2 layout variants, multi-column grid, custom block order, click-to-reveal translations and hides draft blocks', () => {
+    const v2 = parseHandbookJson(JSON.stringify({
+      schema: 'langlab.lesson.v2',
+      location: 'Valencia',
+      estimatedMinutes: 10,
+      xpReward: 40,
+      objectives: [],
+      sections: [
+        {
+          id: 's1',
+          label: '01',
+          title: 'Flexible Section',
+          description: '',
+          layout: { columns: 2, spacing: 'normal', surface: 'card' },
+          blocks: [
+            {
+              id: 'q-top',
+              kind: 'quiz',
+              title: 'Warm-up Quiz',
+              notes: [],
+              layout: { variant: 'compact', colSpan: 'full' },
+              quiz: [{ prompt: 'First check?', options: ['Sí', 'No'], answer: 0, why: 'Yes' }],
+            },
+            {
+              id: 'v-reveal',
+              kind: 'vocabulary',
+              title: 'Secret Vocab',
+              notes: [],
+              layout: { variant: 'list', colSpan: 1 },
+              behavior: { showTranslations: true, revealTranslationsOnClick: true },
+              examples: [{ target: 'Agua', translation: 'Вода' }],
+            },
+            {
+              id: 'hidden-draft',
+              kind: 'theory',
+              title: 'Instructor Draft',
+              notes: ['Internal secret note'],
+              behavior: { hiddenInStudentView: true },
+            },
+          ],
+        },
+      ],
+    }));
+
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(UiLessonHandbook);
+    fixture.componentRef.setInput('lessonId', 'lesson-v2');
+    fixture.componentRef.setInput('title', 'V2 Lesson');
+    fixture.componentRef.setInput('mode', 'student');
+    fixture.componentRef.setInput('handbook', v2!);
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    // Quiz appears before Vocabulary in exact array order
+    const blocks = Array.from(host.querySelectorAll('ll-handbook-block-view'));
+    expect(blocks).toHaveLength(2); // hidden-draft excluded in student mode
+    expect(blocks[0].textContent).toContain('Warm-up Quiz');
+    expect(blocks[1].textContent).toContain('Secret Vocab');
+    expect(host.textContent).not.toContain('Internal secret note');
+
+    // Click-to-reveal translation starts hidden and reveals on click
+    expect(blocks[1].textContent).not.toContain('Вода');
+    const revealBtn = Array.from(blocks[1].querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+      b.textContent?.includes('Показати переклад') || b.textContent?.includes('Reveal translation'),
+    );
+    expect(revealBtn).toBeDefined();
+    revealBtn!.click();
+    fixture.detectChanges();
+    expect(blocks[1].textContent).toContain('Вода');
+  });
 });

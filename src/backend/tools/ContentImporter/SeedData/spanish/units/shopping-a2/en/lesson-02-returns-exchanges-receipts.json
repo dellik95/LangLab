@@ -1,0 +1,623 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 19,
+  "xpReward": 60,
+  "objectives": [
+    "Handle returns and exchanges calmly and clearly in Spanish shops (<code>Quería devolver esta chaqueta, ¿Puedo cambiarlo por otra talla?, Aquí tiene el tique de compra</code>).",
+    "Use <strong>direct object pronouns (lo / la / los / las)</strong> naturally with <code>devolver, cambiar, probar</code> (<code>Quiero devolverlo / Lo quiero cambiar por otro</code>).",
+    "Describe defects and recent purchases using <code>estar + past participle</code> and <code>Pretérito Perfecto</code> (<code>está defectuoso, está roto, tiene una mancha, lo he comprado esta semana</code>).",
+    "Understand Spanish retail policies and consumer terms: <code>tique de compra, tique regalo, vale de compra, reembolso, garantía, plazo de devolución</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Returns & Exchanges: Direct Pronouns ('lo / la / los / las') & Item State ('estar + participio')",
+      "notes": [
+        "At the counter, instead of repeating the product name over and over, replace it with direct object pronouns: <strong>lo</strong> (m. sing.), <strong>la</strong> (f. sing.), <strong>los</strong> (m. pl.), <strong>las</strong> (f. pl.)—for example, <code>el abrigo → lo</code>, <code>la camisa → la</code>, <code>los auriculares → los</code>, <code>las botas → las</code>.",
+        "<strong>1. Where to place <code>lo / la / los / las</code>:</strong> either right before the conjugated verb (<code><strong>Lo</strong> compré ayer</code>, <code><strong>La</strong> quiero devolver</code>) OR attached to the end of an infinitive (<code>Quiero devolver<strong>la</strong></code>, <code>¿Puedo cambiar<strong>los</strong> por otros?</code>). Both are equally natural!",
+        "<strong>2. Describing damage with <code>estar + participle</code>:</strong> to report a fault, use <code>estar</code> and agree the participle in gender and number: <code>la cremallera está <strong>rota</strong></code> (the zipper is broken), <code>el aparato está <strong>defectuoso</strong></code> (the device is faulty), <code>los botones están <strong>sueltos</strong></code>.",
+        "<strong>3. Polite 'Quería…':</strong> at a Madrid till, softening 'Quiero devolver esto' to <code>Buenos días, quería devolver este jersey</code> ('Good morning, I'd like to return this sweater') immediately sounds smoother and more polite."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Goal at the Till",
+            "Grammar Pattern",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Return one item (m.)",
+              "devolverlo / lo quiero devolver",
+              "Quería devolver este bolso. ¿Puedo devolverlo con el tique?",
+              "I'd like to return this bag. Can I return it with the receipt?"
+            ],
+            [
+              "Exchange an item (f.)",
+              "cambiarla por otra…",
+              "Esta camisa me queda pequeña, quería cambiarla por otra talla.",
+              "This shirt is too small on me, I'd like to exchange it for another size."
+            ],
+            [
+              "Exchange plural items",
+              "cambiarlos / cambiarlas",
+              "Compré estos zapatos ayer, pero quiero cambiarlos por un 40.",
+              "I bought these shoes yesterday, but I want to swap them for a size 40."
+            ],
+            [
+              "Report a defect",
+              "estar + defectuoso / roto / manchado",
+              "El cargador está defectuoso y no funciona bien.",
+              "The charger is faulty and doesn't work properly."
+            ],
+            [
+              "Recent purchase",
+              "Pretérito Perfecto (he comprado)",
+              "Lo he comprado esta mañana y todavía tiene la etiqueta.",
+              "I bought it this morning and it still has the tag on."
+            ],
+            [
+              "Ask about refunds",
+              "¿Devuelven el dinero o dan un vale?",
+              "¿Me hacen el reembolso a la tarjeta o es un vale de compra?",
+              "Do you refund back to my card, or is it store credit?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería devolver esta chaqueta porque la cremallera está rota.",
+          "Good morning, I'd like to return this jacket because the zipper is broken.",
+          "",
+          "/ˈbwenos ˈðias keˈɾia ðeβolˈβeɾ ˈesta tʃaˈketa ˈpoɾke la kɾemaˈʎeɾa esˈta ˈrota/"
+        ],
+        [
+          "¿Puedo cambiar estos auriculares por otros? Están defectuosos y no se oye nada.",
+          "Can I exchange these headphones for another pair? They're faulty and there's no sound.",
+          "",
+          "/ˈpweðo kamˈbjaɾ ˈestos awɾikuˈlaɾes poɾ ˈotɾos esˈtan defekˈtwosos i ˈno se ˈoʝe ˈnaða/"
+        ],
+        [
+          "Aquí tiene el tique de compra: lo compré la semana pasada y aún está dentro del plazo.",
+          "Here is the receipt: I bought it last week and it's still within the return window.",
+          "",
+          "/aˈki ˈtjene el ˈtike ðe ˈkompɾa lo komˈpɾe la seˈmana paˈsaða i aˈun esˈta ˈðentɾo ðel ˈplaθo/"
+        ],
+        [
+          "Si no tienen el mismo modelo, prefiero el reembolso en la tarjeta y no un vale de compra.",
+          "If you don't have the same model, I'd prefer a refund to my card rather than store credit.",
+          "",
+          "/si ˈno ˈtjenen el ˈmizmo moˈðelo pɾeˈfjeɾo el reemˈbolso en la taɾˈxeta i ˈno um ˈbale ðe ˈkompɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out: 'tique de compra' vs. 'tique regalo'!",
+        "body": "In Spain, a shop receipt is usually called <code>el tique</code> (also spelled <code>ticket</code>). When buying a present, ask <code>¿Me puede dar un tique regalo, por favor?</code>—a gift receipt without the price so the recipient can easily exchange it!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "At the counter in Madrid: receipts, size exchanges, warranties, and refunds.",
+        "altText": "Illustration for the lesson on returns, exchanges, and receipts in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Returns & Warranties in Spain: What Shoppers Should Know",
+      "notes": [
+        "At major chains along Madrid's <code>Gran Vía</code> (fashion, electronics, sports), returns are very straightforward: the typical window (<code>el plazo de devolución</code>) is <strong>14 or 30 days</strong> with your receipt (<code>el tique de compra</code>) and original tags (<code>la etiqueta</code>).",
+        "In smaller independent Spanish shops, however, policy can vary! If an item isn't faulty and you simply changed your mind, a store is allowed to offer <mark><code>un vale de compra</code></mark> (store credit) instead of cash. That's why it's smart to ask before paying: <code>¿Admitís devoluciones en efectivo / tarjeta o solo vale?</code>",
+        "If an item IS <strong>faulty (<code>defectuoso</code>)</strong>, Spanish consumer law protects you strongly: new goods (electronics, appliances, etc.) carry a mandatory <strong>3-year warranty (<code>tres años de garantía</code>)</strong>! You're entitled to a free repair, replacement, or refund (<code>el reembolso</code>).",
+        "Keep these two verbs clear: <code>devolver</code> = return an item to the shop, <code>cambiar por otro</code> = exchange it for another size, color, or model."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Key Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Checking terms before paying",
+              "¿Cuántos días tengo para devolverlo?",
+              "How many days do I have to return it?"
+            ],
+            [
+              "Asking for a gift receipt",
+              "Es para regalo, ¿me da un tique regalo?",
+              "It's a gift—could you give me a gift receipt?"
+            ],
+            [
+              "Swapping sizes",
+              "Quería cambiarlo por una talla más grande.",
+              "I'd like to exchange it for a larger size."
+            ],
+            [
+              "Reporting an issue",
+              "Tiene una mancha / Está roto / No funciona.",
+              "It has a stain / It's broken / It doesn't work."
+            ],
+            [
+              "Checking warranty coverage",
+              "¿Este producto tiene garantía de tres años?",
+              "Does this product come with a three-year warranty?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Me pueden hacer el reembolso en la misma tarjeta con la que pagué?",
+          "Can you refund it to the same card I paid with?",
+          "",
+          "/me ˈpweðen aˈθeɾ el reemˈbolso en la ˈmizma taɾˈxeta kon la ke paˈɣe/"
+        ],
+        [
+          "Lo siento, he perdido el tique de papel, pero tengo el recibo en la aplicación.",
+          "I'm sorry, I lost the paper receipt, but I have the receipt in the app.",
+          "",
+          "/lo ˈsjento ˈe peɾˈðiðo el ˈtike ðe paˈpel ˈpeɾo ˈteŋɡo el reˈθiβo en la aplikaˈθjon/"
+        ],
+        [
+          "Como el secador está en garantía, me lo cambian por uno nuevo sin coste.",
+          "Since the hairdryer is under warranty, they'll replace it with a new one free of charge.",
+          "",
+          "/ˈkomo el sekaˈðoɾ esˈta eŋ ɡaɾanˈtia me lo ˈkambjam poɾ ˈuno ˈnweβo siŋ ˈkoste/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Madrid Shopping Tip: Digital Receipts!",
+        "body": "Many Spanish retailers ask <code>¿Quieres el tique en papel o por correo electrónico?</code> ('Paper receipt or by email?'). Digital receipts never fade or get lost—super handy for warranties!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Essential Words for Returns, Exchanges & Warranties",
+      "notes": [
+        "14 practical words you'll use at the till and at customer service desks (<code>Atención al Cliente</code>).",
+        "Notice Castilian <code>/θ/</code> in <code>plazo, devolución</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el tique (de compra)",
+              "sales receipt",
+              "noun (m.)",
+              "/el ˈtike/",
+              "Guarde el tique de compra para cualquier cambio."
+            ],
+            [
+              "el tique regalo",
+              "gift receipt (no price)",
+              "noun (m.)",
+              "/el ˈtike reˈɣalo/",
+              "¿Me puede imprimir un tique regalo, por favor?"
+            ],
+            [
+              "devolver",
+              "to return / refund (an item or money)",
+              "verb (o→ue)",
+              "/deβolˈβeɾ/",
+              "Quería devolver estos pantalones, no me quedan bien."
+            ],
+            [
+              "cambiar (por otro)",
+              "to exchange (for another)",
+              "verb (-ar)",
+              "/kamˈbjaɾ/",
+              "¿Puedo cambiarla por el mismo modelo en azul?"
+            ],
+            [
+              "el cambio",
+              "exchange (also: small change)",
+              "noun (m.)",
+              "/el ˈkambjo/",
+              "Tienes treinta días para hacer un cambio."
+            ],
+            [
+              "la devolución",
+              "return (of an item / money)",
+              "noun (f.)",
+              "/la ðeβoluˈθjon/",
+              "Las devoluciones se hacen en la caja número dos."
+            ],
+            [
+              "defectuoso / defectuosa",
+              "faulty / defective",
+              "adjective",
+              "/defekˈtwoso/",
+              "Esta cafetera está defectuosa, pierde agua."
+            ],
+            [
+              "roto / rota",
+              "broken / torn",
+              "participle / adj.",
+              "/ˈroto/",
+              "La cremallera de la mochila está rota."
+            ],
+            [
+              "la mancha",
+              "stain / mark",
+              "noun (f.)",
+              "/la ˈmantʃa/",
+              "Al llegar a casa vi que la camisa tiene una mancha."
+            ],
+            [
+              "la etiqueta",
+              "price tag / label",
+              "noun (f.)",
+              "/la etiˈketa/",
+              "El vestido es nuevo y todavía lleva la etiqueta."
+            ],
+            [
+              "el vale de compra",
+              "store voucher / store credit",
+              "noun (m.)",
+              "/el ˈbale ðe ˈkompɾa/",
+              "En esta tienda no devuelven el dinero, dan un vale."
+            ],
+            [
+              "el reembolso",
+              "refund",
+              "noun (m.)",
+              "/el reemˈbolso/",
+              "El reembolso tarda dos o tres días laborables."
+            ],
+            [
+              "la garantía",
+              "warranty / guarantee",
+              "noun (f.)",
+              "/la ɣaɾanˈtia/",
+              "Los productos electrónicos tienen tres años de garantía."
+            ],
+            [
+              "el plazo",
+              "time limit / return window",
+              "noun (m.)",
+              "/el ˈplaθo/",
+              "Todavía estás dentro del plazo de devolución."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Don't Mix Up 'devolver' and 'volver'!",
+        "body": "<code>Volver</code> means 'to return / go back somewhere' (<code>Vuelvo a Madrid mañana</code>), while <code>devolver</code> means 'to return an object or refund money' (<code>Quiero devolver esta camiseta</code>). Both stem-change <code>o → ue</code>: <code>devuelvo, devuelves</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At Customer Service on Madrid's Gran Vía",
+      "notes": [
+        "Maksym bought a backpack at a department store in central Madrid, only to discover a broken zipper at home. Listen to how smoothly he handles the return at the counter!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Cajera",
+          "target": "¡Hola, buenos días! ¿En qué puedo ayudarte?",
+          "translation": "Hi, good morning! How can I help you?",
+          "note": "Standard friendly Spanish retail greeting."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Buenos días. Compré esta mochila aquí el sábado pasado y quería cambiarla o devolverla.",
+          "translation": "Good morning. I bought this backpack here last Saturday and I'd like to exchange or return it.",
+          "note": "<code>quería cambiarla o devolverla</code>—direct pronoun <code>la</code> for <code>la mochila</code>."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Claro, sin problema. ¿Me dejas el tique de compra, por favor? ¿Le pasa algo a la mochila?",
+          "translation": "Of course, no problem. Can I see the receipt, please? Is something wrong with the backpack?",
+          "note": "<code>¿Le pasa algo?</code> is the natural way to ask if there's an issue."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Aquí tienes el tique y la etiqueta todavía está puesta. Mira, la cremallera del bolsillo delantero está rota y no cierra bien.",
+          "translation": "Here's the receipt and the tag is still on. Look, the front pocket zipper is broken and doesn't close properly.",
+          "note": "<code>está rota</code> describes the damaged state using <code>estar + participle</code>."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Tienes razón, está defectuosa. Déjame mirar si nos queda otra igual en el almacén… Vaya, se nos ha agotado en negro.",
+          "translation": "You're right, it's faulty. Let me check if we have another one in the stockroom… Oh dear, we're sold out in black.",
+          "note": "<code>está defectuosa</code> + <code>se nos ha agotado</code> ('we've run out of it')."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Vaya, qué pena. Entonces prefiero el reembolso en la tarjeta, si puede ser. ¿O solo hacéis vale de compra?",
+          "translation": "Oh, what a shame. Then I'd prefer a refund to my card, if possible. Or do you only issue store credit?",
+          "note": "<code>hacéis</code> (<code>vosotros</code> for the store) + <code>vale de compra</code>."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "No te preocupes, como está defectuosa y estás dentro del plazo, te devolvemos el dinero a la misma tarjeta. ¿Me la pasas por aquí?",
+          "translation": "Don't worry—since it's faulty and you're within the return window, we'll refund the money to the same card. Could you tap it here?",
+          "note": "<code>te devolvemos el dinero</code> + <code>dentro del plazo</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Genial, muchas gracias por gestionarlo tan rápido. ¡Que tengas un buen día!",
+          "translation": "Awesome, thanks so much for sorting that out so quickly. Have a great day!",
+          "note": "Warm everyday Spanish farewell at the till."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Consumer Rights in Spain: 'Hoja de Reclamaciones'",
+        "body": "By law, every shop, restaurant, and service center in Spain must keep official complaint forms (<code>las hojas de reclamaciones</code>). Thankfully, 99% of returns are solved smoothly with a smile at <code>Atención al Cliente</code>—especially when you keep your <code>tique de compra</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el tique",
+      "el tique regalo",
+      "devolver",
+      "cambiar",
+      "la devolución",
+      "defectuoso",
+      "roto",
+      "la mancha",
+      "la etiqueta",
+      "el vale de compra",
+      "el reembolso",
+      "la garantía"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ devolver este abrigo porque me queda demasiado ancho. (querer, polite form yo)",
+        "solution": "quería",
+        "accepted": [
+          "quería",
+          "quiero"
+        ],
+        "hint": "Soft polite form at the counter: Imperfecto of <code>querer</code> (<code>yo …</code>).",
+        "explanation": "<code>Quería devolver…</code> ('I'd like to return…') is the most polite everyday phrasing in Spanish shops."
+      },
+      {
+        "prompt": "Esta camiseta tiene un agujero; quiero devolver___ hoy mismo. (direct pronoun: la camiseta)",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>La camiseta</code> is feminine singular.",
+        "explanation": "The feminine singular direct object pronoun is <code>la</code>: <code>devolverla</code>."
+      },
+      {
+        "prompt": "Compré estos zapatos ayer, pero quiero cambiar___ por un número más. (direct pronoun: estos zapatos)",
+        "solution": "los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "<code>Estos zapatos</code> is masculine plural.",
+        "explanation": "The masculine plural direct object pronoun is <code>los</code>: <code>cambiarlos</code>."
+      },
+      {
+        "prompt": "La cremallera de la chaqueta está ___ y no puedo cerrarla. (romper → fem. participle)",
+        "solution": "rota",
+        "accepted": [
+          "rota"
+        ],
+        "hint": "Irregular past participle of <code>romper</code> is <code>roto</code>; agree it with <code>la cremallera</code>!",
+        "explanation": "<code>La cremallera</code> (f. sing.) → <code>está rota</code>."
+      },
+      {
+        "prompt": "En esta pequeña tienda no devuelven el dinero, solo dan un ___ de compra.",
+        "solution": "vale",
+        "accepted": [
+          "vale"
+        ],
+        "hint": "Store credit / shop voucher.",
+        "explanation": "<code>Un vale de compra</code> is a voucher for future purchases in the same store."
+      },
+      {
+        "prompt": "Los móviles nuevos en España tienen tres años de ___ oficial.",
+        "solution": "garantía",
+        "accepted": [
+          "garantía"
+        ],
+        "hint": "Official product warranty (with accent on <code>í</code>).",
+        "explanation": "Spain provides a statutory three-year <code>garantía</code> on new consumer goods."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Good morning, I'd like to return this shirt, here is the receipt.",
+        "solution": "Buenos días, quería devolver esta camisa, aquí tiene el tique de compra.",
+        "accepted": [
+          "Buenos días, quería devolver esta camisa, aquí tiene el tique de compra.",
+          "Buenos días, quería devolver esta camisa, aquí tienes el tique de compra.",
+          "Buenos días, quiero devolver esta camisa, aquí tiene el tique de compra."
+        ],
+        "hint": "<code>quería devolver esta camisa</code> + <code>el tique de compra</code>.",
+        "explanation": "Polite, natural counter phrasing for returning an item."
+      },
+      {
+        "prompt": "Can I exchange these trousers for another size?",
+        "solution": "¿Puedo cambiar estos pantalones por otra talla?",
+        "accepted": [
+          "¿Puedo cambiar estos pantalones por otra talla?",
+          "¿Podría cambiar estos pantalones por otra talla?"
+        ],
+        "hint": "<code>cambiar … por otra talla</code>.",
+        "explanation": "Use <code>cambiar + por</code> to mean 'exchange for'."
+      },
+      {
+        "prompt": "These headphones are faulty and don't work.",
+        "solution": "Estos auriculares están defectuosos y no funcionan.",
+        "accepted": [
+          "Estos auriculares están defectuosos y no funcionan.",
+          "Estos cascos están defectuosos y no funcionan."
+        ],
+        "hint": "<code>están defectuosos</code> (plural!) + <code>no funcionan</code>.",
+        "explanation": "Report defects with <code>estar + defectuoso/s</code>."
+      },
+      {
+        "prompt": "It's a gift: could you give me a gift receipt?",
+        "solution": "Es para regalo: ¿me puede dar un tique regalo?",
+        "accepted": [
+          "Es para regalo: ¿me puede dar un tique regalo?",
+          "Es para regalo, ¿me puede dar un tique regalo?",
+          "Es para regalo: ¿me puedes dar un tique regalo?"
+        ],
+        "hint": "<code>Es para regalo</code> + <code>un tique regalo</code>.",
+        "explanation": "<code>Un tique regalo</code> hides the price while allowing exchanges."
+      },
+      {
+        "prompt": "I prefer a refund to my card rather than store credit.",
+        "solution": "Prefiero el reembolso en la tarjeta y no un vale de compra.",
+        "accepted": [
+          "Prefiero el reembolso en la tarjeta y no un vale de compra.",
+          "Prefiero el reembolso a la tarjeta y no un vale de compra."
+        ],
+        "hint": "<code>el reembolso en la tarjeta</code> + <code>un vale de compra</code>.",
+        "explanation": "Handy phrase to clarify how you want your money returned."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Returns, Exchanges & Pronouns",
+      "items": [
+        {
+          "term": "Quería devolverlo / devolverla",
+          "meaning": "I'd like to return it (m. / f.)"
+        },
+        {
+          "term": "cambiarlo / cambiarlos por otro(s)",
+          "meaning": "to exchange it / them for another (others)"
+        },
+        {
+          "term": "estar defectuoso/a · estar roto/a",
+          "meaning": "to be faulty · to be broken/torn"
+        },
+        {
+          "term": "tener una mancha · llevar la etiqueta",
+          "meaning": "to have a stain · to still have the tag on"
+        },
+        {
+          "term": "devolver (item/money) vs. volver (person)",
+          "meaning": "to return something vs. to go back somewhere"
+        }
+      ]
+    },
+    {
+      "title": "Receipts, Vouchers & Consumer Rights",
+      "items": [
+        {
+          "term": "el tique de compra · el tique regalo",
+          "meaning": "sales receipt · gift receipt (no price)"
+        },
+        {
+          "term": "el vale de compra",
+          "meaning": "store credit / voucher for the same shop"
+        },
+        {
+          "term": "el reembolso (en tarjeta / efectivo)",
+          "meaning": "refund (to card / in cash)"
+        },
+        {
+          "term": "el plazo de devolución",
+          "meaning": "return window (typically 14–30 days)"
+        },
+        {
+          "term": "la garantía (tres años)",
+          "meaning": "official product warranty in Spain"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Replace «esta chaqueta» with a direct object pronoun: «Quiero devolver ___ hoy.»",
+      "options": [
+        "lo",
+        "la",
+        "los",
+        "le"
+      ],
+      "answer": 1,
+      "why": "<code>Esta chaqueta</code> is feminine singular, so the direct pronoun is <code>la</code> (<code>Quiero devolverla hoy</code>)."
+    },
+    {
+      "prompt": "What is «un vale de compra» in a Spanish store?",
+      "options": [
+        "A gift receipt with no price shown",
+        "Store credit / a voucher for future purchases in that shop",
+        "A seasonal sales discount",
+        "An official three-year warranty"
+      ],
+      "answer": 1,
+      "why": "<code>Un vale de compra</code> is store credit offered by some shops instead of a cash or card refund."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence for a broken zipper (la cremallera):",
+      "options": [
+        "La cremallera es roto.",
+        "La cremallera está roto.",
+        "La cremallera está rota.",
+        "La cremallera tiene rota."
+      ],
+      "answer": 2,
+      "why": "Damaged states use <code>estar</code> + a gender-agreed past participle: <code>la cremallera está rota</code>."
+    },
+    {
+      "prompt": "Which verb means 'to return an item to a shop'?",
+      "options": [
+        "volver",
+        "devolver",
+        "llevarse",
+        "quedar"
+      ],
+      "answer": 1,
+      "why": "<code>Devolver</code> means returning an item or money, while <code>volver</code> means going back somewhere yourself."
+    },
+    {
+      "prompt": "Which preposition goes with «cambiar» to mean 'exchange for another size'?",
+      "options": [
+        "cambiar a otra talla",
+        "cambiar de otra talla",
+        "cambiar por otra talla",
+        "cambiar con otra talla"
+      ],
+      "answer": 2,
+      "why": "Swapping one item for another always uses <code>por</code>: <code>cambiarlo por otra talla</code>."
+    }
+  ],
+  "mission": {
+    "title": "Madrid Mission: Returning a Faulty Item at the Counter",
+    "prompt": "<p>Three days ago you bought an item in Madrid (such as a jacket, shoes, or a small gadget), and at home you noticed a defect. Write a dialogue with the cashier (7–9 lines):</p><ol><li>Politely state your reason for visiting (<code>Quería devolverlo / cambiarla…</code>) and show your receipt (<code>tique de compra</code>) and original tag (<code>etiqueta</code>).</li><li>Explain the fault using <code>está defectuoso/a</code>, <code>está roto/a</code>, or <code>tiene una mancha</code>.</li><li>Use at least two direct object pronouns (<code>lo / la / los / las</code>) and agree on a replacement or refund (<code>reembolso</code> vs. <code>vale de compra</code>), mentioning <code>plazo</code> or <code>garantía</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses direct object pronouns (lo/la/los/las) with devolver or cambiar.",
+      "Clearly describes the defect using estar + past participle (roto/a, defectuoso/a) or tener una mancha.",
+      "Naturally weaves in at least five lesson terms (tique de compra, etiqueta, cambiar por otro, reembolso, vale de compra, garantía, plazo).",
+      "Maintains a polite, calm, and authentic A2 Spanish tone."
+    ]
+  }
+}

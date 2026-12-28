@@ -1,6 +1,143 @@
+<!-- Quizlet-style Study Modules Filter Strip -->
+<div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 space-y-2.5">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)]">
+      <ll-icon name="layers" [size]="14" class="text-[var(--color-primary)]" />
+      <span>{{ 'vocab.studyModulesStripLabel' | t }}</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (unassignedCount() > 0) {
+        <button
+          type="button"
+          (click)="onAutoOrganize()"
+          [disabled]="autoOrganizing()"
+          class="inline-flex items-center gap-1 rounded-lg border border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)]/50 px-2.5 py-1 text-[11px] font-bold text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary-soft)] transition-colors cursor-pointer disabled:opacity-50"
+        >
+          <ll-icon name="sparkles" [size]="12" />
+          <span>{{ 'vocab.autoOrganizeShort' | t }}</span>
+        </button>
+      }
+      <button
+        type="button"
+        (click)="createDeckOpen.set(true)"
+        class="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-2.5 py-1 text-[11px] font-bold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
+      >
+        <ll-icon name="plus" [size]="12" />
+        <span>{{ 'vocab.createDeckBtn' | t }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <button
+      type="button"
+      (click)="selectAllWords()"
+      [attr.aria-pressed]="!selectedDeckId() && !unassignedOnly()"
+      class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+      [class.border-[var(--color-primary)]]="!selectedDeckId() && !unassignedOnly()"
+      [class.bg-[var(--color-primary)]]="!selectedDeckId() && !unassignedOnly()"
+      [class.text-white]="!selectedDeckId() && !unassignedOnly()"
+      [class.border-[var(--color-border)]]="selectedDeckId() || unassignedOnly()"
+      [class.bg-[var(--color-surface-canvas)]]="selectedDeckId() || unassignedOnly()"
+      [class.text-[var(--color-text-primary)]]="selectedDeckId() || unassignedOnly()"
+    >
+      <span>{{ 'vocab.allWordsChip' | t }}</span>
+      @if (dictionary(); as d) {
+        <span class="opacity-80">({{ d.summary.totalWords }})</span>
+      }
+    </button>
+
+    @if (unassignedCount() > 0) {
+      <button
+        type="button"
+        (click)="selectUnassigned()"
+        [attr.aria-pressed]="unassignedOnly()"
+        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+        [class.border-[var(--color-accent-warm)]]="unassignedOnly()"
+        [class.bg-[var(--color-accent-warm-soft)]]="unassignedOnly()"
+        [class.text-[var(--color-accent-warm-text)]]="unassignedOnly()"
+        [class.border-[var(--color-border)]]="!unassignedOnly()"
+        [class.bg-[var(--color-surface-canvas)]]="!unassignedOnly()"
+        [class.text-[var(--color-text-secondary)]]="!unassignedOnly()"
+      >
+        <span>{{ 'vocab.unassignedChip' | t }}</span>
+        <span>({{ unassignedCount() }})</span>
+      </button>
+    }
+
+    @for (deck of decks(); track deck.id) {
+      <button
+        type="button"
+        (click)="selectDeckFilter(deck.id)"
+        [attr.aria-pressed]="selectedDeckId() === deck.id"
+        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer"
+        [class.border-[var(--color-primary)]]="selectedDeckId() === deck.id"
+        [class.bg-[var(--color-primary)]]="selectedDeckId() === deck.id"
+        [class.text-white]="selectedDeckId() === deck.id"
+        [class.border-[var(--color-border)]]="selectedDeckId() !== deck.id"
+        [class.bg-[var(--color-surface-canvas)]]="selectedDeckId() !== deck.id"
+        [class.text-[var(--color-text-primary)]]="selectedDeckId() !== deck.id"
+      >
+        <span class="h-2 w-2 rounded-full" [class]="selectedDeckId() === deck.id ? 'bg-white' : deckColorStyle(deck.color).dotClass"></span>
+        <span>{{ deck.title }}</span>
+        <span class="opacity-75">({{ deck.wordCount }})</span>
+      </button>
+    }
+
+    @if (selectedDeckId(); as activeDeckId) {
+      <button
+        type="button"
+        (click)="studyDeckRequested.emit(activeDeckId)"
+        class="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary-soft)] px-3 py-1.5 text-xs font-extrabold text-[var(--color-primary-on-soft)] hover:bg-[var(--color-primary)] hover:text-white transition-colors cursor-pointer"
+      >
+        <ll-icon name="play" [size]="12" />
+        <span>{{ 'vocab.studySelectedDeckBtn' | t }}</span>
+      </button>
+    }
+  </div>
+</div>
+
+<!-- Bulk Assign Bar when words are checked -->
+@if (selectedWordIds().size > 0) {
+  <div class="rounded-2xl border border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2 text-xs font-extrabold text-[var(--color-text-primary)]">
+      <span>{{ 'vocab.selectedWordsCount' | t : { count: selectedWordIds().size } }}</span>
+      <button
+        type="button"
+        (click)="clearSelection()"
+        class="underline text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+      >
+        {{ 'common.cancel' | t }}
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      @if (decks().length > 0) {
+        <div class="w-48">
+          <ll-select
+            size="sm"
+            [options]="deckSelectOptions()"
+            [value]="bulkTargetDeckId()"
+            (valueChange)="bulkTargetDeckId.set($event)"
+            [ariaLabel]="'vocab.deckAssignLabel' | t"
+          />
+        </div>
+        <ll-button size="sm" [disabled]="!bulkTargetDeckId()" [loading]="bulkBusy()" (clicked)="addSelectedToDeck()">
+          <ll-icon name="check" [size]="14" />
+          <span>{{ 'vocab.addToDeckShort' | t }}</span>
+        </ll-button>
+      }
+      <ll-button size="sm" variant="secondary" (clicked)="createDeckOpen.set(true)">
+        <ll-icon name="plus" [size]="14" />
+        <span>{{ 'vocab.createDeckFromSelectedBtn' | t }}</span>
+      </ll-button>
+    </div>
+  </div>
+}
+
 <!-- Filter Toolbar -->
 <div class="flex flex-wrap items-center gap-3">
-  <div class="relative w-full sm:w-72">
+  <div class="relative w-full sm:flex-1 sm:min-w-[280px] sm:max-w-md">
     <ll-icon
       name="search"
       [size]="15"
@@ -65,121 +202,181 @@
   <ll-card>
     <ul class="divide-y divide-[var(--color-border)]">
       @for (word of dictionary()!.items; track word.id) {
-        <li class="py-4 first:pt-1 last:pb-1 flex flex-wrap items-start justify-between gap-4">
-          <div class="flex items-start gap-3 min-w-0 flex-1">
-            <button
-              type="button"
-              (click)="toggleFavorite(word)"
-              [attr.aria-pressed]="word.isFavorite"
-              [attr.aria-label]="'vocab.toggleFavorite' | t"
-              class="mt-0.5 text-lg leading-none cursor-pointer"
-              [class.text-[var(--color-accent-warm)]]="word.isFavorite"
-              [class.text-[var(--color-border)]]="!word.isFavorite"
-            >
-              {{ word.isFavorite ? '★' : '☆' }}
-            </button>
+        <li class="py-4 first:pt-1 last:pb-1 space-y-2.5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <input
+                type="checkbox"
+                [checked]="selectedWordIds().has(word.id)"
+                (change)="toggleWordSelection(word.id)"
+                [attr.aria-label]="'vocab.selectWordLabel' | t"
+                class="mt-1.5 h-4 w-4 rounded border-[var(--color-border)] accent-[var(--color-primary)] cursor-pointer"
+              />
 
-            <ll-speak-button
-              [text]="word.lemma"
-              [lang]="word.targetLanguage || activeLanguage()"
-              size="md"
-              [ariaLabel]="('lesson.listen' | t) + ': ' + word.lemma"
-            />
+              <button
+                type="button"
+                (click)="toggleFavorite(word)"
+                [attr.aria-pressed]="word.isFavorite"
+                [attr.aria-label]="'vocab.toggleFavorite' | t"
+                class="mt-0.5 text-lg leading-none cursor-pointer"
+                [class.text-[var(--color-accent-warm)]]="word.isFavorite"
+                [class.text-[var(--color-border)]]="!word.isFavorite"
+              >
+                {{ word.isFavorite ? '★' : '☆' }}
+              </button>
 
-            <div class="min-w-0 flex-1 space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span
-                  class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)] select-text"
-                  [attr.lang]="word.targetLanguage || activeLanguage()"
-                >
-                  {{ word.lemma }}
-                </span>
-                @if (word.pronunciationIpa) {
-                  <span class="text-xs font-mono text-[var(--color-text-secondary)]">
-                    {{ word.pronunciationIpa }}
+              <ll-speak-button
+                [text]="word.lemma"
+                [lang]="word.targetLanguage || activeLanguage()"
+                size="md"
+                [ariaLabel]="('lesson.listen' | t) + ': ' + word.lemma"
+              />
+
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span
+                    class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)] select-text"
+                    [attr.lang]="word.targetLanguage || activeLanguage()"
+                  >
+                    {{ word.lemma }}
                   </span>
-                }
-                @if (word.levelCode) {
-                  <ll-badge tone="primary">{{ word.levelCode }}</ll-badge>
-                }
-                @if (word.partOfSpeech) {
-                  <ll-badge tone="neutral">{{ word.partOfSpeech }}</ll-badge>
-                }
-                @if (word.topic) {
-                  <ll-badge tone="neutral">{{ word.topic }}</ll-badge>
+                  @if (word.pronunciationIpa) {
+                    <span class="text-xs font-mono text-[var(--color-text-secondary)]">
+                      {{ word.pronunciationIpa }}
+                    </span>
+                  }
+                  @if (word.levelCode) {
+                    <ll-badge tone="primary">{{ word.levelCode }}</ll-badge>
+                  }
+                  @if (word.partOfSpeech) {
+                    <ll-badge tone="neutral">{{ word.partOfSpeech }}</ll-badge>
+                  }
+                  @for (dId of word.deckIds ?? []; track dId) {
+                    @if (deckMap().get(dId); as d) {
+                      <span class="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-text-primary)]">
+                        <span class="h-1.5 w-1.5 rounded-full" [class]="deckColorStyle(d.color).dotClass"></span>
+                        {{ d.title }}
+                      </span>
+                    }
+                  }
+                </div>
+
+                @if (editingWordId() === word.id) {
+                  <div class="grid gap-2 sm:grid-cols-2 pt-2">
+                    <input
+                      type="text"
+                      [value]="editTranslation()"
+                      (input)="editTranslation.set($any($event.target).value)"
+                      [attr.aria-label]="'vocab.translationLabel' | t"
+                      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs"
+                    />
+                    <input
+                      type="text"
+                      [value]="editExample()"
+                      (input)="editExample.set($any($event.target).value)"
+                      [attr.aria-label]="'vocab.exampleLabel' | t"
+                      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs"
+                    />
+                  </div>
+                } @else {
+                  <p class="text-sm font-semibold text-[var(--color-text-primary)]">
+                    {{ word.translation }}
+                  </p>
+                  @if (word.example) {
+                    <p class="text-xs text-[var(--color-text-secondary)] italic">
+                      «<ll-interactive-text
+                        [text]="word.example"
+                        [targetLanguage]="word.targetLanguage || activeLanguage()"
+                      />»
+                    </p>
+                  }
                 }
               </div>
+            </div>
+
+            <div class="shrink-0 flex flex-wrap items-center gap-2">
+              @if (word.isMastered) {
+                <ll-badge tone="success">
+                  <ll-icon name="check" [size]="12" />
+                  <span>{{ 'vocab.statusMastered' | t }}</span>
+                </ll-badge>
+              } @else if (word.isDue) {
+                <ll-badge tone="warm">{{ 'vocab.statusDue' | t }}</ll-badge>
+              } @else {
+                <ll-badge tone="neutral">{{ formatDaysInterval(word.intervalDays) }}</ll-badge>
+              }
 
               @if (editingWordId() === word.id) {
-                <div class="grid gap-2 sm:grid-cols-2 pt-2">
-                  <input
-                    type="text"
-                    [value]="editTranslation()"
-                    (input)="editTranslation.set($any($event.target).value)"
-                    [attr.aria-label]="'vocab.translationLabel' | t"
-                    class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs"
-                  />
-                  <input
-                    type="text"
-                    [value]="editExample()"
-                    (input)="editExample.set($any($event.target).value)"
-                    [attr.aria-label]="'vocab.exampleLabel' | t"
-                    class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs"
-                  />
-                </div>
+                <ll-button size="sm" [loading]="savingEdit()" (clicked)="saveEdit(word.id)">
+                  {{ 'common.save' | t }}
+                </ll-button>
+                <ll-button size="sm" variant="secondary" (clicked)="cancelEdit()">
+                  {{ 'common.cancel' | t }}
+                </ll-button>
               } @else {
-                <p class="text-sm font-semibold text-[var(--color-text-primary)]">
-                  {{ word.translation }}
-                </p>
-                @if (word.example) {
-                  <p class="text-xs text-[var(--color-text-secondary)] italic">
-                    «<ll-interactive-text
-                      [text]="word.example"
-                      [targetLanguage]="word.targetLanguage || activeLanguage()"
-                    />»
-                  </p>
+                @if (decks().length > 0) {
+                  <button
+                    type="button"
+                    (click)="assignWordId.set(assignWordId() === word.id ? null : word.id)"
+                    [attr.aria-label]="'vocab.assignToDeckBtn' | t"
+                    class="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--color-border)] px-2 text-xs font-bold text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+                  >
+                    <ll-icon name="layers" [size]="13" />
+                  </button>
                 }
+                <button
+                  type="button"
+                  (click)="startEdit(word)"
+                  [attr.aria-label]="'common.edit' | t"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+                >
+                  <ll-icon name="edit" [size]="14" />
+                </button>
+                <button
+                  type="button"
+                  (click)="deleteWord(word.id)"
+                  [attr.aria-label]="'common.delete' | t"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] transition-colors cursor-pointer"
+                >
+                  <ll-icon name="trash" [size]="14" />
+                </button>
               }
             </div>
           </div>
 
-          <div class="shrink-0 flex flex-wrap items-center gap-2">
-            @if (word.isMastered) {
-              <ll-badge tone="success">✓ {{ 'vocab.statusMastered' | t }}</ll-badge>
-            } @else if (word.isDue) {
-              <ll-badge tone="warm">{{ 'vocab.statusDue' | t }}</ll-badge>
-            } @else {
-              <ll-badge tone="neutral">{{ formatDaysInterval(word.intervalDays) }}</ll-badge>
-            }
-
-            @if (editingWordId() === word.id) {
-              <ll-button size="sm" [loading]="savingEdit()" (clicked)="saveEdit(word.id)">
-                {{ 'common.save' | t }}
-              </ll-button>
-              <ll-button size="sm" variant="secondary" (clicked)="cancelEdit()">
-                {{ 'common.cancel' | t }}
-              </ll-button>
-            } @else {
-              <button
-                type="button"
-                (click)="startEdit(word)"
-                [attr.aria-label]="'common.edit' | t"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
-              >
-                <ll-icon name="edit" [size]="14" />
-              </button>
-              <button
-                type="button"
-                (click)="deleteWord(word.id)"
-                [attr.aria-label]="'common.delete' | t"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] transition-colors cursor-pointer"
-              >
-                <ll-icon name="trash" [size]="14" />
-              </button>
-            }
-          </div>
+          @if (assignWordId() === word.id) {
+            <div class="ml-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-[var(--color-text-secondary)] mr-1">
+                {{ 'vocab.deckAssignLabel' | t }}:
+              </span>
+              @for (deck of decks(); track deck.id) {
+                @let inDeck = word.deckIds?.includes(deck.id) ?? false;
+                <button
+                  type="button"
+                  (click)="toggleWordInDeck(word, deck.id)"
+                  [attr.aria-pressed]="inDeck"
+                  class="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer"
+                  [class.border-[var(--color-primary)]]="inDeck"
+                  [class.bg-[var(--color-primary-soft)]]="inDeck"
+                  [class.text-[var(--color-primary-on-soft)]]="inDeck"
+                  [class.border-[var(--color-border)]]="!inDeck"
+                  [class.text-[var(--color-text-secondary)]]="!inDeck"
+                >
+                  <span>{{ inDeck ? '✓' : '+' }}</span>
+                  <span>{{ deck.title }}</span>
+                </button>
+              }
+            </div>
+          }
         </li>
       }
     </ul>
   </ll-card>
 }
+
+<ll-vocabulary-deck-modal
+  [(open)]="createDeckOpen"
+  [activeLanguage]="activeLanguage()"
+  [initialWordIds]="selectedIdsArray()"
+  (saved)="onQuickDeckCreated()"
+/>

@@ -1,0 +1,612 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 55,
+  "objectives": [
+    "Navigate nature trails and the <code>Camino de Santiago</code> using trail words like <code>sendero</code>, <code>refugio</code>, <code>albergue</code>, and <code>fuente de agua</code>.",
+    "Describe outdoor weather with <code>hace calor / frío / viento</code> and <code>hay niebla / llueve</code>.",
+    "Ask walking times and distances with <code>¿Cuánto se tarda en llegar a…?</code> and talk about hiking gear (<code>botas</code>, <code>mochila</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Trail Weather (HACE / HAY / LLUEVE) & Walking Time (¿CUÁNTO SE TARDA EN…?)",
+      "notes": [
+        "At CEFR A1, three simple structures cover nearly all trail weather: 1) <code>hace + noun</code> (<code>hace calor</code> — it is hot, <code>hace frío</code> — it is cold, <code>hace viento</code> — it is windy, <code>hace sol</code> — it is sunny); 2) <code>hay + condition</code> (<code>hay niebla</code> — it is foggy, <code>hay nubes</code> — it is cloudy); 3) standalone verbs <code>llueve</code> (it rains) and <code>nieva</code> (it snows).",
+        "Never use <code>es</code> for outdoor temperature: say <code>hace calor</code>, not «es calor»!",
+        "To ask how long it takes to reach a destination on foot, use the versatile impersonal question: <code>¿Cuánto se tarda en llegar a + place?</code> ('How long does it take to get to…?').",
+        "Answer with <code>Se tarda + time</code>: <code>Se tarda media hora a pie</code> ('It takes half an hour on foot') or <code>Se tarda unos veinte minutos</code> ('About twenty minutes')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "A1 Structure",
+            "Meaning",
+            "Camino Example (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "Hace calor / frío / viento",
+              "It is hot / cold / windy",
+              "Por la mañana hace viento en la montaña.",
+              "/poɾ la maˈɲana ˈaθe ˈβjento en la monˈtaɲa/"
+            ],
+            [
+              "Hay niebla / nubes",
+              "There is fog / clouds",
+              "Hoy hay niebla cerca del refugio.",
+              "/ˈoj ˈaj ˈnjeβla ˈθeɾka ðel reˈfuxjo/"
+            ],
+            [
+              "Llueve / No llueve",
+              "It is raining / not raining",
+              "En Galicia llueve a menudo.",
+              "/en ɡaˈliθja ˈʎweβe a meˈnuðo/"
+            ],
+            [
+              "¿Cuánto se tarda en llegar a…?",
+              "How long does it take to reach…?",
+              "¿Cuánto se tarda en llegar a Santiago?",
+              "/ˈkwanto se ˈtaɾða en ʎeˈɣaɾ a sanˈtjaɣo/"
+            ],
+            [
+              "Se tarda + time (a pie)",
+              "It takes … (on foot)",
+              "Se tarda media hora a pie.",
+              "/se ˈtaɾða ˈmeðja ˈoɾa a ˈpje/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cuánto se tarda en llegar al refugio desde aquí?",
+          "Excuse me, how long does it take to reach the mountain refuge from here?",
+          "",
+          "/peɾˈðone | ˈkwanto se ˈtaɾða en ʎeˈɣaɾ al reˈfuxjo ˈðezðe aˈki/"
+        ],
+        [
+          "Hoy hace mucho viento y hay niebla en el sendero.",
+          "Today it is very windy and foggy on the trail.",
+          "",
+          "/ˈoj ˈaθe ˈmutʃo ˈβjento i ˈaj ˈnjeβla en el senˈdeɾo/"
+        ],
+        [
+          "Necesito unas botas cómodas y una mochila ligera para caminar.",
+          "I need comfortable boots and a light backpack for walking.",
+          "",
+          "/neθeˈsito ˈunas ˈβotas ˈkomoðas i ˈuna moˈtʃila liˈxeɾa ˈpaɾa kamiˈnaɾ/"
+        ],
+        [
+          "¿Hay una fuente de agua potable cerca del camino?",
+          "Is there a drinking-water fountain near the trail?",
+          "",
+          "/ˈaj ˈuna ˈfwente ðe ˈaɣwa poˈtaβle ˈθeɾka ðel kaˈmino/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why «hace» for Weather, but «tengo» for Yourself?",
+        "body": "Outdoors: <code>Hace calor</code> ('It is hot out'). For how you feel: <code>Tengo calor / frío</code> ('I feel hot / cold'). Mastering this pair makes your Spanish sound immediately natural!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Weather and timing on the trail: checking conditions before heading out in Galicia.",
+        "altText": "Illustration for hiking, weather, and the Camino de Santiago"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Camino de Santiago & Spanish Trails: Waymarks, Water & Gear",
+      "notes": [
+        "Spain is a dream destination for hiking (<code>senderismo</code>), from Galicia's misty forests to the Pyrenees. Along the iconic <code>Camino de Santiago</code>, yellow arrows (<code>las flechas amarillas</code>) and stone markers with a scallop shell (<code>la concha</code>) guide hikers every step of the way.",
+        "Hikers rest overnight in a mountain refuge (<code>el refugio</code>) or a pilgrim hostel (<code>el albergue</code>). Many villages offer free public water fountains labeled <code>fuente de agua potable</code> (safe to drink; if it reads <code>no potable</code>, do not drink it!).",
+        "Galician weather shifts quickly: foggy mornings (<code>hay niebla</code>) can turn into sunny afternoons (<code>hace sol</code>) or sudden showers. Pack a rain jacket (<code>el chubasquero</code>) and water bottle (<code>la botella de agua</code>) inside your backpack (<code>la mochila</code>).",
+        "To check trail difficulty, ask fellow hikers: <code>¿El sendero es fácil o difícil?</code> ('Is the trail easy or difficult?') and <code>¿Cuántos kilómetros faltan?</code> ('How many kilometers are left?')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Trail Sign / Marker",
+            "What It Means",
+            "Useful A1 Phrase (ES)"
+          ],
+          "rows": [
+            [
+              "Flecha amarilla",
+              "Direction along the Camino",
+              "Seguimos las flechas amarillas."
+            ],
+            [
+              "Agua potable / No potable",
+              "Drinkable / non-drinkable fountain water",
+              "¿El agua de esta fuente es potable?"
+            ],
+            [
+              "Refugio / Albergue",
+              "Mountain shelter / pilgrim hostel",
+              "¿Cuánto se tarda en llegar al albergue?"
+            ],
+            [
+              "Sendero difícil / fácil",
+              "Trail difficulty level",
+              "Este sendero es muy bonito y fácil."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuántos kilómetros faltan para llegar al próximo pueblo?",
+          "How many kilometers are left to reach the next village?",
+          "",
+          "/ˈkwantos kiˈlometɾos ˈfaltan ˈpaɾa ʎeˈɣaɾ al ˈpɾoksimo ˈpweβlo/"
+        ],
+        [
+          "Llevo un chubasquero en la mochila por si llueve.",
+          "I carry a rain jacket in my backpack in case it rains.",
+          "",
+          "/ˈʎeβo un tʃuβasˈkeɾo en la moˈtʃila poɾ si ˈʎweβe/"
+        ],
+        [
+          "En este sendero hay una fuente de agua muy fresca.",
+          "On this trail there is a very cool water fountain.",
+          "",
+          "/en ˈeste senˈdeɾo ˈaj ˈuna ˈfwente ðe ˈaɣwa ˈmuj ˈfɾeska/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "The Warm Camino Greeting: «¡Buen Camino!»",
+        "body": "Along the Way of Saint James, hikers and locals alike greet everyone with <code>¡Buen Camino!</code> ('Have a good journey!'). Even if you are only walking a scenic day stage near Santiago, smile and say it back!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 13 Key Words for Hiking & the Camino",
+      "notes": [
+        "These 13 words cover trails, gear, water stops, and changing mountain weather across Spain.",
+        "Notice the Spain <code>/x/</code> in <code>refugio</code> (/reˈfuxjo/) and <code>/tʃ/</code> in <code>mochila</code> (/moˈtʃila/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el sendero",
+              "trail / footpath",
+              "noun (m.)",
+              "/el senˈdeɾo/",
+              "El sendero pasa por un bosque verde."
+            ],
+            [
+              "el camino",
+              "way / path / road",
+              "noun (m.)",
+              "/el kaˈmino/",
+              "¡Buen Camino, amigos!"
+            ],
+            [
+              "el refugio",
+              "mountain refuge / shelter",
+              "noun (m.)",
+              "/el reˈfuxjo/",
+              "Dormimos en un refugio de montaña."
+            ],
+            [
+              "la fuente de agua",
+              "water fountain / spring",
+              "noun (f.)",
+              "/la ˈfwente ðe ˈaɣwa/",
+              "Hay una fuente de agua en la plaza."
+            ],
+            [
+              "las botas",
+              "hiking boots",
+              "noun (f. pl.)",
+              "/las ˈβotas/",
+              "Mis botas son muy cómodas."
+            ],
+            [
+              "la mochila",
+              "backpack",
+              "noun (f.)",
+              "/la moˈtʃila/",
+              "Mi mochila pesa poco."
+            ],
+            [
+              "el chubasquero",
+              "rain jacket / poncho",
+              "noun (m.)",
+              "/el tʃuβasˈkeɾo/",
+              "Saca el chubasquero porque llueve."
+            ],
+            [
+              "el calor",
+              "heat",
+              "noun (m.)",
+              "/el kaˈloɾ/",
+              "En julio hace mucho calor."
+            ],
+            [
+              "el viento",
+              "wind",
+              "noun (m.)",
+              "/el ˈβjento/",
+              "Hoy hace viento en la cima."
+            ],
+            [
+              "la niebla",
+              "fog / mist",
+              "noun (f.)",
+              "/la ˈnjeβla/",
+              "Con tanta niebla no veo el valle."
+            ],
+            [
+              "llover",
+              "to rain (o→ue)",
+              "verb (-er)",
+              "/ʎoˈβeɾ/",
+              "Creo que hoy va a llover."
+            ],
+            [
+              "tardar",
+              "to take time / be late",
+              "verb (-ar)",
+              "/taɾˈðaɾ/",
+              "¿Cuánto se tarda en llegar?"
+            ],
+            [
+              "caminar",
+              "to walk / hike",
+              "verb (-ar)",
+              "/kamiˈnaɾ/",
+              "Me gusta caminar por la naturaleza."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encanta caminar por los senderos de Galicia.",
+          "I love walking along the trails of Galicia.",
+          "",
+          "/me eŋˈkanta kamiˈnaɾ poɾ los senˈdeɾos ðe ɣaˈliθja/"
+        ],
+        [
+          "¿Dónde podemos llenar la botella en una fuente de agua?",
+          "Where can we fill our bottle at a water fountain?",
+          "",
+          "/ˈdonde poˈðemos ʎeˈnaɾ la βoˈteʎa en ˈuna ˈfwente ðe ˈaɣwa/"
+        ],
+        [
+          "Por la tarde hace calor, pero por la mañana hace fresco.",
+          "In the afternoon it is hot, but in the morning it is cool.",
+          "",
+          "/poɾ la ˈtaɾðe ˈaθe kaˈloɾ | ˈpeɾo poɾ la maˈɲana ˈaθe ˈfɾesko/"
+        ],
+        [
+          "¿Se tarda mucho en subir hasta el refugio?",
+          "Does it take long to climb up to the refuge?",
+          "",
+          "/se ˈtaɾða ˈmutʃo en suˈβiɾ ˈasta el reˈfuxjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Word «chubasquero» — Your Best Friend in Galicia",
+        "body": "Northern Spain ('Green Spain') is famous for sudden showers. A lightweight waterproof rain jacket is called <code>el chubasquero</code>—one of the handiest trail words you can pack!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Final Camino Stage Near Santiago de Compostela",
+      "notes": [
+        "Taras is walking the final stretch into Santiago and checks the route with Marta, an experienced hiker."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "¡Hola, buen Camino! Perdona, ¿este sendero va directo a Santiago?",
+          "translation": "Hi, Buen Camino! Excuse me, does this trail go straight to Santiago?",
+          "note": "Between fellow hikers, friendly <code>tú</code> (<code>Perdona</code>) is completely natural."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Buen Camino! Sí, sigue siempre las flechas amarillas por el bosque.",
+          "translation": "Buen Camino! Yes, always follow the yellow arrows through the forest.",
+          "note": "<code>sigue</code> — informal direction from <code>seguir</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Genial. ¿Cuánto se tarda en llegar hasta la catedral desde aquí?",
+          "translation": "Great. How long does it take to reach the cathedral from here?",
+          "note": "<code>¿Cuánto se tarda en llegar…?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Faltan unos seis kilómetros. A pie se tarda más o menos una hora y media.",
+          "translation": "There are about six kilometers left. On foot it takes more or less an hour and a half.",
+          "note": "<code>más o menos</code> — 'more or less / roughly'."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perfecto. Hoy hay un poco de niebla y hace viento, ¿no?",
+          "translation": "Perfect. Today there is a bit of fog and it's windy, right?",
+          "note": "Combining <code>hay niebla</code> + <code>hace viento</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, típico de Galicia. Pero no llueve y hace buena temperatura para caminar con mochila.",
+          "translation": "Yes, typical for Galicia. Still, it isn't raining and it's a nice temperature for hiking with a backpack.",
+          "note": "<code>no llueve</code> — 'it is not raining'."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Una última cosa: ¿hay una fuente de agua potable o un refugio cerca?",
+          "translation": "One last thing: is there a drinking-water fountain or a shelter nearby?",
+          "note": "<code>fuente de agua potable</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, a quinientos metros hay una fuente y un pequeño bar para descansar. ¡Ánimo, ya casi llegas!",
+          "translation": "Yes, five hundred meters ahead there's a fountain and a small bar to rest. Keep going, you're almost there!",
+          "note": "<code>¡Ánimo!</code> — 'Keep it up / You've got this!'"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's Cheer of Encouragement: «¡Ánimo!»",
+        "body": "You'll hear <code>¡Ánimo!</code> on steep mountain climbs, at local races, and on the last kilometers of the Camino—it's a warm, energetic way to say 'Keep going, you've got this!'"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el sendero",
+      "el camino",
+      "el refugio",
+      "la fuente de agua",
+      "las botas",
+      "la mochila",
+      "el chubasquero",
+      "el calor",
+      "el viento",
+      "la niebla",
+      "llover",
+      "tardar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿cuánto se ___ en llegar al refugio a pie? (does it take)",
+        "solution": "tarda",
+        "accepted": [
+          "tarda"
+        ],
+        "hint": "The impersonal form of <code>tardar</code> is <code>se tarda</code>.",
+        "explanation": "Standard travel-time question: <code>¿Cuánto se tarda en llegar…?</code>"
+      },
+      {
+        "prompt": "En verano ___ mucho calor en este sendero. (it is — weather)",
+        "solution": "hace",
+        "accepted": [
+          "hace"
+        ],
+        "hint": "Use the verb <code>hacer</code> for heat, cold, and wind.",
+        "explanation": "Weather expressions use <code>hace</code>: <code>hace calor / frío / viento</code>."
+      },
+      {
+        "prompt": "Esta mañana ___ mucha niebla en la montaña. (there is — fog)",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "With <code>niebla</code> (fog) and <code>nubes</code> (clouds), use <code>hay</code>.",
+        "explanation": "'There is fog' in Spanish is <code>hay niebla</code>."
+      },
+      {
+        "prompt": "Necesito llenar mi botella en una ___ de agua potable. (fountain / spring)",
+        "solution": "fuente",
+        "accepted": [
+          "fuente"
+        ],
+        "hint": "A water spring or drinking fountain is <code>la fuente de agua</code>.",
+        "explanation": "<code>fuente de agua potable</code> means a drinking-water fountain."
+      },
+      {
+        "prompt": "Llevo agua, fruta y un chubasquero en mi ___. (backpack)",
+        "solution": "mochila",
+        "accepted": [
+          "mochila"
+        ],
+        "hint": "Backpack in Spanish is <code>la mochila</code>.",
+        "explanation": "<code>en mi mochila</code> means 'in my backpack'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "How long does it take to reach Santiago?",
+        "solution": "¿Cuánto se tarda en llegar a Santiago?",
+        "accepted": [
+          "¿Cuánto se tarda en llegar a Santiago?"
+        ],
+        "hint": "<code>¿Cuánto se tarda</code> + <code>en llegar a</code> + <code>Santiago</code>?",
+        "explanation": "After <code>se tarda</code>, always use the preposition <code>en</code> + infinitive."
+      },
+      {
+        "prompt": "Today it is windy and foggy.",
+        "solution": "Hoy hace viento y hay niebla.",
+        "accepted": [
+          "Hoy hace viento y hay niebla."
+        ],
+        "hint": "<code>hace viento</code> + <code>y hay niebla</code>.",
+        "explanation": "Watch the verb choice: <code>hace viento</code>, but <code>hay niebla</code>."
+      },
+      {
+        "prompt": "Is there a water fountain on this trail?",
+        "solution": "¿Hay una fuente de agua en este sendero?",
+        "accepted": [
+          "¿Hay una fuente de agua en este sendero?"
+        ],
+        "hint": "<code>¿Hay una fuente de agua</code> + <code>en este sendero</code>?",
+        "explanation": "<code>el sendero</code> is masculine, so 'on this trail' is <code>en este sendero</code>."
+      },
+      {
+        "prompt": "I have comfortable boots and a light backpack.",
+        "solution": "Tengo unas botas cómodas y una mochila ligera.",
+        "accepted": [
+          "Tengo unas botas cómodas y una mochila ligera.",
+          "Tengo botas cómodas y una mochila ligera."
+        ],
+        "hint": "<code>Tengo</code> + <code>(unas) botas cómodas</code> + <code>y una mochila ligera</code>.",
+        "explanation": "<code>las botas</code> is feminine plural, so the adjective agrees: <code>cómodas</code>."
+      },
+      {
+        "prompt": "It takes half an hour on foot to the refuge.",
+        "solution": "Se tarda media hora a pie hasta el refugio.",
+        "accepted": [
+          "Se tarda media hora a pie hasta el refugio.",
+          "Se tarda media hora en llegar al refugio a pie.",
+          "A pie se tarda media hora hasta el refugio."
+        ],
+        "hint": "<code>Se tarda media hora</code> + <code>a pie</code> + <code>hasta el refugio</code>.",
+        "explanation": "<code>a pie</code> means 'on foot', and <code>media hora</code> means 'half an hour'."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Weather & Walking Time",
+      "items": [
+        {
+          "term": "hace calor / frío / viento / sol",
+          "meaning": "it is hot / cold / windy / sunny"
+        },
+        {
+          "term": "hay niebla / llueve",
+          "meaning": "it is foggy / it is raining"
+        },
+        {
+          "term": "¿Cuánto se tarda en llegar a…?",
+          "meaning": "How long does it take to reach…?"
+        },
+        {
+          "term": "Se tarda media hora a pie",
+          "meaning": "It takes half an hour on foot"
+        },
+        {
+          "term": "¡Buen Camino! · ¡Ánimo!",
+          "meaning": "Have a good journey! · Keep going!"
+        }
+      ]
+    },
+    {
+      "title": "Trail & Gear Essentials",
+      "items": [
+        {
+          "term": "el sendero · las flechas amarillas",
+          "meaning": "trail · yellow arrows"
+        },
+        {
+          "term": "el refugio · el albergue",
+          "meaning": "mountain refuge · pilgrim hostel"
+        },
+        {
+          "term": "la fuente de agua potable",
+          "meaning": "drinking-water fountain"
+        },
+        {
+          "term": "las botas · la mochila · el chubasquero",
+          "meaning": "boots · backpack · rain jacket"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct Spanish translation of 'Today it is very windy':",
+      "options": [
+        "Hoy es mucho viento.",
+        "Hoy está mucho viento.",
+        "Hoy hace mucho viento.",
+        "Hoy tiene mucho viento."
+      ],
+      "answer": 2,
+      "why": "With <code>calor, frío, viento, sol</code>, Spanish always uses <code>hace</code> to describe the weather."
+    },
+    {
+      "prompt": "Which preposition completes «¿Cuánto se tarda ___ llegar al pueblo?»?",
+      "options": [
+        "de",
+        "en",
+        "por",
+        "con"
+      ],
+      "answer": 1,
+      "why": "The verb <code>tardar</code> before an infinitive always takes <code>en</code>: <code>tardar en + infinitivo</code>."
+    },
+    {
+      "prompt": "You see a sign reading «Agua no potable» by a trail fountain. What does it mean?",
+      "options": [
+        "The water is ice cold",
+        "You have to pay for the water",
+        "The water is not safe to drink",
+        "The fountain closes at night"
+      ],
+      "answer": 2,
+      "why": "<code>potable</code> means drinkable, while <code>no potable</code> means not safe to drink."
+    },
+    {
+      "prompt": "Which verb pairs with <code>niebla</code> (fog)?",
+      "options": [
+        "Hay niebla",
+        "Es niebla",
+        "Tiene niebla",
+        "Llueve niebla"
+      ],
+      "answer": 0,
+      "why": "Use impersonal <code>hay</code> for visible weather phenomena like fog and clouds: <code>hay niebla</code>, <code>hay nubes</code>."
+    },
+    {
+      "prompt": "What do «las flechas amarillas» mark on the Camino de Santiago?",
+      "options": [
+        "A danger zone",
+        "The route direction toward Santiago de Compostela",
+        "Restaurant entrances only",
+        "Car parking areas"
+      ],
+      "answer": 1,
+      "why": "Yellow arrows (<code>flechas amarillas</code>) are the official waymarks guiding hikers along the Camino."
+    }
+  ],
+  "mission": {
+    "title": "A Day on the Camino de Santiago",
+    "prompt": "<p>Imagine you are hiking a trail in Galicia and meet another traveler. Write a short dialogue (6–8 lines):</p><ol><li><strong>Greeting & time:</strong> say hello (<code>¡Buen Camino!</code>) and ask how long it takes to reach the next village or <code>refugio</code> (<code>¿Cuánto se tarda en llegar…?</code>).</li><li><strong>Weather:</strong> comment on today's weather (<code>hace calor / viento</code>, <code>hay niebla</code>, or <code>llueve</code>).</li><li><strong>Water & gear:</strong> ask about a <code>fuente de agua</code> and mention your <code>botas</code>, <code>mochila</code>, or <code>chubasquero</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses '¿Cuánto se tarda en llegar…?' and answers with 'Se tarda…'.",
+      "Accurately uses at least two weather expressions (hace calor/viento, hay niebla, llueve).",
+      "Includes at least 5 key lesson words (sendero, refugio, fuente de agua, botas, mochila, chubasquero)."
+    ]
+  }
+}

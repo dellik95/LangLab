@@ -1,8 +1,9 @@
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { I18nStore } from '../../../core/i18n/i18n.store';
-import { computed, inject, Injectable } from '@angular/core';
+import { computed, effect, inject, Injectable } from '@angular/core';
+import { of } from 'rxjs';
 import { UiSelectOption, UiTabItem } from '../../../shared/ui';
-import { AdminAiApiService } from './admin-ai-api.service';
+import { AdminAiApiService, type AdminAiRuntimeDto } from './admin-ai-api.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Injectable()
@@ -10,11 +11,7 @@ export class AdminAiSelection {
   private readonly api = inject(AdminAiApiService);
   private readonly i18n = inject(I18nStore);
   readonly tabs = computed<readonly UiTabItem[]>(() => [
-    {
-      id: 'translations',
-      label: this.i18n.translate('controls.translations'),
-      iconName: 'book-open',
-    },
+    { id: 'models', label: this.i18n.translate('admin.settingsTabAi'), iconName: 'cloud-ai' },
     { id: 'agents', label: this.i18n.translate('controls.agents'), iconName: 'cpu' },
     { id: 'playground', label: this.i18n.translate('controls.prompts'), iconName: 'sliders' },
     { id: 'knowledge', label: this.i18n.translate('controls.knowledge'), iconName: 'book-open' },
@@ -27,21 +24,50 @@ export class AdminAiSelection {
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
   });
+
+  constructor() {
+    // Seamless redirect for legacy deep links to Translation provider settings
+    effect(() => {
+      if (this.params().get('tab') === 'translations') {
+        void this.router.navigate(['/admin/settings'], {
+          queryParams: { tab: 'integrations' },
+          replaceUrl: true,
+        });
+      }
+    });
+  }
+
+  private readonly isRedirectingLegacyTab = computed(
+    () => this.params().get('tab') === 'translations',
+  );
   readonly activeTab = computed(
     () => this.tabs().find((t) => t.id === this.params().get('tab'))?.id ?? 'agents',
   );
   readonly agentTab = computed(
-    () => this.activeTab() === 'agents' || this.activeTab() === 'playground',
+    () =>
+      !this.isRedirectingLegacyTab() &&
+      (this.activeTab() === 'agents' || this.activeTab() === 'playground'),
   );
   private readonly requiresAgents = computed(
-    () => !['translations', 'knowledge'].includes(this.activeTab()),
+    () =>
+      !this.isRedirectingLegacyTab() &&
+      this.activeTab() !== 'knowledge' &&
+      this.activeTab() !== 'models',
   );
   readonly agentsResource = rxResource({
     params: () => (this.requiresAgents() ? true : undefined),
     stream: () => this.api.listAgents(),
   });
+  readonly runtimeResource = rxResource<AdminAiRuntimeDto | null, boolean | undefined>({
+    params: () => (this.agentTab() ? true : undefined),
+    stream: () =>
+      typeof this.api.getRuntimeConfig === 'function' ? this.api.getRuntimeConfig() : of(null),
+  });
   readonly agents = computed(() =>
     this.agentsResource.hasValue() ? this.agentsResource.value() : [],
+  );
+  readonly runtime = computed(() =>
+    this.runtimeResource.hasValue() ? this.runtimeResource.value() : null,
   );
   readonly selectedAgentKey = computed(
     () =>
@@ -58,16 +84,22 @@ export class AdminAiSelection {
     return row?.agentKey === this.selectedAgentKey() ? row : null;
   });
 
+  readonly selectedTraceId = computed(() => this.params().get('trace')?.trim() ?? '');
+
   selectAgent(agent: string) {
     if (agent !== this.selectedAgentKey()) this.open(this.activeTab(), agent);
   }
 
-  open(tab: string, agent = this.params().get('agent')) {
+  open(tab: string, agent = this.params().get('agent'), trace?: string | null) {
     if (this.tabs().some((item) => item.id === tab)) {
+      const queryParams: Record<string, string | null | undefined> = { tab, agent };
+      if (trace !== undefined) {
+        queryParams['trace'] = trace || null;
+      }
       void this.router.navigate([], {
         relativeTo: this.route,
         queryParamsHandling: 'merge',
-        queryParams: { tab, agent },
+        queryParams,
       });
     }
   }
@@ -75,6 +107,7 @@ export class AdminAiSelection {
   reload() {
     this.agentsResource.reload();
     this.agentDetailResource.reload();
+    this.runtimeResource.reload();
   }
 
   readonly agentSelectOptions = computed<readonly UiSelectOption[]>(() =>

@@ -1,0 +1,727 @@
+{
+  "place": "Mérida, España",
+  "heroImage": "/images/cities/merida.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Безпомилково відмінювати спільні форми <code>ser / ir</code> (<code>fui, fuiste, fue, fuimos, fuisteis, fueron</code>) та односкладові <code>dar</code> (<code>di, dio</code>) і <code>ver</code> (<code>vi, vio</code>) БЕЗ жодних тильд.",
+    "Опанувати сім’ї основ UV (<code>estar → estuve, tener → tuve, andar → anduve</code>) і U (<code>poder → pude, poner → puse, saber → supe</code>) з єдиним набором ненаголошених закінчень <code>-e, -iste, -o, -imos, -isteis, -ieron</code>.",
+    "Миттєво розрізняти в контексті <code>fui / fue</code> як <code>ir</code> (пішов / поїхав + <code>a</code>) і як <code>ser</code> (був + прикметник / оцінка).",
+    "Упевнено вживати високочастотні конструкції <code>tuve que + інфінітив</code>, <code>dar un paseo</code>, <code>dar las gracias</code> і <code>ponerse + прикметник</code> у розповіді про поїздку."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "SER / IR, DAR / VER та сім’ї основ UV і U в Indefinido (НУЛЬ тильд!)",
+      "notes": [
+        "У <code>Pretérito Indefinido</code> найважливіші неправильні дієслова утворюють струнку систему. Почнімо з «особливої четвірки»: <code>ser</code> і <code>ir</code> мають 100% <mark>ОДНАКОВІ</mark> форми (<code>fui, fuiste, fue, fuimos, fuisteis, fueron</code> — лише контекст підказує «був» чи «пішов/поїхав»!), а <code>dar</code> (<code>di, diste, dio, dimos, disteis, dieron</code>) і <code>ver</code> (<code>vi, viste, vio, vimos, visteis, vieron</code>) — це короткі односкладові форми БЕЗ тильд.",
+        "Наступні 6 надважливих дієслів об’єднуються у дві прозорі сім’ї за голосною основи — <mark>група UV</mark> (<code>estuv-, tuv-, anduv-</code>) і <mark>група U</mark> (<code>pud-, pus-, sup-</code>). Усі шість користуються одним-єдиним набором закінчень: <code>-e, -iste, -o, -imos, -isteis, -ieron</code>.",
+        "Головний подарунок обох таблиць: у жодній із цих форм <mark>НЕМАЄ ТИЛЬДИ</mark>! Наголос у 1-й та 3-й особах однини падає на ОСНОВУ, а не на закінчення: <code>esTUve / esTUvo</code>, <code>TUve / TUvo</code>, <code>anDUve / anDUvo</code>, <code>PUde / PUdo</code>, <code>PUse / PUso</code>, <code>SUpe / SUpo</code> (ніколи <code>*estuvé</code>, <code>*fuí</code>, <code>*dió</code> чи <code>*vió</code>!).",
+        "Зверніть увагу на <code>vosotros</code> (Іспанія): закінчення <code>-isteis</code> також не має тильди — <code>fuisteis, disteis, visteis, estuvisteis, tuvisteis, pudisteis</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "SER / IR (однакові!)",
+            "DAR",
+            "VER",
+            "Універсальні закінчення груп UV і U"
+          ],
+          "rows": [
+            [
+              "yo",
+              "fui",
+              "di",
+              "vi",
+              "-e (без тильди!)"
+            ],
+            [
+              "tú",
+              "fuiste",
+              "diste",
+              "viste",
+              "-iste"
+            ],
+            [
+              "él / ella / usted",
+              "fue",
+              "dio",
+              "vio",
+              "-o (без тильди!)"
+            ],
+            [
+              "nosotros / nosotras",
+              "fuimos",
+              "dimos",
+              "vimos",
+              "-imos"
+            ],
+            [
+              "vosotros / vosotras",
+              "fuisteis",
+              "disteis",
+              "visteis",
+              "-isteis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "fueron",
+              "dieron",
+              "vieron",
+              "-ieron"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Сім’я",
+            "Дієслово",
+            "Неправильна основа",
+            "yo / él-ella / ellos",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "UV",
+              "estar",
+              "estuv-",
+              "estuve / estuvo / estuvieron",
+              "Estuvimos dos días en Mérida."
+            ],
+            [
+              "UV",
+              "tener",
+              "tuv-",
+              "tuve / tuvo / tuvieron",
+              "Ayer tuve mucho trabajo."
+            ],
+            [
+              "UV",
+              "andar",
+              "anduv-",
+              "anduve / anduvo / anduvieron",
+              "Anduvimos por el Puente Romano."
+            ],
+            [
+              "U",
+              "poder",
+              "pud-",
+              "pude / pudo / pudieron",
+              "No pude comprar las entradas."
+            ],
+            [
+              "U",
+              "poner",
+              "pus-",
+              "puse / puso / pusieron",
+              "Puse las llaves en la mochila."
+            ],
+            [
+              "U",
+              "saber",
+              "sup-",
+              "supe / supo / supieron",
+              "Ayer supe la noticia."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El verano pasado fui a Mérida, vi el Teatro Romano y fue una experiencia inolvidable.",
+          "Минулого літа я поїхав(ла) до Меріди, побачив(ла) Римський театр, і це був незабутній досвід.",
+          "",
+          "/el βeˈɾano paˈsaðo ˈfwi a ˈmeɾiða ˈβi el teˈatɾo roˈmano i ˈfwe ˈuna ekspeˈɾjenθja inoliˈðaβle/"
+        ],
+        [
+          "Estuvimos todo el fin de semana allí, anduvimos por el Puente Romano y dimos un paseo al atardecer.",
+          "Ми пробули там усі вихідні, погуляли Римським мостом і прогулялися на заході сонця.",
+          "",
+          "/esˈtuβimos ˈtoðo el ˈfin de seˈmana aˈʎi anˈduβimos poɾ el ˈpwente roˈmano i ˈðimos um paˈseo al ataɾðeˈθeɾ/"
+        ],
+        [
+          "¿Pudisteis entrar al museo o tuvisteis que esperar en la cola?",
+          "Вам (друзі) вдалося зайти в музей чи довелося чекати в черзі?",
+          "",
+          "/puˈðistejs enˈtɾaɾ al muˈseo o tuˈβistejs ke espeˈɾaɾ en la ˈkola/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "НУЛЬ тильд у всіх формах цього уроку!",
+        "body": "Жодне з цих дієслів НЕ має графічного наголосу в Indefinido: <code>fui, fue, di, dio, vi, vio, estuve, estuvo, tuve, tuvo, anduve, anduvo, pude, pudo, puse, puso, supe, supo</code>. За орфографією RAE односкладові <code>fui, fue, di, dio, vi, vio</code> ніколи не пишуться з тильдою!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Антична площа Меріди: дієслова ser/ir, dar/ver і сім’ї UV та U без жодної тильди.",
+        "altText": "Іспанська площа й система неправильних дієслів Indefinido (ser/ir, UV, U)"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як відрізнити «fui» (ser vs ir) та живі формули з dar, tener і poner",
+      "notes": [
+        "Як носії іспанської без зусиль розуміють, чи <code>fui / fue</code> означає «був» (<code>ser</code>), чи «пішов / поїхав» (<code>ir</code>)? Усе вирішує слово одразу після дієслова! Якщо далі йде прийменник руху або транспорту (<code>a, al, hasta, en tren, en coche</code>), це 100% <code>ir</code>: <code>Fui a Mérida en tren</code> («Я поїхав до Меріди потягом»). Якщо далі стоїть прикметник або іменник-оцінка, це 100% <code>ser</code>: <code>La obra fue espectacular</code> («Вистава була вражаючою»).",
+        "Зверніть увагу на різницю між <code>fui</code> (<code>ser</code> — оцінка події) та <code>estuve</code> (<code>estar</code> — перебування в місці або тривалий стан): <code>El festival fue increíble</code> («Фестиваль був неймовірним»), але <code>Estuvimos tres días en Mérida</code> («Ми пробули три дні в Меріді»).",
+        "Дієслова нашого уроку формують чотири щоденні розмовні хіти, без яких не обходиться жодна історія: <code>tuve que + інфінітив</code> («мусив / довелося»), <code>dar un paseo</code> («прогулятися»: <code>dimos un paseo</code>), <code>dar las gracias</code> («подякувати»: <code>le di las gracias</code>) і зворотне <code>ponerse + прикметник</code> («стати якимось — про раптову емоцію»: <code>Marta se puso muy contenta</code> = «Марта дуже зраділа»).",
+        "Нарешті, вже тут запам’ятайте точкову силу <code>saber → supe</code> («дізнався в конкретний момент») та <code>poder → pude / no pude</code> («зміг, вдалося / не зміг») — у наступному уроці ми закріпимо всі ці значеннєві відтінки разом із групами I та J!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула в Indefinido",
+            "Значення в контексті (UK)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "ir → fui / fue (+ a + місце)",
+              "пішов, поїхав (напрямок руху)",
+              "El domingo fuimos a Mérida en coche."
+            ],
+            [
+              "ser → fui / fue (+ прикм. / ім.)",
+              "був (оцінка події, враження)",
+              "La obra en el Teatro Romano fue genial."
+            ],
+            [
+              "estar → estuve / estuvo (+ місце / стан)",
+              "перебував, пробув (у певному місці)",
+              "Estuvimos tres días en un hotel céntrico."
+            ],
+            [
+              "tener que → tuve que + inf.",
+              "мусив(ла), довелося щось зробити",
+              "Tuve que levantarme a las seis."
+            ],
+            [
+              "dar → di / dimos un paseo · las gracias",
+              "прогулятися · подякувати",
+              "Dimos un paseo y le dimos las gracias al guía."
+            ],
+            [
+              "ponerse → me puse / se puso + прикм.",
+              "раптово стати (радісним, сумним, нервовим)",
+              "Cuando supo la noticia, se puso contentísimo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El personal del hotel nos dio un mapa de la ciudad y les dimos las gracias.",
+          "Персонал готелю дав нам карту міста, і ми їм подякували.",
+          "",
+          "/el peɾsoˈnal del oˈtel nos ˈðjo um ˈmapa ðe la θjuˈðað i les ˈðimos las ˈɣɾaθjas/"
+        ],
+        [
+          "Puse las entradas en la mochila para no perderlas antes del espectáculo.",
+          "Я поклав(ла) квитки в рюкзак, щоб не загубити їх перед виставою.",
+          "",
+          "/ˈpuse las enˈtɾaðas en la moˈtʃila ˈpaɾa ˈno peɾˈðeɾlas ˈantes ðel espekˈtakulo/"
+        ],
+        [
+          "Anduve casi dos horas por el casco antiguo y al final pude ver el Puente Romano iluminado.",
+          "Я майже дві години гуляв(ла) старим містом і зрештою зміг(змогла) побачити підсвічений Римський міст.",
+          "",
+          "/anˈduβe ˈkasi ˈðos ˈoɾas poɾ el ˈkasko anˈtiɣwo i al fiˈnal ˈpuðe ˈβeɾ el ˈpwente roˈmano ilumiˈnaðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чому немає тильди на «estuve» чи «pudo»?",
+        "body": "В іспанській слова, що закінчуються на голосний (<code>-e, -o</code>), природно мають наголос на передостанньому складі: <code>es-TU-ve</code>, <code>TU-vo</code>, <code>an-DU-ve</code>, <code>PU-de</code>, <code>PU-so</code>, <code>SU-pe</code>. Саме тому їм не потрібна тильда, на відміну від правильних <code>hablé / habló</code>, де наголос падає на останній склад!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 опорних слів — ser/ir, dar/ver, групи UV і U",
+      "notes": [
+        "Вивчіть ці 9 опорних неправильних дієслів разом із 6 високочастотними виразами та культурними реаліями Меріди.",
+        "Проговорюйте форми з чітким наголосом на основі: <code>esTUve, TUve, anDUve, PUde, PUse, SUpe</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "ser / ir → fui, fue, fueron",
+              "бути / іти, їхати",
+              "дієсл. (неправ.)",
+              "/ˈfwi/ · /ˈfwe/ · /ˈfweɾon/",
+              "Fui a Mérida y el viaje fue genial."
+            ],
+            [
+              "dar → di, dio, dieron",
+              "давати",
+              "дієсл. (неправ.)",
+              "/ˈdi/ · /ˈdjo/ · /ˈdjeɾon/",
+              "El guía nos dio un plano de las ruinas."
+            ],
+            [
+              "ver → vi, vio, vieron",
+              "бачити, дивитися",
+              "дієсл. (неправ.)",
+              "/ˈbi/ · /ˈbjo/ · /ˈbjeɾon/",
+              "Vimos una tragedia griega bajo las estrellas."
+            ],
+            [
+              "estar → estuve, estuvo, estuvieron",
+              "бути, перебувати",
+              "дієсл. (UV)",
+              "/esˈtuβe/ · /esˈtuβo/",
+              "Estuvimos dos días en Mérida."
+            ],
+            [
+              "tener → tuve, tuvo, tuvieron",
+              "мати",
+              "дієсл. (UV)",
+              "/ˈtuβe/ · /ˈtuβo/",
+              "Tuvimos muchísima suerte con el tiempo."
+            ],
+            [
+              "andar → anduve, anduvo, anduvieron",
+              "ходити, гуляти пішки",
+              "дієсл. (UV)",
+              "/anˈduβe/ · /anˈduβo/",
+              "Anduvimos mucho por el centro histórico."
+            ],
+            [
+              "poder → pude, pudo, pudieron",
+              "могти (вдатися)",
+              "дієсл. (U)",
+              "/ˈpuðe/ · /ˈpuðo/",
+              "Al final pude conseguir dos entradas."
+            ],
+            [
+              "poner → puse, puso, pusieron",
+              "класти, ставити",
+              "дієсл. (U)",
+              "/ˈpuse/ · /ˈpuso/",
+              "Puse las entradas dentro de la mochila."
+            ],
+            [
+              "saber → supe, supo, supieron",
+              "дізнатися (у конкретний момент)",
+              "дієсл. (U)",
+              "/ˈsupe/ · /ˈsupo/",
+              "Cuando supe las fechas, reservé el hotel."
+            ],
+            [
+              "tuve que + infinitivo",
+              "мусив(ла), довелося",
+              "конструкція",
+              "/ˈtuβe ke/",
+              "Ayer tuve que trabajar hasta tarde."
+            ],
+            [
+              "dar un paseo",
+              "прогулятися",
+              "сталий вираз",
+              "/ˈdaɾ um paˈseo/",
+              "Por la tarde dimos un paseo junto al río."
+            ],
+            [
+              "dar las gracias",
+              "подякувати",
+              "сталий вираз",
+              "/ˈdaɾ las ˈɣɾaθjas/",
+              "Le di las gracias por toda su ayuda."
+            ],
+            [
+              "ponerse (+ прикметник)",
+              "стати (відчути раптову емоцію)",
+              "зворот. дієсл.",
+              "/poˈneɾse/",
+              "Marta se puso muy contenta con la noticia."
+            ],
+            [
+              "el teatro romano",
+              "римський театр",
+              "ім. ч. р.",
+              "/el teˈatɾo roˈmano/",
+              "Vi el Teatro Romano por primera vez en julio."
+            ],
+            [
+              "el puente romano",
+              "римський міст",
+              "ім. ч. р.",
+              "/el ˈpwente roˈmano/",
+              "Anduvo media hora por el Puente Romano."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Не плутайте «andar» із «caminar»!",
+        "body": "Обидва дієслова означають «ходити пішки», але <code>caminar</code> — правильне (<code>caminé, caminó</code>), а <code>andar</code> належить до групи UV (<code>anduve, anduvo, anduvieron</code>). У живій іспанській <code>anduvimos por toda la ciudad</code> звучить дуже природно!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Літній вікенд у Римському театрі Меріди",
+      "notes": [
+        "Андрій розповідає своїй іспанській колезі Лусії про подорож до Меріди на фестиваль класичного театру. Зверніть увагу, як чисто й природно тут працюють <code>ser/ir</code>, <code>dar/ver</code> та групи UV і U — без жодної тильди!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "Andrii, ¿al final fuiste a Mérida el verano pasado con tus amigos?",
+          "translation": "Андрію, ти зрештою поїхав у Меріду минулого літа зі своїми друзями?",
+          "note": "<code>ir → fuiste</code> (із прийменником напрямку <code>a</code>)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Sí! Fuimos en julio para el Festival de Teatro Clásico y estuvimos allí todo el fin de semana.",
+          "translation": "Так! Ми поїхали в липні на Фестиваль класичного театру й пробули там усі вихідні.",
+          "note": "<code>ir → fuimos</code> + <code>estar → estuvimos</code> (група UV)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Y qué tal? ¿Pudisteis conseguir entradas para el Teatro Romano?",
+          "translation": "І як усе пройшло? Вам вдалося дістати квитки в Римський театр?",
+          "note": "<code>poder → pudisteis</code> (група U, форма <code>vosotros</code> без тильди)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Tuvimos muchísima suerte: cuando supimos las fechas en mayo, reservamos esa misma noche. ¡La obra fue impresionante!",
+          "translation": "Нам страшенно пощастило: коли в травні ми дізналися дати, ми забронювали того ж вечора. Вистава була вражаючою!",
+          "note": "<code>tener → tuvimos</code>, <code>saber → supimos</code> (дізналися), <code>ser → fue</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Qué maravilla ver teatro bajo las estrellas. ¿Y qué más visteis durante el día?",
+          "translation": "Яке диво — дивитися театр під зорями. А що ще ви побачили вдень?",
+          "note": "<code>ver → visteis</code> (односкладова модель без тильди)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Por la mañana vimos el Museo Nacional de Arte Romano. Luego anduvimos por el Puente Romano y dimos un paseo largo junto al río Guadiana.",
+          "translation": "Уранці ми побачили Національний музей римського мистецтва. Потім погуляли Римським мостом і довго прогулялися вздовж річки Гвадіана.",
+          "note": "<code>ver → vimos</code>, <code>andar → anduvimos</code> (UV), <code>dar → dimos un paseo</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Y tu hermano también fue con vosotros? Recuerdo que tenía muchas ganas.",
+          "translation": "А твій брат теж поїхав із вами? Пам’ятаю, що він дуже хотів.",
+          "note": "<code>ir → fue</code> (контекст руху)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Al final no pudo viajar porque tuvo que entregar un proyecto el viernes. Pero puse un libro del festival en su mochila y, cuando lo vio, se puso contentísimo y me dio las gracias.",
+          "translation": "Зрештою він не зміг поїхати, бо мусив здати проєкт у п’ятницю. Але я поклав книжку з фестивалю в його рюкзак, і коли він її побачив, страшенно зрадів і подякував мені.",
+          "note": "<code>no pudo</code>, <code>tuvo que</code>, <code>puse</code>, <code>vio</code>, <code>se puso</code>, <code>dio las gracias</code>!"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué detalle tan bonito! El próximo verano quiero ir a Mérida sin falta.",
+          "translation": "Який чудовий жест! Наступного літа обов’язково хочу поїхати в Меріду.",
+          "note": "Природна реакція на розповідь."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Меріда (Emerita Augusta): іспанський Рим",
+        "body": "Заснована імператором Октавіаном Августом у 25 р. до н.е., Меріда зберігає один із найвеличніших римських ансамблів у світі (спадщина ЮНЕСКО): Римський театр (<code>el Teatro Romano</code>), амфітеатр і майже 800-метровий Римський міст (<code>el Puente Romano</code>) через річку Гвадіана."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "fui / fue / fueron",
+      "di / dio / dieron",
+      "vi / vio / vieron",
+      "estuve / estuvo / estuvieron",
+      "tuve / tuvo / tuvieron",
+      "anduve / anduvo / anduvieron",
+      "pude / pudo / pudieron",
+      "puse / puso / pusieron",
+      "supe / supo / supieron",
+      "tuve que + inf.",
+      "dar un paseo",
+      "dar las gracias"
+    ],
+    "gaps": [
+      {
+        "prompt": "El verano pasado ___ a Mérida con dos amigos de Madrid. (yo, ir)",
+        "solution": "fui",
+        "accepted": [
+          "fui"
+        ],
+        "hint": "1-ша особа однини від <code>ser / ir</code> — без тильди!",
+        "explanation": "<code>ir</code> у <code>yo</code> дає <code>fui</code> (односкладове слово без тильди)."
+      },
+      {
+        "prompt": "Nosotros ___ dos días en Mérida y visitamos el Teatro Romano. (nosotros, estar)",
+        "solution": "estuvimos",
+        "accepted": [
+          "estuvimos"
+        ],
+        "hint": "Група UV: основа <code>estuv-</code> + закінчення <code>-imos</code>.",
+        "explanation": "<code>estar</code> має основу <code>estuv-</code>, а в <code>nosotros</code> — <code>estuvimos</code>."
+      },
+      {
+        "prompt": "Ayer ___ que trabajar hasta las ocho de la tarde. (yo, tener)",
+        "solution": "tuve",
+        "accepted": [
+          "tuve"
+        ],
+        "hint": "Група UV: основа <code>tuv-</code> + закінчення <code>-e</code> без тильди.",
+        "explanation": "<code>tener → tuve</code>; конструкція <code>tuve que + inf.</code> означає «мусив(ла)»."
+      },
+      {
+        "prompt": "El sábado Carlos ___ casi una hora por el Puente Romano. (él, andar)",
+        "solution": "anduvo",
+        "accepted": [
+          "anduvo"
+        ],
+        "hint": "Група UV: основа <code>anduv-</code> + закінчення <code>-o</code> (без тильди!).",
+        "explanation": "<code>andar</code> у 3-й особі однини дає <code>anduvo</code> (наголос на <code>u</code>: <code>anDUvo</code>)."
+      },
+      {
+        "prompt": "¿___ vosotros conseguir entradas para el espectáculo? (vosotros, poder)",
+        "solution": "Pudisteis",
+        "accepted": [
+          "Pudisteis",
+          "pudisteis"
+        ],
+        "hint": "Група U: основа <code>pud-</code> + закінчення <code>-isteis</code> (без тильди!).",
+        "explanation": "<code>poder</code> у <code>vosotros</code> дає <code>pudisteis</code>."
+      },
+      {
+        "prompt": "Cuando mis padres ___ las fechas del festival, compraron los billetes. (ellos, saber)",
+        "solution": "supieron",
+        "accepted": [
+          "supieron"
+        ],
+        "hint": "Група U: основа <code>sup-</code> + закінчення <code>-ieron</code>.",
+        "explanation": "<code>saber</code> у 3-й особі множини дає <code>supieron</code> («дізналися»)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Минулого літа я поїхав(ла) до Меріди і побачив(ла) Римський театр.",
+        "solution": "El verano pasado fui a Mérida y vi el Teatro Romano.",
+        "accepted": [
+          "El verano pasado fui a Mérida y vi el Teatro Romano.",
+          "El verano pasado yo fui a Mérida y vi el Teatro Romano."
+        ],
+        "hint": "<code>ir → fui</code> і <code>ver → vi</code> — обидві форми БЕЗ тильди!",
+        "explanation": "<code>El verano pasado fui a Mérida y vi el Teatro Romano.</code>"
+      },
+      {
+        "prompt": "Ми пробули там два дні, і подорож була неймовірною.",
+        "solution": "Estuvimos dos días allí y el viaje fue increíble.",
+        "accepted": [
+          "Estuvimos dos días allí y el viaje fue increíble.",
+          "Estuvimos allí dos días y el viaje fue increíble."
+        ],
+        "hint": "Перебування = <code>estar → estuvimos</code>; оцінка події = <code>ser → fue</code>.",
+        "explanation": "Контраст <code>estar</code> (місце/тривалість) і <code>ser</code> (оцінка): <code>Estuvimos dos días allí y el viaje fue increíble.</code>"
+      },
+      {
+        "prompt": "Учора мені довелося працювати пізно, і я не зміг(змогла) піти на вечерю.",
+        "solution": "Ayer tuve que trabajar tarde y no pude ir a la cena.",
+        "accepted": [
+          "Ayer tuve que trabajar tarde y no pude ir a la cena.",
+          "Ayer tuve que trabajar hasta tarde y no pude ir a la cena."
+        ],
+        "hint": "<code>tuve que + inf.</code> (мусив) і <code>no pude + inf.</code> (не зміг) — без тильд!",
+        "explanation": "<code>tener → tuve</code> (UV) і <code>poder → pude</code> (U) без жодних тильд."
+      },
+      {
+        "prompt": "Ми погуляли Римським мостом і прогулялися вздовж річки.",
+        "solution": "Anduvimos por el Puente Romano y dimos un paseo junto al río.",
+        "accepted": [
+          "Anduvimos por el Puente Romano y dimos un paseo junto al río."
+        ],
+        "hint": "<code>andar → anduvimos</code> (UV) + сталий вираз <code>dar un paseo → dimos un paseo</code>.",
+        "explanation": "<code>Anduvimos por el Puente Romano y dimos un paseo junto al río.</code>"
+      },
+      {
+        "prompt": "Я поклав(ла) квитки в рюкзак і подякував(ла) їй/йому.",
+        "solution": "Puse las entradas en la mochila y le di las gracias.",
+        "accepted": [
+          "Puse las entradas en la mochila y le di las gracias."
+        ],
+        "hint": "<code>poner → puse</code> (U) + <code>dar las gracias → le di las gracias</code>.",
+        "explanation": "Обидві форми без тильди: <code>puse</code> і <code>di</code>."
+      },
+      {
+        "prompt": "Коли Марта дізналася новину, вона дуже зраділа.",
+        "solution": "Cuando Marta supo la noticia, se puso muy contenta.",
+        "accepted": [
+          "Cuando Marta supo la noticia, se puso muy contenta.",
+          "Cuando supo la noticia, Marta se puso muy contenta."
+        ],
+        "hint": "<code>saber → supo</code> (дізналася) + <code>ponerse → se puso muy contenta</code>.",
+        "explanation": "Обидва дієслова з U-групи без тильди: <code>supo</code> і <code>se puso</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Особлива четвірка + сім’ї основ UV і U",
+      "items": [
+        {
+          "term": "ser / ir: fui, fuiste, fue, fuimos, fuisteis, fueron",
+          "meaning": "100% однакові форми без тильд (a = ir, прикм. = ser)"
+        },
+        {
+          "term": "dar: di, diste, dio, dimos, disteis, dieron",
+          "meaning": "односкладові форми без тильд"
+        },
+        {
+          "term": "ver: vi, viste, vio, vimos, visteis, vieron",
+          "meaning": "односкладові форми без тильд"
+        },
+        {
+          "term": "UV: estar (estuv-), tener (tuv-), andar (anduv-)",
+          "meaning": "estuve, tuve, anduve (+ -e, -iste, -o, -imos, -isteis, -ieron)"
+        },
+        {
+          "term": "U: poder (pud-), poner (pus-), saber (sup-)",
+          "meaning": "pude, puse, supe (+ ті самі ненаголошені закінчення)"
+        },
+        {
+          "term": "Правило НУЛЬ ТИЛЬД",
+          "meaning": "наголос на основі: esTUve, TUvo, anDUvo, PUde, PUse, SUpo"
+        }
+      ]
+    },
+    {
+      "title": "Практичні вирази та контрасти",
+      "items": [
+        {
+          "term": "fui a Mérida (ir) vs. fue increíble (ser)",
+          "meaning": "поїхав у Меріду vs. був неймовірним"
+        },
+        {
+          "term": "estuve en Mérida (estar)",
+          "meaning": "пробув у Меріді (місце й тривалість)"
+        },
+        {
+          "term": "tuve que + infinitivo",
+          "meaning": "мусив(ла), довелося"
+        },
+        {
+          "term": "dar un paseo · dar las gracias",
+          "meaning": "прогулятися · подякувати"
+        },
+        {
+          "term": "ponerse + прикметник (se puso contenta)",
+          "meaning": "раптово відчути емоцію (зраділа)"
+        },
+        {
+          "term": "el Teatro Romano · el Puente Romano",
+          "meaning": "Римський театр · Римський міст (Меріда)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який рядок написаний БЕЗ ЖОДНОЇ орфографічної помилки (перевірте тильди!)?",
+      "options": [
+        "fuí, dió, vió, estúve",
+        "fui, dio, vio, estuve",
+        "fui, dio, vió, estuve",
+        "fuí, dio, vio, estuve"
+      ],
+      "answer": 1,
+      "why": "У формах <code>fui, dio, vio</code> та всіх дієсловах груп UV і U тильди НІКОЛИ не ставляться."
+    },
+    {
+      "prompt": "У якому реченні «fue» є формою дієслова IR (а не SER)?",
+      "options": [
+        "La obra de teatro fue espectacular.",
+        "El festival fue un éxito total.",
+        "Marta fue al Teatro Romano con sus amigos.",
+        "Aquel fin de semana fue inolvidable."
+      ],
+      "answer": 2,
+      "why": "Прийменник напрямку <code>al</code> (<code>a + el</code>) однозначно вказує на рух (<code>ir</code>): «Марта пішла/поїхала до Римського театру»."
+    },
+    {
+      "prompt": "Заповніть пропуск: «El domingo nosotros ___ diez kilómetros por el Puente Romano.» (andar)",
+      "options": [
+        "anduvimos",
+        "andamos",
+        "andimos",
+        "anduvemos"
+      ],
+      "answer": 0,
+      "why": "<code>andar</code> належить до групи UV (основа <code>anduv-</code>), а в <code>nosotros</code> має закінчення <code>-imos</code>: <code>anduvimos</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Dónde ___ tú las entradas del teatro? No las encuentro.» (poner)",
+      "options": [
+        "poniste",
+        "puseste",
+        "poníste",
+        "pusiste"
+      ],
+      "answer": 3,
+      "why": "<code>poner</code> належить до групи U (основа <code>pus-</code>), тому для <code>tú</code> отримуємо <code>pusiste</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Nosotros ___ que coger un taxi porque no ___ llegar a tiempo.» (tener / poder)",
+      "options": [
+        "tenimos / podimos",
+        "tuvimos / pudemos",
+        "tuve / pude",
+        "tuvimos / pudimos"
+      ],
+      "answer": 3,
+      "why": "<code>tener</code> (<code>tuv-</code>) і <code>poder</code> (<code>pud-</code>) у <code>nosotros</code> беруть <code>-imos</code>: <code>tuvimos / pudimos</code>."
+    },
+    {
+      "prompt": "Оберіть правильну пару форм для 3-ї особи однини (él/ella) від «dar» і «ver»:",
+      "options": [
+        "dió / vió",
+        "dio / vio",
+        "daó / veó",
+        "di / vi"
+      ],
+      "answer": 1,
+      "why": "Односкладові <code>dio</code> і <code>vio</code> пишуться БЕЗ тильд."
+    }
+  ],
+  "mission": {
+    "title": "Мій вікенд у Меріді: ser/ir, dar/ver і групи UV та U",
+    "prompt": "<p>Напишіть живу розповідь про поїздку вихідного дня або культурну подію (6–8 речень) у <code>Pretérito Indefinido</code>, задіявши всі моделі цього уроку:</p><ol><li><strong>Поїздка й враження (2–3 речення):</strong> використайте <code>fui / fuimos</code> в обох ролях — як <code>ir</code> (<code>fui a…</code>) і як <code>ser</code> (<code>fue…</code>), а також <code>estuve / estuvimos</code> і <code>vi / vimos</code>.</li><li><strong>Прогулянка й деталі дня (2–3 речення):</strong> додайте дієслова з групи UV (<code>anduve / anduvimos</code>, <code>tuve que…</code>) та вираз із <code>dar</code> (<code>dimos un paseo</code> або <code>di las gracias</code>).</li><li><strong>Результат (2 речення):</strong> включіть принаймні два дієслова з групи U (<code>pude / no pude</code>, <code>puse / se puso</code>, <code>supe / supimos</code>).</li></ol>",
+    "criteria": [
+      "Жодне неправильне дієслово Indefinido не містить зайвих тильд (fui, fue, dio, vio, estuve, tuve, anduve, pude, puse, supe).",
+      "Правильно використано «fui/fue» як «ir» (із прийменником напрямку) та як «ser» (оцінка), розмежовуючи їх з «estar» (estuve).",
+      "Задіяно щонайменше по два дієслова з груп UV (estar/tener/andar) і U (poder/poner/saber), плюс dar або ver.",
+      "Текст звучить природно з чіткими маркерами закритого минулого."
+    ]
+  }
+}

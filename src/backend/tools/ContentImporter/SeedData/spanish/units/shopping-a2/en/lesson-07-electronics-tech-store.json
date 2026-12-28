@@ -1,0 +1,609 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Shop confidently in a Spanish electronics store: ask about compatibility, box contents, and warranty (<code>¿Es compatible con…?, ¿Viene con cable incluido?, garantía de tres años</code>).",
+    "Compare tech models by specs and battery life using verb comparatives (<code>dura más, pesa menos, carga más rápido, tiene mejor pantalla</code>).",
+    "Name essential everyday devices and accessories (<code>el cargador, el adaptador, los auriculares, la pantalla, la batería, el enchufe</code>) at CEFR A2.",
+    "Understand consumer rights for electronics in Spain, including the mandatory three-year legal warranty and USB-C compatibility checks."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Comparing Models ('dura más / pesa menos') & Asking About Compatibility",
+      "notes": [
+        "In a Madrid tech store (around <code>Gran Vía</code> or major electronics retailers), comparing two models relies just as much on <strong>verb + más / menos</strong> as on adjectives.",
+        "<strong>1. Comparing specs with verbs:</strong> <code>Este modelo <strong>dura más</strong></code> ('This model lasts longer'), <code>Este portátil <strong>pesa menos</strong></code> ('This laptop weighs less'), <code>Este cargador <strong>carga más rápido</strong></code> ('This charger charges faster'). Add <code>que</code> when naming the second option: <code>La batería dura más <strong>que</strong> la del modelo anterior</code>.",
+        "<strong>2. Compatibility & what's in the box:</strong> remember two high-frequency formulas with <code>con</code>: <code>¿Es compatible <strong>con</strong>…?</code> ('Is it compatible with…?') and <code>¿Viene <strong>con</strong> … incluido/a?</code> ('Does it come with … included?').",
+        "<strong>3. Agreement on <code>incluido</code>:</strong> match the adjective to the accessory's gender and number: <code>cable <strong>incluido</strong></code>, <code>funda <strong>incluida</strong></code>, <code>auriculares <strong>incluidos</strong></code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Goal",
+            "Pattern (ES)",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Check compatibility",
+              "¿Es compatible con + device?",
+              "¿Este cargador es compatible con mi portátil?",
+              "Is this charger compatible with my laptop?"
+            ],
+            [
+              "Check box contents",
+              "¿Viene con + item + incluido/a?",
+              "¿Viene con cable USB-C incluido en la caja?",
+              "Does it come with a USB-C cable included in the box?"
+            ],
+            [
+              "Compare battery life",
+              "durar más / menos (que)",
+              "Esta batería dura más que la del otro modelo.",
+              "This battery lasts longer than the other model's."
+            ],
+            [
+              "Compare weight",
+              "pesar menos / más (que)",
+              "Estos auriculares pesan menos y son más cómodos.",
+              "These headphones weigh less and are more comfortable."
+            ],
+            [
+              "Ask about warranty",
+              "tener garantía de … años",
+              "¿Tiene garantía de tres años en España?",
+              "Does it come with a three-year warranty in Spain?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Este adaptador es compatible con enchufes europeos y con carga rápida?",
+          "Is this adapter compatible with European sockets and fast charging?",
+          "",
+          "/ˈeste aðaptaˈðoɾ ˈes kompaˈtiβle kon enˈtʃufes ewɾoˈpeos i koŋ ˈkaɾɣa ˈrapiða/"
+        ],
+        [
+          "¿El móvil viene con cargador incluido o hay que comprarlo aparte?",
+          "Does the phone come with a charger included, or do you have to buy it separately?",
+          "",
+          "/el ˈmoβil ˈbjene koŋ kaɾɣaˈðoɾ iŋkluˈiðo o ˈaj ke komˈpɾaɾlo aˈpaɾte/"
+        ],
+        [
+          "El modelo nuevo pesa menos y su batería dura mucho más.",
+          "The new model weighs less and its battery lasts much longer.",
+          "",
+          "/el moˈðelo ˈnweβo ˈpesa ˈmenos i su βateˈɾia ˈðuɾa ˈmutʃo ˈmas/"
+        ],
+        [
+          "Prefiero esta pantalla porque tiene mejor resolución y cansa menos la vista.",
+          "I prefer this screen because it has better resolution and is easier on the eyes.",
+          "",
+          "/pɾeˈfjeɾo ˈesta panˈtaʎa ˈpoɾke ˈtjene meˈxoɾ resoluˈθjon i ˈkansa ˈmenos la ˈβista/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spain Tech Vocabulary: 'el móvil' & 'el ordenador portátil'",
+        "body": "In Spain, a smartphone is almost always <code>el móvil</code> (rather than <code>celular</code>), a computer is <code>el ordenador</code> (not <code>computadora</code>), and a laptop is <code>el portátil</code>. Headphones are <code>los auriculares</code> or colloquially <code>los cascos</code> (over-ear headphones)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Inside a Madrid electronics store: comparing device specs and checking warranty terms.",
+        "altText": "Illustration for shopping for electronics in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Inside a Madrid Tech Store: Specs, Cables & the 3-Year Warranty",
+      "notes": [
+        "Since 2022, all brand-new electronics sold in Spain carry a mandatory <strong>garantía legal de tres años</strong> (three-year legal warranty, up from two). If a device has a manufacturing defect (<code>un fallo de fábrica</code>), you are entitled to a free repair or replacement with your receipt (<code>el tique</code>) or invoice.",
+        "Because many new phones no longer include a power brick in the box, one of the smartest questions to ask is <mark><code>¿Viene con cargador y cable incluidos?</code></mark> or <code>¿Lo venden aparte?</code> ('Do you sell it separately?').",
+        "To discuss specs cleanly at A2, combine <code>tener</code> (<code>tiene buena memoria, tiene cancelación de ruido</code>), <code>durar</code> (<code>la batería dura diez horas</code>), and <code>funcionar</code> (<code>funciona por Bluetooth</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Shop Phrase (ES)",
+            "When to Use It",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "¿Qué diferencia hay entre estos dos modelos?",
+              "Comparing two gadgets on display",
+              "What's the difference between these two models?"
+            ],
+            [
+              "¿Cuántas horas dura la batería?",
+              "Asking about battery autonomy",
+              "How many hours does the battery last?"
+            ],
+            [
+              "¿Se puede probar antes de comprarlo?",
+              "Testing headphone sound or display brightness",
+              "Can you try it out before buying it?"
+            ],
+            [
+              "¿El tique sirve para la garantía de tres años?",
+              "At the register before paying",
+              "Does the receipt count for the three-year warranty?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué diferencia hay entre estos dos auriculares inalámbricos?",
+          "What is the difference between these two wireless headphones?",
+          "",
+          "/ˈke ðifeˈɾenθja ˈaj ˈentɾe ˈestos ˈðos awɾikuˈlaɾes inalamˈbɾikos/"
+        ],
+        [
+          "Todos los productos nuevos en España tienen garantía de tres años.",
+          "All new products in Spain have a three-year warranty.",
+          "",
+          "/ˈtoðos los pɾoˈðuktos ˈnweβos en esˈpaɲa ˈtjenen ɡaɾanˈtia ðe ˈtɾes ˈaɲos/"
+        ],
+        [
+          "Este adaptador universal funciona con casi todos los portátiles modernos.",
+          "This universal adapter works with almost all modern laptops.",
+          "",
+          "/ˈeste aðaptaˈðoɾ uniβeɾˈsal funˈθjona koŋ ˈkasi ˈtoðos los poɾˈtatiles moˈðeɾnos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Checkout Tip: '¿Quiere ampliar la garantía?'",
+        "body": "Cashiers at large electronics chains often ask: <code>¿Quiere contratar un seguro adicional?</code> ('Would you like to add extra insurance?'). If the legal warranty is enough, reply politely: <code>No, gracias, con la garantía normal me basta.</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Essential Words for an Electronics Store",
+      "notes": [
+        "12 core A2 words for buying chargers, headphones, smartphones, and laptops in Spain.",
+        "Notice Castilian <code>/θ/</code> in <code>precio, enchufe, resolución</code> and stress accents in <code>batería, garantía, portátil</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el cargador",
+              "charger",
+              "noun (m.)",
+              "/el kaɾɣaˈðoɾ/",
+              "Necesito un cargador rápido para el móvil."
+            ],
+            [
+              "el adaptador",
+              "adapter / plug converter",
+              "noun (m.)",
+              "/el aðaptaˈðoɾ/",
+              "¿Tenéis un adaptador de USB-C a HDMI?"
+            ],
+            [
+              "los auriculares",
+              "headphones / earbuds",
+              "noun (m. pl.)",
+              "/los awɾikuˈlaɾes/",
+              "Estos auriculares inalámbricos tienen muy buen sonido."
+            ],
+            [
+              "la pantalla",
+              "screen / display",
+              "noun (f.)",
+              "/la panˈtaʎa/",
+              "La pantalla de este portátil se ve muy bien al sol."
+            ],
+            [
+              "la batería",
+              "battery",
+              "noun (f.)",
+              "/la βateˈɾia/",
+              "La batería dura hasta dieciocho horas."
+            ],
+            [
+              "el cable",
+              "cable / cord",
+              "noun (m.)",
+              "/el ˈkaβle/",
+              "¿Viene con cable incluido o se compra aparte?"
+            ],
+            [
+              "la garantía",
+              "warranty",
+              "noun (f.)",
+              "/la ɡaɾanˈtia/",
+              "Guarda el tique porque sirve para la garantía."
+            ],
+            [
+              "compatible (con)",
+              "compatible (with)",
+              "adjective",
+              "/kompaˈtiβle/",
+              "Este teclado es compatible con tabletas y móviles."
+            ],
+            [
+              "inalámbrico / inalámbrica",
+              "wireless",
+              "adjective",
+              "/inalamˈbɾiko/",
+              "Prefiero un ratón inalámbrico para viajar."
+            ],
+            [
+              "el portátil",
+              "laptop",
+              "noun (m.)",
+              "/el poɾˈtatil/",
+              "Busco un portátil ligero que pese menos de un kilo."
+            ],
+            [
+              "durar",
+              "to last (battery / time)",
+              "verb (-ar)",
+              "/duˈɾaɾ/",
+              "Esta batería dura más que la de mi móvil viejo."
+            ],
+            [
+              "pesar",
+              "to weigh",
+              "verb (-ar)",
+              "/peˈsaɾ/",
+              "El modelo gris pesa menos y cabe en cualquier mochila."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito un cargador de sesenta vatios compatible con mi portátil.",
+          "I need a sixty-watt charger compatible with my laptop.",
+          "",
+          "/neθeˈsito uŋ kaɾɣaˈðoɾ ðe seˈsenta ˈβatjos kompaˈtiβle kom mi poɾˈtatil/"
+        ],
+        [
+          "Estos auriculares inalámbricos pesan menos y tienen mejor sonido.",
+          "These wireless headphones weigh less and have better sound.",
+          "",
+          "/ˈestos awɾikuˈlaɾes inalamˈbɾikos ˈpesan ˈmenos i ˈtjenem meˈxoɾ soˈniðo/"
+        ],
+        [
+          "¿La pantalla tiene protector incluido o tengo que comprarlo aparte?",
+          "Does the screen come with a protector included, or do I have to buy it separately?",
+          "",
+          "/la panˈtaʎa ˈtjene pɾotekˈtoɾ iŋkluˈiðo o ˈteŋɡo ke komˈpɾaɾlo aˈpaɾte/"
+        ],
+        [
+          "Guardo siempre la factura digital por si necesito usar la garantía de tres años.",
+          "I always save the digital invoice in case I need to use the three-year warranty.",
+          "",
+          "/ˈɡwaɾðo ˈsjempɾe la fakˈtuɾa ðixiˈtal poɾ si neθeˈsito uˈsaɾ la ɡaɾanˈtia ðe ˈtɾes ˈaɲos/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At an Electronics Store near Madrid's Gran Vía",
+      "notes": [
+        "Danylo lost his charger on the train and is also browsing wireless headphones. Notice how he checks compatibility and compares two models."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vendedor",
+          "target": "¡Hola, buenas tardes! ¿En qué te puedo ayudar hoy?",
+          "translation": "Hi, good afternoon! How can I help you today?",
+          "note": "Friendly <code>tú</code> is the norm in Madrid electronics shops."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Buenas tardes. Necesito un cargador USB-C y también estoy mirando unos auriculares inalámbricos.",
+          "translation": "Good afternoon. I need a USB-C charger and I'm also looking at wireless headphones.",
+          "note": "<code>estoy mirando</code> = 'I'm browsing / looking at'."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Perfecto. Este cargador rápido es compatible con casi todos los móviles y portátiles modernos.",
+          "translation": "Great. This fast charger is compatible with almost all modern phones and laptops.",
+          "note": "<code>compatible con</code> always takes the preposition <code>con</code>."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¿Viene con cable incluido en la caja o se compra aparte?",
+          "translation": "Does it come with a cable included in the box, or is it sold separately?",
+          "note": "<code>¿Viene con … incluido?</code> is the go-to question for box contents."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Sí, trae un cable de dos metros incluido. Y en auriculares, estos dos modelos son los más vendidos.",
+          "translation": "Yes, it includes a two-meter cable. And for headphones, these two models are our bestsellers.",
+          "note": "<code>traer incluido</code> is an everyday synonym of <code>venir con … incluido</code>."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¿Qué diferencia hay entre el modelo negro y el azul?",
+          "translation": "What's the difference between the black model and the blue one?",
+          "note": "Handy all-purpose question when comparing two products."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "El azul pesa menos y su batería dura más: unas treinta horas. Además, ambos tienen garantía de tres años.",
+          "translation": "The blue one weighs less and its battery lasts longer: about thirty hours. Plus, both have a three-year warranty.",
+          "note": "<code>pesa menos</code> + <code>dura más</code> + <code>garantía de tres años</code>."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Genial, entonces me llevo el cargador y los auriculares azules. ¿Me envías el tique por correo?",
+          "translation": "Awesome, then I'll take the charger and the blue headphones. Can you email me the receipt?",
+          "note": "A digital receipt makes claiming the warranty much easier later."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "USB-C Standard & Consumer Protection in Spain",
+        "body": "Across Spain and the EU, <code>USB-C</code> is the common charging port for new phones and small gadgets, and the statutory warranty covers <strong>3 years</strong>. Ask for a <code>tique digital</code> by email—paper receipts often fade after a few months!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el cargador",
+      "el adaptador",
+      "los auriculares",
+      "la pantalla",
+      "la batería",
+      "el cable",
+      "la garantía",
+      "compatible",
+      "inalámbrico",
+      "el portátil",
+      "durar",
+      "pesar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdona, ¿este adaptador es compatible ___ mi portátil?",
+        "solution": "con",
+        "accepted": [
+          "con"
+        ],
+        "hint": "The adjective <code>compatible</code> always requires one specific preposition.",
+        "explanation": "In Spanish, always say <code>ser compatible con algo</code>."
+      },
+      {
+        "prompt": "¿Este móvil viene con cable ___ en la caja?",
+        "solution": "incluido",
+        "accepted": [
+          "incluido"
+        ],
+        "hint": "<code>El cable</code> is masculine singular.",
+        "explanation": "Match the adjective to <code>cable</code>: <code>con cable incluido</code>."
+      },
+      {
+        "prompt": "Prefiero este modelo porque la batería ___ más que la del otro. (durar)",
+        "solution": "dura",
+        "accepted": [
+          "dura"
+        ],
+        "hint": "3rd-person singular of <code>durar</code> (subject: <code>la batería</code>).",
+        "explanation": "<code>La batería dura más</code> means 'the battery lasts longer'."
+      },
+      {
+        "prompt": "El portátil gris ___ menos y es más fácil de llevar en la mochila. (pesar)",
+        "solution": "pesa",
+        "accepted": [
+          "pesa"
+        ],
+        "hint": "3rd-person singular of <code>pesar</code> ('to weigh').",
+        "explanation": "Compare device weight with <code>pesa menos / pesa más</code>."
+      },
+      {
+        "prompt": "En España, todos los aparatos nuevos tienen una ___ de tres años.",
+        "solution": "garantía",
+        "accepted": [
+          "garantía",
+          "garantia"
+        ],
+        "hint": "Feminine noun meaning legal protection for repair or replacement.",
+        "explanation": "<code>La garantía de tres años</code> is Spain's standard statutory warranty for new electronics."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Is this charger compatible with my phone?",
+        "solution": "¿Este cargador es compatible con mi móvil?",
+        "accepted": [
+          "¿Este cargador es compatible con mi móvil?",
+          "¿Es compatible este cargador con mi móvil?",
+          "¿Este cargador es compatible con mi teléfono?"
+        ],
+        "hint": "<code>cargador</code> + <code>es compatible con</code> + <code>mi móvil</code>.",
+        "explanation": "In Spain, a smartphone is naturally <code>el móvil</code>, paired with <code>compatible con</code>."
+      },
+      {
+        "prompt": "Does it come with a cable included?",
+        "solution": "¿Viene con cable incluido?",
+        "accepted": [
+          "¿Viene con cable incluido?",
+          "¿Viene con el cable incluido?",
+          "¿Trae cable incluido?"
+        ],
+        "hint": "Box-contents pattern: <code>¿Viene con … incluido?</code>",
+        "explanation": "This is the standard way to ask whether an accessory is included in the box."
+      },
+      {
+        "prompt": "These headphones weigh less and the battery lasts longer.",
+        "solution": "Estos auriculares pesan menos y la batería dura más.",
+        "accepted": [
+          "Estos auriculares pesan menos y la batería dura más.",
+          "Estos auriculares pesan menos y su batería dura más."
+        ],
+        "hint": "<code>auriculares</code> (pl.) → <code>pesan menos</code>; <code>la batería</code> → <code>dura más</code>.",
+        "explanation": "Compare specs directly with verbs: <code>pesar menos</code> and <code>durar más</code>."
+      },
+      {
+        "prompt": "Does this laptop have a three-year warranty?",
+        "solution": "¿Este portátil tiene garantía de tres años?",
+        "accepted": [
+          "¿Este portátil tiene garantía de tres años?",
+          "¿Tiene este portátil garantía de tres años?",
+          "¿Tiene garantía de tres años este portátil?"
+        ],
+        "hint": "<code>portátil</code> + <code>tiene garantía de tres años</code>.",
+        "explanation": "In Spain, a laptop is <code>el portátil</code> and warranty is <code>garantía de tres años</code>."
+      },
+      {
+        "prompt": "What is the difference between these two screens?",
+        "solution": "¿Qué diferencia hay entre estas dos pantallas?",
+        "accepted": [
+          "¿Qué diferencia hay entre estas dos pantallas?",
+          "¿Cuál es la diferencia entre estas dos pantallas?"
+        ],
+        "hint": "<code>¿Qué diferencia hay entre…?</code> + <code>estas dos pantallas</code>.",
+        "explanation": "<code>La pantalla</code> is feminine, so use <code>estas dos pantallas</code> in the plural."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Key Questions in a Tech Store",
+      "items": [
+        {
+          "term": "¿Es compatible con…?",
+          "meaning": "Is it compatible with…?"
+        },
+        {
+          "term": "¿Viene con cable incluido?",
+          "meaning": "Does it come with a cable included?"
+        },
+        {
+          "term": "¿Qué diferencia hay entre…?",
+          "meaning": "What's the difference between…?"
+        },
+        {
+          "term": "dura más · pesa menos",
+          "meaning": "lasts longer · weighs less"
+        },
+        {
+          "term": "garantía de tres años",
+          "meaning": "three-year warranty (standard in Spain)"
+        }
+      ]
+    },
+    {
+      "title": "Devices & Accessories (ES)",
+      "items": [
+        {
+          "term": "el cargador · el adaptador · el cable",
+          "meaning": "charger · adapter · cable"
+        },
+        {
+          "term": "los auriculares inalámbricos",
+          "meaning": "wireless headphones"
+        },
+        {
+          "term": "la pantalla · la batería",
+          "meaning": "screen · battery"
+        },
+        {
+          "term": "el móvil · el portátil",
+          "meaning": "smartphone · laptop"
+        },
+        {
+          "term": "comprarlo aparte",
+          "meaning": "to buy it separately"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which preposition completes «¿Este cargador es compatible ___ mi móvil?»?",
+      "options": [
+        "a",
+        "con",
+        "por",
+        "de"
+      ],
+      "answer": 1,
+      "why": "The adjective <code>compatible</code> always pairs with the preposition <code>con</code>."
+    },
+    {
+      "prompt": "How do you ask whether a cable is included inside the box?",
+      "options": [
+        "¿Viene con cable incluido?",
+        "¿Tiene cable pesado?",
+        "¿Es cable garantía?",
+        "¿Dura cable incluido?"
+      ],
+      "answer": 0,
+      "why": "The natural Spanish phrasing for box contents is <code>¿Viene con … incluido/a?</code>"
+    },
+    {
+      "prompt": "What does «Este modelo pesa menos y su batería dura más» mean?",
+      "options": [
+        "This model costs more and its screen is smaller.",
+        "This model weighs less and its battery lasts longer.",
+        "This model has no warranty and no cable.",
+        "This model is heavier than the previous one."
+      ],
+      "answer": 1,
+      "why": "<code>pesar menos</code> = weighs less; <code>durar más</code> = lasts longer."
+    },
+    {
+      "prompt": "How long is the standard legal warranty on new electronics in Spain?",
+      "options": [
+        "Six months",
+        "One year",
+        "Three years",
+        "Only thirty days"
+      ],
+      "answer": 2,
+      "why": "New electronic devices sold in Spain come with a <code>garantía legal de tres años</code>."
+    },
+    {
+      "prompt": "Which word is most commonly used for 'laptop' in Spain?",
+      "options": [
+        "la pantalla",
+        "el portátil",
+        "el enchufe",
+        "el tique"
+      ],
+      "answer": 1,
+      "why": "In Spain, a laptop is called <code>el portátil</code> (short for <code>ordenador portátil</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Madrid Mission: Choosing a Gadget at an Electronics Store",
+    "prompt": "<p>Imagine walking into an electronics store in Madrid to buy a new accessory or device (such as wireless headphones, a charger, or a laptop). Write a short dialogue with the sales advisor (6–8 lines):</p><ol><li>Ask about compatibility with your device (<code>¿Es compatible con…?</code>) and box contents (<code>¿Viene con cable incluido?</code>).</li><li>Compare two models using at least two specs (<code>dura más, pesa menos, mejor pantalla</code>).</li><li>Confirm the <code>garantía de tres años</code> and state which option you're taking.</li></ol>",
+    "criteria": [
+      "Correctly uses «¿Es compatible con…?» and «¿Viene con … incluido/a?».",
+      "Includes at least two model comparisons (dura más, pesa menos, más rápido, etc.).",
+      "Naturally incorporates at least five lesson terms (cargador, adaptador, auriculares, pantalla, batería, garantía, portátil)."
+    ]
+  }
+}

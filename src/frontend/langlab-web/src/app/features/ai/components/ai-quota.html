@@ -1,9 +1,26 @@
 @if (quota(); as q) {
   <span
-    class="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-[11px] font-semibold text-[var(--color-text-secondary)]"
+    class="hidden xl:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold"
+    [class.border-[var(--color-danger)]/50]="isExhausted()"
+    [class.bg-[var(--color-danger-soft)]]="isExhausted()"
+    [class.text-[var(--color-danger)]]="isExhausted()"
+    [class.border-[var(--color-accent-warm)]/50]="!isExhausted() && isUnavailable()"
+    [class.bg-[var(--color-accent-warm-soft)]]="!isExhausted() && isUnavailable()"
+    [class.text-[var(--color-accent-warm-text)]]="!isExhausted() && isUnavailable()"
+    [class.border-[var(--color-border)]]="!isExhausted() && !isUnavailable()"
+    [class.bg-[var(--color-surface-subtle)]]="!isExhausted() && !isUnavailable()"
+    [class.text-[var(--color-text-secondary)]]="!isExhausted() && !isUnavailable()"
     [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString(formatLocale())"
   >
-    <ll-icon name="shield" [size]="13" class="text-[var(--color-primary-on-soft)]" />
-    <span>@if (q.euDataResidencyEnforced) { EU · }{{ compactRemainingTokens() }}</span>
+    <ll-icon
+      [name]="isExhausted() || isUnavailable() ? 'alert-triangle' : 'shield'"
+      [size]="13"
+      [class]="isExhausted() || isUnavailable() ? '' : 'text-[var(--color-primary-on-soft)]'"
+    />
+    @if (isUnavailable()) {
+      <span>{{ 'ai.unavailableShort' | t }}</span>
+    } @else {
+      <span>@if (q.euDataResidencyEnforced) { EU · }{{ compactRemainingTokens() }} tok</span>
+    }
   </span>
 }

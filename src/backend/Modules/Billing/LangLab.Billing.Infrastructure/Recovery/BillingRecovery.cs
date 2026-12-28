@@ -48,7 +48,7 @@ public sealed class BillingRecovery(BillingDbContext billing, TimeProvider time)
 
         // Only Billing writes. Its normal outbox, Inbox and entitlement invalidation complete the repair.
         var messageId = HashingHelpers.StableId($"billing:recovery:{confirmation}");
-        var store = new EfBillingRepository(billing);
+        var store = new BillingRepository(billing);
         await store.StagePlanChangeAsync(active[0].Id, messageId, now, ct);
         return await store.TrySaveSettlementAsync(ct)
             ? new(RecoveryStatus.PendingDelivery, new { MessageId = messageId, Plan = plan })

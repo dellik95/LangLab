@@ -51,6 +51,7 @@ const TONE_ACCENT_BAR: Readonly<Record<StatTone, string>> = {
         <div class="text-[11px] sm:text-xs font-semibold text-[var(--color-text-secondary)] mt-0.5 leading-snug line-clamp-2">
           {{ label() }}
         </div>
+        <ng-content select="[statFooter]" />
       </div>
     </div>
   `,

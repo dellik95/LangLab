@@ -1,0 +1,602 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Compare Spain's sunny South (Andalusia: <code>salmorejo</code>, <code>pescaíto frito</code>, <code>aceite de oliva virgen extra</code>) with the lush North (Galicia & Asturias: <code>pulpo a la gallega</code>, <code>empanada</code>, <code>fabada</code>, <code>sidra</code>).",
+    "Build accurate Spanish comparatives (<code>más … que</code>, <code>menos … que</code>, <code>tan … como</code>, <code>mejor / peor</code>) when talking about regional food.",
+    "Express genuine enthusiasm using absolute superlatives in <code>-ísimo / -ísima</code>: <code>riquísimo</code>, <code>fresquísimo</code>, <code>buenísimo</code>.",
+    "Share personal culinary preferences on a north-to-south Spanish food road trip."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Comparing Flavours & Raving About Food: 'más sabroso que' & 'riquísimo'",
+      "notes": [
+        "To compare sunny Andalusian dishes with hearty northern specialties from Galicia and Asturias, Spanish gives you three clean formulas: <strong>más + adjective + que</strong> ('more … than'), <strong>menos + adjective + que</strong> ('less … than'), and <strong>tan + adjective + como</strong> ('as … as').",
+        "Watch two essential irregulars: instead of <em>más bueno</em>, use <strong>mejor que</strong> ('better than'), and instead of <em>más malo</em>, use <strong>peor que</strong> ('worse than').",
+        "To sound truly expressive at a Spanish table ('absolutely delicious!', 'super fresh!'), add <strong>-ísimo / -ísima / -ísimos / -ísimas</strong> to the adjective stem. Watch the spelling tweak before <code>i</code>: <code>rico → riquísimo</code> (c → qu), <code>fresco → fresquísimo</code> (c → qu), <code>sabroso → sabrosísimo</code>, <code>bueno → buenísimo</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Grammar Pattern (ES)",
+            "Meaning (EN)",
+            "Key Detail",
+            "Food Example (ES)"
+          ],
+          "rows": [
+            [
+              "más + adj. + que",
+              "more … than",
+              "Adjective agrees in gender & number",
+              "El salmorejo es más espeso que el gazpacho."
+            ],
+            [
+              "menos + adj. + que",
+              "less … than",
+              "Polite way to contrast dishes",
+              "El pescaíto frito es menos pesado que la fabada."
+            ],
+            [
+              "tan + adj. + como",
+              "as … as",
+              "Always use 'tan' before an adjective",
+              "La empanada gallega es tan sabrosa como el pulpo."
+            ],
+            [
+              "mejor que / peor que",
+              "better than / worse than",
+              "Never put 'más' before mejor/peor",
+              "Este aceite de oliva es mejor que el del súper."
+            ],
+            [
+              "stem + -ísimo / -ísima",
+              "extremely / super …",
+              "c → qu (rico → riquísimo)",
+              "¡El pulpo a la gallega está riquísimo!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El salmorejo cordobés es más cremoso y más espeso que el gazpacho.",
+          "Córdoba's salmorejo is creamier and thicker than gazpacho.",
+          "",
+          "/el salmoˈɾexo koɾðoˈβes ez ˈmas kɾeˈmoso i ˈmas esˈpeso ke el ɣaθˈpatʃo/"
+        ],
+        [
+          "La fabada asturiana es más contundente que el pescaíto frito de Cádiz.",
+          "Asturian fabada is heartier than Cádiz's fried fish.",
+          "",
+          "/la faˈβaða astuˈɾjana ez ˈmas kontunˈdente ke el peskaˈito ˈfɾito ðe ˈkaðið/"
+        ],
+        [
+          "En Galicia el marisco está fresquísimo y la empanada de atún está riquísima.",
+          "In Galicia the seafood is ultra-fresh and the tuna empanada is unbelievably delicious.",
+          "",
+          "/eŋ ɡaˈliθja el maˈɾisko esˈta fɾesˈkisimo i la empaˈnaða ðe aˈtun esˈta riˈkisima/"
+        ],
+        [
+          "La cocina del norte es tan variada como la cocina del sur.",
+          "Northern Spanish cuisine is just as varied as southern cuisine.",
+          "",
+          "/la koˈθina ðel ˈnoɾte es tam baˈɾjaða ˈkomo la koˈθina ðel ˈsuɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spelling Watch: 'rico → riquísimo', 'fresco → fresquísimo'",
+        "body": "In Spanish, the hard <code>/k/</code> sound before <code>i</code> is always written <code>qu</code>. That is why <code>rico</code> (tasty) becomes <code>riquísimo / riquísima</code> and <code>fresco</code> (fresh) becomes <code>fresquísimo / fresquísima</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "From southern pescaíto frito in Cádiz to northern pulpo a la gallega.",
+        "altText": "Illustration of a Spanish tapas bar showcasing regional dishes"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Culinary Road Trip: Sunny Andalusia vs. Green Galicia & Asturias",
+      "notes": [
+        "Spain packs a whole continent of flavours into one country. Compare sun-drenched <strong>Andalusia</strong> in the south with misty, Atlantic <strong>Galicia and Asturias</strong> in the north, and you immediately see how climate shapes the table.",
+        "<strong>The South (Andalusia — Cádiz, Córdoba, Seville):</strong> when temperatures climb, locals turn to chilled <code>salmorejo</code> — a velvety tomato, bread, and garlic cream finished with <code>aceite de oliva virgen extra</code>, diced jamón, and hard-boiled egg. Along the Cádiz coast, evening belongs to <code>pescaíto frito</code>: crisp bite-sized fish and baby squid served piping hot in a paper cone (<code>cartucho</code>).",
+        "<strong>The North (Galicia & Asturias):</strong> cool ocean breezes call for deeper, comforting flavours. Galicia is famed for tender <code>pulpo a la gallega</code> (octopus on a wooden plate with olive oil, coarse sea salt, and paprika, <code>pimentón</code>) and golden baked <code>empanada gallega</code> filled with tuna or mussels.",
+        "Next door in Asturias, winter tables centre on <code>fabada asturiana</code> — a rich white-bean (<code>fabes</code>) and smoked-meat stew — paired with tangy <code>sidra natural</code> poured dramatically from arm's length overhead (<code>escanciar la sidra</code>) to aerate every glass."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish Region",
+            "Iconic Dishes & Products",
+            "Flavour Profile"
+          ],
+          "rows": [
+            [
+              "Andalusia (South)",
+              "salmorejo, pescaíto frito, aceite de oliva virgen extra",
+              "Bright, crisp, lighter, built for sunshine"
+            ],
+            [
+              "Galicia (Northwest)",
+              "pulpo a la gallega, empanada gallega, Atlantic shellfish",
+              "Delicate ocean flavours, smoky paprika, savoury pastry"
+            ],
+            [
+              "Asturias (North)",
+              "fabada asturiana, Cabrales cheese, sidra natural",
+              "Hearty (contundente), warming, mountain-meets-coast"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El aceite de oliva virgen extra de Andalucía es el alma del salmorejo.",
+          "Andalusian extra-virgin olive oil is the soul of salmorejo.",
+          "",
+          "/el aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa ðe andaluˈθia ez el ˈalma ðel salmoˈɾexo/"
+        ],
+        [
+          "En Cádiz pedimos un cartucho de pescaíto frito recién hecho y muy crujiente.",
+          "In Cádiz we ordered a paper cone of freshly fried, super crispy fish.",
+          "",
+          "/eŋ ˈkaðið peˈðimos uŋ kaɾˈtutʃo ðe peskaˈito ˈfɾito reˈθjen ˈetʃo i muj kɾuˈxjente/"
+        ],
+        [
+          "En Asturias la sidra natural se sirve fresquita y se bebe de un trago.",
+          "In Asturias natural cider is served chilled and drunk in one gulp.",
+          "",
+          "/en astuˈɾjas la ˈsiðɾa natuˈɾal se ˈsiɾβe fɾesˈkita i se ˈβeβe ðe un ˈtɾaɣo/"
+        ],
+        [
+          "La empanada gallega es más ligera que la fabada, ideal para una excursión.",
+          "Galician empanada is lighter than fabada — ideal for a day trip.",
+          "",
+          "/la empaˈnaða ɣaˈʎeɣa ez ˈmas liˈxeɾa ke la faˈβaða | iðeˈal ˈpaɾa ˈuna ekskuɾˈsjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why 'pescaíto' Instead of 'pescadito'?",
+        "body": "In Andalusian Spanish, a soft <code>-d-</code> between vowels is commonly dropped in everyday speech. That regional pronunciation became so beloved that <code>pescaíto frito</code> is now the official menu name across Spain!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Tastes of the South & North",
+      "notes": [
+        "These 12 dishes and descriptive adjectives let you navigate menus from Cádiz to Santiago de Compostela and Oviedo.",
+        "Pay attention to stress in <code>pescaíto</code>, <code>riquísimo</code>, and <code>crujiente</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el salmorejo",
+              "salmorejo (thick chilled tomato soup)",
+              "noun (m.)",
+              "/el salmoˈɾexo/",
+              "El salmorejo lleva huevo duro y jamón."
+            ],
+            [
+              "el pescaíto frito",
+              "crispy fried small fish",
+              "noun (m.)",
+              "/el peskaˈito ˈfɾito/",
+              "En Cádiz el pescaíto frito está espectacular."
+            ],
+            [
+              "el aceite de oliva virgen extra",
+              "extra-virgin olive oil",
+              "noun (m.)",
+              "/el aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa/",
+              "España produce un aceite de oliva virgen extra excelente."
+            ],
+            [
+              "el pulpo a la gallega",
+              "Galician-style octopus with paprika",
+              "noun (m.)",
+              "/el ˈpulpo a la ɣaˈʎeɣa/",
+              "El pulpo a la gallega lleva pimentón y sal gruesa."
+            ],
+            [
+              "la empanada",
+              "savoury baked pie (empanada)",
+              "noun (f.)",
+              "/la empaˈnaða/",
+              "Hemos comprado una empanada de atún y pimiento."
+            ],
+            [
+              "la fabada",
+              "Asturian white-bean & smoked-meat stew",
+              "noun (f.)",
+              "/la faˈβaða/",
+              "En invierno apetece mucho una buena fabada."
+            ],
+            [
+              "la sidra",
+              "cider",
+              "noun (f.)",
+              "/la ˈsiðɾa/",
+              "La sidra asturiana es más seca que la dulce."
+            ],
+            [
+              "sabroso / sabrosa",
+              "flavourful, tasty",
+              "adj.",
+              "/saˈβɾoso/",
+              "Este caldo está más sabroso que el de ayer."
+            ],
+            [
+              "riquísimo / riquísima",
+              "absolutely delicious",
+              "adj. (-ísimo)",
+              "/riˈkisimo/",
+              "¡Prueba este salmorejo, está riquísimo!"
+            ],
+            [
+              "crujiente",
+              "crispy, crunchy",
+              "adj.",
+              "/kɾuˈxjente/",
+              "El pescaíto frito queda muy crujiente por fuera."
+            ],
+            [
+              "contundente",
+              "hearty, filling",
+              "adj.",
+              "/kontunˈdente/",
+              "La fabada es un plato muy contundente."
+            ],
+            [
+              "ligero / ligera",
+              "light (not heavy)",
+              "adj.",
+              "/liˈxeɾo/",
+              "En verano prefiero cenas más ligeras."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El pulpo a la gallega está tiernísimo y tiene un toque de pimentón picante.",
+          "The Galician octopus is ultra-tender and has a hint of spicy paprika.",
+          "",
+          "/el ˈpulpo a la ɣaˈʎeɣa esˈta tjeɾˈnisimo i ˈtjene un ˈtoke ðe pimenˈtom piˈkante/"
+        ],
+        [
+          "Para mí el salmorejo es mejor que el gazpacho porque es más cremoso.",
+          "For me salmorejo is better than gazpacho because it's creamier.",
+          "",
+          "/ˈpaɾa ˈmi el salmoˈɾexo ez meˈxoɾ ke el ɣaθˈpatʃo ˈpoɾke ez ˈmas kɾeˈmoso/"
+        ],
+        [
+          "¿Te gusta más la comida ligera del sur o los platos contundentes del norte?",
+          "Do you prefer the lighter food of the south or the hearty dishes of the north?",
+          "",
+          "/te ˈɣusta ˈmaz la koˈmiða liˈxeɾa ðel ˈsuɾ o los ˈplatos kontunˈdentes ðel ˈnoɾte/"
+        ],
+        [
+          "Este aceite de oliva virgen extra es tan aromático como el del mercado local.",
+          "This extra-virgin olive oil is just as aromatic as the one from the local market.",
+          "",
+          "/ˈeste aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa es tan aɾoˈmatiko ˈkomo el ðel meɾˈkaðo loˈkal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Handy Contrast: 'ligero' vs. 'contundente'",
+        "body": "For light, refreshing food (<code>salmorejo</code>, salads), use <code>ligero/a</code>. For rich, stick-to-your-ribs comfort food (<code>fabada</code>, <code>cocido</code>), the go-to Spanish word is <code>contundente</code> (or <code>pesado/a</code> if it feels too heavy)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: South Meets North on a Terrace in Cádiz",
+      "notes": [
+        "Marta (from Asturias) is visiting her friend Javi in Cádiz. Over a plate of fried fish, they playfully compare their home cuisines."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javi",
+          "target": "¡Bienvenida a Cádiz, Marta! Prueba este pescaíto frito recién salido de la cocina.",
+          "translation": "Welcome to Cádiz, Marta! Try this fried fish straight out of the kitchen.",
+          "note": "<code>recién salido</code> means 'freshly out / just cooked'."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Mmm, está crujiente y riquísimo! Y este salmorejo con aceite de oliva virgen extra está buenísimo también.",
+          "translation": "Mmm, it's crispy and absolutely delicious! And this salmorejo with extra-virgin olive oil is wonderful too.",
+          "note": "Superlatives <code>riquísimo</code> and <code>buenísimo</code> paired with <code>estar</code> for taste."
+        },
+        {
+          "speaker": "Javi",
+          "target": "¿Ves? En verano la cocina andaluza es más ligera y más fresca que la del norte.",
+          "translation": "See? In summer Andalusian cuisine is lighter and fresher than northern cooking.",
+          "note": "Comparative structure: <code>más ligera y más fresca que…</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Eso es verdad, la fabada asturiana es mucho más contundente que el pescaíto frito, pero en enero no hay nada mejor.",
+          "translation": "That's true, Asturian fabada is much heartier than fried fish, but in January nothing beats it.",
+          "note": "<code>mucho más … que</code> (intensified comparative) + <code>mejor</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Totalmente! El otoño pasado estuve en Galicia y probé un pulpo a la gallega tiernísimo y una empanada de zamburiñas.",
+          "translation": "Totally! Last autumn I was in Galicia and tried an ultra-tender Galician octopus and a scallop empanada.",
+          "note": "<code>tiernísimo</code> (from <code>tierno</code>, tender)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "En Galicia el marisco es tan sabroso como el pescado de aquí. Eso sí, ¡echo de menos una botella de sidra bien fría!",
+          "translation": "In Galicia the shellfish is just as tasty as the fish here. Still, I do miss a nice cold bottle of cider!",
+          "note": "Equality comparison <code>tan sabroso como</code> + <code>echar de menos</code> ('to miss')."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Trato hecho: hoy cenamos en la playa de Cádiz y en diciembre voy a Oviedo contigo a comer fabada y beber sidra.",
+          "translation": "Deal: tonight we eat by the beach in Cádiz, and in December I'm going to Oviedo with you for fabada and cider.",
+          "note": "<code>¡Trato hecho!</code> means 'It's a deal!'."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Cádiz Freidurías & Asturian Sidrerías",
+        "body": "In Andalusia, locals buy fried fish by weight from dedicated <code>freidurías</code>, wrapped in paper cones to eat along the seafront. In Asturias, traditional <code>sidrerías</code> have tiled troughs or sawdust floors because servers pour <code>sidra</code> from high overhead to aerate each quick sip!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el salmorejo",
+      "el pescaíto frito",
+      "el aceite de oliva virgen extra",
+      "el pulpo a la gallega",
+      "la empanada",
+      "la fabada",
+      "la sidra",
+      "sabroso",
+      "riquísimo",
+      "crujiente",
+      "contundente",
+      "ligero"
+    ],
+    "gaps": [
+      {
+        "prompt": "El salmorejo es ___ espeso que el gazpacho porque lleva más pan y aceite. (more)",
+        "solution": "más",
+        "accepted": [
+          "más"
+        ],
+        "hint": "Superiority comparative: <code>___ + adjective + que</code> (remember the accent!).",
+        "explanation": "'Thicker than' uses the structure <code>más + adjective + que</code>."
+      },
+      {
+        "prompt": "¡Prueba este pulpo a la gallega! Está ___ con el pimentón y el aceite. (rico + -ísimo)",
+        "solution": "riquísimo",
+        "accepted": [
+          "riquísimo"
+        ],
+        "hint": "<code>rico</code> + <code>-ísimo</code>: remember the spelling change <code>c → qu</code> and accent on <code>í</code>.",
+        "explanation": "Before <code>-ísimo</code>, <code>c</code> in <code>rico</code> changes to <code>qu</code>: <code>riquísimo</code>."
+      },
+      {
+        "prompt": "La cocina de Galicia es ___ variada como la cocina de Andalucía. (as)",
+        "solution": "tan",
+        "accepted": [
+          "tan"
+        ],
+        "hint": "Equality comparison before an adjective: <code>___ + adjective + como</code>.",
+        "explanation": "With an adjective (<code>variada</code>), equality always uses <code>tan … como</code>."
+      },
+      {
+        "prompt": "En Cádiz el pescado recién frito es ___ que el congelado. (better — irregular comparative of bueno)",
+        "solution": "mejor",
+        "accepted": [
+          "mejor"
+        ],
+        "hint": "Irregular comparative of <code>bueno</code> (never use <code>más</code>!).",
+        "explanation": "The comparative of <code>bueno</code> is <code>mejor</code> (<code>mejor que</code>)."
+      },
+      {
+        "prompt": "En Asturias la ___ es un plato de alubias blancas muy contundente que se acompaña con sidra.",
+        "solution": "fabada",
+        "accepted": [
+          "fabada",
+          "fabada asturiana"
+        ],
+        "hint": "Asturias's famous white-bean stew.",
+        "explanation": "The iconic Asturian pairing is <code>la fabada</code> and <code>la sidra</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "This salmorejo is tastier than gazpacho.",
+        "solution": "Este salmorejo es más sabroso que el gazpacho.",
+        "accepted": [
+          "Este salmorejo es más sabroso que el gazpacho.",
+          "Este salmorejo está más sabroso que el gazpacho.",
+          "Este salmorejo está más rico que el gazpacho."
+        ],
+        "hint": "<code>Este salmorejo</code> + <code>es / está más sabroso que</code> + <code>el gazpacho</code>.",
+        "explanation": "<code>más sabroso que</code> cleanly expresses 'tastier / more flavourful than'."
+      },
+      {
+        "prompt": "The Galician octopus is absolutely delicious!",
+        "solution": "¡El pulpo a la gallega está riquísimo!",
+        "accepted": [
+          "¡El pulpo a la gallega está riquísimo!",
+          "El pulpo a la gallega está riquísimo.",
+          "¡El pulpo a la gallega está buenísimo!"
+        ],
+        "hint": "Use <code>estar</code> + <code>riquísimo</code> when raving about how a dish tastes.",
+        "explanation": "<code>Estar riquísimo</code> is the most natural Spanish compliment for delicious food."
+      },
+      {
+        "prompt": "Fried fish in Cádiz is lighter than Asturian fabada.",
+        "solution": "El pescaíto frito en Cádiz es más ligero que la fabada asturiana.",
+        "accepted": [
+          "El pescaíto frito en Cádiz es más ligero que la fabada asturiana.",
+          "El pescaíto frito de Cádiz es más ligero que la fabada asturiana."
+        ],
+        "hint": "<code>El pescaíto frito</code> + <code>es más ligero que</code> + <code>la fabada asturiana</code>.",
+        "explanation": "<code>ligero</code> ('light') agrees in masculine singular with <code>el pescaíto frito</code>."
+      },
+      {
+        "prompt": "Galician empanada is just as tasty as octopus.",
+        "solution": "La empanada gallega es tan sabrosa como el pulpo.",
+        "accepted": [
+          "La empanada gallega es tan sabrosa como el pulpo.",
+          "La empanada gallega está tan rica como el pulpo.",
+          "La empanada gallega es tan rica como el pulpo."
+        ],
+        "hint": "<code>La empanada gallega</code> (f.) + <code>es tan sabrosa como</code> + <code>el pulpo</code>.",
+        "explanation": "The adjective <code>sabrosa</code> agrees with feminine <code>la empanada</code>."
+      },
+      {
+        "prompt": "This extra-virgin olive oil is better than the other one.",
+        "solution": "Este aceite de oliva virgen extra es mejor que el otro.",
+        "accepted": [
+          "Este aceite de oliva virgen extra es mejor que el otro.",
+          "Este aceite de oliva virgen extra es mejor que la otra."
+        ],
+        "hint": "<code>Este aceite de oliva virgen extra</code> (m.) + <code>es mejor que el otro</code>.",
+        "explanation": "<code>El aceite</code> is masculine, and 'better than' is always <code>mejor que</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "South vs. North: Signature Dishes",
+      "items": [
+        {
+          "term": "el salmorejo / el pescaíto frito",
+          "meaning": "chilled tomato cream soup / crispy fried small fish (Andalusia)"
+        },
+        {
+          "term": "el aceite de oliva virgen extra",
+          "meaning": "extra-virgin olive oil"
+        },
+        {
+          "term": "el pulpo a la gallega / la empanada",
+          "meaning": "octopus with paprika / savoury baked pie (Galicia)"
+        },
+        {
+          "term": "la fabada / la sidra",
+          "meaning": "hearty white-bean stew / natural cider (Asturias)"
+        }
+      ]
+    },
+    {
+      "title": "Comparatives & '-ísimo' Superlatives",
+      "items": [
+        {
+          "term": "más sabroso que / menos pesado que",
+          "meaning": "tastier than / less heavy than"
+        },
+        {
+          "term": "tan fresco como",
+          "meaning": "as fresh as"
+        },
+        {
+          "term": "mejor que / peor que",
+          "meaning": "better than / worse than"
+        },
+        {
+          "term": "riquísimo / fresquísimo / buenísimo",
+          "meaning": "super delicious / ultra-fresh / wonderful"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the correct absolute superlative of 'rico' in the feminine singular (for 'la empanada')?",
+      "options": [
+        "ricísima",
+        "riquísima",
+        "más riquísima",
+        "riquísimo"
+      ],
+      "answer": 1,
+      "why": "Before <code>i</code>, <code>c</code> changes to <code>qu</code>, and the ending agrees with feminine <code>la empanada</code>: <code>riquísima</code>."
+    },
+    {
+      "prompt": "Which sentence is grammatically CORRECT for saying 'better than'?",
+      "options": [
+        "Este aceite es más mejor que el otro.",
+        "Este aceite es mejor como el otro.",
+        "Este aceite es mejor que el otro.",
+        "Este aceite es tan mejor que el otro."
+      ],
+      "answer": 2,
+      "why": "<code>Mejor</code> is already a comparative, so never place <code>más</code> before it, and pair it with <code>que</code>."
+    },
+    {
+      "prompt": "Which dish comes from Andalusia in southern Spain?",
+      "options": [
+        "La fabada asturiana",
+        "El pulpo a la gallega",
+        "El salmorejo",
+        "La empanada gallega"
+      ],
+      "answer": 2,
+      "why": "<code>El salmorejo</code> is Córdoba's famous chilled tomato soup from Andalusia, alongside Cádiz's <code>pescaíto frito</code>."
+    },
+    {
+      "prompt": "Choose the correct equality comparison: 'Shellfish is as fresh as fish.'",
+      "options": [
+        "El marisco es más fresco como el pescado.",
+        "El marisco es tan fresco que el pescado.",
+        "El marisco es tan fresco como el pescado.",
+        "El marisco es tanto fresco como el pescado."
+      ],
+      "answer": 2,
+      "why": "With an adjective (<code>fresco</code>), equality always follows <code>tan + adjective + como</code>."
+    },
+    {
+      "prompt": "Which adjective best describes Asturian 'fabada' compared with a salad or 'salmorejo'?",
+      "options": [
+        "Más contundente",
+        "Más crujiente",
+        "Más dulce",
+        "Más fría"
+      ],
+      "answer": 0,
+      "why": "<code>Contundente</code> means 'hearty / filling' — the ideal adjective for a rich bean-and-meat stew like fabada."
+    }
+  ],
+  "mission": {
+    "title": "Food Blog Post: South vs. North Spain Taste-Off",
+    "prompt": "<p>Imagine returning from a culinary road trip linking Cádiz with Galicia and Asturias. Write a short Spanish blog post (6–8 sentences) comparing what you tasted:</p><ol><li><strong>Feature both regions:</strong> mention at least two southern items (<code>salmorejo</code>, <code>pescaíto frito</code>, <code>aceite de oliva virgen extra</code>) and two northern ones (<code>pulpo a la gallega</code>, <code>empanada</code>, <code>fabada</code>, <code>sidra</code>).</li><li><strong>Compare them clearly:</strong> use <code>más … que</code>, <code>tan … como</code>, and <code>mejor que</code>.</li><li><strong>Rave naturally:</strong> include at least two <code>-ísimo / -ísima</code> superlatives (e.g., <code>riquísimo</code>, <code>fresquísimo</code>, <code>tiernísimo</code>).</li></ol>",
+    "criteria": [
+      "Compared specific Andalusian and Galician/Asturian dishes using accurate regional vocabulary.",
+      "Correctly used at least three different comparative patterns ('más … que', 'tan … como', 'mejor que').",
+      "Accurately formed at least two '-ísimo / -ísima' superlatives with proper gender agreement and spelling."
+    ]
+  }
+}

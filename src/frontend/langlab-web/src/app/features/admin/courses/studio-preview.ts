@@ -1,9 +1,7 @@
 import { BlueprintLessonDto, BlueprintModuleDto } from './course-studio-api.service';
-import { Component, computed, inject, signal, output } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { parseHandbookJson } from '../../../shared/ui/lesson-handbook/handbook.models';
 import { UiBadge, UiButton, UiCard, UiIcon, UiInput } from '../../../shared/ui';
-import { UiLessonHandbook } from '../../../shared/ui/lesson-handbook/ui-lesson-handbook';
 import { LessonBlockEditorComponent } from './lesson-block-editor/lesson-block-editor';
 import { StudioGeneration } from './studio-generation';
 
@@ -15,7 +13,6 @@ import { StudioGeneration } from './studio-generation';
     UiInput,
     UiIcon,
     UiButton,
-    UiLessonHandbook,
     LessonBlockEditorComponent,
     TranslatePipe,
   ],
@@ -27,16 +24,12 @@ export class StudioPreview {
   readonly retry = output<{ module: number; lesson: number }>();
   protected readonly selectedModuleIdx = signal(0);
   protected readonly selectedLessonIdx = signal(0);
-  protected readonly lessonPaneMode = signal<'preview' | 'edit'>('preview');
 
   protected readonly activeModule = computed<BlueprintModuleDto | null>(
     () => this.blueprint()?.modules[this.selectedModuleIdx()] ?? null,
   );
   protected readonly activeLesson = computed<BlueprintLessonDto | null>(
     () => this.activeModule()?.lessons[this.selectedLessonIdx()] ?? null,
-  );
-  protected readonly activeHandbook = computed(() =>
-    parseHandbookJson(this.activeLesson()?.contentJson ?? null),
   );
 
   protected selectLesson(mIdx: number, lIdx: number): void {

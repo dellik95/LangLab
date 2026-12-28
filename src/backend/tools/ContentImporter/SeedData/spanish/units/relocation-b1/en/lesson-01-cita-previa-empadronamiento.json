@@ -1,0 +1,665 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Navigate Spanish municipal bureaucracy with confidence: book a <code>cita previa</code>, complete your <code>empadronamiento</code> at the <code>ayuntamiento</code>, and request a <code>volante</code> or <code>certificado de empadronamiento</code>.",
+    "Use formal <code>usted</code> at a public counter (<code>ventanilla</code>) and frame polite requests with <code>necesito que me + Subjuntivo</code>, <code>querría que me + Subjuntivo</code>, and <code>¿podría + infinitivo?</code>.",
+    "Form and apply the <code>Presente de Subjuntivo</code> accurately after verbs of need and formal request (<code>necesitar que, pedir que, rogar que, solicitar que</code>) whenever the subject changes.",
+    "Fill out an official <code>formulario</code>, verify your document checklist (<code>original y copia</code>), and ask clarifying questions to municipal staff in Madrid."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite Requests at Public Offices: usted + necesito que me + Presente de Subjuntivo",
+      "notes": [
+        "Inside Spanish government offices (<code>ayuntamiento</code>, <code>oficina de atención al ciudadano</code>, <code>registro civil</code>), the formal standard is <code>usted</code> (3rd-person singular verb) or the institutional plural <code>ustedes / ellos</code> when addressing the office as a whole.",
+        "Whenever a sentence has <mark>two different subjects</mark>—you need someone else or an office to perform an action (<code>yo necesito que usted / ellos…</code>)—the verb after <code>que</code> MUST be in the <code>Presente de Subjuntivo</code>! When the subject stays the same (<code>yo necesito rellenar el formulario</code>), use a plain infinitive with no <code>que</code>.",
+        "Remember the core formula for the <code>Presente de Subjuntivo</code>: take the <code>yo</code> present-indicative stem and flip the vowel—<code>-ar</code> verbs take <code>-e, -es, -e, -emos, -éis, -en</code> (<code>sellar → selle / sellen</code>, <code>entregar → entregue / entreguen</code>), while <code>-er / -ir</code> verbs take <code>-a, -as, -a, -amos, -áis, -an</code> (<code>emitir → emita / emitan</code>, <code>corregir → corrija / corrijan</code>).",
+        "To sound truly natural and courteous at CEFR B1, combine <code>usted</code> with conditional softeners: <code>¿Podría indicarme…?</code>, <code>Querría que me revisara este formulario</code>, <code>Le agradecería que me diera un justificante</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure / Verb",
+            "When to Use It",
+            "Example with usted / ellos (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "necesitar + infinitivo",
+              "Same subject (I need to do it myself)",
+              "Necesito rellenar este formulario hoy.",
+              "I need to fill out this form today."
+            ],
+            [
+              "necesitar que + Subjuntivo",
+              "Different subjects (asking staff / the office)",
+              "Necesito que me sellen este documento.",
+              "I need you (the office) to stamp this document for me."
+            ],
+            [
+              "pedir que + Subjuntivo",
+              "Formal request to issue a document",
+              "Le pido que me emita un volante de empadronamiento.",
+              "I kindly ask you to issue me a registration certificate."
+            ],
+            [
+              "querría que + Subjuntivo",
+              "Extra-polite softened request (B1)",
+              "Querría que me confirmara si falta alguna copia.",
+              "I would like you to confirm whether any copy is missing."
+            ],
+            [
+              "¿podría + infinitivo?",
+              "Polite counter question / request",
+              "¿Podría indicarme en qué ventanilla se presenta el padrón?",
+              "Could you tell me which counter handles the padrón?"
+            ],
+            [
+              "sellar / entregar / emitir / corregir",
+              "Top 4 bureaucratic verbs in Subjuntivo (usted / ellos)",
+              "selle(n) · entregue(n) · emita(n) · corrija(n)",
+              "stamp · hand over · issue · correct"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, tengo cita previa a las diez y necesito que me sellen este justificante.",
+          "Good morning, I have an appointment at ten and I need this receipt stamped.",
+          "",
+          "/ˈbwenos ˈðias ˈteŋɡo ˈθita ˈpɾeβja a las ˈdjeθ i neθeˈsito ke me ˈseʎen ˈeste xustifiˈkante/"
+        ],
+        [
+          "¿Podría decirme si hace falta pedir cita previa para renovar el padrón municipal?",
+          "Could you tell me if an appointment is required to renew the municipal registration?",
+          "",
+          "/poˈðɾia ðeˈθiɾme si ˈaθe ˈfalta peˈðiɾ ˈθita ˈpɾeβja ˈpaɾa renoˈβaɾ el paˈðɾon muniθiˈpal/"
+        ],
+        [
+          "Necesito que me entreguen un volante de empadronamiento actualizado para el banco.",
+          "I need an up-to-date proof of address issued for the bank.",
+          "",
+          "/neθeˈsito ke me enˈtɾeɣen um boˈlante ðe empaðɾonaˈmjento aktwaliˈθaðo ˈpaɾa el ˈbaŋko/"
+        ],
+        [
+          "Le agradecería que me revisara el formulario antes de registrarlo en la ventanilla.",
+          "I would appreciate it if you could check my form before filing it at the counter.",
+          "",
+          "/le aɣɾaðeθeˈɾia ke me reβiˈsaɾa el foɾmuˈlaɾjo ˈantes ðe rexistˈɾaɾlo en la βentaˈniʎa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for Spelling Changes in the Subjunctive!",
+        "body": "Verbs ending in <code>-car, -gar, -zar</code> and <code>-ger/-gir</code> adjust their spelling before <code>e/a</code> to preserve pronunciation: <code>entregar → entregue(n)</code>, <code>justificar → justifique(n)</code>, <code>actualizar → actualice(n)</code>, <code>corregir → corrija(n)</code>. Also keep your <code>usted</code> pronouns consistent (<code>le pido</code>, <code>su firma</code>, <code>usted tiene</code>) without accidentally slipping into <code>tú</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Madrid municipal district office: handling cita previa and empadronamiento.",
+        "altText": "Illustration for Spanish bureaucracy and empadronamiento in Madrid"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How cita previa and empadronamiento Work in Spain",
+      "notes": [
+        "<code>El empadronamiento</code> (registering your address on the local <code>padrón municipal</code>) is the single most essential administrative step after moving to Spain. Without it, you cannot get a public health card, enroll children in school, or complete several immigration procedures.",
+        "In major cities like Madrid, visits to the <code>Ayuntamiento</code> (via Madrid's network of <code>Oficinas de Atención a la Ciudadanía — Línea Madrid</code>) almost always require a prior appointment—<code>cita previa</code>—booked online or by calling 010.",
+        "Know the difference between the two documents: a <code>volante de empadronamiento</code> is a quick informational printout (often issued on the spot or online, sufficient for health centers, libraries, and schools), whereas a <code>certificado de empadronamiento</code> is a formally signed and stamped legal document required by courts, civil registries, marriage procedures, or foreign authorities.",
+        "Always bring <code>original y fotocopia</code> to your appointment: passport or NIE, rental lease (<code>contrato de alquiler</code>) or owner's signed authorization (<code>autorización del propietario</code>), plus your completed <code>formulario de inscripción</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Procedure Stage",
+            "Key Terms (ES)",
+            "What Happens"
+          ],
+          "rows": [
+            [
+              "1. Booking the slot",
+              "pedir cita previa · código de confirmación",
+              "Book a date and time on the city council portal and receive an SMS or email confirmation code."
+            ],
+            [
+              "2. Preparing your file",
+              "formulario · pasaporte · contrato de alquiler · fotocopia",
+              "Fill out the registration form and bring the original lease plus photocopies of every page."
+            ],
+            [
+              "3. Visiting City Hall",
+              "ayuntamiento · ventanilla · turno · funcionario",
+              "Take your electronic queue ticket and walk up to the assigned counter."
+            ],
+            [
+              "4. Filing & stamping",
+              "sellar · registrar · justificante",
+              "The clerk checks your documents, enters your address, and stamps your filing receipt."
+            ],
+            [
+              "5. Receiving proof",
+              "volante / certificado de empadronamiento",
+              "Collect your printed proof on the spot or receive the official certificate by post/online."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "He pedido cita previa en el ayuntamiento de mi distrito para gestionar el alta en el padrón.",
+          "I booked an appointment at my district council office to register on the padrón.",
+          "",
+          "/ˈe peˈðiðo ˈθita ˈpɾeβja en el ajuntaˈmjento ðe mi ðisˈtɾito ˈpaɾa xestjoˈnaɾ el ˈalta en el paˈðɾon/"
+        ],
+        [
+          "En la ventanilla cuatro me han pedido el original y una fotocopia del contrato de alquiler.",
+          "At counter four they asked me for the original and a photocopy of the rental contract.",
+          "",
+          "/en la βentaˈniʎa ˈkwatɾo me ˈam peˈðiðo el oɾixiˈnal i ˈuna fotokoˈpja ðel konˈtɾato ðe alkiˈleɾ/"
+        ],
+        [
+          "¿Para este trámite sirve un volante o necesito un certificado con sello oficial?",
+          "Is an informational volante enough for this procedure, or do I need a formally stamped certificate?",
+          "",
+          "/ˈpaɾa ˈeste ˈtɾamite ˈsiɾβe um boˈlante o neθeˈsito un θeɾtifiˈkaðo kon ˈseʎo ofiˈθjal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Practical Madrid Tip: 'Línea Madrid' & Cl@ve",
+        "body": "Right after completing your first <code>empadronamiento</code>, get a digital certificate (<code>certificado digital</code>) or <code>Cl@ve</code> credentials: you will then be able to download every future <code>volante de empadronamiento</code> online in two minutes without booking another <code>cita previa</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for Bureaucracy & Empadronamiento",
+      "notes": [
+        "Master the foundational administrative vocabulary of Spain. These 15 words will come up in almost every official office—from city hall to tax offices.",
+        "Pay attention to Peninsular <code>/θ/</code> in <code>cita, padrón municipal, certificado, justificante</code> and the palatal consonant in <code>ventanilla, sellar, rellenar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la cita previa",
+              "prior appointment",
+              "noun (f.)",
+              "/la ˈθita ˈpɾeβja/",
+              "Sin cita previa no atienden en esta oficina."
+            ],
+            [
+              "el ayuntamiento",
+              "city hall, town council",
+              "noun (m.)",
+              "/el ajuntaˈmjento/",
+              "Tengo que ir al ayuntamiento para empadronarme."
+            ],
+            [
+              "el empadronamiento",
+              "municipal address registration",
+              "noun (m.)",
+              "/el empaðɾonaˈmjento/",
+              "El empadronamiento es gratuito en toda España."
+            ],
+            [
+              "el padrón municipal",
+              "municipal residents' register",
+              "noun (m.)",
+              "/el paˈðɾon muniθiˈpal/",
+              "Ya estoy inscrito en el padrón municipal de Madrid."
+            ],
+            [
+              "el volante",
+              "informational registration slip",
+              "noun (m.)",
+              "/el boˈlante/",
+              "Necesito que me emitan un volante de empadronamiento."
+            ],
+            [
+              "el formulario",
+              "official form, application form",
+              "noun (m.)",
+              "/el foɾmuˈlaɾjo/",
+              "Por favor, rellene este formulario con letras mayúsculas."
+            ],
+            [
+              "la ventanilla",
+              "service counter / window",
+              "noun (f.)",
+              "/la βentaˈniʎa/",
+              "Pase a la ventanilla número tres con su documentación."
+            ],
+            [
+              "el trámite",
+              "administrative procedure, paperwork",
+              "noun (m.)",
+              "/el ˈtɾamite/",
+              "Este trámite tarda aproximadamente diez minutos."
+            ],
+            [
+              "el funcionario / la funcionaria",
+              "civil servant, clerk",
+              "noun (m./f.)",
+              "/el funθjoˈnaɾjo/",
+              "La funcionaria fue muy amable y me explicó los pasos."
+            ],
+            [
+              "sellar",
+              "to stamp (officially)",
+              "verb (-ar)",
+              "/seˈʎaɾ/",
+              "Necesito que me sellen esta copia del formulario."
+            ],
+            [
+              "rellenar",
+              "to fill out (a form)",
+              "verb (-ar)",
+              "/reʎeˈnaɾ/",
+              "¿Ya ha rellenado el formulario de inscripción?"
+            ],
+            [
+              "el justificante",
+              "proof of filing, receipt",
+              "noun (m.)",
+              "/el xustifiˈkante/",
+              "Guarde bien el justificante de su cita previa."
+            ],
+            [
+              "el certificado",
+              "official certificate",
+              "noun (m.)",
+              "/el θeɾtifiˈkaðo/",
+              "Para el juzgado piden un certificado firmado y sellado."
+            ],
+            [
+              "la fotocopia",
+              "photocopy",
+              "noun (f.)",
+              "/la fotokoˈpja/",
+              "Traiga el original y una fotocopia del pasaporte."
+            ],
+            [
+              "entregar",
+              "to hand in / hand over / issue",
+              "verb (-ar)",
+              "/entɾeˈɣaɾ/",
+              "¿Cuándo me pueden entregar el documento definitivo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Don't Mix Them Up: 'rellenar' vs 'llenar'",
+        "body": "In Spain, you always <strong>fill out</strong> paperwork and applications with <code>rellenar</code> (<code>rellenar un formulario / una solicitud</code>), whereas <code>llenar</code> means physically filling a container (<code>llenar el vaso</code> — fill the glass)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Madrid District Office (Oficina de Atención a la Ciudadanía)",
+      "notes": [
+        "Olena has just moved to Madrid's Chamberí neighborhood and arrives for her <code>cita previa</code> at the local city hall office to complete her <code>empadronamiento</code>. Notice her consistent <code>usted</code> register and <code>Subjuntivo</code> request structures."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Funcionaria",
+          "target": "Buenos días. ¿Tiene usted cita previa para este trámite en la ventanilla cuatro?",
+          "translation": "Good morning. Do you have an appointment for this procedure at counter four?",
+          "note": "Formal <code>¿Tiene usted…?</code> opening at a public counter."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Buenos días. Sí, aquí tiene el justificante de la cita. Vengo al ayuntamiento para hacer el empadronamiento en el padrón municipal.",
+          "translation": "Good morning. Yes, here is my appointment confirmation. I am here at city hall to complete my registration on the municipal register.",
+          "note": "Core nouns: <code>justificante, ayuntamiento, empadronamiento, padrón municipal</code>."
+        },
+        {
+          "speaker": "Funcionaria",
+          "target": "Perfecto. ¿Ha traído el formulario ya rellenado, el pasaporte original y una fotocopia del contrato de alquiler?",
+          "translation": "Great. Did you bring the completed form, your original passport, and a photocopy of your rental contract?",
+          "note": "Past participle <code>rellenado</code> + standard pair <code>original y fotocopia</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, he intentado rellenar el formulario en casa, pero tenía una duda con el código postal. ¿Podría revisármelo antes de registrarlo?",
+          "translation": "Yes, I tried to fill out the form at home, but I had a question about the postal code. Could you review it for me before registering it?",
+          "note": "Polite conditional request: <code>¿Podría revisármelo…?</code>"
+        },
+        {
+          "speaker": "Funcionaria",
+          "target": "Por supuesto, déjeme verlo. Todo está correcto, solo falta su firma abajo. ¿Necesita un volante de empadronamiento o un certificado oficial?",
+          "translation": "Of course, let me see it. Everything is correct; it just needs your signature at the bottom. Do you need a registration slip or an official certificate?",
+          "note": "Key contrast between <code>volante</code> and <code>certificado</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "De momento necesito que me entreguen un volante para el centro de salud, pero también necesito que me sellen esta copia para mi archivo.",
+          "translation": "For now I need a registration slip issued for the health center, and I also need this copy stamped for my records.",
+          "note": "Two B1 <code>necesito que me + Subjuntivo</code> clauses (<code>entreguen</code>, <code>sellen</code>)."
+        },
+        {
+          "speaker": "Funcionaria",
+          "target": "Sin problema. Ahora mismo se lo imprimo y le sello la copia. Si más adelante necesita un certificado con firma electrónica, puede pedirlo por internet.",
+          "translation": "No problem. I'll print it right now and stamp the copy for you. If you later need a certificate with an electronic signature, you can request it online.",
+          "note": "Notice <code>se lo imprimo</code> (<code>le</code> changes to <code>se</code> before <code>lo</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Muchísimas gracias por su ayuda. ¿Me recomienda que guarde algún otro documento de este trámite?",
+          "translation": "Thank you so much for your help. Do you recommend that I keep any other document from this procedure?",
+          "note": "Polite advice request using <code>Subjuntivo</code>: <code>¿Me recomienda que guarde…?</code>"
+        },
+        {
+          "speaker": "Funcionaria",
+          "target": "Sí, conserve bien el volante y el justificante de registro. ¡Bienvenida al barrio y que tenga un buen día!",
+          "translation": "Yes, keep the registration slip and filing receipt safe. Welcome to the neighborhood, and have a lovely day!",
+          "note": "Formal <code>usted</code> good wish in the subjunctive: <code>¡que tenga un buen día!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Madrid Office Etiquette: 'usted' with Warmth",
+        "body": "Although Spaniards switch to <code>tú</code> quickly in daily life, opening a conversation with a <code>funcionario</code> at city hall using <code>usted</code> and <code>Buenos días, ¿podría ayudarme?</code> immediately sets a respectful tone and makes bureaucratic appointments go much more smoothly."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la cita previa",
+      "el ayuntamiento",
+      "el empadronamiento",
+      "el padrón municipal",
+      "el volante",
+      "el certificado",
+      "el formulario",
+      "la ventanilla",
+      "el trámite",
+      "el justificante",
+      "sellar un documento",
+      "rellenar el formulario"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, necesito que me ___ este documento para el banco, por favor. (ustedes, sellar)",
+        "solution": "sellen",
+        "accepted": [
+          "sellen"
+        ],
+        "hint": "Two different subjects (<code>yo necesito que ustedes…</code>) → <code>Presente de Subjuntivo</code> of <code>sellar</code> (-ar → -en).",
+        "explanation": "After <code>necesito que</code> with a change of subject, use the subjunctive: <code>sellar → sellen</code>."
+      },
+      {
+        "prompt": "Para hacer el empadronamiento en el ___, primero hay que pedir cita previa por internet. (city hall / town council)",
+        "solution": "ayuntamiento",
+        "accepted": [
+          "ayuntamiento"
+        ],
+        "hint": "Spanish word for city hall / municipal council.",
+        "explanation": "Address registration (<code>empadronamiento</code>) is processed at the <code>ayuntamiento</code>."
+      },
+      {
+        "prompt": "Le pido que me ___ un volante de empadronamiento actualizado hoy mismo. (usted, entregar)",
+        "solution": "entregue",
+        "accepted": [
+          "entregue"
+        ],
+        "hint": "<code>Subjuntivo</code> (usted) of <code>entregar</code>: remember the spelling shift <code>g → gu</code> before <code>e</code>!",
+        "explanation": "To preserve the hard <code>/ɡ/</code> sound before <code>e</code>, spell it <code>entregue</code>: <code>Le pido que me entregue…</code>"
+      },
+      {
+        "prompt": "Por favor, pase a la ___ número cinco con el pasaporte y la fotocopia del contrato. (service counter)",
+        "solution": "ventanilla",
+        "accepted": [
+          "ventanilla"
+        ],
+        "hint": "Service window / counter inside a public office.",
+        "explanation": "<code>La ventanilla</code> is the standard term for a public-office service counter."
+      },
+      {
+        "prompt": "Antes de entregar la solicitud, tengo que ___ este formulario con mis datos personales. (to fill out)",
+        "solution": "rellenar",
+        "accepted": [
+          "rellenar"
+        ],
+        "hint": "Same subject (<code>tengo que…</code>), so use the infinitive meaning 'to fill out a form'.",
+        "explanation": "In Spain, you fill out forms using <code>rellenar</code> (<code>rellenar el formulario</code>)."
+      },
+      {
+        "prompt": "Querría que la funcionaria me ___ si hace falta traer un certificado oficial o basta con un volante. (confirmar)",
+        "solution": "confirmara",
+        "accepted": [
+          "confirmara",
+          "confirme"
+        ],
+        "hint": "After the polite conditional <code>querría que</code>, Spanish classically uses the imperfect subjunctive (<code>-ara</code>) or conversational <code>confirme</code>.",
+        "explanation": "<code>Querría que me confirmara…</code> is an exemplary B1 polite request for official offices."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I need you (the office) to stamp this document for me.",
+        "solution": "Necesito que me sellen este documento.",
+        "accepted": [
+          "Necesito que me sellen este documento.",
+          "Necesito que me selle este documento."
+        ],
+        "hint": "<code>Necesito que me</code> + <code>sellen</code> (<code>Subjuntivo</code> of <code>sellar</code>) + <code>este documento</code>.",
+        "explanation": "When addressing an institution in general, Spaniards naturally use the 3rd-person plural: <code>Necesito que me sellen este documento.</code>"
+      },
+      {
+        "prompt": "I have an appointment at city hall to complete my empadronamiento.",
+        "solution": "Tengo cita previa en el ayuntamiento para hacer el empadronamiento.",
+        "accepted": [
+          "Tengo cita previa en el ayuntamiento para hacer el empadronamiento.",
+          "Tengo una cita previa en el ayuntamiento para hacer el empadronamiento.",
+          "Tengo cita previa en el ayuntamiento para el empadronamiento."
+        ],
+        "hint": "<code>Tengo cita previa en el ayuntamiento</code> + <code>para hacer el empadronamiento</code>.",
+        "explanation": "With <code>tener</code>, <code>cita previa</code> usually appears without an article: <code>Tengo cita previa</code>."
+      },
+      {
+        "prompt": "Could you check this form before the procedure?",
+        "solution": "¿Podría revisar este formulario antes del trámite?",
+        "accepted": [
+          "¿Podría revisar este formulario antes del trámite?",
+          "¿Podría revisarme este formulario antes del trámite?"
+        ],
+        "hint": "Polite <code>usted</code>: <code>¿Podría revisar…?</code> + <code>este formulario</code> + <code>antes del trámite</code>.",
+        "explanation": "Conditional <code>¿Podría…?</code> with <code>usted</code> is the most versatile polite request in Spain."
+      },
+      {
+        "prompt": "I need you (the office) to issue me a registration slip from the municipal register.",
+        "solution": "Necesito que me entreguen un volante del padrón municipal.",
+        "accepted": [
+          "Necesito que me entreguen un volante del padrón municipal.",
+          "Necesito que me entreguen un volante de empadronamiento.",
+          "Necesito que me emitan un volante del padrón municipal."
+        ],
+        "hint": "<code>Necesito que me entreguen</code> + <code>un volante del padrón municipal</code>.",
+        "explanation": "Watch the spelling change in <code>entreguen</code> (<code>Subjuntivo</code> with <code>gu</code>)."
+      },
+      {
+        "prompt": "Do I need to bring a photocopy of my passport to the counter?",
+        "solution": "¿Hace falta traer una fotocopia del pasaporte a la ventanilla?",
+        "accepted": [
+          "¿Hace falta traer una fotocopia del pasaporte a la ventanilla?",
+          "¿Es necesario traer una fotocopia del pasaporte a la ventanilla?"
+        ],
+        "hint": "<code>¿Hace falta traer…?</code> + <code>una fotocopia del pasaporte</code> + <code>a la ventanilla</code>.",
+        "explanation": "<code>Hacer falta + infinitivo</code> is a natural, idiomatic Spanish way to ask about requirements."
+      },
+      {
+        "prompt": "Keep the appointment receipt and the official certificate.",
+        "solution": "Guarde el justificante de la cita y el certificado oficial.",
+        "accepted": [
+          "Guarde el justificante de la cita y el certificado oficial.",
+          "Conserve el justificante de la cita y el certificado oficial."
+        ],
+        "hint": "Formal <code>usted</code> command of <code>guardar</code> = <code>guarde</code>.",
+        "explanation": "The formal <code>usted</code> imperative matches the <code>Presente de Subjuntivo</code>: <code>guarde</code> / <code>conserve</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Politeness & Request Grammar (B1)",
+      "items": [
+        {
+          "term": "necesito + infinitivo",
+          "meaning": "same subject: Necesito rellenar el formulario"
+        },
+        {
+          "term": "necesito que me + Subjuntivo",
+          "meaning": "different subjects: Necesito que me sellen este documento"
+        },
+        {
+          "term": "le pido que + Subjuntivo (usted)",
+          "meaning": "formal request: Le pido que me entregue el volante"
+        },
+        {
+          "term": "¿podría + infinitivo?",
+          "meaning": "polite counter request: ¿Podría indicarme…?"
+        },
+        {
+          "term": "sellar → selle(n) · entregar → entregue(n)",
+          "meaning": "-ar verbs in Subjuntivo (-e / -en) and g → gu spelling"
+        },
+        {
+          "term": "emitir → emita(n) · corregir → corrija(n)",
+          "meaning": "-ir verbs in Subjuntivo (-a / -an) and g → j spelling"
+        }
+      ]
+    },
+    {
+      "title": "Spanish Bureaucracy: Core Vocabulary",
+      "items": [
+        {
+          "term": "la cita previa · el justificante",
+          "meaning": "prior appointment · confirmation / filing receipt"
+        },
+        {
+          "term": "el ayuntamiento · la ventanilla",
+          "meaning": "city hall · public service counter"
+        },
+        {
+          "term": "el empadronamiento · el padrón municipal",
+          "meaning": "address registration · municipal register"
+        },
+        {
+          "term": "el volante vs el certificado",
+          "meaning": "informational slip vs formally stamped certificate"
+        },
+        {
+          "term": "rellenar el formulario · la fotocopia",
+          "meaning": "fill out the form · photocopy"
+        },
+        {
+          "term": "el trámite · el/la funcionario/a",
+          "meaning": "procedure / paperwork · civil servant"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct completion: «Buenos días, necesito que me ___ este formulario hoy.»",
+      "options": [
+        "sellan",
+        "sellen",
+        "sellar",
+        "han sellado"
+      ],
+      "answer": 1,
+      "why": "In <code>necesito que + different subject</code>, you must use the <code>Presente de Subjuntivo</code>: <code>sellar → sellen</code>."
+    },
+    {
+      "prompt": "Which sentence uses the correct subjunctive spelling of «entregar»?",
+      "options": [
+        "Le pido que me entrege el volante hoy.",
+        "Le pido que me entrega el volante hoy.",
+        "Le pido que me entregue el volante hoy.",
+        "Le pido que me entregar el volante hoy."
+      ],
+      "answer": 2,
+      "why": "Verbs ending in <code>-gar</code> change <code>g → gu</code> before <code>e</code> to preserve the hard <code>/ɡ/</code> sound: <code>entregue</code>."
+    },
+    {
+      "prompt": "In Spanish bureaucracy, what is the difference between a «volante» and a «certificado de empadronamiento»?",
+      "options": [
+        "A volante is an informational slip, whereas a certificado is a formally signed and stamped document for courts or civil registries.",
+        "A volante is only for foreigners, whereas a certificado is only for Spanish citizens.",
+        "A volante costs money, whereas a certificado is always free.",
+        "There is no difference; they are exact synonyms."
+      ],
+      "answer": 0,
+      "why": "A <code>volante</code> suffices for quick informational uses (health center, school), while a <code>certificado</code> carries full legal standing for courts, civil registries, and foreign authorities."
+    },
+    {
+      "prompt": "Choose the sentence that correctly distinguishes same-subject infinitive vs. different-subject subjunctive:",
+      "options": [
+        "Necesito que rellene yo mismo el formulario.",
+        "Necesito rellenar el formulario antes de ir a la ventanilla.",
+        "Necesito sellar usted este justificante.",
+        "Necesito que usted rellenar el formulario."
+      ],
+      "answer": 1,
+      "why": "When the subject is the same (<code>yo necesito…</code>), use a direct infinitive with no <code>que</code>: <code>Necesito rellenar el formulario</code>."
+    },
+    {
+      "prompt": "Which verb is standard in Spain with «formulario» to mean 'to fill out a form'?",
+      "options": [
+        "llenar el formulario",
+        "rellenar el formulario",
+        "cubrir el formulario",
+        "cerrar el formulario"
+      ],
+      "answer": 1,
+      "why": "In Spain, forms and applications always pair with <code>rellenar</code>: <code>rellenar el formulario</code>."
+    },
+    {
+      "prompt": "How do you address a civil servant most politely with «usted» at a public counter?",
+      "options": [
+        "Oye, dime dónde está la ventanilla del padrón.",
+        "Quiero que me das el certificado ahora.",
+        "Disculpe, ¿podría indicarme en qué ventanilla se tramita el empadronamiento?",
+        "¿Puedes darme el papel del ayuntamiento?"
+      ],
+      "answer": 2,
+      "why": "<code>Disculpe</code> (formal <code>usted</code> command) + <code>¿podría indicarme…?</code> (conditional) is textbook B1 polite Spanish."
+    }
+  ],
+  "mission": {
+    "title": "Completing Your Empadronamiento in Madrid",
+    "prompt": "<p>Imagine you have just signed a rental lease in Madrid and are writing a brief formal inquiry to the district council (<code>Ayuntamiento</code>) or scripting your counter visit (8–10 sentences):</p><ol><li><strong>Greeting & purpose:</strong> greet the clerk using <code>usted</code>, mention your <code>cita previa</code>, and state your goal (<code>alta en el padrón municipal</code>).</li><li><strong>Document checklist:</strong> list what you have already prepared (<code>formulario rellenado, pasaporte, original y fotocopia del contrato</code>).</li><li><strong>Two subjunctive requests:</strong> include at least two structures such as <code>Necesito que me…</code> / <code>Le pido que me…</code> / <code>Querría que me…</code> (e.g., issuing a <code>volante</code> and stamping a <code>justificante</code>).</li><li><strong>Follow-up question & thanks:</strong> politely ask with <code>¿Podría indicarme…?</code> how long the <code>trámite</code> takes and close politely.</li></ol>",
+    "criteria": [
+      "Maintains formal «usted» consistently without slipping into «tú».",
+      "Correctly uses at least two «necesito / pido / querría que + Subjuntivo» structures with a subject change.",
+      "Actively incorporates at least six bureaucratic vocabulary terms from the lesson (cita previa, ayuntamiento, empadronamiento, padrón, volante, formulario, ventanilla, sellar, justificante).",
+      "Cleanly distinguishes same-subject infinitives from different-subject subjunctive clauses."
+    ]
+  }
+}

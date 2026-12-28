@@ -1,0 +1,712 @@
+{
+  "place": "Valladolid, España",
+  "heroImage": "/images/cities/valladolid.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Застосовувати орфографічні зміни в 1-й особі однини (<code>yo</code>) Indefinido для дієслів на <code>-car → -qué</code>, <code>-gar → -gué</code>, <code>-zar → -cé</code> (<code>busqué, llegué, empecé</code>), зберігаючи звичайну основу в усіх інших особах.",
+    "Безпомилково відмінювати дієслова «підошви» (3-тя особа однини й множини): <code>e → i</code> (<code>pidió / pidieron</code>), <code>o → u</code> (<code>durmió / durmieron</code>) та <code>i → y</code> (<code>leyó / leyeron</code>, <code>oyó / oyeron</code>, <code>construyó / construyeron</code>).",
+    "Розповідати біографії та ключові життєві етапи за допомогою лексики <code>nacer, estudiar, graduarse, mudarse, casarse, empezar a trabajar, conocer a</code>.",
+    "Пов’язувати події життєвого шляху біографічними конекторами: <code>a los … años</code>, <code>dos años después</code>, <code>al año siguiente</code>, <code>más tarde</code>, <code>finalmente</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Орфографія в «yo» (-car/-gar/-zar) і дієслова «підошви» в 3-й особі",
+      "notes": [
+        "Чому <code>buscar</code> у <code>yo</code> дає <code>busqué</code>, а не <code>buscé</code>? Усе заради вимови! В іспанській перед <code>e</code> літери <code>c</code> і <code>g</code> змінюють звучання. Щоб зберегти оригінальний звук основи перед закінченням <code>-é</code>, <mark>ЛИШЕ у формі yo</mark> відбувається орфографічна заміна: <code>-car → -qué</code> (<code>buscar → busqué</code>, <code>sacar → saqué</code>, <code>tocar → toqué</code>), <code>-gar → -gué</code> (<code>llegar → llegué</code>, <code>pagar → pagué</code>, <code>jugar → jugué</code>), <code>-zar → -cé</code> (<code>empezar → empecé</code>, <code>almorzar → almorcé</code>, <code>cruzar → crucé</code>). В усіх інших особах (<code>tú, él, nosotros, vosotros, ellos</code>) змін НЕМАЄ: <code>buscaste, llegó, empezamos</code>!",
+        "Друга важлива група Indefinido має яскраву назву <mark>дієслова «підошви» (sandal verbs)</mark>: у них зміна голосної чи приголосної відбувається ЛИШЕ у двох нижніх рядках таблиці — <code>él / ella / usted</code> та <code>ellos / ellas / ustedes</code>!",
+        "До «підошви» належать дієслова на <code>-ir</code> зі зміною голосної в Presente: <code>e → i</code> (<code>pedir → pidió / pidieron</code>, <code>servir → sirvió / sirvieron</code>, <code>seguir → siguió / siguieron</code>, <code>preferir → prefirió / prefirieron</code>, <code>sentir → sintió / sintieron</code>, <code>vestirse → se vistió / se vistieron</code>) та <code>o → u</code> (<code>dormir → durmió / durmieron</code>, <code>morir → murió / murieron</code>). У <code>yo, tú, nosotros, vosotros</code> вони 100% правильні: <code>pedí, dormimos</code>!",
+        "Третій тип «підошви» — заміна <code>i → y</code> у дієсловах на <code>-er / -ir</code>, чия основа закінчується на голосний (щоб уникнути трьох голосних поспіль!): <code>leer → leyó / leyeron</code>, <code>oír → oyó / oyeron</code>, <code>creer → creyó / creyeron</code>, <code>caer → cayó / cayeron</code>, <code>construir → construyó / construyeron</code>. Увага на тильди: <code>leer, oír, creer, caer</code> мають тильду на <code>í</code> в усіх інших формах (<code>leí, leíste, leímos, leísteis</code>), а дієслова на <code>-uir</code> (<code>construir, incluir</code>) — ТІЛЬКИ в <code>yo</code> та <code>él</code> (<code>construí, construiste, construyó, construimos, construisteis, construyeron</code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип зміни (ЛИШЕ yo!)",
+            "Дієслово",
+            "yo (зміна!)",
+            "tú / él-ella (звичайні!)",
+            "Інші приклади"
+          ],
+          "rows": [
+            [
+              "-car → -qué",
+              "buscar",
+              "busqué (/busˈke/)",
+              "buscaste / buscó",
+              "sacar → saqué, explicar → expliqué, tocar → toqué"
+            ],
+            [
+              "-gar → -gué",
+              "llegar",
+              "llegué (/ʎeˈɣe/)",
+              "llegaste / llegó",
+              "pagar → pagué, jugar → jugué, apagar → apagué"
+            ],
+            [
+              "-zar → -cé",
+              "empezar",
+              "empecé (/empeˈθe/)",
+              "empezaste / empezó",
+              "comenzar → comencé, cruzar → crucé, organizar → organicé"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Модель «підошви»",
+            "Дієслово",
+            "yo / tú / nosotros",
+            "él-ella (3-тя одн.!)",
+            "ellos (3-тя мн.!)"
+          ],
+          "rows": [
+            [
+              "e → i (-ir)",
+              "pedir",
+              "pedí / pediste / pedimos",
+              "pidió",
+              "pidieron"
+            ],
+            [
+              "e → i (-ir)",
+              "preferir",
+              "preferí / preferiste / preferimos",
+              "prefirió",
+              "prefirieron"
+            ],
+            [
+              "o → u (-ir)",
+              "dormir",
+              "dormí / dormiste / dormimos",
+              "durmió",
+              "durmieron"
+            ],
+            [
+              "o → u (-ir)",
+              "morir",
+              "morí / moriste / morimos",
+              "murió",
+              "murieron"
+            ],
+            [
+              "i → y (-er/-ir)",
+              "leer",
+              "leí / leíste / leímos",
+              "leyó",
+              "leyeron"
+            ],
+            [
+              "i → y (-ir)",
+              "oír",
+              "oí / oíste / oímos",
+              "oyó",
+              "oyeron"
+            ],
+            [
+              "i → y (-uir)",
+              "construir",
+              "construí / construiste / construimos",
+              "construyó",
+              "construyeron"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ayer busqué un libro en la librería, pagué con tarjeta y llegué a casa antes de las ocho.",
+          "Учора я пошукав(ла) книжку в книгарні, заплатив(ла) карткою і прийшов(ла) додому до восьмої.",
+          "",
+          "/aˈʝeɾ βusˈke ul ˈliβɾo en la liβɾeˈɾia paˈɣe kon taɾˈxeta i ʎeˈɣe a ˈkasa ˈantes ðe las ˈotʃo/"
+        ],
+        [
+          "Mi abuelo leyó toda la prensa por la mañana y luego durmió una siesta larga.",
+          "Мій дідусь прочитав усю пресу вранці, а потім поспав довгу сієсту.",
+          "",
+          "/mi aˈβwelo leˈʝo ˈtoða la ˈpɾensa poɾ la maˈɲana i ˈlweɣo ðuɾˈmjo ˈuna ˈsjesta ˈlaɾɣa/"
+        ],
+        [
+          "En el siglo XVI construyeron la Plaza Mayor de Valladolid después de un gran incendio.",
+          "У XVI столітті вони збудували Пласа-Майор у Вальядоліді після великої пожежі.",
+          "",
+          "/en el ˈsiɣlo ðjeθiˈsejs konstɾuˈʝeɾon la ˈplaθa maˈʝoɾ ðe βaʎaðoˈlið desˈpwes ðe uŋ ˈɡɾan inˈθendjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не ставте «e→i / o→u» у формі «yo»!",
+        "body": "Дуже часта помилка — сказати <code>yo pidí</code> або <code>yo durmí</code>. Запам’ятайте: у «підошві» зміна працює <mark>ТІЛЬКИ</mark> в 3-й особі (<code>él/ella/usted</code> і <code>ellos/ellas/ustedes</code>)! Тому: <code>yo pedí / él pidió</code>, <code>yo dormí / ellos durmieron</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Спогади й життєві етапи у Вальядоліді: біографії та дієслова-сандалії.",
+        "altText": "Вінтажна ілюстрація біографії та спогадів в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Біографія іспанською: ключові етапи життя та часові зв’язки",
+      "notes": [
+        "<code>Pretérito Indefinido</code> — ідеальний інструмент для розповідей про життя (власне чи відомих людей). Щоб біографія звучала плавно, опануйте базовий «ланцюжок життєвих етапів»: <code>nacer</code> (народитися), <code>crecer</code> (вирости), <code>estudiar</code> (навчатися), <code>graduarse / licenciarse</code> (закінчити університет), <code>empezar a trabajar</code> (почати працювати), <code>mudarse a</code> (переїхати до), <code>conocer a</code> (познайомитися з), <code>enamorarse de</code> (закохатися в), <code>casarse con</code> (одружитися з), <code>tener hijos</code> (народити дітей), <code>jubilarse</code> (вийти на пенсію), <code>morir</code> (померти).",
+        "Особливу увагу зверніть на дієслово <code>conocer</code>: у Presente воно означає «знати (бути знайомим)», але в <code>Pretérito Indefinido</code> має точкове значення <mark>«познайомитися (зустріти вперше)»</mark>! Наприклад: <code>En 2019 conocí a mi pareja en Valladolid</code> («У 2019 році я познайомився(лася) зі своєю парою у Вальядоліді»).",
+        "Щоб не повторювати без кінця <code>y luego… y luego…</code>, чергуйте біографічні конектори: <code>en + рік</code> (<code>en 1994</code>), <code>a los + вік + años</code> (<code>a los dieciocho años</code> — у вісімнадцять років), <code>un año después / dos años más tarde</code> (через рік / через два роки), <code>al año siguiente</code> (наступного року), <code>desde 2015 hasta 2020</code> (з 2015 до 2020), <code>finalmente</code> (зрештою).",
+        "Запам’ятайте точні прийменники біографічних дієслів: <code>mudarse a</code> (переїхати кудись: <code>Me mudé a Madrid</code>), <code>casarse con</code> (одружитися з кимось: <code>Se casó con Pablo</code>), <code>empezar a + inf.</code> (почати щось робити: <code>Empecé a trabajar</code>), <code>graduarse en</code> (закінчити за спеціальністю: <code>Se graduó en Derecho</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап / конектор",
+            "Переклад (UK)",
+            "Приклад із біографії (ES)"
+          ],
+          "rows": [
+            [
+              "nacer en (+ рік / місце)",
+              "народитися в…",
+              "Miguel Delibes nació en Valladolid en 1920."
+            ],
+            [
+              "a los 18 años",
+              "у 18 років (у віці 18 років)",
+              "A los dieciocho años me mudé a Madrid."
+            ],
+            [
+              "graduarse en (+ спеціальність)",
+              "закінчити університет за фахом",
+              "Se graduó en Arquitectura en 2021."
+            ],
+            [
+              "empezar a trabajar",
+              "почати працювати",
+              "Al año siguiente empecé a trabajar en una empresa."
+            ],
+            [
+              "conocer a (+ людина)",
+              "познайомитися з…",
+              "En 2022 conocí a mi mejor amigo en un curso."
+            ],
+            [
+              "casarse con (+ людина)",
+              "одружитися / вийти заміж за…",
+              "Dos años después se casaron en la costa."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nací en Kyiv en 1996, estudié diseño en la universidad y a los veinticuatro años me mudé a España.",
+          "Я народився(лася) в Києві у 1996 році, вивчав(ла) дизайн в університеті, а в двадцять чотири роки переїхав(ла) до Іспанії.",
+          "",
+          "/naˈθi eŋ ˈkiif em ˈmil noβeˈθjentos noˈβenta i ˈsejs estuˈðje ðiˈseɲo en la uniβeɾsiˈðað i a los βejntiˈkwatɾo ˈaɲos me muˈðe a esˈpaɲa/"
+        ],
+        [
+          "Cervantes vivió en Valladolid entre 1604 y 1606 y allí publicó la primera parte del Quijote.",
+          "Сервантес жив у Вальядоліді між 1604 і 1606 роками й там опублікував першу частину «Дон Кіхота».",
+          "",
+          "/θeɾˈβantes biˈβjo em baʎaðoˈlið ˈentɾe ˈmil sejsˈθjentos ˈkwatɾo i ˈsejs i aˈʎi puβliˈko la pɾiˈmeɾa ˈpaɾte ðel kiˈxote/"
+        ],
+        [
+          "Me gradué en junio, busqué trabajo todo el verano y en septiembre empecé en mi puesto actual.",
+          "Я закінчив(ла) університет у червні, шукав(ла) роботу все літо, а у вересні почав(ла) працювати на своїй теперішній посаді.",
+          "",
+          "/me ɣɾaˈðwe en ˈxunjo βusˈke tɾaˈβaxo ˈtoðo el βeˈɾano i en sepˈtjembɾe empeˈθe em mi ˈpwesto akˈtwal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленький секрет для біографій: «a los … años»",
+        "body": "В іспанській «у 20 років» (вік, коли сталася подія) передається конструкцією <code>a los veinte años</code> — ніколи <code>en veinte años</code>! Наприклад: <code>A los veintidós años me gradué y me mudé a Valencia.</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 дієслів змін в Indefinido та етапів біографії",
+      "notes": [
+        "Закріпіть 8 найважливіших дієслів із орфографічними змінами та змінами «підошви» разом із 7 ключовими виразами для біографії.",
+        "Зверніть увагу на виразне розрізнення <code>buscar → busqué</code>, <code>llegar → llegué</code>, <code>empezar → empecé</code> та «підошви» <code>pidió, durmió, leyó, oyó, construyó</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "buscar (busqué)",
+              "шукати",
+              "дієсл. (-car)",
+              "/busˈkaɾ/ · /busˈke/",
+              "Ayer busqué piso cerca del centro."
+            ],
+            [
+              "llegar (llegué)",
+              "прибувати, приходити",
+              "дієсл. (-gar)",
+              "/ʎeˈɣaɾ/ · /ʎeˈɣe/",
+              "Llegué a Valladolid a las diez en punto."
+            ],
+            [
+              "empezar (empecé)",
+              "починати (+ a + inf.)",
+              "дієсл. (-zar)",
+              "/empeˈθaɾ/ · /empeˈθe/",
+              "Empecé a trabajar en esa empresa en 2023."
+            ],
+            [
+              "pedir (pidió / pidieron)",
+              "просити, замовляти",
+              "дієсл. (e→i)",
+              "/peˈðiɾ/ · /piˈðjo/",
+              "Marta pidió un café con leche en la barra."
+            ],
+            [
+              "dormir (durmió / durmieron)",
+              "спати",
+              "дієсл. (o→u)",
+              "/doɾˈmiɾ/ · /duɾˈmjo/",
+              "Anoche los niños durmieron diez horas."
+            ],
+            [
+              "leer (leyó / leyeron)",
+              "читати",
+              "дієсл. (i→y)",
+              "/leˈeɾ/ · /leˈʝo/",
+              "Mi abuelo leyó todas las novelas de Delibes."
+            ],
+            [
+              "oír (oyó / oyeron)",
+              "чути",
+              "дієсл. (i→y)",
+              "/oˈiɾ/ · /oˈʝo/",
+              "¿Oísteis el ruido? Elena oyó algo fuera."
+            ],
+            [
+              "construir (construyó / construyeron)",
+              "будувати",
+              "дієсл. (-uir)",
+              "/konstɾuˈiɾ/ · /konstɾuˈʝo/",
+              "Construyeron este teatro en 1864."
+            ],
+            [
+              "nacer (nací / nació)",
+              "народитися",
+              "дієсл. (-er)",
+              "/naˈθeɾ/",
+              "Nací en 1995 en una ciudad pequeña."
+            ],
+            [
+              "graduarse (me gradué / se graduó)",
+              "закінчити університет",
+              "зворот. дієсл.",
+              "/ɡɾaˈðwaɾse/",
+              "Se graduó en Medicina hace tres años."
+            ],
+            [
+              "mudarse (me mudé / se mudó)",
+              "переїжджати (на нове місце)",
+              "зворот. дієсл.",
+              "/muˈðaɾse/",
+              "Nos mudamos a Valladolid en otoño."
+            ],
+            [
+              "casarse (me casé / se casó)",
+              "одружуватися (+ con)",
+              "зворот. дієсл.",
+              "/kaˈsaɾse/",
+              "Mis padres se casaron en 1990."
+            ],
+            [
+              "conocer a (conocí / conoció)",
+              "познайомитися з (в Indefinido)",
+              "дієсл. (-er)",
+              "/konoˈθeɾ/",
+              "Conocí a mi pareja en la universidad."
+            ],
+            [
+              "a los … años",
+              "у … років (у віці … років)",
+              "присл. вираз",
+              "/a los … ˈaɲos/",
+              "A los veinte años viajó sola por Europa."
+            ],
+            [
+              "al año siguiente / … años después",
+              "наступного року / через … років",
+              "конектор",
+              "/al ˈaɲo siˈɣjente/",
+              "Dos años después abrieron su propio estudio."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Два великі письменники Вальядоліда: Сервантес і Делібес",
+        "body": "У Вальядоліді можна відвідати <code>Casa de Cervantes</code> — єдиний збережений будинок, де жив автор «Дон Кіхота» (1604–1606), а також пройтися місцями класика ХХ століття Мігеля Делібеса, який народився тут у 1920 році й описав Кастилію у десятках романів."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Прогулянка біля Casa de Cervantes і розмова про життєвий шлях",
+      "notes": [
+        "Максим і Беатріс щойно вийшли з музею Casa de Cervantes у Вальядоліді й сіли в кав’ярні біля Plaza Mayor. Простежте, як природно поєднуються дієслова на <code>-car/-gar/-zar</code>, форми «підошви» та біографічна лексика."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué visita tan interesante! No sabía que Cervantes vivió justo aquí en Valladolid cuando publicó el Quijote.",
+          "translation": "Яка цікава екскурсія! Я не знав, що Сервантес жив саме тут, у Вальядоліді, коли опублікував «Дон Кіхота».",
+          "note": "Біографічні факти в Indefinido: <code>vivió</code>, <code>publicó</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, vivió aquí entre 1604 y 1606. Y mi abuelo también leyó el Quijote tres veces en su vida; era fanático de los escritores de esta ciudad.",
+          "translation": "Так, він жив тут між 1604 і 1606 роками. А мій дідусь теж прочитав «Дон Кіхота» тричі за життя; він обожнював письменників цього міста.",
+          "note": "«Підошва» <code>i → y</code>: <code>leer → leyó</code>!"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Por cierto, Beatriz, ¿tú naciste aquí en Valladolid o te mudaste después?",
+          "translation": "До речі, Беатріс, ти народилася тут, у Вальядоліді, чи переїхала сюди пізніше?",
+          "note": "Біографічні дієслова <code>nacer</code> і <code>mudarse</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Nací aquí en 1995, pero a los dieciocho años me mudé a Madrid para estudiar periodismo. Me gradué en 2017 y al año siguiente empecé a trabajar en una radio local.",
+          "translation": "Я народилася тут у 1995 році, але у вісімнадцять років переїхала до Мадрида вивчати журналістику. Я закінчила університет у 2017-му, а наступного року почала працювати на місцевому радіо.",
+          "note": "<code>a los dieciocho años</code>, <code>me gradué</code>, <code>empecé</code> (<code>-zar → -cé</code>!)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¿Y cuándo volviste a Valladolid?",
+          "translation": "А коли ти повернулася до Вальядоліда?",
+          "note": "Питання про переломний момент біографії."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "En 2021. Busqué un piso luminoso cerca del Campo Grande, llegué en octubre con diez cajas y a los pocos meses conocí a Javier en el festival de cine Seminci.",
+          "translation": "У 2021 році. Я знайшла світлу квартиру біля парку Кампо-Гранде, приїхала в жовтні з десятьма коробками, а за кілька місяців познайомилася з Хав’єром на кінофестивалі Seminci.",
+          "note": "Одразу три правила: <code>Busqué</code> (<code>-car → -qué</code>), <code>llegué</code> (<code>-gar → -gué</code>) і <code>conocí a</code> (познайомилася!)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué historia tan bonita! ¿Y os casasteis aquí también?",
+          "translation": "Яка гарна історія! А ви й одружилися теж тут?",
+          "note": "Зворотне дієслово в <code>vosotros</code>: <code>os casasteis</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, nos casamos el año pasado en un pueblo de la Ribera del Duero. ¡Bailamos hasta las cuatro y nuestros invitados durmieron hasta mediodía!",
+          "translation": "Так, ми одружилися минулого року в одному селі в Рібера-дель-Дуеро. Ми танцювали до четвертої, а наші гості спали аж до полудня!",
+          "note": "«Підошва» <code>o → u</code> у 3-й ос. мн.: <code>dormir → durmieron</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Mira, ahí viene el camarero: antes le pedí dos cafés y un trozo de tarta para celebrar que por fin conocí Valladolid.",
+          "translation": "Дивись, ось іде офіціант: раніше я замовив у нього дві кави й шматочок торта, щоб відсвяткувати, що нарешті побачив Вальядолід.",
+          "note": "Увага на контраст: <code>yo pedí</code> (без зміни!), тоді як <code>él pidió</code> (зі зміною <code>e → i</code>!)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Вальядолід: колиска першої Plaza Mayor і фестивалю Seminci",
+        "body": "Вальядолід був столицею Іспанії у 1601–1606 роках, а його червона <code>Plaza Mayor</code>, збудована після пожежі 1561 року, стала архітектурним взірцем для головних площ Мадрида, Саламанки та всієї Іспанської Америки. Щоосені місто приймає <code>Seminci</code> — один із найстаріших і найпрестижніших кінофестивалів авторського кіно в Європі!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "busqué (-car → -qué)",
+      "llegué (-gar → -gué)",
+      "empecé (-zar → -cé)",
+      "pidió / pidieron",
+      "durmió / durmieron",
+      "leyó / leyeron",
+      "oyó / oyeron",
+      "construyó / construyeron",
+      "nacer / graduarse",
+      "mudarse / casarse",
+      "conocer a",
+      "a los … años / al año siguiente"
+    ],
+    "gaps": [
+      {
+        "prompt": "Ayer ___ a Valladolid a las nueve de la noche por un retraso del tren. (yo, llegar)",
+        "solution": "llegué",
+        "accepted": [
+          "llegué"
+        ],
+        "hint": "Дієслово на <code>-gar</code> у формі <code>yo</code> змінює <code>g → gu</code> перед <code>é</code>!",
+        "explanation": "Щоб зберегти звук <code>/g/</code> перед <code>é</code>, пишемо <code>llegué</code> (<code>-gar → -gué</code>)."
+      },
+      {
+        "prompt": "En 2021 ___ a estudiar español por mi cuenta. (yo, empezar)",
+        "solution": "empecé",
+        "accepted": [
+          "empecé"
+        ],
+        "hint": "Дієслово на <code>-zar</code> у формі <code>yo</code> змінює <code>z → c</code> перед <code>é</code>!",
+        "explanation": "В іспанській перед <code>e</code> не пишуть <code>z</code>, тому <code>empezar → empecé</code>."
+      },
+      {
+        "prompt": "En el restaurante de la plaza, Marta ___ un vino de Ribera del Duero. (ella, pedir)",
+        "solution": "pidió",
+        "accepted": [
+          "pidió"
+        ],
+        "hint": "«Підошва» <code>e → i</code> у 3-й особі однини (з обов’язковою тильдою!).",
+        "explanation": "У 3-й особі однини <code>pedir</code> змінює <code>e → i</code>: <code>pidió</code>."
+      },
+      {
+        "prompt": "Después de la excursión, los niños ___ diez horas seguidas. (ellos, dormir)",
+        "solution": "durmieron",
+        "accepted": [
+          "durmieron"
+        ],
+        "hint": "«Підошва» <code>o → u</code> у 3-й особі множини!",
+        "explanation": "У 3-й особі множини <code>dormir</code> змінює <code>o → u</code>: <code>durmieron</code>."
+      },
+      {
+        "prompt": "Mi abuelo ___ el Quijote completo durante un solo verano. (él, leer)",
+        "solution": "leyó",
+        "accepted": [
+          "leyó"
+        ],
+        "hint": "«Підошва» <code>i → y</code> у 3-й особі однини від <code>leer</code> (з тильдою на <code>ó</code>!).",
+        "explanation": "Між двома голосними <code>i</code> переходить у <code>y</code>: <code>leer → leyó</code>."
+      },
+      {
+        "prompt": "Los arquitectos ___ esta plaza en el siglo XVI. (ellos, construir)",
+        "solution": "construyeron",
+        "accepted": [
+          "construyeron"
+        ],
+        "hint": "Дієслово на <code>-uir</code> у 3-й особі множини змінює <code>i → y</code>!",
+        "explanation": "<code>construir</code> у 3-й особі множини дає <code>construyeron</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Учора я пошукав(ла) квартиру у Вальядоліді й прийшов(ла) додому пізно.",
+        "solution": "Ayer busqué un piso en Valladolid y llegué tarde a casa.",
+        "accepted": [
+          "Ayer busqué un piso en Valladolid y llegué tarde a casa.",
+          "Ayer busqué piso en Valladolid y llegué tarde a casa."
+        ],
+        "hint": "Дві орфографічні зміни в <code>yo</code>: <code>buscar → busqué</code> і <code>llegar → llegué</code>.",
+        "explanation": "<code>-car → -qué</code> (<code>busqué</code>) і <code>-gar → -gué</code> (<code>llegué</code>) — обидва з тильдою!"
+      },
+      {
+        "prompt": "У 2018 році я почав(ла) вивчати медицину й закінчив(ла) університет у 2024-му.",
+        "solution": "En 2018 empecé a estudiar medicina y me gradué en 2024.",
+        "accepted": [
+          "En 2018 empecé a estudiar medicina y me gradué en 2024.",
+          "En 2018 empecé a estudiar Medicina y me gradué en 2024."
+        ],
+        "hint": "<code>empezar → empecé a estudiar</code> + <code>graduarse → me gradué</code>.",
+        "explanation": "<code>-zar → -cé</code> (<code>empecé</code>) + зворотне біографічне дієслово <code>me gradué</code>."
+      },
+      {
+        "prompt": "Офіціант подав нам їжу, а Марта замовила каву.",
+        "solution": "El camarero nos sirvió la comida y Marta pidió un café.",
+        "accepted": [
+          "El camarero nos sirvió la comida y Marta pidió un café."
+        ],
+        "hint": "Два дієслова «підошви» <code>e → i</code> у 3-й особі однини: <code>servir → sirvió</code> і <code>pedir → pidió</code>.",
+        "explanation": "Обидва дієслова змінюють <code>e → i</code> у 3-й особі однини: <code>sirvió</code> та <code>pidió</code>."
+      },
+      {
+        "prompt": "Минулої ночі діти проспали десять годин поспіль.",
+        "solution": "Anoche los niños durmieron diez horas seguidas.",
+        "accepted": [
+          "Anoche los niños durmieron diez horas seguidas.",
+          "Anoche los niños durmieron diez horas."
+        ],
+        "hint": "<code>Anoche</code> + «підошва» <code>o → u</code> у 3-й особі множини: <code>durmieron</code>.",
+        "explanation": "<code>dormir → durmieron</code> (<code>o → u</code> у 3-й ос. множини)."
+      },
+      {
+        "prompt": "Мій дідусь народився у Вальядоліді й прочитав тисячі книжок.",
+        "solution": "Mi abuelo nació en Valladolid y leyó miles de libros.",
+        "accepted": [
+          "Mi abuelo nació en Valladolid y leyó miles de libros."
+        ],
+        "hint": "<code>nacer → nació</code> + «підошва» <code>leer → leyó</code>.",
+        "explanation": "<code>Mi abuelo nació en Valladolid y leyó miles de libros.</code>"
+      },
+      {
+        "prompt": "Через два роки вони переїхали до Мадрида й одружилися.",
+        "solution": "Dos años después se mudaron a Madrid y se casaron.",
+        "accepted": [
+          "Dos años después se mudaron a Madrid y se casaron.",
+          "Dos años más tarde se mudaron a Madrid y se casaron."
+        ],
+        "hint": "<code>Dos años después</code> + <code>se mudaron a Madrid y se casaron</code>.",
+        "explanation": "Класична біографічна зв’язка: <code>Dos años después se mudaron a Madrid y se casaron.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Орфографія в «yo» та дієслова «підошви»",
+      "items": [
+        {
+          "term": "-car → -qué (ЛИШЕ yo!)",
+          "meaning": "busqué, saqué, toqué (але buscaste, buscó)"
+        },
+        {
+          "term": "-gar → -gué (ЛИШЕ yo!)",
+          "meaning": "llegué, pagué, jugué (але llegaste, llegó)"
+        },
+        {
+          "term": "-zar → -cé (ЛИШЕ yo!)",
+          "meaning": "empecé, comencé, crucé (але empezaste, empezó)"
+        },
+        {
+          "term": "«Підошва» e → i (ЛИШЕ 3-тя ос.)",
+          "meaning": "pedir: pidió / pidieron; servir: sirvió / sirvieron (але yo pedí!)"
+        },
+        {
+          "term": "«Підошва» o → u (ЛИШЕ 3-тя ос.)",
+          "meaning": "dormir: durmió / durmieron; morir: murió / murieron (але yo dormí!)"
+        },
+        {
+          "term": "«Підошва» i → y (ЛИШЕ 3-тя ос.)",
+          "meaning": "leer: leyó / leyeron; oír: oyó / oyeron; construir: construyó / construyeron"
+        }
+      ]
+    },
+    {
+      "title": "Біографія та життєві етапи",
+      "items": [
+        {
+          "term": "nacer en · crecer en",
+          "meaning": "народитися в · вирости в"
+        },
+        {
+          "term": "estudiar · graduarse en",
+          "meaning": "навчатися · закінчити університет за фахом"
+        },
+        {
+          "term": "empezar a trabajar · mudarse a",
+          "meaning": "почати працювати · переїхати до"
+        },
+        {
+          "term": "conocer a · casarse con",
+          "meaning": "познайомитися з (Indefinido!) · одружитися з"
+        },
+        {
+          "term": "a los … años",
+          "meaning": "у … років (у віці … років)"
+        },
+        {
+          "term": "al año siguiente · … años después · más tarde",
+          "meaning": "наступного року · через … років · пізніше"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуски в 1-й особі однини (yo): «Ayer ___ un billete, ___ con tarjeta y ___ tarde.» (buscar / pagar / llegar)",
+      "options": [
+        "buscé / pagé / llegé",
+        "busqué / pagué / llegué",
+        "busque / pague / llegue",
+        "busqué / pagé / llegué"
+      ],
+      "answer": 1,
+      "why": "У <code>yo</code> спрацьовують <code>-car → -qué</code> (<code>busqué</code>) і <code>-gar → -gué</code> (<code>pagué, llegué</code>) з обов’язковою тильдою."
+    },
+    {
+      "prompt": "Оберіть речення, де ПРАВИЛЬНО вжито дієслово «pedir» у різних особах:",
+      "options": [
+        "Yo pidí agua y mi amigo pedió vino.",
+        "Yo pedí agua y mi amigo pedió vino.",
+        "Yo pedí agua y mi amigo pidió vino.",
+        "Yo pidí agua y mi amigo pidió vino."
+      ],
+      "answer": 2,
+      "why": "У дієсловах «підошви» зміна <code>e → i</code> відбувається ЛИШЕ в 3-й особі: <code>yo pedí</code> (правильно!), <code>mi amigo pidió</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿___ vosotros el ruido anoche? Elena ___ algo en el jardín.» (oír)",
+      "options": [
+        "Oísteis / oyó",
+        "Oyisteis / oió",
+        "Oisteis / oyó",
+        "Oísteis / oió"
+      ],
+      "answer": 0,
+      "why": "У <code>oír</code> форма <code>vosotros</code> має тильду на <code>í</code> (<code>oísteis</code>), а 3-тя особа однини змінює <code>i → y</code> (<code>oyó</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Cervantes ___ en 1616, pero millones de personas ___ su novela.» (morir / leer)",
+      "options": [
+        "morió / leieron",
+        "murió / leieron",
+        "morió / leyeron",
+        "murió / leyeron"
+      ],
+      "answer": 3,
+      "why": "<code>morir</code> дає «підошву» <code>o → u</code> (<code>murió</code>), а <code>leer</code> — «підошву» <code>i → y</code> (<code>leyeron</code>)."
+    },
+    {
+      "prompt": "Як точно перекладається речення «En 2020 conocí a Sofía en Valladolid»?",
+      "options": [
+        "У 2020 році я вже знав(ла) Софію у Вальядоліді.",
+        "У 2020 році я познайомився(лася) із Софією у Вальядоліді.",
+        "У 2020 році я одружився(лася) із Софією у Вальядоліді.",
+        "У 2020 році я попрощався(лася) із Софією у Вальядоліді."
+      ],
+      "answer": 1,
+      "why": "У <code>Pretérito Indefinido</code> дієслово <code>conocer a</code> означає першу зустріч — «познайомитися з кимось»."
+    },
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНЕ речення біографії:",
+      "options": [
+        "En veinte años me mudé en Madrid y empecé trabajar.",
+        "A los veinte años me mudé a Madrid y empecé a trabajar.",
+        "A los veinte años me mudé a Madrid y empezé a trabajar.",
+        "A veinte años me mudé en Madrid y empecé a trabajar."
+      ],
+      "answer": 1,
+      "why": "Правильні конструкції: <code>a los veinte años</code> (у 20 років), <code>mudarse a</code> і <code>empecé a trabajar</code> (<code>-zar → -cé</code> + <code>a</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Мінібіографія: мій шлях або портрет видатної людини",
+    "prompt": "<p>Напишіть зв’язну мінібіографію (7–9 речень) про себе, когось із рідних або відому постать (наприклад, іспанського письменника, художника чи актора) у <code>Pretérito Indefinido</code>:</p><ol><li><strong>Початок шляху (2–3 речення):</strong> використайте <code>nacer</code>, <code>estudiar</code>, <code>graduarse</code> і віковий маркер <code>a los … años</code>.</li><li><strong>Повороти й події (3 речення):</strong> обов’язково включіть щонайменше одне дієслово на <code>-car/-gar/-zar</code> у <code>yo</code> (або <code>empecé / llegué / busqué</code>) і щонайменше два дієслова «підошви» в 3-й особі (<code>pidió, durmió, leyó, oyó, murió, construyó</code>).</li><li><strong>Зв’язність (2–3 речення):</strong> поєднайте події конекторами <code>dos años después / al año siguiente / más tarde</code> і додайте <code>mudarse a</code>, <code>conocer a</code> або <code>casarse con</code>.</li></ol>",
+    "criteria": [
+      "Правильно застосовано орфографічну зміну в «yo» (-car → -qué, -gar → -gué, -zar → -cé) із тильдою на останньому складі.",
+      "Коректно вжито щонайменше два дієслова «підошви» в 3-й особі (e→i, o→u або i→y) без помилкової зміни в інших особах.",
+      "Використано щонайменше 4 біографічні дієслова з точними прийменниками (nacer en, graduarse en, mudarse a, conocer a, casarse con, empezar a).",
+      "Події логічно поєднано конекторами (a los … años, al año siguiente, … años después)."
+    ]
+  }
+}

@@ -1,0 +1,605 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Купувати подарунки у спеціалізованих крамницях Іспанії (<code>la librería, la perfumería, la tienda de artesanía, cerámica</code>) та просити красиво їх упакувати (<code>envolver para regalo, el tique regalo</code>).",
+    "Упевнено поєднувати непрямий і прямий займенники (<strong>IO + DO</strong>) у живих фразах шопінгу: <code>¿Me lo puede envolver?, ¿Me lo envuelve?, Te la recomiendo</code>.",
+    "Правильно вживати перехід <strong>le / les → se</strong> перед <code>lo / la / los / las</code> (<code>Se lo regalo a mi hermana, Se la compro a mis padres</code>).",
+    "Вибирати влучні іспанські слова для подарунків і сувенірів (<code>el detalle, la artesanía, la cerámica, el papel de regalo, la tarjeta</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Подвійні займенники в магазині («¿Me lo envuelve?», «Se lo regalo a mi hermana»)",
+      "notes": [
+        "У чарівних крамничках Толедо — від ремісничої кераміки (<code>artesanía y cerámica</code>) до затишних книгарень (<code>librería</code>) і парфумерій (<code>perfumería</code>) — ви постійно говоритимете: «Загорніть <strong>мені це</strong>, будь ласка» або «Я дарую <strong>це їй</strong>».",
+        "<strong>1. Порядок завжди один — КОМУ (непрямий) + ЩО (прямий):</strong> спочатку ставимо <code>me / te / nos / os</code> (кому?), а одразу за ним <code>lo / la / los / las</code> (що?): <code>¿<strong>Me lo</strong> envuelve para regalo?</code> («Загорнете мені його як подарунок?»), <code>¿<strong>Me la</strong> puede envolver, por favor?</code> (для жіночого роду, напр. <code>la taza</code>).",
+        "<strong>2. Золоте правило <code>le / les → se</code>:</strong> в іспанській мові ніколи не кажуть «le lo» чи «les la» (це немилозвучно!). Коли перед <code>lo / la / los / las</code> мав би стояти <code>le</code> або <code>les</code>, він <strong>завжди перетворюється на <code>se</code></strong>: <code><strong>Se lo</strong> regalo a mi hermana</code> («Я дарую його моїй сестрі»), <code><strong>Se las</strong> compro a mis amigos</code> («Я купую їх моїм друзям»).",
+        "<strong>3. Де ставити займенники з <code>poder + інфінітив</code>:</strong> обидва варіанти правильні! Або перед першим дієсловом (<code>¿<strong>Me lo</strong> puede envolver?</code>), або разом у кінці інфінітива (<code>¿Puede envolver<strong>melo</strong>?</code> — зі збереженням наголосу: <code>envolvérmelo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Зв’язка займенників",
+            "Правило",
+            "Приклад у крамниці (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "me + lo / la",
+              "мені його / її",
+              "¿Me lo puede envolver para regalo, por favor?",
+              "Чи можете загорнути мені його як подарунок, будь ласка?"
+            ],
+            [
+              "me + los / las",
+              "мені їх (ч. р. / ж. р.)",
+              "¿Me los envuelve por separado, por favor?",
+              "Загорнете мені їх окремо, будь ласка?"
+            ],
+            [
+              "te + lo / la",
+              "тобі його / її",
+              "Claro, ahora mismo te lo envuelvo con un lazo.",
+              "Звісно, прямо зараз загорну його тобі зі стрічкою."
+            ],
+            [
+              "le → se + lo / la",
+              "йому / їй його / її (Ніколи «le lo»!)",
+              "Se lo regalo a mi hermana por su cumpleaños.",
+              "Я дарую його моїй сестрі на день народження."
+            ],
+            [
+              "les → se + los / las",
+              "їм їх (Ніколи «les los»!)",
+              "Estas tazas de cerámica se las llevo a mis padres.",
+              "Ці керамічні чашки я везу своїм батькам."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿me lo puede envolver para regalo y poner un tique regalo?",
+          "Перепрошую, чи можете загорнути мені його як подарунок і покласти подарунковий чек?",
+          "",
+          "/peɾˈðone me lo ˈpweðe emboˈlβeɾ ˈpaɾa reˈɣalo i poˈneɾ un ˈtike reˈɣalo/"
+        ],
+        [
+          "Es un detalle de artesanía de Toledo: se lo regalo a mi hermana.",
+          "Це невеличкий сувенір ручної роботи з Толедо: я дарую його моїй сестрі.",
+          "",
+          "/ˈes un deˈtaʎe ðe aɾtesaˈnia ðe toˈleðo se lo reˈɣalo a mi eɾˈmana/"
+        ],
+        [
+          "¿Me la envuelve, por favor? Esta cerámica es para mi madre.",
+          "Загорнете мені її, будь ласка? Ця кераміка для моєї мами.",
+          "",
+          "/me la emˈbwelβe poɾ faˈβoɾ ˈesta θeˈɾamika ˈes ˈpaɾa mi ˈmaðɾe/"
+        ],
+        [
+          "Compré dos novelas en la librería y se las voy a regalar a mis amigos.",
+          "Я купив(ла) два романи в книгарні й збираюся подарувати їх друзям.",
+          "",
+          "/komˈpɾe ˈðoz noˈβelas en la liβɾeˈɾia i se laz ˈβoj a reɣaˈlaɾ a mis aˈmiɣos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з фальшивим другом: «la librería» ≠ бібліотека!",
+        "body": "В Іспанії <code>la librería</code> — це <strong>книгарня</strong> (де купують книги), а бібліотека — це <code>la biblioteca</code>! Так само <code>la papelería</code> — крамниця канцтоварів і листівок, а <code>la perfumería</code> — магазин парфумів і косметики."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Бутики й подарункові крамниці в Іспанії: святкове пакування та «tique regalo».",
+        "altText": "Ілюстрація бутика в Іспанії з вибором подарунків і пакуванням"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Подарункові традиції в Іспанії: «detalle», «tique regalo» і крамниці Толедо",
+      "notes": [
+        "Толедо славиться на всю Іспанію своїми ремісничими крамницями: ручною <strong>cerámica</strong> (керамікою), традиційною <strong>artesanía</strong>, місцевим марципаном (<code>mazapán de Toledo</code>) та атмосферними книгарнями й парфумеріями на вузьких вуличках старого міста.",
+        "Коли ви купуєте щось у подарунок в Іспанії, на касі майже завжди варто попросити дві безкоштовні або символічні послуги: <mark><code>¿Me lo puede envolver para regalo?</code></mark> (загорнути в подарунковий папір) та <strong><code>¿Me puede dar un tique regalo?</code></strong> — спеціальний чек <strong>без зазначеної ціни</strong>, за яким отримувач зможе обміняти подарунок, якщо не підійде розмір або аромат!",
+        "В іспанській культурі слово <strong>un detalle</strong> («невеличкий знак уваги / приємний подаруночок») звучить надзвичайно тепло. Якщо ви йдете в гості чи привезли сувенір із подорожі, іспанці зазвичай кажуть: <code>Te he traído un pequeño detalle de Toledo</code> («Я привіз/привезла тобі невеличкий сувенір із Толедо»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза в подарунковій крамниці (ES)",
+            "Коли сказати",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Es para regalo, ¿me lo puede envolver?",
+              "На касі перед оплатою",
+              "Це на подарунок, чи можете мені його загорнути?"
+            ],
+            [
+              "¿Me puede hacer un tique regalo, por favor?",
+              "Щоб у чеку не було видно ціни",
+              "Чи можете зробити мені подарунковий чек, будь ласка?"
+            ],
+            [
+              "Busco un detalle especial para mi hermana.",
+              "Попросити пораду в продавця",
+              "Я шукаю особливий невеличкий подарунок для сестри."
+            ],
+            [
+              "¿Tenéis una bolsa o una tarjeta para escribir algo?",
+              "Додати листівку або подарунковий пакет",
+              "У вас є пакетик або листівка, щоб щось написати?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Me puede hacer un tique regalo por si mi hermana quiere cambiar el perfume?",
+          "Чи можете зробити мені подарунковий чек про всяк випадок, якщо сестра захоче обміняти парфуми?",
+          "",
+          "/me ˈpweðe aˈθeɾ un ˈtike reˈɣalo poɾ si mi eɾˈmana ˈkjeɾe kamˈbjaɾ el peɾˈfume/"
+        ],
+        [
+          "En Toledo hay tiendas preciosas de artesanía y cerámica pintada a mano.",
+          "У Толедо є чудові крамниці ремесел і кераміки, розписаної вручну.",
+          "",
+          "/en toˈleðo ˈaj ˈtjendas pɾeˈθjosaz ðe aɾtesaˈnia i θeˈɾamika pinˈtaða a ˈmano/"
+        ],
+        [
+          "Busco un detalle bonito en la perfumería o en la librería del centro.",
+          "Я шукаю гарний невеличкий подарунок у парфумерії або в книгарні в центрі.",
+          "",
+          "/ˈbusko un deˈtaʎe βoˈnito en la peɾfumeˈɾia o en la liβɾeˈɾia ðel ˈθentɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Про наголос у «envolver» (o → ue)",
+        "body": "Дієслово <code>envolver</code> («загортати») має чергування <code>o → ue</code> у теперішньому часі: <code>envuelvo, envuelves, envuelve</code> (<code>¿Me lo envuelve?</code>). А дієприкметник у нього неправильний: <code>envuelto</code> (<code>ya está envuelto</code> — «уже загорнуто»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 слів для подарунків, пакування й бутиків",
+      "notes": [
+        "12 виразних слів, щоб легко обирати подарунки, сувеніри та святкове пакування в Іспанії.",
+        "Звертайте увагу на кастильський <code>/θ/</code> у <code>cerámica, lazo, especial</code> та <code>/ʎ/</code> у <code>detalle</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "envolver para regalo",
+              "загорнути як подарунок",
+              "дієсл. вираз",
+              "/emboˈlβeɾ ˈpaɾa reˈɣalo/",
+              "¿Me lo puede envolver para regalo, por favor?"
+            ],
+            [
+              "el tique regalo",
+              "подарунковий чек (без ціни)",
+              "ім. ч. р.",
+              "/el ˈtike reˈɣalo/",
+              "Con el tique regalo tiene treinta días para cambiarlo."
+            ],
+            [
+              "el detalle",
+              "невеличкий подарунок, знак уваги",
+              "ім. ч. р.",
+              "/el deˈtaʎe/",
+              "Quiero llevar un detalle de Toledo a mis amigos."
+            ],
+            [
+              "la artesanía",
+              "ремісничі вироби, ручна робота",
+              "ім. ж. р.",
+              "/la aɾtesaˈnia/",
+              "Esta tienda vende artesanía tradicional española."
+            ],
+            [
+              "la cerámica",
+              "кераміка",
+              "ім. ж. р.",
+              "/la θeˈɾamika/",
+              "Me encanta este cuenco de cerámica azul."
+            ],
+            [
+              "la perfumería",
+              "магазин парфумів і косметики",
+              "ім. ж. р.",
+              "/la peɾfumeˈɾia/",
+              "En la perfumería me dieron dos muestras gratis."
+            ],
+            [
+              "la librería",
+              "книгарня",
+              "ім. ж. р.",
+              "/la liβɾeˈɾia/",
+              "Compré una guía de viaje en una librería local."
+            ],
+            [
+              "regalar",
+              "дарувати",
+              "дієсл. (-ar)",
+              "/reɣaˈlaɾ/",
+              "Se lo regalo a mi hermana por su cumpleaños."
+            ],
+            [
+              "el papel de regalo",
+              "подарунковий папір",
+              "ім. ч. р.",
+              "/el paˈpel de reˈɣalo/",
+              "Tienen un papel de regalo precioso con flores."
+            ],
+            [
+              "el lazo",
+              "бант, декоративна стрічка",
+              "ім. ч. р.",
+              "/el ˈlaθo/",
+              "¿Quieres que le ponga un lazo rojo?"
+            ],
+            [
+              "la tarjeta",
+              "листівка (подарункова)",
+              "ім. ж. р.",
+              "/la taɾˈxeta/",
+              "Voy a escribir una dedicatoria en la tarjeta."
+            ],
+            [
+              "por separado",
+              "окремо (загорнути)",
+              "присл. вираз",
+              "/poɾ sepaˈɾaðo/",
+              "Son dos regalos distintos, ¿me los envuelve por separado?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Me lo envuelve para regalo con papel bonito y un lazo, por favor?",
+          "Загорнете мені його як подарунок у гарний папір і зі стрічкою, будь ласка?",
+          "",
+          "/me lo emˈbwelβe ˈpaɾa reˈɣalo kom paˈpel boˈnito i un ˈlaθo poɾ faˈβoɾ/"
+        ],
+        [
+          "Este plato de cerámica pintado a mano se lo regalo a mi hermana.",
+          "Цю розписану вручну керамічну тарілку я дарую своїй сестрі.",
+          "",
+          "/ˈeste ˈplato ðe θeˈɾamika pinˈtaðo a ˈmano se lo reˈɣalo a mi eɾˈmana/"
+        ],
+        [
+          "¿Me da también un tique regalo y una tarjeta pequeña?",
+          "Дасте мені також подарунковий чек і маленьку листівку?",
+          "",
+          "/me ˈða tamˈbjen un ˈtike reˈɣalo i ˈuna taɾˈxeta peˈkeɲa/"
+        ],
+        [
+          "Compré un detalle en la perfumería y una novela en la librería de la plaza.",
+          "Я купив(ла) невеличкий подарунок у парфумерії та роман у книгарні на площі.",
+          "",
+          "/komˈpɾe un deˈtaʎe en la peɾfumeˈɾia i ˈuna noˈβela en la liβɾeˈɾia ðe la ˈplaθa/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У крамниці ремесел і кераміки в Толедо",
+      "notes": [
+        "Анна обирає подарунки в історичному центрі Толедо для сестри й друзів. Зверніть увагу на подвійні займенники (<code>se lo regalo, me lo puede envolver, me los envuelve</code>) та <code>tique regalo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependienta",
+          "target": "¡Buenos días! Bienvenida. ¿Buscas algún recuerdo de Toledo o un regalo especial?",
+          "translation": "Доброго ранку! Ласкаво просимо. Шукаєш якийсь сувенір із Толедо чи особливий подарунок?",
+          "note": "<code>recuerdo</code> — сувенір на згадку про подорож."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Buenos días. Busco un detalle de artesanía para mi hermana; es su cumpleaños la semana que viene.",
+          "translation": "Доброго ранку. Я шукаю невеличкий ремісничий подарунок для сестри; наступного тижня її день народження.",
+          "note": "<code>un detalle de artesanía</code> — приємний подарунок ручної роботи."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Mira, tenemos estas tazas y este plato de cerámica hechos a mano aquí en la región.",
+          "translation": "Подивися, у нас є ось ці чашки й ця керамічна тарілка, зроблені вручну тут у регіоні.",
+          "note": "<code>hechos a mano</code> = зроблені вручну."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Qué bonito el plato azul! Me encanta: se lo regalo a mi hermana seguro.",
+          "translation": "Яка гарна синя тарілка! Мені дуже подобається: точно подарую її сестрі.",
+          "note": "<code>se lo regalo a mi hermana</code> — правило <code>le → se</code> перед <code>lo</code> (<code>el plato</code>)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Y también me llevo estas dos tazas pequeñas. ¿Me lo puede envolver todo para regalo, por favor?",
+          "translation": "А ще я беру ці дві маленькі чашки. Чи можете загорнути мені все як подарунок, будь ласка?",
+          "note": "<code>¿Me lo puede envolver para regalo?</code> — подвійний займенник <code>me + lo</code>."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "¡Por supuesto! ¿Te lo envuelvo junto o prefieres los regalos por separado?",
+          "translation": "Звісно! Загорнути тобі разом чи краще подарунки окремо?",
+          "note": "<code>por separado</code> = окремо."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Por separado, por favor. ¿Y me puede dar un tique regalo para el plato?",
+          "translation": "Окремо, будь ласка. І чи можете дати мені подарунковий чек для тарілки?",
+          "note": "<code>tique regalo</code> — чек без ціни для обміну."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Claro que sí. Te pongo también una tarjeta pequeña y un lazo dorado, sin coste extra.",
+          "translation": "Звісно. Я покладу тобі ще маленьку листівку й золотисту стрічку без додаткової оплати.",
+          "note": "У багатьох іспанських бутиках пакування — приємний комплімент від магазину."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанські свята дарування: День Трьох Королів і книжковий Sant Jordi",
+        "body": "Окрім днів народження, головний день подарунків в Іспанії — <strong>6 січня (Día de Reyes)</strong>, коли вулиці переповнені пакетами з іграшками, книжками й парфумами. А <strong>23 квітня</strong> на <code>Día del Libro</code> (у Каталонії — <code>Sant Jordi</code>) в усіх <code>librerías</code> дарують книжки й троянди!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "envolver para regalo",
+      "el tique regalo",
+      "el detalle",
+      "la artesanía",
+      "la cerámica",
+      "la perfumería",
+      "la librería",
+      "regalar",
+      "el papel de regalo",
+      "el lazo",
+      "la tarjeta",
+      "por separado"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿me ___ puede envolver para regalo, por favor? (el libro — ч. р. одн.)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "Прямий займенник для іменника чоловічого роду в однині (<code>el libro</code>).",
+        "explanation": "Для <code>el libro</code> ставимо <code>lo</code>: <code>¿Me lo puede envolver?</code>"
+      },
+      {
+        "prompt": "Este perfume es para mi hermana: ___ lo regalo por su cumpleaños. (le → ?)",
+        "solution": "se",
+        "accepted": [
+          "se"
+        ],
+        "hint": "На що змінюється <code>le</code> перед <code>lo / la / los / las</code>?",
+        "explanation": "Перед <code>lo / la / los / las</code> займенник <code>le</code> завжди перетворюється на <code>se</code>: <code>se lo regalo</code>."
+      },
+      {
+        "prompt": "¿Me puede dar un ___ regalo por si quiere cambiar la talla?",
+        "solution": "tique",
+        "accepted": [
+          "tique",
+          "ticket"
+        ],
+        "hint": "Подарунковий чек без ціни: <code>el ___ regalo</code>.",
+        "explanation": "<code>El tique regalo</code> дозволяє обміняти річ без показу ціни."
+      },
+      {
+        "prompt": "Compré esta novela en una ___ muy acogedora del centro de Toledo.",
+        "solution": "librería",
+        "accepted": [
+          "librería",
+          "libreria"
+        ],
+        "hint": "Книгарня (де купують книги — не бібліотека!).",
+        "explanation": "<code>La librería</code> означає книжковий магазин."
+      },
+      {
+        "prompt": "¿Me lo ___ para regalo con un lazo, por favor? (envolver — usted, o → ue)",
+        "solution": "envuelve",
+        "accepted": [
+          "envuelve"
+        ],
+        "hint": "3-тя особа однини від <code>envolver</code> зі зміною <code>o → ue</code>.",
+        "explanation": "<code>Envolver → envuelve</code>: <code>¿Me lo envuelve para regalo?</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Чи можете загорнути мені його як подарунок, будь ласка?",
+        "solution": "¿Me lo puede envolver para regalo, por favor?",
+        "accepted": [
+          "¿Me lo puede envolver para regalo, por favor?",
+          "¿Me lo puedes envolver para regalo, por favor?",
+          "¿Puede envolvérmelo para regalo, por favor?"
+        ],
+        "hint": "<code>¿Me lo puede envolver…?</code> + <code>para regalo</code>.",
+        "explanation": "Подвійний займенник: спочатку <code>me</code> (кому), потім <code>lo</code> (що)."
+      },
+      {
+        "prompt": "Я дарую його моїй сестрі.",
+        "solution": "Se lo regalo a mi hermana.",
+        "accepted": [
+          "Se lo regalo a mi hermana."
+        ],
+        "hint": "<code>le → se</code> перед <code>lo</code> + <code>regalo a mi hermana</code>.",
+        "explanation": "Ніколи не кажемо «le lo»: правильна форма — <code>se lo regalo</code>."
+      },
+      {
+        "prompt": "Чи можете дати мені подарунковий чек?",
+        "solution": "¿Me puede dar un tique regalo?",
+        "accepted": [
+          "¿Me puede dar un tique regalo?",
+          "¿Me puedes dar un tique regalo?",
+          "¿Me puede hacer un tique regalo?"
+        ],
+        "hint": "<code>¿Me puede dar…?</code> + <code>un tique regalo</code>.",
+        "explanation": "У магазинах Іспанії <code>tique regalo</code> — стандартний чек без ціни."
+      },
+      {
+        "prompt": "Я шукаю невеличкий ремісничий подарунок із кераміки.",
+        "solution": "Busco un detalle de artesanía de cerámica.",
+        "accepted": [
+          "Busco un detalle de artesanía de cerámica.",
+          "Busco un detalle de cerámica artesanal."
+        ],
+        "hint": "<code>un detalle</code> + <code>de artesanía</code> + <code>de cerámica</code>.",
+        "explanation": "<code>Un detalle</code> — природне іспанське слово для приємного подаруночка."
+      },
+      {
+        "prompt": "Загорнете мені їх окремо, будь ласка?",
+        "solution": "¿Me los envuelve por separado, por favor?",
+        "accepted": [
+          "¿Me los envuelve por separado, por favor?",
+          "¿Me las envuelve por separado, por favor?",
+          "¿Me los envuelves por separado, por favor?"
+        ],
+        "hint": "<code>¿Me los envuelve…?</code> + <code>por separado</code>.",
+        "explanation": "<code>Envolver</code> у 3-й особі має форму <code>envuelve</code>, а «окремо» — <code>por separado</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Подвійні займенники в магазині",
+      "items": [
+        {
+          "term": "¿Me lo puede envolver, por favor?",
+          "meaning": "Чи можете загорнути мені його, будь ласка?"
+        },
+        {
+          "term": "¿Me lo / la envuelve?",
+          "meaning": "Загорнете мені його / її?"
+        },
+        {
+          "term": "le / les → se (перед lo, la, los, las)",
+          "meaning": "золоте правило заміни (ніколи «le lo»!)"
+        },
+        {
+          "term": "Se lo regalo a mi hermana.",
+          "meaning": "Я дарую його моїй сестрі."
+        },
+        {
+          "term": "por separado",
+          "meaning": "окремо"
+        }
+      ]
+    },
+    {
+      "title": "Подарунки, пакування й крамниці",
+      "items": [
+        {
+          "term": "envolver para regalo · el papel de regalo · el lazo",
+          "meaning": "загорнути як подарунок · подарунковий папір · стрічка/бант"
+        },
+        {
+          "term": "el tique regalo · la tarjeta",
+          "meaning": "подарунковий чек (без ціни) · листівка"
+        },
+        {
+          "term": "el detalle · la artesanía · la cerámica",
+          "meaning": "знак уваги/сувенір · ремесла · кераміка"
+        },
+        {
+          "term": "la librería · la perfumería",
+          "meaning": "книгарня · магазин парфумів і косметики"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильне речення для «Я дарую його моїй сестрі»:",
+      "options": [
+        "Le lo regalo a mi hermana.",
+        "Se lo regalo a mi hermana.",
+        "Lo le regalo a mi hermana.",
+        "Me se regalo a mi hermana."
+      ],
+      "answer": 1,
+      "why": "Перед <code>lo / la / los / las</code> непрямий займенник <code>le</code> обов’язково переходить у <code>se</code>."
+    },
+    {
+      "prompt": "Що таке «el tique regalo» в іспанських магазинах?",
+      "options": [
+        "Купон на безкоштовну доставку",
+        "Чек без зазначеної ціни, щоб отримувач міг обміняти подарунок",
+        "Подарунковий папір зі стрічкою",
+        "Рекламна листівка"
+      ],
+      "answer": 1,
+      "why": "<code>El tique regalo</code> приховує ціну, але підтверджує покупку для можливого обміну."
+    },
+    {
+      "prompt": "Де в Іспанії ви купуєте нову книгу в подарунок?",
+      "options": [
+        "En la biblioteca",
+        "En la librería",
+        "En la perfumería",
+        "En el almacén"
+      ],
+      "answer": 1,
+      "why": "<code>La librería</code> — книгарня (а <code>la biblioteca</code> — бібліотека, де книги позичають)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Perdone, ¿me lo ___ para regalo, por favor?» (envolver, usted)",
+      "options": [
+        "envolve",
+        "envuelve",
+        "envuelvo",
+        "envuelven"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>envolver</code> має чергування <code>o → ue</code>: для <code>usted</code> форма — <code>envuelve</code>."
+    },
+    {
+      "prompt": "Що означає фраза «¿Me los envuelve por separado?»?",
+      "options": [
+        "Загорнете мені їх разом в одну коробку?",
+        "Загорнете мені їх окремо?",
+        "Чи можна повернути їх завтра?",
+        "Чи є на них знижка?"
+      ],
+      "answer": 1,
+      "why": "<code>Por separado</code> означає «окремо» — дуже корисно, коли купуєте кілька подарунків різним людям."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Толедо: обираємо й пакуємо подарунки в бутику",
+    "prompt": "<p>Уявіть, що ви гуляєте старим містом Толедо й заходите до крамниці <strong>artesanía / cerámica</strong>, <strong>librería</strong> або <strong>perfumería</strong>, щоб купити два подарунки (наприклад, для сестри та для друга). Напишіть діалог із продавцем (6–8 реплік):</p><ol><li>Поясніть, для кого шукаєте <code>detalle</code>, і використайте щонайменше одне речення з <code>se lo / se la / se los</code> (наприклад, <code>Se lo regalo a mi hermana</code>).</li><li>Попросіть загорнути покупки за допомогою подвійних займенників (<code>¿Me lo puede envolver, por favor?</code> або <code>¿Me los envuelve por separado?</code>).</li><li>Запитайте про <code>tique regalo</code> та <code>tarjeta</code> або <code>lazo</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито подвійні займенники: «me lo / me la / me los» та перехід «le → se» (se lo regalo…).",
+      "Природно використано «envolver para regalo» та запит про «tique regalo».",
+      "Вплетено щонайменше п’ять слів уроку (detalle, artesanía, cerámica, librería, perfumería, papel de regalo, lazo, por separado)."
+    ]
+  }
+}

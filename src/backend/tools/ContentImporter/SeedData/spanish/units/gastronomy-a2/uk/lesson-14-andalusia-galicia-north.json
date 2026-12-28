@@ -1,0 +1,602 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 60,
+  "objectives": [
+    "Порівнювати гастрономію півдня Іспанії (Андалусія: <code>salmorejo</code>, <code>pescaíto frito</code>, <code>aceite de oliva virgen extra</code>) і зеленої півночі (Галісія та Астурія: <code>pulpo a la gallega</code>, <code>empanada</code>, <code>fabada</code>, <code>sidra</code>).",
+    "Упевнено будувати ступені порівняння прикметників (<code>más … que</code>, <code>menos … que</code>, <code>tan … como</code>, <code>mejor / peor</code>) на прикладі іспанських страв.",
+    "Емоційно оцінювати смак за допомогою абсолютного найвищого ступеня <code>-ísimo / -ísima</code>: <code>riquísimo</code>, <code>fresquísimo</code>, <code>buenísimo</code>.",
+    "Висловлювати особисті смакові вподобання під час гастрономічної подорожі Іспанією."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Порівняння і захват смаком: «más sabroso que» та «riquísimo»",
+      "notes": [
+        "Коли ви порівнюєте кухню сонячної Андалусії з ситними стравами Галісії й Астурії, в іспанській працюють три чіткі формули: <strong>más + прикметник + que</strong> («більш … ніж»), <strong>menos + прикметник + que</strong> («менш … ніж») і <strong>tan + прикметник + como</strong> («такий самий …, як»).",
+        "Пам’ятайте два найчастіші винятки: замість <em>más bueno</em> майже завжди кажуть <strong>mejor que</strong> («кращий за»), а замість <em>más malo</em> — <strong>peor que</strong> («гірший за»). Проте коли йдеться саме про смак їжі, <code>más bueno</code> також трапляється в розмовній мові.",
+        "А щоб передати справжній іспанський захват («неймовірно смачний!», «надзвичайно свіжий!»), додайте суфікс <strong>-ísimo / -ísima / -ísimos / -ísimas</strong> до основи прикметника. Увага на орфографію: <code>rico → riquísimo</code> (c → qu), <code>fresco → fresquísimo</code> (c → qu), <code>sabroso → sabrosísimo</code>, <code>bueno → buenísimo</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Граматична формула (ES)",
+            "Значення (UK)",
+            "Важлива деталь",
+            "Гастрономічний приклад (ES)"
+          ],
+          "rows": [
+            [
+              "más + прикм. + que",
+              "більш …, ніж",
+              "Прикметник узгоджується в роді й числі",
+              "El salmorejo es más espeso que el gazpacho."
+            ],
+            [
+              "menos + прикм. + que",
+              "менш …, ніж",
+              "М’який спосіб порівняти",
+              "El pescaíto frito es menos pesado que la fabada."
+            ],
+            [
+              "tan + прикм. + como",
+              "такий самий …, як",
+              "З прикметниками завжди «tan»",
+              "La empanada gallega es tan sabrosa como el pulpo."
+            ],
+            [
+              "mejor que / peor que",
+              "кращий за / гірший за",
+              "Без «más» попереду!",
+              "Este aceite de oliva es mejor que el del súper."
+            ],
+            [
+              "основа + -ísimo / -ísima",
+              "надзвичайно … / дуже …",
+              "c → qu (rico → riquísimo)",
+              "¡El pulpo a la gallega está riquísimo!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El salmorejo cordobés es más cremoso y más espeso que el gazpacho.",
+          "Кордовський сальморехо більш кремовий і густіший за гаспачо.",
+          "",
+          "/el salmoˈɾexo koɾðoˈβes ez ˈmas kɾeˈmoso i ˈmas esˈpeso ke el ɣaθˈpatʃo/"
+        ],
+        [
+          "La fabada asturiana es más contundente que el pescaíto frito de Cádiz.",
+          "Астурійська фабада ситніша за смажену рибку з Кадіса.",
+          "",
+          "/la faˈβaða astuˈɾjana ez ˈmas kontunˈdente ke el peskaˈito ˈfɾito ðe ˈkaðið/"
+        ],
+        [
+          "En Galicia el marisco está fresquísimo y la empanada de atún está riquísima.",
+          "У Галісії морепродукти надзвичайно свіжі, а пиріг емпанада з тунцем неймовірно смачний.",
+          "",
+          "/eŋ ɡaˈliθja el maˈɾisko esˈta fɾesˈkisimo i la empaˈnaða ðe aˈtun esˈta riˈkisima/"
+        ],
+        [
+          "La cocina del norte es tan variada como la cocina del sur.",
+          "Кухня півночі така ж різноманітна, як і кухня півдня.",
+          "",
+          "/la koˈθina ðel ˈnoɾte es tam baˈɾjaða ˈkomo la koˈθina ðel ˈsuɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на орфографію: «rico → riquísimo», «fresco → fresquísimo»",
+        "body": "Перед літерою <code>i</code> звук <code>/k/</code> в іспанській записується як <code>qu</code>. Тому <code>rico</code> (смачний) перетворюється на <code>riquísimo / riquísima</code>, а <code>fresco</code> (свіжий) — на <code>fresquísimo / fresquísima</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Від південного pescaíto frito в Кадісі до північного pulpo a la gallega.",
+        "altText": "Ілюстрація іспанського тапас-бару з регіональними стравами"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Гастро-подорож Іспанією: сонячний Південь проти зеленої Півночі",
+      "notes": [
+        "Іспанія — це континент смаків у межах однієї країни. Достатньо порівняти спекотну <strong>Андалусію</strong> на півдні та вологу зелену <strong>Галісію й Астурію</strong> на атлантичній півночі, щоб зрозуміти, як клімат формує тарілку.",
+        "<strong>Південь (Андалусія — Кадіс, Кордова, Севілья):</strong> у спеку рятує холодний густий крем-суп <code>salmorejo</code> (з томатів, хліба, часнику та щедрої цівки <code>aceite de oliva virgen extra</code>, прикрашений хамоном і вареним яйцем). На узбережжі Кадіса король вечора — <code>pescaíto frito</code>: хрусткі дрібні рибки, анчоуси та кальмари в паперовому кульку (<code>cartucho</code>).",
+        "<strong>Північ (Галісія та Астурія):</strong> прохолодні океанські вітри надихають на глибокі, зігрівальні смаки. У Галісії куштують ніжний <code>pulpo a la gallega</code> (восьминіг на дерев’яній тарілці з олією, крупною сіллю та паприкою <code>pimentón</code>) і золотистий пиріг <code>empanada gallega</code> з тунцем або мідіями.",
+        "А в сусідній Астурії зігріваються легендарною <code>fabada asturiana</code> (густе рагу з великої білої квасолі <code>fabes</code> і копченого м’яса), яку запивають освіжаючим яблучним сидром <code>sidra natural</code> — його наливають з висоти витягнутої руки (<code>escanciar la sidra</code>), щоб розкрити бульбашки й аромат."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Регіон Іспанії",
+            "Культові страви та продукти",
+            "Характер смаку"
+          ],
+          "rows": [
+            [
+              "Андалусія (Південь)",
+              "salmorejo, pescaíto frito, aceite de oliva virgen extra",
+              "Свіжий, хрусткий, легший, створений для спеки"
+            ],
+            [
+              "Галісія (Північний захід)",
+              "pulpo a la gallega, empanada gallega, marisco atlántico",
+              "Ніжний морський смак, паприка, домашня випічка"
+            ],
+            [
+              "Астурія (Північ)",
+              "fabada asturiana, queso Cabrales, sidra natural",
+              "Ситний (contundente), зігрівальний, гірсько-океанський"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El aceite de oliva virgen extra de Andalucía es el alma del salmorejo.",
+          "Оливкова олія першого віджиму з Андалусії — душа сальморехо.",
+          "",
+          "/el aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa ðe andaluˈθia ez el ˈalma ðel salmoˈɾexo/"
+        ],
+        [
+          "En Cádiz pedimos un cartucho de pescaíto frito recién hecho y muy crujiente.",
+          "У Кадісі ми замовили паперовий кульок свіжосмаженої й дуже хрусткої рибки.",
+          "",
+          "/eŋ ˈkaðið peˈðimos uŋ kaɾˈtutʃo ðe peskaˈito ˈfɾito reˈθjen ˈetʃo i muj kɾuˈxjente/"
+        ],
+        [
+          "En Asturias la sidra natural se sirve fresquita y se bebe de un trago.",
+          "В Астурії натуральний сидр подають прохолодним і випивають одним ковтком.",
+          "",
+          "/en astuˈɾjas la ˈsiðɾa natuˈɾal se ˈsiɾβe fɾesˈkita i se ˈβeβe ðe un ˈtɾaɣo/"
+        ],
+        [
+          "La empanada gallega es más ligera que la fabada, ideal para una excursión.",
+          "Галісійська емпанада легша за фабаду — ідеально для прогулянки.",
+          "",
+          "/la empaˈnaða ɣaˈʎeɣa ez ˈmas liˈxeɾa ke la faˈβaða | iðeˈal ˈpaɾa ˈuna ekskuɾˈsjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «pescaíto», а не «pescadito»?",
+        "body": "В Андалусії між голосними <code>-d-</code> у розмовній мові часто м’яко зникає. Саме тому зменшувальне <code>pescadito</code> стало офіційною гастрономічною назвою <code>pescaíto frito</code> по всій Іспанії!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 смаків Півдня та Півночі",
+      "notes": [
+        "Ця добірка поєднує знакові страви Андалусії, Галісії й Астурії з прикметниками, які допоможуть влучно описати текстуру й смак.",
+        "Звертайте увагу на наголос у <code>pescaíto</code>, <code>riquísimo</code> та <code>crujiente</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el salmorejo",
+              "сальморехо (густий холодний томатний суп)",
+              "ім. ч.р.",
+              "/el salmoˈɾexo/",
+              "El salmorejo lleva huevo duro y jamón."
+            ],
+            [
+              "el pescaíto frito",
+              "хрустка смажена дрібна рибка",
+              "ім. ч.р.",
+              "/el peskaˈito ˈfɾito/",
+              "En Cádiz el pescaíto frito está espectacular."
+            ],
+            [
+              "el aceite de oliva virgen extra",
+              "оливкова олія першого віджиму (Extra Virgin)",
+              "ім. ч.р.",
+              "/el aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa/",
+              "España produce un aceite de oliva virgen extra excelente."
+            ],
+            [
+              "el pulpo a la gallega",
+              "восьминіг по-галісійськи",
+              "ім. ч.р.",
+              "/el ˈpulpo a la ɣaˈʎeɣa/",
+              "El pulpo a la gallega lleva pimentón y sal gruesa."
+            ],
+            [
+              "la empanada",
+              "закритий пиріг (емпанада)",
+              "ім. ж.р.",
+              "/la empaˈnaða/",
+              "Hemos comprado una empanada de atún y pimiento."
+            ],
+            [
+              "la fabada",
+              "фабада (ситне рагу з білої квасолі)",
+              "ім. ж.р.",
+              "/la faˈβaða/",
+              "En invierno apetece mucho una buena fabada."
+            ],
+            [
+              "la sidra",
+              "сидр",
+              "ім. ж.р.",
+              "/la ˈsiðɾa/",
+              "La sidra asturiana es más seca que la dulce."
+            ],
+            [
+              "sabroso / sabrosa",
+              "насичений, дуже смачний",
+              "прикм.",
+              "/saˈβɾoso/",
+              "Este caldo está más sabroso que el de ayer."
+            ],
+            [
+              "riquísimo / riquísima",
+              "неймовірно смачний",
+              "прикм. (-ísimo)",
+              "/riˈkisimo/",
+              "¡Prueba este salmorejo, está riquísimo!"
+            ],
+            [
+              "crujiente",
+              "хрусткий",
+              "прикм.",
+              "/kɾuˈxjente/",
+              "El pescaíto frito queda muy crujiente por fuera."
+            ],
+            [
+              "contundente",
+              "ситний, поживний",
+              "прикм.",
+              "/kontunˈdente/",
+              "La fabada es un plato muy contundente."
+            ],
+            [
+              "ligero / ligera",
+              "легкий (про їжу)",
+              "прикм.",
+              "/liˈxeɾo/",
+              "En verano prefiero cenas más ligeras."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El pulpo a la gallega está tiernísimo y tiene un toque de pimentón picante.",
+          "Восьминіг по-галісійськи надзвичайно ніжний і має нотку гострої паприки.",
+          "",
+          "/el ˈpulpo a la ɣaˈʎeɣa esˈta tjeɾˈnisimo i ˈtjene un ˈtoke ðe pimenˈtom piˈkante/"
+        ],
+        [
+          "Para mí el salmorejo es mejor que el gazpacho porque es más cremoso.",
+          "Як на мене, сальморехо кращий за гаспачо, бо він більш кремовий.",
+          "",
+          "/ˈpaɾa ˈmi el salmoˈɾexo ez meˈxoɾ ke el ɣaθˈpatʃo ˈpoɾke ez ˈmas kɾeˈmoso/"
+        ],
+        [
+          "¿Te gusta más la comida ligera del sur o los platos contundentes del norte?",
+          "Тобі більше до вподоби легка їжа півдня чи ситні страви півночі?",
+          "",
+          "/te ˈɣusta ˈmaz la koˈmiða liˈxeɾa ðel ˈsuɾ o los ˈplatos kontunˈdentes ðel ˈnoɾte/"
+        ],
+        [
+          "Este aceite de oliva virgen extra es tan aromático como el del mercado local.",
+          "Ця оливкова олія першого віджиму така ж ароматна, як із місцевого ринку.",
+          "",
+          "/ˈeste aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa es tan aɾoˈmatiko ˈkomo el ðel meɾˈkaðo loˈkal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисна пара: «ligero» vs. «contundente»",
+        "body": "Якщо страва легка й освіжаюча (<code>salmorejo</code>, салат), кажіть <code>ligero/a</code>. Якщо ситна й калорійна (<code>fabada</code>, <code>cocido</code>), найкраще іспанське слово — <code>contundente</code> (або <code>pesado/a</code>, якщо занадто важка)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Південь проти Півночі на терасі в Кадісі",
+      "notes": [
+        "Марта (з Астурії) приїхала в гості до друга Хаві в Кадіс. За тарілкою смаженої рибки вони жваво порівнюють кухні своїх регіонів."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javi",
+          "target": "¡Bienvenida a Cádiz, Marta! Prueba este pescaíto frito recién salido de la cocina.",
+          "translation": "Ласкаво просимо до Кадіса, Марто! Скуштуй цю смажену рибку щойно з кухні.",
+          "note": "<code>recién salido</code> — «щойно вийшов / свіжоприготовлений»."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Mmm, está crujiente y riquísimo! Y este salmorejo con aceite de oliva virgen extra está buenísimo también.",
+          "translation": "Ммм, вона хрустка й неймовірно смачна! І цей сальморехо з оливковою олією першого віджиму теж чудовий.",
+          "note": "Форми найвищого ступеня <code>riquísimo</code> і <code>buenísimo</code> з дієсловом <code>estar</code> для смаку."
+        },
+        {
+          "speaker": "Javi",
+          "target": "¿Ves? En verano la cocina andaluza es más ligera y más fresca que la del norte.",
+          "translation": "Бачиш? Улітку андалуська кухня легша й свіжіша, ніж північна.",
+          "note": "Порівняння <code>más ligera y más fresca que…</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Eso es verdad, la fabada asturiana es mucho más contundente que el pescaíto frito, pero en enero no hay nada mejor.",
+          "translation": "Це правда, астурійська фабада значно ситніша за смажену рибку, але в січні немає нічого кращого.",
+          "note": "<code>mucho más … que</code> (підсилення порівняння) + <code>mejor</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Totalmente! El otoño pasado estuve en Galicia y probé un pulpo a la gallega tiernísimo y una empanada de zamburiñas.",
+          "translation": "Цілком згоден! Минулої осені я був у Галісії й скуштував надзвичайно ніжного восьминога по-галісійськи та емпанаду з гребінцями.",
+          "note": "<code>tiernísimo</code> (від <code>tierno</code> — ніжний)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "En Galicia el marisco es tan sabroso como el pescado de aquí. Eso sí, ¡echo de menos una botella de sidra bien fría!",
+          "translation": "У Галісії морепродукти такі ж смачні, як тутешня риба. Щоправда, мені бракує пляшки добре охолодженого сидру!",
+          "note": "Порівняння рівності <code>tan sabroso como</code> + <code>echar de menos</code> («сумувати за»)."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Trato hecho: hoy cenamos en la playa de Cádiz y en diciembre voy a Oviedo contigo a comer fabada y beber sidra.",
+          "translation": "Домовилися: сьогодні вечеряємо на пляжі в Кадісі, а в грудні я їду з тобою до Ов’єдо їсти фабаду й пити сидр.",
+          "note": "<code>¡Trato hecho!</code> — «Домовилися! / По руках!»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Фреїдурії Кадіса та сидрерії Астурії",
+        "body": "В Андалусії смажену рибу часто купують у спеціальних <code>freidurías</code> на вагу — у паперових кульках, щоб їсти на набережній. А в Астурії <code>sidrerías</code> мають спеціальні дерев’яні підлоги або жолобки: офіціант наливає <code>sidra</code> з висоти над головою, щоб напій наситився киснем!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el salmorejo",
+      "el pescaíto frito",
+      "el aceite de oliva virgen extra",
+      "el pulpo a la gallega",
+      "la empanada",
+      "la fabada",
+      "la sidra",
+      "sabroso",
+      "riquísimo",
+      "crujiente",
+      "contundente",
+      "ligero"
+    ],
+    "gaps": [
+      {
+        "prompt": "El salmorejo es ___ espeso que el gazpacho porque lleva más pan y aceite. (більш)",
+        "solution": "más",
+        "accepted": [
+          "más"
+        ],
+        "hint": "Порівняння вищості: <code>___ + прикметник + que</code> (не забудьте тильду!).",
+        "explanation": "Порівняння «густіший за» будується за схемою <code>más + прикметник + que</code>."
+      },
+      {
+        "prompt": "¡Prueba este pulpo a la gallega! Está ___ con el pimentón y el aceite. (rico + -ísimo)",
+        "solution": "riquísimo",
+        "accepted": [
+          "riquísimo"
+        ],
+        "hint": "<code>rico</code> + <code>-ísimo</code>: пам’ятайте заміну <code>c → qu</code> та тильду на <code>í</code>.",
+        "explanation": "Перед <code>-ísimo</code> літера <code>c</code> у <code>rico</code> змінюється на <code>qu</code>: <code>riquísimo</code>."
+      },
+      {
+        "prompt": "La cocina de Galicia es ___ variada como la cocina de Andalucía. (така сама)",
+        "solution": "tan",
+        "accepted": [
+          "tan"
+        ],
+        "hint": "Порівняння рівності перед прикметником: <code>___ + прикметник + como</code>.",
+        "explanation": "Перед прикметником (<code>variada</code>) для порівняння рівності вживаємо <code>tan … como</code>."
+      },
+      {
+        "prompt": "En Cádiz el pescado recién frito es ___ que el congelado. (кращий — неправильний ступінь від bueno)",
+        "solution": "mejor",
+        "accepted": [
+          "mejor"
+        ],
+        "hint": "Неправильна форма порівняння від <code>bueno</code> (без <code>más</code>!).",
+        "explanation": "Порівняльний ступінь від <code>bueno</code> — <code>mejor</code> (<code>mejor que</code>)."
+      },
+      {
+        "prompt": "En Asturias la ___ es un plato de alubias blancas muy contundente que se acompaña con sidra.",
+        "solution": "fabada",
+        "accepted": [
+          "fabada",
+          "fabada asturiana"
+        ],
+        "hint": "Знамените астурійське рагу з білої квасолі.",
+        "explanation": "Класична пара Астурії — <code>la fabada</code> і <code>la sidra</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Цей сальморехо смачніший за гаспачо.",
+        "solution": "Este salmorejo es más sabroso que el gazpacho.",
+        "accepted": [
+          "Este salmorejo es más sabroso que el gazpacho.",
+          "Este salmorejo está más sabroso que el gazpacho.",
+          "Este salmorejo está más rico que el gazpacho."
+        ],
+        "hint": "<code>Este salmorejo</code> + <code>es / está más sabroso que</code> + <code>el gazpacho</code>.",
+        "explanation": "Формула <code>más sabroso que</code> точно передає порівняння смаку."
+      },
+      {
+        "prompt": "Восьминіг по-галісійськи неймовірно смачний!",
+        "solution": "¡El pulpo a la gallega está riquísimo!",
+        "accepted": [
+          "¡El pulpo a la gallega está riquísimo!",
+          "El pulpo a la gallega está riquísimo.",
+          "¡El pulpo a la gallega está buenísimo!"
+        ],
+        "hint": "Для оцінки смаку страви використовуємо <code>estar</code> + <code>riquísimo</code>.",
+        "explanation": "<code>Estar riquísimo</code> — природна іспанська реакція на дуже смачну страву."
+      },
+      {
+        "prompt": "Смажена рибка в Кадісі легша за астурійську фабаду.",
+        "solution": "El pescaíto frito en Cádiz es más ligero que la fabada asturiana.",
+        "accepted": [
+          "El pescaíto frito en Cádiz es más ligero que la fabada asturiana.",
+          "El pescaíto frito de Cádiz es más ligero que la fabada asturiana."
+        ],
+        "hint": "<code>El pescaíto frito</code> + <code>es más ligero que</code> + <code>la fabada asturiana</code>.",
+        "explanation": "<code>ligero</code> («легкий») узгоджується з чоловічим родом <code>el pescaíto frito</code>."
+      },
+      {
+        "prompt": "Галісійська емпанада така ж смачна, як восьминіг.",
+        "solution": "La empanada gallega es tan sabrosa como el pulpo.",
+        "accepted": [
+          "La empanada gallega es tan sabrosa como el pulpo.",
+          "La empanada gallega está tan rica como el pulpo.",
+          "La empanada gallega es tan rica como el pulpo."
+        ],
+        "hint": "<code>La empanada gallega</code> (ж.р.) + <code>es tan sabrosa como</code> + <code>el pulpo</code>.",
+        "explanation": "Прикметник <code>sabrosa</code> узгоджується з жіночим родом <code>la empanada</code>."
+      },
+      {
+        "prompt": "Ця оливкова олія першого віджиму краща за іншу.",
+        "solution": "Este aceite de oliva virgen extra es mejor que el otro.",
+        "accepted": [
+          "Este aceite de oliva virgen extra es mejor que el otro.",
+          "Este aceite de oliva virgen extra es mejor que la otra."
+        ],
+        "hint": "<code>Este aceite de oliva virgen extra</code> (ч.р.) + <code>es mejor que el otro</code>.",
+        "explanation": "<code>El aceite</code> — чоловічого роду, а «кращий за» завжди <code>mejor que</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Південь проти Півночі: страви-символи",
+      "items": [
+        {
+          "term": "el salmorejo / el pescaíto frito",
+          "meaning": "холодний томатний крем-суп / хрустка смажена рибка (Андалусія)"
+        },
+        {
+          "term": "el aceite de oliva virgen extra",
+          "meaning": "оливкова олія першого віджиму"
+        },
+        {
+          "term": "el pulpo a la gallega / la empanada",
+          "meaning": "восьминіг із паприкою / пиріг із начинкою (Галісія)"
+        },
+        {
+          "term": "la fabada / la sidra",
+          "meaning": "ситне рагу з білої квасолі / натуральний сидр (Астурія)"
+        }
+      ]
+    },
+    {
+      "title": "Порівняння та форми найвищого ступеня на -ísimo",
+      "items": [
+        {
+          "term": "más sabroso que / menos pesado que",
+          "meaning": "смачніший за / менш важкий за"
+        },
+        {
+          "term": "tan fresco como",
+          "meaning": "такий самий свіжий, як"
+        },
+        {
+          "term": "mejor que / peor que",
+          "meaning": "кращий за / гірший за"
+        },
+        {
+          "term": "riquísimo / fresquísimo / buenísimo",
+          "meaning": "неймовірно смачний / надсвіжий / пречудовий"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно утворити абсолютний найвищий ступінь від прикметника «rico» (жіночий рід, наприклад, «la empanada»)?",
+      "options": [
+        "ricísima",
+        "riquísima",
+        "más riquísima",
+        "riquísimo"
+      ],
+      "answer": 1,
+      "why": "Літера <code>c</code> змінюється на <code>qu</code> перед <code>i</code>, а закінчення узгоджується з жіночим родом <code>la empanada</code>: <code>riquísima</code>."
+    },
+    {
+      "prompt": "Яке речення граматично ПРАВИЛЬНЕ для порівняння «кращий за»?",
+      "options": [
+        "Este aceite es más mejor que el otro.",
+        "Este aceite es mejor como el otro.",
+        "Este aceite es mejor que el otro.",
+        "Este aceite es tan mejor que el otro."
+      ],
+      "answer": 2,
+      "why": "<code>Mejor</code> уже є порівняльним ступенем, тому ніколи не ставимо перед ним <code>más</code>, і поєднуємо його з <code>que</code>."
+    },
+    {
+      "prompt": "Яка з цих страв належить до кухні Андалусії (півдня Іспанії)?",
+      "options": [
+        "La fabada asturiana",
+        "El pulpo a la gallega",
+        "El salmorejo",
+        "La empanada gallega"
+      ],
+      "answer": 2,
+      "why": "<code>El salmorejo</code> — легендарний холодний томатний суп із Кордови (Андалусія), як і <code>pescaíto frito</code> з Кадіса."
+    },
+    {
+      "prompt": "Оберіть правильну формулу порівняння рівності: «Морепродукти такі самі свіжі, як риба».",
+      "options": [
+        "El marisco es más fresco como el pescado.",
+        "El marisco es tan fresco que el pescado.",
+        "El marisco es tan fresco como el pescado.",
+        "El marisco es tanto fresco como el pescado."
+      ],
+      "answer": 2,
+      "why": "З прикметником (<code>fresco</code>) порівняння рівності завжди має форму <code>tan + прикметник + como</code>."
+    },
+    {
+      "prompt": "Який прикметник найкраще описує астурійську «fabada» порівняно із салатом чи «salmorejo»?",
+      "options": [
+        "Más contundente",
+        "Más crujiente",
+        "Más dulce",
+        "Más fría"
+      ],
+      "answer": 0,
+      "why": "<code>Contundente</code> означає «дуже ситний, поживний» — ідеальний опис для гарячої фабади з квасолею та м’ясом."
+    }
+  ],
+  "mission": {
+    "title": "Блог-пост: Гастро-батл Південь vs. Північ Іспанії",
+    "prompt": "<p>Уявіть, що ви повернулися з подорожі з Кадіса до Галісії й Астурії. Напишіть короткий допис іспанською (6–8 речень) про страви, які ви порівняли:</p><ol><li><strong>Назвіть страви обох регіонів:</strong> згадайте щонайменше дві страви з півдня (<code>salmorejo</code>, <code>pescaíto frito</code>, <code>aceite de oliva virgen extra</code>) і дві з півночі (<code>pulpo a la gallega</code>, <code>empanada</code>, <code>fabada</code>, <code>sidra</code>).</li><li><strong>Порівняйте їх:</strong> використайте <code>más … que</code>, <code>tan … como</code> і <code>mejor que</code>.</li><li><strong>Поділіться емоцією:</strong> додайте щонайменше два форми найвищого ступеня на <code>-ísimo / -ísima</code> (наприклад, <code>riquísimo</code>, <code>fresquísimo</code>, <code>tiernísimo</code>).</li></ol>",
+    "criteria": [
+      "Порівняно конкретні страви Андалусії та Галісії/Астурії з точною регіональною лексикою.",
+      "Коректно використано щонайменше три різні порівняльні конструкції («más … que», «tan … como», «mejor que»).",
+      "Правильно вжито щонайменше два прикметники із суфіксом «-ísimo / -ísima» з урахуванням роду й орфографії."
+    ]
+  }
+}

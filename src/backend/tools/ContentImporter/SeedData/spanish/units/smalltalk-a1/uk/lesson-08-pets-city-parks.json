@@ -1,0 +1,614 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 55,
+  "objectives": [
+    "Легко заводити розмову про домашніх улюбленців на прогулянці в іспанських парках (наприклад, у мадридському парку <code>El Retiro</code>): <code>¡Qué mono!, ¿Cómo se llama?, ¿Cuántos años tiene?</code>",
+    "Упевнено вживати дієслово <code>tener</code> (<code>tengo, tienes, tiene, tenemos, tenéis, tienen</code>), щоб розповідати про тварин і називати їхній вік.",
+    "Описувати характер улюбленця (<code>perro, gato, cachorro</code>) базовими прикметниками з правильним узгодженням роду: <code>cariñoso/a, tranquilo/a, juguetón/juguetona</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслово tener (володіння й вік) та прикметники характеру для тварин",
+      "notes": [
+        "У Мадриді прогулянка парком <code>El Retiro</code> — це найкращий привід для теплої розмови: іспанці обожнюють собак і котів і завжди раді розповісти про свого улюбленця.",
+        "<strong>1. Неправильне дієслово <code>tener</code> («мати»):</strong> <code>yo tengo, tú tienes, él/ella tiene, nosotros tenemos, vosotros tenéis, ellos tienen</code>. Запам’ятайте дві його ролі: <strong>володіння</strong> (<code>Tengo un perro</code>) і <strong>вік</strong> (<code>Tiene tres años</code> — буквально «має три роки»!).",
+        "<strong>2. Головні питання про улюбленця:</strong> <code>¿Cómo se llama?</code> («Як його/її звати?»), <code>¿Cuántos años tiene?</code> («Скільки йому/їй років?»), <code>¿Es un cachorro?</code> («Це цуценя?»).",
+        "<strong>3. Прикметники характеру й узгодження роду:</strong> <code>cariñoso / cariñosa</code> (ласкавий/а), <code>tranquilo / tranquila</code> (спокійний/а), <code>juguetón / juguetona</code> (грайливий/а). А для милого захоплення в Іспанії найчастіше кажуть <code>¡Qué mono!</code> (про хлопчика) або <code>¡Qué mona!</code> (про дівчинку)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа / тема",
+            "Форма (ES)",
+            "Приклад у парку (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "yo / tú (tener)",
+              "tengo / tienes",
+              "Tengo un gato muy tranquilo. ¿Tú tienes mascota?",
+              "У мене дуже спокійний кіт. А в тебе є улюбленець?"
+            ],
+            [
+              "él / ella (вік)",
+              "tiene … años / meses",
+              "¿Cuántos años tiene? Tiene dos años.",
+              "Скільки йому років? Йому два роки."
+            ],
+            [
+              "nosotros / vosotros",
+              "tenemos / tenéis",
+              "Tenemos un cachorro súper juguetón.",
+              "У нас є дуже грайливе цуценя."
+            ],
+            [
+              "ellos / ellas",
+              "tienen",
+              "Mis amigos tienen dos perros pequeños.",
+              "У моїх друзів є два маленькі собаки."
+            ],
+            [
+              "Рід прикметників (-o/-a)",
+              "cariñoso/a · tranquilo/a",
+              "Mi perra Luna es muy cariñosa y tranquila.",
+              "Моя собака Луна дуже ласкава й спокійна."
+            ],
+            [
+              "Прикметник на -ón",
+              "juguetón / juguetona",
+              "Este cachorro es muy juguetón en el parque.",
+              "Це цуценя дуже грайливе в парку."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Ay, qué perro tan mono! ¿Cómo se llama?",
+          "Ой, який милий песик! Як його звати?",
+          "",
+          "/ˈaj ˈke ˈpero tam ˈmono ˈkomo se ˈʎama/"
+        ],
+        [
+          "Se llama Coco y tiene cinco meses, todavía es un cachorro.",
+          "Його звати Коко, йому п’ять місяців, він ще цуценя.",
+          "",
+          "/se ˈʎama ˈkoko i ˈtjene ˈθiŋko ˈmeses toðaˈβia ˈes uŋ kaˈtʃoro/"
+        ],
+        [
+          "Mi gata Nube es muy cariñosa, pero un poco tímida.",
+          "Моя кішка Нубе дуже ласкава, але трохи сором’язлива.",
+          "",
+          "/mi ˈɣata ˈnuβe ˈes ˈmuj kaɾiˈɲosa ˈpeɾo um ˈpoko ˈtimiða/"
+        ],
+        [
+          "¿Tenéis perro? Aquí en El Retiro es genial para pasear.",
+          "У вас є собака? Тут у парку Ель-Ретіро чудово гуляти.",
+          "",
+          "/teˈnejs ˈpero aˈki en el reˈtiɾo ˈes xeˈnjal paɾa paseˈaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «mono» в Іспанії — це не лише «мавпа»!",
+        "body": "Як іменник <code>el mono</code> означає «мавпа», але як прикметник в Іспанії <code>¡Qué mono! / ¡Qué mona!</code> — це суперпопулярне слово для <strong>«Який милий! / Яка мила!»</strong> про цуценят, котиків, малюків і милі речі."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Сонячні алеї мадридського парку Ель-Ретіро — улюблене місце для прогулянок із собаками та легких знайомств.",
+        "altText": "Ілюстрація до уроку про домашніх улюбленців і прогулянки в іспанських парках"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Прогулянка в парку El Retiro: як розговоритися з власником собаки",
+      "notes": [
+        "У парках Мадрида, Барселони чи Валенсії собаки миттєво зближують людей. Достатньо трьох простих кроків, щоб почати легкий <em>small talk</em> на лавці або алеї.",
+        "<strong>Крок 1 — Теплий вигук + дозвіл погладити:</strong> скажіть <code>¡Qué mono!</code> («Який милий!») і ввічливо запитайте <code>¿Puedo acariciarlo?</code> («Можна його погладити?»). У відповідь зазвичай почуєте <code>¡Sí, claro! Es muy bueno y cariñoso</code> («Так, звісно! Він дуже добрий і ласкавий»).",
+        "<strong>Крок 2 — Ім’я та вік:</strong> <code>¿Cómo se llama?</code> («Як його/її звати?»), <code>¿Cuántos años tiene?</code> («Скільки йому/їй років?»).",
+        "<strong>Крок 3 — Прогулянки в парку:</strong> <code>¿Venís mucho a pasear por aquí?</code> («Ви часто приходите сюди гуляти?»), <code>Me encanta pasear por El Retiro los domingos</code> («Я обожнюю гуляти в Ель-Ретіро по неділях»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап розмови",
+            "Фраза в парку (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Комплімент улюбленцю",
+              "¡Ay, qué mono es tu perro! ¿Es un cachorro?",
+              "Ой, який милий у тебе песик! Це цуценя?"
+            ],
+            [
+              "Ім’я та вік",
+              "¿Cómo se llama y cuántos años tiene?",
+              "Як його звати й скільки йому років?"
+            ],
+            [
+              "Опис характеру",
+              "Es muy tranquilo y cariñoso, pero también juguetón.",
+              "Він дуже спокійний і ласкавий, але також грайливий."
+            ],
+            [
+              "Про прогулянки",
+              "Me encanta venir a pasear por el parque por la tarde.",
+              "Я обожнюю приходити гуляти в парк по обіді."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Puedo acariciarlo? ¡Qué orejas tan bonitas tiene!",
+          "Можна його погладити? Які в нього гарні вушка!",
+          "",
+          "/ˈpweðo akaɾiˈθjaɾlo ˈke oˈɾexas tam boˈnitas ˈtjene/"
+        ],
+        [
+          "Sí, claro, no hace nada, es súper tranquilo.",
+          "Так, звісно, він нічого не зробить, він дуже спокійний.",
+          "",
+          "/ˈsi ˈklaɾo ˈno ˈaθe ˈnaða ˈes ˈsupeɾ tɾaŋˈkilo/"
+        ],
+        [
+          "Todos los días paseo con mi perro por El Retiro.",
+          "Щодня я гуляю зі своїм собакою в Ель-Ретіро.",
+          "",
+          "/ˈtoðos los ˈdias paˈseo kom mi ˈpero poɾ el reˈtiɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Дієслово «pasear» — гуляти і вигулювати",
+        "body": "<code>Pasear</code> працює в обох значеннях: <code>pasear por el parque</code> («гуляти парком») і <code>pasear al perro</code> («вигулювати собаку»). В Іспанії дуже часто кажуть: <code>Voy a sacar / pasear al perro</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 слів про тварин, характер і прогулянки в парку",
+      "notes": [
+        "13 живих слів і виразів, які допоможуть вам миттєво підтримати розмову про собак, котів і прогулянки в парку.",
+        "Зверніть увагу на звук <code>/ɲ/</code> у <code>cariñoso</code> та розкотисте <code>/r/</code> у <code>perro</code> і <code>Retiro</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el perro / la perra",
+              "собака (пес / собака-дівчинка)",
+              "ім. ч. / ж. р.",
+              "/el ˈpero/",
+              "Tengo un perro pequeño y muy alegre."
+            ],
+            [
+              "el gato / la gata",
+              "кіт / кішка",
+              "ім. ч. / ж. р.",
+              "/el ˈɣato/",
+              "En casa tengo dos gatos muy tranquilos."
+            ],
+            [
+              "el cachorro",
+              "цуценя (також кошеня)",
+              "ім. ч. р.",
+              "/el kaˈtʃoro/",
+              "Todavía es un cachorro de cuatro meses."
+            ],
+            [
+              "la mascota",
+              "домашній улюбленець",
+              "ім. ж. р.",
+              "/la masˈkota/",
+              "¿Tienes alguna mascota en casa?"
+            ],
+            [
+              "el parque",
+              "парк",
+              "ім. ч. р.",
+              "/el ˈpaɾke/",
+              "El Retiro es mi parque favorito de Madrid."
+            ],
+            [
+              "pasear",
+              "гуляти; вигулювати",
+              "дієсл.",
+              "/paseˈaɾ/",
+              "Me gusta pasear por el parque al atardecer."
+            ],
+            [
+              "¡qué mono / mona!",
+              "який милий / яка мила!",
+              "вигук",
+              "/ˈke ˈmono/",
+              "¡Qué mona es tu perrita!"
+            ],
+            [
+              "cariñoso / cariñosa",
+              "ласкавий / ласкава",
+              "прикм.",
+              "/kaɾiˈɲoso/",
+              "Este gato es muy cariñoso con todo el mundo."
+            ],
+            [
+              "tranquilo / tranquila",
+              "спокійний / спокійна",
+              "прикм.",
+              "/tɾaŋˈkilo/",
+              "Por la mañana el parque está muy tranquilo."
+            ],
+            [
+              "juguetón / juguetona",
+              "грайливий / грайлива",
+              "прикм.",
+              "/xuɣeˈton/",
+              "El cachorro es muy juguetón con la pelota."
+            ],
+            [
+              "¿cómo se llama?",
+              "як його / її звати?",
+              "питання",
+              "/ˈkomo se ˈʎama/",
+              "¡Qué gato tan bonito! ¿Cómo se llama?"
+            ],
+            [
+              "¿cuántos años tiene?",
+              "скільки йому / їй років?",
+              "питання",
+              "/ˈkwantos ˈaɲos ˈtjene/",
+              "¿Cuántos años tiene tu perro?"
+            ],
+            [
+              "acariciar",
+              "гладити (тварину)",
+              "дієсл.",
+              "/akaɾiˈθjaɾ/",
+              "Perdona, ¿puedo acariciar a tu perro?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi perro se llama Max y tiene tres años.",
+          "Мого собаку звати Макс, і йому три роки.",
+          "",
+          "/mi ˈpero se ˈʎama ˈmaks i ˈtjene ˈtɾes ˈaɲos/"
+        ],
+        [
+          "Los domingos por la mañana el parque está lleno de perros.",
+          "У неділю вранці парк повен собак.",
+          "",
+          "/los doˈmiŋɡos poɾ la maˈɲana el ˈpaɾke esˈta ˈʎeno ðe ˈperos/"
+        ],
+        [
+          "¿Tu gata es tranquila o es muy juguetona?",
+          "Твоя кішка спокійна чи дуже грайлива?",
+          "",
+          "/tu ˈɣata ˈes tɾaŋˈkila o ˈes ˈmuj xuɣeˈtona/"
+        ],
+        [
+          "¡Qué cachorro tan cariñoso! Le encanta jugar aquí.",
+          "Яке ласкаве цуценя! Йому дуже подобається тут гратися.",
+          "",
+          "/ˈke kaˈtʃoro taŋ kaɾiˈɲoso le eŋˈkanta xuˈɣaɾ aˈki/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Пестливі суфікси «-ito / -ita»",
+        "body": "В Іспанії про тварин часто говорять ніжно зі зменшувальним суфіксом: <code>perrito / perrita</code> («песик / собачка»), <code>gatito / gatita</code> («котик / киця»). Наприклад: <code>¡Qué perrito tan mono!</code>"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Знайомство з песиком у парку El Retiro в Мадриді",
+      "notes": [
+        "Недільний ранок у мадридському парку <code>El Retiro</code>. Ірина прогулюється біля озера й бачить Хав’єра з рудим цуценям, яке біжить за м’ячиком."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "¡Ay, qué mono! ¡Qué cachorro tan bonito tienes!",
+          "translation": "Ой, який милий! Яке гарне цуценя в тебе!",
+          "note": "Теплий іспанський вигук <code>¡Qué mono!</code>"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Muchas gracias! Es muy simpático, ¿quieres acariciarlo?",
+          "translation": "Дуже дякую! Він дуже милий, хочеш його погладити?",
+          "note": "Ввічлива пропозиція погладити песика: <code>acariciarlo</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Sí, claro! ¿Cómo se llama y cuántos años tiene?",
+          "translation": "Так, звісно! Як його звати й скільки йому років?",
+          "note": "Два головні питання: <code>¿Cómo se llama?</code> і <code>¿Cuántos años tiene?</code>"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Se llama Leo y todavía no tiene un año, solo tiene seis meses.",
+          "translation": "Його звати Лео, і йому ще немає року — лише шість місяців.",
+          "note": "Вік тварини завжди через <code>tener</code>: <code>tiene seis meses</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué pequeño! Y se ve súper juguetón y cariñoso.",
+          "translation": "Який маленький! І виглядає дуже грайливим і ласкавим.",
+          "note": "Прикметники характеру: <code>juguetón</code> і <code>cariñoso</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, en el parque tiene mucha energía, pero en casa es bastante tranquilo. ¿Tú tienes mascota?",
+          "translation": "Так, у парку в нього багато енергії, але вдома він доволі спокійний. А в тебе є улюбленець?",
+          "note": "Контраст <code>juguetón</code> vs <code>tranquilo</code> + питання <code>¿Tienes mascota?</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Tengo una gata en casa, se llama Mía y tiene cuatro años. Pero me encanta pasear por El Retiro y ver tantos perros.",
+          "translation": "У мене вдома є кішка, її звати Мія, їй чотири роки. Але я обожнюю гуляти в Ель-Ретіро й бачити стільки собак.",
+          "note": "<code>Tengo una gata</code> + <code>pasear por El Retiro</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Мадрид і любов до домашніх улюбленців",
+        "body": "В Іспанії домашні тварини — повноправні члени родини, а в парку <code>El Retiro</code> у Мадриді щоранку гуляють сотні власників собак. Зробити комплімент песику (<code>¡Qué mono!</code>) — чи не найпростіший спосіб знайти друзів у новому місті!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el perro / la perra",
+      "el gato / la gata",
+      "el cachorro",
+      "la mascota",
+      "pasear",
+      "¡qué mono / mona!",
+      "cariñoso / cariñosa",
+      "tranquilo / tranquila",
+      "juguetón / juguetona",
+      "¿cómo se llama?",
+      "¿cuántos años tiene?",
+      "acariciar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ una gata muy tranquila en mi piso de Madrid. (tener)",
+        "solution": "tengo",
+        "accepted": [
+          "tengo"
+        ],
+        "hint": "Форма 1-ї особи однини (<code>yo</code>) від неправильного дієслова <code>tener</code>.",
+        "explanation": "<code>Yo tengo una gata</code> — «У мене є кішка»."
+      },
+      {
+        "prompt": "¿Cuántos años ___ tu perro? Parece muy joven. (tener)",
+        "solution": "tiene",
+        "accepted": [
+          "tiene"
+        ],
+        "hint": "Форма 3-ї особи однини від <code>tener</code> для віку.",
+        "explanation": "<code>¿Cuántos años tiene?</code> — «Скільки йому років?»."
+      },
+      {
+        "prompt": "¡Ay, qué ___ es tu cachorro! Me encanta. (милий)",
+        "solution": "mono",
+        "accepted": [
+          "mono"
+        ],
+        "hint": "Популярний іспанський прикметник зі значенням «милий» (ч. р.).",
+        "explanation": "<code>¡Qué mono!</code> — найприродніша іспанська реакція на миле цуценя."
+      },
+      {
+        "prompt": "Mi perra Luna es muy ___ con los niños y los amigos. (ласкава)",
+        "solution": "cariñosa",
+        "accepted": [
+          "cariñosa"
+        ],
+        "hint": "Прикметник <code>cariñoso</code> у жіночому роді (для <code>la perra</code>).",
+        "explanation": "<code>La perra es cariñosa</code> — прикметник узгоджується з жіночим родом."
+      },
+      {
+        "prompt": "Los domingos me gusta ___ por El Retiro con mi perro. (гуляти)",
+        "solution": "pasear",
+        "accepted": [
+          "pasear"
+        ],
+        "hint": "Інфінітив дієслова «гуляти» після <code>me gusta</code>.",
+        "explanation": "<code>Me gusta pasear por el parque</code> — «Мені подобається гуляти парком»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Який милий песик! Як його звати?",
+        "solution": "¡Qué perro tan mono! ¿Cómo se llama?",
+        "accepted": [
+          "¡Qué perro tan mono! ¿Cómo se llama?",
+          "¡Qué mono es tu perro! ¿Cómo se llama?",
+          "¡Qué perrito tan mono! ¿Cómo se llama?"
+        ],
+        "hint": "<code>¡Qué perro tan mono!</code> + <code>¿Cómo se llama?</code>.",
+        "explanation": "Ідеальний початок розмови про собаку в парку."
+      },
+      {
+        "prompt": "Скільки років твоєму коту? Йому два роки.",
+        "solution": "¿Cuántos años tiene tu gato? Tiene dos años.",
+        "accepted": [
+          "¿Cuántos años tiene tu gato? Tiene dos años.",
+          "¿Cuántos años tiene tu gato? Él tiene dos años."
+        ],
+        "hint": "<code>¿Cuántos años tiene…?</code> + <code>Tiene dos años</code>.",
+        "explanation": "Вік в іспанській завжди виражається через <code>tener</code>."
+      },
+      {
+        "prompt": "У нас є дуже грайливе цуценя.",
+        "solution": "Tenemos un cachorro muy juguetón.",
+        "accepted": [
+          "Tenemos un cachorro muy juguetón.",
+          "Nosotros tenemos un cachorro muy juguetón."
+        ],
+        "hint": "<code>tenemos</code> + <code>un cachorro</code> + <code>juguetón</code>.",
+        "explanation": "Поєднуємо форму <code>tenemos</code> із прикметником <code>juguetón</code>."
+      },
+      {
+        "prompt": "Моя собака дуже спокійна й ласкава.",
+        "solution": "Mi perra es muy tranquila y cariñosa.",
+        "accepted": [
+          "Mi perra es muy tranquila y cariñosa.",
+          "Mi perro es muy tranquilo y cariñoso."
+        ],
+        "hint": "<code>mi perra</code> + <code>tranquila</code> + <code>cariñosa</code>.",
+        "explanation": "Обидва прикметники узгоджуються в роді з іменником."
+      },
+      {
+        "prompt": "Я люблю гуляти в парку Ель-Ретіро по неділях.",
+        "solution": "Me gusta pasear por El Retiro los domingos.",
+        "accepted": [
+          "Me gusta pasear por El Retiro los domingos.",
+          "Me encanta pasear por El Retiro los domingos."
+        ],
+        "hint": "<code>Me gusta pasear por El Retiro</code> + <code>los domingos</code>.",
+        "explanation": "Природний опис вихідної прогулянки в Мадриді."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дієслово tener та питання про улюбленців",
+      "items": [
+        {
+          "term": "tengo / tienes / tiene / tenemos / tenéis / tienen",
+          "meaning": "мати (улюбленця, вік)"
+        },
+        {
+          "term": "¿Tienes mascota?",
+          "meaning": "У тебе є домашній улюбленець?"
+        },
+        {
+          "term": "¿Cómo se llama?",
+          "meaning": "Як його / її звати?"
+        },
+        {
+          "term": "¿Cuántos años tiene? — Tiene tres años / seis meses.",
+          "meaning": "Скільки йому/їй років? — Три роки / шість місяців."
+        },
+        {
+          "term": "¿Puedo acariciarlo / acariciarla?",
+          "meaning": "Можна його / її погладити?"
+        }
+      ]
+    },
+    {
+      "title": "Тварини, парк і прикметники характеру",
+      "items": [
+        {
+          "term": "el perro / la perra · el gato / la gata · el cachorro",
+          "meaning": "собака · кіт / кішка · цуценя"
+        },
+        {
+          "term": "pasear por el parque / pasear al perro",
+          "meaning": "гуляти парком / вигулювати собаку"
+        },
+        {
+          "term": "¡Qué mono! / ¡Qué mona!",
+          "meaning": "Який милий! / Яка мила!"
+        },
+        {
+          "term": "cariñoso/a · tranquilo/a · juguetón/juguetona",
+          "meaning": "ласкавий · спокійний · грайливий"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно запитати «Скільки років твоєму собаці?»",
+      "options": [
+        "¿Cuántos años es tu perro?",
+        "¿Cuántos años tiene tu perro?",
+        "¿Cuántos años hace tu perro?",
+        "¿Cuántos años está tu perro?"
+      ],
+      "answer": 1,
+      "why": "В іспанській для віку завжди вживається дієслово <code>tener</code>: <code>¿Cuántos años tiene tu perro?</code>"
+    },
+    {
+      "prompt": "Що означає вигук «¡Qué mona!» про собачку в Іспанії?",
+      "options": [
+        "Яка гучна!",
+        "Яка сердита!",
+        "Яка мила!",
+        "Яка швидка!"
+      ],
+      "answer": 2,
+      "why": "Прикметник <code>mono / mona</code> в Іспанії дуже часто означає «милий / мила»."
+    },
+    {
+      "prompt": "Оберіть правильне узгодження: «Nuestra gata es muy ___.»",
+      "options": [
+        "juguetón",
+        "juguetona",
+        "cariñoso",
+        "tranquilo"
+      ],
+      "answer": 1,
+      "why": "Іменник <code>la gata</code> — жіночого роду, тому прикметник <code>juguetón</code> має форму жіночого роду <code>juguetona</code>."
+    },
+    {
+      "prompt": "Яка форма дієслова tener підходить для займенника vosotros: «¿Vosotros ___ perro?»",
+      "options": [
+        "tienen",
+        "tenemos",
+        "tienes",
+        "tenéis"
+      ],
+      "answer": 3,
+      "why": "Для <code>vosotros</code> правильна форма дієслова <code>tener</code> — <code>tenéis</code>."
+    },
+    {
+      "prompt": "Як сказати «Мені подобається гуляти в парку»?",
+      "options": [
+        "Me gusta pasear por el parque.",
+        "Me gusta vivir por el parque.",
+        "Me gusta llamar por el parque.",
+        "Me gusta tener por el parque."
+      ],
+      "answer": 0,
+      "why": "<code>Pasear por el parque</code> означає «гуляти парком»."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Мадриді: розмова про улюбленця в парку El Retiro",
+    "prompt": "<p>Уявіть, що ви гуляєте недільного ранку в мадридському парку <code>El Retiro</code> й бачите симпатичного песика. Напишіть мінідіалог (5–6 реплік):</p><ol><li>Зробіть комплімент улюбленцю (<code>¡Qué mono / mona!</code>) та запитайте його ім’я й вік (<code>¿Cómo se llama?, ¿Cuántos años tiene?</code>).</li><li>Опишіть характер тварини щонайменше двома прикметниками (<code>cariñoso/a, tranquilo/a, juguetón/juguetona</code>) з правильним родом.</li><li>Розкажіть про власну тварину або бажану прогулянку, використавши <code>tener</code> та <code>pasear</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито дієслово tener (у значенні володіння та/або віку) й запитання ¿Cómo se llama? / ¿Cuántos años tiene?.",
+      "Використано щонайменше два прикметники характеру (cariñoso/a, tranquilo/a, juguetón/juguetona) із правильним узгодженням роду.",
+      "Репліки звучать тепло, жваво й відповідають рівню CEFR A1."
+    ]
+  }
+}

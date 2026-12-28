@@ -34,6 +34,9 @@ export class StudentDashboardPage {
   });
   protected readonly activeGoals = computed(() => this.profile.hasValue() ? this.profile.value().activeLanguageProfile?.goals ?? [] : []);
   protected readonly goalRecommendations = computed(() => getGoalRecommendations(this.activeGoals()));
+  protected readonly unlockedGoalRecommendations = computed(() =>
+    this.goalRecommendations().filter((rec) => this.session.hasEntitlement(rec.requiredEntitlement)),
+  );
   protected readonly goalLabelKey = getGoalLabelKey;
 
   protected readonly displayName = computed(() => this.session.user()?.displayName ?? 'LangLab');

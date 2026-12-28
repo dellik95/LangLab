@@ -1,4 +1,4 @@
-using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Infrastructure.Options;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;

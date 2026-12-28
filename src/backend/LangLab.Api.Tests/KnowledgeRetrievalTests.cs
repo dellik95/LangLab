@@ -1,14 +1,16 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
 using Microsoft.Extensions.Logging.Abstractions;
 using CommunityToolkit.VectorData.AzureCosmosDB;
-using LangLab.Ai.Application.Retrieval;
-using LangLab.Ai.Application.Workflows;
-using LangLab.Ai.Contracts;
-using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Application.Features.Workflows;
 using LangLab.Ai.Infrastructure;
-using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Content.Contracts;
+using LangLab.Knowledge.Application.Features.Retrieval;
+using LangLab.Knowledge.Contracts;
+using LangLab.Knowledge.Domain.Entities;
+using LangLab.Knowledge.Infrastructure;
+using LangLab.Knowledge.Infrastructure.Options;
+using LangLab.Knowledge.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -85,6 +87,7 @@ public sealed class KnowledgeRetrievalTests
         await using var services = new ServiceCollection()
             .AddLogging()
             .AddAiModule(configuration)
+            .AddKnowledgeModule(configuration)
             .BuildServiceProvider(validateScopes: true);
 
         Assert.False(services.GetRequiredService<Microsoft.Extensions.Options.IOptions<KnowledgeVectorStoreOptions>>().Value.RepairIndexDrift);
@@ -95,7 +98,7 @@ public sealed class KnowledgeRetrievalTests
     [Fact]
     public async Task KnowledgeRetrieval_FindsExpectedSource_EnforcesVisibility_AndExcludesArchivedRevisions()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         var vectors = new TestVectorIndex();
         var catalog = new TestCatalog();
@@ -109,8 +112,10 @@ public sealed class KnowledgeRetrievalTests
         });
         using var scope = app.Services.CreateScope();
         var services = scope.ServiceProvider;
-        var db = services.GetRequiredService<AiDbContext>();
+        var db = services.GetRequiredService<KnowledgeDbContext>();
+        var aiDb = services.GetRequiredService<AiDbContext>();
         await db.Database.MigrateAsync();
+        await aiDb.Database.MigrateAsync();
         var svc = services.GetRequiredService<KnowledgeRetrievalService>();
 
         var courseId = Guid.NewGuid();
@@ -152,7 +157,7 @@ public sealed class KnowledgeRetrievalTests
         Assert.Equal(0, search.TotalTokensUsed);
         Assert.Empty(search.Steps);
         Assert.Equal(0, vectors.Queries);
-        Assert.False(await db.AgentWorkflowRuns.AnyAsync());
+        Assert.False(await aiDb.AgentWorkflowRuns.AnyAsync());
 
         vectors.Hits = [hitsPremSubj[0].ChunkId, hitsFree[0].ChunkId, hitsFree[0].ChunkId];
         var unrelated = await coordinator.ExecuteExplainAndPracticeAsync(Guid.NewGuid(), true,
@@ -198,7 +203,7 @@ public sealed class KnowledgeRetrievalTests
             ["AI:Ollama:Endpoint"] = "http://localhost:11434/v1",
             ["AI:Ollama:EmbeddingModel"] = "test"
         };
-        await using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
+        await using var services = new ServiceCollection().AddLogging().AddAiModule(config).AddKnowledgeModule(config).BuildServiceProvider();
         Assert.Equal(expected, services.GetRequiredService<Microsoft.Extensions.Options.IOptions<KnowledgeVectorStoreOptions>>().Value.RepairIndexDrift);
     }
 
@@ -210,12 +215,12 @@ public sealed class KnowledgeRetrievalTests
     [Fact]
     public async Task Report_is_read_only_and_recovery_rereads_content_only_after_a_complete_scan()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
-        var options = new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(sql.GetConnectionString()).Options;
-        await using var db = new AiDbContext(options);
+        var options = new DbContextOptionsBuilder<KnowledgeDbContext>().UseSqlServer(sql.GetConnectionString()).Options;
+        await using var db = new KnowledgeDbContext(options);
         await db.Database.MigrateAsync();
-        var repo = new EfKnowledgeRepository(db);
+        var repo = new KnowledgeRepository(db);
         var catalog = new TestCatalog();
         var clock = new Clock();
         var vectors = new TestVectorIndex();

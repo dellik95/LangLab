@@ -1,0 +1,658 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Understand everyday personal finance, freelancing (<code>autónomo</code>), and Spanish taxes: <code>Hacienda, declaración de la renta, IVA, IRPF, factura, gestor / gestoría, cuota de autónomos, transferencia, ahorrar</code>.",
+    "Formulate real financial conditions accurately using <code>si + Presente de Indicativo</code> (+ Presente / Futuro / Imperativo).",
+    "Distinguish purpose clauses cleanly: <code>para + infinitivo</code> (same subject) vs. <code>para que + Presente de Subjuntivo</code> (different subjects).",
+    "Discuss <code>autónomo</code> registration, quarterly filings, invoicing, and monthly budgeting with a Spanish <code>gestor</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Real Conditions (si + Presente) & Purpose Clauses (para + inf. vs. para que + Subjuntivo)",
+      "notes": [
+        "Whenever you discuss finances, taxes, or freelancing in Spain, two CEFR B1 structures work hand in hand: <mark>real conditions</mark> (<code>si + Presente</code>) and <mark>purpose clauses</mark> (<code>para</code> vs. <code>para que</code>).",
+        "<strong>1. Real condition <code>si + Presente de Indicativo</code>:</strong> expresses a realistic situation plus its result in the present, future, or imperative. Ironclad rule of Spanish: <mark>NEVER use <code>Futuro</code> or <code>Presente de Subjuntivo</code> right after conditional <code>si</code>!</mark> Correct: <code>Si te das de alta como autónomo, pagarás la tarifa plana.</code> (NEVER <code>si te darás</code> or <code>si te des</code>!)",
+        "<strong>2. Purpose with <code>para + infinitivo</code> (same subject):</strong> when the same person performs both actions—<code>Ahorro cada mes para pagar la declaración de la renta sin estrés.</code> (I save → so that I pay).",
+        "<strong>3. Purpose with <code>para que + Presente de Subjuntivo</code> (different subjects):</strong> when one person acts so that <em>someone else</em> does something—<code>Envío las facturas a la gestoría para que presente el IVA del trimestre.</code> (I send → so that the accounting firm files!)"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Usage Rule",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "si + Presente, + Presente",
+              "General rule / routine fact",
+              "Si emites una factura, incluyes el IVA.",
+              "If you issue an invoice, you include VAT."
+            ],
+            [
+              "si + Presente, + Futuro",
+              "Likely future consequence",
+              "Si ahorras un 20 %, llegarás tranquilo a Hacienda.",
+              "If you save 20%, you'll face the tax office calmly."
+            ],
+            [
+              "si + Presente, + Imperativo",
+              "Practical advice / instruction",
+              "Si tienes dudas fiscales, habla con un gestor.",
+              "If you have tax questions, speak with an advisor."
+            ],
+            [
+              "para + infinitivo",
+              "Purpose: SAME subject in both clauses",
+              "Guardo cada recibo para deducir gastos.",
+              "I keep every receipt in order to deduct expenses."
+            ],
+            [
+              "para que + Subjuntivo",
+              "Purpose: DIFFERENT subjects (I → someone else)",
+              "Le paso los datos al gestor para que revise el IRPF.",
+              "I pass the data to the advisor so he checks IRPF."
+            ],
+            [
+              "para que + Subjuntivo (vosotros)",
+              "Purpose involving a group in Spain",
+              "Os envío la transferencia para que confirméis el pago.",
+              "I'm sending you the transfer so you confirm payment."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si te das de alta como autónomo por primera vez, puedes pedir la tarifa plana durante el primer año.",
+          "If you register as a freelancer for the first time, you can apply for the reduced flat rate for the first year.",
+          "",
+          "/si te ˈðas ðe ˈalta ˈkomo awˈtonomo poɾ pɾiˈmeɾa ˈβeθ ˈpweðes peˈðiɾ la taˈɾifa ˈplana ðuˈɾante el pɾiˈmeɾ ˈaɲo/"
+        ],
+        [
+          "Organizo mi presupuesto mensual para ahorrar dinero antes de cada trimestre.",
+          "I organize my monthly budget to save money before every quarter.",
+          "",
+          "/oɾɣaˈniθo mi pɾesuˈpwesto menˈswal ˈpaɾa aoˈraɾ diˈneɾo ˈantes ðe ˈkaða tɾiˈmestɾe/"
+        ],
+        [
+          "Subo todas las facturas a la plataforma para que la gestoría presente el IVA a tiempo ante Hacienda.",
+          "I upload all invoices to the platform so the accounting firm files VAT on time with the Tax Agency.",
+          "",
+          "/ˈsuβo ˈtoðas las fakˈtuɾas a la plataˈfoɾma ˈpaɾa ke la xestoˈɾia pɾeˈsente el ˈiβa a ˈtjempo ˈante aˈθjenda/"
+        ],
+        [
+          "Si el cliente paga por transferencia bancaria, comprueba que figure el número de factura en el concepto.",
+          "If the client pays by bank transfer, check that the invoice number appears in the payment reference.",
+          "",
+          "/si el kliˈente ˈpaɣa poɾ tɾansfeˈɾenθja βaŋˈkaɾja komˈpɾweβa ke fiˈɣuɾe el ˈnumeɾo ðe fakˈtuɾa en el konˈθepto/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Double B1 Trap: 'si + Futuro' & 'para + Subjuntivo'!",
+        "body": "1) Never put future tense after conditional <code>si</code>: always <code>Si trabajas…</code> (NEVER <code>Si trabajarás</code>). 2) Never omit <code>que</code> when the subject changes: <code>para que mi gestor haga la declaración</code> (NEVER <code>para mi gestor hace</code>)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Santander: monthly budgeting, autónomo registration, and meeting a gestor.",
+        "altText": "Illustration for personal finance, autónomo freelancing, and taxes in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Freelancing (Autónomo) & Taxes in Spain: What Every Resident Needs to Know",
+      "notes": [
+        "If you work independently in Spain (tech, design, marketing, consulting, teaching), you register (<code>darse de alta</code>) as an <code>autónomo</code> with two institutions: the Tax Agency (<code>Hacienda / Agencia Tributaria</code>) and <code>Seguridad Social</code>. Each month you pay your social security contribution—<code>la cuota de autónomos</code> (scaled to net income, though first-time freelancers can usually claim the discounted <code>tarifa plana</code> ~€80/month for year one).",
+        "Your best ally in Spain's administrative system is <code>el gestor</code> (or firm <code>la gestoría</code>): a licensed tax and administrative specialist. Typically for €50–€80 per month, a <code>gestoría</code> files your quarterly returns (<code>declaraciones trimestrales</code> in April, July, October, and January) and your annual income tax return—<code>la declaración de la renta</code> (April–June).",
+        "When you issue an invoice (<code>emitir una factura</code>) to a Spanish company, two taxes usually appear: <code>el IVA</code> (VAT, standard 21%, collected from the client and passed to <code>Hacienda</code> every <code>trimestre</code>) and <code>la retención de IRPF</code> (personal income tax withholding). Rules differ for foreign clients—which is why consulting a <code>gestor</code> saves headaches and money!",
+        "Always request full formal <code>facturas</code> (not simple till receipts!) for work expenses like laptops, software, coworking, or internet. Those count as <code>gastos deducibles</code> (deductible business expenses). And set aside tax money immediately after every <code>transferencia bancaria</code> so you can <code>ahorrar</code> with peace of mind!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Financial Term (ES)",
+            "What It Means in Spain",
+            "When / How It Works"
+          ],
+          "rows": [
+            [
+              "cuota de autónomos / tarifa plana",
+              "Monthly freelancer Social Security contribution",
+              "Debited monthly; newcomers often get reduced tarifa plana."
+            ],
+            [
+              "el IVA (impuesto)",
+              "Value-Added Tax (usually 21%)",
+              "Declared and settled quarterly (cada trimestre)."
+            ],
+            [
+              "la declaración de la renta (IRPF)",
+              "Annual personal income tax return",
+              "Filed each spring (April–June) for the previous year."
+            ],
+            [
+              "los gastos deducibles",
+              "Business expenses that lower taxable profit",
+              "Requires a full factura showing your NIE/NIF."
+            ],
+            [
+              "el gestor / la gestoría",
+              "Tax advisor / accounting & paperwork agency",
+              "Handles books, files with Hacienda, advises on deductions."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si contratas una gestoría desde el primer día, evitarás errores con Hacienda y ahorrarás tiempo cada trimestre.",
+          "If you hire a gestoría from day one, you'll avoid mistakes with the tax office and save time every quarter.",
+          "",
+          "/si konˈtɾatas ˈuna xestoˈɾia ˈðesðe el pɾiˈmeɾ ˈðia eβitaˈɾas eˈroɾes kon aˈθjenda i aoraˈɾas ˈtjempo ˈkaða tɾiˈmestɾe/"
+        ],
+        [
+          "Siempre pido factura completa con mi NIE para que esos gastos deducibles entren en la declaración de la renta.",
+          "I always ask for a full invoice with my NIE so those deductible expenses count on my annual tax return.",
+          "",
+          "/ˈsjempɾe ˈpiðo fakˈtuɾa komˈpleta kom mi ˈnje ˈpaɾa ke ˈesos ˈɣastos deðuˈθiβles ˈentɾen en la ðeklaɾaˈθjon de la ˈrenta/"
+        ],
+        [
+          "En Santander, muchos profesionales remotos se dan de alta como autónomos y trabajan desde espacios de coworking.",
+          "In Santander, many remote professionals register as autónomos and work from coworking spaces.",
+          "",
+          "/en santanˈdeɾ ˈmutʃos pɾofesjoˈnales reˈmotos se ˈðan de ˈalta ˈkomo awˈtonomos i tɾaˈβaxan ˈdesðe esˈpaθjos ðe koˈwoɾkiŋ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Freelancer Habit: Keep a Separate Tax Pot!",
+        "body": "Seasoned <code>autónomos</code> in Spain move the <code>IVA</code> plus roughly 20%–25% of every incoming <code>transferencia bancaria</code> into a dedicated savings account right away—so quarterly payments to <code>Hacienda</code> never sting!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for Personal Finance, Autónomo & Taxes",
+      "notes": [
+        "Learn 15 real-world finance and tax terms used daily by freelancers, entrepreneurs, and residents in Spain.",
+        "Note silent <code>h</code> in <code>Hacienda, ahorrar</code> and strong <code>/x/</code> in <code>gestor, gestoría</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el / la autónomo / autónoma",
+              "freelancer / self-employed worker",
+              "noun (m./f.)",
+              "/el awˈtonomo/",
+              "Trabajo como autónomo para clientes europeos."
+            ],
+            [
+              "Hacienda",
+              "Spanish Tax Agency / Treasury",
+              "noun (f.)",
+              "/aˈθjenda/",
+              "Hay que presentar los impuestos ante Hacienda."
+            ],
+            [
+              "la declaración de la renta",
+              "annual income tax return",
+              "noun (f.)",
+              "/la ðeklaɾaˈθjon de la ˈrenta/",
+              "En mayo siempre presento la declaración de la renta."
+            ],
+            [
+              "el IVA (impuesto)",
+              "VAT (Value-Added Tax)",
+              "noun (m.)",
+              "/el ˈiβa impˈwesto/",
+              "El IVA es un impuesto que se declara cada trimestre."
+            ],
+            [
+              "la factura",
+              "invoice",
+              "noun (f.)",
+              "/la fakˈtuɾa/",
+              "Te envío la factura en PDF para el pago de este mes."
+            ],
+            [
+              "el gestor / la gestoría",
+              "tax advisor / administrative agency",
+              "noun (m./f.)",
+              "/el xesˈtoɾ/ · /la xestoˈɾia/",
+              "Mi gestoría se encarga de todos mis trámites fiscales."
+            ],
+            [
+              "la cuota de autónomos",
+              "monthly self-employed Social Security fee",
+              "noun (f.)",
+              "/la ˈkwota ðe awˈtonomos/",
+              "La cuota de autónomos se cobra a final de mes."
+            ],
+            [
+              "la transferencia bancaria",
+              "bank transfer",
+              "noun (f.)",
+              "/la tɾansfeˈɾenθja βaŋˈkaɾja/",
+              "El cliente abonó la factura por transferencia bancaria."
+            ],
+            [
+              "ahorrar",
+              "to save (money or time)",
+              "verb (-ar)",
+              "/aoˈraɾ/",
+              "Intento ahorrar una parte de mis ingresos cada mes."
+            ],
+            [
+              "darse de alta",
+              "to register / sign up officially",
+              "verb phrase",
+              "/ˈdaɾse ðe ˈalta/",
+              "Me di de alta como autónoma en enero."
+            ],
+            [
+              "los gastos deducibles",
+              "tax-deductible expenses",
+              "noun (m. pl.)",
+              "/los ˈɣastos deðuˈθiβles/",
+              "El ordenador y el coworking son gastos deducibles."
+            ],
+            [
+              "la retención de IRPF",
+              "income tax withholding (IRPF)",
+              "noun (f.)",
+              "/la retenˈθjon de ierepeˈefe/",
+              "Las facturas a empresas españolas llevan retención de IRPF."
+            ],
+            [
+              "la tarifa plana",
+              "discounted flat rate for new freelancers",
+              "noun (f.)",
+              "/la taˈɾifa ˈplana/",
+              "Gracias a la tarifa plana, pago una cuota reducida."
+            ],
+            [
+              "el presupuesto mensual",
+              "monthly personal budget",
+              "noun (m.)",
+              "/el pɾesuˈpwesto menˈswal/",
+              "Llevo un presupuesto mensual muy claro en Excel."
+            ],
+            [
+              "el trimestre",
+              "quarter (3-month tax period)",
+              "noun (m.)",
+              "/el tɾiˈmestɾe/",
+              "Al cerrar el trimestre, revisamos todas las facturas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Opposite Pair: 'darse de alta' ↔ 'darse de baja'",
+        "body": "You'll see this pair everywhere in Spain: <code>darse de alta</code> means to register or activate a service/status; <code>darse de baja</code> means to deregister or cancel a contract or <code>autónomo</code> status."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: First Consultation at a Gestoría in Santander",
+      "notes": [
+        "Maksym moved to Santander and plans to work as an independent product designer. He meets tax advisor Carmen at a local <code>gestoría</code>. Watch <code>si + Presente</code> and the contrast between <code>para + inf.</code> and <code>para que + Subjuntivo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen",
+          "target": "¡Hola, Maksym! Pasa, siéntate. Me comentaste por correo que quieres darte de alta como autónomo aquí en Santander, ¿verdad?",
+          "translation": "Hi, Maksym! Come in, have a seat. You mentioned by email that you want to register as a freelancer here in Santander, right?",
+          "note": "<code>darse de alta como autónomo</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, exacto. Quiero organizarlo todo bien desde el principio para no tener problemas con Hacienda y para ahorrar con cabeza.",
+          "translation": "Yes, exactly. I want to organize everything properly from the start so I have no issues with the tax office and so I can save wisely.",
+          "note": "Same subject (yo → yo): <code>para no tener… y para ahorrar</code> (<code>para + infinitivo</code>)!"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Haces muy bien. Si te das de alta ahora por primera vez, puedes acogerte a la tarifa plana y tu cuota de autónomos será mucho más baja el primer año.",
+          "translation": "Very smart. If you register now for the first time, you can apply for the flat rate and your monthly freelancer fee will be much lower the first year.",
+          "note": "<code>Si te das de alta (Presente), puedes… y será…</code> + <code>tarifa plana, cuota de autónomos</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Qué buena noticia. ¿Y cómo funciona cada factura? Tengo clientes en España y otros en Alemania que me pagan por transferencia bancaria.",
+          "translation": "What great news. And how does each invoice work? I have clients in Spain and others in Germany who pay me by bank transfer.",
+          "note": "<code>factura, transferencia bancaria</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Si facturas a empresas españolas, aplicarás el IVA y la retención de IRPF. Te preparo una plantilla hoy para que emitas cada factura sin errores.",
+          "translation": "If you invoice Spanish companies, you'll apply VAT and IRPF withholding. I'll prepare a template for you today so you issue every invoice without mistakes.",
+          "note": "Different subjects (yo → tú): <code>para que emitas</code> (Subjuntivo) + <code>IVA, retención de IRPF</code>!"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Estupendo. ¿Y qué tengo que guardar para que vosotros, en la gestoría, podáis cerrar bien cada trimestre?",
+          "translation": "Awesome. And what do I need to save so that you all at the gestoría can close each quarter smoothly?",
+          "note": "Different subjects (yo → vosotros): <code>para que vosotros podáis cerrar</code> + <code>gestoría, trimestre</code>!"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Solo necesitas subir tus facturas de ingresos y de gastos deducibles —como el coworking o el ordenador— antes del día diez, para que nosotros presentemos el impuesto a tiempo.",
+          "translation": "You only need to upload your income invoices and deductible expenses—like coworking or your computer—before the tenth, so we can file the tax on time.",
+          "note": "<code>gastos deducibles, impuesto</code> + <code>para que nosotros presentemos</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perfecto. Así controlaré mi presupuesto mensual y llegaré tranquilo a la declaración de la renta en primavera. ¡Muchas gracias, Carmen!",
+          "translation": "Perfect. That way I'll manage my monthly budget and get through the annual tax return calmly in spring. Thank you so much, Carmen!",
+          "note": "<code>presupuesto mensual, declaración de la renta</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Santander & Cantabria: Ocean Breeze, Calm Pace & Remote Work",
+        "body": "Santander—capital of Cantabria on Spain's northern coast—has become a magnet for remote professionals and <code>autónomos</code> thanks to its mild Atlantic climate, scenic bay, lower rents than Madrid, and modern coworking hubs near the waterfront."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el autónomo",
+      "Hacienda",
+      "la declaración de la renta",
+      "el IVA (impuesto)",
+      "la factura",
+      "la gestoría",
+      "la cuota de autónomos",
+      "la transferencia bancaria",
+      "ahorrar",
+      "darse de alta",
+      "los gastos deducibles",
+      "el trimestre"
+    ],
+    "gaps": [
+      {
+        "prompt": "Envío todas las facturas a mi gestor para que ___ los impuestos del trimestre ante Hacienda. (presentar)",
+        "solution": "presente",
+        "accepted": [
+          "presente"
+        ],
+        "hint": "Different subjects (yo → mi gestor) → <code>para que + Presente de Subjuntivo</code> (él/ella).",
+        "explanation": "The -ar verb <code>presentar</code> takes <code>-e</code> in 3rd-person singular <code>Presente de Subjuntivo</code>: <code>presente</code>."
+      },
+      {
+        "prompt": "Controlo mi presupuesto mensual para ___ dinero antes de la declaración de la renta. (save)",
+        "solution": "ahorrar",
+        "accepted": [
+          "ahorrar"
+        ],
+        "hint": "SAME subject in both clauses (yo → yo) → <code>para + infinitivo</code>!",
+        "explanation": "When the subject does not change, <code>para</code> is followed by the infinitive: <code>para ahorrar</code>."
+      },
+      {
+        "prompt": "Si te ___ de alta como autónomo este mes, podrás solicitar la tarifa plana. (dar, Presente)",
+        "solution": "das",
+        "accepted": [
+          "das"
+        ],
+        "hint": "In a real condition, <code>si</code> is ALWAYS followed by <code>Presente de Indicativo</code> (tú).",
+        "explanation": "Never use Futuro or Presente de Subjuntivo after <code>si</code>: always <code>si te das de alta</code>."
+      },
+      {
+        "prompt": "Te mando el número de cuenta para que ___ la transferencia bancaria sin problemas. (hacer, tú)",
+        "solution": "hagas",
+        "accepted": [
+          "hagas"
+        ],
+        "hint": "Different subjects (yo → tú) → <code>para que + Subjuntivo</code> of irregular <code>hacer</code> (<code>hago → hagas</code>).",
+        "explanation": "Stem <code>hag-</code> + ending <code>-as</code> → <code>para que hagas</code>."
+      },
+      {
+        "prompt": "Guarda la ___ del ordenador con tu NIE para incluirla en los gastos deducibles. (invoice)",
+        "solution": "factura",
+        "accepted": [
+          "factura"
+        ],
+        "hint": "Official accounting invoice required to deduct expenses with Hacienda.",
+        "explanation": "To claim <code>gastos deducibles</code>, you need a full <code>factura</code>, not just a simple receipt."
+      },
+      {
+        "prompt": "Cada mes la Seguridad Social cobra la ___ de autónomos directamente de tu cuenta bancaria. (fee)",
+        "solution": "cuota",
+        "accepted": [
+          "cuota"
+        ],
+        "hint": "Monthly freelancer contribution to Social Security: <code>la ___ de autónomos</code>.",
+        "explanation": "<code>La cuota de autónomos</code> is Spain's mandatory monthly self-employed Social Security payment."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "If you register as a freelancer, hire a gestoría for the quarterly taxes.",
+        "solution": "Si te das de alta como autónomo, contrata una gestoría para los impuestos del trimestre.",
+        "accepted": [
+          "Si te das de alta como autónomo, contrata una gestoría para los impuestos del trimestre.",
+          "Si te das de alta como autónoma, contrata una gestoría para los impuestos del trimestre.",
+          "Si te das de alta como autónomo, contrata a un gestor para los impuestos del trimestre."
+        ],
+        "hint": "<code>Si te das de alta como autónomo</code> (Presente) + <code>contrata una gestoría</code> (Imperativo).",
+        "explanation": "Real condition <code>si + Presente</code> paired with practical advice in the imperative."
+      },
+      {
+        "prompt": "I save every month in order to pay the annual tax return calmly.",
+        "solution": "Ahorro cada mes para pagar tranquilo la declaración de la renta.",
+        "accepted": [
+          "Ahorro cada mes para pagar tranquilo la declaración de la renta.",
+          "Ahorro todos los meses para pagar tranquilo la declaración de la renta.",
+          "Ahorro cada mes para pagar tranquila la declaración de la renta."
+        ],
+        "hint": "Same subject → <code>para pagar</code> + <code>la declaración de la renta</code>.",
+        "explanation": "Because the subject is identical (yo), use <code>para + infinitivo</code>."
+      },
+      {
+        "prompt": "I send the invoices to my tax advisor so he checks the VAT and deductible expenses.",
+        "solution": "Envío las facturas al gestor para que revise el IVA y los gastos deducibles.",
+        "accepted": [
+          "Envío las facturas al gestor para que revise el IVA y los gastos deducibles.",
+          "Mando las facturas al gestor para que revise el IVA y los gastos deducibles."
+        ],
+        "hint": "Different subjects (yo → el gestor) → <code>para que revise</code> (Subjuntivo).",
+        "explanation": "A change of subject obligatorily triggers <code>para que + Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "If the client pays by bank transfer today, we will close the invoice on time.",
+        "solution": "Si el cliente paga por transferencia bancaria hoy, cerraremos la factura a tiempo.",
+        "accepted": [
+          "Si el cliente paga por transferencia bancaria hoy, cerraremos la factura a tiempo.",
+          "Si el cliente paga mediante transferencia bancaria hoy, cerraremos la factura a tiempo."
+        ],
+        "hint": "<code>Si el cliente paga</code> (Presente, NOT Futuro!) + <code>transferencia bancaria</code>.",
+        "explanation": "Spanish uses <code>Presente</code> after <code>si</code> and <code>Futuro</code> (<code>cerraremos</code>) in the main clause."
+      },
+      {
+        "prompt": "I ask for a full invoice so that the tax office accepts this expense.",
+        "solution": "Pido una factura completa para que Hacienda acepte este gasto.",
+        "accepted": [
+          "Pido una factura completa para que Hacienda acepte este gasto.",
+          "Pido factura completa para que Hacienda acepte este gasto."
+        ],
+        "hint": "<code>para que Hacienda acepte</code> (Subjuntivo of <code>aceptar</code>).",
+        "explanation": "The subject switches from <code>yo</code> to <code>Hacienda</code> → <code>para que acepte</code>."
+      },
+      {
+        "prompt": "With the flat rate, the freelancer contribution is much lower.",
+        "solution": "Con la tarifa plana, la cuota de autónomos es mucho más baja.",
+        "accepted": [
+          "Con la tarifa plana, la cuota de autónomos es mucho más baja.",
+          "Con la tarifa plana la cuota de autónomos es mucho más baja."
+        ],
+        "hint": "<code>la tarifa plana</code> + <code>la cuota de autónomos</code> + <code>más baja</code>.",
+        "explanation": "Both nouns are feminine (<code>la tarifa plana</code>, <code>la cuota</code>), so the adjective is <code>baja</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Conditions (si + Presente) & Purpose (para vs. para que)",
+      "items": [
+        {
+          "term": "si + Presente, + Presente / Futuro / Imperativo",
+          "meaning": "real condition: Si ahorras, vivirás tranquilo"
+        },
+        {
+          "term": "NEVER 'si + Futuro' or 'si + Pres. Subj.'",
+          "meaning": "conditional si always takes Presente de Indicativo!"
+        },
+        {
+          "term": "para + infinitivo (same subject)",
+          "meaning": "Ahorro para pagar la renta (I → I)"
+        },
+        {
+          "term": "para que + Presente de Subjuntivo (different subjects)",
+          "meaning": "Mando la factura para que el gestor la revise (I → he)"
+        },
+        {
+          "term": "revisar → revise · presentar → presente",
+          "meaning": "-ar verbs take -e endings in Presente de Subjuntivo"
+        },
+        {
+          "term": "hacer → haga · poder → pueda",
+          "meaning": "high-frequency irregular Subjuntivo forms after para que"
+        }
+      ]
+    },
+    {
+      "title": "Personal Finance, Freelancing & Taxes",
+      "items": [
+        {
+          "term": "el autónomo · darse de alta · la cuota de autónomos",
+          "meaning": "freelancer · to register · monthly contribution"
+        },
+        {
+          "term": "Hacienda · la declaración de la renta",
+          "meaning": "Tax Agency · annual income tax return"
+        },
+        {
+          "term": "el IVA · la retención de IRPF · el trimestre",
+          "meaning": "VAT · income tax withholding · tax quarter"
+        },
+        {
+          "term": "la factura · los gastos deducibles",
+          "meaning": "invoice · deductible business expenses"
+        },
+        {
+          "term": "el gestor / la gestoría · la tarifa plana",
+          "meaning": "tax advisor / agency · reduced flat rate"
+        },
+        {
+          "term": "la transferencia bancaria · ahorrar · el presupuesto mensual",
+          "meaning": "bank transfer · to save · monthly budget"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically CORRECT conditional sentence in Spanish:",
+      "options": [
+        "Si te darás de alta como autónomo, pagarás impuestos.",
+        "Si te des de alta como autónomo, pagarás impuestos.",
+        "Si te das de alta como autónomo, pagarás la cuota mensual.",
+        "Si te darías de alta como autónomo, pagas impuestos."
+      ],
+      "answer": 2,
+      "why": "In real conditions, <code>si</code> ALWAYS takes <code>Presente de Indicativo</code> (<code>te das</code>)—never <code>Futuro</code> or <code>Presente de Subjuntivo</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «Le envío los recibos a mi gestoría para que ___ la declaración de la renta.» (preparar)",
+      "options": [
+        "preparar",
+        "prepara",
+        "prepare",
+        "preparará"
+      ],
+      "answer": 2,
+      "why": "The subject changes (<code>yo</code> → <code>mi gestoría</code>), requiring <code>para que + Presente de Subjuntivo</code>: <code>prepare</code>."
+    },
+    {
+      "prompt": "When should you use «para + infinitivo» instead of «para que + Subjuntivo»?",
+      "options": [
+        "Whenever the sentence is in the past tense.",
+        "When the subject of both clauses is the same person.",
+        "Whenever you talk about Hacienda taxes.",
+        "Whenever the sentence includes siempre."
+      ],
+      "answer": 1,
+      "why": "When the same subject performs both actions (e.g., <code>Ahorro para comprar un piso</code>), always use <code>para + infinitivo</code>."
+    },
+    {
+      "prompt": "Who is «el gestor» (or «la gestoría») in Spain?",
+      "options": [
+        "An immigration police officer.",
+        "A licensed tax and administrative advisor who handles accounts and Hacienda filings.",
+        "A local bank branch director.",
+        "An apartment landlord."
+      ],
+      "answer": 1,
+      "why": "A <code>gestor / gestoría</code> assists freelancers (<code>autónomos</code>) and residents with registration, <code>IVA</code>, <code>IRPF</code>, and <code>declaración de la renta</code>."
+    },
+    {
+      "prompt": "What document does an autónomo need to legally claim a laptop purchase as a «gasto deducible»?",
+      "options": [
+        "Verbal confirmation from the shop clerk.",
+        "A full factura showing their NIE/NIF and tax details.",
+        "Just a photo of the laptop box.",
+        "A copy of their padrón certificate."
+      ],
+      "answer": 1,
+      "why": "For <code>gastos deducibles</code>, Spain's <code>Hacienda</code> requires a complete <code>factura</code> containing your fiscal details, not a basic receipt."
+    },
+    {
+      "prompt": "Fill in the blank: «Guardo un 25 % de cada transferencia bancaria para ___ sin agobios a final de trimestre.» (llegar)",
+      "options": [
+        "llego",
+        "llegue",
+        "llegar",
+        "llegaré"
+      ],
+      "answer": 2,
+      "why": "Same subject (<code>yo guardo</code> → <code>yo llegar</code>), so <code>para</code> must be followed by the infinitive: <code>para llegar</code>."
+    }
+  ],
+  "mission": {
+    "title": "Financial Setup in Santander: Email to a Gestoría",
+    "prompt": "<p>You plan to work as an <code>autónomo</code> in Santander (or organize your personal finances and taxes in Spain). Write an email to a <code>gestoría</code> (8–10 sentences):</p><ol><li>Introduce your situation: whether you plan to <code>darse de alta</code>, what kind of clients you work with (paid by <code>transferencia bancaria</code>), and ask about <code>factura, IVA, IRPF</code>.</li><li>Include at least <strong>two real conditional sentences with <code>si + Presente</code></strong> (e.g., about <code>tarifa plana</code> or <code>gastos deducibles</code>).</li><li>Include at least <strong>one sentence with <code>para + infinitivo</code></strong> (same subject, e.g., about <code>ahorrar / presupuesto mensual</code>) and <strong>two sentences with <code>para que + Presente de Subjuntivo</code></strong> (different subjects: asking the <code>gestor</code> to check documents or file <code>declaración de la renta</code>).</li></ol>",
+    "criteria": [
+      "Correctly builds at least two real conditional sentences with «si + Presente de Indicativo» (no Future or Subjuntivo after «si»).",
+      "Accurately contrasts «para + infinitivo» (same subject) and «para que + Presente de Subjuntivo» (different subjects).",
+      "Naturally uses at least seven lesson terms (autónomo, Hacienda, declaración de la renta, IVA, factura, gestor/gestoría, cuota de autónomos, transferencia bancaria, ahorrar, gastos deducibles, tarifa plana, trimestre).",
+      "Maintains a clear, polite, B1-appropriate professional email tone."
+    ]
+  }
+}

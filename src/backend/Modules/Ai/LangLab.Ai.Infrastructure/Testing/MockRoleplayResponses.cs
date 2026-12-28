@@ -1,6 +1,6 @@
-using LangLab.Ai.Application.Roleplay;
-using LangLab.Ai.Application.Roleplay.Turns;
-using LangLab.Ai.Application.Roleplay.Summary;
+using LangLab.Ai.Application.Features.Roleplay;
+using LangLab.Ai.Application.Features.Roleplay.Turns;
+using LangLab.Ai.Application.Features.Roleplay.Summary;
 using LangLab.Ai.Contracts;
 
 namespace LangLab.Ai.Infrastructure.Testing;

@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, type Routes } from '@angular/router';
 import { APP_ROUTES } from '../../core/constants/app.constants';
 import { AdminShell } from './admin-shell';
 
@@ -9,16 +10,19 @@ export const ADMIN_ROUTES: Routes = [
     children: [
       {
         path: APP_ROUTES.root,
+        title: 'nav.adminOverview',
         loadComponent: () =>
           import('../../features/admin/overview/admin-overview-page').then((m) => m.AdminOverviewPage),
       },
       {
         path: APP_ROUTES.courses,
+        title: 'nav.adminCourses',
         loadComponent: () =>
           import('../../features/admin/courses/admin-courses-page').then((m) => m.AdminCoursesPage),
       },
       {
         path: `${APP_ROUTES.courses}/ai-studio`,
+        title: 'nav.adminAiCourseStudio',
         loadComponent: () =>
           import('../../features/admin/courses/admin-ai-course-studio-page').then(
             (m) => m.AdminAiCourseStudioPage,
@@ -26,6 +30,11 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: `${APP_ROUTES.courses}/:id`,
+        title: 'nav.adminCourses',
+        canDeactivate: [
+          (component: { confirmLeave?: () => Promise<boolean> | boolean }) =>
+            component.confirmLeave ? component.confirmLeave() : true,
+        ],
         loadComponent: () =>
           import('../../features/admin/courses/admin-course-editor-page').then(
             (m) => m.AdminCourseEditorPage,
@@ -33,6 +42,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'lessons/:id/preview',
+        title: 'nav.adminCourses',
         loadComponent: () =>
           import('../../features/admin/courses/admin-lesson-preview-page').then(
             (m) => m.AdminLessonPreviewPage,
@@ -40,6 +50,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: APP_ROUTES.exercises,
+        title: 'nav.adminExercises',
         loadComponent: () =>
           import('../../features/admin/exercises/admin-exercises-page').then(
             (m) => m.AdminExercisesPage,
@@ -47,6 +58,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'media',
+        title: 'nav.adminMedia',
         loadComponent: () =>
           import('../../features/admin/media/admin-media-library-page').then(
             (m) => m.AdminMediaLibraryPage,
@@ -54,18 +66,22 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'content-ops',
-        loadComponent: () =>
-          import('../../features/admin/content-ops/admin-content-ops-page').then(
-            (m) => m.AdminContentOpsPage,
-          ),
+        redirectTo: (route) => {
+          const rawTab = route.queryParamMap.get('tab');
+          const tab =
+            rawTab && ['qa', 'taxonomy', 'import', 'export'].includes(rawTab) ? rawTab : 'qa';
+          return inject(Router).createUrlTree(['/admin/courses'], { queryParams: { tab } });
+        },
       },
       {
         path: APP_ROUTES.users,
+        title: 'nav.adminUsers',
         loadComponent: () =>
           import('../../features/admin/users/admin-users-page').then((m) => m.AdminUsersPage),
       },
       {
         path: `${APP_ROUTES.users}/:id`,
+        title: 'nav.adminUsers',
         loadComponent: () =>
           import('../../features/admin/users/admin-user-detail-page').then(
             (m) => m.AdminUserDetailPage,
@@ -73,16 +89,18 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'roles',
-        loadComponent: () =>
-          import('../../features/admin/roles/admin-roles-page').then((m) => m.AdminRolesPage),
+        redirectTo: () =>
+          inject(Router).createUrlTree(['/admin/users'], { queryParams: { tab: 'roles' } }),
       },
       {
         path: 'ai',
+        title: 'nav.adminAi',
         loadComponent: () =>
           import('../../features/admin/ai/admin-ai-page').then((m) => m.AdminAiPage),
       },
       {
         path: 'analytics',
+        title: 'nav.adminAnalytics',
         loadComponent: () =>
           import('../../features/admin/analytics/admin-analytics-page').then(
             (m) => m.AdminAnalyticsPage,
@@ -90,6 +108,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'settings',
+        title: 'nav.adminSettings',
         loadComponent: () =>
           import('../../features/admin/settings/admin-settings-page').then(
             (m) => m.AdminSettingsPage,
@@ -97,6 +116,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'system',
+        title: 'nav.adminSystemOps',
         loadComponent: () =>
           import('../../features/admin/system-ops/admin-system-ops-page').then(
             (m) => m.AdminSystemOpsPage,

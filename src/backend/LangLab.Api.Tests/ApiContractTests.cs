@@ -4,10 +4,10 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using LangLab.Ai.Domain.Constants;
-using LangLab.Api.Constants;
-using LangLab.Api.Endpoints;
+using LangLab.BuildingBlocks.Presentation.Constants;
+using LangLab.Identity.Application.Common;
 using LangLab.Api.Health;
-using LangLab.Api.Http;
+using LangLab.BuildingBlocks.Presentation.Http;
 using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
@@ -19,6 +19,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
+using LangLab.Translation.Domain.Constants;
 using Xunit;
 
 namespace LangLab.Api.Tests;
@@ -144,7 +145,7 @@ public sealed class ApiContractTests
     [InlineData(AiErrorCodes.OutputTruncated, StatusCodes.Status502BadGateway)]
     [InlineData(AiErrorCodes.ProviderUnavailable, StatusCodes.Status503ServiceUnavailable)]
     [InlineData(AiErrorCodes.TranslationUnavailable, StatusCodes.Status503ServiceUnavailable)]
-    [InlineData(AiErrorCodes.TranslationProviderUnavailable, StatusCodes.Status503ServiceUnavailable)]
+    [InlineData(TranslationErrorCodes.TranslationProviderUnavailable, StatusCodes.Status503ServiceUnavailable)]
     [InlineData(AiErrorCodes.ProviderTimeout, StatusCodes.Status504GatewayTimeout)]
     [InlineData(AiErrorCodes.InvalidCachedResult, StatusCodes.Status500InternalServerError)]
     public async Task OutcomeMapper_DistinguishesUpstreamFailuresFromInternalErrors(string code, int expectedStatus)
@@ -213,9 +214,9 @@ public sealed class ApiContractTests
         using var client = factory.CreateClient();
         var invalidPayload = new { email = "", password = "" };
 
-        using var r1 = await client.PostAsJsonAsync(AuthEndpoints.LoginRoute, invalidPayload);
-        using var r2 = await client.PostAsJsonAsync(AuthEndpoints.LoginRoute, invalidPayload);
-        using var r3 = await client.PostAsJsonAsync(AuthEndpoints.LoginRoute, invalidPayload);
+        using var r1 = await client.PostAsJsonAsync(IdentityRoutes.LoginRoute, invalidPayload);
+        using var r2 = await client.PostAsJsonAsync(IdentityRoutes.LoginRoute, invalidPayload);
+        using var r3 = await client.PostAsJsonAsync(IdentityRoutes.LoginRoute, invalidPayload);
 
         Assert.Equal(HttpStatusCode.BadRequest, r1.StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, r2.StatusCode);

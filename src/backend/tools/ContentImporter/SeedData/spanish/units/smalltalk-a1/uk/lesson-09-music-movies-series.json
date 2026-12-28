@@ -1,0 +1,616 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 55,
+  "objectives": [
+    "Обговорювати улюблену музику, фільми, серіали й концерти в Барселоні: <code>la película, la serie, la canción, el concierto</code>.",
+    "Висловлювати вподобання та порівняння через <code>me gusta / me gustan mucho</code> і дієслово <code>preferir</code> (<code>e → ie</code>: <code>prefiero, prefieres, prefiere</code>).",
+    "Просити поради (<code>¿Qué serie me recomiendas?</code>) і природно погоджуватися або не погоджуватися: <code>A mí también, A mí tampoco, A mí sí, A mí no</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Me gusta / Prefiero · A mí también / tampoco та рекомендації",
+      "notes": [
+        "У кафе Барселони розмова майже завжди переходить на музику, кіно й серіали. Щоб легко ділитися смаками, вам знадобляться три зручні інструменти.",
+        "<strong>1. <code>Me gusta</code> (однина / дієслово) vs <code>Me gustan</code> (множина):</strong> <code>Me gusta mucho esta canción</code> («Мені дуже подобається ця пісня»), але <code>Me gustan mucho las series españolas</code> («Мені дуже подобаються іспанські серіали»).",
+        "<strong>2. <code>Preferir</code> («надавати перевагу», <code>e → ie</code>):</strong> <code>yo prefiero, tú prefieres, él/ella prefiere, nosotros preferimos, vosotros preferís, ellos prefieren</code>. І <strong><code>recomendar</code></strong> («рекомендувати», теж <code>e → ie</code>): <code>¿Qué serie me recomiendas?</code> («Який серіал ти мені порекомендуєш?»).",
+        "<strong>3. Швидка згода чи контраст із <code>gustar</code>:</strong> на ствердження відповідаємо <code>¡A mí también!</code> («І мені теж!») або <code>Pues a mí no</code> («А мені ні»). На заперечення (<code>No me gusta…</code>) — <code>A mí tampoco</code> («І мені теж ні») або <code>Pues a mí sí</code> («А мені так»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Конструкція (ES)",
+            "Приклад у розмові (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Подобається (однина / дія)",
+              "Me gusta mucho + одн. / інф.",
+              "Me gusta mucho escuchar música en directo.",
+              "Мені дуже подобається слухати живу музику."
+            ],
+            [
+              "Подобаються (множина)",
+              "Me gustan mucho + множ.",
+              "Me gustan mucho las películas de comedia.",
+              "Мені дуже подобаються комедійні фільми."
+            ],
+            [
+              "Перевага (e → ie)",
+              "prefiero / prefieres / prefiere",
+              "Yo prefiero ver series cortas por la noche.",
+              "Я віддаю перевагу коротким серіалам увечері."
+            ],
+            [
+              "Прохання про пораду",
+              "¿Qué … me recomiendas?",
+              "¿Qué serie española me recomiendas ahora?",
+              "Який іспанський серіал ти мені зараз порадиш?"
+            ],
+            [
+              "Згода (+) / незгода",
+              "A mí también / A mí no",
+              "—Me gusta el cine indie. —¡A mí también!",
+              "—Мені подобається інді-кіно. —І мені теж!"
+            ],
+            [
+              "Згода (−) / контраст",
+              "A mí tampoco / A mí sí",
+              "—No me gustan las pelis de terror. —A mí tampoco.",
+              "—Мені не подобаються фільми жахів. —І мені теж."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta mucho esta canción, ¿de qué grupo es?",
+          "Мені дуже подобається ця пісня, якого вона гурту?",
+          "",
+          "/me ˈɣusta ˈmutʃo ˈesta kanˈθjon de ˈke ˈɣɾupo ˈes/"
+        ],
+        [
+          "Prefiero ir a un concierto pequeño que a un estadio enorme.",
+          "Я радше піду на маленький концерт, ніж на величезний стадіон.",
+          "",
+          "/pɾeˈfjeɾo ˈiɾ a uŋ konˈθjeɾto peˈkeɲo ke a un esˈtaðjo eˈnoɾme/"
+        ],
+        [
+          "¿Qué serie me recomiendas para practicar español?",
+          "Який серіал ти мені порекомендуєш, щоб практикувати іспанську?",
+          "",
+          "/ˈke ˈseɾje me rekoˈmjendas paɾa pɾaktiˈkaɾ espaˈɲol/"
+        ],
+        [
+          "—No me gustan las películas de miedo. —¡A mí tampoco!",
+          "—Мені не подобаються фільми жахів. —І мені теж!",
+          "",
+          "/ˈno me ˈɣustan las peˈlikulas ðe ˈmjeðo a ˈmi tamˈpoko/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно: «A mí también», а НЕ «Yo también» із gustar!",
+        "body": "Із дієсловом <code>gustar</code> завжди реагуємо через <strong><code>A mí también / A mí tampoco</code></strong> (бо граматично «мені подобається»). Кажіть <code>—Me gusta esta serie. —¡A mí también!</code> (не <s>Yo también</s>). А от із <code>preferir</code> працює <code>Yo también</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Кав’ярня в Барселоні: обмін порадами щодо серіалів, фільмів і концертів миттєво знаходить спільні теми.",
+        "altText": "Ілюстрація до уроку про музику, кіно, серіали та обмін рекомендаціями в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як обмінюватися порадами про кіно, музику й серіали в Іспанії",
+      "notes": [
+        "Розмова про серіали та концерти — ідеальна тема для знайомства на рівні A1, бо майже кожен дивиться щось прямо зараз і радий поділитися знахідкою.",
+        "<strong>1. Як запитати про смаки:</strong> <code>¿Qué tipo de música te gusta?</code> («Яка музика тобі подобається?»), <code>¿Ves alguna serie ahora?</code> («Ти зараз дивишся якийсь серіал?»), <code>¿Cuál es tu película favorita?</code> («Який твій улюблений фільм?»).",
+        "<strong>2. Як попросити й дати рекомендацію:</strong> <code>¿Qué serie me recomiendas?</code> («Який серіал порадиш?»). У відповідь: <code>Te recomiendo «…», es súper divertida / muy buena</code> («Раджу тобі «…», вона дуже смішна / класна»).",
+        "<strong>3. Розмовне словечко Іспанії <code>la peli</code>:</strong> у живій розмові замість довгого <code>la película</code> іспанці майже завжди кажуть коротке й тепле <code>la peli</code>: <code>¿Vemos una peli esta noche?</code> («Подивимося фільм сьогодні ввечері?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мета в розмові",
+            "Природна фраза (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Запитати про смак",
+              "¿Qué tipo de música escuchas normalmente?",
+              "Яку музику ти зазвичай слухаєш?"
+            ],
+            [
+              "Попросити пораду",
+              "¿Qué película o serie me recomiendas ver?",
+              "Який фільм або серіал порадиш подивитися?"
+            ],
+            [
+              "Порадити щось",
+              "Te recomiendo esta comedia, te va a encantar.",
+              "Раджу тобі цю комедію, вона тобі дуже сподобається."
+            ],
+            [
+              "Підтримати смак",
+              "¡Qué bien! A mí también me encanta ir a conciertos.",
+              "Як чудово! Я теж обожнюю ходити на концерти."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Vemos una peli en versión original con subtítulos?",
+          "Подивимося фільм в оригіналі із субтитрами?",
+          "",
+          "/ˈbemos ˈuna ˈpeli em beɾˈsjon oɾixiˈnal kon suβˈtitulos/"
+        ],
+        [
+          "Te recomiendo este concierto en Barcelona, el grupo es increíble.",
+          "Раджу тобі цей концерт у Барселоні, гурт неймовірний.",
+          "",
+          "/te rekoˈmjendo ˈeste konˈθjeɾto em baɾθeˈlona el ˈɣɾupo ˈes iŋkɾeˈiβle/"
+        ],
+        [
+          "A mí me gustan las comedias, pero mi hermano prefiere la ciencia ficción.",
+          "Мені подобаються комедії, а мій брат віддає перевагу науковій фантастиці.",
+          "",
+          "/a ˈmi me ˈɣustan las koˈmeðjas ˈpeɾo mi eɾˈmano pɾeˈfjeɾe la ˈθjenθja fikˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Кінотеатри Барселони: «VOSE»",
+        "body": "В Іспанії багато фільмів дублюють іспанською, але в Барселоні й Мадриді є чудові кінотеатри з позначкою <strong><code>VOSE</code></strong> (<code>Versión Original Subtitulada al Español</code>) — оригінал з іспанськими субтитрами!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 слів для музики, кіно, серіалів і рекомендацій",
+      "notes": [
+        "13 ключових слів і виразів, щоб розповідати про улюблену музику, серіали й просити рекомендації.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>canción</code>, <code>concierto</code> і <code>cine</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la película (la peli)",
+              "фільм (кіно)",
+              "ім. ж. р.",
+              "/la peˈlikula/",
+              "Esta película española es muy divertida."
+            ],
+            [
+              "la serie",
+              "серіал",
+              "ім. ж. р.",
+              "/la ˈseɾje/",
+              "Ahora veo una serie corta cada noche."
+            ],
+            [
+              "la canción",
+              "пісня",
+              "ім. ж. р.",
+              "/la kanˈθjon/",
+              "Me encanta esta canción de Rosalía."
+            ],
+            [
+              "el concierto",
+              "концерт",
+              "ім. ч. р.",
+              "/el konˈθjeɾto/",
+              "El sábado vamos a un concierto en Barcelona."
+            ],
+            [
+              "el grupo / el cantante",
+              "гурт / співак (співачка)",
+              "ім. ч. р.",
+              "/el ˈɣɾupo/",
+              "¿Cuál es tu grupo favorito?"
+            ],
+            [
+              "el cine",
+              "кінотеатр; кіно",
+              "ім. ч. р.",
+              "/el ˈθine/",
+              "Me gusta ir al cine los miércoles."
+            ],
+            [
+              "la comedia",
+              "комедія",
+              "ім. ж. р.",
+              "/la koˈmeðja/",
+              "Prefiero las comedias a las pelis de terror."
+            ],
+            [
+              "preferir (e → ie)",
+              "віддавати перевагу",
+              "дієсл.",
+              "/pɾefeˈɾiɾ/",
+              "Prefiero escuchar música en directo."
+            ],
+            [
+              "recomendar (e → ie)",
+              "рекомендувати, радити",
+              "дієсл.",
+              "/rekomenˈdaɾ/",
+              "¿Qué serie me recomiendas para el finde?"
+            ],
+            [
+              "a mí también",
+              "і мені теж (з gustar)",
+              "вираз",
+              "/a ˈmi tamˈbjen/",
+              "—Me gusta mucho el jazz. —¡A mí también!"
+            ],
+            [
+              "a mí tampoco",
+              "і мені теж ні (з no gustar)",
+              "вираз",
+              "/a ˈmi tamˈpoko/",
+              "—No me gusta madrugar. —A mí tampoco."
+            ],
+            [
+              "divertido / divertida",
+              "смішний, веселий, цікавий",
+              "прикм.",
+              "/diβeɾˈtiðo/",
+              "Es una serie súper divertida y fácil de entender."
+            ],
+            [
+              "en directo",
+              "наживо (про музику / концерт)",
+              "вираз",
+              "/en diˈɾekto/",
+              "En Barcelona siempre hay buena música en directo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gustan mucho las canciones tranquilas cuando trabajo.",
+          "Мені дуже подобаються спокійні пісні, коли я працюю.",
+          "",
+          "/me ˈɣustan ˈmutʃo las kanˈθjones tɾaŋˈkilas ˈkwando tɾaˈβaxo/"
+        ],
+        [
+          "¿Prefieres ir al cine o ver una serie en casa?",
+          "Ти радше підеш у кіно чи подивишся серіал удома?",
+          "",
+          "/pɾeˈfjeɾes ˈiɾ al ˈθine o ˈβeɾ ˈuna ˈseɾje eŋ ˈkasa/"
+        ],
+        [
+          "¿Tienes alguna película española divertida para recomendarme?",
+          "Маєш якийсь смішний іспанський фільм, щоб порадити мені?",
+          "",
+          "/ˈtjenes alˈɣuna peˈlikula espaˈɲola ðiβeɾˈtiða paɾa rekomenˈdaɾme/"
+        ],
+        [
+          "—No me gustan las series muy largas. —A mí tampoco, prefiero miniseries.",
+          "—Мені не подобаються дуже довгі серіали. —І мені теж, я віддаю перевагу мінісеріалам.",
+          "",
+          "/ˈno me ˈɣustan las ˈseɾjes ˈmuj ˈlaɾɣas a ˈmi tamˈpoko pɾeˈfjeɾo miniˈseɾjes/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно з «divertido» vs «entretenido»",
+        "body": "Прикметник <code>divertido/a</code> означає «веселий, смішний, класний» (як хороша комедія), а <code>entretenido/a</code> — «захопливий, ненудний» (про фільм чи серіал, від якого неможливо відірватися)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Поради про серіали й концерти в Барселоні",
+      "notes": [
+        "У затишній кав’ярні району Грасія в Барселоні Максим і Паула п’ють каву й діляться улюбленими серіалами та музичними планами на вихідні."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Paula",
+          "target": "Oye, Maksym, ¿escuchas esta canción del café? ¡Me gusta mucho este grupo!",
+          "translation": "Слухай, Максиме, чуєш цю пісню в кав’ярні? Мені дуже подобається цей гурт!",
+          "note": "Живий початок розмови про музику: <code>esta canción</code> + <code>Me gusta mucho</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡A mí también! Me encanta la música española en directo. ¿Vas a muchos conciertos por aquí?",
+          "translation": "І мені теж! Я обожнюю іспанську живу музику. Ти часто ходиш тут на концерти?",
+          "note": "Згода <code>¡A mí también!</code> + <code>en directo</code>."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sí, bastante. El viernes hay un concierto pequeño aquí en Gràcia. Y en casa, ¿prefieres películas o series?",
+          "translation": "Так, доволі часто. У п’ятницю тут у Грасії буде невеликий концерт. А вдома ти радше дивишся фільми чи серіали?",
+          "note": "Питання з <code>preferir</code>: <code>¿prefieres películas o series?</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Entre semana prefiero series cortas, pero el finde me gusta ir al cine. Eso sí, no me gustan nada las pelis de terror.",
+          "translation": "У будні я віддаю перевагу коротким серіалам, а на вихідних люблю ходити в кіно. Щоправда, я зовсім не люблю фільми жахів.",
+          "note": "<code>prefiero</code> + <code>no me gustan nada</code>."
+        },
+        {
+          "speaker": "Paula",
+          "target": "¡A mí tampoco! Yo prefiero las comedias o los dramas con buena historia.",
+          "translation": "І мені теж! Я віддаю перевагу комедіям або драмам із гарною історією.",
+          "note": "Природна реакція на заперечення: <code>¡A mí tampoco!</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Oye, ¿qué serie española me recomiendas para practicar el oído?",
+          "translation": "Слухай, який іспанський серіал ти мені порадиш, щоб тренувати сприйняття на слух?",
+          "note": "Ключове питання уроку: <code>¿Qué serie me recomiendas?</code>"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Te recomiendo «Paquita Salas»: es súper divertida y aprendes muchísimas expresiones reales de España.",
+          "translation": "Раджу тобі «Paquita Salas»: вона дуже смішна, і ти вивчиш безліч справжніх іспанських виразів.",
+          "note": "Рекомендація через <code>Te recomiendo…</code> + <code>divertida</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культурна сцена Барселони",
+        "body": "Барселона славиться своєю музичною та кіносценою: від камерних концертів у районі <code>Gràcia</code> й літнього кіно просто неба біля фортеці Монжуїк до фестивалів на кшталт <code>Primavera Sound</code>. Питання <code>¿Qué serie o concierto me recomiendas?</code> завжди відкриває жваву розмову!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la película / la peli",
+      "la serie",
+      "la canción",
+      "el concierto",
+      "el grupo",
+      "el cine",
+      "la comedia",
+      "preferir",
+      "recomendar",
+      "a mí también",
+      "a mí tampoco",
+      "divertido / divertida"
+    ],
+    "gaps": [
+      {
+        "prompt": "Me ___ mucho las películas de comedia española. (gustar)",
+        "solution": "gustan",
+        "accepted": [
+          "gustan"
+        ],
+        "hint": "Підмет <code>las películas</code> стоїть у множині, тому потрібна форма множини від <code>gustar</code>.",
+        "explanation": "З іменниками у множині завжди вживається <code>me gustan</code>."
+      },
+      {
+        "prompt": "Esta noche yo ___ ver una serie corta en casa. (preferir)",
+        "solution": "prefiero",
+        "accepted": [
+          "prefiero"
+        ],
+        "hint": "Форма 1-ї ос. одн. від <code>preferir</code> (заміна кореня <code>e → ie</code>).",
+        "explanation": "<code>Preferir → yo prefiero</code> («я віддаю перевагу»)."
+      },
+      {
+        "prompt": "Oye, ¿qué serie española me ___ para este fin de semana? (recomendar, tú)",
+        "solution": "recomiendas",
+        "accepted": [
+          "recomiendas"
+        ],
+        "hint": "Форма <code>tú</code> від <code>recomendar</code> (<code>e → ie</code>).",
+        "explanation": "<code>¿Qué serie me recomiendas?</code> — «Який серіал ти мені порадиш?»."
+      },
+      {
+        "prompt": "—Me gusta mucho escuchar música en directo. —¡A mí ___!",
+        "solution": "también",
+        "accepted": [
+          "también",
+          "tambien"
+        ],
+        "hint": "Згода зі ствердним висловлюванням («і мені теж»).",
+        "explanation": "На позитивне <code>Me gusta…</code> відповідаємо <code>¡A mí también!</code>"
+      },
+      {
+        "prompt": "—No me gustan nada las pelis de terror. —A mí ___.",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "Згода із заперечним висловлюванням («і мені теж ні»).",
+        "explanation": "На заперечне <code>No me gustan…</code> відповідаємо <code>A mí tampoco</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені дуже подобається ця пісня!",
+        "solution": "¡Me gusta mucho esta canción!",
+        "accepted": [
+          "¡Me gusta mucho esta canción!",
+          "Me gusta mucho esta canción."
+        ],
+        "hint": "<code>Me gusta mucho</code> + <code>esta canción</code>.",
+        "explanation": "Із підметом в однині (<code>esta canción</code>) вживаємо <code>me gusta</code>."
+      },
+      {
+        "prompt": "Який серіал ти мені порекомендуєш?",
+        "solution": "¿Qué serie me recomiendas?",
+        "accepted": [
+          "¿Qué serie me recomiendas?",
+          "¿Qué serie me recomiendas ver?"
+        ],
+        "hint": "<code>¿Qué serie</code> + <code>me recomiendas?</code>",
+        "explanation": "Найприродніше запитання для обміну рекомендаціями."
+      },
+      {
+        "prompt": "Я віддаю перевагу комедіям і маленьким концертам.",
+        "solution": "Prefiero las comedias y los conciertos pequeños.",
+        "accepted": [
+          "Prefiero las comedias y los conciertos pequeños.",
+          "Yo prefiero las comedias y los conciertos pequeños."
+        ],
+        "hint": "<code>Prefiero</code> + <code>las comedias</code> + <code>los conciertos pequeños</code>.",
+        "explanation": "<code>Preferir</code> (<code>e → ie</code>) чудово поєднується з жанрами й подіями."
+      },
+      {
+        "prompt": "Мені подобаються іспанські фільми. — І мені теж!",
+        "solution": "Me gustan las películas españolas. — ¡A mí también!",
+        "accepted": [
+          "Me gustan las películas españolas. — ¡A mí también!",
+          "Me gustan las películas españolas. ¡A mí también!",
+          "Me gustan las pelis españolas. — ¡A mí también!"
+        ],
+        "hint": "<code>Me gustan las películas españolas</code> + <code>A mí también</code>.",
+        "explanation": "Множина вимагає <code>me gustan</code>, а згода — <code>¡A mí también!</code>"
+      },
+      {
+        "prompt": "Мені не подобаються фільми жахів. — І мені теж ні.",
+        "solution": "No me gustan las películas de terror. — A mí tampoco.",
+        "accepted": [
+          "No me gustan las películas de terror. — A mí tampoco.",
+          "No me gustan las películas de terror. A mí tampoco.",
+          "No me gustan las pelis de terror. — A mí tampoco."
+        ],
+        "hint": "<code>No me gustan las películas de terror</code> + <code>A mí tampoco</code>.",
+        "explanation": "Згода із запереченням завжди звучить як <code>A mí tampoco</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Вподобання, переваги й реакції",
+      "items": [
+        {
+          "term": "Me gusta mucho + одн. / інф. · Me gustan mucho + множ.",
+          "meaning": "Мені дуже подобається / подобаються"
+        },
+        {
+          "term": "prefiero / prefieres / prefiere (preferir)",
+          "meaning": "віддавати перевагу"
+        },
+        {
+          "term": "¿Qué serie / película me recomiendas?",
+          "meaning": "Який серіал / фільм ти мені порадиш?"
+        },
+        {
+          "term": "A mí también / A mí tampoco",
+          "meaning": "І мені теж / І мені теж ні (з gustar)"
+        },
+        {
+          "term": "Pues a mí sí / Pues a mí no",
+          "meaning": "А мені так / А мені ні (контраст)"
+        }
+      ]
+    },
+    {
+      "title": "Музика, кіно та серіали",
+      "items": [
+        {
+          "term": "la película (la peli) · la serie · la comedia",
+          "meaning": "фільм · серіал · комедія"
+        },
+        {
+          "term": "la canción · el concierto · el grupo",
+          "meaning": "пісня · концерт · гурт"
+        },
+        {
+          "term": "en directo · el cine · VOSE",
+          "meaning": "наживо · кінотеатр · оригінал з іспанськими субтитрами"
+        },
+        {
+          "term": "divertido/a · entretenido/a",
+          "meaning": "смішний/веселий · захопливий"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Друг каже: «No me gustan las películas de terror.» Як погодитися з ним?",
+      "options": [
+        "¡A mí también!",
+        "A mí tampoco.",
+        "Yo también.",
+        "A mí sí."
+      ],
+      "answer": 1,
+      "why": "Щоб погодитися із запереченням (<code>No me gustan…</code>), в іспанській вживається <code>A mí tampoco</code>."
+    },
+    {
+      "prompt": "Оберіть правильне дієслово: «Me ___ mucho los conciertos en directo.»",
+      "options": [
+        "gusta",
+        "gusto",
+        "gustan",
+        "gustas"
+      ],
+      "answer": 2,
+      "why": "Підмет <code>los conciertos</code> стоїть у множині, тому правильно — <code>me gustan</code>."
+    },
+    {
+      "prompt": "Як запитати друга «Який серіал ти мені порекомендуєш?»",
+      "options": [
+        "¿Qué serie me recomiendas?",
+        "¿Qué serie me prefieres?",
+        "¿Qué serie te gustas?",
+        "¿Qué serie recomiendo?"
+      ],
+      "answer": 0,
+      "why": "Форма <code>tú</code> від <code>recomendar</code> (<code>e → ie</code>) із займенником <code>me</code>: <code>¿Qué serie me recomiendas?</code>"
+    },
+    {
+      "prompt": "Як правильно утворити форму yo від дієслова preferir?",
+      "options": [
+        "prefero",
+        "prefiro",
+        "prefiero",
+        "prefieres"
+      ],
+      "answer": 2,
+      "why": "<code>Preferir</code> має зміну кореня <code>e → ie</code>: <code>yo prefiero</code>."
+    },
+    {
+      "prompt": "Друг каже: «Me gusta mucho esta canción.» Як правильно відповісти «І мені теж!»?",
+      "options": [
+        "¡Yo también!",
+        "¡A mí tampoco!",
+        "¡A mí también!",
+        "¡A mí no!"
+      ],
+      "answer": 2,
+      "why": "Із конструкцією <code>Me gusta…</code> для згоди використовується <code>¡A mí también!</code>"
+    }
+  ],
+  "mission": {
+    "title": "Місія в Барселоні: обмін рекомендаціями про кіно й музику",
+    "prompt": "<p>Уявіть, що ви знайомитеся з новим другом у кав’ярні Барселони й обговорюєте улюблені серіали, фільми та музику. Напишіть мінідіалог (5–6 реплік):</p><ol><li>Поділіться тим, що вам подобається і що не подобається (<code>Me gusta / Me gustan mucho…</code>, <code>No me gustan…</code>), і дайте реакцію співрозмовника (<code>A mí también</code> та <code>A mí tampoco</code>).</li><li>Порівняйте два формати або жанри за допомогою <code>prefiero / prefieres</code> (<code>película, serie, concierto, canción</code>).</li><li>Попросіть рекомендацію (<code>¿Qué serie / película me recomiendas?</code>) і дайте коротку пораду з <code>Te recomiendo…</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито me gusta / me gustan, preferir та принаймні одну реакцію з пари A mí también / A mí tampoco.",
+      "Використано запитання ¿Qué serie/película me recomiendas? і відповідь із Te recomiendo….",
+      "Вжито лексику уроку (película/peli, serie, canción, concierto) природно й на рівні CEFR A1."
+    ]
+  }
+}

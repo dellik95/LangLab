@@ -1,0 +1,605 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Завершити семестр Erasmus без стресу з точною лексикою: <code>convalidar asignaturas, certificado de estancia, oficina internacional, despedida, mantener el contacto</code>.",
+    "Впевнено поєднувати <code>Pretérito Perfecto</code> (підсумки поточного семестру) та <code>Pretérito Indefinido</code> (завершені моменти й дати) для розповіді про досвід в Іспанії.",
+    "Тепло й природно прощатися з друзями в Іспанії за допомогою <code>echar de menos</code>, <code>una experiencia inolvidable</code> та <code>Espero volver…</code>.",
+    "Написати щирий прощальний підсумок семестру Erasmus у Севільї."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Підсумки Erasmus: Pretérito Perfecto vs Indefinido та надії з «Espero + inf.»",
+      "notes": [
+        "Наприкінці семестру в Севільї ви постійно розповідаєте про два різні плани минулого та про плани на майбутнє. В іспанській Іспанії різниця між <code>Pretérito Perfecto</code> та <code>Pretérito Indefinido</code> робить вашу історію живою й точною.",
+        "<strong><code>Pretérito Perfecto</code> (<code>este cuatrimestre, estos meses, ya, nunca</code>):</strong> використовуйте для підсумків періоду, який ще триває, або життєвого досвіду загалом: <code>Este cuatrimestre he vivido una experiencia inolvidable</code> («Цього семестру я пережив незабутній досвід»), <code>He hecho amigos de toda Europa</code>.",
+        "<strong><code>Pretérito Indefinido</code> (<code>en febrero, el mes pasado, ayer, la semana pasada</code>):</strong> використовуйте для конкретних завершених подій у закритому минулому: <code>En febrero llegué a Sevilla</code> («У лютому я приїхав до Севільї»), <code>En abril visitamos la Feria</code>.",
+        "<strong>Плани й теплі надії з <code>esperar + інфінітив</code>:</strong> коли підмет однаковий («я сподіваюся повернутися / я сподіваюся скоро вас побачити»), після <code>espero</code> ставимо просто <strong>інфінітив</strong> (жодного складного способу не потрібно!): <code>Espero volver a Sevilla muy pronto</code>, <code>Voy a echar mucho de menos esta ciudad</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Час / Конструкція",
+            "Маркери часу (ES)",
+            "Коли вживати (UK)",
+            "Приклад Erasmus (ES)"
+          ],
+          "rows": [
+            [
+              "Pretérito Perfecto",
+              "este cuatrimestre, estos meses, ya",
+              "підсумки поточного семестру",
+              "Este cuatrimestre he mejorado muchísimo mi español."
+            ],
+            [
+              "Pretérito Indefinido",
+              "en febrero, el mes pasado, ayer",
+              "конкретні завершені події в минулому",
+              "En febrero llegué a Sevilla con mucha ilusión."
+            ],
+            [
+              "esperar + infinitivo",
+              "pronto, el próximo año, en verano",
+              "надія на власну дію в майбутньому",
+              "Espero volver a veros el próximo verano."
+            ],
+            [
+              "ir a + echar de menos",
+              "cuando vuelva, a partir de mañana",
+              "«сумувати за кимось / чимось»",
+              "Voy a echar mucho de menos a mis compañeros."
+            ],
+            [
+              "mantener el contacto",
+              "siempre, por mensaje, por videollamada",
+              "підтримувати зв’язок після від’їзду",
+              "Vamos a mantener el contacto por WhatsApp."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En febrero llegué un poco nervioso, pero este cuatrimestre he aprendido muchísimo.",
+          "У лютому я приїхав трохи схвильованим, але цього семестру навчився надзвичайно багато.",
+          "",
+          "/em feˈβɾeɾo ʎeˈɣe um ˈpoko neɾˈβjoso ˈpeɾo ˈeste kwatɾiˈmestɾe ˈe apɾenˈdiðo muˈtʃisimo/"
+        ],
+        [
+          "El mes pasado presenté mi último trabajo y aprobé todas las asignaturas.",
+          "Минулого місяця я презентував свою останню роботу й склав усі предмети.",
+          "",
+          "/el ˈmes paˈsaðo pɾesenˈte mi ˈultimo tɾaˈβaxo j apɾoˈβe ˈtoðas las asiɣnaˈtuɾas/"
+        ],
+        [
+          "He vivido una experiencia inolvidable gracias a mis compañeros de facultad.",
+          "Я пережив незабутній досвід завдяки своїм одногрупникам із факультету.",
+          "",
+          "/ˈe βiˈβiðo ˈuna ekspeˈɾjenθja inolβiˈðaβle ˈɣɾaθjas a mis kompaˈɲeɾos de fakulˈtað/"
+        ],
+        [
+          "Espero volver a Sevilla muy pronto y seguir practicando español con vosotros.",
+          "Я сподіваюся дуже скоро повернутися до Севільї та продовжити практикувати іспанську з вами.",
+          "",
+          "/esˈpeɾo βolˈβeɾ a seˈβiʎa ˈmuj ˈpɾonto i seˈɣiɾ pɾaktiˈkando espaˈɲol kom boˈsotɾos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з «echar de menos» + люди!",
+        "body": "В Іспанії «сумувати за кимось/чимось» — це <code>echar de menos</code>. Перед <strong>людьми</strong> завжди додавайте особисте <code>a</code>: <code>Echo de menos <strong>a</strong> mis amigos</code>, але перед місцями чи речами — без <code>a</code>: <code>Echo de menos Sevilla y el sol</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Севілья: прощальна зустріч Erasmus на сонячній площі та плани повернутися знову.",
+        "altText": "Ілюстрація до уроку про завершення семестру Erasmus і прощання в Севільї"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Останній тиждень Erasmus: документи, перезарахування й тепла despedida",
+      "notes": [
+        "Останній тиждень семестру в Університеті Севільї — це поєднання двох важливих справ: фінальних паперів у <code>la oficina internacional</code> та теплої прощальної зустрічі (<code>la despedida</code>) із друзями.",
+        "<strong>1. Сертифікат перебування (<code>el certificado de estancia</code>):</strong> за кілька днів до від’їзду зайдіть до міжнародного відділу, щоб підписати й поставити печатку на <code>certificado de estancia</code> — цей документ підтверджує точні дати вашої <code>beca Erasmus</code>.",
+        "<strong>2. Перезарахування предметів (<code>convalidar asignaturas</code>):</strong> після публікації оцінок ваш домашній університет отримує виписку оцінок, щоб <code>convalidar las asignaturas</code> (перезарахувати предмети та кредити, узгоджені в <code>acuerdo de estudios</code>).",
+        "<strong>3. Прощання по-іспанськи (<code>la despedida</code>):</strong> в Іспанії не люблять холодних прощань — студенти влаштовують спільну вечерю з тапас, обмінюються фото й обіцяють <code>mantener el contacto</code>: <code>¡No es un adiós, es un hasta pronto!</code> («Це не прощавай, а до швидкої зустрічі!»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фінальний крок",
+            "Іспанський вираз (ES)",
+            "Для чого потрібно (UK)"
+          ],
+          "rows": [
+            [
+              "Підтвердити дати",
+              "recoger el certificado de estancia",
+              "Підтвердження дат навчання для стипендії Erasmus."
+            ],
+            [
+              "Перезарахувати кредити",
+              "convalidar asignaturas",
+              "Зарахувати пройдені предмети в домашньому виші."
+            ],
+            [
+              "Подякувати й попрощатися",
+              "organizar una despedida",
+              "Тепла зустріч із друзями й одногрупниками перед вильотом."
+            ],
+            [
+              "Залишитися на зв’язку",
+              "mantener el contacto / ¡Hasta pronto!",
+              "Продовжити дружбу після повернення додому."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy tengo cita en la oficina internacional para firmar mi certificado de estancia.",
+          "Сьогодні в мене запис у міжнародному відділі, щоб підписати мій сертифікат перебування.",
+          "",
+          "/ˈoj ˈteŋɡo ˈθita en la ofiˈθina inteɾnaθjoˈnal ˈpaɾa fiɾˈmaɾ mi θeɾtifiˈkaðo ðe esˈtanθja/"
+        ],
+        [
+          "Gracias al acuerdo de estudios puedo convalidar todas mis asignaturas sin problema.",
+          "Завдяки навчальній угоді я можу без проблем перезарахувати всі свої предмети.",
+          "",
+          "/ˈɣɾaθjas al aˈkweɾðo ðe esˈtuðjos ˈpweðo komβaliˈðaɾ ˈtoðas mis asiɣnaˈtuɾas sim pɾoˈβlema/"
+        ],
+        [
+          "El viernes organizamos una cena de despedida cerca del río Guadalquivir.",
+          "У п’ятницю ми організовуємо прощальну вечерю біля річки Гвадалківір.",
+          "",
+          "/el ˈβjeɾnes oɾɣaniˈθamos ˈuna ˈθena ðe ðespeˈðiða ˈθeɾka ðel ˈrio ɣwaðalkiˈβiɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське прощання: «¡Hasta pronto!» замість «Adiós»",
+        "body": "Між друзями <code>Adiós</code> часто звучить надто остаточно. Коли ви плануєте бачитися знову й <code>mantener el contacto</code>, в Іспанії тепліше сказати <code>¡Hasta pronto!</code>, <code>¡Nos vemos pronto!</code> або <code>¡Os voy a echar muchísimo de menos!</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 12 ключових слів про підсумки Erasmus і прощання",
+      "notes": [
+        "Ці 12 слів і виразів допоможуть впевнено закрити всі формальності Erasmus і тепло попрощатися з друзями в Іспанії.",
+        "Звертайте увагу на <code>/θ/</code> у <code>certificado</code>, <code>estancia</code>, <code>oficina</code> та <code>experiencia</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "convalidar asignaturas",
+              "перезарахувати предмети",
+              "дієсл. вираз",
+              "/komβaliˈðaɾ asiɣnaˈtuɾas/",
+              "Voy a convalidar cinco asignaturas en mi facultad."
+            ],
+            [
+              "el certificado de estancia",
+              "сертифікат перебування (Erasmus)",
+              "ім. вираз",
+              "/el θeɾtifiˈkaðo ðe esˈtanθja/",
+              "Ya tengo sellado mi certificado de estancia."
+            ],
+            [
+              "el acuerdo de estudios",
+              "навчальна угода (Learning Agreement)",
+              "ім. вираз",
+              "/el aˈkweɾðo ðe esˈtuðjos/",
+              "Todas las notas coinciden con mi acuerdo de estudios."
+            ],
+            [
+              "la oficina internacional",
+              "міжнародний відділ університету",
+              "ім. вираз",
+              "/la ofiˈθina inteɾnaθjoˈnal/",
+              "La oficina internacional abre de nueve a dos."
+            ],
+            [
+              "echar de menos",
+              "сумувати (за кимось / чимось)",
+              "дієсл. вираз",
+              "/eˈtʃaɾ de ˈmenos/",
+              "Voy a echar mucho de menos el ambiente de Sevilla."
+            ],
+            [
+              "una experiencia inolvidable",
+              "незабутній досвід",
+              "ім. вираз",
+              "/ˈuna ekspeˈɾjenθja inolβiˈðaβle/",
+              "Este Erasmus ha sido una experiencia inolvidable."
+            ],
+            [
+              "la despedida",
+              "прощання, прощальна зустріч",
+              "ім. (ж.)",
+              "/la ðespeˈðiða/",
+              "Preparamos una despedida en una terraza de Triana."
+            ],
+            [
+              "mantener el contacto",
+              "підтримувати зв’язок",
+              "дієсл. вираз",
+              "/manteˈneɾ el konˈtakto/",
+              "Prometemos mantener el contacto todo el año."
+            ],
+            [
+              "esperar (+ inf.)",
+              "сподіватися (+ дієслово)",
+              "дієсл. (-ar)",
+              "/espeˈɾaɾ/",
+              "Espero volver a España el próximo curso."
+            ],
+            [
+              "la beca Erasmus",
+              "стипендія / програма Erasmus",
+              "ім. вираз",
+              "/la ˈβeka eˈɾasmus/",
+              "La beca Erasmus me ayudó a crecer muchísimo."
+            ],
+            [
+              "el recuerdo",
+              "спогад, пам’ятна річ",
+              "ім. (ч.)",
+              "/el reˈkweɾðo/",
+              "Me llevo recuerdos preciosos de la Plaza de España."
+            ],
+            [
+              "volver",
+              "повертатися (o → ue: vuelvo)",
+              "дієсл. (-er)",
+              "/bolˈβeɾ/",
+              "El sábado vuelvo a casa, pero volveré pronto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me llevo un recuerdo maravilloso de cada clase y de cada paseo por Sevilla.",
+          "Я забираю з собою чудові спогади про кожну пару й кожну прогулянку Севільєю.",
+          "",
+          "/me ˈʎeβo un reˈkweɾðo maɾaβiˈʎoso ðe ˈkaða ˈklase i ðe ˈkaða paˈseo poɾ seˈβiʎa/"
+        ],
+        [
+          "¿Cuándo puedes recoger tu certificado de estancia en la oficina internacional?",
+          "Коли ти можеш забрати свій сертифікат перебування в міжнародному відділі?",
+          "",
+          "/ˈkwando ˈpweðes rekoˈxeɾ tu θeɾtifiˈkaðo ðe esˈtanθja en la ofiˈθina inteɾnaθjoˈnal/"
+        ],
+        [
+          "Sin duda, mi beca Erasmus en Andalucía ha sido una experiencia inolvidable.",
+          "Без сумніву, мій Erasmus в Андалусії став незабутнім досвідом.",
+          "",
+          "/sin ˈduða mi ˈβeka eˈɾasmus en andaluˈθia ˈa ˈsiðo ˈuna ekspeˈɾjenθja inolβiˈðaβle/"
+        ],
+        [
+          "Aunque mañana vuelvo a mi país, vamos a mantener el contacto todas las semanas.",
+          "Хоча завтра я повертаюся додому, ми підтримуватимемо зв’язок щотижня.",
+          "",
+          "/ˈawŋke maˈɲana ˈbwelβo a mi paˈis ˈbamos a manteˈneɾ el konˈtakto ˈtoðas las seˈmanas/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Прощальна зустріч Erasmus на терасі в Севільї",
+      "notes": [
+        "Софія завершує свій весняний семестр Erasmus в Університеті Севільї та зустрілася на прощальний вечір (<code>la despedida</code>) зі своїми іспанськими друзями Дієго й Кармен."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Diego",
+          "target": "No me puedo creer que ya sea tu despedida, Sofía. ¿Ya tienes firmado el certificado de estancia?",
+          "translation": "Не можу повірити, що це вже твоє прощання, Софіє. Ти вже підписала сертифікат перебування?",
+          "note": "<code>el certificado de estancia</code> — головний фінальний документ Erasmus."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Sí! Esta mañana pasé por la oficina internacional y ya está todo listo para convalidar asignaturas en mi universidad.",
+          "translation": "Так! Сьогодні вранці я зайшла в міжнародний відділ, і вже все готово, щоб перезарахувати предмети в моєму університеті.",
+          "note": "<code>convalidar asignaturas</code> — перезарахування предметів."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Qué rápido han pasado estos cinco meses! ¿Te acuerdas de cuando llegaste en febrero?",
+          "translation": "Як швидко минули ці п’ять місяців! Ти пам’ятаєш, коли приїхала в лютому?",
+          "note": "Природний контраст <code>han pasado</code> (Perfecto) vs <code>llegaste</code> (Indefinido)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Claro! En febrero casi no hablaba en clase, pero este cuatrimestre he aprendido muchísimo con vosotros.",
+          "translation": "Звісно! У лютому я майже не говорила на парах, але цього семестру навчилася надзвичайно багато з вами.",
+          "note": "<code>este cuatrimestre he aprendido</code> (Perfecto) — підсумок семестру."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Y en abril fuimos juntos a la Feria de Sevilla. ¡Qué recuerdos tan buenos!",
+          "translation": "А у квітні ми разом ходили на Ярмарок Севільї. Які чудові спогади!",
+          "note": "<code>en abril fuimos</code> — завершена подія з точною датою (Indefinido)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Ha sido una experiencia inolvidable. Os voy a echar muchísimo de menos a los dos y también las tardes en Triana.",
+          "translation": "Це був незабутній досвід. Я страшенно сумуватиму за вами обома, а також за вечорами в Тріані.",
+          "note": "<code>Os voy a echar muchísimo de menos</code> — дуже тепле прощання у формі <code>vosotros</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡No es un adiós, Sofía! Vamos a mantener el contacto y esperamos verte otra vez aquí muy pronto.",
+          "translation": "Це не «прощавай», Софіє! Ми підтримуватимемо зв’язок і сподіваємося дуже скоро знову побачити тебе тут.",
+          "note": "<code>mantener el contacto</code> + <code>esperamos verte</code> (esperar + інфінітив)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Район Тріана й традиція прощальних вечорів у Севільї",
+        "body": "Студенти Erasmus в Університеті Севільї (<code>la US</code>, чий головний корпус розташований у величній будівлі колишньої Королівської тютюнової фабрики XVIII століття) часто влаштовують свою <code>despedida</code> на набережній <code>Calle Betis</code> у районі <code>Triana</code> — із краєвидом на річку Гвадалківір і вежу <code>Torre del Oro</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "convalidar asignaturas",
+      "el certificado de estancia",
+      "el acuerdo de estudios",
+      "la oficina internacional",
+      "echar de menos",
+      "una experiencia inolvidable",
+      "la despedida",
+      "mantener el contacto",
+      "espero volver",
+      "la beca Erasmus",
+      "el recuerdo",
+      "volver"
+    ],
+    "gaps": [
+      {
+        "prompt": "Este cuatrimestre en Sevilla ___ una experiencia inolvidable. (yo, vivir — Pretérito Perfecto)",
+        "solution": "he vivido",
+        "accepted": [
+          "he vivido"
+        ],
+        "hint": "Маркер <code>este cuatrimestre</code> вимагає <code>Pretérito Perfecto</code>: <code>he + дієприкметник</code>.",
+        "explanation": "Для підсумку поточного семестру в Іспанії вживаємо <code>he vivido</code>."
+      },
+      {
+        "prompt": "En febrero ___ a Sevilla sin conocer a nadie, pero hice amigos enseguida. (yo, llegar — Indefinido)",
+        "solution": "llegué",
+        "accepted": [
+          "llegué"
+        ],
+        "hint": "<code>Pretérito Indefinido</code> від <code>llegar</code> для <code>yo</code> змінює <code>g → gu</code> перед <code>é</code>!",
+        "explanation": "Щоб зберегти звук <code>/g/</code> перед <code>é</code>, пишемо <code>llegué</code>."
+      },
+      {
+        "prompt": "Cuando vuelva a casa, voy a ___ mucho a mis compañeros de Sevilla. (сумувати за)",
+        "solution": "echar de menos",
+        "accepted": [
+          "echar de menos"
+        ],
+        "hint": "Стійкий вираз із трьох слів (інфінітив після <code>voy a</code>).",
+        "explanation": "<code>echar de menos (a alguien)</code> — точний іспанський відповідник «сумувати за кимось»."
+      },
+      {
+        "prompt": "Antes de volar a casa, necesito sellar mi ___ en la oficina internacional. (сертифікат перебування)",
+        "solution": "certificado de estancia",
+        "accepted": [
+          "certificado de estancia"
+        ],
+        "hint": "Трислівна назва офіційного документа Erasmus про дати перебування.",
+        "explanation": "<code>el certificado de estancia</code> підтверджує дати початку й завершення семестру Erasmus."
+      },
+      {
+        "prompt": "___ a Andalucía el próximo verano para visitaros otra vez. (я сподіваюся повернутися)",
+        "solution": "Espero volver",
+        "accepted": [
+          "Espero volver",
+          "espero volver"
+        ],
+        "hint": "<code>esperar</code> у 1-й особі однини + інфінітив <code>volver</code>.",
+        "explanation": "Коли підмет однаковий, після <code>espero</code> ставимо просто інфінітив: <code>Espero volver…</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У лютому я приїхав до Севільї, і цього семестру я пережив незабутній досвід.",
+        "solution": "En febrero llegué a Sevilla y este cuatrimestre he vivido una experiencia inolvidable.",
+        "accepted": [
+          "En febrero llegué a Sevilla y este cuatrimestre he vivido una experiencia inolvidable."
+        ],
+        "hint": "<code>En febrero llegué a Sevilla</code> (Indefinido) + <code>y este cuatrimestre he vivido una experiencia inolvidable</code> (Perfecto).",
+        "explanation": "Чудовий контраст двох часів: <code>en febrero → llegué</code> та <code>este cuatrimestre → he vivido</code>."
+      },
+      {
+        "prompt": "Завтра я забираю свій сертифікат перебування в міжнародному відділі.",
+        "solution": "Mañana recojo mi certificado de estancia en la oficina internacional.",
+        "accepted": [
+          "Mañana recojo mi certificado de estancia en la oficina internacional.",
+          "Mañana voy a recoger mi certificado de estancia en la oficina internacional."
+        ],
+        "hint": "<code>Mañana recojo</code> + <code>mi certificado de estancia en la oficina internacional</code>.",
+        "explanation": "<code>recoger</code> для <code>yo</code> має орфографічну зміну <code>g → j</code>: <code>recojo</code>."
+      },
+      {
+        "prompt": "Коли я повернуся до свого університету, я перезарахую чотири предмети.",
+        "solution": "Cuando vuelva a mi universidad, voy a convalidar cuatro asignaturas.",
+        "accepted": [
+          "Cuando vuelva a mi universidad, voy a convalidar cuatro asignaturas.",
+          "Al volver a mi universidad, voy a convalidar cuatro asignaturas.",
+          "Cuando regrese a mi universidad, voy a convalidar cuatro asignaturas."
+        ],
+        "hint": "<code>Cuando vuelva / Al volver a mi universidad,</code> + <code>voy a convalidar cuatro asignaturas</code>.",
+        "explanation": "<code>convalidar asignaturas</code> — точний академічний термін для перезарахування предметів."
+      },
+      {
+        "prompt": "Я дуже сумуватиму за вашими заняттями та вечорами в Севільї.",
+        "solution": "Voy a echar mucho de menos vuestras clases y las tardes en Sevilla.",
+        "accepted": [
+          "Voy a echar mucho de menos vuestras clases y las tardes en Sevilla.",
+          "Voy a echar de menos mucho vuestras clases y las tardes en Sevilla."
+        ],
+        "hint": "<code>Voy a echar mucho de menos</code> + <code>vuestras clases y las tardes en Sevilla</code>.",
+        "explanation": "Прислівник <code>mucho</code> зазвичай ставиться всередині конструкції: <code>echar mucho de menos</code>."
+      },
+      {
+        "prompt": "Я сподіваюся повернутися наступного року, щоб підтримувати зв’язок із вами.",
+        "solution": "Espero volver el próximo año para mantener el contacto con vosotros.",
+        "accepted": [
+          "Espero volver el próximo año para mantener el contacto con vosotros.",
+          "Espero volver el año que viene para mantener el contacto con vosotros."
+        ],
+        "hint": "<code>Espero volver el próximo año</code> + <code>para mantener el contacto con vosotros</code>.",
+        "explanation": "<code>Espero volver</code> (інфінітив) + <code>para mantener el contacto con vosotros</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Завершення Erasmus і документи",
+      "items": [
+        {
+          "term": "convalidar asignaturas",
+          "meaning": "перезарахувати предмети в домашньому виші"
+        },
+        {
+          "term": "el certificado de estancia",
+          "meaning": "сертифікат перебування Erasmus"
+        },
+        {
+          "term": "el acuerdo de estudios",
+          "meaning": "навчальна угода (Learning Agreement)"
+        },
+        {
+          "term": "la oficina internacional",
+          "meaning": "міжнародний відділ університету"
+        },
+        {
+          "term": "la beca Erasmus",
+          "meaning": "програма / стипендія Erasmus"
+        }
+      ]
+    },
+    {
+      "title": "Спогади, прощання й плани",
+      "items": [
+        {
+          "term": "una experiencia inolvidable",
+          "meaning": "незабутній досвід"
+        },
+        {
+          "term": "echar de menos (a alguien)",
+          "meaning": "сумувати (за кимось / чимось)"
+        },
+        {
+          "term": "la despedida / ¡Hasta pronto!",
+          "meaning": "прощання / До швидкої зустрічі!"
+        },
+        {
+          "term": "mantener el contacto",
+          "meaning": "підтримувати зв’язок"
+        },
+        {
+          "term": "Espero volver…",
+          "meaning": "Я сподіваюся повернутися…"
+        },
+        {
+          "term": "este cuatrimestre he… / en febrero…",
+          "meaning": "Pretérito Perfecto vs Indefinido"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яку пару часів ПРАВИЛЬНО підібрано для речення «En febrero ___ a Sevilla y este cuatrimestre ___ mucho español»?",
+      "options": [
+        "llegué / he aprendido",
+        "he llegado / aprendí",
+        "llegó / aprendo",
+        "llegaba / aprendí"
+      ],
+      "answer": 0,
+      "why": "Закритий місяць (<code>en febrero</code>) вимагає <code>Indefinido</code> (<code>llegué</code>), а поточний семестр (<code>este cuatrimestre</code>) — <code>Pretérito Perfecto</code> (<code>he aprendido</code>)."
+    },
+    {
+      "prompt": "Який документ обов’язково підписують у міжнародному відділі наприкінці семестру Erasmus?",
+      "options": [
+        "el esquema de lectura",
+        "el formato PDF",
+        "el horario de tarde",
+        "el certificado de estancia"
+      ],
+      "answer": 3,
+      "why": "<code>El certificado de estancia</code> офіційно підтверджує дати вашого навчання за програмою Erasmus."
+    },
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНЕ речення з виразом «echar de menos»:",
+      "options": [
+        "Voy a echar de menos mis amigos de Sevilla.",
+        "Voy a echar mucho de menos a mis amigos de Sevilla.",
+        "Voy a echar por menos a mis amigos de Sevilla.",
+        "Voy a hacer de menos a mis amigos de Sevilla."
+      ],
+      "answer": 1,
+      "why": "Перед людьми після <code>echar de menos</code> обов’язково ставиться прийменник <code>a</code>: <code>echar mucho de menos a mis amigos</code>."
+    },
+    {
+      "prompt": "Що означає вираз «convalidar asignaturas»?",
+      "options": [
+        "видалити предмети з розкладу",
+        "перекласти назву факультету",
+        "перезарахувати пройдені за кордоном предмети у своєму університеті",
+        "подати заявку на стажування"
+      ],
+      "answer": 2,
+      "why": "<code>Convalidar asignaturas</code> — офіційне визнання та перезарахування кредитів після обміну."
+    },
+    {
+      "prompt": "Як просто й правильно сказати «Я сподіваюся повернутися до Севільї наступного року»?",
+      "options": [
+        "Espero volver a Sevilla el próximo año.",
+        "Espero vuelvo a Sevilla el próximo año.",
+        "Espero de volver a Sevilla el próximo año.",
+        "Espero volviendo a Sevilla el próximo año."
+      ],
+      "answer": 0,
+      "why": "Коли підмет один (<code>yo</code>), після <code>esperar</code> ставимо чистий інфінітив без прийменника: <code>Espero volver…</code>"
+    }
+  ],
+  "mission": {
+    "title": "Прощальний пост після семестру Erasmus у Севільї",
+    "prompt": "<p>Уявіть, що ваш семестр Erasmus в Університеті Севільї добігає кінця. Напишіть тепле прощальне повідомлення (6–8 речень) у спільний чат вашої групи:</p><ol><li><strong>Початок і яскраві моменти (2–3 речення):</strong> згадайте конкретну дату або подію в <code>Pretérito Indefinido</code> (<code>En febrero llegué…</code>) та загальний підсумок семестру в <code>Pretérito Perfecto</code> (<code>Este cuatrimestre he vivido una experiencia inolvidable…</code>).</li><li><strong>Останні формальності (1–2 речення):</strong> коротко згадайте <code>certificado de estancia</code> або <code>convalidar asignaturas</code>.</li><li><strong>Прощання і плани (2–3 речення):</strong> скажіть, за чим сумуватимете (<code>echar de menos</code>), пообіцяйте <code>mantener el contacto</code> та завершіть надією з <code>Espero volver…</code></li></ol>",
+    "criteria": [
+      "Правильно поєднано Pretérito Indefinido (конкретні події) та Pretérito Perfecto (підсумки семестру).",
+      "Використано щонайменше 5 ключових виразів уроку (convalidar asignaturas, certificado de estancia, echar de menos, experiencia inolvidable, mantener el contacto, despedida, Espero volver…).",
+      "Повідомлення звучить тепло, природно для студента в Іспанії (включно з формою «vosotros») і завершується дружнім прощанням."
+    ]
+  }
+}

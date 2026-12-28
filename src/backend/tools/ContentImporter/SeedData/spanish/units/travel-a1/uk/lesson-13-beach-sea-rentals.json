@@ -1,0 +1,611 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 55,
+  "objectives": [
+    "Упевнено орендувати пляжне спорядження в Іспанії: <code>alquilar una tumbona</code>, <code>una sombrilla</code>, <code>un kayak</code> або <code>una tabla de paddle surf</code>.",
+    "Запитувати про дозвіл і ціни через базові конструкції <code>¿Se puede + infinitivo?</code> та <code>¿Cuánto cuesta alquilar…?</code>.",
+    "Розуміти значення пляжних прапорів безпеки в Іспанії (<code>bandera verde / amarilla / roja</code>) і купувати сонцезахист (<code>crema solar</code>, <code>gafas de sol</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дозвіл і ціни на пляжі: ¿SE PUEDE + infinitivo? та ¿CUÁNTO CUESTA ALQUILAR…?",
+      "notes": [
+        "Щоб ввічливо запитати, чи дозволено щось робити на пляжі, в Іспанії використовують безособову конструкцію <code>¿Se puede + інфінітив?</code> («Чи можна…?»): <code>¿Se puede nadar hoy?</code> («Чи можна сьогодні купатися?»), <code>¿Se puede alquilar un kayak aquí?</code> («Чи можна тут орендувати каяк?»).",
+        "Для відповіді також підходять короткі форми <code>Sí, se puede</code> («Так, можна») або <code>No, hoy no se puede</code> («Ні, сьогодні не можна»).",
+        "Щоб дізнатися ціну оренди, використовуйте модель <code>¿Cuánto cuesta + інфінітив / однина?</code> або <code>¿Cuánto cuestan + множина?</code>: <code>¿Cuánto cuesta alquilar una sombrilla?</code> — «Скільки коштує орендувати парасольку?».",
+        "Для оренди за часом запам’ятайте прийменник <code>por</code>: <code>por una hora</code> («на одну годину»), <code>para todo el día</code> («на цілий день»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула A1",
+            "Призначення",
+            "Приклад у Малазі (ES)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "¿Se puede + infinitivo?",
+              "Запитати про дозвіл / можливість",
+              "¿Se puede nadar con bandera amarilla?",
+              "/se ˈpweðe naˈðaɾ kom banˈdeɾa amaˈɾiʎa/"
+            ],
+            [
+              "Sí, se puede / No se puede",
+              "Коротка відповідь про правила",
+              "Con bandera roja no se puede entrar al agua.",
+              "/kom banˈdeɾa ˈroxa ˈno se ˈpweðe enˈtɾaɾ al ˈaɣwa/"
+            ],
+            [
+              "¿Cuánto cuesta alquilar…?",
+              "Запитати ціну оренди (однина / дія)",
+              "¿Cuánto cuesta alquilar una tumbona?",
+              "/ˈkwanto ˈkwesta alkiˈlaɾ ˈuna tumˈbona/"
+            ],
+            [
+              "¿Cuánto cuestan + множина?",
+              "Запитати ціну за кілька предметів",
+              "¿Cuánto cuestan dos tumbonas y una sombrilla?",
+              "/ˈkwanto ˈkwestan ˈdos tumˈbonas i ˈuna somˈbɾiʎa/"
+            ],
+            [
+              "Quiero alquilar… por / para…",
+              "Оформити оренду на час",
+              "Quiero alquilar un kayak por una hora.",
+              "/ˈkjeɾo alkiˈlaɾ uŋ ˈkaʝak poɾ ˈuna ˈoɾa/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿se puede alquilar una sombrilla aquí?",
+          "Перепрошую, чи можна тут орендувати пляжну парасольку?",
+          "",
+          "/peɾˈðone | se ˈpweðe alkiˈlaɾ ˈuna somˈbɾiʎa aˈki/"
+        ],
+        [
+          "¿Cuánto cuesta alquilar una tabla de paddle surf por una hora?",
+          "Скільки коштує орендувати сапборд на одну годину?",
+          "",
+          "/ˈkwanto ˈkwesta alkiˈlaɾ ˈuna ˈtaβla ðe ˈpaðel ˈsuɾf poɾ ˈuna ˈoɾa/"
+        ],
+        [
+          "Hoy hace mucho sol, necesitamos crema solar y gafas de sol.",
+          "Сьогодні дуже сонячно, нам потрібні сонцезахисний крем і сонячні окуляри.",
+          "",
+          "/ˈoj ˈaθe ˈmutʃo ˈsol | neθesiˈtamos ˈkɾema soˈlaɾ i ˈɣafas ðe ˈsol/"
+        ],
+        [
+          "¿Se puede pagar con tarjeta en el chiringuito?",
+          "Чи можна заплатити карткою в пляжному барі?",
+          "",
+          "/se ˈpweðe paˈɣaɾ kon taɾˈxeta en el tʃiɾiŋˈɡito/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "В Іспанії «tumbona» — пляжний шезлонг, а «chiringuito» — пляжний бар",
+        "body": "На узбережжі Коста-дель-Соль шезлонг називають <code>la tumbona</code> (або <code>la hamaca</code>), а затишне кафе просто на піску — <code>el chiringuito</code>. Саме там часто можна замовити й напої, і <code>tumbonas</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Сонячний відпочинок на узбережжі Іспанії: оренда шезлонгів, море та активності на воді.",
+        "altText": "Ілюстрація до уроку про пляж та оренду спорядження в Малазі"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Пляжі Іспанії на практиці: прапори безпеки, захист від сонця та водні активності",
+      "notes": [
+        "На кожному офіційному пляжі Іспанії чергує рятувальник (<code>el socorrista</code>), а біля входу майорить прапор безпеки (<code>la bandera</code>). Колір прапора — обов’язкове правило, а не просто порада.",
+        "<code>Bandera verde</code> означає спокійне море: можна вільно купатися (<code>se puede nadar</code>). <code>Bandera amarilla</code> — помірні хвилі або течія, купатися можна лише обережно (<code>con precaución</code>). <code>Bandera roja</code> — купання суворо заборонене (<code>prohibido bañarse</code>).",
+        "Влітку в Андалусії сонце дуже активне, тому обов’язково беріть <code>crema solar</code> (сонцезахисний крем, зазвичай SPF 50 — <code>protección cincuenta</code>), <code>toalla</code> (рушник) та <code>gafas de sol</code> (сонячні окуляри).",
+        "Якщо любите активний відпочинок, шукайте пункт прокату (<code>alquiler náutico</code>) з табличками <code>kayak</code> і <code>paddle surf</code> — зазвичай оренда включає рятувальний жилет (<code>el chaleco salvavidas</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прапор на пляжі (ES)",
+            "Значення для мандрівника",
+            "Що можна сказати іспанською"
+          ],
+          "rows": [
+            [
+              "Bandera verde",
+              "Море спокійне, купання безпечне",
+              "Hoy hay bandera verde, ¡se puede nadar!"
+            ],
+            [
+              "Bandera amarilla",
+              "Хвилі або вітер — купайтеся обережно",
+              "Hay bandera amarilla, debemos tener cuidado."
+            ],
+            [
+              "Bandera roja",
+              "Небезпечно, заходити у воду заборонено",
+              "Hay bandera roja, hoy no se puede bañarse."
+            ],
+            [
+              "Bandera azul",
+              "Знак чистоти й високої якості пляжу",
+              "La playa de La Malagueta tiene bandera azul."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mira, hoy hay bandera verde y el agua está muy tranquila.",
+          "Подивися, сьогодні зелений прапор, і вода дуже спокійна.",
+          "",
+          "/ˈmiɾa | ˈoj ˈaj βanˈdeɾa ˈβeɾðe i el ˈaɣwa esˈta ˈmuj tɾaŋˈkila/"
+        ],
+        [
+          "Con bandera roja está prohibido nadar en el mar.",
+          "При червоному прапорі купатися в морі заборонено.",
+          "",
+          "/kom banˈdeɾa ˈroxa esˈta pɾojˈβiðo naˈðaɾ en el ˈmaɾ/"
+        ],
+        [
+          "¿El alquiler del kayak incluye el chaleco salvavidas?",
+          "Чи включає оренда каяка рятувальний жилет?",
+          "",
+          "/el alkiˈleɾ ðel ˈkaʝak iŋˈkluʝe el tʃaˈleko salβaˈβiðas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не ігноруйте червоний прапор (bandera roja)!",
+        "body": "В Іспанії рятувальники (<code>socorristas</code>) одразу свистять, якщо хтось заходить у воду при <code>bandera roja</code>. Крім небезпечних течій, за порушення правил на пляжі можна отримати штраф."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 головних слів для пляжу й оренди в Малазі",
+      "notes": [
+        "Запам’ятайте ці слова разом з артиклями — вони допоможуть легко домовитися про шезлонг, парасольку, каяк і безпечне купання.",
+        "Зверніть увагу на іспанську вимову <code>/ʎ/</code> у слові <code>sombrilla</code> (/somˈbɾiʎa/) та <code>toalla</code> (/toˈaʎa/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la playa",
+              "пляж",
+              "ім. (ж. р.)",
+              "/la ˈplaʝa/",
+              "Vamos a la playa por la mañana."
+            ],
+            [
+              "alquilar",
+              "орендувати",
+              "дієсл. (-ar)",
+              "/alkiˈlaɾ/",
+              "Quiero alquilar dos tumbonas."
+            ],
+            [
+              "la tumbona",
+              "шезлонг, лежак",
+              "ім. (ж. р.)",
+              "/la tumˈbona/",
+              "Esta tumbona está libre."
+            ],
+            [
+              "la sombrilla",
+              "пляжна парасолька",
+              "ім. (ж. р.)",
+              "/la somˈbɾiʎa/",
+              "Necesitamos una sombrilla grande."
+            ],
+            [
+              "la bandera",
+              "прапор (пляжний)",
+              "ім. (ж. р.)",
+              "/la βanˈdeɾa/",
+              "Hoy hay bandera verde."
+            ],
+            [
+              "la crema solar",
+              "сонцезахисний крем",
+              "ім. (ж. р.)",
+              "/la ˈkɾema soˈlaɾ/",
+              "Siempre uso crema solar."
+            ],
+            [
+              "las gafas de sol",
+              "сонячні окуляри",
+              "ім. (ж. р. мн.)",
+              "/las ˈɣafas ðe ˈsol/",
+              "No encuentro mis gafas de sol."
+            ],
+            [
+              "la toalla",
+              "рушник",
+              "ім. (ж. р.)",
+              "/la toˈaʎa/",
+              "Llevo una toalla azul en la mochila."
+            ],
+            [
+              "el kayak",
+              "каяк",
+              "ім. (ч. р.)",
+              "/el ˈkaʝak/",
+              "¿Cuánto cuesta alquilar un kayak?"
+            ],
+            [
+              "el paddle surf",
+              "сапборд / падл-серф",
+              "ім. (ч. р.)",
+              "/el ˈpaðel ˈsuɾf/",
+              "El paddle surf es muy divertido."
+            ],
+            [
+              "nadar",
+              "плавати",
+              "дієсл. (-ar)",
+              "/naˈðaɾ/",
+              "¿Se puede nadar aquí?"
+            ],
+            [
+              "el socorrista",
+              "рятувальник на пляжі",
+              "ім. (ч./ж. р.)",
+              "/el sokoˈrista/",
+              "El socorrista vigila la playa."
+            ],
+            [
+              "el chiringuito",
+              "пляжний бар / кафе",
+              "ім. (ч. р.)",
+              "/el tʃiɾiŋˈɡito/",
+              "Comemos pescado en el chiringuito."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Queremos dos tumbonas y una sombrilla cerca del mar.",
+          "Ми хочемо два шезлонги й парасольку біля моря.",
+          "",
+          "/keˈɾemos ˈdos tumˈbonas i ˈuna somˈbɾiʎa ˈθeɾka ðel ˈmaɾ/"
+        ],
+        [
+          "¿Dónde está el alquiler de kayak y paddle surf?",
+          "Де знаходиться пункт оренди каяків і сапбордів?",
+          "",
+          "/ˈdonde esˈta el alkiˈleɾ ðe ˈkaʝak i ˈpaðel ˈsuɾf/"
+        ],
+        [
+          "Ponte crema solar antes de entrar al agua.",
+          "Нанеси сонцезахисний крем перед тим, як заходити у воду.",
+          "",
+          "/ˈponte ˈkɾema soˈlaɾ ˈantes ðe enˈtɾaɾ al ˈaɣwa/"
+        ],
+        [
+          "Necesito una toalla seca después de nadar.",
+          "Мені потрібен сухий рушник після купання.",
+          "",
+          "/neθeˈsito ˈuna toˈaʎa ˈseka ðesˈpwes ðe naˈðaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисна пара: «sombrilla» проти «paraguas»",
+        "body": "В іспанській є два різні слова для парасольки: <code>la sombrilla</code> захищає від сонця (<code>sombra</code> = тінь), а <code>el paraguas</code> — від дощу (<code>para aguas</code>)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: На пляжі Ла-Малагета — оренда шезлонгів і каяка",
+      "notes": [
+        "Ірина з другом приходять на відомий міський пляж Малаги — <code>Playa de La Malagueta</code> — і звертаються до працівника прокату."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "¡Buenos días! Perdone, ¿se puede alquilar dos tumbonas y una sombrilla aquí?",
+          "translation": "Доброго ранку! Перепрошую, чи можна тут орендувати два шезлонги й парасольку?",
+          "note": "Ввічливе <code>Perdone</code> + <code>¿se puede alquilar…?</code>"
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Buenos días. Sí, claro. Tenemos sitios libres en la segunda fila, muy cerca del agua.",
+          "translation": "Доброго ранку. Так, звісно. У нас є вільні місця в другому ряду, дуже близько до води.",
+          "note": "<code>sitios libres</code> — вільні місця."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Genial. ¿Cuánto cuesta todo para el día entero?",
+          "translation": "Чудово. Скільки все коштує на цілий день?",
+          "note": "<code>¿Cuánto cuesta…?</code> + <code>para el día entero</code>."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Son dieciocho euros por dos tumbonas y la sombrilla. ¿Quiere pagar con tarjeta o en efectivo?",
+          "translation": "Вісімнадцять євро за два шезлонги й парасольку. Ви хочете оплатити карткою чи готівкою?",
+          "note": "<code>con tarjeta o en efectivo</code> — карткою чи готівкою."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Con tarjeta, por favor. Una pregunta más: hoy hay bandera verde, ¿verdad? ¿Se puede alquilar un kayak?",
+          "translation": "Карткою, будь ласка. Ще одне запитання: сьогодні зелений прапор, правда? Чи можна орендувати каяк?",
+          "note": "<code>¿verdad?</code> — «правда?», зручний спосіб уточнити."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Sí, hoy hay bandera verde y el mar está perfecto. Un kayak doble cuesta quince euros por una hora, con chalecos incluidos.",
+          "translation": "Так, сьогодні зелений прапор, і море ідеальне. Двомісний каяк коштує п’ятнадцять євро за годину, жилети включені.",
+          "note": "<code>por una hora</code> — за одну годину."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué bien! Primero nos ponemos crema solar y a las doce cogemos el kayak. ¡Muchas gracias!",
+          "translation": "Як добре! Спочатку ми нанесемо сонцезахисний крем, а о дванадцятій візьмемо каяк. Дуже дякую!",
+          "note": "<code>coger</code> — типове іспанське дієслово для «взяти»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Малага і «espetos de sardinas» на пляжі",
+        "body": "На пляжах Малаги біля кожного <code>chiringuito</code> стоять старі дерев’яні човни з вугіллям, на яких смажать <code>espetos de sardinas</code> — свіжі сардини на дерев’яних шпажках. Це головна гастрономічна візитівка Коста-дель-Соль!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la playa",
+      "alquilar",
+      "la tumbona",
+      "la sombrilla",
+      "la bandera",
+      "la crema solar",
+      "las gafas de sol",
+      "la toalla",
+      "el kayak",
+      "el paddle surf",
+      "nadar",
+      "el chiringuito"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿___ puede alquilar una sombrilla aquí? (чи можна)",
+        "solution": "se",
+        "accepted": [
+          "se"
+        ],
+        "hint": "Безособова конструкція дозволу в іспанській — <code>¿se puede + infinitivo?</code>",
+        "explanation": "Конструкція <code>¿Se puede + infinitivo?</code> означає «Чи можна…?»."
+      },
+      {
+        "prompt": "¿Cuánto ___ alquilar un kayak por una hora? (коштує)",
+        "solution": "cuesta",
+        "accepted": [
+          "cuesta"
+        ],
+        "hint": "Перед інфінітивом <code>alquilar</code> вживаємо форму однини від <code>costar</code>.",
+        "explanation": "З інфінітивом завжди використовуємо однину: <code>¿Cuánto cuesta alquilar…?</code>"
+      },
+      {
+        "prompt": "Hoy hay bandera ___ y el mar está muy tranquilo. (зелений)",
+        "solution": "verde",
+        "accepted": [
+          "verde"
+        ],
+        "hint": "Зелений прапор означає безпечне купання.",
+        "explanation": "<code>bandera verde</code> — зелений прапор безпеки на пляжах Іспанії."
+      },
+      {
+        "prompt": "Hace mucho sol, necesito comprar ___ solar en la farmacia. (крем)",
+        "solution": "crema",
+        "accepted": [
+          "crema"
+        ],
+        "hint": "Сонцезахисний крем іспанською — <code>la crema solar</code>.",
+        "explanation": "<code>crema solar</code> — обов’язковий засіб захисту від сонця на узбережжі."
+      },
+      {
+        "prompt": "Queremos alquilar dos ___ cerca del mar para todo el día. (шезлонги)",
+        "solution": "tumbonas",
+        "accepted": [
+          "tumbonas"
+        ],
+        "hint": "Множина від <code>la tumbona</code> — додаємо <code>-s</code>.",
+        "explanation": "<code>dos tumbonas</code> — два пляжні шезлонги."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Чи можна тут купатися сьогодні?",
+        "solution": "¿Se puede nadar aquí hoy?",
+        "accepted": [
+          "¿Se puede nadar aquí hoy?",
+          "¿Se puede nadar hoy aquí?"
+        ],
+        "hint": "<code>¿Se puede</code> + <code>nadar</code> + <code>aquí hoy</code>?",
+        "explanation": "Безособова модель <code>¿Se puede + infinitivo?</code> ідеально підходить для запитань про правила."
+      },
+      {
+        "prompt": "Скільки коштує орендувати парасольку?",
+        "solution": "¿Cuánto cuesta alquilar una sombrilla?",
+        "accepted": [
+          "¿Cuánto cuesta alquilar una sombrilla?"
+        ],
+        "hint": "<code>¿Cuánto cuesta</code> + <code>alquilar</code> + <code>una sombrilla</code>?",
+        "explanation": "Пляжна парасолька від сонця — <code>la sombrilla</code>."
+      },
+      {
+        "prompt": "Я хочу орендувати каяк на одну годину.",
+        "solution": "Quiero alquilar un kayak por una hora.",
+        "accepted": [
+          "Quiero alquilar un kayak por una hora.",
+          "Yo quiero alquilar un kayak por una hora."
+        ],
+        "hint": "<code>Quiero alquilar</code> + <code>un kayak</code> + <code>por una hora</code>.",
+        "explanation": "Для тривалості оренди вживаємо прийменник <code>por</code>: <code>por una hora</code>."
+      },
+      {
+        "prompt": "Сьогодні червоний прапор, купатися не можна.",
+        "solution": "Hoy hay bandera roja, no se puede nadar.",
+        "accepted": [
+          "Hoy hay bandera roja, no se puede nadar.",
+          "Hoy hay bandera roja y no se puede nadar."
+        ],
+        "hint": "<code>Hoy hay bandera roja</code> + <code>no se puede nadar</code>.",
+        "explanation": "<code>hay</code> вживаємо для наявності прапора, а <code>no se puede nadar</code> — заборона купання."
+      },
+      {
+        "prompt": "Нам потрібен сонцезахисний крем і два рушники.",
+        "solution": "Necesitamos crema solar y dos toallas.",
+        "accepted": [
+          "Necesitamos crema solar y dos toallas.",
+          "Nosotros necesitamos crema solar y dos toallas."
+        ],
+        "hint": "<code>Necesitamos</code> + <code>crema solar</code> + <code>y dos toallas</code>.",
+        "explanation": "<code>toalla</code> у множині має форму <code>toallas</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ключові фрази на пляжі",
+      "items": [
+        {
+          "term": "¿Se puede + infinitivo?",
+          "meaning": "Чи можна + дія?"
+        },
+        {
+          "term": "¿Cuánto cuesta alquilar…?",
+          "meaning": "Скільки коштує орендувати…?"
+        },
+        {
+          "term": "por una hora / para todo el día",
+          "meaning": "на годину / на цілий день"
+        },
+        {
+          "term": "bandera verde / amarilla / roja",
+          "meaning": "зелений / жовтий / червоний прапор"
+        },
+        {
+          "term": "con tarjeta / en efectivo",
+          "meaning": "карткою / готівкою"
+        }
+      ]
+    },
+    {
+      "title": "Пляжне спорядження й море",
+      "items": [
+        {
+          "term": "la tumbona · la sombrilla",
+          "meaning": "шезлонг · пляжна парасолька"
+        },
+        {
+          "term": "la crema solar · las gafas de sol",
+          "meaning": "сонцезахисний крем · сонячні окуляри"
+        },
+        {
+          "term": "la toalla · el socorrista",
+          "meaning": "рушник · рятувальник"
+        },
+        {
+          "term": "el kayak · el paddle surf",
+          "meaning": "каяк · сапборд"
+        },
+        {
+          "term": "el chiringuito",
+          "meaning": "пляжний бар / кафе"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Що означає жовтий прапор (<code>bandera amarilla</code>) на іспанському пляжі?",
+      "options": [
+        "Купання повністю заборонене",
+        "Купатися можна, але з обережністю через хвилі чи течію",
+        "Пляж зачинений на прибирання",
+        "Прокат каяків сьогодні безкоштовний"
+      ],
+      "answer": 1,
+      "why": "<code>Bandera amarilla</code> попереджає про хвилі або течію: заходити у воду можна лише обережно (<code>con precaución</code>)."
+    },
+    {
+      "prompt": "Оберіть правильне запитання, щоб дізнатися ціну оренди сапборда:",
+      "options": [
+        "¿Cuánto cuesta alquilar una tabla de paddle surf?",
+        "¿Dónde cuestan alquilar paddle surf?",
+        "¿Se puede cuesta una tabla de paddle surf?",
+        "¿Qué hora alquilar el paddle surf?"
+      ],
+      "answer": 0,
+      "why": "З інфінітивом використовуємо <code>¿Cuánto cuesta + infinitivo?</code>"
+    },
+    {
+      "prompt": "Як іспанською називається пляжна парасолька від сонця?",
+      "options": [
+        "la tumbona",
+        "la toalla",
+        "la sombrilla",
+        "el paraguas"
+      ],
+      "answer": 2,
+      "why": "<code>la sombrilla</code> походить від <code>sombra</code> (тінь) і означає саме пляжну парасольку, на відміну від дощового <code>el paraguas</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Perdone, ¿___ puede pagar con tarjeta en el chiringuito?»",
+      "options": [
+        "me",
+        "se",
+        "es",
+        "hay"
+      ],
+      "answer": 1,
+      "why": "Безособове «чи можна» іспанською завжди передається конструкцією <code>¿se puede + infinitivo?</code>"
+    },
+    {
+      "prompt": "Що таке <code>el chiringuito</code> на пляжах Малаги?",
+      "options": [
+        "Рятувальний жилет для каяка",
+        "Пляжний бар або кафе просто на піску",
+        "Вежа рятувальника",
+        "Сонцезахисний крем SPF 50"
+      ],
+      "answer": 1,
+      "why": "<code>El chiringuito</code> — традиційний іспанський пляжний бар чи ресторанчик біля самого моря."
+    }
+  ],
+  "mission": {
+    "title": "Пляжний день у Малазі",
+    "prompt": "<p>Уявіть, що ви прийшли на пляж Ла-Малагета і хочете орендувати спорядження. Напишіть короткий діалог (6–8 реплік) із працівником прокату:</p><ol><li><strong>Шезлонги та парасолька:</strong> запитайте, чи можна орендувати <code>tumbona</code> і <code>sombrilla</code>, та дізнайтеся ціну на цілий день.</li><li><strong>Безпека й активності:</strong> уточніть колір прапора (<code>bandera verde / amarilla</code>) і запитайте, скільки коштує <code>kayak</code> або <code>paddle surf</code> на годину.</li><li><strong>Оплата:</strong> запитайте, чи можна заплатити карткою (<code>¿Se puede pagar con tarjeta?</code>).</li></ol>",
+    "criteria": [
+      "Правильно використано щонайменше два запитання з конструкцією «¿Se puede + infinitivo?».",
+      "Коректно поставлено запитання про ціну через «¿Cuánto cuesta / cuestan…?».",
+      "Задіяно мінімум 5 ключових слів уроку (tumbona, sombrilla, bandera, crema solar, kayak/paddle surf, chiringuito)."
+    ]
+  }
+}

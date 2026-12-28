@@ -47,13 +47,13 @@
         [attr.aria-label]="'ai.stopGeneration' | t"
         class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--color-danger-solid)] px-3.5 text-xs font-bold text-white shadow-xs hover:opacity-95 cursor-pointer"
       >
-        <span aria-hidden="true">⏹</span>
+        <ll-icon name="square" [size]="13" />
         <span>{{ 'ai.stopGeneration' | t }}</span>
       </button>
     } @else {
       <button
         type="submit"
-        [disabled]="loading() || !draftText().trim()"
+        [disabled]="loading() || disabled() || !draftText().trim()"
         [attr.aria-label]="'ai.tutorSend' | t"
         class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xs hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity cursor-pointer"
       >

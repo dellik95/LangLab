@@ -1,0 +1,615 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Tell a doctor accurately how long symptoms have lasted using <strong>desde hace + duration</strong> and <strong>llevar + duration + gerundio</strong> (<code>Me duele desde hace tres días, llevo una semana tosiendo</code>).",
+    "Understand and use the <strong>Imperative</strong> in doctor's advice—both affirmative (<code>toma, descansa, bebe, pon, descansad</code>) and basic negative (<code>no cargues peso, no fumes, no tomes alcohol</code>).",
+    "Navigate a Spanish doctor's consultation with confidence: the physical exam (<code>respirar hondo, abrir la boca, tomar la tensión</code>), diagnosis, and sick leave (<code>la baja médica</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Symptom Duration (desde hace / llevar + gerundio) & Doctor's Advice (Imperativo)",
+      "notes": [
+        "Every Spanish doctor's first question is <code>¿Desde cuándo le pasa esto?</code> ('How long has this been going on?'). Spanish gives you two natural present-tense patterns to answer:",
+        "<strong>1. <code>Presente + desde hace + duration</code>:</strong> <code>Me duele la espalda <strong>desde hace cuatro días</strong></code> ('My back has hurt for four days'). Notice Spanish uses the <strong>present tense</strong> because the symptom is still ongoing! If naming a starting point instead of a length of time, just use <code><strong>desde</strong></code> (<code>desde ayer, desde el lunes</code>).",
+        "<strong>2. <code>Llevar + duration + gerundio (-ando / -iendo)</code>:</strong> super idiomatic in Spain! <code><strong>Llevo tres días tosiendo</strong></code> ('I've been coughing for three days'), <code><strong>Llevo una semana sin dormir bien</strong></code> ('I haven't slept well for a week'—for negatives, always use <code>sin + infinitivo</code>!).",
+        "<strong>3. Doctor's Imperative (<code>Imperativo</code>):</strong> for affirmative <code>tú</code>, use the 3rd-person singular present (<code>toma, descansa, bebe, abre, respira</code>; short irregulars: <code>pon, haz, ten, ven</code>), and for <code>vosotros</code> swap <code>-r</code> for <code>-d</code> (<code>descansad, bebed</code>). For <strong>negative commands</strong> (<code>No…</code>), flip the vowel (just like Subjuntivo): <code>-ar → -es</code> (<code>no fum<strong>es</strong>, no cargu<strong>es</strong> peso</code>), <code>-er/-ir → -as</code> (<code>no beb<strong>as</strong>, no com<strong>as</strong></code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pattern",
+            "Rule / Form",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "desde + starting point",
+              "since a specific day/time",
+              "Tengo fiebre desde el lunes.",
+              "I've had a fever since Monday."
+            ],
+            [
+              "desde hace + duration",
+              "for how long (still ongoing!)",
+              "Me duele el cuello desde hace tres días.",
+              "My neck has hurt for three days."
+            ],
+            [
+              "llevar + duration + gerundio",
+              "ongoing action over time",
+              "Llevo cinco días tosiendo mucho.",
+              "I've been coughing a lot for five days."
+            ],
+            [
+              "llevar + duration + sin + inf.",
+              "how long you have NOT done something",
+              "Llevo dos noches sin pegar ojo.",
+              "I haven't slept a wink for two nights."
+            ],
+            [
+              "Affirmative Imperativo (tú / Vd.)",
+              "toma / tome · descansa / descanse",
+              "Toma mucha agua y descansa dos días.",
+              "Drink plenty of water and rest for two days."
+            ],
+            [
+              "Negative Imperativo (tú / Vd.)",
+              "no cargues / no cargue · no fumes",
+              "No cargues peso ni hagas esfuerzos.",
+              "Don't lift heavy things or strain yourself."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me duele mucho la espalda desde hace cinco días y llevo dos noches sin dormir bien.",
+          "My back has hurt a lot for five days and I haven't slept well for two nights.",
+          "",
+          "/me ˈðwele ˈmutʃo la esˈpalda ˈdezðe ˈaθe ˈθiŋko ˈðias i ˈʎeβo ˈðos ˈnotʃes sin doɾˈmiɾ ˈβjen/"
+        ],
+        [
+          "Llevo una semana tomando jarabe, pero todavía sigo con tos seca.",
+          "I've been taking cough syrup for a week, yet I still have a dry cough.",
+          "",
+          "/ˈʎeβo ˈuna seˈmana toˈmando xaˈɾaβe ˈpeɾo toðaˈβia ˈsiɣo kon ˈtos ˈseka/"
+        ],
+        [
+          "Toma un antiinflamatorio cada ocho horas, descansa y no cargues peso esta semana.",
+          "Take an anti-inflammatory every eight hours, rest, and don't lift heavy weights this week.",
+          "",
+          "/ˈtoma un antiinflamaˈtoɾjo ˈkaða ˈotʃo ˈoɾas desˈkansa i ˈno ˈkaɾɣes ˈpeso ˈesta seˈmana/"
+        ],
+        [
+          "Por favor, respirad hondo y no hagáis deporte intenso hasta que baje la inflamación.",
+          "Please breathe deeply and don't do intense exercise until the swelling goes down.",
+          "",
+          "/poɾ faˈβoɾ respiˈɾað ˈondo i ˈno aˈɣajs deˈpoɾte inˈtenso ˈasta ke ˈβaxe la inflamaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spelling Watch in Negative Commands: 'no cargues'!",
+        "body": "Verbs ending in <code>-gar</code> add <code>u</code> before <code>e</code> to preserve the hard <code>/g/</code> sound: <code>cargar → no car<strong>gu</strong>es peso</code> ('don't lift heavy things'). Likewise <code>-car → qu</code>: <code>tocar → no to<strong>qu</strong>es la herida</code> ('don't touch the wound'). And remember: with <code>llevar + duration</code>, negatives ALWAYS use <code>sin + infinitivo</code> (<code>llevo tres días sin comer</code>)—NEVER <em>llevo tres días no comiendo</em>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Santander: talking through symptom duration and medical advice during a consultation.",
+        "altText": "Illustration for the lesson on doctor consultations and medical advice"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Inside a Spanish Consultation: Exam Commands, 'tratamiento' & 'baja médica'",
+      "notes": [
+        "Spanish family doctors tend to be warm and approachable—often using <code>tú</code> with younger adults and <code>usted</code> with older patients or in more formal settings. During the physical exam (<code>la exploración</code>), you'll almost certainly hear crisp Imperative prompts: <code>Respire / Respira hondo</code> ('Take a deep breath'), <code>Abra / Abre la boca</code> ('Open your mouth'), <code>Súbase la manga</code> ('Roll up your sleeve' to check your blood pressure, <code>tomar la tensión</code>).",
+        "At the end, the doctor explains <code><strong>el diagnóstico</strong></code> (diagnosis) and outlines <code><strong>el tratamiento</strong></code> (treatment) plus <code><strong>reposo</strong></code> (rest). Prescriptions in Spain are usually digital—<code><strong>la receta electrónica</strong></code>: instead of paper, they are loaded directly onto your <code>tarjeta sanitaria</code>!",
+        "If illness prevents you from working, ask for official sick leave—<code><strong>la baja médica</strong></code> (or <code>el justificante médico</code> if you only need a short doctor's note proving you attended an appointment)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Doctor's Prompt (tú / usted)",
+            "When You Hear It",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Respira / Respire hondo.",
+              "While listening to your lungs with a stethoscope",
+              "Take a deep breath."
+            ],
+            [
+              "Abre / Abra la boca y di «aaaa».",
+              "During a throat check",
+              "Open your mouth and say 'ahhh'."
+            ],
+            [
+              "Túmbate / Túmbese en la camilla.",
+              "Before examining your back or abdomen",
+              "Lie down on the exam table."
+            ],
+            [
+              "Ponte / Póngase frío / calor local.",
+              "For a bruise, sprain, or muscle spasm",
+              "Apply a cold / warm compress."
+            ],
+            [
+              "Haz / Haga reposo y vuelve si no mejoras.",
+              "Wrapping up the appointment",
+              "Get rest and come back if you don't improve."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Te voy a tomar la tensión y escuchar los pulmones: respira hondo, por favor.",
+          "I'm going to check your blood pressure and listen to your lungs: take a deep breath, please.",
+          "",
+          "/te ˈβoj a toˈmaɾ la tenˈsjon i eskuˈtʃaɾ los pulˈmones resˈpiɾa ˈondo poɾ faˈβoɾ/"
+        ],
+        [
+          "Ya he cargado la receta electrónica en tu tarjeta sanitaria; puedes ir directo a la farmacia.",
+          "I've already loaded the electronic prescription onto your health card; you can go straight to the pharmacy.",
+          "",
+          "/ˈʝa ˈe kaɾˈɣaðo la reˈθeta elekˈtɾonika en tu taɾˈxeta saniˈtaɾja ˈpweðes ˈiɾ ðiˈɾekto a la faɾˈmaθja/"
+        ],
+        [
+          "Necesito un justificante médico para el trabajo o una baja médica de tres días.",
+          "I need a doctor's note for work or three days of official sick leave.",
+          "",
+          "/neθeˈsito un xustifiˈkante ˈmeðiko ˈpaɾa el tɾaˈβaxo o ˈuna ˈβaxa ˈmeðika ðe ˈtɾes ˈðias/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Key Difference: 'baja médica' vs. 'justificante médico'",
+        "body": "<code>El justificante médico</code> is a brief attendance note confirming you were at the clinic (to excuse a couple of hours off work or class). <code>La baja médica</code> (officially <em>baja laboral</em>) is formal multi-day sick leave—sent electronically straight to your employer in Spain!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Essential Consultation & Medical Advice Terms",
+      "notes": [
+        "14 core words and expressions to understand exam instructions and follow treatment plans confidently.",
+        "Pay attention to Castilian <code>/θ/</code> in <code>receta electrónica</code> and strong <code>/x/</code> in <code>baja médica, justificante</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "desde hace",
+              "for (duration up to now)",
+              "prep. phrase",
+              "/ˈdezðe ˈaθe/",
+              "Tengo tos desde hace una semana."
+            ],
+            [
+              "llevar + tiempo + gerundio",
+              "to have been doing for (time)",
+              "verb pattern",
+              "/ʎeˈβaɾ/",
+              "Llevo tres días sintiéndome muy cansado."
+            ],
+            [
+              "el tratamiento",
+              "treatment / course of medication",
+              "noun (m.)",
+              "/el tɾataˈmjento/",
+              "El tratamiento dura siete días completos."
+            ],
+            [
+              "el diagnóstico",
+              "diagnosis",
+              "noun (m.)",
+              "/el djaɣˈnostiko/",
+              "El diagnóstico es una contractura muscular."
+            ],
+            [
+              "el reposo",
+              "rest (medical)",
+              "noun (m.)",
+              "/el reˈposo/",
+              "Necesitas cuarenta y ocho horas de reposo."
+            ],
+            [
+              "cargar peso",
+              "to lift heavy weights",
+              "verb phrase",
+              "/kaɾˈɣaɾ ˈpeso/",
+              "No cargues peso durante una semana."
+            ],
+            [
+              "respirar hondo",
+              "to take a deep breath",
+              "verb phrase",
+              "/respiˈɾaɾ ˈondo/",
+              "Respire hondo y suelte el aire despacio."
+            ],
+            [
+              "tomar la tensión",
+              "to check blood pressure",
+              "verb phrase",
+              "/toˈmaɾ la tenˈsjon/",
+              "La enfermera me va a tomar la tensión."
+            ],
+            [
+              "la inflamación",
+              "inflammation / swelling",
+              "noun (f.)",
+              "/la inflamaˈθjon/",
+              "Esta pomada reduce rápido la inflamación."
+            ],
+            [
+              "el antiinflamatorio",
+              "anti-inflammatory medication",
+              "noun (m.)",
+              "/el antiinflamaˈtoɾjo/",
+              "Toma un antiinflamatorio después de cenar."
+            ],
+            [
+              "la contractura",
+              "muscle knot / spasm (back or neck)",
+              "noun (f.)",
+              "/la kontɾakˈtuɾa/",
+              "Tienes una contractura en la espalda."
+            ],
+            [
+              "la receta electrónica",
+              "electronic prescription",
+              "noun (f.)",
+              "/la reˈθeta elekˈtɾonika/",
+              "La receta electrónica ya está en tu tarjeta."
+            ],
+            [
+              "la baja médica",
+              "official medical sick leave",
+              "noun (f.)",
+              "/la ˈβaxa ˈmeðika/",
+              "El médico me dio tres días de baja médica."
+            ],
+            [
+              "el justificante médico",
+              "doctor's attendance note",
+              "noun (m.)",
+              "/el xustifiˈkante ˈmeðiko/",
+              "¿Me puede hacer un justificante médico?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "A Super-Common Spain Word: 'la contractura'",
+        "body": "If long hours at a laptop or lifting a heavy suitcase give you a tight, aching back or neck, a Spanish doctor will very often diagnose <code>una contractura muscular</code> ('a muscle spasm/knot') and recommend <code>calor local</code> (local heat) and gentle stretching."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Doctor Consultation in Santander — Lower Back Pain",
+      "notes": [
+        "Dmytro visits his family doctor in Santander for lower back pain. Listen closely for <code>desde hace</code>, <code>llevar + gerundio / sin + inf.</code>, and affirmative/negative Imperative advice."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Doctora",
+          "target": "Hola, Dmytro, pasa y siéntate. Cuéntame, ¿qué te trae por aquí hoy?",
+          "translation": "Hi Dmytro, come in and have a seat. Tell me, what brings you in today?",
+          "note": "Warm Spanish <code>tú</code> bedside manner: <code>pasa, siéntate, cuéntame</code> (Imperativo)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Hola, doctora. Pues me duele mucho la parte baja de la espalda desde hace cuatro días y llevo dos noches sin dormir bien.",
+          "translation": "Hello, doctor. Well, my lower back has been hurting a lot for four days and I haven't slept well for two nights.",
+          "note": "Both duration patterns together: <code>desde hace cuatro días</code> + <code>llevo dos noches sin dormir bien</code>!"
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Has hecho algún esfuerzo físico o llevas muchas horas trabajando sentado?",
+          "translation": "Have you done any heavy physical effort, or have you spent many hours working seated?",
+          "note": "<code>Llevar + time + gerundio</code> (<code>trabajando</code>)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Las dos cosas: estuve mudando unas cajas pesadas el sábado y además llevo toda la semana trabajando delante del ordenador.",
+          "translation": "Both: I was moving heavy boxes on Saturday, and on top of that I've been working in front of the computer all week.",
+          "note": "<code>Llevo toda la semana trabajando</code>."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Entiendo. Túmbate un momento en la camilla y respira hondo… Vale, no te preocupes: es una contractura muscular con un poco de inflamación.",
+          "translation": "I see. Lie down on the exam table for a moment and take a deep breath… Okay, don't worry: it's a muscle spasm with a bit of inflammation.",
+          "note": "Exam prompts: <code>túmbate, respira hondo, no te preocupes</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Qué alivio saber que no es grave. ¿Qué tratamiento tengo que seguir?",
+          "translation": "What a relief to know it's not serious. What treatment should I follow?",
+          "note": "<code>Qué alivio</code> ('what a relief') + <code>seguir un tratamiento</code>."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Toma este antiinflamatorio cada ocho horas después de comer durante cinco días, ponte calor local quince minutos por la noche y descansa. Y muy importante: no cargues peso ni hagas deporte intenso esta semana.",
+          "translation": "Take this anti-inflammatory every eight hours after meals for five days, apply local heat for fifteen minutes at night, and rest. And very importantly: don't lift heavy weights or do intense exercise this week.",
+          "note": "Affirmative (<code>toma, ponte, descansa</code>) + negative (<code>no cargues, no hagas</code>) Imperativo!"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perfecto, lo haré todo al pie de la letra. ¿Necesito llevarme la receta en papel o va en la tarjeta sanitaria?",
+          "translation": "Great, I'll follow everything to the letter. Do I need a paper prescription, or does it go on my health card?",
+          "note": "<code>Al pie de la letra</code> ('to the letter') + digital prescription on <code>tarjeta sanitaria</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Santander & Spain's Nationwide Electronic Prescriptions",
+        "body": "Across Spain—from Santander in Cantabria to Andalusia—the <code>receta electrónica</code> system is unified nationwide: your doctor loads your treatment straight onto your <code>tarjeta sanitaria</code>, and any pharmacy simply scans your card to dispense it at the subsidized rate."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "desde hace",
+      "el tratamiento",
+      "el diagnóstico",
+      "el reposo",
+      "cargar peso",
+      "respirar hondo",
+      "tomar la tensión",
+      "la inflamación",
+      "el antiinflamatorio",
+      "la contractura",
+      "la receta electrónica",
+      "la baja médica"
+    ],
+    "gaps": [
+      {
+        "prompt": "Me duele mucho la garganta ___ hace tres días y no mejora. (preposition)",
+        "solution": "desde",
+        "accepted": [
+          "desde"
+        ],
+        "hint": "Fixed expression for ongoing duration up to now: <code>___ hace + duration</code>.",
+        "explanation": "<code>Desde hace tres días</code> ('for three days')."
+      },
+      {
+        "prompt": "Llevo toda la semana ___ por la noche y estoy agotado. (toser — gerundio)",
+        "solution": "tosiendo",
+        "accepted": [
+          "tosiendo"
+        ],
+        "hint": "Form the <code>gerundio</code> of <code>toser</code> (-er → -iendo).",
+        "explanation": "<code>Llevar + duration + gerundio</code>: <code>Llevo toda la semana tosiendo</code>."
+      },
+      {
+        "prompt": "Llevo tres días ___ dormir bien por culpa del dolor de espalda. (without)",
+        "solution": "sin",
+        "accepted": [
+          "sin"
+        ],
+        "hint": "Negative <code>llevar</code> duration always uses <code>llevar + time + ___ + infinitivo</code>.",
+        "explanation": "<code>Llevo tres días sin dormir bien</code> is the only correct negative pattern."
+      },
+      {
+        "prompt": "Tienes una contractura fuerte: ___ dos días en casa y bebe mucha agua. (descansar — Imperativo tú)",
+        "solution": "descansa",
+        "accepted": [
+          "descansa"
+        ],
+        "hint": "Affirmative <code>tú</code> Imperative of <code>descansar</code> (same as 3rd-person singular present).",
+        "explanation": "<code>Descansar → descansa</code> (affirmative <code>tú</code> Imperativo)."
+      },
+      {
+        "prompt": "Por favor, no ___ peso ni hagas esfuerzos hasta que baje la inflamación. (cargar — negative Imperativo tú)",
+        "solution": "cargues",
+        "accepted": [
+          "cargues"
+        ],
+        "hint": "Negative <code>tú</code> Imperative of <code>cargar</code> (-gar → -gues!).",
+        "explanation": "<code>No cargues peso</code> keeps the hard <code>/g/</code> sound with <code>gu</code>."
+      },
+      {
+        "prompt": "Para bajar la inflamación, ___ frío local diez minutos. (poner — short Imperativo tú)",
+        "solution": "pon",
+        "accepted": [
+          "pon",
+          "ponte"
+        ],
+        "hint": "Short irregular affirmative <code>tú</code> Imperative of <code>poner</code>.",
+        "explanation": "<code>Poner → pon</code> (or reflexive <code>ponte</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My back has been hurting for four days.",
+        "solution": "Me duele la espalda desde hace cuatro días.",
+        "accepted": [
+          "Me duele la espalda desde hace cuatro días.",
+          "Tengo dolor de espalda desde hace cuatro días.",
+          "Llevo cuatro días con dolor de espalda."
+        ],
+        "hint": "<code>Me duele la espalda</code> + <code>desde hace cuatro días</code> (present tense!).",
+        "explanation": "Present tense + <code>desde hace</code> expresses a symptom that started earlier and is still ongoing."
+      },
+      {
+        "prompt": "I have been coughing for a week.",
+        "solution": "Llevo una semana tosiendo.",
+        "accepted": [
+          "Llevo una semana tosiendo.",
+          "Toso desde hace una semana.",
+          "Tengo tos desde hace una semana."
+        ],
+        "hint": "<code>Llevo una semana</code> + <code>gerundio</code> of <code>toser</code> (<code>tosiendo</code>).",
+        "explanation": "<code>Llevar + duration + gerundio</code> is Spain's most idiomatic way to express ongoing symptoms."
+      },
+      {
+        "prompt": "I haven't slept well for two nights.",
+        "solution": "Llevo dos noches sin dormir bien.",
+        "accepted": [
+          "Llevo dos noches sin dormir bien.",
+          "Hace dos noches que no duermo bien."
+        ],
+        "hint": "Negative <code>llevar</code> pattern: <code>Llevo dos noches sin + infinitivo</code>.",
+        "explanation": "Remember: negatives with <code>llevar</code> always take <code>sin + infinitivo</code>!"
+      },
+      {
+        "prompt": "Take this anti-inflammatory after eating and rest.",
+        "solution": "Toma este antiinflamatorio después de comer y descansa.",
+        "accepted": [
+          "Toma este antiinflamatorio después de comer y descansa.",
+          "Toma este antiinflamatorio después de las comidas y descansa.",
+          "Tome este antiinflamatorio después de comer y descanse."
+        ],
+        "hint": "<code>Toma este antiinflamatorio</code> + <code>después de comer</code> + <code>y descansa</code>.",
+        "explanation": "Two classic affirmative Imperativo instructions from a doctor."
+      },
+      {
+        "prompt": "Don't lift heavy weights or smoke this week.",
+        "solution": "No cargues peso ni fumes esta semana.",
+        "accepted": [
+          "No cargues peso ni fumes esta semana.",
+          "No cargues peso y no fumes esta semana.",
+          "No cargue peso ni fume esta semana."
+        ],
+        "hint": "Negative Imperativo (tú): <code>no cargues peso</code> + <code>ni fumes</code>.",
+        "explanation": "Both <code>-ar</code> verbs take <code>-es</code> in negative <code>tú</code> commands (<code>cargues, fumes</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Expressing Symptom Duration",
+      "items": [
+        {
+          "term": "desde + starting point (desde ayer / el lunes)",
+          "meaning": "since a specific point in time"
+        },
+        {
+          "term": "desde hace + duration (desde hace tres días)",
+          "meaning": "for a period of time up to now (with Presente!)"
+        },
+        {
+          "term": "llevar + time + gerundio (Llevo una semana tosiendo)",
+          "meaning": "have been doing/experiencing for a period"
+        },
+        {
+          "term": "llevar + time + sin + infinitivo (Llevo dos noches sin dormir)",
+          "meaning": "have NOT done something for a period"
+        }
+      ]
+    },
+    {
+      "title": "Doctor's Advice (Imperativo) & Exam Vocabulary",
+      "items": [
+        {
+          "term": "toma · descansa · bebe · respira hondo · pon / ponte",
+          "meaning": "affirmative doctor instructions (tú)"
+        },
+        {
+          "term": "no cargues peso · no fumes · no hagas esfuerzos",
+          "meaning": "negative doctor warnings (tú)"
+        },
+        {
+          "term": "el diagnóstico · el tratamiento · el reposo · la inflamación",
+          "meaning": "diagnosis · treatment · rest · inflammation"
+        },
+        {
+          "term": "la receta electrónica · la baja médica · el justificante médico",
+          "meaning": "electronic prescription · official sick leave · doctor's note"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct sentence for 'I haven't slept well for three days':",
+      "options": [
+        "Llevo tres días no durmiendo bien.",
+        "Llevo tres días sin dormir bien.",
+        "Llevo desde tres días sin dormir bien.",
+        "Estoy llevando tres días sin duermo bien."
+      ],
+      "answer": 1,
+      "why": "Negative duration with <code>llevar</code> always follows <code>llevar + time + sin + infinitivo</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «Tengo dolor de cabeza ___ hace dos días.»",
+      "options": [
+        "para",
+        "por",
+        "desde",
+        "hasta"
+      ],
+      "answer": 2,
+      "why": "Ongoing duration from the past into the present uses <code>desde hace</code>."
+    },
+    {
+      "prompt": "Which negative Imperativo (tú) form of «cargar» means 'Don't lift heavy weights!'?",
+      "options": [
+        "¡No cargas peso!",
+        "¡No carges peso!",
+        "¡No cargues peso!",
+        "¡No cargar peso!"
+      ],
+      "answer": 2,
+      "why": "Verbs ending in <code>-gar</code> take <code>-gues</code> in the negative <code>tú</code> command: <code>no cargues</code>."
+    },
+    {
+      "prompt": "What does the doctor's exam instruction «Respira hondo» mean?",
+      "options": [
+        "Hold your breath!",
+        "Take a deep breath.",
+        "Check your blood pressure.",
+        "Lie down on your back."
+      ],
+      "answer": 1,
+      "why": "<code>Respirar hondo</code> means 'to breathe deeply / take a deep breath'."
+    },
+    {
+      "prompt": "What is the main difference between «la baja médica» and «el justificante médico» in Spain?",
+      "options": [
+        "There is no difference.",
+        "Baja médica is official multi-day sick leave, while justificante is a brief proof-of-visit note.",
+        "Justificante is only used at pharmacies.",
+        "Baja médica is issued by a pharmacist without a doctor."
+      ],
+      "answer": 1,
+      "why": "<code>La baja médica</code> grants formal sick leave, whereas <code>el justificante médico</code> simply confirms you attended an appointment."
+    }
+  ],
+  "mission": {
+    "title": "Mission in Santander: Doctor Consultation & Recovery Plan",
+    "prompt": "<p>Write a realistic mini-dialogue at a Spanish doctor's office (8 lines) or a short account of a consultation (7–9 sentences):</p><ol><li>Explain how long the symptoms have lasted using <strong>both patterns</strong>: <code>desde hace…</code> and <code>llevar + time + gerundio</code> (or <code>sin + infinitivo</code>).</li><li>Include the doctor's advice with <strong>two affirmative</strong> Imperativo commands (e.g., <code>toma, descansa, ponte calor, respira hondo</code>) and <strong>two negative</strong> commands (<code>no cargues peso, no hagas esfuerzos, no fumes</code>).</li><li>Mention <code>receta electrónica</code> or <code>baja médica / justificante médico</code>.</li></ol>",
+    "criteria": [
+      "Accurately uses desde hace + duration (with Presente) and llevar + duration + gerundio / sin + infinitivo.",
+      "Correctly forms at least two affirmative and two negative Imperativo commands.",
+      "Naturally includes consultation vocabulary (tratamiento, diagnóstico, reposo, inflamación, receta electrónica, baja médica).",
+      "Clear, realistic, and accurate at CEFR A2 level."
+    ]
+  }
+}

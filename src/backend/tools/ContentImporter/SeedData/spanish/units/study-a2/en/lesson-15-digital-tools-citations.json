@@ -1,0 +1,609 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 60,
+  "objectives": [
+    "Use core digital university and citation vocabulary: <code>bibliografía, fuente fiable, citar, diapositiva, subir el archivo, plazo de entrega, formato PDF, plagio</code>.",
+    "Report platform glitches politely with <code>No me deja + infinitive</code> and <code>Se ha cerrado / No se abre…</code>.",
+    "Cite reliable sources properly, format slides (<code>diapositivas</code>) in <code>formato PDF</code>, and avoid plagiarism (<code>el plagio</code>).",
+    "Communicate calmly with professors or teammates before a <code>plazo de entrega</code> on the <code>campus virtual</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite Tech Troubleshooting: No me deja + inf. / Se ha cerrado…",
+      "notes": [
+        "On assignment due dates, glitches on Spain's <code>campus virtual</code> (such as Moodle or Granada's Prado) happen often. A handful of natural Spanish structures let you explain the issue calmly and clearly.",
+        "<strong><code>No me deja + infinitive</code></strong> literally means '(the system) won't let me…': <code>No me deja subir el archivo</code> ('It won't let me upload the file'). This is the most idiomatic everyday phrase in Spain for any interface error.",
+        "<strong>Accidental/system glitches with <code>se</code>:</strong> describe sudden tech issues neutrally using reflexive <code>se</code> in the <code>Pretérito Perfecto</code> or <code>Presente</code>: <code>Se ha cerrado la plataforma</code> ('The platform closed/crashed'), <code>No se abre el enlace</code> ('The link won't open'), <code>Se ha borrado la diapositiva</code> ('The slide disappeared').",
+        "<strong>Polite follow-up with a professor:</strong> pair the issue with <code>¿Podría…?</code> ('Could you…?') or <code>¿Se puede…?</code> ('Is it possible to…?'): <code>¿Se puede enviar el trabajo por correo en formato PDF?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Spanish Formula (ES)",
+            "Meaning (EN)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "Blocked action",
+              "No me deja + inf.",
+              "It won't let me…",
+              "No me deja subir el archivo en formato PDF."
+            ],
+            [
+              "Platform crash",
+              "Se ha cerrado + noun",
+              "…has closed / crashed",
+              "Se ha cerrado la plataforma cinco minutos antes del plazo."
+            ],
+            [
+              "Broken file / link",
+              "No se abre / No funciona…",
+              "It won't open / doesn't work",
+              "No se abre el enlace de la bibliografía."
+            ],
+            [
+              "Format question",
+              "¿Se puede + inf.?",
+              "Can we / Is it possible to…?",
+              "¿Se puede entregar la presentación en formato PDF?"
+            ],
+            [
+              "Polite request",
+              "¿Podría + inf.?",
+              "Could you (usted)…?",
+              "¿Podría confirmar si ha recibido mi archivo?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, profesor, pero el campus virtual no me deja subir el archivo.",
+          "Excuse me, professor, but the virtual campus won't let me upload the file.",
+          "",
+          "/peɾˈðone pɾofeˈsoɾ ˈpeɾo el ˈkampus βiɾˈtwal ˈno me ˈðexa suˈβiɾ el aɾˈtʃiβo/"
+        ],
+        [
+          "Se ha cerrado la plataforma justo antes del plazo de entrega.",
+          "The platform closed right before the submission deadline.",
+          "",
+          "/se ˈa θeˈraðo la plataˈfoɾma ˈxusto ˈantes del ˈplaθo ðe enˈtɾeɣa/"
+        ],
+        [
+          "¿Se puede descargar la plantilla de diapositivas desde el campus virtual?",
+          "Can we download the slide template from the virtual campus?",
+          "",
+          "/se ˈpweðe deskaɾˈɣaɾ la planˈtiʎa ðe ðjaposiˈtiβas ˈdezðe el ˈkampus βiɾˈtwal/"
+        ],
+        [
+          "He guardado el trabajo en formato PDF para que no cambie el diseño.",
+          "I saved the paper in PDF format so the layout doesn't shift.",
+          "",
+          "/ˈe ɣwaɾˈðaðo el tɾaˈβaxo en foɾˈmato pe ðe ˈefe ˈpaɾa ke ˈno ˈkambje el diˈseɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Don't Mix Up 'subir' and 'descargar / bajar'!",
+        "body": "In Spanish tech usage, <code>subir un archivo</code> means <mark>to upload a file to a platform</mark>, while <code>descargar</code> (or casual <code>bajar</code>) means <mark>to download a file to your device</mark>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "University of Granada: checking reliable sources, bibliography entries, and PDF uploads on the campus virtual.",
+        "altText": "Illustration for digital academic tools, citations, and virtual campus in Granada"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Reliable Sources, Citations & Your Campus Virtual Submission Checklist",
+      "notes": [
+        "Spanish universities take academic integrity seriously: even accidentally copying a paragraph without attribution counts as <code>plagio</code> (plagiarism). Follow three straightforward habits to stay safe.",
+        "<strong>1. Pick reliable sources (<code>fuentes fiables</code>):</strong> rely on library books, peer-reviewed articles, and official institutional sites rather than anonymous blogs. Always verify the author and year.",
+        "<strong>2. Cite every source (<code>citar</code>) & include <code>la bibliografía</code>:</strong> put exact quotes in quotation marks with the author's surname and year, and list every source alphabetically at the end of your paper or on your final <code>diapositiva</code>.",
+        "<strong>3. Submit early in <code>formato PDF</code>:</strong> export your slides or essay as a PDF so fonts never shift, and aim to <code>subir el archivo</code> an hour before <code>el plazo de entrega</code> in case <code>se cierra la plataforma</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Submission Step",
+            "Quick Self-Check (ES)",
+            "What to Verify (EN)"
+          ],
+          "rows": [
+            [
+              "Fuentes fiables",
+              "¿Tiene autor, fecha y respaldo académico?",
+              "Does it have an author, date, and academic credibility?"
+            ],
+            [
+              "Citar / Bibliografía",
+              "¿He citado todas las ideas que no son mías?",
+              "Have I cited every idea that isn't my own?"
+            ],
+            [
+              "Diapositivas",
+              "Poco texto, fuentes claras y una bibliografía final.",
+              "Clean slides, readable fonts, and a final bibliography."
+            ],
+            [
+              "Formato PDF y plazo",
+              "Guardar en PDF y subir el archivo antes del cierre.",
+              "Save as PDF and upload before the deadline closes."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Debemos citar siempre al autor para evitar cualquier problema de plagio.",
+          "We must always cite the author to avoid any plagiarism issue.",
+          "",
+          "/deˈβemos θiˈtaɾ ˈsjempɾe al awˈtoɾ ˈpaɾa eβiˈtaɾ kwalˈkjeɾ pɾoˈβlema ðe ˈplaxjo/"
+        ],
+        [
+          "La profesora solo acepta fuentes fiables como libros y revistas científicas.",
+          "The professor only accepts reliable sources such as books and academic journals.",
+          "",
+          "/la pɾofeˈsoɾa ˈsolo aˈθepta ˈfwentes ˈfjaβles ˈkomo ˈliβɾos i reˈβistas θjenˈtifikas/"
+        ],
+        [
+          "En la última diapositiva incluimos la bibliografía ordenada alfabéticamente.",
+          "On the last slide we include the bibliography in alphabetical order.",
+          "",
+          "/en la ˈultima ðjaposiˈtiβa inkluˈimos la βiβljoɣɾaˈfia oɾðeˈnaða alfaβetikaˈmente/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Saying 'PDF' & 'Deadline' in Spain",
+        "body": "In Spain, <code>PDF</code> is pronounced letter by letter as <code>pe-de-efe</code> (<code>en formato PDF</code>). And the standard academic word for a submission deadline is <code>el plazo de entrega</code>: <code>El plazo de entrega cierra a las 23:59</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 12 Core Words for Citations, Slides & Campus Virtual",
+      "notes": [
+        "Learn these 12 practical terms you will see every week when submitting assignments in Spain.",
+        "Notice the European Spanish <code>/θ/</code> sound in <code>citar</code>, <code>plazo</code>, and <code>enlace</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la bibliografía",
+              "bibliography, reference list",
+              "noun (f.)",
+              "/la βiβljoɣɾaˈfia/",
+              "La bibliografía tiene seis artículos recientes."
+            ],
+            [
+              "la fuente fiable",
+              "reliable source",
+              "noun phrase",
+              "/la ˈfwente ˈfjaβle/",
+              "Es importante buscar fuentes fiables para el trabajo."
+            ],
+            [
+              "citar",
+              "to cite, quote a source",
+              "verb (-ar)",
+              "/θiˈtaɾ/",
+              "Tienes que citar el libro con el año de publicación."
+            ],
+            [
+              "el plagio",
+              "plagiarism",
+              "noun (m.)",
+              "/el ˈplaxjo/",
+              "La universidad revisa todos los textos contra el plagio."
+            ],
+            [
+              "la diapositiva",
+              "presentation slide",
+              "noun (f.)",
+              "/la ðjaposiˈtiβa/",
+              "Esta diapositiva tiene demasiado texto."
+            ],
+            [
+              "subir el archivo",
+              "to upload the file",
+              "verb phrase",
+              "/suˈβiɾ el aɾˈtʃiβo/",
+              "Voy a subir el archivo ahora mismo."
+            ],
+            [
+              "descargar",
+              "to download",
+              "verb (-ar)",
+              "/deskaɾˈɣaɾ/",
+              "Puedes descargar los apuntes en el campus virtual."
+            ],
+            [
+              "el plazo de entrega",
+              "submission deadline",
+              "noun phrase",
+              "/el ˈplaθo ðe enˈtɾeɣa/",
+              "El plazo de entrega termina este domingo."
+            ],
+            [
+              "el formato PDF",
+              "PDF format",
+              "noun phrase",
+              "/el foɾˈmato pe ðe ˈefe/",
+              "El profesor pide el ensayo en formato PDF."
+            ],
+            [
+              "la plataforma",
+              "online platform",
+              "noun (f.)",
+              "/la plataˈfoɾma/",
+              "La plataforma está muy lenta hoy."
+            ],
+            [
+              "el campus virtual",
+              "virtual campus (Moodle, etc.)",
+              "noun phrase",
+              "/el ˈkampus βiɾˈtwal/",
+              "Todas las tareas están en el campus virtual."
+            ],
+            [
+              "el enlace",
+              "web link",
+              "noun (m.)",
+              "/el enˈlaθe/",
+              "Te envío el enlace de la biblioteca digital."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Has comprobado si funciona el enlace de la biblioteca digital?",
+          "Have you checked whether the digital library link works?",
+          "",
+          "/ˈas kompɾoˈβaðo si funˈθjona el enˈlaθe ðe la βiβljoˈteka ðixiˈtal/"
+        ],
+        [
+          "Mi presentación tiene ocho diapositivas claras y una bibliografía completa.",
+          "My presentation has eight clean slides and a complete bibliography.",
+          "",
+          "/mi pɾesentaˈθjon ˈtjene ˈotʃo ðjaposiˈtiβas ˈklaɾas j ˈuna βiβljoɣɾaˈfia komˈpleta/"
+        ],
+        [
+          "Antes de subir el archivo, cambia el nombre del documento PDF.",
+          "Before uploading the file, rename the PDF document.",
+          "",
+          "/ˈantes de suˈβiɾ el aɾˈtʃiβo ˈkambja el ˈnombɾe ðel dokuˈmento pe ðe ˈefe/"
+        ],
+        [
+          "No olvides revisar el plazo de entrega en el campus virtual de Granada.",
+          "Don't forget to check the submission deadline on Granada's virtual campus.",
+          "",
+          "/ˈno olˈβiðes reβiˈsaɾ el ˈplaθo ðe enˈtɾeɣa en el ˈkampus βiɾˈtwal de ɣɾaˈnaða/"
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Troubleshooting a Campus Virtual Upload in Granada",
+      "notes": [
+        "Maksym and Clara are finishing their group presentation in a computer lab at the University of Granada thirty minutes before the deadline when the platform throws an error."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "Clara, ya he terminado la última diapositiva con la bibliografía. ¿Has comprobado si todas son fuentes fiables?",
+          "translation": "Clara, I've finished the last slide with the bibliography. Did you check if all of them are reliable sources?",
+          "note": "<code>diapositiva</code>, <code>bibliografía</code>, <code>fuentes fiables</code> — essential final check."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Sí, están todas bien citadas, así que no hay ningún riesgo de plagio. ¿Lo guardas en formato PDF?",
+          "translation": "Yes, they're all properly cited, so there's zero risk of plagiarism. Are you saving it in PDF format?",
+          "note": "<code>bien citadas</code> + <code>riesgo de plagio</code> + <code>en formato PDF</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Hecho. Pero espera… ¡qué raro! El campus virtual no me deja subir el archivo.",
+          "translation": "Done. Wait a second… how strange! The virtual campus won't let me upload the file.",
+          "note": "<code>No me deja subir el archivo</code> — idiomatic Spain Spanish for an upload error."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¿Por qué? ¿Pesa demasiado el documento o se ha cerrado la plataforma?",
+          "translation": "Why? Is the file size too big or did the platform close?",
+          "note": "In Spain, people say a large file <code>pesa demasiado</code> (literally 'weighs too much')."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Mira el mensaje: «Error de conexión». Se ha cerrado la plataforma y el plazo de entrega acaba a las seis.",
+          "translation": "Look at the message: 'Connection error'. The platform closed and the submission deadline ends at six.",
+          "note": "<code>Se ha cerrado la plataforma</code> + <code>el plazo de entrega</code>."
+        },
+        {
+          "speaker": "Clara",
+          "target": "No te preocupes, haz una captura de pantalla y probamos otra vez en dos minutos.",
+          "translation": "Don't worry, take a screenshot and let's try again in two minutes.",
+          "note": "<code>captura de pantalla</code> — screenshot (handy proof if you need to email a professor)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Ahora sí! Ya se ha subido el PDF. Si vuelve a fallar otra vez, escribiré al profesor enseguida.",
+          "translation": "There we go! The PDF uploaded now. If it fails again another time, I'll email the professor right away.",
+          "note": "<code>¡Ahora sí!</code> — natural relieved exclamation ('Now it worked!')."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "PRADO at the University of Granada (UGR)",
+        "body": "The University of Granada is Europe's top destination for Erasmus students. Its virtual campus is called <code>PRADO</code> (built on Moodle), where students <code>descargar diapositivas</code>, track <code>plazos de entrega</code>, and upload coursework in <code>formato PDF</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la bibliografía",
+      "la fuente fiable",
+      "citar",
+      "el plagio",
+      "la diapositiva",
+      "subir el archivo",
+      "descargar",
+      "el plazo de entrega",
+      "el formato PDF",
+      "la plataforma",
+      "el campus virtual",
+      "el enlace"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, profesora, el campus virtual ___ subir el archivo de mi presentación. (won't let me)",
+        "solution": "no me deja",
+        "accepted": [
+          "no me deja",
+          "No me deja"
+        ],
+        "hint": "Everyday Spain Spanish formula for a blocked action: <code>no me ___</code> + infinitive.",
+        "explanation": "<code>no me deja + infinitive</code> naturally translates 'it won't let me…'."
+      },
+      {
+        "prompt": "___ la plataforma hace cinco minutos y no puedo entrar ahora. (closed/crashed, Pretérito Perfecto)",
+        "solution": "Se ha cerrado",
+        "accepted": [
+          "Se ha cerrado",
+          "se ha cerrado"
+        ],
+        "hint": "Reflexive <code>cerrarse</code> in 3rd-person singular <code>Pretérito Perfecto</code>.",
+        "explanation": "For a sudden recent tech outage, use <code>Se ha cerrado la plataforma</code>."
+      },
+      {
+        "prompt": "Para evitar el plagio, siempre tienes que ___ al autor del artículo. (to cite)",
+        "solution": "citar",
+        "accepted": [
+          "citar"
+        ],
+        "hint": "Infinitive following <code>tener que</code>.",
+        "explanation": "Use the infinitive <code>citar</code> ('to cite') after <code>tienes que</code>."
+      },
+      {
+        "prompt": "Debemos enviar el ensayo antes del viernes porque ese día termina el ___. (submission deadline)",
+        "solution": "plazo de entrega",
+        "accepted": [
+          "plazo de entrega"
+        ],
+        "hint": "Three-word academic phrase for deadline (<code>el ___</code>).",
+        "explanation": "<code>el plazo de entrega</code> is the exact Spanish term for an assignment deadline."
+      },
+      {
+        "prompt": "Antes de enviar tus diapositivas, guárdalas siempre en ___. (PDF format)",
+        "solution": "formato PDF",
+        "accepted": [
+          "formato PDF",
+          "formato pdf"
+        ],
+        "hint": "Preposition <code>en</code> + <code>formato</code> + file format.",
+        "explanation": "Spanish university instructions use the set phrase <code>en formato PDF</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "It won't let me upload the file to the virtual campus.",
+        "solution": "No me deja subir el archivo al campus virtual.",
+        "accepted": [
+          "No me deja subir el archivo al campus virtual.",
+          "No me deja subir el archivo en el campus virtual."
+        ],
+        "hint": "<code>No me deja subir el archivo</code> + <code>al campus virtual</code>.",
+        "explanation": "Use <code>subir el archivo al campus virtual</code> (<code>a + el → al</code>) for uploading."
+      },
+      {
+        "prompt": "The platform closed before twelve o'clock.",
+        "solution": "Se ha cerrado la plataforma antes de las doce.",
+        "accepted": [
+          "Se ha cerrado la plataforma antes de las doce.",
+          "La plataforma se ha cerrado antes de las doce."
+        ],
+        "hint": "<code>Se ha cerrado la plataforma</code> + <code>antes de las doce</code>.",
+        "explanation": "Spanish naturally places <code>Se ha cerrado</code> at the start of the sentence for unexpected events."
+      },
+      {
+        "prompt": "We must always cite every reliable source in the bibliography.",
+        "solution": "Siempre debemos citar cada fuente fiable en la bibliografía.",
+        "accepted": [
+          "Siempre debemos citar cada fuente fiable en la bibliografía.",
+          "Debemos citar siempre cada fuente fiable en la bibliografía.",
+          "Siempre tenemos que citar cada fuente fiable en la bibliografía."
+        ],
+        "hint": "<code>Siempre debemos citar</code> + <code>cada fuente fiable en la bibliografía</code>.",
+        "explanation": "Pair <code>deber + infinitive</code> with <code>citar cada fuente fiable</code>."
+      },
+      {
+        "prompt": "The last slide includes all the links of the project.",
+        "solution": "La última diapositiva incluye todos los enlaces del trabajo.",
+        "accepted": [
+          "La última diapositiva incluye todos los enlaces del trabajo.",
+          "La última diapositiva tiene todos los enlaces del trabajo."
+        ],
+        "hint": "<code>La última diapositiva incluye</code> + <code>todos los enlaces del trabajo</code>.",
+        "explanation": "Match gender: <code>la diapositiva</code> (f.) and <code>los enlaces</code> (m. pl.)."
+      },
+      {
+        "prompt": "The submission deadline ends tomorrow and we must send it in PDF format.",
+        "solution": "El plazo de entrega termina mañana y debemos enviarlo en formato PDF.",
+        "accepted": [
+          "El plazo de entrega termina mañana y debemos enviarlo en formato PDF.",
+          "El plazo de entrega acaba mañana y debemos enviarlo en formato PDF.",
+          "El plazo de entrega termina mañana y tenemos que enviarlo en formato PDF."
+        ],
+        "hint": "<code>El plazo de entrega termina mañana</code> + <code>y debemos enviarlo en formato PDF</code>.",
+        "explanation": "Attach the object pronoun <code>lo</code> to the infinitive: <code>enviarlo en formato PDF</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Citations & Academic Integrity",
+      "items": [
+        {
+          "term": "la bibliografía",
+          "meaning": "bibliography / reference list"
+        },
+        {
+          "term": "la fuente fiable",
+          "meaning": "reliable source"
+        },
+        {
+          "term": "citar",
+          "meaning": "to cite / reference an author"
+        },
+        {
+          "term": "el plagio",
+          "meaning": "plagiarism"
+        },
+        {
+          "term": "la diapositiva",
+          "meaning": "presentation slide"
+        },
+        {
+          "term": "el enlace",
+          "meaning": "web link"
+        }
+      ]
+    },
+    {
+      "title": "Campus Virtual & Troubleshooting",
+      "items": [
+        {
+          "term": "subir el archivo / descargar",
+          "meaning": "to upload the file / to download"
+        },
+        {
+          "term": "el formato PDF",
+          "meaning": "PDF format"
+        },
+        {
+          "term": "el plazo de entrega",
+          "meaning": "submission deadline"
+        },
+        {
+          "term": "No me deja subir el archivo.",
+          "meaning": "It won't let me upload the file."
+        },
+        {
+          "term": "Se ha cerrado la plataforma.",
+          "meaning": "The platform closed / crashed."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How does a student in Spain naturally say 'It won't let me upload the file'?",
+      "options": [
+        "No me gusta descargar el archivo.",
+        "No me deja subir el archivo.",
+        "No me hace subir el archivo.",
+        "No me abre el archivo subir."
+      ],
+      "answer": 1,
+      "why": "The idiomatic Spanish phrase for a blocked interface action is <code>No me deja + infinitive</code>."
+    },
+    {
+      "prompt": "Which verb means 'to upload a file to a platform or server'?",
+      "options": [
+        "subir",
+        "descargar",
+        "citar",
+        "subrayar"
+      ],
+      "answer": 0,
+      "why": "<code>Subir un archivo</code> means upload, whereas <code>descargar</code> means download."
+    },
+    {
+      "prompt": "Why should you include 'la bibliografía' at the end of a paper or slide deck?",
+      "options": [
+        "To make the file size bigger before uploading.",
+        "To add extra pages without checking sources.",
+        "To change the deadline on the virtual campus.",
+        "To cite reliable sources properly and avoid plagiarism."
+      ],
+      "answer": 3,
+      "why": "A bibliography shows you relied on <code>fuentes fiables</code> and credited authors properly (no <code>plagio</code>)."
+    },
+    {
+      "prompt": "What does 'El plazo de entrega cierra hoy a las 23:59' mean?",
+      "options": [
+        "The library opens at midnight.",
+        "The presentation has twenty slides.",
+        "The submission deadline closes today at 23:59.",
+        "The article link is broken."
+      ],
+      "answer": 2,
+      "why": "<code>El plazo de entrega</code> is the assignment submission deadline."
+    },
+    {
+      "prompt": "Which sentence accurately describes a sudden platform outage?",
+      "options": [
+        "He citado la plataforma.",
+        "Se ha cerrado la plataforma.",
+        "La plataforma es fiable.",
+        "Voy a subrayar la plataforma."
+      ],
+      "answer": 1,
+      "why": "Reflexive <code>Se ha cerrado la plataforma</code> clearly and neutrally reports a platform crash."
+    }
+  ],
+  "mission": {
+    "title": "Polite Email to a Granada Professor About a Campus Virtual Glitch",
+    "prompt": "<p>Imagine you finished your presentation for a course at the University of Granada, but twenty minutes before <code>el plazo de entrega</code> the platform throws an error. Write a short polite email (5–6 sentences, using <code>usted</code>):</p><ol><li><strong>Greeting & issue (2 sentences):</strong> politely explain the glitch using <code>No me deja subir el archivo</code> or <code>Se ha cerrado la plataforma</code>.</li><li><strong>Readiness check (2 sentences):</strong> confirm that the slides are saved in <code>formato PDF</code> and the final <code>diapositiva</code> includes <code>la bibliografía</code> with <code>fuentes fiables</code>.</li><li><strong>Request & sign-off (1–2 sentences):</strong> ask politely with <code>¿Se puede…?</code> or <code>¿Podría…?</code> and sign off (e.g., <code>test@example.com</code>).</li></ol>",
+    "criteria": [
+      "Politely reports the technical glitch with 'No me deja subir el archivo' and/or 'Se ha cerrado la plataforma'.",
+      "Uses at least 4 lesson terms accurately (bibliografía, fuente fiable, citar, diapositiva, plazo de entrega, formato PDF).",
+      "Maintains formal Spanish email etiquette (usted, colon after greeting, polite request)."
+    ]
+  }
+}

@@ -172,8 +172,8 @@ LangLab використовує **Cloud Translation API v3** виключно �
 
 | Компонент | Локально (Docker) | Production (Azure EU) |
 | --- | --- | --- |
-| Chat LLM (`IChatClient`) | `AI:Provider=Ollama` (`http://ollama:11434/v1`, `langlab-chat`) | `AI:Provider=AzureAI` (`swedencentral`, Managed Identity) |
-| Embeddings (`IEmbeddingGenerator`) | `AI:EmbeddingProvider=Ollama` (`langlab-embed`, 768-dim) | `AI:EmbeddingProvider=AzureAI` (`text-embedding-3-small`, 1536-dim) |
+| Chat LLM (`IChatClient`) | `AI:Provider=Ollama` (`http://host.docker.internal:11434/v1` — host Ollama Desktop, `qwen2.5:3b`) | `AI:Provider=AzureAI` (`swedencentral`, Managed Identity) |
+| Embeddings (`IEmbeddingGenerator`) | `AI:EmbeddingProvider=Ollama` (`nomic-embed-text`, 768-dim) | `AI:EmbeddingProvider=AzureAI` (`text-embedding-3-small`, 1536-dim) |
 | VectorStore (`VectorStore`) | `Knowledge:Provider=InMemory` (`InMemoryVectorStore` + переданий `IEmbeddingGenerator`) | `Knowledge:Provider=CosmosNoSql` (`CosmosVectorStore` — чисте сховище + переданий `IEmbeddingGenerator`) |
 | RAG Search | Hybrid RRF (k=60): VectorStore cosine + SQL full-text, `<untrusted_lesson_source>` | Hybrid RRF (k=60): Cosmos VectorStore + SQL full-text |
 

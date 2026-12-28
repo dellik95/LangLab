@@ -13,7 +13,7 @@
 | **.NET SDK** | `11.0.x` (GA) | Бекенд (.NET 11 / C# 15), EF Core міграції, CLI-інструменти та тести |
 | **Node.js & npm** | Node `24 LTS` або `26+`, `npm 11.x` | Angular 22.3 SPA, Vitest, Playwright E2E |
 | **Pulumi CLI / PowerShell** | 3.x / 7.4+ | Локальний деплой та CI |
-| **Docker Desktop** | Актуальна | Локальні контейнери: SQL Server 2022, Redis 7, Mailpit, Piper TTS |
+| **Docker Desktop** | Актуальна | Локальні контейнери: SQL Server 2025, Redis 7, Mailpit, Piper TTS |
 | **Git & GitHub CLI (`gh`)** | Актуальна | Гілки, PR, перегляд GitHub Actions |
 | **Azure CLI (`az`)** *(опційно)* | Актуальна | Деплой, міграції на Azure Dev, перегляд Container Apps |
 
@@ -28,7 +28,7 @@ flowchart LR
         API["LangLab.Api + Angular SPA"]
         AI["Ollama (:11434)"]
         Blobs["Azurite (:10000)"]
-        SQL[("SQL Server 2022\nlocalhost:14333")]
+        SQL[("SQL Server 2025\nlocalhost:14333")]
         Redis[("Redis 7\nlocalhost:63799")]
         Mailpit["Mailpit SMTP (:1025)\nWeb UI (:8025)"]
         Piper["Piper Neural TTS\nlocalhost:5055"]

@@ -14,6 +14,7 @@ export class TutorComposer {
   readonly language = input.required<string>();
   readonly sending = input(false);
   readonly loading = input(false);
+  readonly disabled = input(false);
   readonly stop = output<void>();
   readonly send = output<void>();
   private readonly registry = inject(LanguageRegistryStore);
@@ -27,6 +28,6 @@ export class TutorComposer {
   protected onKeyDown(event: KeyboardEvent) {
     if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.repeat) return;
     event.preventDefault();
-    if (!this.sending() && !this.loading()) this.send.emit();
+    if (!this.sending() && !this.loading() && !this.disabled()) this.send.emit();
   }
 }

@@ -5,8 +5,8 @@
   "xpReward": 55,
   "objectives": [
     "Правильно обирати нульовий артикль (<code>bebo leche, como tomates</code>), неозначений артикль (<code>como una manzana</code>) або означений артикль після <code>gustar/encantar/odiar</code> (<code>me encanta el queso</code>).",
-    "Безпомилково вживати іменник жіночого роду <code>el agua</code> з прикметниками й квантифікаторами (<code>el agua fría</code>, <code>mucha agua</code>, <code>poca agua</code>, <code>las aguas</code>).",
-    "Узгоджувати змінні квантифікатори <code>mucho/a/os/as</code> і <code>poco/a/os/as</code> (без <code>de</code>) та незмінні конструкції <code>un poco de</code>, <code>algo de</code> і подвійне заперечення <code>no … nada de</code>."
+    "Безпомилково вживати іменник жіночого роду <code>el agua</code> з прикметниками й словами кількості (<code>el agua fría</code>, <code>mucha agua</code>, <code>poca agua</code>, <code>las aguas</code>).",
+    "Узгоджувати змінні слова кількості й міри <code>mucho/a/os/as</code> і <code>poco/a/os/as</code> (без <code>de</code>) та незмінні конструкції <code>un poco de</code>, <code>algo de</code> і подвійне заперечення <code>no … nada de</code>."
   ],
   "blocks": [
     {
@@ -15,7 +15,7 @@
       "media": {
         "mediaKind": "image",
         "url": "/images/lessons/a2-paella-kitchen.webp",
-        "caption": "Продукти й інгредієнти іспанської кухні: вчимося точно вживати артиклі та квантифікатори",
+        "caption": "Продукти й інгредієнти іспанської кухні: вчимося точно вживати артиклі та слова кількості й міри",
         "altText": "Іспанська кухня зі свіжими овочами, рисом і продуктами для приготування страв"
       },
       "notes": [
@@ -84,7 +84,7 @@
       "title": "Особливий виняток: іменник жіночого роду el agua (el agua fría)",
       "notes": [
         "Слово <code>agua</code> (вода) належить до <strong>ЖІНОЧОГО</strong> роду! У формі однини перед ним ставиться означений артикль <code>el</code> замість <code>la</code> суто з фонетичної причини — щоб уникнути незручного збігу двох наголошених звуків <code>/a/</code> (<code>la agua</code> → <code>el agua</code>).",
-        "Проте це фонетичне правило стосується <em>лише</em> самого артикля в однині: абсолютно всі прикметники, квантифікатори та множина залишаються в <strong>жіночому роді</strong>! Тому правильно казати <code>el agua fría</code> (холодна вода), <code>mucha agua</code> (багато води), <code>poca agua</code> (мало води), <code>esta agua</code> (ця вода) і в множині <code>las aguas</code>.",
+        "Проте це фонетичне правило стосується <em>лише</em> самого артикля в однині: абсолютно всі прикметники, слова кількості й міри та множина залишаються в <strong>жіночому роді</strong>! Тому правильно казати <code>el agua fría</code> (холодна вода), <code>mucha agua</code> (багато води), <code>poca agua</code> (мало води), <code>esta agua</code> (ця вода) і в множині <code>las aguas</code>.",
         "Поруч із <code>el agua</code> запам’ятайте ще три «підступні» за родом незлічувані продукти: <code>el azúcar</code> на рівні A1 запам’ятовуйте як чоловічий рід (<code>mucho azúcar</code>, <code>poco azúcar</code>), тоді як <code>la leche</code> і <code>la sal</code> — жіночого роду (<code>mucha leche</code>, <code>poca sal</code>)."
       ],
       "tables": [
@@ -109,7 +109,7 @@
               "agua — ж. р., тому прикметник має -a!"
             ],
             [
-              "З квантифікаторами mucho / poco",
+              "З словами кількості mucho / poco",
               "mucha agua / poca agua",
               "*mucho agua / *poco agua",
               "Узгодження в жіночому роді без de"
@@ -160,9 +160,9 @@
     },
     {
       "kind": "grammar-table",
-      "title": "Квантифікатори їжі: mucho/a/os/as, poco/a/os/as, un poco de, algo de, nada de",
+      "title": "Слова кількості й міри їжі: mucho/a/os/as, poco/a/os/as, un poco de, algo de, nada de",
       "notes": [
-        "Щоб приблизно назвати кількість їжі чи напою (багато, мало, трохи, зовсім нічого), іспанська використовує дві чіткі групи квантифікаторів. Перша група — <strong>змінні</strong> квантифікатори <code>mucho/a/os/as</code> («багато») і <code>poco/a/os/as</code> («мало»): вони узгоджуються за родом і числом з іменником і вживаються <mark>БЕЗ</mark> прийменника <code>de</code>: <code>mucho arroz</code>, <code>mucha leche</code>, <code>mucha agua</code>, <code>muchos huevos</code>, <code>muchas naranjas</code>, <code>poco azúcar</code>, <code>poca sal</code>, <code>pocos tomates</code>, <code>pocas patatas</code>.",
+        "Щоб приблизно назвати кількість їжі чи напою (багато, мало, трохи, зовсім нічого), іспанська використовує дві чіткі групи слів кількості. Перша група — <strong>змінні</strong> слова кількості й міри <code>mucho/a/os/as</code> («багато») і <code>poco/a/os/as</code> («мало»): вони узгоджуються за родом і числом з іменником і вживаються <mark>БЕЗ</mark> прийменника <code>de</code>: <code>mucho arroz</code>, <code>mucha leche</code>, <code>mucha agua</code>, <code>muchos huevos</code>, <code>muchas naranjas</code>, <code>poco azúcar</code>, <code>poca sal</code>, <code>pocos tomates</code>, <code>pocas patatas</code>.",
         "Друга група — <strong>незмінні</strong> конструкції з обов’язковим прийменником <code>de</code>: <code>un poco de</code> («трохи, трішки»), <code>algo de</code> («трохи, щось із» — у ствердженнях і питаннях) та <code>nada de</code> («зовсім не / жодного грама» — у запереченнях). Вони поєднуються з незлічуваними іменниками в однині без артикля й <mark>НІКОЛИ</mark> не змінюються за родом: <code>un poco de leche</code>, <code>un poco de sal</code>, <code>¿Hay algo de queso?</code>, <code>No como nada de carne</code>.",
         "Зверніть увагу на три критичні деталі. По-перше, для <code>nada de</code> обов’язкове подвійне заперечення: перед дієсловом завжди стоїть <code>no</code> (<code>No tomo nada de azúcar</code>, а не <code>*Tomo nada de azúcar</code>). По-друге, <code>un poco de</code> ніколи не перетворюється на <code>*una poca de</code> і не вживається зі злічуваними в множині (замість <code>*un poco de patatas</code> кажіть <code>patatas</code> або <code>pocas patatas</code>). По-третє, розрізняйте <code>un poco + прикметник</code> (без <code>de</code>: <code>El café está un poco frío</code>) та <code>un poco de + іменник</code> (з <code>de</code>: <code>Quiero un poco de café</code>).",
         "Відчуйте тонку різницю у значенні між <code>poco/poca</code> і <code>un poco de</code>: <code>Hay poca leche</code> означає, що молока замало й воно майже закінчилося (негативний відтінок), тоді як <code>Hay un poco de leche</code> означає, що молока трохи є і на чашку кави вистачить (позитивний відтінок)."
@@ -170,7 +170,7 @@
       "tables": [
         {
           "headers": [
-            "Квантифікатор",
+            "Слово кількості",
             "Переклад",
             "Правило вживання",
             "Приклади (ES)"
@@ -298,7 +298,7 @@
           "speaker": "Carmen (Блог — Напої)",
           "target": "En casa bebemos mucha agua, poco vino y no bebemos nada de refrescos. ¡Nos gusta mucho la comida mediterránea!",
           "translation": "Вдома ми п’ємо багато води, мало вина і зовсім не п’ємо газованих напоїв. Ми дуже любимо середземноморську їжу!",
-          "note": "Тріада квантифікаторів: <code>mucha agua</code>, <code>poco vino</code>, <code>no … nada de refrescos</code>."
+          "note": "Тріада слів кількості: <code>mucha agua</code>, <code>poco vino</code>, <code>no … nada de refrescos</code>."
         }
       ],
       "callout": {
@@ -327,7 +327,7 @@
       {
         "prompt": "Yo no como ___ carne porque prefiero el pescado y las verduras. (зовсім не)",
         "solution": "nada de",
-        "hint": "Подвійне заперечення з незмінним квантифікатором і прийменником <code>de</code>.",
+        "hint": "Подвійне заперечення з незмінним словом кількості і прийменником <code>de</code>.",
         "explanation": "Конструкція <code>no + дієслово + nada de + незлічуваний іменник</code> означає «зовсім не / жодного грама»."
       },
       {
@@ -343,7 +343,7 @@
         "prompt": "En verano en Alicante bebemos ___ agua fría. (багато)",
         "solution": "mucha",
         "hint": "Згадайте граматичний рід слова <code>el agua</code> і те, що після <code>mucho</code> немає <code>de</code>.",
-        "explanation": "Іменник <code>agua</code> — жіночого роду, тому квантифікатор узгоджується в жіночому роді: <code>mucha agua fría</code> (без <code>de</code>!)."
+        "explanation": "Іменник <code>agua</code> — жіночого роду, тому слово кількості узгоджується в жіночому роді: <code>mucha agua fría</code> (без <code>de</code>!)."
       },
       {
         "prompt": "¿Hay ___ queso en la nevera? Tengo hambre. (трохи / щось із)",
@@ -351,13 +351,13 @@
         "accepted": [
           "un poco de"
         ],
-        "hint": "Незмінний квантифікатор із <code>de</code>, який природно звучить у питаннях «Чи є трохи…?».",
+        "hint": "Незмінний слово кількості із <code>de</code>, який природно звучить у питаннях «Чи є трохи…?».",
         "explanation": "У питаннях про невелику кількість незлічуваного продукту вживають <code>algo de</code> (також допустимо <code>un poco de</code>)."
       },
       {
         "prompt": "En mi ensalada siempre pongo ___ sal y mucho aceite de oliva. (мало)",
         "solution": "poca",
-        "hint": "Слово <code>la sal</code> — жіночого роду; змінний квантифікатор «мало» без <code>de</code>.",
+        "hint": "Слово <code>la sal</code> — жіночого роду; змінний слово кількості «мало» без <code>de</code>.",
         "explanation": "<code>la sal</code> — жіночого роду однини, тому «мало солі» = <code>poca sal</code> (без <code>de</code>!)."
       },
       {
@@ -375,7 +375,7 @@
           "Bebo mucha agua fría todos los días.",
           "Todos los días bebo mucha agua fría"
         ],
-        "hint": "Узгодьте і квантифікатор, і прикметник у жіночому роді зі словом <code>agua</code> (без <code>de</code>!).",
+        "hint": "Узгодьте і слово кількості, і прикметник у жіночому роді зі словом <code>agua</code> (без <code>de</code>!).",
         "explanation": "Слово <code>agua</code> жіночого роду: <code>mucha agua fría</code>; після <code>beber</code> перед невизначеною кількістю артикль не ставиться."
       },
       {
@@ -394,7 +394,7 @@
         "accepted": [
           "Quiero un poco de leche y nada de azúcar"
         ],
-        "hint": "Обидва квантифікатори незмінні й вимагають прийменника <code>de</code>.",
+        "hint": "Обидва слова кількості й міри незмінні й вимагають прийменника <code>de</code>.",
         "explanation": "Незмінні <code>un poco de leche</code> та <code>nada de azúcar</code> (увага на тильду в <code>azúcar</code>)."
       },
       {
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "title": "Квантифікатори їжі",
+      "title": "Слова кількості й міри їжі",
       "items": [
         {
           "term": "mucho / mucha / muchos / muchas",
@@ -514,7 +514,7 @@
         "En verano siempre bebemos un agua muy fría."
       ],
       "answer": 1,
-      "why": "<code>agua</code> — іменник жіночого роду (<code>el</code> стоїть лише фонетично в однині), тому і квантифікатор, і прикметник мають жіночий рід: <code>mucha agua muy fría</code>."
+      "why": "<code>agua</code> — іменник жіночого роду (<code>el</code> стоїть лише фонетично в однині), тому і слово кількості, і прикметник мають жіночий рід: <code>mucha agua muy fría</code>."
     },
     {
       "prompt": "Оберіть правильний варіант для «трохи солі»:",
@@ -555,8 +555,8 @@
     "prompt": "Напиши коротку нотатку (6–7 речень) і прочитай її вголос: опиши, що зараз є у твоєму холодильнику (чого багато, чого мало, а чого зовсім немає), скільки холодної води, кави, цукру чи солі ти вживаєш щодня, і порівняй одну річ, яку ти любиш, із тим, що їси сьогодні.",
     "criteria": [
       "Продемонстровано контраст артиклів: нульовий артикль після hay/comer/beber, un/una перед одним злічуваним плодом і el/la/los/las після gustar/encantar.",
-      "Правильно вжито іменник жіночого роду el agua з прикметником або квантифікатором (наприклад, el agua fría або mucha agua).",
-      "Використано мінімум 4 різні квантифікатори: змінний mucho/a/os/as, змінний poco/a/os/as, незмінний un poco de або algo de та подвійне заперечення no … nada de."
+      "Правильно вжито іменник жіночого роду el agua з прикметником або словом кількості (наприклад, el agua fría або mucha agua).",
+      "Використано мінімум 4 різні слова кількості й міри: змінний mucho/a/os/as, змінний poco/a/os/as, незмінний un poco de або algo de та подвійне заперечення no … nada de."
     ]
   }
 }

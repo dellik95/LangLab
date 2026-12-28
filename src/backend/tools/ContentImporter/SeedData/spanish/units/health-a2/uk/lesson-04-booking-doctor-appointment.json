@@ -1,0 +1,606 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 19,
+  "xpReward": 60,
+  "objectives": [
+    "Записуватися на прийом у поліклініці Іспанії (<code>centro de salud</code>), використовуючи ввічливі формули (<code>Quería pedir cita previa con mi médico de cabecera, ¿Tiene hueco para…?</code>).",
+    "Упевнено переносити або скасовувати запис телефоном чи на рецепції (<code>cambiar la cita, anular la cita, ¿Me viene mejor por la tarde?</code>).",
+    "Розуміти базову систему первинної медицини Іспанії: <strong>tarjeta sanitaria</strong> (TSI), <code>médico de cabecera</code>, <code>especialista</code> та <code>consulta</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Запис і перенесення візиту до лікаря: Quería… · ¿Podría…? · ¿Le viene bien…?",
+      "notes": [
+        "Щоб ввічливо записатися до лікаря в Іспанії — телефоном або на рецепції (<code>mostrador</code>) у <code>centro de salud</code> — замість різкого <em>Quiero</em> використовуйте м’які форми: <code><strong>Quería pedir cita previa…</strong></code> («Я хотів/ла б записатися на прийом…») та <code><strong>¿Podría cambiar / anular mi cita?</strong></code> («Чи міг/могла б я перенести / скасувати свій запис?»).",
+        "<strong>Золота фраза для узгодження часу — <code>venir bien / venir mal</code>!</strong> Вона працює точно так само, як <code>gustar</code> і <code>doler</code>: <code>¿<strong>Le viene bien</strong> el jueves a las diez?</code> («Вам підходить четвер о десятій?»), <code>El martes <strong>me viene mal</strong>, <strong>me viene mejor</strong> por la tarde</code> («Вівторок мені не підходить, мені зручніше після обіду»).",
+        "Щоб запитати про вільний час у розкладі лікаря, в Іспанії дуже природно кажуть <code><strong>¿Tiene algún hueco…?</strong></code> («Чи є у Вас вільне віконце…?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап запису",
+            "Ввічлива формула (ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Записатися на прийом",
+              "Quería pedir cita previa con…",
+              "Quería pedir cita previa con el médico de cabecera.",
+              "Я хотів(ла) б записатися до сімейного лікаря."
+            ],
+            [
+              "Запитати про вільний слот",
+              "¿Tiene algún hueco el / para…?",
+              "¿Tiene algún hueco para esta semana?",
+              "Чи є у Вас вільне віконце на цей тиждень?"
+            ],
+            [
+              "Узгодити зручний час",
+              "¿Le viene bien…? / Me viene mejor…",
+              "El jueves por la mañana me viene perfecto.",
+              "Четвер уранці мені чудово підходить."
+            ],
+            [
+              "Перенести прийом",
+              "¿Podría cambiar la cita para…?",
+              "¿Podría cambiar mi cita para el viernes?",
+              "Чи міг(могла) б я перенести запис на п’ятницю?"
+            ],
+            [
+              "Скасувати прийом",
+              "Llamo para anular / cancelar mi cita.",
+              "Llamo para anular mi cita de mañana.",
+              "Я телефоную, щоб скасувати завтрашній прийом."
+            ],
+            [
+              "Підтвердити документи",
+              "¿Necesito traer la tarjeta sanitaria?",
+              "Traiga su tarjeta sanitaria y el NIE.",
+              "Візьміть із собою медичну картку та NIE."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería pedir cita previa con mi médica de cabecera para esta semana.",
+          "Доброго ранку, я хотів(ла) б записатися на прийом до своєї сімейної лікарки на цей тиждень.",
+          "",
+          "/ˈbwenos ˈðias keˈɾia peˈðiɾ ˈθita ˈpɾeβja kom mi ˈmeðika ðe kaβeˈθeɾa ˈpaɾa ˈesta seˈmana/"
+        ],
+        [
+          "Lo siento, el miércoles a las nueve me viene mal por el trabajo; ¿tiene hueco por la tarde?",
+          "Вибачте, середа о дев’ятій мені не підходить через роботу; чи є віконце після обіду?",
+          "",
+          "/lo ˈsjento el ˈmjeɾkoles a las ˈnweβe me ˈβjene ˈmal poɾ el tɾaˈβaxo ˈtjene ˈweko poɾ la ˈtaɾðe/"
+        ],
+        [
+          "¿Podría anular mi cita del martes y pedir otra para el lunes que viene?",
+          "Чи міг(могла) б я скасувати запис на вівторок і записатися на наступний понеділок?",
+          "",
+          "/poˈðɾia anuˈlaɾ mi ˈθita ðel ˈmaɾtes i peˈðiɾ ˈotɾa ˈpaɾa el ˈlunes ke ˈβjene/"
+        ],
+        [
+          "Si vosotros ya tenéis tarjeta sanitaria, podéis pedir cita directamente desde la aplicación.",
+          "Якщо у вас уже є медична картка, ви можете записатися прямо через застосунок.",
+          "",
+          "/si βoˈsotɾos ˈʝa teˈnejs taɾˈxeta saniˈtaɾja poˈðejs peˈðiɾ ˈθita ðiɾektaˈmente ˈdezðe la aplikaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«Quería» — це НЕ минулий час у проханнях!",
+        "body": "Хоча <code>quería</code> граматично є формою <em>Imperfecto</em>, в Іспанії це найуживаніша <strong>ввічлива форма теперішнього прохання</strong> («Я хотів/ла б…»). У реєстратурі, аптеці й банку <code>Quería pedir cita</code> звучить набагато приязніше, ніж пряме <code>Quiero pedir cita</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Більбао: як записатися до сімейного лікаря в іспанському centro de salud.",
+        "altText": "Ілюстрація до уроку про запис на прийом у поліклініці Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як влаштований «centro de salud» в Іспанії: первинна ланка та запис",
+      "notes": [
+        "Державна медицина Іспанії починається з районної поліклініки — <code><strong>el centro de salud</strong></code> (у Країні Басків, як-от у Більбао, це система <em>Osakidetza</em>). Кожному мешканцю, який має <code><strong>la tarjeta sanitaria</strong></code>, призначають постійного сімейного лікаря — <code><strong>el médico / la médica de cabecera</strong></code> (або <code>médico de familia</code>).",
+        "До вузького спеціаліста (<code>el especialista</code>: дерматолог, кардіолог, травматолог) у державній системі зазвичай направляє саме сімейний лікар за допомогою направлення — <code><strong>el volante</strong></code>.",
+        "Записатися (<code>pedir cita previa</code>) можна трьома способами: через регіональний мобільний застосунок, телефоном або особисто на стійці реєстрації (<code>el mostrador de admisión</code>). На прийомі ви чекаєте в <code>la sala de espera</code>, поки на екрані чи з кабінету (<code>la consulta</code>) назвуть ваш номер або ім’я."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Термін іспанської медицини",
+            "Що це означає в реальному житті (UK)"
+          ],
+          "rows": [
+            [
+              "el centro de salud",
+              "районна державна поліклініка (первинна медична допомога)"
+            ],
+            [
+              "el médico / la médica de cabecera",
+              "ваш сімейний лікар (терапевт), до якого ви звертаєтеся першим"
+            ],
+            [
+              "la tarjeta sanitaria (TSI)",
+              "індивідуальна медична картка (потрібна для прийому та електронних рецептів)"
+            ],
+            [
+              "la consulta · la sala de espera",
+              "кабінет лікаря / сам прийом · зал очікування"
+            ],
+            [
+              "el volante · el especialista",
+              "направлення · вузький спеціаліст"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero tengo que ir al médico de cabecera para que me dé un volante para el especialista.",
+          "Спочатку мені треба піти до сімейного лікаря, щоб він дав мені направлення до спеціаліста.",
+          "",
+          "/pɾiˈmeɾo ˈteŋɡo ke ˈiɾ al ˈmeðiko ðe kaβeˈθeɾa ˈpaɾa ke me ˈðe um boˈlante ˈpaɾa el espeθjaˈlista/"
+        ],
+        [
+          "¿Me puede decir su número de tarjeta sanitaria o su fecha de nacimiento?",
+          "Чи не могли б Ви назвати номер своєї медичної картки або дату народження?",
+          "",
+          "/me ˈpweðe ðeˈθiɾ su ˈnumeɾo ðe taɾˈxeta saniˈtaɾja o su ˈfetʃa ðe naθiˈmjento/"
+        ],
+        [
+          "Espere un momento en la sala de espera, la consulta es la número cuatro.",
+          "Зачекайте хвилинку в залі очікування, кабінет номер чотири.",
+          "",
+          "/esˈpeɾe um moˈmento en la ˈsala ðe esˈpeɾa la konˈsulta ˈes la ˈnumeɾo ˈkwatɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Консультація телефоном чи очно: «presencial» vs «telefónica»",
+        "body": "В іспанських <code>centros de salud</code> під час запису вас часто запитають: <code>¿Quiere cita presencial o telefónica?</code> («Хочете очний прийом чи телефонну консультацію?»). Для продовження рецепта (<code>renovar una receta</code>) або результатів аналізів (<code>resultados de análisis</code>) зазвичай вистачає телефонного дзвінка!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для запису в поліклініці Іспанії",
+      "notes": [
+        "14 базових слів і фраз для впевненого запису, перенесення та скасування візиту в <code>centro de salud</code>.",
+        "Звертайте увагу на <code>/θ/</code> у <code>cita, cabecera, centro</code> та <code>/x/</code> у <code>tarjeta</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el centro de salud",
+              "районна поліклініка",
+              "ім. ч. р.",
+              "/el ˈθentɾo ðe saˈluð/",
+              "Mi centro de salud está a cinco minutos a pie."
+            ],
+            [
+              "pedir cita previa",
+              "записатися на прийом заздалегідь",
+              "дієсл. вираз",
+              "/peˈðiɾ ˈθita ˈpɾeβja/",
+              "Quiero pedir cita previa para esta tarde."
+            ],
+            [
+              "el médico / la médica de cabecera",
+              "сімейний лікар / сімейна лікарка",
+              "ім. ч. / ж. р.",
+              "/el ˈmeðiko ðe kaβeˈθeɾa/",
+              "Mi médica de cabecera es muy amable."
+            ],
+            [
+              "la tarjeta sanitaria",
+              "медична картка (державна)",
+              "ім. ж. р.",
+              "/la taɾˈxeta saniˈtaɾja/",
+              "Siempre llevo la tarjeta sanitaria en la cartera."
+            ],
+            [
+              "el hueco",
+              "вільне віконце (у розкладі)",
+              "ім. ч. р.",
+              "/el ˈweko/",
+              "¿Tiene algún hueco mañana por la mañana?"
+            ],
+            [
+              "venir bien / mal",
+              "підходити / не підходити (за часом)",
+              "дієсл. вираз",
+              "/beˈniɾ ˈβjen/",
+              "El jueves a las once me viene genial."
+            ],
+            [
+              "cambiar la cita",
+              "перенести запис",
+              "дієсл. вираз",
+              "/kamˈbjaɾ la ˈθita/",
+              "Llamo porque necesito cambiar la cita."
+            ],
+            [
+              "anular / cancelar la cita",
+              "скасувати запис",
+              "дієсл. вираз",
+              "/anuˈlaɾ la ˈθita/",
+              "Si no puedes ir, anula la cita cuanto antes."
+            ],
+            [
+              "la consulta",
+              "кабінет лікаря; прийом / консультація",
+              "ім. ж. р.",
+              "/la konˈsulta/",
+              "La consulta de enfermería está en la planta baja."
+            ],
+            [
+              "la sala de espera",
+              "зал очікування",
+              "ім. ж. р.",
+              "/la ˈsala ðe esˈpeɾa/",
+              "Hay poca gente hoy en la sala de espera."
+            ],
+            [
+              "el especialista",
+              "вузький спеціаліст",
+              "ім. ч. / ж. р.",
+              "/el espeθjaˈlista/",
+              "Tengo cita con el especialista el mes que viene."
+            ],
+            [
+              "presencial / telefónica",
+              "очний / телефонний (прийом)",
+              "прикм.",
+              "/pɾesenˈθjal/",
+              "Prefiero una consulta presencial, por favor."
+            ],
+            [
+              "los análisis de sangre",
+              "аналізи крові",
+              "ім. ч. р. мн.",
+              "/los aˈnalisis ðe ˈsaŋɡɾe/",
+              "Tengo que hacerme unos análisis de sangre en ayunas."
+            ],
+            [
+              "renovar la receta",
+              "продовжити рецепт",
+              "дієсл. вираз",
+              "/renoˈβaɾ la reˈθeta/",
+              "Solo necesito renovar la receta de la alergia."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Коли дзвоните по телефону: «¿Dígame?» та «¿Me lo repite?»",
+        "body": "В Іспанії на дзвінок відповідають <code>¿Dígame?</code> («Слухаю Вас»). Якщо співробітник реєстратури говорить занадто швидко, спокійно попросіть: <code>Perdone, ¿me puede repetir el día y la hora más despacio?</code> («Вибачте, чи не могли б Ви повторити день і час повільніше?»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Телефонний дзвінок у centro de salud у Більбао — переносимо запис",
+      "notes": [
+        "Андрій телефонує до свого <code>centro de salud</code> у Більбао, щоб перенести прийом у сімейної лікарки через робочу зустріч."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Centro de salud de Indautxu, buenos días. ¿Dígame?",
+          "translation": "Поліклініка Індаучу, доброго ранку. Слухаю Вас.",
+          "note": "Типове ділове вітання в іспанських установах (<code>¿Dígame?</code>)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Buenos días. Mire, tenía cita previa con la doctora Etxebarria mañana martes a las diez, pero quería cambiar la cita porque tengo una reunión.",
+          "translation": "Доброго ранку. Дивіться, у мене був запис до лікарки Ечебаррії завтра, у вівторок, о десятій, але я хотів би перенести прийом, бо в мене зустріч.",
+          "note": "<code>Tener cita previa</code> + ввічливе <code>quería cambiar la cita</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sin problema. ¿Me da su nombre completo y su número de tarjeta sanitaria o fecha de nacimiento?",
+          "translation": "Без проблем. Назвете Ваше повне ім’я та номер медичної картки або дату народження?",
+          "note": "Стандартна перевірка особи телефоном."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Sí, soy Andriy Kovalenko y nací el catorce de marzo de mil novecientos noventa y tres.",
+          "translation": "Так, я Андрій Коваленко, народився 14 березня 1993 року.",
+          "note": "Дата народження — найшвидший спосіб знайти картку пацієнта в системі."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Vale, ya le veo aquí. Anulo la cita del martes. ¿La necesita presencial o telefónica?",
+          "translation": "Добре, я вже бачу Вас тут. Скасовую запис на вівторок. Вам потрібен очний прийом чи телефонна консультація?",
+          "note": "<code>Anulo la cita</code> + вибір <code>presencial o telefónica</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Presencial, por favor, porque me duele la espalda desde hace unos días. ¿Tiene algún hueco el jueves por la tarde?",
+          "translation": "Очний, будь ласка, бо в мене вже кілька днів болить спина. Чи є якесь віконце в четвер після обіду?",
+          "note": "<code>¿Tiene algún hueco…?</code> — ідеальна фраза для пошуку вільного слота."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "A ver… el jueves por la tarde está completo, pero tengo un hueco el viernes a las cinco y media. ¿Le viene bien?",
+          "translation": "Подивимось… четвер після обіду повністю зайнятий, але є віконце в п’ятницю о пів на шосту. Вам підходить?",
+          "note": "<code>Está completo</code> («все зайнято») + <code>¿Le viene bien?</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "El viernes a las cinco y media me viene perfecto. Muchísimas gracias por su ayuda, hasta el viernes.",
+          "translation": "П’ятниця о пів на шосту мені чудово підходить. Щиро дякую за допомогу, до п’ятниці.",
+          "note": "<code>Me viene perfecto</code> — жива й природна відповідь."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Більбао та двомовні вивіски в системі Osakidetza",
+        "body": "У Більбао та Країні Басків на табличках у <code>centro de salud</code> ви побачите написи одразу двома мовами — іспанською та баскською (наприклад, <code>Osasun Zentroa / Centro de Salud</code>). Усе медичне обслуговування повністю доступне іспанською, а електронний рецепт автоматично записується просто на вашу <code>tarjeta sanitaria</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el centro de salud",
+      "pedir cita previa",
+      "el médico de cabecera",
+      "la tarjeta sanitaria",
+      "el hueco",
+      "venir bien",
+      "cambiar la cita",
+      "anular la cita",
+      "la consulta",
+      "la sala de espera",
+      "el especialista",
+      "presencial"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ pedir cita previa con mi médico de cabecera. (querer — ввічлива форма)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "Використайте ввічливу форму <em>Imperfecto</em> дієслова <code>querer</code> для <code>yo</code> (із тильдою!).",
+        "explanation": "<code>Quería pedir cita previa</code> — найувічливіший і найприродніший початок розмови."
+      },
+      {
+        "prompt": "El martes por la mañana me ___ mal, pero el miércoles me viene genial. (venir)",
+        "solution": "viene",
+        "accepted": [
+          "viene"
+        ],
+        "hint": "Дієслово <code>venir</code> у 3-й особі однини (узгоджується з <code>el martes</code>).",
+        "explanation": "<code>Me viene mal / bien</code> («мені не підходить / підходить»)."
+      },
+      {
+        "prompt": "Perdone, ¿tiene algún ___ para esta semana por la tarde? (вільне віконце)",
+        "solution": "hueco",
+        "accepted": [
+          "hueco"
+        ],
+        "hint": "Іменник чоловічого роду, який означає «вільне місце / віконце в розкладі» (починається на німу <code>h</code>).",
+        "explanation": "<code>¿Tiene algún hueco?</code> — типова фраза в Іспанії."
+      },
+      {
+        "prompt": "No olvides llevar tu tarjeta ___ cuando vayas al centro de salud. (медична)",
+        "solution": "sanitaria",
+        "accepted": [
+          "sanitaria"
+        ],
+        "hint": "Прикметник жіночого роду в назві державної медичної картки Іспанії.",
+        "explanation": "<code>La tarjeta sanitaria</code> — медична картка."
+      },
+      {
+        "prompt": "Si al final no puedes ir al médico, llama para ___ la cita cuanto antes. (скасувати)",
+        "solution": "anular",
+        "accepted": [
+          "anular",
+          "cancelar"
+        ],
+        "hint": "Дієслово на <code>-ar</code> зі значенням «скасувати» (починається на <code>a</code>).",
+        "explanation": "<code>Anular la cita</code> (або <code>cancelar la cita</code>) — скасувати запис."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хотів(ла) б записатися на прийом до сімейного лікаря.",
+        "solution": "Quería pedir cita previa con el médico de cabecera.",
+        "accepted": [
+          "Quería pedir cita previa con el médico de cabecera.",
+          "Quería pedir cita con el médico de cabecera.",
+          "Quería pedir cita previa con mi médico de cabecera.",
+          "Quería pedir cita previa con la médica de cabecera."
+        ],
+        "hint": "<code>Quería pedir cita previa con</code> + <code>el médico de cabecera</code>.",
+        "explanation": "Ввічливе <code>quería</code> + ключова лексика іспанського <code>centro de salud</code>."
+      },
+      {
+        "prompt": "Чи є у Вас вільне віконце в четвер після обіду?",
+        "solution": "¿Tiene algún hueco el jueves por la tarde?",
+        "accepted": [
+          "¿Tiene algún hueco el jueves por la tarde?",
+          "¿Tiene hueco el jueves por la tarde?",
+          "¿Tienes algún hueco el jueves por la tarde?"
+        ],
+        "hint": "<code>¿Tiene algún hueco</code> + <code>el jueves por la tarde</code>?",
+        "explanation": "Дні тижня в Іспанії вживаються з артиклем <code>el</code> (<code>el jueves</code> — у четвер)."
+      },
+      {
+        "prompt": "Вівторок мені не підходить, мені зручніше в п’ятницю вранці.",
+        "solution": "El martes me viene mal, me viene mejor el viernes por la mañana.",
+        "accepted": [
+          "El martes me viene mal, me viene mejor el viernes por la mañana.",
+          "El martes me viene mal; el viernes por la mañana me viene mejor.",
+          "El martes me viene mal, prefiero el viernes por la mañana."
+        ],
+        "hint": "<code>Me viene mal</code> + <code>me viene mejor</code>.",
+        "explanation": "Конструкція <code>venir bien / mal / mejor</code> — стандарт для узгодження зустрічей."
+      },
+      {
+        "prompt": "Я телефоную, щоб перенести свій запис на наступний тиждень.",
+        "solution": "Llamo para cambiar mi cita para la semana que viene.",
+        "accepted": [
+          "Llamo para cambiar mi cita para la semana que viene.",
+          "Llamo para cambiar la cita para la semana que viene.",
+          "Llamo para cambiar mi cita a la semana que viene.",
+          "Llamo para cambiar mi cita para la próxima semana."
+        ],
+        "hint": "<code>Llamo para cambiar mi cita</code> + <code>para la semana que viene</code>.",
+        "explanation": "<code>Llamo para + infinitivo</code> — чіткий і ввічливий початок телефонного дзвінка."
+      },
+      {
+        "prompt": "Я віддаю перевагу очному прийому, будь ласка.",
+        "solution": "Prefiero una cita presencial, por favor.",
+        "accepted": [
+          "Prefiero una cita presencial, por favor.",
+          "Prefiero una consulta presencial, por favor.",
+          "Prefiero cita presencial, por favor."
+        ],
+        "hint": "<code>Prefiero una cita / consulta presencial, por favor.</code>",
+        "explanation": "Корисна відповідь на стандартне запитання <code>¿Presencial o telefónica?</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Запис і перенесення візиту",
+      "items": [
+        {
+          "term": "Quería pedir cita previa con…",
+          "meaning": "Я хотів(ла) б записатися на прийом до…"
+        },
+        {
+          "term": "¿Tiene algún hueco el… / para esta semana?",
+          "meaning": "Чи є у Вас вільне віконце у… / на цей тиждень?"
+        },
+        {
+          "term": "¿Le viene bien…? · Me viene mal / mejor / perfecto",
+          "meaning": "Вам підходить…? · Мені не підходить / зручніше / чудово"
+        },
+        {
+          "term": "cambiar la cita · anular la cita",
+          "meaning": "перенести запис · скасувати запис"
+        },
+        {
+          "term": "cita presencial vs cita telefónica",
+          "meaning": "очний прийом vs телефонна консультація"
+        }
+      ]
+    },
+    {
+      "title": "У поліклініці Іспанії (Centro de salud)",
+      "items": [
+        {
+          "term": "el centro de salud · la consulta · la sala de espera",
+          "meaning": "поліклініка · кабінет/прийом · зал очікування"
+        },
+        {
+          "term": "el médico / la médica de cabecera · el especialista",
+          "meaning": "сімейний лікар · вузький спеціаліст"
+        },
+        {
+          "term": "la tarjeta sanitaria · el volante",
+          "meaning": "медична картка · направлення до спеціаліста"
+        },
+        {
+          "term": "renovar la receta · los análisis de sangre",
+          "meaning": "продовжити рецепт · аналізи крові"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка фраза звучить найбільш ввічливо на початку дзвінка до реєстратури в Іспанії?",
+      "options": [
+        "Quiero una cita ahora.",
+        "Dame cita mañana.",
+        "Buenos días, quería pedir cita previa con mi médico de cabecera.",
+        "Necesito médico ya."
+      ],
+      "answer": 2,
+      "why": "Ввічлива форма <code>Quería pedir cita previa…</code> — золотий стандарт спілкування в Іспанії."
+    },
+    {
+      "prompt": "Що означає запитання співробітника поліклініки «¿Le viene bien el jueves a las diez?»?",
+      "options": [
+        "Ви добре почуваєтеся в четвер?",
+        "Чи підходить Вам четвер о десятій?",
+        "Ви прийдете з кимось у четвер?",
+        "Ваш лікар приїжджає в четвер?"
+      ],
+      "answer": 1,
+      "why": "<code>Venir bien</code> у розкладі означає «підходити / бути зручним за часом»."
+    },
+    {
+      "prompt": "Хто такий «el médico de cabecera» в іспанській системі охорони здоров’я?",
+      "options": [
+        "Хірург швидкої допомоги.",
+        "Головний фармацевт аптеки.",
+        "Ваш сімейний лікар (терапевт первинної ланки).",
+        "Лікар-стоматолог."
+      ],
+      "answer": 2,
+      "why": "<code>Médico de cabecera</code> (або <code>médico de familia</code>) — ваш постійний сімейний лікар у <code>centro de salud</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Perdone, ¿tiene algún ___ para el viernes por la mañana?»",
+      "options": [
+        "jarabe",
+        "hueco",
+        "volante",
+        "prospecto"
+      ],
+      "answer": 1,
+      "why": "<code>Hueco</code> у значенні розкладу — «вільне віконце / слот»."
+    },
+    {
+      "prompt": "Навіщо пацієнту в Іспанії потрібен «un volante»?",
+      "options": [
+        "Щоб купити парацетамол без рецепта.",
+        "Щоб отримати направлення від сімейного лікаря до вузького спеціаліста.",
+        "Щоб скасувати запис по телефону.",
+        "Щоб увійти до залу очікування."
+      ],
+      "answer": 1,
+      "why": "<code>El volante</code> — направлення до спеціаліста або на діагностичні обстеження."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Більбао: Дзвінок для перенесення прийому в centro de salud",
+    "prompt": "<p>У вас запланований прийом у сімейного лікаря на середу вранці, але ви не можете прийти. Напишіть короткий телефонний діалог (6–8 реплік) із реєстратурою <code>centro de salud</code>:</p><ol><li>Ввічливо поясніть, що хочете <strong>перенести запис</strong> (<code>quería cambiar mi cita</code>) і назвіть причину.</li><li>Попросіть <strong>очний прийом</strong> (<code>cita presencial</code>) і запитайте про вільне віконце (<code>¿Tiene algún hueco…?</code>).</li><li>Відхиліть перший запропонований час через <code>me viene mal</code> і домовтеся про інший слот через <code>me viene bien / perfecto</code>.</li><li>Подякуйте й попрощайтеся.</li></ol>",
+    "criteria": [
+      "Правильно використано ввічливі формули (Quería…, ¿Podría…, ¿Tiene algún hueco…?).",
+      "Коректно вжито конструкцію venir bien / mal / mejor для узгодження дати й часу.",
+      "Природно використано лексику іспанської поліклініки (centro de salud, médico de cabecera, tarjeta sanitaria, cita previa, presencial).",
+      "Діалог логічний, ввічливий і відповідає рівню CEFR A2."
+    ]
+  }
+}

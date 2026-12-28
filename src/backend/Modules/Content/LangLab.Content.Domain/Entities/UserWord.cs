@@ -32,7 +32,10 @@ public sealed class UserWord : Entity<Guid>, ILanguageScoped
     public DateTimeOffset CreatedAtUtc { get; private set; }
     public DateTimeOffset UpdatedAtUtc { get; private set; }
 
+    private readonly List<VocabularyDeckItem> _deckLinks = [];
+
     public UserWordReviewState? ReviewState { get; private set; }
+    public IReadOnlyCollection<VocabularyDeckItem> DeckLinks => _deckLinks;
 
     public UserWordReviewState EnsureReviewState(DateTimeOffset nowUtc) =>
         ReviewState ??= UserWordReviewState.CreateInitial(Id, nowUtc);

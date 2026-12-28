@@ -41,7 +41,11 @@ export class OidcCallbackPage implements OnInit {
     }
 
     const rawReturn = this.route.snapshot.queryParamMap.get('returnUrl');
-    const defaultDest = this.sessionStore.user()?.onboardingCompleted ? '/app' : '/app/onboarding';
+    const defaultDest = this.sessionStore.isStaff()
+      ? '/admin'
+      : this.sessionStore.user()?.onboardingCompleted
+        ? '/app'
+        : '/app/onboarding';
     const dest = sanitizeLocalReturnUrl(rawReturn, defaultDest);
     await this.router.navigateByUrl(dest);
   }

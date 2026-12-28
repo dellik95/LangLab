@@ -1,0 +1,675 @@
+{
+  "place": "Jerez de la Frontera, España",
+  "heroImage": "/images/cities/jerez.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 65,
+  "objectives": [
+    "Поєднувати обидва займенники додатка в одному реченні у суворому порядку <strong>OI + OD</strong> («люди перед речами»: <code>me lo, te la, nos los, os las</code>).",
+    "Автоматично застосовувати золоте фонетичне правило іспанської мови: <code>le / les + lo / la / los / las → se lo / se la / se los / se las</code> (ніколи <code>*le lo</code> чи <code>*les la</code>!).",
+    "Уточнювати значення багатозначного <code>se</code> у разі потреби (<code>a él, a ella, a usted, a ellos</code>) та правильно ставити пару займенників з інфінітивом, герундієм і <code>Pretérito Perfecto</code>.",
+    "Вільно розставляти тильди при злитті двох займенників із дієсловом (<code>decírtelo</code>, <code>dárselo</code>, <code>escribiéndosela</code>) у живих діалогах про Херес."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Подвійні займенники (OI + OD) та золоте правило «le / les → se»",
+      "notes": [
+        "Коли в реченні замінюються займенниками <strong>одразу обидва додатки</strong> — і «кому» (OI), і «що» (OD) — в іспанській діє залізний порядок: <mark>завжди OI + OD («людина перед річчю»)</mark>: <code>¿Me prestas el bolígrafo? — Sí, <strong>te lo</strong> presto</code> (тобі + його).",
+        "А тепер головне золоте правило рівня A2! Іспанська мова не терпить, коли два слова на <code>l-</code> стоять поруч (<code>*le lo, *les la, *le los, *les las</code>). Тому щойно <code>le</code> або <code>les</code> зустрічається з <code>lo, la, los, las</code>, непрямий додаток миттєво перетворюється на <mark><code>se</code></mark>: <code>¿Le diste el libro a Juan? — Sí, <strong>se lo</strong> di ayer</code>!",
+        "Зверніть увагу: <code>se</code> тут — це <strong>НЕ</strong> зворотне дієслово! Це просто «маскування» для <code>le</code> або <code>les</code>, щоб речення звучало плавно й красиво. Другий займенник (<code>lo, la, los, las</code>) усе так само узгоджується з родом і числом речі!",
+        "Обидва займенники — це <mark>нерозлучна пара</mark>: їх ніколи не можна розділяти іншими словами, а <code>no</code> завжди стоїть перед усією парою (<code>No te lo dije</code>, <code>Todavía no se las he enviado</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Непрямий (OI: кому?)",
+            "Прямий (OD: що?)",
+            "Комбінація (OI + OD)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "me",
+              "lo / la / los / las",
+              "me lo, me la, me los, me las",
+              "¿Me lo repites, por favor?",
+              "Повтори мені це, будь ласка?"
+            ],
+            [
+              "te",
+              "lo / la / los / las",
+              "te lo, te la, te los, te las",
+              "Te la devuelvo mañana.",
+              "Я поверну тобі її завтра."
+            ],
+            [
+              "le → se (!)",
+              "lo / la / los / las",
+              "se lo, se la, se los, se las",
+              "¿El libro a Juan? Se lo di ayer.",
+              "Книгу Хуану? Я дав(ла) її йому вчора."
+            ],
+            [
+              "nos",
+              "lo / la / los / las",
+              "nos lo, nos la, nos los, nos las",
+              "El guía nos los explicó muy bien.",
+              "Гід дуже добре нам їх пояснив."
+            ],
+            [
+              "os (vosotros)",
+              "lo / la / los / las",
+              "os lo, os la, os los, os las",
+              "Chicos, os lo prometo.",
+              "Друзі, я вам це обіцяю."
+            ],
+            [
+              "les → se (!)",
+              "lo / la / los / las",
+              "se lo, se la, se los, se las",
+              "¿Las fotos a tus padres? Se las envié.",
+              "Фото батькам? Я їх їм надіслав(ла)."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Le diste el libro a Juan? — Sí, se lo di ayer por la tarde.",
+          "Ти віддав(ла) книгу Хуану? — Так, я віддав(ла) її йому вчора ввечері.",
+          "",
+          "/le ˈðiste el ˈliβɾo a ˈxwan ˈsi se lo ˈði aˈʝeɾ poɾ la ˈtaɾðe/"
+        ],
+        [
+          "¿Me dejas tus gafas de sol? — Claro, te las dejo un rato.",
+          "Позичиш мені свої сонцезахисні окуляри? — Звісно, позичу їх тобі ненадовго.",
+          "",
+          "/me ˈðexas tus ˈɣafas ðe ˈsol ˈklaɾo te las ˈðexo un ˈrato/"
+        ],
+        [
+          "Les compré unas botellas de vino de Jerez y se las llevé a casa.",
+          "Я купив(ла) їм кілька пляшок хересу і приніс(ла) їх їм додому.",
+          "",
+          "/les komˈpɾe ˈunas βoˈteʎas ðe ˈβino ðe xeˈɾeθ i se las ʎeˈβe a ˈkasa/"
+        ],
+        [
+          "Chicos, ¿la entrada al tablao? Os la reservé esta mañana.",
+          "Друзі, квиток у таблао? Я забронював(ла) його для вас сьогодні вранці.",
+          "",
+          "/ˈtʃikos la enˈtɾaða al taˈβlao os la reseɾˈβe ˈesta maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Забудьте про «*le lo» назавжди!",
+        "body": "В іспанській <mark>НІКОЛИ</mark> не буває <code>*le lo</code>, <code>*le la</code>, <code>*les los</code> чи <code>*les las</code>. Як тільки мозок хоче поставити два займенники на <code>l-</code> підряд, перше слово автоматично стає <code>se</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Розмова в Хересі: подвійні займенники me lo, te la та золоте правило se lo.",
+        "altText": "Живий діалог у кафе для практики подвійних займенників"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Уточнення «se», позиції з інфінітивом/герундієм і правило тильди",
+      "notes": [
+        "Оскільки <code>se</code> може замінювати одразу п’ять різних отримувачів (<code>a él, a ella, a usted, a ellos, a ellas, a ustedes</code>), іспанці легко знімають двозначність, додаючи коротке уточнення в кінці речення: <code>Se lo di <strong>a ella</strong></code> (їй), <code>Se lo envié <strong>a ustedes</strong></code> (Вам), <code>Se las regalé <strong>a mis primos</strong></code> (двоюрідним братам).",
+        "Як і з одним займенником, перед <strong>відмінюваним дієсловом</strong> та у <code>Pretérito Perfecto</code> пара завжди стоїть окремо попереду: <code>Te lo digo</code>, <code>Ya se lo hemos contado</code>.",
+        "З <strong>інфінітивом</strong> і <strong>герундієм</strong> працюють обидві позиції — обидва займенники переїжджають <mark>ТІЛЬКИ РАЗОМ</mark>: <code>Te lo voy a decir</code> = <code>Voy a decírtelo</code>; <code>Se lo estoy escribiendo</code> = <code>Estoy escribiéndoselo</code>. Ніколи не розривайте пару (не можна <code>*Te voy a decirlo</code>!).",
+        "<strong>Обов’язкова тильда при злитті двох займенників!</strong> Щойно ви приєднуєте <strong>ДВА</strong> займенники в кінець інфінітива чи герундія, наголос від’їжджає на третій або четвертий склад із кінця, тому <mark>ЗАВЖДИ</mark> ставимо тильду на первинному наголошеному складі: <code>decir → decírtelo</code>, <code>dar → dárselo</code>, <code>prestar → prestármelo</code>, <code>escribiendo → escribiéndosela</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Перед дієсловом",
+            "Злито в кінці (з тильдою!)",
+            "Помилка, якої уникаємо"
+          ],
+          "rows": [
+            [
+              "Одне дієслово",
+              "Se lo di a él.",
+              "— (неможливо)",
+              "*Le lo di."
+            ],
+            [
+              "Pretérito Perfecto",
+              "Ya te lo he dicho.",
+              "— (неможливо)",
+              "*Ya he te lo dicho."
+            ],
+            [
+              "Дієслово + інфінітив",
+              "Te lo voy a decir.",
+              "Voy a decírtelo.",
+              "*Te voy a decirlo. / *decirtelo"
+            ],
+            [
+              "Poder + інфінітив",
+              "¿Me lo puedes prestar?",
+              "¿Puedes prestármelo?",
+              "*¿Me puedes prestarlo?"
+            ],
+            [
+              "Estar + герундій",
+              "Se la estoy enviando.",
+              "Estoy enviándosela.",
+              "*Estoy enviandosela."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A quién le regalaste las flores, a Ana o a su madre? — Se las regalé a ella, a Ana.",
+          "Кому ти подарував(ла) квіти — Ані чи її мамі? — Я подарував(ла) їх їй, Ані.",
+          "",
+          "/a ˈkjen le reɣaˈlaste las ˈfloɾes a ˈana o a su ˈmaðɾe se las reɣaˈle a ˈeʎa a ˈana/"
+        ],
+        [
+          "No entiendo este mapa de Jerez; ¿puedes explicármelo un segundo?",
+          "Я не розумію цю карту Хереса; можеш пояснити її мені на секунду?",
+          "",
+          "/no enˈtjendo ˈeste ˈmapa ðe xeˈɾeθ ˈpweðes ekspliˈkaɾmelo un seˈɣundo/"
+        ],
+        [
+          "El correo ya casi está listo: estoy escribiéndoselo al director ahora mismo.",
+          "Лист уже майже готовий: я пишу його директорові просто зараз.",
+          "",
+          "/el koˈreo ˈʝa ˈkasi esˈta ˈlisto esˈtoj eskɾiˈβjendoselo al diɾekˈtoɾ aˈoɾa ˈmizmo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Лайфхак для швидкої мови",
+        "body": "Якщо під час розмови ви не хочете думати про наголоси у довгих злитих формах (<code>explicándoselo</code>), просто ставте пару <strong>перед</strong> дієсловом: <code>Se lo estoy explicando</code>, <code>Te lo voy a decir</code>. Це 100% природно й значно легше вимовляється!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 дієслів для подвійних займенників і слів Хереса",
+      "notes": [
+        "Усі дієслова в таблиці легко приймають одночасно і отримувача (OI), і предмет (OD): <code>dárselo</code>, <code>explicármelo</code>, <code>recomendárnoslo</code>.",
+        "Зверніть увагу на характерний іспанський звук <code>/x/</code> у назві міста <code>Jerez</code> (<code>/xeˈɾeθ/</code>) і кінцеве <code>/θ/</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "dar",
+              "давати",
+              "дієсл.",
+              "/ˈdaɾ/",
+              "¿La llave? Se la di a recepción."
+            ],
+            [
+              "enseñar",
+              "показувати; навчати",
+              "дієсл.",
+              "/enseˈɲaɾ/",
+              "Ven, voy a enseñártelo ahora."
+            ],
+            [
+              "explicar",
+              "пояснювати",
+              "дієсл.",
+              "/ekspliˈkaɾ/",
+              "Nos lo explicó con mucha paciencia."
+            ],
+            [
+              "pedir (e → i)",
+              "просити; замовляти",
+              "дієсл.",
+              "/peˈðiɾ/",
+              "¿La cuenta? Se la pido al camarero."
+            ],
+            [
+              "recomendar (e → ie)",
+              "рекомендувати, радити",
+              "дієсл.",
+              "/rekomenˈdaɾ/",
+              "Este vino os lo recomiendo mucho."
+            ],
+            [
+              "mandar",
+              "надсилати, відправляти",
+              "дієсл.",
+              "/manˈdaɾ/",
+              "Te lo mando por WhatsApp luego."
+            ],
+            [
+              "traer",
+              "приносити",
+              "дієсл.",
+              "/tɾaˈeɾ/",
+              "El camarero nos las trajo frías."
+            ],
+            [
+              "prometer",
+              "обіцяти",
+              "дієсл.",
+              "/pɾomeˈteɾ/",
+              "Te lo prometo, mañana te llamo."
+            ],
+            [
+              "dejar",
+              "позичати (розмов. в Іспанії); залишати",
+              "дієсл.",
+              "/deˈxaɾ/",
+              "¿Me dejas tu boli? — Sí, te lo dejo."
+            ],
+            [
+              "guardar",
+              "приберегти, сховати (для когось)",
+              "дієсл.",
+              "/ɡwaɾˈðaɾ/",
+              "Guárdame un sitio → Te lo guardo."
+            ],
+            [
+              "la bodega",
+              "виноробня, винний погріб",
+              "ім. ж. р.",
+              "/boˈðeɣa/",
+              "Visitamos una bodega histórica en Jerez."
+            ],
+            [
+              "el vino de Jerez",
+              "херес (знамениті вина Хереса)",
+              "ім. ч. р.",
+              "/ˈβino ðe xeˈɾeθ/",
+              "El vino de Jerez se sirve bien frío."
+            ],
+            [
+              "el tablao flamenco",
+              "таблао (зала для виступів фламенко)",
+              "ім. ч. р.",
+              "/taˈβlao flaˈmeŋko/",
+              "Las entradas del tablao se las di a Ana."
+            ],
+            [
+              "la reserva",
+              "бронювання",
+              "ім. ж. р.",
+              "/reˈseɾβa/",
+              "¿La reserva? Ya se la confirmé al hotel."
+            ],
+            [
+              "el folleto",
+              "буклет, брошура",
+              "ім. ч. р.",
+              "/foˈʎeto/",
+              "El guía nos lo entregó en la entrada."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське «¿Me dejas…?» замість «¿Me prestas…?»",
+        "body": "У повсякденній мові в Іспанії дієслово <code>dejar</code> дуже часто замінює <code>prestar</code> («позичити на трохи»): <code>¿Me dejas el cargador? — Sí, ahora te lo dejo</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Екскурсія на виноробню та фламенко в Херес-де-ла-Фронтера",
+      "notes": [
+        "Кармен і Хав’єр готують вечірній маршрут Хересом для своїх друзів із Мадрида. Зверніть увагу на кожну пару подвійних займенників: <code>se las di</code>, <code>te lo voy a enseñar</code>, <code>explicármelo</code>, <code>se lo recomendé a ellos</code>, <code>os lo prometo</code> та <code>enviándotelo</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen",
+          "target": "Javier, ¿ya le diste las entradas del tablao flamenco a Ana?",
+          "translation": "Хав’єре, ти вже віддав Ані квитки в таблао фламенко?",
+          "note": "Питання з повним прямим і непрямим додатком."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, tranquila, se las di esta mañana en la plaza del Arenal. También me pidió el mapa de las bodegas y se lo envié por WhatsApp.",
+          "translation": "Так, не хвилюйся, я віддав їх їй сьогодні вранці на площі Ареналь. Вона також попросила в мене карту виноробень, і я надіслав її їй у WhatsApp.",
+          "note": "Золоте правило двічі поспіль: <code>se las di</code> (<code>las entradas</code>) і <code>se lo envié</code> (<code>el mapa</code>)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Qué rápido eres! Oye, ¿y la reserva de la bodega? ¿Se la confirmaste a la guía?",
+          "translation": "Який ти швидкий! Слухай, а бронювання виноробні? Ти підтвердив його гідці?",
+          "note": "<code>la reserva</code> + <code>a la guía</code> → <code>Se la confirmaste</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, se la confirmé a ella ayer por teléfono. Además, nos guarda una mesa en el patio para probar el vino fino.",
+          "translation": "Так, я підтвердив її саме їй учора телефоном. До того ж вона приберегла для нас столик у дворику, щоб скуштувати сухий херес «фіно».",
+          "note": "Уточнення неоднозначного <code>se</code> через <code>a ella</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Estupendo! Por cierto, todavía no tengo el código QR de la visita. ¿Puedes mandármelo ahora?",
+          "translation": "Чудово! До речі, я ще не маю QR-коду екскурсії. Можеш надіслати його мені зараз?",
+          "note": "Інфінітив із двома займенниками й обов’язковою тильдою: <code>mandármelo</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Claro, mira el móvil: estoy enviándotelo ahora mismo.",
+          "translation": "Звісно, глянь у телефон: я надсилаю його тобі просто зараз.",
+          "note": "Герундій + два займенники з тильдою: <code>estoy enviándotelo</code> (= <code>te lo estoy enviando</code>)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Recibido! Oye, ¿tus primos de Madrid ya saben cómo llegar desde la estación?",
+          "translation": "Отримала! Слухай, а твої двоюрідні брати з Мадрида вже знають, як дістатися від вокзалу?",
+          "note": "Перехід до наступної деталі."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, se lo expliqué a ellos anoche y además voy a recogérselas yo las maletas si llegan cansados.",
+          "translation": "Так, я пояснив їм це вчора ввечері, і до того ж я сам заберу в них валізи, якщо вони приїдуть втомлені.",
+          "note": "Уточнення <code>a ellos</code> + злита форма <code>recogérselas</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Les va a encantar Jerez, te lo prometo. ¡Vamos a pasarlo genial!",
+          "translation": "Їм шалено сподобається Херес, обіцяю тобі. Ми чудово проведемо час!",
+          "note": "Природне <code>te lo prometo</code> («обіцяю тобі це»)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Херес-де-ла-Фронтера: столиця фламенко, вин і коней",
+        "body": "Херес в Андалусії відомий у всьому світі трьома скарбами: витриманими винами <code>Jerez / Sherry</code> (<code>fino, oloroso, Pedro Ximénez</code>), пристрасним фламенко в історичних кварталах Сантьяго й Сан-Мігель та Королівською андалузькою школою верхової їзди."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me lo / me la",
+      "te lo / te las",
+      "se lo / se la",
+      "se los / se las",
+      "nos lo / os la",
+      "a él / a ella / a ellos",
+      "voy a decírtelo",
+      "te lo voy a decir",
+      "estoy enviándotelo",
+      "puedes prestármelo",
+      "la bodega",
+      "te lo prometo"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Me prestas tu chaqueta esta noche? — Claro, ___ presto sin problema.",
+        "solution": "te la",
+        "accepted": [
+          "te la"
+        ],
+        "hint": "Порядок OI + OD: «тобі» (<code>te</code>) + <code>la chaqueta</code> (<code>la</code>).",
+        "explanation": "Непрямий додаток <code>te</code> + прямий додаток жіночого роду <code>la</code> = <code>te la</code>."
+      },
+      {
+        "prompt": "¿Le diste el libro a Juan? — Sí, ___ di ayer por la tarde.",
+        "solution": "se lo",
+        "accepted": [
+          "se lo"
+        ],
+        "hint": "Золоте правило: <code>le + lo</code> перетворюється на…",
+        "explanation": "Перед <code>lo</code> займенник <code>le</code> обов’язково стає <code>se</code>: <code>se lo di</code>."
+      },
+      {
+        "prompt": "¿Les has enviado las fotos a tus padres? — Sí, ya ___ he enviado.",
+        "solution": "se las",
+        "accepted": [
+          "se las"
+        ],
+        "hint": "<code>les + las</code> → правило заміни <code>les → se</code>, перед <code>he enviado</code>!",
+        "explanation": "<code>les</code> + <code>las fotos</code> (<code>las</code>) дає <code>se las</code> перед <code>he enviado</code>."
+      },
+      {
+        "prompt": "Chicos, si queréis la receta del gazpacho, ___ puedo escribir ahora.",
+        "solution": "os la",
+        "accepted": [
+          "os la"
+        ],
+        "hint": "«Вам» (<code>vosotros</code> = <code>os</code>) + <code>la receta</code> (<code>la</code>).",
+        "explanation": "OI <code>os</code> + OD <code>la</code> = <code>os la puedo escribir</code>."
+      },
+      {
+        "prompt": "El camarero nos recomendó este vino de Jerez y ___ trajo enseguida.",
+        "solution": "nos lo",
+        "accepted": [
+          "nos lo"
+        ],
+        "hint": "«Нам» (<code>nos</code>) + <code>este vino</code> (ч. р. одн. = <code>lo</code>).",
+        "explanation": "OI <code>nos</code> + OD <code>lo</code> = <code>nos lo trajo</code>."
+      },
+      {
+        "prompt": "No sé la dirección de la bodega todavía; voy a ___ a Carmen. (preguntar + se + la)",
+        "solution": "preguntársela",
+        "accepted": [
+          "preguntársela"
+        ],
+        "hint": "Приєднайте <code>se + la</code> до інфінітива <code>preguntar</code> і не забудьте обов’язкову тильду на <code>á</code>!",
+        "explanation": "При злитті двох займенників з інфінітивом обов’язкова тильда: <code>preguntar + se + la → preguntársela</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ти віддав(ла) книгу Хуану? — Так, я віддав(ла) її йому вчора.",
+        "solution": "¿Le diste el libro a Juan? — Sí, se lo di ayer.",
+        "accepted": [
+          "¿Le diste el libro a Juan? — Sí, se lo di ayer.",
+          "¿Le diste el libro a Juan? Sí, se lo di ayer."
+        ],
+        "hint": "<code>le + el libro (lo)</code> → золоте правило <code>se lo di</code>!",
+        "explanation": "Зміна <code>le → se</code> перед <code>lo</code> дає <code>Sí, se lo di ayer.</code>"
+      },
+      {
+        "prompt": "Я скажу тобі це завтра.",
+        "solution": "Voy a decírtelo mañana.",
+        "accepted": [
+          "Voy a decírtelo mañana.",
+          "Te lo voy a decir mañana."
+        ],
+        "hint": "Обидві позиції правильні: <code>Voy a decírtelo</code> (з тильдою!) або <code>Te lo voy a decir</code>.",
+        "explanation": "У злитій формі <code>decírtelo</code> обов’язкова тильда на <code>í</code>."
+      },
+      {
+        "prompt": "Можеш позичити мені його (телефон / олівець) на хвилинку?",
+        "solution": "¿Puedes prestármelo un momento?",
+        "accepted": [
+          "¿Puedes prestármelo un momento?",
+          "¿Me lo puedes prestar un momento?"
+        ],
+        "hint": "<code>prestármelo</code> (з тильдою на <code>á</code>!) або <code>¿Me lo puedes prestar?</code>",
+        "explanation": "Обидва займенники тримаються разом: <code>prestármelo</code> або <code>me lo puedes prestar</code>."
+      },
+      {
+        "prompt": "Ми вже надіслали їх (квитки / фото — ж. р.) їм (чоловікам / змішаній групі).",
+        "solution": "Ya se las hemos enviado a ellos.",
+        "accepted": [
+          "Ya se las hemos enviado a ellos.",
+          "Se las hemos enviado a ellos ya."
+        ],
+        "hint": "<code>les + las → se las</code> перед <code>hemos enviado</code> + уточнення <code>a ellos</code>.",
+        "explanation": "Пара <code>se las</code> стоїть перед <code>hemos enviado</code>, а <code>a ellos</code> уточнює адресата."
+      },
+      {
+        "prompt": "Офіціант приніс нам її (воду / пляшку — ж. р.) дуже холодною.",
+        "solution": "El camarero nos la trajo muy fría.",
+        "accepted": [
+          "El camarero nos la trajo muy fría."
+        ],
+        "hint": "OI <code>nos</code> + OD <code>la</code> + <code>Indefinido</code> від <code>traer</code> (<code>trajo</code>).",
+        "explanation": "Порядок OI + OD перед дієсловом: <code>nos la trajo</code>."
+      },
+      {
+        "prompt": "Я пишу це йому/їй просто зараз.",
+        "solution": "Estoy escribiéndoselo ahora mismo.",
+        "accepted": [
+          "Estoy escribiéndoselo ahora mismo.",
+          "Se lo estoy escribiendo ahora mismo."
+        ],
+        "hint": "<code>Estoy escribiéndoselo</code> (з тильдою на <code>é</code>!) або <code>Se lo estoy escribiendo</code>.",
+        "explanation": "Обидві позиції правильні; при злитті з герундієм ставимо тильду в <code>escribiéndoselo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Порядок OI + OD та правило «le/les → se»",
+      "items": [
+        {
+          "term": "OI + OD (люди перед речами!)",
+          "meaning": "me lo · te la · nos los · os las"
+        },
+        {
+          "term": "le / les + lo / la / los / las → se lo / se la / se los / se las",
+          "meaning": "золоте правило: ніколи «*le lo» чи «*les las»!"
+        },
+        {
+          "term": "Уточнення «se»",
+          "meaning": "Se lo di a él / a ella / a usted / a ellos"
+        },
+        {
+          "term": "Заперечення та Perfecto",
+          "meaning": "No te lo dije · Ya se las he enviado (завжди разом попереду!)"
+        },
+        {
+          "term": "Нерозлучна пара",
+          "meaning": "Обидва займенники завжди стоять поруч, ніколи не розділяються"
+        },
+        {
+          "term": "¿Me dejas…? → Te lo dejo",
+          "meaning": "популярне іспанське «позичиш…?»"
+        }
+      ]
+    },
+    {
+      "title": "Інфінітив, герундій і тильда",
+      "items": [
+        {
+          "term": "Te lo voy a decir = Voy a decírtelo",
+          "meaning": "обидві позиції з інфінітивом (тильда при злитті!)"
+        },
+        {
+          "term": "¿Me lo puedes prestar? = ¿Puedes prestármelo?",
+          "meaning": "тильда на наголошеному складі інфінітива: á / é / í"
+        },
+        {
+          "term": "Se lo estoy escribiendo = Estoy escribiéndoselo",
+          "meaning": "обидві позиції з герундієм (тильда на -ándo / -iéndo!)"
+        },
+        {
+          "term": "dárselo · contármelo · explicárselas",
+          "meaning": "злиті інфінітиви з двома займенниками завжди мають тильду"
+        },
+        {
+          "term": "la bodega · el vino de Jerez",
+          "meaning": "виноробня · херес"
+        },
+        {
+          "term": "el tablao flamenco · la reserva",
+          "meaning": "зала фламенко · бронювання"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Замініть обидва додатки займенниками: «¿Le diste el mapa a Carlos? — Sí, ___ di ayer.»",
+      "options": [
+        "le lo",
+        "se lo",
+        "lo se",
+        "se la"
+      ],
+      "answer": 1,
+      "why": "За золотим правилом <code>le + lo</code> перетворюється на <code>se lo</code> (і <code>el mapa</code> — чоловічого роду!)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Me dejas tus gafas de sol? — Sí, ___ dejo sin problema.»",
+      "options": [
+        "te las",
+        "las te",
+        "se las",
+        "te los"
+      ],
+      "answer": 0,
+      "why": "Порядок OI + OD: «тобі» (<code>te</code>) + <code>las gafas</code> (ж. р. мн. = <code>las</code>) → <code>te las</code>."
+    },
+    {
+      "prompt": "Оберіть граматично та орфографічно ПРАВИЛЬНИЙ варіант з інфінітивом:",
+      "options": [
+        "Voy a explicartelo.",
+        "Te voy a explicarlo.",
+        "Voy a explicárlo te.",
+        "Voy a explicártelo."
+      ],
+      "answer": 3,
+      "why": "Пара займенників не розривається, а при злитті з інфінітивом обов’язкова тильда на <code>á</code>: <code>explicártelo</code>."
+    },
+    {
+      "prompt": "Ви надіслали листа (<code>la carta</code>) саме їй, а не йому. Яке речення найточніше й граматично правильне?",
+      "options": [
+        "Le la he mandado a ella.",
+        "He se la mandado a ella.",
+        "Se la he mandado a ella.",
+        "Se lo he mandado a ella."
+      ],
+      "answer": 2,
+      "why": "<code>le + la carta (la) → se la</code> перед <code>he mandado</code>, а <code>a ella</code> знімає двозначність."
+    },
+    {
+      "prompt": "Яке речення є НЕПРАВИЛЬНИМ через розрив пари займенників?",
+      "options": [
+        "¿Me lo puedes repetir, por favor?",
+        "¿Me puedes repetirlo, por favor?",
+        "¿Puedes repetírmelo, por favor?",
+        "Te lo voy a repetir despacio."
+      ],
+      "answer": 1,
+      "why": "Два займенники ніколи не можна розділяти: правильно або <code>¿Me lo puedes repetir?</code>, або <code>¿Puedes repetírmelo?</code>"
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Quién os compró los billetes a vosotros? — Mi tío ___ compró ayer.»",
+      "options": [
+        "nos los",
+        "los nos",
+        "os los",
+        "se los"
+      ],
+      "answer": 0,
+      "why": "У відповіді від 1-ї особи множини («нам») маємо OI <code>nos</code> + OD <code>los</code> (<code>los billetes</code>) = <code>nos los</code>."
+    }
+  ],
+  "mission": {
+    "title": "Організовуємо вечір у Хересі за допомогою подвійних займенників",
+    "prompt": "<p>Складіть коротку розмову чи список підготовки до приїзду друзів у Херес (6–8 речень), відпрацьовуючи подвійні займенники:</p><ol><li><strong>Золоте правило <code>se lo / se la / se los / se las</code> (3 речення):</strong> згадайте 3 речі різного роду й числа (наприклад, <code>el mapa</code>, <code>la reserva</code>, <code>las entradas</code>) і скажіть, кому ви їх уже передали, принаймні раз уточнивши адресата (<code>a ella / a ellos</code>).</li><li><strong>Інфінітив, герундій та <code>me/te/nos/os</code> (3–5 речень):</strong> додайте щонайменше 3 фрази з парами на кшталт <code>te lo prometo</code>, <code>¿puedes enviármelo?</code> або <code>estoy preparándoselo</code> (із правильною тильдою в злитих формах!).</li></ol>",
+    "criteria": [
+      "В усіх реченнях дотримано строгого порядку OI + OD (людина перед річчю).",
+      "Правильно застосовано перехід le/les → se перед lo/la/los/las (жодного *le lo!).",
+      "Використано хоча б одне уточнення для se (a él / a ella / a ellos) і жодну пару займенників не розірвано.",
+      "У злитих формах інфінітива чи герундія (якщо вжиті) правильно поставлено тильду (decírtelo, enviándotelo)."
+    ]
+  }
+}
